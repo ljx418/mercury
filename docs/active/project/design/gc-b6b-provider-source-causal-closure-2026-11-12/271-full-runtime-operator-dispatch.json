@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-full-runtime-operator-dispatch/v1",
+  "taskId": "task_9c3864dce274",
+  "dispatchId": "ctx_0c77f802d342",
+  "terminal": "term_64ed5c50-6d89-4dea-ad07-f127f7d8c142",
+  "state": "outcome_unknown_turn_start_unobserved",
+  "officialTaskInputDelivered": true,
+  "turnStartObserved": false,
+  "targetLaunchObservedByMain": false,
+  "noResend": true,
+  "noAbandon": true,
+  "claimPath": "/home/administrator/navia-private/b6-t107-v6-full-runtime-20261115T062436Z/claim-t107-v6-full-runtime-01.json",
+  "claimSha256": "60bb4878f5c5e0417ed12c45f9abd12954dd4927a8b04971f87d9cb04599d410",
+  "authorityAfterPins": {
+    "docs/active/project/design/v3-execution-control.json": "c3e85f293c393638383f02c2d5e0979c16d947f3697946f4687da11e7ca71f02",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "4ea698eb2f03389b737bba364079b9b9614856752441946d1a797fd77389eb5e",
+    "docs/active/project/design/v3-delivery-plan-2026-11-05/plan.json": "99597eee2c81ffea3a75a40c770cefce563dad4c0ac111a87dbf9e2e5144039b"
+  },
+  "actualFiveValidatorsPassed": true,
+  "sourceAndAuthorityFreezeRequired": true,
+  "next": "End turn, await official worker result; no resend/restart. Bounded worker-show only if no report arrives.",
+  "productAcceptance": false
+}

@@ -9,8 +9,15 @@ import {
   listMediaOutlineTaskAsks,
   listMediaOutlineTasks,
   synthesizeMediaWorkspaceComprehension,
+  cancelMediaDisplayOperation,
+  getMediaDisplayGeneration,
+  getMediaDisplayOperation,
+  getMediaDisplayWorkspace,
+  requestMediaDisplayRepresentation,
   type MediaAskResult,
-  type MediaComprehensionProjection,
+  type MediaDisplayBinding,
+  type MediaDisplayManifest,
+  type MediaDisplayWorkspace,
   type MediaComprehensionEvidence,
   type MediaSynthesisStyle,
   type MediaExportManifest,
@@ -21,7 +28,8 @@ import {
 import { LocalRuntimeAccess } from "../../knowledge_workspace/LocalRuntimeAccess";
 import { MediaJumpbackController, type MediaJumpbackOrigin, type MediaSeekReceipt } from "./MediaJumpbackController";
 import { mediaChapterPath, mediaTaskPath, selectedMediaChapter, type MediaWorkspaceResolution, type MediaWorkspaceRoute } from "./MediaWorkspaceRouter";
-import { FrameThumbnail, InteractiveMindmapView, InteractiveTimelineView, SemanticOutlineView } from "./ComprehensionViews";
+import { FrameThumbnail, InteractiveMindmapView, InteractiveTimelineView, SemanticOutlineView, type MediaDisplayChapterBinding, type MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
+import { canonicalJson } from "./mediaDisplayTarget";
 import { clearEvidenceReturn, readEvidenceReturn, recordEvidenceReturn, type EvidenceReturnBinding } from "./evidenceReturn";
 
 const LABELS: Record<MediaWorkspaceRoute["kind"], string> = {
@@ -76,6 +84,45 @@ function restoreEvidenceFocus(binding: EvidenceReturnBinding): void {
   window.setTimeout(attempt, 100);
 }
 
+function currentSemanticProjection(workspace: MediaDisplayWorkspace, task: MediaOutlineTask): MediaComprehensionProjection | null {
+  const binding = workspace.binding;
+  const projection = workspace.semanticProjection as MediaComprehensionProjection | null;
+  if (workspace.schemaVersion !== "navia-media-workspace/v2" || workspace.semanticState !== "current"
+    || !binding || binding.taskId !== task.taskId || binding.taskRevision !== task.revision
+    || binding.sourceIdentity !== task.sourceIdentity
+    || !projection || projection.schemaVersion !== "navia-semantic-projection/v1"
+    || projection.task?.taskId !== binding.taskId || projection.task.taskRevision !== binding.taskRevision
+    || projection.task.sourceIdentity !== binding.sourceIdentity
+    || projection.outline?.taskId !== binding.taskId || projection.outline.taskRevision !== binding.taskRevision
+    || projection.task.outlineId !== projection.outline.outlineId
+    || projection.authorization?.groundedTextCloudStatus !== "granted"
+    || projection.quality?.mode !== "grounded_model"
+    || !["complete", "limited"].includes(projection.quality.status ?? "")
+    || !projection.grounded?.brief || projection.outline.summary !== projection.grounded.brief.text
+    || !Array.isArray(projection.outline.chapters) || !Array.isArray(projection.evidenceCatalog)
+    || !Array.isArray(projection.timeline?.chapterIds) || !Array.isArray(projection.timeline.moments)
+    || !Array.isArray(projection.mindmap?.nodes)) return null;
+  const chapters = projection.outline.chapters;
+  if (chapters.length < 2 || chapters.length > 12
+    || new Set(chapters.map((chapter) => chapter.chapterId)).size !== chapters.length
+    || chapters.some((chapter, index) => !/^chapter_[a-f0-9]{16}$/.test(chapter.chapterId)
+      || chapter.order !== index || chapter.parentChapterId !== null || chapter.depth !== 1
+      || canonicalJson(chapter.keyPoints) !== canonicalJson([chapter.thesis])
+      || !Array.isArray(chapter.evidenceIds))
+    || canonicalJson(projection.timeline.chapterIds) !== canonicalJson(chapters.map((chapter) => chapter.chapterId))
+    || projection.evidenceCatalog.some((record) => record.taskId !== binding.taskId)) return null;
+  return projection;
+}
+
+function manifestMatchesWorkspace(manifest: MediaDisplayManifest, workspace: MediaDisplayWorkspace, projection: MediaComprehensionProjection | null): boolean {
+  return workspace.semanticState === "current" && workspace.display.state === "committed"
+    && Boolean(projection && workspace.display.generationId && workspace.display.manifestSha256)
+    && manifest.schemaVersion === "navia-display-manifest/v1"
+    && canonicalJson(manifest.binding) === canonicalJson(workspace.binding)
+    && canonicalJson(manifest.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })))
+      === canonicalJson(projection!.outline.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })));
+}
+
 export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspaceResolution }) {
   const [runtimeConnected, setRuntimeConnected] = useState(false);
   const [tasks, setTasks] = useState<MediaOutlineTask[]>([]);
@@ -83,10 +130,23 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
   const [transcriptProjection, setTranscriptProjection] = useState<MediaTranscriptProjection | null>(null);
   const [comprehension, setComprehension] = useState<MediaComprehensionProjection | null>(null);
   const [comprehensionLoading, setComprehensionLoading] = useState(false);
+  const [displayWorkspace, setDisplayWorkspace] = useState<MediaDisplayWorkspace | null>(null);
+  const [displayManifest, setDisplayManifest] = useState<MediaDisplayManifest | null>(null);
+  const [displayOperationId, setDisplayOperationId] = useState<string | null>(null);
   const [readScope, setReadScope] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // GC-B6AE-C (F3): the scope token fences every late display response, and
+  // the owned operation is cancelled when the visible task changes.
+  const displayScopeRef = useRef(0);
+  const displayOperationRef = useRef<string | null>(null);
+  const displayTaskRef = useRef<string | null>(null);
+  // The CURRENT route path, updated on every render: the cleanup compares
+  // it with the path of its own effect, so a runtime reconnection never
+  // cancels an operation and a real task change always does.
+  const routePathRef = useRef<string | null>(null);
   const route = resolution.ok ? resolution.route : null;
+  routePathRef.current = route?.path ?? null;
 
   useEffect(() => {
     if (!runtimeConnected || !route) return;
@@ -99,6 +159,8 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
     setTranscriptProjection(null);
     setComprehension(null);
     setComprehensionLoading(false);
+    setDisplayWorkspace(null);
+    setDisplayManifest(null);
     const read = async (initial: boolean) => {
       try {
         if (route.kind === "task_library") {
@@ -127,7 +189,26 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
         setTask(value);
         setTranscriptProjection(null);
         setError(null);
-        if (value.projections) {
+        // The display workspace is READ for every visible task: it carries
+        // its own semantic state, and a read never creates a generation.
+        let workspace: MediaDisplayWorkspace | null = null;
+        try { workspace = await getMediaDisplayWorkspace(value.taskId); } catch { /* Legacy runtimes have no v2 workspace. */ }
+        if (cancelled) return;
+        setDisplayWorkspace(workspace);
+        setDisplayManifest(null);
+        if (workspace?.semanticState === "current") {
+          const projection = currentSemanticProjection(workspace, value);
+          if (!projection) throw new Error("当前任务的语义投影与工作区绑定不一致。");
+          setComprehension(projection);
+          setComprehensionLoading(false);
+          if (workspace.display.state === "committed" && workspace.display.generationId) {
+            try {
+              const manifest = await getMediaDisplayGeneration(value.taskId, workspace.display.generationId);
+              if (cancelled) return;
+              if (manifestMatchesWorkspace(manifest, workspace, projection)) setDisplayManifest(manifest);
+            } catch { /* Display failure must not replace the current semantic projection. */ }
+          }
+        } else if (value.projections) {
           setComprehension(null);
           setComprehensionLoading(true);
           try {
@@ -157,8 +238,122 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
       }
     };
     void read(true);
-    return () => { cancelled = true; if (pollTimer !== null) window.clearTimeout(pollTimer); };
+    const effectPath = route?.path ?? null;
+    return () => {
+      cancelled = true;
+      if (pollTimer !== null) window.clearTimeout(pollTimer);
+      // GC-B6AE-C (F3): the OWNED, uncommitted display operation is
+      // cancelled when the visible TASK changes.  It belongs to the task
+      // that is being left, and it must never leak into the next one.  A
+      // runtime reconnection is not a task change and cancels nothing.
+      if (routePathRef.current === effectPath) return;
+      const ownedOperation = displayOperationRef.current;
+      const ownedTask = displayTaskRef.current;
+      displayOperationRef.current = null;
+      displayTaskRef.current = null;
+      displayScopeRef.current += 1;
+      setDisplayOperationId(null);
+      if (ownedOperation && ownedTask) {
+        void cancelMediaDisplayOperation(ownedTask, ownedOperation).catch(() => undefined);
+      }
+    };
   }, [runtimeConnected, route?.path]);
+
+  const requestDisplayGeneration = async (taskId: string) => {
+    // The scope token fences the late responses of this request: a response
+    // that arrives after the task changed is discarded.
+    const scope = displayScopeRef.current + 1;
+    displayScopeRef.current = scope;
+    try {
+      const workspace = await getMediaDisplayWorkspace(taskId);
+      if (displayScopeRef.current !== scope) return;
+      if (!workspace.binding) return;
+      if (workspace.semanticState === "current") {
+        const projection = task?.taskId === taskId ? currentSemanticProjection(workspace, task) : null;
+        if (!projection) return;
+        setComprehension(projection);
+        setDisplayWorkspace(workspace);
+        setDisplayManifest(null);
+      }
+      const operation = await requestMediaDisplayRepresentation(
+        taskId,
+        workspace.binding as MediaDisplayBinding,
+        crypto.randomUUID()
+      );
+      if (displayScopeRef.current !== scope) {
+        // The task changed while the request was in flight: the operation
+        // that was just created belongs to the task that is being left.
+        void cancelMediaDisplayOperation(taskId, operation.operationId).catch(() => undefined);
+        return;
+      }
+      displayOperationRef.current = operation.operationId;
+      displayTaskRef.current = taskId;
+      setDisplayOperationId(operation.operationId);
+      setDisplayWorkspace((current) => current ? { ...current, display: { ...current.display, state: "pending", operationId: operation.operationId } } : current);
+    } catch {
+      // The display generation is optional; a failure never changes the
+      // semantic result of the task.
+    }
+  };
+
+  // GC-B6AE-C (F3): the operation is POLLED until it is terminal, and the
+  // committed generation is then read back.  A read never starts a
+  // generation; the POST is the only way to ask for one.
+  useEffect(() => {
+    if (!displayOperationId || !runtimeConnected) return;
+    let cancelled = false;
+    let timer: number | null = null;
+    const scope = displayScopeRef.current;
+    const taskId = displayTaskRef.current;
+    if (!taskId) return;
+    const poll = async () => {
+      try {
+        const operation = await getMediaDisplayOperation(taskId, displayOperationId);
+        if (cancelled || displayScopeRef.current !== scope) return;
+        if (operation.state === "committed") {
+          displayOperationRef.current = null;
+          // Keep this polling effect alive through both committed reads. Clearing
+          // its state key here would cancel its own in-flight refresh on flush.
+          const workspace = await getMediaDisplayWorkspace(taskId);
+          if (cancelled || displayScopeRef.current !== scope) return;
+          const projection = task?.taskId === taskId ? currentSemanticProjection(workspace, task) : null;
+          if (!projection || workspace.display.state !== "committed"
+            || workspace.display.generationId !== operation.displayGenerationId
+            || workspace.display.manifestSha256 !== operation.manifestSha256
+            || canonicalJson(workspace.binding) !== canonicalJson(operation.binding)) {
+            throw new Error("Committed display binding changed.");
+          }
+          let manifest: MediaDisplayManifest | null = null;
+          if (workspace.display.generationId) {
+            manifest = await getMediaDisplayGeneration(taskId, workspace.display.generationId);
+            if (cancelled || displayScopeRef.current !== scope) return;
+            if (!manifestMatchesWorkspace(manifest, workspace, projection)) throw new Error("Committed manifest binding changed.");
+          }
+          setDisplayWorkspace(workspace);
+          setComprehension(projection);
+          setDisplayManifest(manifest);
+          setDisplayOperationId(null);
+          return;
+        }
+        if (["failed", "cancelled", "stale"].includes(operation.state)) {
+          displayOperationRef.current = null;
+          setDisplayOperationId(null);
+          setDisplayWorkspace((current) => current ? { ...current, display: { ...current.display, state: operation.state === "cancelled" ? "cancelled" : "failed", operationId: operation.operationId } } : current);
+          return;
+        }
+        timer = window.setTimeout(() => void poll(), 500);
+      } catch {
+        // A failed poll never changes the semantic result of the task; the
+        // operation is left to the runtime.
+        if (!cancelled && displayScopeRef.current === scope) timer = window.setTimeout(() => void poll(), 3000);
+      }
+    };
+    void poll();
+    return () => {
+      cancelled = true;
+      if (timer !== null) window.clearTimeout(timer);
+    };
+  }, [displayOperationId, runtimeConnected]);
 
   const title = route ? LABELS[route.kind] : "无效媒体路由";
   const back = mediaBackPath(route);
@@ -167,6 +362,25 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
   const visibleTask = currentScope && task?.taskId === selectedTaskId ? task : null;
   const visibleAcquisition = currentScope && transcriptProjection?.taskId === selectedTaskId ? transcriptProjection : null;
   const visibleComprehension = visibleTask && comprehension?.task.taskId === visibleTask.taskId && comprehension.task.taskRevision === visibleTask.revision ? comprehension : null;
+  // A display generation is only shown while it belongs to the visible task
+  // and revision; a stale generation is never rendered.
+  const visibleDisplayBinding: MediaDisplayChapterBinding | null =
+    visibleTask
+    && displayManifest
+    && displayWorkspace
+    && displayWorkspace.display.generationId
+    && displayWorkspace.display.manifestSha256
+    && manifestMatchesWorkspace(displayManifest, displayWorkspace, visibleComprehension)
+    && displayManifest.binding.taskId === visibleTask.taskId
+    && displayManifest.binding.taskRevision === visibleTask.revision
+      ? {
+        generationId: displayWorkspace.display.generationId,
+        manifestSha256: displayWorkspace.display.manifestSha256 ?? "",
+        binding: displayManifest.binding,
+        chapters: displayManifest.chapters,
+        frames: displayManifest.frames
+      }
+      : null;
   useEffect(() => {
     const binding = readEvidenceReturn();
     if (!binding || binding.returnHash !== window.location.hash || route?.kind === "evidence") return;
@@ -212,8 +426,15 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
       {currentScope && !loading && !error && route?.kind === "task_library" ? <TaskLibrary tasks={tasks} /> : null}
       {currentScope && !loading && !error && route && route.kind !== "task_library" && !visibleTask && visibleAcquisition ? <section className="media-task-overview" role="status"><div className="media-task-state"><span>{visibleAcquisition.state}</span><strong>{sourceLabel(visibleAcquisition.sourceIdentity)}</strong></div><p>{["blocked", "failed", "cancelled"].includes(visibleAcquisition.state) ? `采集已停止：${visibleAcquisition.failureCode ?? visibleAcquisition.state}` : "正在处理当前视频；大纲尚未发布，页面会在同一任务完成后自动更新。"}</p></section> : null}
       {currentScope && !loading && !error && comprehensionLoading && visibleTask ? <section className="media-product-loading" role="status">正在读取当前任务的理解结果…</section> : null}
-      {currentScope && !loading && !error && route && route.kind !== "task_library" && visibleTask && visibleComprehension && visibleTask.policyContext?.status !== "historical" ? <ComprehensionQualityControl task={visibleTask} projection={visibleComprehension} onUpdate={(value) => setComprehension((current) => current?.task.taskId === value.task.taskId && current.task.taskRevision === value.task.taskRevision ? value : current)} /> : null}
-      {currentScope && !loading && !error && !comprehensionLoading && route && route.kind !== "task_library" && visibleTask ? <TaskRouteContent route={route} task={visibleTask} comprehension={visibleComprehension} selectedChapterId={selectedMediaChapter(window.location.hash)} /> : null}
+      {currentScope && !loading && !error && route && route.kind !== "task_library" && visibleTask && visibleComprehension && visibleTask.policyContext?.status !== "historical" ? <ComprehensionQualityControl task={visibleTask} projection={visibleComprehension} onUpdate={(value) => {
+        if (displayWorkspace?.semanticState !== "current") {
+          setComprehension((current) => current?.task.taskId === value.task.taskId && current.task.taskRevision === value.task.taskRevision ? value : current);
+        }
+        // The display request is an EXPLICIT product action after a
+        // successful synthesis. A refresh or a read never triggers it.
+        void requestDisplayGeneration(visibleTask.taskId);
+      }} /> : null}
+      {currentScope && !loading && !error && !comprehensionLoading && route && route.kind !== "task_library" && visibleTask ? <TaskRouteContent route={route} task={visibleTask} comprehension={visibleComprehension} selectedChapterId={selectedMediaChapter(window.location.hash)} displayBinding={visibleDisplayBinding} /> : null}
     </main>
   </div>;
 }
@@ -292,16 +513,16 @@ function TaskLibrary({ tasks }: { tasks: MediaOutlineTask[] }) {
   </div></section>;
 }
 
-function TaskRouteContent({ route, task, comprehension, selectedChapterId }: { route: Exclude<MediaWorkspaceRoute, { kind: "task_library" }>; task: MediaOutlineTask; comprehension: MediaComprehensionProjection | null; selectedChapterId: string | null }) {
+function TaskRouteContent({ route, task, comprehension, selectedChapterId, displayBinding = null }: { route: Exclude<MediaWorkspaceRoute, { kind: "task_library" }>; task: MediaOutlineTask; comprehension: MediaComprehensionProjection | null; selectedChapterId: string | null; displayBinding?: MediaDisplayChapterBinding | null }) {
   const projections = task.projections;
   if (task.policyContext?.status === "historical" && (route.kind === "ask" || route.kind === "export")) {
     return <Recovery title="历史结果仅供查看" detail="请回到当前授权下的视频任务进行新的问答或导出。" />;
   }
   if (route.kind === "task_overview") return <MediaTaskOverview task={task} comprehension={comprehension} />;
-  if (!projections?.outline) return <Recovery title="该任务没有可用投影" detail={task.terminalFailureCode ?? task.state} />;
-  if (route.kind === "outline" && comprehension) return <SemanticOutlineView task={task} projection={comprehension} selectedChapterId={selectedChapterId} />;
+  if (route.kind === "outline" && comprehension) return <SemanticOutlineView task={task} projection={comprehension} selectedChapterId={selectedChapterId} display={displayBinding} />;
   if (route.kind === "timeline" && comprehension) return <InteractiveTimelineView task={task} projection={comprehension} />;
   if (route.kind === "mindmap" && comprehension) return <InteractiveMindmapView task={task} projection={comprehension} />;
+  if (!projections?.outline) return <Recovery title="该任务没有可用投影" detail={task.terminalFailureCode ?? task.state} />;
   if (route.kind === "outline") return <section className="media-outline-view"><p className="media-legacy-notice">历史任务使用旧版固定投影；重新分析可生成语义章节。</p><h2>{projections.outline.title}</h2>{projections.outline.sections.map((section) => <article key={section.sectionId}><SeekButton task={task} timestampMs={section.startMs} origin="outline" label={formatTime(section.startMs)} /><div><h3>{section.title}</h3><p>{section.summary}</p><EvidenceLinks taskId={task.taskId} ids={section.evidenceIds} originKey={`outline-${section.sectionId}`} /></div></article>)}</section>;
   if (route.kind === "timeline") return <section className="media-timeline-view"><p className="media-legacy-notice">历史任务使用旧版列表时间线。</p><h2>时间线</h2>{projections.timeline.map((item) => <article key={item.segmentId}><SeekButton task={task} timestampMs={item.startMs} origin="timeline" label={formatTime(item.startMs)} /><div><strong>{sectionTitle(projections.outline.sections, item.sectionId)}</strong><EvidenceLinks taskId={task.taskId} ids={item.evidenceIds} originKey={`timeline-${item.segmentId}`} /></div></article>)}</section>;
   if (route.kind === "mindmap") return <section className="media-mindmap-view"><p className="media-legacy-notice">历史任务使用旧版一层导图。</p><h2>媒体导图</h2><ul>{projections.mindmap.nodes.map((node) => {
@@ -318,8 +539,8 @@ function TaskRouteContent({ route, task, comprehension, selectedChapterId }: { r
 }
 
 function MediaTaskOverview({ task, comprehension }: { task: MediaOutlineTask; comprehension: MediaComprehensionProjection | null }) {
-  const projections = task.projections;
-  if (!projections?.outline) return <section className="media-task-overview"><div className="media-task-state"><span>{task.state}</span><strong>{sourceLabel(task.sourceIdentity)}</strong><small>rev {task.revision} · {task.knowledgeImportStatus}</small></div><p>该任务尚未发布大纲。{task.terminalFailureCode ?? "请等待处理完成。"}</p></section>;
+  const outline = comprehension?.outline ?? task.projections?.outline;
+  if (!outline) return <section className="media-task-overview"><div className="media-task-state"><span>{task.state}</span><strong>{sourceLabel(task.sourceIdentity)}</strong><small>rev {task.revision} · {task.knowledgeImportStatus}</small></div><p>该任务尚未发布大纲。{task.terminalFailureCode ?? "请等待处理完成。"}</p></section>;
   const transcript = comprehension?.evidenceCatalog.filter((item) => item.kind === "transcript") ?? [];
   const groundedClaims = comprehension?.grounded?.claims ?? [];
   const limited = comprehension?.quality?.status === "limited";
@@ -327,8 +548,8 @@ function MediaTaskOverview({ task, comprehension }: { task: MediaOutlineTask; co
     <div className="media-task-state"><span>{task.state}</span><strong>{sourceLabel(task.sourceIdentity)}</strong><small>rev {task.revision} · {task.knowledgeImportStatus}</small></div>
     <header className="media-overview-hero">
       <p>VIDEO BRIEF</p>
-      <h2>{comprehension?.outline.title ?? projections.outline.title}</h2>
-      <div>{comprehension?.outline.summary ?? projections.outline.summary}</div>
+      <h2>{outline.title}</h2>
+      <div>{outline.summary}</div>
       {comprehension?.grounded?.brief.origin ? <small
         data-testid="media-brief-origin"
         data-brief-origin={comprehension.grounded.brief.origin}

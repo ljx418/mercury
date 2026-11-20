@@ -33,6 +33,8 @@ from navia_runtime.modules.media_companion.credential_transport import MediaCred
 from navia_runtime.modules.media_companion.asr.provider import AsrProviderError
 from navia_runtime.modules.media_companion.task_store import MediaTaskStore, MediaTaskStoreError
 
+import binding_acquisition_fixture as fixture
+
 
 TASK_ID = "media_task_11111111111111111111111111111111"
 
@@ -1095,6 +1097,18 @@ def test_execute_maps_task_artifact_failure_to_structured_response(monkeypatch: 
     monkeypatch.setenv("NAVIA_LOCAL_FILES_TOKEN", token)
 
     class BrokenCoordinator:
+        def __init__(self):
+            # The production MUST register the cancel hook: the coordinator
+            # records it and still fails on the artifact.
+            self.hooks = {}
+            self.signals = {}
+
+        def register_cancel_hook(self, task_id, hook):
+            self.hooks[task_id] = hook
+
+        def register_stop_signal(self, task_id, signal):
+            self.signals[task_id] = signal
+
         def get(self, task_id):
             return {"taskId": task_id, "state": "created"}
 
@@ -1107,7 +1121,8 @@ def test_execute_maps_task_artifact_failure_to_structured_response(monkeypatch: 
                 "Task directory is not a private owned directory.",
             )
 
-    monkeypatch.setattr(runtime_app, "media_acquisition_coordinator", BrokenCoordinator())
+    broken = BrokenCoordinator()
+    monkeypatch.setattr(runtime_app, "media_acquisition_coordinator", broken)
     monkeypatch.setattr(runtime_app, "build_media_acquirers", lambda snapshot=None: {})
     response = TestClient(runtime_app.app).post(
         f"/v1/media/acquisitions/{TASK_ID}/execute",
@@ -1121,6 +1136,10 @@ def test_execute_maps_task_artifact_failure_to_structured_response(monkeypatch: 
         "message": "Task directory is not a private owned directory.",
         "recoverable": False,
     }
+    # The production registered the cancel hook before the artifact failed:
+    # the hook was not skipped and the original failure branch executed.
+    assert TASK_ID in broken.hooks
+    assert TASK_ID in broken.signals
 
 
 class FakeLeaseStore:
@@ -1171,7 +1190,13 @@ class FakeAcquirer:
 
 def test_execute_replay_during_inflight_acquisition_never_calls_acquirer_twice(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=True
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     entered = threading.Event()
     release = threading.Event()
@@ -1205,7 +1230,13 @@ def test_execute_replay_during_inflight_acquisition_never_calls_acquirer_twice(t
 
 def test_coordinator_prefers_subtitle_and_is_idempotent(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=True
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     acquirer = FakeAcquirer(sandbox)
     first = coordinator.acquire_input(TASK_ID, lease_store=FakeLeaseStore(), acquirers={"bilibili": acquirer})
@@ -1219,7 +1250,13 @@ def test_coordinator_prefers_subtitle_and_is_idempotent(tmp_path: Path):
 @pytest.mark.parametrize("candidates,subtitle_failure", [(False, False), (True, True)])
 def test_coordinator_falls_back_to_real_audio_only_after_subtitle_unavailable(tmp_path: Path, candidates, subtitle_failure):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=True
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     acquirer = FakeAcquirer(sandbox, candidates=candidates, subtitle_failure=subtitle_failure)
     result = coordinator.acquire_input(TASK_ID, lease_store=FakeLeaseStore(), acquirers={"bilibili": acquirer})
@@ -1239,19 +1276,33 @@ def test_coordinator_falls_back_to_real_audio_only_after_subtitle_unavailable(tm
 
 def test_coordinator_missing_task_lease_fails_before_platform_call(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=False
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     acquirer = FakeAcquirer(sandbox)
     with pytest.raises(MediaAcquisitionError) as raised:
         coordinator.acquire_input(TASK_ID, lease_store=FakeLeaseStore(fail=True), acquirers={"bilibili": acquirer})
-    assert raised.value.code == "V3_MEDIA_LEASE_REQUIRED"
+    # Neither authority exists: the real selector first refuses the absent
+    # persistent session and has no temporary lease to use instead.
+    assert raised.value.code == "V3_MEDIA_PERSISTENT_SESSION_UNAVAILABLE"
     assert acquirer.calls == []
     assert coordinator.get(TASK_ID)["state"] == "failed"
 
 
 def test_product_execution_preserves_expected_failures_for_public_subtitle_route(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=True
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     acquirer = FakeAcquirer(sandbox, candidates=False, audio_failure="V3_MEDIA_RUNTIME_OFFLINE")
     result = coordinator.acquire_input(
@@ -1282,7 +1333,13 @@ def test_product_execution_preserves_expected_failures_for_public_subtitle_route
 
 def test_audio_reference_rejects_subtitle_and_missing_inputs(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the
+    # coordinator selects exactly ONE authority and the legacy direct
+    # list is never used.
+    pinned = fixture.compose_pinned_access_owner(
+        TASK_ID, root=tmp_path, issue_lease=True
+    )
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     with pytest.raises(MediaAcquisitionError) as missing:
         coordinator.audio_reference(TASK_ID)
@@ -1301,16 +1358,22 @@ def test_execute_endpoint_starts_transcript_for_audio_route(tmp_path: Path, monk
     monkeypatch.setenv("NAVIA_LOCAL_FILES_EXTENSION_ID", "a" * 32)
     monkeypatch.setenv("NAVIA_LOCAL_FILES_TOKEN", token)
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
-    coordinator = MediaAcquisitionCoordinator(sandbox)
+    # The REAL access owner with a REAL pinned selected lease: the route
+    # selects exactly ONE authority and the coordinator never keeps a naked
+    # credential list.
+    pinned = fixture.compose_pinned_access_owner(TASK_ID, root=tmp_path)
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
     coordinator.create(request())
     acquirer = FakeAcquirer(sandbox, candidates=False)
 
     class TranscriptStub:
         def __init__(self):
             self.reference = None
+            self.stop_owner = None
 
-        def create(self, transcript_request):
+        def create(self, transcript_request, *, stop_owner=None):
             self.reference = transcript_request.audio
+            self.stop_owner = stop_owner
             return {"taskId": transcript_request.audio.task_id, "state": "queued"}
 
         def start(self, task_id):
@@ -1331,3 +1394,65 @@ def test_execute_endpoint_starts_transcript_for_audio_route(tmp_path: Path, monk
     assert data["transcript"] == {"taskId": TASK_ID, "state": "queued"}
     assert transcript.reference.task_id == TASK_ID
     assert transcript.reference.source_identity == request().source_identity
+    # The CREDENTIALED primary is bound to the ACTUAL stop owner of the
+    # Runtime: it never silently falls back to a new Event.
+    assert transcript.stop_owner is runtime_app.media_processing_handoff_owner
+
+
+# ---------------------------------------------------------------------------
+# The signal-only stop of an executing acquisition.
+# ---------------------------------------------------------------------------
+
+
+def test_an_executing_cancel_signals_the_stop_and_keeps_its_409(tmp_path: Path):
+    """The stop signal is emitted BEFORE the refusal and the 409 stays.
+
+    The signal-only callback only LATCHES a stop: it never deletes the live
+    input of the worker, and the request itself keeps its existing
+    ``V3_MEDIA_ACQUISITION_IN_PROGRESS`` refusal.
+    """
+
+    sandbox = TaskArtifactSandbox(tmp_path / "tasks")
+    pinned = fixture.compose_pinned_access_owner(TASK_ID, root=tmp_path)
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
+    coordinator.create(request())
+    # The live input of the worker exists BEFORE the cancel.
+    sandbox.create(TASK_ID)
+    live = sandbox.write_bytes(TASK_ID, "video", b"live-worker-input")
+    entered = threading.Event()
+    release = threading.Event()
+    signalled: list[str] = []
+
+    class BlockingAcquirer(FakeAcquirer):
+        def acquire_audio(self, task_id, identity, credentials):
+            self.calls.append("audio")
+            entered.set()
+            assert release.wait(timeout=15)
+            return super().acquire_audio(task_id, identity, credentials)
+
+    acquirer = BlockingAcquirer(sandbox, candidates=False)
+    coordinator.register_stop_signal(TASK_ID, lambda: signalled.append("stop"))
+    outcome: dict[str, object] = {}
+
+    def worker() -> None:
+        try:
+            outcome["result"] = coordinator.acquire_input(
+                TASK_ID, lease_store=None, acquirers={"bilibili": acquirer},
+            )
+        except Exception as error:  # noqa: BLE001 - the outcome is the fact
+            outcome["error"] = error
+
+    thread = threading.Thread(target=worker, daemon=True)
+    thread.start()
+    try:
+        assert entered.wait(timeout=15)
+        with pytest.raises(MediaAcquisitionError) as refused:
+            coordinator.cancel(TASK_ID)
+        assert refused.value.code == "V3_MEDIA_ACQUISITION_IN_PROGRESS"
+        assert refused.value.status == 409
+        assert signalled == ["stop"]
+        assert sandbox.private_path(TASK_ID, live).is_file()
+    finally:
+        release.set()
+        thread.join(timeout=15)
+    assert not thread.is_alive()

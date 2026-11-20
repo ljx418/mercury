@@ -3,6 +3,7 @@ import type { MediaAcquisitionUiState } from "./acquisition";
 import type { MediaConsentScopeItem } from "./MediaConsentCard";
 import type { MediaCredentialLeaseUiState } from "./MediaCredentialLeaseCard";
 import type { MediaConsentPolicyRecord, PortalSessionCapability } from "./session/contracts";
+import { isExactStageAObservation, type StageAObservation } from "./session/StageAOrchestrator";
 
 export type MediaCompanionLaunchCardProps = {
   portalLabel: string;
@@ -18,6 +19,14 @@ export type MediaCompanionLaunchCardProps = {
   acquisitionState: MediaAcquisitionUiState;
   acquisitionError: string | null;
   persistentSessionEnabled?: boolean;
+  /**
+   * GC-B6T: the EXACT, privacy-safe observation of the Stage A owner.
+   *
+   * It is published verbatim and it is only published when it satisfies the
+   * EXACT key set and the allowlisted enums of the owner: a malformed
+   * observation is never published.
+   */
+  stageAObservation?: StageAObservation | null;
   onEnable: () => void;
   onRetry: () => void;
   onRevoke: () => void;
@@ -68,7 +77,26 @@ export function MediaCompanionLaunchCard(props: MediaCompanionLaunchCardProps) {
     || (!props.persistentSessionEnabled && props.capability !== null && props.capability.status !== "available");
   const technicalError = props.sessionError ?? props.runtimeError ?? props.credentialError ?? props.acquisitionError;
 
-  return <section className={`media-launch-card is-${status.tone}`} data-testid="media-companion-launch" aria-labelledby="media-launch-title">
+  // GC-B6M: the MACHINE-READABLE state of the product.
+  //
+  // The attributes carry the product's OWN state enums and nothing else:
+  // no title, no URL, no response body, no Cookie and no token. The
+  // acceptance harness observes them instead of inferring a permission from
+  // a click.
+  return <section
+    className={`media-launch-card is-${status.tone}`}
+    data-testid="media-companion-launch"
+    aria-labelledby="media-launch-title"
+    data-media-policy-status={props.policy?.status ?? "absent"}
+    data-media-capability-status={props.capability?.status ?? "absent"}
+    data-media-runtime-status={props.runtimeStatus ?? "absent"}
+    data-media-credential-state={props.credentialState ?? "absent"}
+    data-media-acquisition-state={props.acquisitionState ?? "absent"}
+    data-media-context-error-code={props.sessionError === "V3_MEDIA_PAGE_CONTEXT_UNAVAILABLE" ? "V3_MEDIA_PAGE_CONTEXT_UNAVAILABLE" : ""}
+    data-media-permission-named={props.capability?.permissionState?.namedPermissionGranted === true ? "true" : (props.capability?.permissionState?.namedPermissionGranted === false ? "false" : "absent")}
+    data-media-permission-host={props.capability?.permissionState?.hostPermissionGranted === true ? "true" : (props.capability?.permissionState?.hostPermissionGranted === false ? "false" : "absent")}
+    data-media-stage-a-observation={isExactStageAObservation(props.stageAObservation) ? JSON.stringify(props.stageAObservation) : ""}
+  >
     <div className="media-launch-heading">
       <div>
         <span className="media-consent-kicker">视频伴读</span>

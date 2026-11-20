@@ -585,3 +585,18 @@ V1.2 AI 伴读模块约束：
 - V1.2 module public API 以各工作区 `docs/public-api.md` 为准。
 - V1.2 Integration wiring 以 `design/v1.2-integration-contract-matrix.md` 为准。
 - 若 A/B/C/D 任一模块需要新增外部 API 或新增 SSE event type，必须停止并回到 V1.2-0 合同冻结。
+
+## V3 GC-B6AE 版本化章节展示合同（2026-11-04）
+
+本节是 V3 增量，非 V1.2 API 扩展。只有当前 execution-control 绑定批准的
+`contracts/gc-b6ae/` manifest 才开放实施；候选/shape PASS 不开放产品。
+保留全部 v1 API 和冻结 V2.1 derivative，新增 `/v2/media/tasks/{taskId}` 下：
+`GET workspace`、`GET semantic-generations/{id}/derivative`、
+`POST display-representations`、`GET/DELETE display-operations/{id}`、
+`GET display-generations/{id}`、`GET display-generations/{id}/frames/{frameId}`。
+精确 schema、错误/状态和 hash 前像由合同根及 `ADJUDICATION.md` 定义。
+
+复用既有认证/Origin/任务权限顺序；JSON 使用原外层 envelope；derivative 和 PNG 原字节返回，
+no-store + SHA ETag，PNG加nosniff。GET不生成；POST精确绑定且同代际同策略单槽。
+取消/重启不恢复解码；旧无 provenance 任务走 v1。新增 DISPLAY_* 由独立 display owner
+发布，不修改 V3510B 质量码。新 B6 bundle/protocol/ledger 显式新版本，旧版不就地重解释。

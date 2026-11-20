@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-v3-b6ac-root-cause/v1",
+  "sourceOrder": "3",
+  "observed": {
+    "chapterCount": 6,
+    "chapterWithoutInWindowRepresentativeCount": 2,
+    "firstDefect": {
+      "chapterStartMs": 0,
+      "chapterEndMs": 115980,
+      "representativeFrameTimestampMs": 170760,
+      "seekTimeMs": 0
+    },
+    "secondDefect": {
+      "chapterStartMs": 530300,
+      "chapterEndMs": 654240,
+      "representativeFrameTimestampMs": 512280,
+      "seekTimeMs": 530300
+    }
+  },
+  "oldOracleAccepted": "same-task PNG plus an independently in-window seek target",
+  "newOracleRequires": "same-task PNG whose timestamp is inside the chapter and exactly equals the seek target",
+  "historicalRunReinterpreted": false
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/request/v1",
+  "title": "GC-B6AE D1: request",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "idempotencyKey",
+    "expected",
+    "expectedDisplayGenerationId",
+    "policyId"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-display-request/v1"
+    },
+    "idempotencyKey": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "expected": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+    },
+    "expectedDisplayGenerationId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        }
+      ]
+    },
+    "policyId": {
+      "const": "chapter-display-local-v1"
+    }
+  }
+}

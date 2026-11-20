@@ -9,9 +9,107 @@ import {
   JUMPBACK_MESSAGE_TYPE,
   LEGACY_INJECTED_HOST_ID,
   MEDIA_COLLECT_CONTEXT_MESSAGE_TYPE,
+  MEDIA_READ_PLAYBACK_MESSAGE_TYPE,
+  MEDIA_SEEK_MESSAGE_TYPE,
   PAGE_CONTEXT_MESSAGE_TYPE,
   performJumpback
 } from "./contentBridge";
+
+describe("source-bound display playback messages", () => {
+  const source = "portal:bilibili:BV1ZpYd66ELP:41828944992:p1";
+  const initialHref = "https://www.bilibili.com/video/BV1ZpYd66ELP";
+
+  function player() {
+    const nativeDocument = document.implementation.createHTMLDocument("Owned portal fixture");
+    let href = initialHref;
+    const doc = new Proxy(nativeDocument, {
+      get(target, property) {
+        if (property === "location") return { href };
+        const value = Reflect.get(target, property, target);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+    const state = doc.createElement("script");
+    const writeState = (bvid = "BV1ZpYd66ELP", cid = "41828944992") => {
+      state.textContent = `window.__INITIAL_STATE__=${JSON.stringify({ videoData: {
+        bvid, cid, title: "Owned fixture", owner: { name: "Owned author" }, duration: 2,
+        pages: [{ page: 1, cid, part: "Part one", duration: 2 }, { page: 2, cid: "123", part: "Part two", duration: 2 }],
+      } })};`;
+    };
+    writeState();
+    doc.head.append(state);
+    const video = doc.createElement("video");
+    let position = 0;
+    const writePosition = vi.fn((value: number) => { position = value; });
+    Object.defineProperties(video, {
+      duration: { configurable: true, value: 2 },
+      currentTime: { configurable: true, get: () => position, set: writePosition },
+      paused: { configurable: true, value: true },
+    });
+    doc.body.append(video);
+    const handler = createPageContextMessageHandler(doc, initialHref);
+    const send = (message: object) => new Promise<unknown>((resolve) => {
+      expect(handler(message, {} as chrome.runtime.MessageSender, resolve)).toBe(true);
+    });
+    return { doc, state, video, handler, send, writeState, writePosition, navigate: (value: string) => { href = value; } };
+  }
+
+  it.each([MEDIA_SEEK_MESSAGE_TYPE, MEDIA_READ_PLAYBACK_MESSAGE_TYPE])("checks a matching source synchronously for %s", (type) => {
+    const fixture = player();
+    const response = vi.fn();
+    expect(fixture.handler({ type, seconds: 0.7, expectedSourceIdentity: source }, {} as chrome.runtime.MessageSender, response)).toBe(true);
+    // There is no promise/microtask gap between current collection and effect.
+    expect(response).toHaveBeenCalledWith(expect.objectContaining({ ok: true, adapterId: "bilibili" }));
+    expect(fixture.writePosition).toHaveBeenCalledTimes(type === MEDIA_SEEK_MESSAGE_TYPE ? 1 : 0);
+  });
+
+  const changes: Array<[string, (fixture: ReturnType<typeof player>) => void]> = [
+    ["playback unit", (fixture) => fixture.writeState("BV1ZpYd66ELP", "999")],
+    ["media state", (fixture) => fixture.writeState("BV11t8w6oEtP")],
+    ["part", (fixture) => fixture.navigate(`${initialHref}?p=2`)],
+    ["page URL with old media state", (fixture) => fixture.navigate("https://www.bilibili.com/video/BV11t8w6oEtP")],
+    ["unavailable part URL", (fixture) => fixture.navigate(`${initialHref}?p=3`)],
+  ];
+  describe.each([MEDIA_SEEK_MESSAGE_TYPE, MEDIA_READ_PLAYBACK_MESSAGE_TYPE])("receiver %s", (type) => {
+    it.each(changes)("refuses a changed %s after an earlier successful collection", async (_name, change) => {
+      const fixture = player();
+      expect(await fixture.send({ type: MEDIA_COLLECT_CONTEXT_MESSAGE_TYPE })).toMatchObject({ ok: true });
+      change(fixture);
+      const response = vi.fn();
+      fixture.handler({ type, seconds: 0.7, expectedSourceIdentity: source }, {} as chrome.runtime.MessageSender, response);
+      expect(response).toHaveBeenCalledWith(expect.objectContaining({ ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE" }));
+      expect(response.mock.calls[0][0]).not.toHaveProperty("value");
+      expect(fixture.writePosition).not.toHaveBeenCalled();
+      expect(fixture.video.currentTime).toBe(0);
+    });
+
+    it.each([undefined, null, "", 42, "portal:other:BV1ZpYd66ELP:41828944992:p1"])("refuses an explicitly invalid expected source %s", async (expectedSourceIdentity) => {
+      const fixture = player();
+      expect(await fixture.send({ type, seconds: 0.7, expectedSourceIdentity })).toMatchObject({
+        ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE",
+      });
+      expect(fixture.writePosition).not.toHaveBeenCalled();
+    });
+  });
+
+  it("does not return new-part playback after an accepted seek to the old part", async () => {
+    const fixture = player();
+    expect(await fixture.send({ type: MEDIA_SEEK_MESSAGE_TYPE, seconds: 0.7, expectedSourceIdentity: source })).toMatchObject({ ok: true });
+    fixture.navigate(`${initialHref}?p=2`);
+    expect(await fixture.send({ type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: source })).toMatchObject({
+      ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE",
+    });
+    expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+
+  it("leaves legacy messages without an expected source unchanged", async () => {
+    const fixture = player();
+    fixture.state.remove();
+    expect(await fixture.send({ type: MEDIA_SEEK_MESSAGE_TYPE, seconds: 0.7 })).toMatchObject({ ok: true });
+    expect(await fixture.send({ type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE })).toMatchObject({ ok: true });
+    expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+});
 
 describe("content page context bridge", () => {
   beforeEach(() => {

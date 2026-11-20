@@ -24,6 +24,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { HarnessError } from "./plan.mjs";
 import { RawCdp } from "../rawCdp.mjs";
+import * as windowsPath from "./windowsPath.mjs";
 
 export const PORTAL_FACT_STABILITY_MS = 5_000;
 
@@ -167,6 +168,47 @@ export function createProcessAdapter({ repositoryRoot }) {
         };
       } catch {
         return { ownedProcessCount: null, windowsCdpReachable: null };
+      }
+    },
+    /**
+     * The LIVE facts of the owned Windows Chrome tree.
+     *
+     * The facts are BOOLEANS and a count: the command line itself never
+     * leaves the Windows host. The query is marker-scoped, so an unrelated
+     * Chrome process is never counted and never inspected.
+     */
+    inspectBrowserMuteFact(child) {
+      const marker = child?.ownedProfileMarker;
+      if (!marker || !/^[A-Za-z0-9._-]+$/.test(marker)) return null;
+      const script = [
+        `$marker='${marker}'`,
+        "$owned=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'chrome.exe' -and $_.CommandLine -and $_.CommandLine.Contains($marker) })",
+        "$mute=$false",
+        "$load=$false",
+        "$except=$false",
+        "$profile=$false",
+        "if($owned.Count -gt 0){ $line=$owned[0].CommandLine; $mute=$line.Contains('--mute-audio'); $load=$line.Contains('--load-extension'); $except=$line.Contains('--disable-extensions-except'); $profile=$line.Contains('--user-data-dir=') }",
+        "@{ownedProcessCount=$owned.Count;muteAudioPresent=$mute;loadExtensionPresent=$load;disableExtensionsExceptPresent=$except;userDataDirPresent=$profile} | ConvertTo-Json -Compress"
+      ].join("; ");
+      const result = spawnSync(
+        "powershell.exe",
+        ["-NoProfile", "-NonInteractive", "-Command", script],
+        { encoding: "utf8", timeout: 5_000 }
+      );
+      if (result.status !== 0) return null;
+      try {
+        const parsed = JSON.parse(result.stdout.trim());
+        return {
+          ownedProcessCount: Number.isInteger(parsed.ownedProcessCount)
+            ? parsed.ownedProcessCount
+            : null,
+          muteAudioPresent: parsed.muteAudioPresent === true,
+          loadExtensionPresent: parsed.loadExtensionPresent === true,
+          disableExtensionsExceptPresent: parsed.disableExtensionsExceptPresent === true,
+          userDataDirPresent: parsed.userDataDirPresent === true
+        };
+      } catch {
+        return null;
       }
     },
     /** Terminate the owned WSL Runtime process group. */
@@ -369,11 +411,14 @@ export function confirmOwnedChromePermissionPrompt(profileDir) {
 
 /** Convert a WSL path to the Windows path a Windows Chrome understands. */
 export function toWindowsPath(filePath) {
-  const result = spawnSync("wslpath", ["-w", filePath], { encoding: "utf8" });
-  if (result.status !== 0) {
-    throw new HarnessError(`wslpath failed for the owned path: ${result.stderr || result.stdout}`);
+  // GC-B6L-R2: the conversion has ONE owner, the narrow adapter. The
+  // acceptance harness uses the SAME function, so the path that reaches
+  // PowerShell and the path that reaches Chrome are converted by one rule.
+  try {
+    return windowsPath.toWindowsPath(filePath);
+  } catch (error) {
+    throw new HarnessError(`wslpath failed for the owned path: ${error?.message ?? error}`);
   }
-  return result.stdout.trim().replaceAll("\\", "/");
 }
 
 export function createChromeAdapter({ chromium }) {

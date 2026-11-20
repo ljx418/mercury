@@ -5,77 +5,49 @@
 // a value-domain violation must be retrievable from the machine receipt, and
 // ONLY as allowlisted structural facts.
 //
-// The REAL runner is driven with the fault seam: the offline case never
-// launches Chrome, starts a Runtime, reads a Cookie, calls a Provider or
-// downloads media.
+// The REAL runner is driven against the OFFLINE Runtime double of the
+// shared harness: the offline case never launches Chrome, starts a real
+// Runtime, reads a Cookie, calls a Provider or downloads media.  The
+// double OBSERVES the task of this run, so the runner's own task binding
+// is INDEPENDENT of the injected diagnostic.
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 
-import { consumeAuthorization } from "../lib/authorization.mjs";
-import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } from "../lib/registry.mjs";
-import { makeTempRoot } from "../lib/temp_roots.mjs";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "../../..");
-const runnerPath = path.join(repoRoot, "scripts/stage_b_b5_3/run_one_bvid.mjs");
+import {
+  TASK_ID as HARNESS_TASK_ID,
+  driveRunner as driveRunnerHarness,
+} from "./_fixtures/attempt_harness.mjs";
 
 /**
  * Drive the REAL runner with the fault seam and an INTERNAL diagnostic.
  */
-function driveRunnerWithDiagnostic(diagnostic) {
-  const evidenceRoot = makeTempRoot("navia-b6f-diagnostic-");
-  const stageRoot = makeTempRoot("navia-b6f-stage-");
-  const diagnosticFile = path.join(evidenceRoot, "stage-b-diagnostic.json");
-  fs.writeFileSync(diagnosticFile, `${JSON.stringify(diagnostic, null, 2)}\n`, { mode: 0o600 });
-  const consumed = consumeAuthorization({
-    stageRoot,
-    authorizationId: "b6f-offline-diagnostic",
-    runId: "gc-b6f-offline",
-    registrySha256: ACTIVE_REGISTRY_SHA256,
-    identities: FROZEN_SIX,
+async function driveRunnerWithDiagnostic(diagnostic) {
+  const attempts = Number(diagnostic?.stages?.[0]?.providerOutboundHttpAttempts ?? 0);
+  const run = await driveRunnerHarness({
+    mode: "rejected",
+    requestCount: attempts,
+    diagnostic,
   });
-  const grant = consumed.grants.find((item) => item.order === "1") ?? null;
-  const completed = spawnSync(
-    process.execPath,
-    [
-      runnerPath,
-      "--order=1",
-      "--bvid=BV11t8w6oEtP",
-      "--run-id=gc-b6f-offline",
-      `--evidence-root=${evidenceRoot}`,
-      `--grant-id=${grant.grantId}`,
-      `--authorization-digest=${consumed.digest}`,
-    ],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        NAVIA_B5_FAULT_POINT: "provider_rejection",
-        NAVIA_B5_STAGE_ROOT: stageRoot,
-        NAVIA_B5_DIAGNOSTIC_FILE: diagnosticFile,
-        // The cookie is never read: the fault seam skips every external action.
-        NAVIA_BILIBILI_COOKIE_FILE: path.join(evidenceRoot, "no-cookie-file.txt"),
-      },
-      timeout: 120_000,
-    },
-  );
-  const bvidDir = path.join(evidenceRoot, "bvid-1-BV11t8w6oEtP");
-  const receipt = JSON.parse(fs.readFileSync(path.join(bvidDir, "b5-source-receipt.json"), "utf8"));
-  return { completed, receipt, evidenceRoot, stageRoot };
+  return {
+    completed: run.completed,
+    receipt: run.receipt,
+    evidenceRoot: run.evidenceRoot,
+    stageRoot: run.stageRoot,
+  };
 }
 
 /** The product's redacted diagnostic of a brief value-domain violation. */
 function valueDomainDiagnostic() {
   return {
-    schemaVersion: "v3-media-grounded-chapter-diagnostic/v1",
-    stage: "provider_attempt",
-    failureCode: "V3510B_PROVIDER_RESPONSE_INVALID",
+    schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v2",
+    // The task of the OWNED run: the double observes it and the runner
+    // binds the record to its OWN observation of this run.
+    taskId: HARNESS_TASK_ID,
+    stages: [{
+      schemaVersion: "v3-media-grounded-chapter-diagnostic/v2",
+      stage: "provider_attempt",
+      failureCode: "V3510B_PROVIDER_RESPONSE_INVALID",
     candidateShape: {
       candidateType: "object",
       topLevel: { present: ["brief", "claims", "chapters", "unresolvedEvidenceConflict"], presentCount: 4, missingCount: 0, unknownCount: 0 },
@@ -126,6 +98,15 @@ function valueDomainDiagnostic() {
       },
       conflictFlagType: "boolean",
       shapeViolation: "brief_value_domain",
+      // FORBIDDEN values: the sanitizer must drop them.  They live INSIDE
+      // an allowed structure because the stage key set of the CURRENT
+      // profile is EXACT: an unknown key of the stage itself is refused
+      // and never projected.
+      leaked: "这是绝不能进入证据的章节原文 /home/administrator/secret",
+      providerIdentity: "minimax-cn-openai-vision",
+      evidenceIds: ["mtr_" + "a".repeat(32)],
+      requestBody: "{\"prompt\":\"绝不能进入证据的请求\"}",
+      responseBody: "{\"choices\":[{\"message\":{\"content\":\"绝不能进入证据的响应\"}}]}",
     },
     evidenceCapacity: {
       evidenceCount: 96,
@@ -153,20 +134,28 @@ function valueDomainDiagnostic() {
       violationCode: "V3510B_CHAPTER_IMBALANCE",
     },
     repair: { repairAttemptCount: 6, finalOutcome: "fail_closed" },
+    quality: { status: "unknown", failureCodes: [] },
     providerOutboundHttpAttempts: 8,
-    // FORBIDDEN values: the sanitizer must drop them.
-    leaked: "这是绝不能进入证据的章节原文 /home/administrator/secret",
-    providerIdentity: "minimax-cn-openai-vision",
-    evidenceIds: ["mtr_" + "a".repeat(32)],
-    requestBody: "{\"prompt\":\"绝不能进入证据的请求\"}",
-    responseBody: "{\"choices\":[{\"message\":{\"content\":\"绝不能进入证据的响应\"}}]}",
+      // The REQUIRED provider transport of the CURRENT v2 stage.  The
+      // count is KNOWN and it agrees with the attempts of this stage: a
+      // KNOWN count with a positive attempt count is the only shape the
+      // strict reader admits.
+    providerTransport: {
+      schemaVersion: "navia-private-provider-transport/v1",
+        attemptCountKnown: true,
+        attempts: Array.from(
+          { length: 8 },
+          () => ({ upstreamHttpStatus: 502, errorFamily: "http_error" }),
+        ),
+    },
+    }],
   };
 }
 
-test("B6F runner: the value-domain diagnostic survives the sanitization", () => {
-  const { completed, receipt } = driveRunnerWithDiagnostic(valueDomainDiagnostic());
+test("B6F runner: the value-domain diagnostic survives the sanitization", async () => {
+  const { completed, receipt } = await driveRunnerWithDiagnostic(valueDomainDiagnostic());
   assert.notEqual(completed.status, 0, "the injected failure must exit nonzero");
-  const diagnostic = receipt.chapterDiagnostic;
+  const diagnostic = receipt.chapterDiagnostic.stages[0];
   assert.ok(diagnostic, "the diagnostic must survive the failed finalization");
   assert.equal(diagnostic.stage, "provider_attempt");
   assert.equal(diagnostic.failureCode, "V3510B_PROVIDER_RESPONSE_INVALID");
@@ -191,19 +180,19 @@ test("B6F runner: the value-domain diagnostic survives the sanitization", () => 
   assert.equal(diagnostic.providerOutboundHttpAttempts, 8);
 });
 
-test("B6F runner: an empty evidence-id list class survives the allowlist", () => {
+test("B6F runner: an empty evidence-id list class survives the allowlist", async () => {
   const input = valueDomainDiagnostic();
-  input.candidateShape.brief.valueDomain.evidenceIdsContainer = "empty_list";
-  input.candidateShape.claims.valueDomain.evidenceIdsContainerClasses = ["empty_list", "list"];
-  const { completed, receipt } = driveRunnerWithDiagnostic(input);
+  input.stages[0].candidateShape.brief.valueDomain.evidenceIdsContainer = "empty_list";
+  input.stages[0].candidateShape.claims.valueDomain.evidenceIdsContainerClasses = ["empty_list", "list"];
+  const { completed, receipt } = await driveRunnerWithDiagnostic(input);
   assert.notEqual(completed.status, 0);
-  const shape = receipt.chapterDiagnostic.candidateShape;
+  const shape = receipt.chapterDiagnostic.stages[0].candidateShape;
   assert.equal(shape.brief.valueDomain.evidenceIdsContainer, "empty_list");
   assert.deepEqual(shape.claims.valueDomain.evidenceIdsContainerClasses, ["empty_list", "list"]);
 });
 
-test("B6F runner: the sanitized diagnostic carries NO content, NO ids and NO Provider identity", () => {
-  const { completed, receipt } = driveRunnerWithDiagnostic(valueDomainDiagnostic());
+test("B6F runner: the sanitized diagnostic carries NO content, NO ids and NO Provider identity", async () => {
+  const { completed, receipt } = await driveRunnerWithDiagnostic(valueDomainDiagnostic());
   assert.notEqual(completed.status, 0);
   const serialized = JSON.stringify(receipt);
   for (const forbidden of [

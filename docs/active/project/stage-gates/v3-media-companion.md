@@ -376,6 +376,13 @@ V3-7 完成后：`V3 Bilibili-first media companion passed the frozen subtitle/l
 - 依赖私有对象现在要求精确键集、绝对路径与 child environment 四方一致；prepare、preflight、sequencer、runner 均使用同一 owner，sequencer/runner 比较 Provider metadata 摘要而不只比较文件存在性；无 prepared object 的 preflight 也会对缺失依赖 fail closed。官方 prepare-only 从仓库外 0700 根封存 `501` 文件并通过 prepared-object parity；聚焦 B6J `20/20`、受影响组合 `148/148`、最终完整离线 Stage B `708/708`。
 - 当前状态：`GC-B6J CODEX CORRECTIVE PASS / FRESH SEALED GC-B6B CANDIDATE REQUIRES NEW EXPLICIT AUTHORIZATION`。下一候选必须使用全新 run/authorization/stage/private/evidence roots，只能经 `prepare_candidate.mjs` 启动；禁止重试、reserve、替换或历史产物拼接。机器门非正立即停止并禁止盲评；机器门为正才可进入冻结的独立 host review 与 order-3 双 session sentinel。B7/Stage C 继续 blocked。
 - GC-B6J 提交包与 Codex checkpoint：`evidence/v3_media_companion/v3-completion/gc-b6j-offline-corrective-2026-10-26/`、`evidence/v3_media_companion/v3-completion/gc-b6j-codex-checkpoint-corrective-2026-10-26/`。
+- 用户随后给出新的 run-specific 显式授权，fresh sealed GC-B6B 六源候选只执行一次，且只经 `prepare_candidate.mjs` 进入，使用全新 run/authorization/stage/private/evidence 根。GC-B6J 的依赖同源在真实运行上被证明：snapshot child 内视觉 Provider metadata 成功解析，隔离 Runtime 启动（`runtimeStart 1`，上一轮为 0），授权 Cookie 注入 28 个。机器门仍为负：`0 complete / 0 limited / 1 blocked / 1 failed`，四个来源未尝试。order 1 在权限点击被拒后命中冻结的 5 分钟 Stage A authority 预算（`B6_STAGE_A_AUTHORITY_TIMEOUT`）；order 2 在 grant 之前被依赖同源判定误拒（`B6_DEPENDENCY_INPUT_DRIFTED`），根因是产品依赖管理器在 Runtime 启动期间更新 managed-tools 树，元数据身份变化被读成被替换的依赖。sequencer 既有的 `--mute-audio` 守卫随后停止批次，四个来源因此未尝试；sealed publisher 对不完整尝试集拒绝且未写出任何文件。盲评 projection、review row、分数与 sentinel 均未产生。
+- 当前状态：`GC-B6B FRESH SEALED MACHINE NEGATIVE / AUTHORIZATION CONSUMED / CODEX CHECKPOINT OF THE RUN REQUIRED`。下一动作是本轮运行的 Codex checkpoint：它必须裁定依赖封存如何区分产品自身的 managed-tools 维护与真实替换，以及一个在 Chrome 启动前被拒的来源是否可以停止其余来源。任何新的六源候选仍需新的用户显式授权与全新根。B7/Stage C 继续 blocked。
+- 本轮运行事实、动作账本、隐私与清理扫描、诊断与保留策略：`evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-machine-negative-2026-10-26/`。
+- GC-B6K Codex checkpoint 已关闭该运行暴露的三项 harness Major：managed-tools 身份只封存产品权威 `active.json` 的版本/摘要及对应 content-addressed executable，忽略 Runtime 自有的 `dependency-jobs.json`、`staging/` 与 `verifiedAt`，真实 active executable 替换仍以 `B6_DEPENDENCY_INPUT_DRIFTED` 拒绝；sequencer 只在日志证明 Chrome 已启动时要求 `--mute-audio`，启动前拒绝不会再被误报成静音违规；公开证据 v3 以 `attempted:false` / `not_attempted` 精确表达未尝试行，真实 publisher 可为不完整尝试集生成、重读校验并最终签名 machine-negative 包，且任何虚构执行事实仍被拒绝。
+- GC-B6K 聚焦纠偏 `8/8`、sequencer 进程回归 `79/79`、B6H/B6J 受影响组合 `87/87`、完整 Stage B 离线套件 `718/718`，全部 exit 0；本批 Chrome/Cookie/Runtime/Provider/下载/真实 BVID/盲评/sentinel/授权消费均为 0。合同变更为 none；公开证据版本变化仅属于内部 B6 harness 收据，不是产品公共合同。
+- 当前状态：`GC-B6K CODEX CORRECTIVE PASS / FRESH SEALED GC-B6B REQUIRES NEW EXPLICIT AUTHORIZATION`。已消费授权不恢复；order 1 的 `B6_STAGE_A_AUTHORITY_TIMEOUT` 仍是下一真实候选必须重新观察的产品事实，不被 harness 修复掩盖。下一候选只能使用全新 run/authorization/stage/private/evidence 根并经 `prepare_candidate.mjs` 进入；B6/B7/Stage C 继续 blocked。
+- GC-B6K checkpoint 证据与交接：`evidence/v3_media_companion/v3-completion/gc-b6k-codex-checkpoint-corrective-2026-10-26/`。
 
 ## 29. V3-CLOSEOUT-R 阶段复盘出门门槛
 
@@ -413,3 +420,34 @@ PAYLOAD_MANIFEST.sha256
 - 复盘本身不得发起新的产品实现、真实 Provider/Chrome 运行或合同 refreeze；这些动作必须回到对应技术门槛重新授权。
 
 V3 最终可声明状态固定为：`TECHNICAL PASS / RETROSPECTIVE PENDING`、`CLOSEOUT REOPENED` 或 `V3 CLOSED`。只有技术验收通过、复盘包完整、流程改进已落盘且独立 closeout 复核无 Fatal/Major 时，才允许 `V3 CLOSED`。
+
+## 30. V3 自动连续开发门槛（2026-10-26）
+
+- 当前坐标统一由 `design/v3-execution-control.json` 提供，机器校验命令为
+  `python3 scripts/verify_v3_execution_control.py`。历史追加段落继续保留事实，
+  但不再承担“取最后一段猜当前状态”的职责。
+- 同一 Stage 内多个已冻结、离线、低风险 workpack 可组成一个 Stage batch；
+  每个 workpack 保留定向测试和 receipt，batch 末统一执行相关全量回归与一次
+  Codex checkpoint。该规则减少重复停顿，不减少固定分母或真实验收。
+- 跨 Stage、Fatal/Major、公共合同/安全边界变化、外部/私有动作、可见 Chrome、
+  Provider 调用、人类签署、独立审查、权威/依赖漂移和清理失败仍是硬停止点。
+- Stage C/D/E、V3-6/V3-7 的 workpack 骨架和标准 Stage packet 见
+  `design/v3-continuous-development-and-acceptance-plan.md`。每个 Stage 的 `C0/D0/E0`
+  仍须在前置 Stage PASS 后冻结详细合同、矩阵和提示词，骨架本身不授权实现。
+- 当前状态仍为 `GC-B6J CODEX CORRECTIVE PASS / FRESH SEALED GC-B6B CANDIDATE
+  REQUIRES NEW EXPLICIT AUTHORIZATION`。通用“继续开发”只覆盖离线仓库工作，
+  不授权 Cookie、私有媒体、Provider、网络、可见 Chrome 或六源候选运行。
+
+## 2026-11-04 GC-B6AE D1 门禁增量
+
+上面的日期性状态保留作历史；当前许可只读 `design/v3-execution-control.json`。
+D1 实际合同包 `contracts/gc-b6ae/` 必须具备独立审查、明确版本变更、安全政策、精确
+manifest和文档引用摘要；`verify_gc_b6ae_contracts.py` 非正不得进入实施。
+独立审查通过后仅开放 P1..P5 本地离线批次，不开放 fresh 六源；P1 能力失败立即停。
+完整提示词/工作包在 `design/gc-b6ae-d1-contract-freeze/`。
+
+I1 合并验收由 Codex 执行，真实候选仍需新一次性 child，已消费 child 不复活。
+standing Stage B/C 授权保持原状态，不等于跨过实现/独立评审门。B6/B7 未通过不能进 C。
+后续 Stage C/D/E、人类 H01..H10、V3-6/V3-7 和 V3-CLOSEOUT-R 项目复盘均不因本包省略。
+最终复盘须汇总返工根因、门禁性价比、Agent分工、验证成本和可迁移规则，归档证据与行动项，
+作为 V3 出门必需项，不以当前开发总结替代最终阶段复盘。

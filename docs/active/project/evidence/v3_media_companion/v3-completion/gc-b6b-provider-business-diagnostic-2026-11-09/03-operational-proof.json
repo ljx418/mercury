@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-neutral-diagnostic-operational-proof/v1",
+  "diagnosticId": "provider-business-diagnostic-20261109T085119Z",
+  "candidate": false,
+  "operationInvocations": 1,
+  "httpAttempts": 1,
+  "continuationInvoked": false,
+  "continuationMarkerAbsent": true,
+  "childOriginalExit": 0,
+  "operatorExit": 0,
+  "requestMarkerPresent": true,
+  "ownedStateAbsent": true,
+  "temporaryInputAbsent": true,
+  "connectionClosed": true,
+  "ownedGroupEmptyCheckedByOperator": true,
+  "separatePidNotRetrospectivelyInvented": true,
+  "resultSha256": "0d65e2c2f1deb0a24c02a476f36825d78a08f671ec780c8d076f7cba831c3b99",
+  "privateToolIdentities": {
+    "prepare.mjs": "0b408ba43f786241c22f62d18bcde64e7c256bfbc7bb80b7273dad5ab63cd832",
+    "probe.py": "a7b34403b368e37af357d5c6516f93febae12b733b6c26361af9e7941e2d7f61",
+    "run_once.py": "b666891220f5bd3b928dc4af285539858c6740eda67c3d67fe1662db9c416636"
+  },
+  "readinessReview": "01a1bf83-3432-75f0-86a5-7043f289fac5",
+  "candidate09HttpAttemptsSeparate": 6,
+  "newCandidateAuthorization": false
+}

@@ -89,6 +89,7 @@ export function collectSourceRows({ evidenceRoot, entries = [] } = {}) {
     return {
       order: entry.order,
       bvid: entry.bvid,
+      attempted: entry.attempted !== false,
       disposition: entry.disposition,
       exitCode: entry.exitCode ?? null,
       signal: entry.signal ?? null,
@@ -117,12 +118,13 @@ export function readAttemptedSources({ evidenceRoot, sources = [] } = {}) {
   const root = path.resolve(evidenceRoot);
   return sources.map((source) => {
     const dir = path.join(root, `bvid-${source.order}-${source.bvid}`);
+    const attempted = fs.existsSync(dir);
     const dispositionPath = path.join(dir, "final_disposition.txt");
-    let disposition = "failed";
+    let disposition = attempted ? "failed" : "not_attempted";
     if (fs.existsSync(dispositionPath)) {
       const first = fs.readFileSync(dispositionPath, "utf8").trim().split("\n")[0] ?? "failed";
       disposition = first || "failed";
     }
-    return { order: source.order, bvid: source.bvid, disposition };
+    return { order: source.order, bvid: source.bvid, disposition, attempted };
   });
 }

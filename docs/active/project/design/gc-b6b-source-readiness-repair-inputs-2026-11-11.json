@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-source-readiness-repair-inputs/v1",
+  "status": "proposed_before_state_not_activation",
+  "packet": "docs/active/project/design/gc-b6b-source-readiness-repair-2026-11-11.md",
+  "allFilesExisting": true,
+  "files": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "d4e0d29fdb6571bea9c12907fe8d86b8ae5dc6c3c9c77c2cae3a098ba5c005fc",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "4a7c80cb4d4af7f839bbef0dadecea67ca59b5e4071051cf27a8eae8c87a322c",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "5440495b612e099698f7355dbd337aa3f40958d23d37ea86d922ccd4c64b1489",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "055e3d7bdf4890e37c79b3115e2f85480042bfc6b1ba9ff163f7e5884aa5ad22",
+    "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py": "b86ff79ad96e4ed722f665b3dd008c39e5d4e4d2c193305cfa6a6dc47752b1e0",
+    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "1c4aab25db0bcaaf755363e43596ff22e2da4d9d24b918c4d434df4ae7851388",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "770baeeb84a0cda432c8dd4980f73b73bf993f0ca14c51d3fbec0853bf5088e2"
+  },
+  "productOrTestWritesEnabled": false,
+  "testsEnabled": false,
+  "externalActionsEnabled": false,
+  "historyOrPrivateToolWritesEnabled": false
+}

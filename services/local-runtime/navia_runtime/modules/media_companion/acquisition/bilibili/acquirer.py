@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from collections.abc import Sequence
+from typing import Any
 from datetime import UTC, datetime
 from urllib.parse import urlparse
 
@@ -173,11 +174,18 @@ class BilibiliMediaAcquirer:
             raise MediaAcquisitionError("V3_MEDIA_SUBTITLE_UNAVAILABLE", "Subtitle body was unavailable.", status=502)
         return self._resolver.resolve(candidate, response.content, duration_seconds=identity.duration_seconds)
 
-    def acquire_audio(self, task_id: str, identity: MediaIdentity, credentials: Sequence[dict[str, object]]) -> AcquiredMedia:
+    def acquire_audio(self, task_id: str, identity: MediaIdentity, access: Any) -> AcquiredMedia:
+        """The PRIMARY audio acquisition.
+
+        The access is an authority CONTEXT or a RESOLVER: the downloader
+        resolves the credential material itself, releases it and hands the
+        verified full video off before the local inference.
+        """
+
         self._validate_identity(identity)
         if self._downloader is None:
             raise MediaAcquisitionError("V3_MEDIA_RUNTIME_OFFLINE", "Media downloader is unavailable.", status=503)
-        return self._downloader.acquire_audio(task_id, identity, credentials)
+        return self._downloader.acquire_audio(task_id, identity, access)
 
     @staticmethod
     def _allowed_subtitle_url(value: str) -> bool:

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "navia-t107-v6-full-runtime-data/v1",
+  "root": "/home/administrator/navia-private/b6-t107-v6-full-runtime-20261115T062436Z",
+  "sourceFiles": 26,
+  "typedLeaves": 2141,
+  "links": 2,
+  "entries": 2291,
+  "overlays": 2,
+  "qualifiedTools": 7,
+  "exactNodes": null,
+  "completeRuntimeDirectory": true,
+  "argv": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/",
+    "-q",
+    "-r",
+    "s",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "files": [
+    {
+      "file": "selected-source-inventory.json",
+      "sha256": "85bb58e59e72dbccc9de07ccfd2bd270b35542f97883c2e307ad4b416ccc8dc7",
+      "bytes": 498545,
+      "mode": 384
+    },
+    {
+      "file": "source-entry-set.json",
+      "sha256": "43b094b6cb24ffb90b3a3df8050fc9200a1ea0dd4471744a74d4951e561d27b5",
+      "bytes": 339222,
+      "mode": 384
+    },
+    {
+      "file": "authority-before-baseline.json",
+      "sha256": "4adfca2a3cfe65edaad47ed78d5240e7b078107466cb371c7065905385a71738",
+      "bytes": 1288,
+      "mode": 384
+    },
+    {
+      "file": "inputs-t107-v6-full-runtime-01.json",
+      "sha256": "2d529346717e557698ad6c37e14b89a16896dec65fbcd3cd750be58da972b31a",
+      "bytes": 22668,
+      "mode": 384
+    }
+  ],
+  "claimCreated": false,
+  "targetStarted": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "actualDataExit": 0,
+  "sourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/261-child-status-corrected-held.json",
+  "positivePredecessor": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/265-v6-contract-actual-pass.json",
+  "candidate": false
+}

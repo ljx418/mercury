@@ -56,8 +56,14 @@ import {
 } from "./lib/action_ledger.mjs";
 import { evaluateAggregate, REQUIRED_SOURCE_EVIDENCE, UPLOAD_COUNTER_KEYS } from "./lib/aggregate.mjs";
 import { buildCandidateAuthority, candidateAuthorityDefects } from "./lib/b6_authority.mjs";
+import { buildCandidateAuthorityV2, candidateAuthorityV2Defects } from "./lib/b6_authority_v2.mjs";
+import { REVIEW_PROTOCOL_FROZEN } from "./lib/review_protocol.mjs";
+import { reviewProtocolForFamily, buildValidatedReviewPrecommitV2 } from "./lib/review_protocol_v2.mjs";
+import { DISPLAY_SCHEMA_VERSIONS } from "./lib/display_v2.mjs";
 import { verifyExecutionSnapshot } from "./lib/execution_closure.mjs";
+import { probeSnapshotContract } from "./lib/contract_probe.mjs";
 import {
+  CANDIDATE_ENV,
   CANDIDATE_STOP_CODE,
   buildCandidateLock,
   resolveCandidateRoots,
@@ -67,6 +73,7 @@ import {
   CANDIDATE_DEPENDENCY_FILE_ENV,
   verifyCandidateDependencies,
 } from "./lib/candidate_dependencies.mjs";
+import { chromeLaunchAudit } from "./lib/chrome_launch_audit.mjs";
 import {
   REVIEW_SENTINEL_REGISTRY_ORDER,
   buildValidatedReviewPrecommit,
@@ -77,6 +84,12 @@ import {
 import { collectRetainedLogEntries } from "./lib/retained_logs.mjs";
 import { createOwnedProcessTracker } from "./lib/process_ownership.mjs";
 import { collectSourceRows } from "./lib/source_rows.mjs";
+import {
+  BROWSER_SCRATCH_CHILD_ENV,
+  BROWSER_SCRATCH_ENV,
+  browserScratchChildId,
+} from "./lib/browser_scratch.mjs";
+import { verifyBrowserTransportAuthority } from "./lib/browser_launch.mjs";
 
 const CHILD_TERM_TIMEOUT_MS = 8_000;
 const CHILD_KILL_TIMEOUT_MS = 3_000;
@@ -99,6 +112,26 @@ const runId = argv["run-id"] || `stage-b-b5-3-${new Date().toISOString().replace
 const evidenceRoot = path.resolve(argv["evidence-root"] ||
   path.join(repoRoot, "docs/active/project/evidence/v3_media_companion/v3-5.10-experience-repair/stage-b-b5-3-evidence/runs", runId));
 fs.mkdirSync(evidenceRoot, { recursive: true, mode: 0o700 });
+
+// GC-B6AE-C (H01): the acceptance mode is SEALED in the candidate lock and
+// it is dispatched EXPLICITLY to every runner.  An ambient environment
+// switch can never select the family: the lock is the authority.
+const candidateLockPath = path.join(evidenceRoot, "00-candidate-lock.json");
+let sealedDisplayMode = null;
+let preparedCandidateLock = null;
+try {
+  const lock = JSON.parse(fs.readFileSync(candidateLockPath, "utf8"));
+  if (lock && typeof lock.displayMode === "string" && lock.displayMode) {
+    sealedDisplayMode = lock.displayMode;
+    preparedCandidateLock = lock;
+  }
+} catch {
+  sealedDisplayMode = null;
+}
+const DISPLAY_MODES = new Set(["v1", "v2"]);
+if (sealedDisplayMode !== null && !DISPLAY_MODES.has(sealedDisplayMode)) {
+  throw new Error(`The candidate lock carries the unknown display mode ${sealedDisplayMode}.`);
+}
 
 // The frozen six identities come from the ACTIVE registry (v2), and its
 // digest is verified before anything runs. The canonical file is read in
@@ -147,6 +180,23 @@ function runBvidAsync({ order, bvid, grant }) {
     if (!grant) {
       throw new Error(`No child grant was issued for ${order}/${bvid}.`);
     }
+    // GC-B6L-R2: the OFFICIAL browser scratch BATCH binding. The sequencer
+    // knows the BATCH root and it injects ONLY the matching CHILD id into
+    // this source process: a source runner never learns the path of another
+    // source's private browser state.
+    const childEnvironment = { ...process.env, NAVIA_CHROME_MUTE_AUDIO: "1" };
+    const batchRoot = process.env[BROWSER_SCRATCH_ENV] ?? null;
+    if (batchRoot) {
+      const childId = browserScratchChildId({
+        kind: "source",
+        order,
+        bvid,
+      });
+      if (!childId) {
+        throw new Error(`The browser scratch child id could not be derived for ${order}/${bvid}.`);
+      }
+      childEnvironment[BROWSER_SCRATCH_CHILD_ENV] = childId;
+    }
     const child = spawn("node", [runnerPath,
       `--order=${order}`,
       `--bvid=${bvid}`,
@@ -154,10 +204,11 @@ function runBvidAsync({ order, bvid, grant }) {
       `--evidence-root=${evidenceRoot}`,
       `--grant-id=${grant.grantId}`,
       `--authorization-digest=${grant.authorizationDigest}`,
+      ...(sealedDisplayMode ? [`--display-mode=${sealedDisplayMode}`] : []),
     ], {
       cwd: repoRoot,
       stdio: "inherit",
-      env: { ...process.env, NAVIA_CHROME_MUTE_AUDIO: "1" },
+      env: childEnvironment,
       // Keep the child in the parent's process group so the kernel's signal
       // delivery is direct and child.on("exit") fires predictably.
     });
@@ -366,6 +417,42 @@ function auditOwnedProcesses(label) {
     process.exit(1);
   }
 
+  // ---- GC-B6O: the SNAPSHOT-NATIVE CONTRACT PROBE, BEFORE the authorization
+  //
+  // The frozen V2.1 contract is a RUNTIME-LOADED data dependency: the
+  // closure declares it and the snapshot carries its bytes, but only a real
+  // child can prove that the validator loads THOSE bytes from the snapshot
+  // execution root. The probe runs HERE, before the authorization is
+  // consumed, and a refusal is a stable closure code.
+  let contractProbe = null;
+  if (closureManifestPath && snapshotRoot) {
+    let probeManifest = null;
+    try {
+      probeManifest = JSON.parse(fs.readFileSync(closureManifestPath, "utf8"));
+    } catch { /* the probe refuses an absent manifest */ }
+    // GC-B6O: the BOUNDED authority. The trusted private root is EXPLICIT:
+    // the preparation binds it into the child environment. An absent binding
+    // fails closed: the probe is refused before any child is started.
+    const privateRoot = process.env[CANDIDATE_ENV.PRIVATE_ROOT] || null;
+    contractProbe = probeSnapshotContract({
+      snapshotRoot,
+      manifest: probeManifest,
+      repositoryRoot: candidateRoots.repoRoot ?? stateRoot,
+      privateRoot,
+    });
+    aggregate.contractProbe = contractProbe.ok
+      ? { ok: true, code: null }
+      : { ok: false, code: contractProbe.code };
+    if (!contractProbe.ok) {
+      aggregate.stopped = true;
+      aggregate.stopReason = `execution_contract_probe_invalid_before_authorization: ${contractProbe.code}`;
+      aggregate.finishedAtUtc = new Date().toISOString();
+      fs.writeFileSync(aggregatePath, JSON.stringify(aggregate, null, 2), { mode: 0o600 });
+      console.error(`The sealed snapshot can not load its frozen runtime contract: ${contractProbe.code}.`);
+      process.exit(1);
+    }
+  }
+
   // ---- GC-B6J: the DEPENDENCY PARITY, BEFORE the authorization ------------
   //
   // The child environment must resolve the SAME product dependencies that the
@@ -400,6 +487,22 @@ function auditOwnedProcesses(label) {
     process.exit(1);
   }
 
+  // GC-B6V: the sequencer rewrites the candidate lock after preparation, so
+  // it must carry the SAME sealed browser authority instead of erasing it.
+  // Verify the child environment before authorization consumption; the
+  // privacy-safe projection is produced by buildCandidateLock().
+  const browserAuthorityVerdict = snapshotRequiredHere
+    ? verifyBrowserTransportAuthority({ environment: process.env, platform: process.platform })
+    : { ok: true, codes: [], authority: null };
+  if (!browserAuthorityVerdict.ok) {
+    aggregate.stopped = true;
+    aggregate.stopReason = `browser_transport_authority_invalid_before_authorization: ${browserAuthorityVerdict.codes.join(",")}`;
+    aggregate.finishedAtUtc = new Date().toISOString();
+    fs.writeFileSync(aggregatePath, JSON.stringify(aggregate, null, 2), { mode: 0o600 });
+    console.error(`The candidate browser authority is invalid: ${browserAuthorityVerdict.codes.join(",")}.`);
+    process.exit(1);
+  }
+
   // ---- GC-B6H-R: the CANONICAL REVIEW PRECOMMIT, BEFORE the external action
   //
   // The precommit is built from the REPOSITORY-TRACKED canonical bytes and
@@ -413,8 +516,11 @@ function auditOwnedProcesses(label) {
     total: registryOrder.length,
     firstPassPosition,
   });
-  const precommitVerdict = buildValidatedReviewPrecommit({
+  const precommitBuilder = sealedDisplayMode === "v2"
+    ? buildValidatedReviewPrecommitV2 : buildValidatedReviewPrecommit;
+  const precommitVerdict = precommitBuilder({
     repoRoot,
+    contractRoot: path.join(repoRoot, "docs/active/project/contracts/gc-b6ae/acceptance"),
     runId,
     registryOrder,
     reviewOrder,
@@ -448,7 +554,7 @@ function auditOwnedProcesses(label) {
   try {
     closureManifest = JSON.parse(fs.readFileSync(closureManifestPath, "utf8"));
   } catch { /* the lock carries the absent manifest */ }
-  const candidateLock = buildCandidateLock({
+  const candidateLock = preparedCandidateLock ?? buildCandidateLock({
     runId,
     registrySha256,
     registryOrder: FROZEN_SIX.map((entry) => ({ order: String(entry.order), bvid: entry.bvid })),
@@ -459,12 +565,20 @@ function auditOwnedProcesses(label) {
     registryPath: closureManifest?.contractFiles?.find((entry) => entry.key === "registry")?.relative
       ?? path.relative(stateRoot, ACTIVE_REGISTRY_PATH),
     dependencies: dependencyVerdict.expected,
+    // GC-B6O: the facts of the snapshot-native contract probe.
+    contractProbe,
+    browserAuthority: browserAuthorityVerdict.authority,
+    displayMode: sealedDisplayMode,
   });
-  fs.writeFileSync(
-    path.join(evidenceRoot, "00-candidate-lock.json"),
-    `${JSON.stringify(candidateLock, null, 2)}\n`,
-    { mode: 0o600 },
-  );
+  // Preparation owns an explicit family's sealed lock. Do not reconstruct
+  // it here and lose its mode, creation identity or prepared contract facts.
+  if (preparedCandidateLock === null) {
+    fs.writeFileSync(
+      path.join(evidenceRoot, "00-candidate-lock.json"),
+      `${JSON.stringify(candidateLock, null, 2)}\n`,
+      { mode: 0o600 },
+    );
+  }
 
   const authorizationId = process.env.NAVIA_B5_AUTHORIZATION_ID || null;
   const authorization = consumeAuthorization({
@@ -549,13 +663,15 @@ function auditOwnedProcesses(label) {
       break;
     }
 
-    // chrome_launch.log must assert --mute-audio if present.
+    // A runner always writes chrome_launch.log, including failures before a
+    // launch. The mute invariant applies only to an observed launch.
     const chromeLog = path.join(bvidDir, "chrome_launch.log");
     if (fs.existsSync(chromeLog)) {
       const chromeLogText = fs.readFileSync(chromeLog, "utf8");
-      if (!chromeLogText.includes("--mute-audio present: true")) {
+      const chromeAudit = chromeLaunchAudit(chromeLogText);
+      if (!chromeAudit.ok) {
         sequencerStopped = true;
-        sequencerStopReason = `BVID ${order}/${bvid}: chrome_launch.log present but --mute-audio not asserted`;
+        sequencerStopReason = `BVID ${order}/${bvid}: ${chromeAudit.code}`;
         break;
       }
     }
@@ -769,7 +885,7 @@ function auditOwnedProcesses(label) {
   // candidate authority must be exact. A defect never leaves a zero exit
   // behind.
   const b6CaptureRequested = Boolean(process.env.NAVIA_B6_PRIVATE_ROOT);
-  if (b6CaptureRequested && authorityDefects.length > 0) {
+  if (b6CaptureRequested && sealedDisplayMode !== "v2" && authorityDefects.length > 0) {
     sequencerStopped = true;
     sequencerStopReason = sequencerStopReason
       || `the candidate authority is not exact: ${authorityDefects.join("; ")}`;
@@ -777,6 +893,111 @@ function auditOwnedProcesses(label) {
   }
   aggregate.stopped = sequencerStopped;
   aggregate.finishedAtUtc = new Date().toISOString();
+
+  // -----------------------------------------------------------------------
+  // GC-B6AE-C (H01/H02): the DISPLAY rows and the v2 candidate authority.
+  //
+  // The display facts are read from the runner's PUBLIC marker: the
+  // counts, the digests, the closure and the state.  Nothing is invented
+  // and the NOT ATTEMPTED rows carry a proved zero.
+  // -----------------------------------------------------------------------
+  const displayRows = sourceRows.map((row) => {
+    const display = row.receipt?.reviewDisplay ?? null;
+    const receipt = row.receipt ?? {};
+    const attempted = row.attempted !== false;
+    const captured = Boolean(display) && display.status === "captured";
+    const displayState = !attempted
+      ? "not_attempted"
+      : !display
+        ? "unavailable"
+        : captured
+          ? "captured"
+          : (display.failureCode === "DISPLAY_CLEANUP_FAILED" ? "failed" : "failed");
+    return {
+      order: String(row.order),
+      bvid: String(row.bvid),
+      attempted,
+      disposition: attempted ? String(row.disposition ?? "failed") : "not_attempted",
+      displayState,
+      failureCode: captured
+        ? null
+        : (display?.failureCode ?? receipt.failureCode ?? null),
+      cleanupState: !attempted
+        ? "not_started"
+        : captured
+          ? "complete"
+          : (display?.cleanupState ?? "unknown"),
+      counts: captured ? (display.counts ?? null) : null,
+      digests: captured ? (display.digests ?? null) : null,
+      closure: captured ? (display.closure ?? null) : null,
+      displayActions: attempted && receipt.reviewDisplayAccountingKnown !== true
+        ? null : display?.displayActions ?? { displayOperation: 0, decodeAttempt: 0, pngPublished: 0 }
+    };
+  });
+  aggregate.displayRows = displayRows;
+  const displayCaptured = displayRows.filter((row) => row.displayState === "captured").length;
+  const displayAccountingKnown = displayRows.every((row) => !row.attempted || row.displayActions !== null);
+  const v2Sources = sourceRows.map((row, index) => {
+    const receipt = row.receipt ?? {};
+    const display = row.receipt?.reviewDisplay ?? null;
+    return {
+      order: String(row.order),
+      bvid: String(row.bvid),
+      taskId: receipt.taskId ?? null,
+      taskRevision: receipt.taskRevision ?? null,
+      sourceIdentity: receipt.sourceIdentity ?? null,
+      dependencyGeneration: receipt.dependencyGeneration ?? null,
+      semanticGenerationId: receipt.semanticGenerationId ?? null,
+      displayGenerationId: display?.displayGenerationId ?? null,
+      captureReceipt: display?.captureReceipt ?? null
+    };
+  });
+  // The v2 protocol is the SEALED v2 rubric and prompt of the frozen
+  // acceptance package: the v1 digests are never relabelled as v2.
+  const v2Protocol = reviewProtocolForFamily({
+    family: "v2",
+    contractRoot: path.join(repoRoot, "docs/active/project/contracts/gc-b6ae/acceptance")
+  });
+  let v2Authority = null;
+  let v2AuthorityBuildDefects = [];
+  if (v2Protocol.ok) {
+    try {
+      v2Authority = buildCandidateAuthorityV2({
+      runId,
+      registrySha256,
+      protocol: v2Protocol.protocol,
+      sources: v2Sources,
+      // The UNCHANGED machine gate is a precondition of the v2 authority.
+      machineGatePositive: verdict.positive === true
+        && (sealedDisplayMode !== "v2" || (displayCaptured === FROZEN_SIX.length && displayAccountingKnown)),
+      captureStatus: displayCaptured === FROZEN_SIX.length ? "captured" : "failed"
+      });
+    } catch (error) {
+      if (error?.code !== "B6_AUTHORITY_INVALID") throw error;
+      // This owner constructs positive authorities only. An expected refusal
+      // must retain negative evidence and still reach process closeout.
+      v2AuthorityBuildDefects = ["B6_AUTHORITY_INVALID"];
+    }
+  }
+  aggregate.candidateAuthorityV2 = v2Authority;
+  aggregate.candidateAuthorityV2Defects = v2Authority
+    ? candidateAuthorityV2Defects(v2Authority, { registrySha256 })
+    : (v2AuthorityBuildDefects.length ? v2AuthorityBuildDefects : ["the v2 candidate authority was not created"]);
+  aggregate.displayCapturedSources = displayCaptured;
+  if (sealedDisplayMode === "v2" && (displayCaptured !== FROZEN_SIX.length || !displayAccountingKnown || aggregate.candidateAuthorityV2Defects.length > 0)) {
+    // The v2 family is only positive when EVERY display capture closed.
+    sequencerStopped = true;
+    sequencerStopReason = sequencerStopReason
+      || `the v2 display family captured ${displayCaptured} of ${FROZEN_SIX.length} sources`;
+    aggregate.stopReason = sequencerStopReason;
+    aggregate.stopped = true;
+    verdict.positive = false;
+    aggregate.verdict.positive = false;
+    aggregate.verdict.failures.push({
+      code: "AGG_AUDIT_FAILED",
+      detail: "The v2 capture, source authority or action accounting is incomplete.",
+    });
+  }
 
   // GC-B6H-R: the SEALED SNAPSHOT is verified at the CLOSEOUT: a byte that
   // changed during the whole batch is a defect of the candidate.
@@ -842,7 +1063,7 @@ function auditOwnedProcesses(label) {
   // aggregate verdict. A `limited` or `failed` source, two blocked sources or
   // a missing receipt may never leave a zero exit behind.
   if (sequencerHardFailure || leakSightings.length > 0 || finalAudit.count > 0 || !verdict.positive
-    || (b6CaptureRequested && authorityDefects.length > 0)) {
+    || (b6CaptureRequested && sealedDisplayMode !== "v2" && authorityDefects.length > 0)) {
     process.exitCode = 1;
   }
 })();

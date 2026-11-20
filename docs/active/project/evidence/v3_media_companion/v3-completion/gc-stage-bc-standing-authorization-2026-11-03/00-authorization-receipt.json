@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "navia-v3-stage-bc-standing-authorization-public/v1",
+  "standingAuthorizationId": "authorization-v3-stagebc-20261103T023921Z",
+  "authorizedAtUtc": "2026-11-03T02:39:21Z",
+  "status": "active_until_stage_c_complete_or_user_revocation",
+  "coordinate": "V3/Stage-B-through-Stage-C",
+  "scope": {
+    "freshSealedCandidatesAsRequiredByFrozenGates": true,
+    "primarySourcesPerCandidate": 6,
+    "sourceAttemptsPerPrimary": 1,
+    "ownedMutedChrome": true,
+    "isolatedRuntime": true,
+    "download": true,
+    "senseVoice": true,
+    "keyframes": true,
+    "localOcr": true,
+    "visualProvider": true,
+    "comprehensionProvider": true,
+    "conditionalIndependentHostReview": true,
+    "conditionalB7Review": true,
+    "stageCDevelopmentAndValidation": true,
+    "cleanupRequired": true
+  },
+  "perCandidateProhibited": {
+    "candidateRetries": 0,
+    "reserveSources": 0,
+    "substitutions": 0,
+    "historyReuse": 0,
+    "denominatorExpansion": 0
+  },
+  "branchPolicy": {
+    "machineNegative": "stop_before_review_and_return_to_codex",
+    "machinePositive": "stop_at_independent_host_review_gate",
+    "semanticPositive": "permit_independent_b7_review",
+    "stageBPositive": "permit_stage_c_development_and_validation"
+  },
+  "revocationPolicy": "user_explicit_cancellation_or_stage_c_completion",
+  "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+  "cookieInput": {
+    "explicitUserFile": true,
+    "pathReferenceSha256": "cefd70cbe7e00765dacd78e02d401b1947a8585ee58b51a5345d84ca4e8798ab",
+    "contentReadWhileRecording": false
+  },
+  "privateReceipt": {
+    "sha256": "877a7a4bdce2a89d0552f8ed31c0c17a137b560a4c39c07618726346d4644b06",
+    "mode": "0600",
+    "outsideRepository": true
+  },
+  "activeChild": {
+    "authorizationId": "authorization-stageb-20261103T190349Z-06",
+    "plannedRunId": "gc-b6b-20261103T190349Z",
+    "consumed": true,
+    "result": "machine_negative_offline_diagnosis"
+  }
+}

@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { BILIBILI_COOKIE_NAME_SET_SHA256 } from "../../bilibili/bilibiliCookiePolicy";
+import {
+  BILIBILI_COOKIE_NAME_SET_SHA256,
+  BILIBILI_SESSION_POLICY_DEFINITION
+} from "../../bilibili/bilibiliCookiePolicy";
 import type { PortalCredentialChannelRecord, PortalCredentialLease } from "../contracts";
 import { BilibiliCredentialEnvelopeBroker, type BrowserCredentialCookie } from "../bilibili/BilibiliCredentialEnvelopeBroker";
 import { isCredentialTransportPath } from "../isCredentialTransportPath";
@@ -11,7 +14,9 @@ const channel: PortalCredentialChannelRecord = {
   taskId: `media_task_${"2".repeat(32)}`,
   adapterId: "bilibili",
   policyId: "bilibili-media-consent/v1",
-  policyRevision: 1,
+  // The CURRENT policy definition: the positive fixture is not a frozen
+  // revision-1 grant.
+  policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision,
   browserSessionBindingSha256: "3".repeat(64),
   extensionOriginSha256: "4".repeat(64),
   credentialNameSetSha256: BILIBILI_COOKIE_NAME_SET_SHA256,
@@ -46,7 +51,7 @@ const policy = {
   schemaVersion: "media-consent-policy/v1" as const,
   policyId: "bilibili-media-consent/v1",
   adapterId: "bilibili",
-  policyRevision: 1,
+  policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision,
   status: "granted" as const,
   scopeGrants: [
     "bilibili_session_access",

@@ -98,6 +98,7 @@ export const B6_AGGREGATE_FAILURE = Object.freeze({
   AXIS_RANGE: "B6_AXIS_RANGE",
   AXIS_BELOW_MINIMUM: "B6_AXIS_BELOW_MINIMUM",
   CRITICAL_ERROR: "B6_CRITICAL_ERROR",
+  CRITICAL_ERROR_INVALID: "B6_CRITICAL_ERROR_INVALID",
   BINDING: "B6_ROW_BINDING_MISMATCH",
   HASH_MISSING: "B6_HASH_MISSING",
   SENTINEL_MISSING: "B6_SENTINEL_MISSING",
@@ -114,13 +115,34 @@ export const B6_AGGREGATE_FAILURE = Object.freeze({
   MACHINE_GATE: "B6_MACHINE_GATE_NOT_POSITIVE",
 });
 
+/**
+ * Failures that are valid semantic review outcomes rather than defects in
+ * the review evidence. These codes make the B-6 verdict negative, but the
+ * evidence remains publishable as an honest semantic NO-GO.
+ */
+export const B6_SEMANTIC_NO_GO_FAILURES = Object.freeze([
+  B6_AGGREGATE_FAILURE.AXIS_BELOW_MINIMUM,
+  B6_AGGREGATE_FAILURE.CRITICAL_ERROR,
+  B6_AGGREGATE_FAILURE.SENTINEL_REVERSED,
+  B6_AGGREGATE_FAILURE.SENTINEL_SCORE_DRIFT,
+]);
+
+const B6_SEMANTIC_NO_GO_FAILURE_SET = new Set(B6_SEMANTIC_NO_GO_FAILURES);
+
+/** True only when every aggregate failure is a valid semantic outcome. */
+export function isPublishableSemanticNoGo(failures) {
+  return Array.isArray(failures)
+    && failures.length > 0
+    && failures.every((failure) => B6_SEMANTIC_NO_GO_FAILURE_SET.has(failure?.code));
+}
+
 const SHA256_HEX = /^[0-9a-f]{64}$/;
 
-function isPlainObject(value) {
+export function isPlainObject(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
-function hasExactKeys(value, keys) {
+export function hasExactKeys(value, keys) {
   if (!isPlainObject(value)) return false;
   const actual = Object.keys(value).sort();
   const expected = [...keys].sort();
@@ -141,7 +163,7 @@ export function findProviderIdentityKeys(value, path = "$", depth = 0, found = [
   return found;
 }
 
-function checkAxes(axes, label, failures) {
+export function checkAxes(axes, label, failures) {
   const fail = (code, detail) => failures.push({ code, detail });
   if (!isPlainObject(axes)) {
     fail(B6_AGGREGATE_FAILURE.AXIS_MISSING, `${label} has no axes`);
@@ -169,21 +191,22 @@ function checkAxes(axes, label, failures) {
   }
 }
 
-function checkCriticalErrors(errors, label, failures) {
+export function checkCriticalErrors(errors, label, failures) {
   const fail = (code, detail) => failures.push({ code, detail });
   if (!Array.isArray(errors)) {
-    fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR, `${label} has no critical error list`);
+    fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR_INVALID, `${label} has no critical error list`);
     return;
   }
   for (const code of errors) {
-    fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR, `${label} reports ${String(code)}`);
-    if (!B6_CRITICAL_ERRORS.includes(String(code))) {
-      fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR, `${label} reports the unknown critical error ${String(code)}`);
+    if (B6_CRITICAL_ERRORS.includes(String(code))) {
+      fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR, `${label} reports ${String(code)}`);
+    } else {
+      fail(B6_AGGREGATE_FAILURE.CRITICAL_ERROR_INVALID, `${label} reports the unknown critical error ${String(code)}`);
     }
   }
 }
 
-function checkMaterialClaims(claims, label, failures) {
+export function checkMaterialClaims(claims, label, failures) {
   const fail = (code, detail) => failures.push({ code, detail });
   if (!Array.isArray(claims) || claims.length === 0) {
     fail(B6_AGGREGATE_FAILURE.SENTINEL_CLAIM_SET, `${label} has no material claim verdict`);

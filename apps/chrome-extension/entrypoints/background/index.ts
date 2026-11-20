@@ -34,7 +34,10 @@ import {
   bootstrapLocalRuntimeSession,
   cancelLocalMediaImport,
   cancelMediaAcquisition,
-  getMediaAcquisition
+  cancelMediaTranscriptProjection,
+  getMediaAcquisition,
+  getMediaSourceAuthority,
+  getMediaTranscriptProjection
 } from "../../src/runtimeClient";
 import type { RelayTransportPort } from "../../src/modules/media_companion/capture/MediaCaptureController";
 import { resolveMediaPortalAdapter } from "../../src/modules/media_companion/MediaPortalRegistry";
@@ -43,6 +46,13 @@ import {
   LocalImportNavigationGuard,
   parseLocalImportNavigationMessage
 } from "../../src/modules/media_companion/LocalImportNavigationGuard";
+import {
+  MEDIA_PROCESSING_OWNER_MESSAGE_TYPE,
+  PortalProcessingOwnerGuard,
+  dispatchMediaProcessingOwnerMessage,
+  isProcessingOwnerTerminalEvidence,
+  revokeMediaProcessingOwners
+} from "../../src/modules/media_companion/PortalProcessingOwnerGuard";
 
 const RUNTIME_URL = "http://127.0.0.1:17861";
 const CONTENT_SCRIPT_FILE = "content-scripts/content.js";
@@ -287,6 +297,79 @@ const localImportNavigationGuard = new LocalImportNavigationGuard(async (importI
   }
 });
 
+// F4: the lifetime owner of a NEWLY created acquisition task.  It binds the
+// task to its ORIGINAL tab, verifies the ACTUAL Runtime acquisition source
+// and current task, and cancels the local work when that tab closes or
+// navigates to another part.
+const mediaProcessingTabEpochs = new Map<number, number>();
+function mediaProcessingTabEpoch(tabId: number): number {
+  const epoch = mediaProcessingTabEpochs.get(tabId) ?? 0;
+  mediaProcessingTabEpochs.set(tabId, epoch);
+  return epoch;
+}
+function bumpMediaProcessingTabEpoch(tabId: number): void {
+  mediaProcessingTabEpochs.set(tabId, (mediaProcessingTabEpochs.get(tabId) ?? 0) + 1);
+}
+// The OBSERVABLE outcome of the revocations of the registered local
+// processing owners.  A cancellation that FAILED keeps its binding and is
+// counted here.
+const mediaProcessingCancellationFailures: Array<{ taskId: string; reason: string }> = [];
+const mediaProcessingOwnerGuard = new PortalProcessingOwnerGuard({
+  resolveTab: async (tabId) => {
+    try {
+      return await chrome.tabs.get(tabId);
+    } catch {
+      return null;
+    }
+  },
+  verifyRuntimeTask: async (taskId, sourceIdentity) => {
+    try {
+      await bootstrapLocalRuntimeSession();
+      const response = await getMediaSourceAuthority(sourceIdentity);
+      return response.authority?.taskId === taskId;
+    } catch {
+      return false;
+    }
+  },
+  cancelTask: async (taskId) => {
+    await bootstrapLocalRuntimeSession();
+    // The authenticated TASK-PROJECTION cancellation owner: it cancels the
+    // transcript, the materializer or the acquisition of THIS task, as the
+    // Runtime's own owner decides.
+    await cancelMediaTranscriptProjection(taskId);
+  },
+  verifyTerminalEvidence: async (taskId) => {
+    // Only the AUTHORITATIVE terminal evidence of the task unregisters its
+    // lifetime binding.  The end of an acquisition is not the end of the
+    // local processing and not a cleanup receipt, and the TRANSCRIPT
+    // terminal label alone is not the evidence of the processing cleanup.
+    try {
+      await bootstrapLocalRuntimeSession();
+      const projection = await getMediaTranscriptProjection(taskId);
+      let authorityTaskId: string | null = null;
+      let authorityState: string | null = null;
+      const acquisition = await getMediaAcquisition(taskId);
+      const sourceIdentity = acquisition?.task?.sourceIdentity;
+      if (typeof sourceIdentity === "string" && sourceIdentity) {
+        const authority = await getMediaSourceAuthority(sourceIdentity);
+        authorityTaskId = authority?.authority?.taskId ?? null;
+        authorityState = authority?.authority?.state ?? null;
+      }
+      return isProcessingOwnerTerminalEvidence({
+        taskId,
+        transcriptTerminal: projection.terminal === true,
+        transcriptState: projection.state,
+        cleanupStatus: projection.cleanupStatus,
+        authorityTaskId,
+        authorityState
+      });
+    } catch {
+      return false;
+    }
+  },
+  tabEventEpoch: mediaProcessingTabEpoch
+});
+
 declare global {
   var __naviaRelayRestartMarker: unknown;
   var __naviaRelayRestartDispatch: string | undefined;
@@ -336,6 +419,7 @@ export default defineBackground(() => {
         credentialRevocationAttemptCount: revocation.attemptCount,
         credentialRevocationSucceededCount: revocation.succeededCount,
         credentialRevocationFailedCount: revocation.failedCount,
+        processingOwnerCancellationFailureCount: mediaProcessingCancellationFailures.length,
         runtimeMessageReceivedCount: e2eRuntimeMessageReceivedCount,
         credentialLastFailure: e2eMediaCredentialLastFailure
       };
@@ -352,7 +436,7 @@ export default defineBackground(() => {
 
   chrome.permissions.onRemoved.addListener((permissions) => {
     if (bilibiliCredentialEnvelopeBroker.isRelevantPermissionRemoval(permissions)) {
-      void bilibiliCredentialEnvelopeBroker.revokeAll();
+      void revokeMediaCredentialsAndRegisteredTasks();
     }
   });
 
@@ -392,6 +476,23 @@ export default defineBackground(() => {
       }).catch(() => sendResponse({ ok: false }));
       return true;
     }
+    if (message?.type === MEDIA_PROCESSING_OWNER_MESSAGE_TYPE) {
+      // The ACTUAL Background decision of the lifetime message: the exact
+      // frozen shape, THIS extension as the sender and the ONE owner of the
+      // processing lifetime.
+      const dispatch = dispatchMediaProcessingOwnerMessage(
+        message,
+        sender,
+        { id: chrome.runtime.id, baseUrl: chrome.runtime.getURL("") },
+        mediaProcessingOwnerGuard
+      );
+      if (dispatch.kind === "refused") {
+        sendResponse({ ok: false });
+        return false;
+      }
+      void dispatch.promise.then((ok) => sendResponse({ ok }));
+      return true;
+    }
     if (message?.type === MEDIA_CAPTURE_MESSAGE_TYPE) {
       void mediaCaptureMessageRouter.handle(message, {
         id: sender.id,
@@ -417,7 +518,7 @@ export default defineBackground(() => {
         hasTab: sender.tab !== undefined
       }).then(async (response) => {
         if (message.command === "revoke_policy" && response.ok) {
-          await bilibiliCredentialEnvelopeBroker.revokeAll();
+          await revokeMediaCredentialsAndRegisteredTasks();
         }
         sendResponse(response);
       });
@@ -531,6 +632,10 @@ export default defineBackground(() => {
 
   chrome.tabs.onRemoved.addListener((tabId) => {
     localImportNavigationGuard.onTabRemoved(tabId);
+    // The tab event epoch advances on the removal too: a registration that
+    // spans the removal can never bind a closed tab.
+    bumpMediaProcessingTabEpoch(tabId);
+    mediaProcessingOwnerGuard.onTabRemoved(tabId);
     if (mediaCaptureController.activeGrantId()) {
       void mediaCaptureController.stop({ type: MEDIA_CAPTURE_MESSAGE_TYPE, command: "stop", reason: "tab_closed" });
     }
@@ -538,6 +643,12 @@ export default defineBackground(() => {
 
   chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
     localImportNavigationGuard.onTabUpdated(tabId, changeInfo);
+    if (changeInfo.status === "loading" || typeof changeInfo.url === "string") {
+      // The tab event epoch advances on every navigation event, so an
+      // asynchronous registration that spans a navigation is refused.
+      bumpMediaProcessingTabEpoch(tabId);
+    }
+    mediaProcessingOwnerGuard.onTabUpdated(tabId, changeInfo);
     if (mediaCaptureController.activeGrantId() && (changeInfo.status === "loading" || typeof changeInfo.url === "string")) {
       void mediaCaptureController.stop({ type: MEDIA_CAPTURE_MESSAGE_TYPE, command: "stop", reason: "navigation" });
     }
@@ -559,11 +670,30 @@ export default defineBackground(() => {
   });
 });
 
+/**
+ * Revoke the credential material AND stop the REGISTERED local work.
+ *
+ * The revocation affects exactly the tasks this Background owner
+ * registered: an unused lease or an unrelated task is never cancelled.
+ */
+async function revokeMediaCredentialsAndRegisteredTasks(): Promise<void> {
+  // The revocation path WAITS for every registered cancellation and
+  // CONSUMES its outcome: a cancellation that FAILED keeps its binding and
+  // is counted here, so the Background never reports a revocation that did
+  // not happen.
+  const outcome = await revokeMediaProcessingOwners(
+    () => bilibiliCredentialEnvelopeBroker.revokeAll(),
+    mediaProcessingOwnerGuard
+  );
+  mediaProcessingCancellationFailures.length = 0;
+  mediaProcessingCancellationFailures.push(...outcome.failures);
+}
+
 function ensureMediaCookieChangeListener() {
   if (mediaCookieChangeListenerRegistered || !chrome.cookies?.onChanged) return;
   chrome.cookies.onChanged.addListener((change) => {
     if (bilibiliCredentialEnvelopeBroker.isRelevantCookieChange(change.cookie)) {
-      void bilibiliCredentialEnvelopeBroker.revokeAll();
+      void revokeMediaCredentialsAndRegisteredTasks();
     }
   });
   mediaCookieChangeListenerRegistered = true;

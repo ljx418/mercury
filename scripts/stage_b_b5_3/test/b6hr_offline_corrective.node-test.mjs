@@ -52,6 +52,7 @@ import { REVIEW_BUNDLE_MANIFEST } from "../lib/review_bundle.mjs";
 import { collectSourceRows, readAttemptedSources } from "../lib/source_rows.mjs";
 import { readStageTotals } from "../lib/action_ledger.mjs";
 import { writeContractShapedEvidence } from "./_fixtures/contract_shaped_stub.mjs";
+import { createOwnedPrerequisiteState } from "./_fixtures/sealed_v2_handoff.mjs";
 import {
   REGISTRY_ORDER,
   RUN_ID,
@@ -87,18 +88,20 @@ function scratch(prefix) {
  */
 function prepareSealedCandidate({ prefix = "navia-b6hr-candidate-" } = {}) {
   const privateRoot = scratch(prefix);
+  const prerequisites = createOwnedPrerequisiteState({ repoRoot });
   const prepared = prepareCandidate({
     repoRoot,
     toolRoot: repoRoot,
     privateRoot,
     runId: RUN_ID,
+    environment: prerequisites.environment,
   });
   assert.equal(
     prepared.ok,
     true,
     `the candidate must prepare: ${prepared.codes.join(",")} drifted=${JSON.stringify(prepared.drifted ?? [])} missing=${JSON.stringify(prepared.missing ?? [])} extra=${JSON.stringify(prepared.extra ?? [])}`,
   );
-  return { privateRoot, prepared };
+  return { privateRoot, prepared, environment: prerequisites.environment };
 }
 
 /**
@@ -243,7 +246,7 @@ test("R1: dependency identities change when executable package bytes change with
 });
 
 test("R1: the Runtime, the extension and the child harness execute the SNAPSHOT bytes", () => {
-  const { prepared } = prepareSealedCandidate();
+  const { prepared, environment: prerequisiteEnvironment } = prepareSealedCandidate();
   const snapshotRoot = prepared.snapshotRoot;
   // The test acts as the SEAL OWNER: it changes one byte of the snapshot
   // and records the new digest in the manifest, so the seal still holds.
@@ -264,7 +267,9 @@ test("R1: the Runtime, the extension and the child harness execute the SNAPSHOT 
   fs.writeFileSync(prepared.manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, { mode: 0o600 });
 
   const environment = candidateEnvironment({
-    environment: process.env,
+    environment: prerequisiteEnvironment,
+    dependencies: prepared.dependencies,
+    dependencyFile: prepared.dependencyFile,
     repoRoot,
     toolRoot: repoRoot,
     snapshotRoot,
@@ -308,11 +313,13 @@ test("R1: the Runtime, the extension and the child harness execute the SNAPSHOT 
 });
 
 test("R1: a drift detected after a source remains fatal after the restoration", () => {
-  const { prepared } = prepareSealedCandidate();
+  const { prepared, environment: prerequisiteEnvironment } = prepareSealedCandidate();
   const snapshotRoot = prepared.snapshotRoot;
   const target = "services/local-runtime/navia_runtime/app.py";
   const environment = candidateEnvironment({
-    environment: process.env,
+    environment: prerequisiteEnvironment,
+    dependencies: prepared.dependencies,
+    dependencyFile: prepared.dependencyFile,
     repoRoot,
     toolRoot: repoRoot,
     snapshotRoot,
@@ -718,9 +725,11 @@ test("R3: a MISSING run id in a payload is refused", () => {
 // ---------------------------------------------------------------------------
 
 test("R4: the durable receipt carries the EXACT Stage A and closure diagnostics", () => {
-  const { prepared } = prepareSealedCandidate();
+  const { prepared, environment: prerequisiteEnvironment } = prepareSealedCandidate();
   const environment = candidateEnvironment({
-    environment: process.env,
+    environment: prerequisiteEnvironment,
+    dependencies: prepared.dependencies,
+    dependencyFile: prepared.dependencyFile,
     repoRoot,
     toolRoot: repoRoot,
     snapshotRoot: prepared.snapshotRoot,
@@ -732,17 +741,23 @@ test("R4: the durable receipt carries the EXACT Stage A and closure diagnostics"
   assert.ok(receipt, "the durable receipt must exist");
   // The CLOSURE diagnostics are exact.
   assert.deepEqual(Object.keys(receipt.executionClosure).sort(), [
-    "codes", "driftedCount", "extraCount", "fileCount", "missingCount", "ok", "present", "stage",
+    "codes", "contractInputs", "driftedCount", "extraCount", "fileCount", "missingCount", "ok", "present", "stage",
   ]);
   assert.equal(receipt.executionClosure.present, true);
   assert.equal(receipt.executionClosure.ok, true);
   assert.equal(receipt.executionClosure.stage, "post-source");
-  // The STAGE A diagnostics are exact.
+  // The STAGE A diagnostics are exact (GC-B6M: the key set comes from its
+  // ONE owner).
   assert.deepEqual(Object.keys(receipt.stageADiagnostic).sort(), [
-    "authorityPollCount", "authorityRowCount", "authorityStateClass", "code",
-    "elapsedBucket", "enableState", "exactIdentityMatchCount", "mediaTaskPollCount",
-    "mediaTaskRowCount", "mediaTaskStateClass", "permissionState", "phase",
-    "resolveStatusClass",
+    "acquisitionState", "authorityPollCount", "authorityRowCount",
+    "authorityStateClass", "capabilityState", "code", "contextState",
+    "controlState", "credentialState", "elapsedBucket", "exactIdentityMatchCount",
+    "mediaTaskPollCount", "mediaTaskRowCount", "mediaTaskStateClass",
+    // GC-B6T: the PRODUCT observation facts of the Stage A owner.
+    "observationState",
+    "permissionState", "phase", "policyState",
+    "productFailureCode", "productPhase",
+    "resolveStatusClass", "runtimeState",
   ]);
   // The EXECUTION ROOT identities are durable.
   assert.ok(receipt.executionRoots, "the receipt must carry the execution-root identities");

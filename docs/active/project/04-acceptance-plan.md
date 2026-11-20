@@ -2213,6 +2213,13 @@ V3-5.2a 交互门槛：Chat 提交 300ms 内必须有可见状态并逐 `respons
 
 ## 28. P0 Background Capture Relay 专项门槛（2026-10-15）
 
+> **2026-10-26 验收执行索引**：V3 的当前门禁、阻塞依赖和下一 ClaudeCode
+> gate 统一读取 `design/v3-execution-control.json` 并以
+> `python3 scripts/verify_v3_execution_control.py` 校验。后续 Stage 的连续开发不
+> 合并验收：每个 workpack 保留局部 receipt，Stage 边界统一执行真实路径、
+> 独立复核和必要的人类签署。详细执行协议见
+> `design/v3-continuous-development-and-acceptance-plan.md`。
+
 - [ ] Offscreen 网络调用为 0；Background 是 Runtime capture WebSocket 唯一 owner。
 - [ ] WXT/build manifest 声明 `minimum_chrome_version: "116"`；Chrome 116+ 中 `runtime.getContexts` capability probe 通过，旧浏览器不得降级到弱 sender 校验。
 - [ ] 内部 Port 只接受精确 Offscreen：五个 `MessageSender` 字段（extension ID/URL/tab/frame/document）通过，且 `runtime.getContexts(documentId)` 恰好返回一个 URL 匹配的 OFFSCREEN_DOCUMENT，其 `ExtensionContext.incognito` 与当前 extension context 一致；streamId 只在一次性 start 控制消息内存活；PCM sequence 从 0 严格递增。
@@ -2255,3 +2262,19 @@ V3-5.2a 交互门槛：Chat 提交 300ms 内必须有可见状态并逐 `respons
 - 浏览器测试全程无声；优先 headless。确需可见 Chrome 时提前通知、集中一次、owned profile、显式 `--mute-audio`，不触碰用户 Chrome 或抢占焦点。
 
 详细矩阵与反假绿规则见 `evidence/v3_media_companion/v3-completion/wp-b-explicit-local-media-import-preimplementation-2026-10-19/05-acceptance-plan.md`。Fatal/Major 非零、任一真实分母失败、路径/秘密/原始媒体泄漏或清理非零即 `WP-B NO-GO`。
+
+## GC-B6AE 分层验收增量（2026-11-04）
+
+合同生效由 execution-control 与批准的 `contracts/gc-b6ae/` manifest 联合决定。
+D1 schema fixture 只证明形状，不证明实际时间映射、像素、身份、清理或产品通过。
+P1 必须用独立给定 PTS/像素/音频偏移的合成媒体，真实运行 decoder/隔离边界；
+缺能力/跳过不能算通过。I1 必须驱动真实 store/API/lease/decoder/publisher/认证 PNG/B6 reader，
+只替代外部 Provider/网络，不替代被验收 owner。固定义务 T01..T28 全部保留于
+`design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md`。
+
+内循环定向，批末一次合并 Runtime/StageB/extension 门；记录实际 exit 与 isolated/main 数。
+新截图不得改变原 D/C/receipt/citations；跨身份、exact/one-over 预算、崩溃/取消/撤销、
+重复 POST、unknown schema、private leak、PNG 完整解码与 seek 目标均有正负例。
+各章实际帧严格左闭右开，chapter order 为0基；六源分母仍1基固定，无reserve/替换/拼历史。
+新协议明确分开图像相关性与 claim 引用支持；四轴各>=4、critical=0、order3双会话不变。
+机器非正不盲评；命令 accepted 不等于真实播放器已呈现正确帧。D1/I1 不替代真实验收。

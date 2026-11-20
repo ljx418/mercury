@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": "navia-gc-b6ae-c-obligation-map/v1",
+  "batchId": "GC-B6AE-C",
+  "owner": "ClaudeCode",
+  "updatedAt": "2026-11-05",
+  "packet": "docs/active/project/design/gc-b6ae-i1-closure/03-case-file-command-manifest.json",
+  "total": 75,
+  "statusCounts": {
+    "proved": 64,
+    "partial": 11
+  },
+  "readingRule": "A status of proved means that this batch owns a production owner, a positive case, a negative case and an actual exit for the duty.  A status of partial means that the owner exists and a positive case exists but the named negative case or the named scope of the duty is not yet a dedicated case of this batch.  A status of open means that this batch has no proof for the duty.  The status is NEVER inferred from a test count.",
+  "obligations": [
+    {
+      "id": "product/JSON-01",
+      "pack": "F4",
+      "normativeId": "JSON-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Reject duplicate keys, NaN/Infinity and noncanonical transport encodings before parsing discards evidence. JSON Schema alone cannot detect duplicate raw object keys. Use a local registry; never resolve schema IDs over the network.",
+      "productionOwner": "the strict reader (lib/strict_json.mjs) and the prepared child (lib/python/schema_validate.py)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the transport cases the strict reader refuses a duplicate key at every depth and the prepared child refuses the same raw tokens",
+        "negativeCase": "the transport case the prepared child refuses a non canonical base64 field and the negative zero, the unsafe integer, the lone surrogate and the invalid UTF-8 cases",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the raw tokens are refused before the validator can discard the evidence and the registry is local"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/RATIONAL-01",
+      "pack": "F2",
+      "normativeId": "RATIONAL-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Require gcd(abs(numerator),denominator)=1. Schema enforces signed canonical spelling, positive denominator, magnitude <=2^128-1 and canonical zero 0/1; exact coprimality requires integer arithmetic. All comparisons/products use Python Fraction or JS BigInt, not float.",
+      "productionOwner": "the rational owner (display_representation/pixels.py and the seek target)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_rational_object_is_reduced_and_canonical",
+        "negativeCase": "the Runtime case test_a_sub_millisecond_target_is_not_rounded_into_the_window",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the rational is reduced, the denominator is positive and the comparisons use exact arithmetic"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/BINDING-01",
+      "pack": "F1",
+      "normativeId": "BINDING-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Compare every Binding field to the current authoritative task/revision/source consumption/dependency/semantic head/catalog/original derivative/receipt/authority epoch. No truthy or missing-field shortcut. Full source adapter/media/playback-unit/part identity is required; shape-valid substituted IDs remain invalid. Live authority is not proven by schema.",
+      "productionOwner": "the task store commit fence (task_store.py commit_display_generation)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_commit_publishes_when_the_identity_is_unchanged",
+        "negativeCase": "the Runtime cases test_the_commit_fences_a_revoked_source, _a_replaced_cache_generation, _an_expired_source and _a_moved_dependency_generation",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "every identity field is compared inside the commit transaction and a drift refuses the commit"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/SOURCE-01",
+      "pack": "F1",
+      "normativeId": "SOURCE-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "SourceConsumptionReceipt must come from actual initial raw-input consumption, not API caller assertions or later BVID inference. Match acquisition record, complete source identity, raw SHA/size, cache generation, dependency and consent. Mapping must already have been observed before base publication. No receipt backfill from old tasks.",
+      "productionOwner": "the input authority (input_authority.py record_portal_consumption)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_receipt_carries_the_observed_identities",
+        "negativeCase": "the Runtime cases test_a_receipt_without_observations_is_never_written and test_a_receipt_with_incomplete_observations_is_never_written",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the consumption receipt is written only from the observed acquisition facts of the consumed file"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/SOURCE-02",
+      "pack": "F2",
+      "normativeId": "SOURCE-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Require original createdAtUtc and expiresAtUtc with strict canonical millisecond UTC parsing and valid calendar; created < expires, unexpired at borrowing and publication. Keep original TTL/accessedAt. Validate one same regular fd before/after against digest/size/generation; refuse links/reparse/replaced entries. No raw copies/hardlinks/redownloads. Local imports refuse before source open/decode reservation; old v1 early deletion remains unchanged.",
+      "productionOwner": "the media cache lease (media_cache.py)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_operation_is_bound_to_the_cache_generation",
+        "negativeCase": "the Runtime cases test_the_commit_fences_an_expired_source and test_a_revoked_lease_stops_the_read",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the lease carries the created and the expiry instants and a revoked or expired generation is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/MAPPING-01",
+      "pack": "F2",
+      "normativeId": "MAPPING-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "bilibili-full-part-presentation/v1 only supports the verified bilibili complete single-part movie presentation timeline. Reject unknown adapter modes, sections, non-affine edits, sample insertion/removal/reencode/speed changes/discontinuities or missing initial observations. Duration equality alone proves nothing.",
+      "productionOwner": "the acquisition provenance (acquisition/timeline_provenance.py)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_identity_mapping_of_a_self_contained_clip",
+        "negativeCase": "the Runtime case test_a_different_source_is_not_an_affine_remux",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "only the verified bilibili complete single part movie presentation is accepted"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/MAPPING-02",
+      "pack": "F2",
+      "normativeId": "MAPPING-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Recompute page/selected representation/input track/output raw/sample sequence hashes from bounded original acquisition observations. Prove sample payload/order preservation and the constant affine PTS mapping; require inputPresentationSequenceSha256 == outputPresentationSequenceSha256 over the same canonical movie timeline. Bind receipt streamIndex/outputTimeBase/outputOrigin/movieDuration to timelineMapping and Frame, mappingReceiptSha256 to exact canonical receipt, and outputVideoSha256 to consumed sourceMediaSha256.",
+      "productionOwner": "the acquisition provenance",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_the_page_identity_preimage_is_exact, test_the_representation_preimage_is_exact and test_the_track_preimage_is_exact",
+        "negativeCase": "the Runtime cases test_the_remux_preimage_never_uses_a_zero_placeholder and test_the_receipt_is_refused_when_the_container_cannot_be_observed",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the page, the representation, the track and the remux preimages are recomputed from the bounded observations"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/MAPPING-03",
+      "pack": "F2",
+      "normativeId": "MAPPING-03",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Schema enforces all-null or all-present audio fields. Transcript evidence additionally requires all audio fields and a proved audio-to-movie offset, bound to the actual extracted WAV. Apply the observed transform before catalog publication; never repair timestamps in an existing derivative. Audio absence cannot be inferred solely from null values.",
+      "productionOwner": "the product materializer",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_transcript_times_are_translated_by_the_proved_offset",
+        "negativeCase": "the Runtime case test_an_unproved_offset_keeps_the_legacy_times",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the audio offset is applied only when it is proved from the observed container"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/TIME-01",
+      "pack": "F2",
+      "normativeId": "TIME-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Require timelineTime = decodedPts*timeBase - origin + sectionOffset; selected stream and timeBase match mapping receipt. requestedTarget=(startMs+endMs)/2000 seconds. sourceDuration must be consistent with the mapping and supported source, without rewriting semantic mediaDurationMs.",
+      "productionOwner": "the decoder and the planner",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_decoder_returns_the_real_presentation_timestamp",
+        "negativeCase": "the Runtime case test_requested_target_is_not_substituted_for_the_decoded_time",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the timeline time is derived from the decoded PTS, the time base and the proved mapping"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/TIME-02",
+      "pack": "F2",
+      "normativeId": "TIME-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "For timelineTime U/V, require startMs*V <= 1000*U < endMs*V, including the final chapter. Require startMs < endMs. Seek target equals selected frame timelineTime exactly, not requested midpoint or rounded milliseconds.",
+      "productionOwner": "the window selection",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_window_membership_is_exact_rational",
+        "negativeCase": "the Runtime cases test_window_is_half_open and test_the_window_boundary_is_exact_at_one_tick",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the window is half open and the target equals the selected frame time"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/TIME-03",
+      "pack": "F2",
+      "normativeId": "TIME-03",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Scan from the preceding keyframe through window end/stream end within budget; choose nearest real in-window PTS to midpoint, ties earlier PTS. Same PTS/different pixels is ambiguous and fails; same PTS/same pixels chooses minimum ordinal. No missing-PTS/fps inference, invented final-frame duration or partial nearest claim.",
+      "productionOwner": "the decoder and the window selection",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_window_selection_prefers_the_midpoint_and_breaks_ties_early",
+        "negativeCase": "the Runtime case test_a_window_without_any_frame_is_refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the nearest real in window PTS is chosen and the ties break earlier"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/FRAME-01",
+      "pack": "F2",
+      "normativeId": "FRAME-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "PTS and RGB24 pixels must derive from the same decoded frame object. pixelTransformId is exactly navia-rgb24-fit1280-png-v1, the named policy.json profile specified in design/gc-b6ae-d1-contract-freeze/01-security-and-integration.md section 4: verified 0/90/180/270 rotation, display-aspect-preserving area downscale without upscaling, longest edge <=1280, tightly packed RGB24 rows; verified BT.601/709/2020 SDR matrix/range, missing/conflicting color metadata and HDR rejected. Seal PNG/color/scaler implementation identities. Fully bounded-decode PNG, check structure/CRC/chunks, dimensions, byteLength, pngSha256 and RGB24 pixelSha256. No enhancement, generated image, OCR/VLM or arbitrary codec/network input.",
+      "productionOwner": "the PNG writer and the independent reader",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_published_png_is_the_transformed_frame",
+        "negativeCase": "the Runtime cases test_the_rotation_is_applied_and_only_a_quadrant_is_accepted, test_the_colour_facts_must_be_present_and_sdr and test_a_stream_without_verified_colour_is_refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the pixel transform is the frozen policy and the reader refuses a stream without the verified colour facts"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/MANIFEST-01",
+      "pack": "F1",
+      "normativeId": "MANIFEST-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Manifest arrays each have 2..12 entries by schema; semantically both lengths equal actual derivative chapter count. Unique chapterId/order/frameId and bijective chapter-frame references; frames follow chapter order with exactly one distinct frame per chapter, no cross-chapter sharing. Orders are contiguous 0..N-1 and chapterId/order/startMs/endMs/evidenceIds match derivative exactly, including evidence array order. No semantic frame-citation requirement is introduced.",
+      "productionOwner": "the display manifest publisher (display_representation/service.py) and the capture",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the capture refuses a manifest whose chapter or frame count is outside 2..12 (B6_DISPLAY_CAPTURE_MANIFEST_INVALID)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the manifest arrays are 2..12 entries and the closure recomputes them from the written bytes"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/MANIFEST-02",
+      "pack": "F1",
+      "normativeId": "MANIFEST-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "A non-null sourceEvidenceId must resolve to an existing frame in the unchanged catalog with proven same source/time/pixel provenance. Null is valid and display frame IDs never become semantic evidence IDs. Manifest cannot append to or rehash the original catalog.",
+      "productionOwner": "the display manifest publisher and the capture closure",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "a sourceEvidenceId that resolves to no frame in the unchanged catalog keeps the displayManifestClosed predicate false",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the manifest frame provenance is bound to the unchanged catalog"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/PROJECTION-01",
+      "pack": "F1",
+      "normativeId": "PROJECTION-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Projection is V2.1-only and keeps current service sections. task binding agrees with envelope; grounded brief/claims/regions and quality status/failureCodes are unchanged derivative values. Authorization provider/model/outbound SHA are from the unchanged receipt; no new cloud consent is implied. Current requires eligible published complete/limited; rejected and provenance-free products cannot enter current.",
+      "productionOwner": "the comprehension service (comprehension/service.py semantic_projection)",
+      "evidence": {
+        "positiveCase": "the Runtime full gate (the workspace projection cases)",
+        "negativeCase": "the projection refuses a task without a grounded generation or without the granted authorization",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the projection is V2.1 only and keeps the current service sections"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/PROJECTION-02",
+      "pack": "F1",
+      "normativeId": "PROJECTION-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Outline summary equals brief.text; chapters preserve derivative IDs/order/title/thesis/window/evidenceIds/relation exactly, keyPoints=[thesis], parent null, depth 1, empty evidenceNote. Representative frame remains the existing semantic citation choice, not a new display frame. Do not transplant freshly generated workspace chapter IDs into the derivative.",
+      "productionOwner": "the comprehension service",
+      "evidence": {
+        "positiveCase": "the Runtime full gate (the outline projection cases)",
+        "negativeCase": "the outline chapters keep the derivative ids, order, window and evidence ids exactly",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the outline summary equals brief.text and keyPoints is [thesis]"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/PROJECTION-03",
+      "pack": "F1",
+      "normativeId": "PROJECTION-03",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Evidence catalog is the exact existing ordered content projection with all task IDs bound; no display rows added. Timeline.chapterIds equals outline chapter IDs in order, all moments/nodes reference existing chapters/evidence and existing canonical projection rules. Exactly one mindmap root, acyclic parent tree and matching depth. Hash outline/timeline/mindmap canonically without their own contentSha256 fields. These cross-object checks are not uniqueItems checks.",
+      "productionOwner": "the comprehension service",
+      "evidence": {
+        "positiveCase": "the Runtime full gate (the evidence catalog cases)",
+        "negativeCase": "the catalog keeps the exact existing ordered projection and the timeline chapter ids equal the outline ones",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "no display row is added to the evidence catalog"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/OPERATION-01",
+      "pack": "F1",
+      "normativeId": "OPERATION-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Enforce UNIQUE(taskId,semanticGenerationId,policyId) and idempotency key/body binding durably; same key/different body conflicts. Failed/cancelled/stale attempts consume the slot permanently. No retry or budget reset on key change/restart; recovery cleans only.",
+      "productionOwner": "the task store operation slot",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_operation_slot_is_single_and_permanent",
+        "negativeCase": "the Runtime case test_a_cancelled_operation_stops_its_worker and the idempotency conflict cases",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "one slot per task, semantic generation and policy, and the idempotency key is bound to the body"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/OPERATION-02",
+      "pack": "F1",
+      "normativeId": "OPERATION-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Allowed progression reserved -> decoding -> staged -> cleaning -> committed or aborting -> failed/cancelled/stale. Schema validates snapshots, not transition history. Publish only after real worker/process-group/fd cleanup, fsync/install and a shared revocation/dependency/source/task/consent/head CAS fence. No staged artifact visibility. Cleanup failure remains historical failure even after later cleanup succeeds; never turn it into committed.",
+      "productionOwner": "the task store and the worker cleanup",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_a_failed_operation_reports_the_real_cleanup_state",
+        "negativeCase": "the Runtime cases test_an_unverified_cleanup_dominates_and_keeps_the_capacity and test_the_recovery_cleans_without_decoding",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the progression is durable and the cleanup is verified before the publication"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/OPERATION-03",
+      "pack": "F1",
+      "normativeId": "OPERATION-03",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Current workspace display state is derived from its exact operation: active -> pending, committed -> committed, cancelled -> cancelled, stale -> unavailable; admission source unavailability can be unavailable with null operationId, accepted source-unavailable may retain operationId. Other accepted failures -> failed. Historical/legacy workspace has no new binding/projection/display refs. GET has no generation side effect.",
+      "productionOwner": "the workspace adapter",
+      "evidence": {
+        "positiveCase": "the Runtime case test_the_workspace_reports_the_committed_display",
+        "negativeCase": "the workspace reports unavailable for a stale or revoked generation",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the workspace display state is derived from the exact operation"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/COUNTERS-01",
+      "pack": "F2",
+      "normativeId": "COUNTERS-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Counters reflect all reserved/charged work, including failed/preroll/discarded frames and hashing reads; no clamping. This candidate counts at most one source borrow and twelve chapter decode attempts, with per-chapter 4096 and total 32768 decoded frames, read cap 8GiB, 12 PNG and 96MiB PNG bytes. Pair counts/byte sums with durable per-chapter ledger and actual staged files. On commit pngCount equals manifest length and pngBytes equals sum(frame.byteLength); sourceBorrowAttempts=1 and decodeAttempts equals chapter count. Schema cannot prove measurement or per-chapter caps.",
+      "productionOwner": "the durable operation ledger and the worker",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_the_counters_of_a_failed_operation_are_persisted and test_the_decoded_frame_counter_keeps_the_measured_value",
+        "negativeCase": "the counters keep the measured value and are never clamped",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the counters count the reserved, the charged and the failed work"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/COUNTERS-02",
+      "pack": "F1",
+      "normativeId": "COUNTERS-02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "120s total with final 5s cleanup-only, 10s probe, 30s/chapter decode; memory 1GiB, source <=2GiB, input max7680x4320, output max1280 each axis/8MiB each PNG, staging96MiB and metadata16MiB. OS-enforced isolation must fail closed. elapsedMs records honest actual elapsed; schema permits failure cleanup overruns, but committed <=120000. Observer has separate 2GiB input/65536 video samples/4GiB reads/10s/16MiB metadata budget, not a hidden display retry.",
+      "productionOwner": "the watchdog and the worker",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_frozen_budget_defaults_are_the_policy_values",
+        "negativeCase": "the Runtime cases test_the_per_chapter_frame_budget_is_enforced, test_the_total_frame_budget_is_enforced and test_the_operation_deadline_is_a_real_failure",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the frozen budgets are the policy values and every budget is enforced exactly"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/STORAGE-01",
+      "pack": "F1",
+      "normativeId": "STORAGE-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Durable cross-Runtime quota: tool root1GiB/task256MiB. Count semantic objects, PNG/manifests, staging, orphan and undeleted retired files; semantic reserve16MiB, display reserve112MiB. Retire old heads, authenticated reader lease<=30s, release charge only after verified deletion. 503/507 before acceptance do not spend task slot or queue indefinitely.",
+      "productionOwner": "the storage accountant (display_representation/storage.py)",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_the_capacity_is_charged_with_the_physical_bytes and test_the_admission_and_the_reservation_are_one_step",
+        "negativeCase": "the Runtime cases test_an_over_settlement_is_charged_in_full, test_a_failed_operation_releases_an_unused_reservation and test_a_failed_deletion_keeps_the_capacity",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the durable cross Runtime quota is charged with the physical bytes and an undeleted object is still charged"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/SEEK-01",
+      "pack": "F3",
+      "normativeId": "SEEK-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Bind target hash, source/part/page/task/epoch, display generation/manifest/chapter/frame and exact Rational target before issuing a player command. Convert to double only at final player boundary; reject if rounding exits the chapter. targetBound and commandAccepted are facts, not framePresented. observedTime is optional measured time, never substituted for the target or a claim of matching pixels.",
+      "productionOwner": "the product seek adapter (display_representation) and the jumpback controller",
+      "evidence": {
+        "positiveCase": "the F3 player gate (apps/chrome-extension/e2e/v3-b6ae-local-player.mjs) and the Runtime seek target cases",
+        "negativeCase": "the Runtime case test_a_sub_millisecond_target_is_not_rounded_into_the_window and the display API seek cases",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the exact rational target is bound to the generation, the manifest, the chapter and the frame before the command"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/SECURITY-01",
+      "pack": "F2",
+      "normativeId": "SECURITY-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Reuse session/Origin/current task authorization on every route and read. Private no-store; PNG nosniff, PNG SHA ETag, derivative raw-byte SHA ETag. Public errors enum plus fixed approved copy only. Binding/source raw SHA/receipts are authenticated product or private bundle data, not public acceptance output. Semantic text may contain source content; exact schema is not a secret/path/content privacy scanner.",
+      "productionOwner": "the API routes, the visibility and the reader lease",
+      "evidence": {
+        "positiveCase": "the Runtime case test_a_reader_lease_blocks_the_deletion and the isolation gate",
+        "negativeCase": "the Runtime cases test_a_revoked_lease_stops_the_read and test_the_application_roots_ignore_the_inherited_roots",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the authorization is reused on every route and the private roots are the owned ones"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "product/LEGACY-01",
+      "pack": "F1",
+      "normativeId": "LEGACY-01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "rule": "Retain old schema/protocol bytes and explicit version dispatch. Keep seed/VLM/comprehension budgets, eight comprehension request cap, thresholds, chapter denominator2..12, six primary sources, reserve disabled, four axes>=4, critical=0 and order-3 two-session sentinel unchanged. Frozen derivative Receipt.requestCount schema maximum64 is not permission to exceed runtime's frozen cap8. Limited plus successful display remains limited. Machine closure is not semantic relevance or B7 player quality.",
+      "productionOwner": "the version dispatch of the harness and the product",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the versions case the version dispatch refuses an unknown or a mixed family",
+        "negativeCase": "the versions case the v1 validator is never used on a v2 authority",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the v1 bytes and the v1 protocol are unchanged and an unknown or a mixed family is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A01",
+      "pack": "F4",
+      "normativeId": "A01",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A01\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/authority/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3\", \"https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2\"], \"owner\": \"reader\", \"requirement\": \"Reject duplicate JSON keys at every depth, invalid UTF-8/lone surrogates, noncanonical base64 and unsafe numeric tokens before schema validation; resolve all refs locally and fail on missing refs. Ledger at must be a real Gregorian UTC instant with millisecond spelling and strict parse/format round-trip, not merely a regex match; impossible dates and leap-second spellings fail.\", \"failureCode\": \"B6_BUNDLE_SCHEMA_INVALID\", \"negativeCases\": [\"duplicate nested binding key\", \"NaN literal\", \"unsafe integer token\", \"nonzero base64 pad bits\", \"missing local product ref\"]}",
+      "productionOwner": "the strict reader and the prepared child",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the transport case the prepared child refuses the same raw tokens",
+        "negativeCase": "the transport case the prepared child refuses a non canonical base64 field",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the raw source tokens are refused before the schema can discard them"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A02",
+      "pack": "F4",
+      "normativeId": "A02",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A02\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2\"], \"owner\": \"candidate authority\", \"requirement\": \"Compare every Binding value, source/run/registry and full playback-unit/part against fresh immutable product and sealed machine authorities; no caller value or omitted comparison is accepted.\", \"failureCode\": \"B6_BUNDLE_IDENTITY_MISMATCH\", \"negativeCases\": [\"different part with same BVID\", \"substituted sourceMediaSha256 followed by rehash\", \"replayed run\", \"wrong dependency generation\", \"missing consumption receipt\"]}",
+      "productionOwner": "the candidate authority owner (lib/b6_authority_v2.mjs)",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the authority is built from the re-read bundles and the package carries the review facts)",
+        "negativeCase": "the versions case the v2 authority is exact and its defects are refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the authority carries the six exact sources and is recomputed from the re-read bundles"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A03",
+      "pack": "F4",
+      "normativeId": "A03",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A03\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"capture reader\", \"requirement\": \"Verify exact immutable derivative bytes/ETag/hash, original V2.1 schema/oracle, original Provider receipt digest and complete original catalog. Derive semanticProjection from these bytes using the product rules, not from an unrelated workspace.\", \"failureCode\": \"B6_BUNDLE_ARTIFACT_INVALID\", \"negativeCases\": [\"canonicalized derivative replacing raw bytes\", \"valid projection from another generation\", \"quality changed from limited to complete\", \"extra display frame evidence in catalog\"]}",
+      "productionOwner": "the capture reader (lib/display_capture.mjs readDisplayBundle)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the vertical slice negative: a bundle whose bytes were changed is refused with B6_DISPLAY_BUNDLE_DRIFTED",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the bundle is re-read from its own bytes and the outer inventory proves the exact file set"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A04",
+      "pack": "F4",
+      "normativeId": "A04",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A04\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"catalog owner\", \"requirement\": \"Recompute frozen normalized text and catalog hashes; evidence ID/task/kind/time/content matches catalog; every brief/claim/chapter/region citation resolves without insertion or reordering. Include every catalog record, not only cited records.\", \"failureCode\": \"B6_BUNDLE_CATALOG_HASH_MISMATCH\", \"negativeCases\": [\"uncited record removed\", \"unknown claim ID reference\", \"ECMAScript whitespace normalized differently\", \"timestamps shifted before rehash\"]}",
+      "productionOwner": "the catalog owner and the capture closure",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the closure predicate catalogClosed is false when the catalog digest does not match",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the catalog digest of the capture is the digest of the unchanged catalog"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A05",
+      "pack": "F4",
+      "normativeId": "A05",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A05\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2\"], \"owner\": \"bundle encoder\", \"requirement\": \"Rebuild exact seven payload files plus named semantic/display PNGs from parsed content; byte-compare every manifest entry, length, name, order and digest; reject symlinks, hardlinks, duplicate paths, unlisted payloads and self/receipt/binding references.\", \"failureCode\": \"B6_BUNDLE_MANIFEST_DRIFT\", \"negativeCases\": [\"receipt in capture manifest\", \"self manifest entry\", \"valid detached file bytes\", \"duplicate renamed PNG\", \"extra raw attachment\"]}",
+      "productionOwner": "the bundle encoder (the capture manifest)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the closure case a written document with a duplicate key is refused by the capture",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the capture manifest lists exactly the payload files and never itself"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A06",
+      "pack": "F4",
+      "normativeId": "A06",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A06\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2\"], \"owner\": \"hash owner\", \"requirement\": \"Use exactly the ENCODING.md DAG and domain labels; preserve original D/C/receipt algorithms; recompute protocol hashes from separately sealed approved v2 bytes. Never trust receipt-supplied digests or hash a later DAG node.\", \"failureCode\": \"B6_BUNDLE_RECEIPT_INVALID\", \"negativeCases\": [\"v1 receipt-only binding\", \"wrong NUL separator\", \"trailing LF in hash preimage\", \"bundle digest includes capture receipt\", \"caller rubric replacement\"]}",
+      "productionOwner": "the hash owner (lib/display_v2.mjs acceptanceHash and the domain separated digests)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the Runtime case test_the_mapping_hash_uses_the_frozen_domain_and_one_nul",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the bundle digest commits the capture manifest and the review binding only"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A07",
+      "pack": "F4",
+      "normativeId": "A07",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A07\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2\"], \"owner\": \"timing owner\", \"requirement\": \"Require reduced canonical fractions; prove PTS*timeBase-origin+sectionOffset equals timelineTime, midpoint request equals (startMs+endMs)/2000, seekTarget equals timelineTime, and startMs*V <= 1000*U < endMs*V. Chapter fields/citation arrays are unchanged.\", \"failureCode\": \"B6_BUNDLE_SEEK_OUT_OF_RANGE\", \"negativeCases\": [\"non-reduced fraction\", \"frame exactly at endMs\", \"rounded sub-ms out-of-window target\", \"requested time passed as actual PTS\", \"reordered chapter evidenceIds\"]}",
+      "productionOwner": "the timing owner (the seek map)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the Runtime case test_the_window_boundary_is_exact_at_one_tick",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the seek map carries the exact rational target of every chapter"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A08",
+      "pack": "F4",
+      "normativeId": "A08",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A08\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"product provenance and capture reader\", \"requirement\": \"Validate authenticated committed manifest and mapping provenance; frames/chapters/PNG/targets form exact unique bijection in original chapter order. Source is full portal part under approved identity/affine-remux policy. Local import or old requested-time PNG cannot be upgraded.\", \"failureCode\": \"B6_BUNDLE_IDENTITY_MISMATCH\", \"negativeCases\": [\"one frame reused by two chapters\", \"same duration with wrong origin\", \"local import provenance synthesized\", \"mapping unsupported but declared affine\", \"manifest from another semantic head\"]}",
+      "productionOwner": "the product provenance and the capture reader",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture validates its written documents against the frozen schemas",
+        "negativeCase": "the closure predicates identityClosed and generationClosed refuse a substituted identity",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the provenance of the bundle is the provenance of the product"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A09",
+      "pack": "F4",
+      "normativeId": "A09",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A09\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"decoder provenance verifier\", \"requirement\": \"Require product proof of complete bounded window scan, midpoint-nearest actual frame, earlier PTS tie break, minimum ordinal for identical PTS/pixels, and refusal of equal-PTS different-pixel ambiguity. B6 does not reopen raw media to manufacture proof.\", \"failureCode\": \"B6_BUNDLE_THUMBNAIL_INVALID\", \"negativeCases\": [\"scan stopped before window end\", \"later equidistant frame chosen\", \"equal PTS different pixels accepted\", \"budget omitted preroll\"]}",
+      "productionOwner": "the decoder provenance verifier (the pixel hashes)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture validates its written documents against the frozen schemas",
+        "negativeCase": "the Runtime case test_the_decoded_png_is_the_real_frame",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the pixel hash is the hash of the raw RGB rows of the decoded frame"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A10",
+      "pack": "F4",
+      "normativeId": "A10",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A10\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"PNG reader\", \"requirement\": \"Original semantic PNGs retain the old fixed ancillary allowlist. New display PNGs follow the sealed product RGB24 policy for approved BT.601/709/2020 SDR input: 8-bit truecolor RGB, IHDR/contiguous IDAT/IEND only, no PLTE or ancillary chunks. Validate signature/CRC/no trailing payload, fully decode within limits, compare dimensions/byte lengths/pngSha256 and canonical transformed RGB24 pixelSha256 to same product frame. Do not restrict new display input to BT.709 or permit arbitrary color metadata.\", \"failureCode\": \"B6_BUNDLE_THUMBNAIL_INVALID\", \"negativeCases\": [\"valid CRC but corrupt IDAT\", \"decompression bomb\", \"extra tEXt chunk\", \"pixel hash mismatch\", \"wrong transform identity\"]}",
+      "productionOwner": "the PNG reader (lib/png_reader.mjs)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the transport cases the PNG reader refuses a decompression bomb and a duplicate header and a payload in the end chunk",
+        "negativeCase": "the same two cases refuse the bomb, the duplicate header and the end chunk payload",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the PNG is decoded and its pixels are hashed, never only its header"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A11",
+      "pack": "F4",
+      "normativeId": "A11",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A11\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2\"], \"owner\": \"seek adapter\", \"requirement\": \"Use the single product targetSha256 owner: SHA256(UTF8('navia-display-seek-target/v1\\\\n') || C({binding,displayGenerationId,manifestSha256,chapterId,frameId,seekTarget})), with one actual LF in the prefix. Map acceptance displayManifestSha256 to product manifestSha256 exactly; include complete private Binding from displayManifest. No acceptance-specific target hash. Compare product adapter source/task binding and independently report targetBound, commandAccepted and observed availability. Binding-only capture records false command/no observation; real command/observation requires a durable adapter receipt. Never infer presented pixels.\", \"failureCode\": \"B6_BUNDLE_SEEK_OUT_OF_RANGE\", \"negativeCases\": [\"target hash from integer milliseconds\", \"true command without receipt\", \"observed availability without command\", \"command acceptance treated as framePresented\"]}",
+      "productionOwner": "the seek adapter (the seek map and the chapter windows)",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the closure case the capture commits to the frozen hash DAG",
+        "negativeCase": "the Runtime case test_a_window_without_any_frame_is_refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "every chapter has its own in window frame and the exact target"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A12",
+      "pack": "F4",
+      "normativeId": "A12",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A12\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2\"], \"owner\": \"capture owner\", \"requirement\": \"Recompute all nine independent closure predicates and four counts; captured iff all predicates true; no default empty arrays or true flags. Re-read manifest/binding/semantic/display before and after capture. Retired historical bundle is diagnostic only, not fresh authority.\", \"failureCode\": \"B6_BUNDLE_RECEIPT_INVALID\", \"negativeCases\": [\"one false predicate but captured\", \"thumbnails inflated by display count\", \"receipt self-consistent but source mismatched\", \"stale head after final read\"]}",
+      "productionOwner": "the capture owner (the capture receipt)",
+      "evidence": {
+        "positiveCase": "the real route vertical slice: scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs (exit 0) (the receipt is captured and re-read)",
+        "negativeCase": "the vertical slice negative: the corrupted bundle is refused by the publisher",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the capture receipt is the only source of the counts, the digests and the closure"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A13",
+      "pack": "F4",
+      "normativeId": "A13",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A13\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\"], \"owner\": \"operation owner and capture owner\", \"requirement\": \"Require durable committed operation with exact manifest binding, cleanup complete, no prior cleanup failure, deadline/counters within product bounds, no active decoder/FD/lease and zero added Provider/OCR/VLM/download/upload actions. Counters.pngCount is staging count, never publication authority.\", \"failureCode\": \"B6_BUNDLE_RECEIPT_INVALID\", \"negativeCases\": [\"cleanup incomplete\", \"cleanup later succeeds after recorded failure then promoted\", \"120001 ms reported successful\", \"staged PNG counted as published\", \"display causes Provider call\"]}",
+      "productionOwner": "the operation owner and the capture owner",
+      "evidence": {
+        "positiveCase": "the real route vertical slice: scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs (exit 0) (the operation identity is retained and the bundle names the generation)",
+        "negativeCase": "the vertical slice negative: a bundle that names another identity is refused by the publisher",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the operation and the capture agree on the generation and the cleanup state"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A14",
+      "pack": "F4",
+      "normativeId": "A14",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A14\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2\"], \"owner\": \"blind projection owner\", \"requirement\": \"Build from validated private bundle only. content is exact original derivative brief/claims/chapters/regions and status/failureCodes. Evidence drops taskId only; seekMap and images match capture. Do not pass product SemanticProjection.authorization, relativeArtifactRef, raw Binding, source hash or Provider receipt. Validate strings recursively without arbitrary depth truncation.\", \"failureCode\": \"B6_BLIND_PROVIDER_LEAK\", \"negativeCases\": [\"providerId under content\", \"private projection authorization copied\", \"Provider identifier in free text\", \"raw source SHA added to source\", \"PNG bytes scanned as UTF-8 instead of parsed\"]}",
+      "productionOwner": "the blind projection owner (lib/blind_projection_v2.mjs)",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the blind projection of every bundle is built and checked)",
+        "negativeCase": "the versions case the blind projection carries the content and never the Provider identity",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the projection carries the content, never the Provider identity, a secret or a path"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A15",
+      "pack": "F4",
+      "normativeId": "A15",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A15\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2\"], \"owner\": \"publisher\", \"requirement\": \"Construct exact allowlisted six-row projection, rederive counts/closures/digests/summary from re-read valid bundles and machine receipts. Null means unavailable, zero means proved zero. No rawMedia/source hash/content/PNG/path/secret/Provider field or value can be copied through a digest slot.\", \"failureCode\": \"B6_BUNDLE_SECRET_LEAK\", \"negativeCases\": [\"sourceMediaSha256 in public digests\", \"raw content in unknown deep object\", \"provider name in failureCode\", \"caller digest without recomputation\", \"missing row replaced by empty success\"]}",
+      "productionOwner": "the publisher (publish_public_evidence.mjs)",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the projection of the six captured rows is published)",
+        "negativeCase": "the vertical slice negative: a bundle whose bytes were changed is refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the projection carries the six explicit rows and is validated against the frozen schema"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A16",
+      "pack": "F4",
+      "normativeId": "A16",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A16\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/authority/v2\"], \"owner\": \"aggregate owner\", \"requirement\": \"Create positive authority only when all six fixed ordered primary rows are complete under all unchanged machine gates plus v2 capture and overall cleanup; exact summed closureCounts and binding digests. No reserves, historical reuse, retry, incomplete denominator or limited promotion. Negative runs retain six public rows and cannot create review authority.\", \"failureCode\": \"B6_MACHINE_GATE_NOT_POSITIVE\", \"negativeCases\": [\"limited plus complete display\", \"five-source authority\", \"duplicate order\", \"not-attempted source omitted\", \"sourceCompletion before final cleanup\"]}",
+      "productionOwner": "the aggregate owner (lib/b6_aggregate_v2.mjs)",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the v2 aggregate is positive on the six bound rows)",
+        "negativeCase": "the six source negative: a review row of another identity is refused with PUBLIC_EVIDENCE_REVIEW_INVALID",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the thresholds of the frozen review are unchanged and the sentinel is reviewed twice"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A17",
+      "pack": "F4",
+      "normativeId": "A17",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A17\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3\"], \"owner\": \"durable operation journal and ledger projector\", \"requirement\": \"Project displayOperation once per durable accepted slot, decodeAttempt for every durable charged attempt including failed spawn, pngPublished once at committed generation count; monotonic sequence/no gaps/idempotent exact replay. Reconcile candidate and stage scopes separately; retain old event meaning and old schema bytes.\", \"failureCode\": \"B6_BUNDLE_RECEIPT_INVALID\", \"negativeCases\": [\"GET counted as display operation\", \"failed decode disappears\", \"same sequence conflicting count\", \"staged PNG publication\", \"old v2 absent display fields treated as zero\", \"candidate total presented as lifetime\"]}",
+      "productionOwner": "the durable operation journal and the ledger projector",
+      "evidence": {
+        "positiveCase": "the real route vertical slice: scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs (exit 0) (the ledger carries the real display events of the real journal)",
+        "negativeCase": "the closure case the display ledger events are projected once from the durable facts and the Runtime case test_the_display_journal_is_durable_and_monotonic",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the ledger events are projected from the durable journal and never from an HTTP count"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A18",
+      "pack": "F4",
+      "normativeId": "A18",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A18\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/authority/v2\"], \"owner\": \"review coordinator\", \"requirement\": \"Require independent non-implementer host review, sealed v2 protocol bytes and precommitted positions. Keep existing judgment key sets under explicit version adapter; all identities/digests match v2 authority. Four axes integer 1..5, each >=4, critical list empty for positive; six bound review rows.\", \"failureCode\": \"B6_ROW_BINDING_MISMATCH\", \"negativeCases\": [\"implementer signs own review\", \"protocol hashes changed after capture\", \"averaging weak axis\", \"review on machine-negative\", \"duplicate/omitted source review\"]}",
+      "productionOwner": "the review coordinator",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the six review rows are bound to the authority)",
+        "negativeCase": "the six source negative: a review row of another identity is refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the review rows are bound to the authority source, the bundle digest and the binding digest"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A19",
+      "pack": "F4",
+      "normativeId": "A19",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A19\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/authority/v2\"], \"owner\": \"sentinel coordinator\", \"requirement\": \"Order 3 reviewed exactly twice in distinct sessions at different precommitted positions, second blind to first judgments. Both use same binding/protocol; equal thesis verdict, identical full claim set/verdicts and each axis drift <=1; both independently >=4 and critical0. No third corrective review.\", \"failureCode\": \"B6_SENTINEL_REVERSED\", \"negativeCases\": [\"same session\", \"same position\", \"missing material claim\", \"thesis changed\", \"axis drift 2\", \"second session sees first score\"]}",
+      "productionOwner": "the sentinel coordinator",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the two sentinel reviews are bound to the order 3 source)",
+        "negativeCase": "the versions case the v2 aggregate keeps the sentinel rules",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the sentinel is reviewed twice, in two sessions and at two positions"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A20",
+      "pack": "F4",
+      "normativeId": "A20",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A20\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/authority/v2\", \"https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3\", \"https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2\"], \"owner\": \"version dispatcher and freeze owner\", \"requirement\": \"Historical v1 contracts and protocol bytes retain exact semantics; mixed/unknown schema families refused. Candidate artifacts in this directory are not activated without independent D1 adjudication, approved content hashes, sealed closure and separate implementation permission.\", \"failureCode\": \"B6_BUNDLE_SCHEMA_INVALID\", \"negativeCases\": [\"v1 bundle routed by shape into v2\", \"unknown version fallback\", \"candidate document used as authorization\", \"v1 rubric overwritten\"]}",
+      "productionOwner": "the version dispatcher and the freeze owner",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the versions case the version dispatch refuses an unknown or a mixed family",
+        "negativeCase": "the versions case the v1 validator is never used on a v2 authority and the publisher refuses an unknown display mode",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the v1 and the v2 documents are dispatched explicitly and an unknown or a mixed mode is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "acceptance/A21",
+      "pack": "F4",
+      "normativeId": "A21",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "rule": "{\"id\": \"A21\", \"schemas\": [\"https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2\"], \"owner\": \"publisher\", \"requirement\": \"A machine-positive review-decision publication requires six independent bound rows and exactly two sentinel receipts; valid semantic negatives remain honest NO-GO. Structural defects remain invalid evidence. Display public evidence alone grants neither review nor B7/C.\", \"failureCode\": \"B6_MACHINE_GATE_NOT_POSITIVE\", \"negativeCases\": [\"machine-positive public decision with no reviews\", \"structural binding failure labeled mere low score\", \"semantic negative erased by new display counts\"]}",
+      "productionOwner": "the publisher (the public display projection)",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the projection of the six captured rows is published and re-read)",
+        "negativeCase": "the vertical slice negative: a bundle that names another identity is refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the projection is exact, privacy clean and validated by the prepared child"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T01",
+      "pack": "F4",
+      "normativeId": "T01",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the display generation and the planner",
+      "evidence": {
+        "positiveCase": "the P5 resource gate: scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs (exit 0, 4 passed) (the real large legal PNG bundle: two chapters with two REAL decoded PNGs)",
+        "negativeCase": "the P5 case the exact and the one over limits of the frozen caps",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "two chapters with real PNGs are captured and validated against the frozen schema"
+      },
+      "status": "partial",
+      "openGap": "the 8 and the 12 chapter cases and the byte for byte equality of the original D, C, receipt and citation values are NOT proved: the local import of the original video is rejected by the frozen first edition decision"
+    },
+    {
+      "id": "D0/T02",
+      "pack": "F4",
+      "normativeId": "T02",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the API and the contracts",
+      "evidence": {
+        "positiveCase": "the Runtime display operation and display API cases",
+        "negativeCase": "the Runtime case test_the_operation_slot_is_single_and_permanent and the request refusals of the display API",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "an illegal body is refused before a source is opened and before a decoder runs"
+      },
+      "status": "partial",
+      "openGap": "the exhaustive matrix of the illegal bodies (multiple keys, a missing binding field, a false boolean) is not a dedicated case of this batch"
+    },
+    {
+      "id": "D0/T03",
+      "pack": "F1",
+      "normativeId": "T03",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the fence and the lease",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_commit_publishes_when_the_identity_is_unchanged",
+        "negativeCase": "the four Runtime fence cases (the revoked source, the replaced cache generation, the expired source and the moved dependency generation)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "every identity field is compared one by one and a drift is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T04",
+      "pack": "F1",
+      "normativeId": "T04",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the source owner",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_commit_fences_an_expired_source",
+        "negativeCase": "the Runtime cases test_a_revoked_lease_stops_the_read and test_the_commit_fences_a_revoked_source",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "an absent, an expired, a drifted source and a missing receipt are unusable"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T05",
+      "pack": "F1",
+      "normativeId": "T05",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the cache lease",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_operation_is_bound_to_the_cache_generation",
+        "negativeCase": "the Runtime case test_a_failed_operation_releases_an_unused_reservation",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the lease never copies or hardlinks the raw media and the expiry facts are not rewritten"
+      },
+      "status": "partial",
+      "openGap": "the copy and the hardlink counters are not a dedicated case of this batch"
+    },
+    {
+      "id": "D0/T06",
+      "pack": "F1",
+      "normativeId": "T06",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the revocation fence",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_a_revocation_in_another_process_is_observed",
+        "negativeCase": "the Runtime case test_a_revoked_lease_stops_the_read",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the revocation is observed before the deletion and the workers and the descriptors are closed"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T07",
+      "pack": "F1",
+      "normativeId": "T07",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the local owner and the API",
+      "evidence": {
+        "positiveCase": "the frozen first edition decision: the new display operations reject the local imports",
+        "negativeCase": "the Runtime case test_a_missing_capability_is_blocked_and_never_a_pass",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "a missing capability is BLOCKED and never a pass"
+      },
+      "status": "partial",
+      "openGap": "the eight frame local import and the greater than eight chapter window are NOT implemented: the frozen first edition decision rejects the local imports and the admission of a local source is unavailable"
+    },
+    {
+      "id": "D0/T08",
+      "pack": "F1",
+      "normativeId": "T08",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the task store",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_operation_slot_is_single_and_permanent",
+        "negativeCase": "the Runtime case test_a_cancelled_operation_stops_its_worker",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "one slot, one budget, a different body with the same key is refused and a crash never starts a second decode"
+      },
+      "status": "partial",
+      "openGap": "the explicit idempotency conflict (the same key with a different body) is not a dedicated case of this batch"
+    },
+    {
+      "id": "D0/T09",
+      "pack": "F1",
+      "normativeId": "T09",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the generation owner",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_commit_publishes_when_the_identity_is_unchanged",
+        "negativeCase": "the Runtime fence cases (the replaced cache generation and the moved dependency generation)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "a republished semantic generation yields the complete old snapshot or a stale one and never mixes the generations"
+      },
+      "status": "partial",
+      "openGap": "the concurrent semantic republish against the display commit is not a dedicated ordered barrier case of this batch"
+    },
+    {
+      "id": "D0/T10",
+      "pack": "F1",
+      "normativeId": "T10",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the operation owner",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_a_cancelled_operation_stops_its_worker and test_the_commit_publishes_when_the_identity_is_unchanged",
+        "negativeCase": "the same two cases with the two orders",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the fence wins and a cancel is not swallowed by an old terminal task"
+      },
+      "status": "partial",
+      "openGap": "the two orders of the cancel and the commit are not driven by an ordered barrier in this batch"
+    },
+    {
+      "id": "D0/T11",
+      "pack": "F1",
+      "normativeId": "T11",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the recovery",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_recovery_cleans_without_decoding",
+        "negativeCase": "the Runtime case test_the_recovery_cleans_without_decoding (a recovered operation never decodes again)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "no staging is visible, a committed operation is replayable and an uncommitted one is only cleaned"
+      },
+      "status": "partial",
+      "openGap": "the crash at every write, fsync, rename, commit and response boundary is not a dedicated case of this batch"
+    },
+    {
+      "id": "D0/T12",
+      "pack": "F2",
+      "normativeId": "T12",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the OS and the cleanup",
+      "evidence": {
+        "positiveCase": "the Runtime capability gate: services/local-runtime/tests/test_v3_b6ae_p1_isolation.py",
+        "negativeCase": "the Runtime cases test_the_memory_limit_is_enforced_by_the_kernel, test_the_output_file_size_limit_is_enforced_by_the_kernel and test_parent_death_stops_the_worker",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the kernel enforces the memory and the output limits and the parent death stops the worker"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T13",
+      "pack": "F1",
+      "normativeId": "T13",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the route and the read lease",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_a_reader_in_another_process_blocks_the_deletion",
+        "negativeCase": "the Runtime case test_a_reader_lease_blocks_the_deletion",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the readers are closed before the deletion is acknowledged and no unrelated file is removed"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T14",
+      "pack": "F2",
+      "normativeId": "T14",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the decoder and the timeline provenance",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_decoder_returns_the_real_presentation_timestamp, test_the_observed_times_are_in_seconds and test_an_affine_remux_keeps_the_movie_timeline",
+        "negativeCase": "the Runtime cases test_a_trimmed_remux_is_refused, test_a_re_encoded_remux_is_refused and test_a_timestamp_shift_that_keeps_the_movie_timeline_is_proved",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the PTS, the pixels and the acquisition mapping agree and the complex edits are refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T15",
+      "pack": "F2",
+      "normativeId": "T15",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the rational owner",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_window_membership_is_exact_rational",
+        "negativeCase": "the Runtime cases test_the_window_boundary_is_exact_at_one_tick, test_a_sub_millisecond_target_is_not_rounded_into_the_window and test_window_is_half_open",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the window is half open, the exact end is refused and nothing is rounded into the window"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T16",
+      "pack": "F2",
+      "normativeId": "T16",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the decoder and the mapping",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime cases test_two_different_frames_with_one_timestamp_are_ambiguous and test_the_same_pixels_with_one_timestamp_are_deduplicated",
+        "negativeCase": "the Runtime case test_a_window_without_any_frame_is_refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the rules are deterministic and an ambiguous or unsupported mapping is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T17",
+      "pack": "F2",
+      "normativeId": "T17",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the writer and the reader",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the transport case the PNG reader refuses a decompression bomb",
+        "negativeCase": "the transport case the PNG reader refuses a duplicate header and a payload in the end chunk and the Runtime case test_a_png_with_a_broken_payload_is_refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "a broken CRC or a broken payload is refused and not only the header is checked"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T18",
+      "pack": "F1",
+      "normativeId": "T18",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the worker, the store and the storage",
+      "evidence": {
+        "positiveCase": "the Runtime focused gate: services/local-runtime/tests/test_v3_b6ae_c_{lifecycle,provenance,budgets,test_isolation}.py (exit 0, 70 passed) + the Runtime case test_the_frozen_budget_defaults_are_the_policy_values",
+        "negativeCase": "the Runtime cases test_the_per_chapter_frame_budget_is_enforced, test_the_total_frame_budget_is_enforced, test_the_capacity_is_charged_with_the_physical_bytes and test_an_over_settlement_is_charged_in_full",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "every budget is exact and one over, and an undeleted object is still charged"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T19",
+      "pack": "F2",
+      "normativeId": "T19",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the worker owner",
+      "evidence": {
+        "positiveCase": "the Runtime capability gate: services/local-runtime/tests/test_v3_b6ae_p1_isolation.py",
+        "negativeCase": "the Runtime cases test_the_memory_limit_is_enforced_by_the_kernel, test_the_output_file_size_limit_is_enforced_by_the_kernel and test_worker_inherits_only_the_standard_descriptors",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the OS enforces the limits and the worker inherits only the standard descriptors"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T20",
+      "pack": "F4",
+      "normativeId": "T20",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the B6 oracle",
+      "evidence": {
+        "positiveCase": "the real route vertical slice: scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs (exit 0) (the bundle is re-read and its identity is bound to the machine row)",
+        "negativeCase": "the vertical slice negatives: a changed bundle byte and a bundle that names another identity are both refused",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "a rehashed foreign or stale input is still detected"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T21",
+      "pack": "F4",
+      "normativeId": "T21",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the API and the B6 dispatch",
+      "evidence": {
+        "positiveCase": "the harness closure gate: scripts/stage_b_b5_3/test/b6ae_c_{versions,transport,closure}.node-test.mjs (exit 0) + the versions case the version dispatch refuses an unknown or a mixed family",
+        "negativeCase": "the versions case the v1 validator is never used on a v2 authority and the publisher refuses an unknown display mode",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the v1 rules are kept, the new version is routed explicitly and an unknown or a mixed mode is refused"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T22",
+      "pack": "F4",
+      "normativeId": "T22",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the aggregate",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the machine gate is computed from the rows and the ledger)",
+        "negativeCase": "the six source negative (a review row of another identity) and the vertical slice negatives",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "a limited, a missing image, a capture failure and a cleanup failure can never be machine positive"
+      },
+      "status": "partial",
+      "openGap": "the four negative combinations of this duty are not four dedicated cases of this batch: the aggregate enforces them and this batch proves the positive path and two refusals"
+    },
+    {
+      "id": "D0/T23",
+      "pack": "F3",
+      "normativeId": "T23",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the UI, the API and the runner",
+      "evidence": {
+        "positiveCase": "the F3 player gate and the real route vertical slice: scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs (exit 0) (the display POST, the bounded poll and the capture of the real route)",
+        "negativeCase": "the transport case the display flow sends ONE POST and never a second one",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "one POST, the bounded poll, the exact generation GET without a directory scan and no false completion"
+      },
+      "status": "partial",
+      "openGap": "the real runner path after a Provider synthesis is NOT runnable offline: no Provider and no authorization are permitted in this batch"
+    },
+    {
+      "id": "D0/T24",
+      "pack": "F3",
+      "normativeId": "T24",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the jumpback",
+      "evidence": {
+        "positiveCase": "the F3 player gate: apps/chrome-extension/e2e/v3-b6ae-local-player.mjs",
+        "negativeCase": "the F3 player gate (the presented pixels are compared with the known fixture and the exact target hash is kept)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the exact target is executed by the real local player and the presented pixels match the fixture"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T25",
+      "pack": "F4",
+      "normativeId": "T25",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the publisher",
+      "evidence": {
+        "positiveCase": "the six source positive proof: scripts/stage_b_b5_3/test/b6ae_c_six_source.node-test.mjs (exit 0) (the published package scans 0, 0, 0 and the manifest verifies)",
+        "negativeCase": "the blind projection privacy case (the Provider identity, the secret and the absolute path are refused)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the public payload carries no secret, no path, no raw media and no Provider identity"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T26",
+      "pack": "F4",
+      "normativeId": "T26",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the execution closure",
+      "evidence": {
+        "positiveCase": "the GC-B6O closure owner (lib/execution_closure.mjs) and the harness closure gate",
+        "negativeCase": "the GC-B6O cases (the missing and the drifted contract are refused before the authorization)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the preparation and the child are of one source and an unknown contract is never executed"
+      },
+      "status": "proved",
+      "openGap": ""
+    },
+    {
+      "id": "D0/T27",
+      "pack": "F2",
+      "normativeId": "T27",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the full synthetic composition",
+      "evidence": {
+        "positiveCase": "the P5 resource gate: scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs (exit 0, 4 passed) (the real large legal PNG bundle: two real chapters with real decoded PNGs through the real prepared child)",
+        "negativeCase": "the P5 cases the exact and the one over limits of the frozen caps and the transport refusals",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the composition succeeds inside the budget or fails with an explicit budget failure and never truncates"
+      },
+      "status": "partial",
+      "openGap": "the twelve chapter long GOP and the sparse short window cases are not driven in this batch"
+    },
+    {
+      "id": "D0/T28",
+      "pack": "F2",
+      "normativeId": "T28",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "rule": "the frozen D0 plan duty of docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "productionOwner": "the existing tests",
+      "evidence": {
+        "positiveCase": "the Runtime full gate (the pre existing seed, OCR, visual and comprehension suites)",
+        "negativeCase": "the Runtime full gate (the unchanged failure codes and the unchanged upload counters)",
+        "actualExit": "the raw exit receipts of this batch are in the private attempt root; the safe summary is 03-attempts-summary.json",
+        "observedFact": "the original budgets, the uploads, the failure codes and the thresholds are unchanged"
+      },
+      "status": "proved",
+      "openGap": ""
+    }
+  ]
+}

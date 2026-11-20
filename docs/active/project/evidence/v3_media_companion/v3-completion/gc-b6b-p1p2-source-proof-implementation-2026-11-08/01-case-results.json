@@ -1,0 +1,1127 @@
+{
+ "caseToOwner": [
+  {
+   "caseId": "BD01",
+   "oracle": "every mutable root, alias and tool is owned and bound before the import; the forbidden boundaries are refused",
+   "owner": "the owned root preparation, the socket guard and the OS-credential guard",
+   "result": "PASS"
+  },
+  {
+   "caseId": "BD02",
+   "oracle": "the genuine ASR control reaches an admitted binding and adds no auxiliary operation",
+   "owner": "the acquisition coordinator, the pinned downloader, the real cache, the transcript service and the display service",
+   "result": "PASS"
+  },
+  {
+   "caseId": "BD03",
+   "note": "the case asserted the positive binding and failed with its original exit before the repair; after the repair the same positive assertion holds",
+   "oracle": "the primary subtitle route reaches the SAME admitted binding as the control",
+   "owner": "the primary subtitle route, the visual materializer and the display workspace service",
+   "result": "PASS_UNDER_THE_REPAIR"
+  },
+  {
+   "caseId": "BD04",
+   "oracle": "the first refusal is classified by DELEGATED observation and a cause is named only when the owner was observed to refuse",
+   "owner": "the acquisition proof finalizer, the input authority and the display service",
+   "result": "PASS"
+  },
+  {
+   "caseId": "BD05",
+   "oracle": "a wrong acquisition, a missing acquisition, a wrong source and a corrupted actual audio consumption each refuse, and the head, the artifact bytes and the raw source lifetime stay unchanged",
+   "owner": "the input authority, the transcript consumption store and the display service",
+   "result": "PASS"
+  },
+  {
+   "caseId": "BD06",
+   "oracle": "the same acquisition is reused through the CACHE owner without a credential, a download or another ASR, and a different source runs its own acquisition, cache and visual owners",
+   "owner": "the media cache, the pinned downloader and the visual materializer",
+   "result": "PASS"
+  }
+ ],
+ "compositionClosure": {
+  "changedFileCount": 8,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; it is measured by the modification times of the whole repository and it is exactly the eight active writable files",
+  "changedFiles": [
+   "scripts/stage_b_b5_3/test/operator_python_environment.node-test.mjs",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+   "services/local-runtime/tests/test_v3_media_product_materializer.py",
+   "services/local-runtime/tests/test_wp_b_ac2_lifecycle.py",
+   "services/local-runtime/tests/wp0_r4_harness.py",
+   "services/local-runtime/tests/wp_b_local_import_harness.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the WP0 owned HTTP composition: ONE narrow shared bridge in the fixture consumes the operator bootstrap state, is a no-op only when the authority is fully absent, requires the process class and the method globals to belong to the genuine loaded guard and then invokes the method; the launch declares the pending listener after a successful Popen and before the readiness probe, catches only the known pending ConnectionRefusedError, lets an ownership refusal propagate and terminates plus reaps the exact child and closes the parent log handles on every failure; the fresh capture seed carries the current approved revision 2 while the explicit old-grant negatives stay at revision 1",
+   "2": "the actual test task and run identities are isolated: the AC2 lifecycle owns a module-specific valid task id, the shared make_task_eligible compares the source and the required identity before an existing task is reused and treats a mismatch as a fixture error, the three genuine route failures are preserved, and every actual subtitle child owns a fresh random owned root beneath the existing owned parent with its database, tool and work roots derived from it",
+   "3": "the Python root oracle is finished: the guard root must be a nonempty string, absolute, canonical and non-aliased BEFORE it is compared with the genuine loaded source parent, an empty, relative or aliased root never normalizes into an authority, root-only stays partial, the exact ModuleType, digest and finder checks are kept, and the same root-negative cases now carry valid preceding inputs so the refusal is the root refusal",
+   "4": "the genuine Node child is safe before any execution: the ordinary mode branches before any native import or call and reports metadata only, the verified mode proves the genuine module, the bound version, the marker, the bound source digest, the bound root and the exact finder inside the child and fails closed before the native import, and it proves the guarded constructor ownership before each constructor call",
+   "5": "the actual wrong-task fixture is finished: it supplies the real lease store of the pinned access owner, keeps a valid consent and an other-task lease, holds the actual sandbox and asserts active_task_count() is zero with an empty dedicated root, and counts zero physical download and zero vision dispatch while the exact frozen task-mismatch code survives the real wrapper"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; the bounded actual WP0 positive and startup negative, the AC2 to C2 composition, the duplicate subtitle collector, the safe Node and guard compositions and the BD01 to HTTP composition belong to Codex",
+  "round": "GC-B6B-P1P2-RUNTIME12-COMPOSITION-CLOSURE-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "3a210ce5dd543277b829ebd82323e7a57a405096b4f879edd98e1afa75f2ceb2",
+  "supportSetSize": 77
+ },
+ "correctionRound": {
+  "inputDigestOfTheReview": "2c0ad4d93c16ad9326f631187f617c02be94e8b44eced9cb7c4c6221a72d6e49",
+  "items": [
+   {
+    "correction": "the handoff cases read the authority epoch from the SAME store and assert the context epoch and the audit row epoch explicitly; the state and epoch fences are unchanged",
+    "group": "R2",
+    "item": 1,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the video acquisition initialises its authority context, releases only the ACTUALLY obtained context and always runs the pending teardown; the original expiry or revoke error is never masked and no second authority is selected",
+    "group": "R1/R9",
+    "item": 2,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the provider close of the auxiliary proof is INSIDE the native lane on EVERY path; the exception path closes the actual provider before the lane owner is released and the cleanup failure stays terminal",
+    "group": "R7",
+    "item": 3,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the channel and the lease read the SAME controlled, non-decreasing clock and both are restored; the parent checks the child's ORIGINAL exit and refuses a composition that carries an error; every case asserts that its stage completed before it reads a field",
+    "group": "SR9",
+    "item": 4,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "a NEW primary-ASR composition drives the real primary acquisition, the real consumption and the handoff that exists BEFORE the inference, crosses the natural expiry and proves that the FIRST visual step of that task resolves NO credential, downloads nothing and runs NO further ASR",
+    "group": "R1/R9",
+    "item": 5,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the orchestrator preserves the epoch across the settle, a stale page suppresses the PUBLICATION of the created task and its lease without revoking the task's consumed authority, and the sidepanel refuses a result whose epoch is not provably current",
+    "group": "F3/F4",
+    "item": 6,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the revocation path AWAITS every cancellation and CONSUMES its outcome; a failed cancellation stays observable, keeps its binding and is counted by the production Background",
+    "group": "F4",
+    "item": 7,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "correction": "the terminal evidence rule checks the cleanup of the local processing and the CURRENT source authority of THIS task, not the transcript terminal label; insufficient evidence keeps the binding and refuses the completion; the real next resolve after a cancelled created task creates a NEW task",
+    "group": "F2/F5",
+    "item": 8,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   }
+  ],
+  "round": "2026-11-09 consolidated delta"
+ },
+ "correctiveId": "GC-B6B-P1P2-SOURCE-PROOF-CORRECTIVE-2026-11-09",
+ "evidenceCompletion": {
+  "boundarySubstitutions": [
+   "the model boundary is observed, the real service, stager, validation, budget and cleanup owners are NOT replaced",
+   "the operating system deletion fails at the sandbox boundary, the real downloader deletion path is exercised",
+   "the transcript service MODULE time dependency is replaced by a controlled proxy; the process global clock is NOT touched",
+   "the real commit is wrapped TRANSPARENTLY: the same temporary credentials container and the same temporary cookiefile are checked at the boundary where the real commit is about to be delegated, and the original commit is then delegated unchanged"
+  ],
+  "cases": [
+   {
+    "case": "test_r1_the_temporary_credentials_and_the_cookiefile_are_released",
+    "evidence": {
+     "cases": 52,
+     "elapsedSeconds": 151.54,
+     "failed": 1,
+     "note": "this run proves the R1 naming and the R8 exact anchor arrays PASSED; its single failure is the R7 combination identity collision",
+     "originalExitCode": 1,
+     "passed": 52,
+     "receiptSha256": "9d4de786f0ae5061cad1e181205ee83de12b320d86bd72928047cd542bc71774",
+     "run": "the frozen three-file targeted command of 2026-11-09 (attempt 06)"
+    },
+    "group": "R1",
+    "item": 1,
+    "observation": "the DYNAMIC facts at the REAL commit boundary: the LEASE material of the selected context is empty and the REAL temporary cookiefile of this download is gone; the caller's temporary credentials LIST is cleared by the STATIC production order credentials.clear() -> _release_access() -> _commit_handoff() on the SAME selected context and is NOT captured directly; no memory erasure is claimed",
+    "owner": "the real downloader, the real lease store and the real media cache",
+    "state": "EXECUTED_AND_PASSED"
+   },
+   {
+    "case": "test_r2_the_commit_of_a_cancelled_source_is_refused and test_r2_the_commit_of_a_changed_persistent_generation_is_refused",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R2",
+    "item": 2,
+    "observation": "a cancelled source authority and a changed persistent generation both refuse the commit and leave NO handoff row",
+    "owner": "the real ProcessingHandoffOwner.commit, the real task store fence and the real credential guard",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r3_the_wav_deletion_failure_of_the_downloader_is_terminal and test_r3_the_model_close_failure_is_terminal",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R3",
+    "item": 3,
+    "observation": "an operating system deletion failure and a model close failure both reach a terminal cleanup and publish no consumption",
+    "owner": "the real downloader release of the WAV it owns, the real sandbox deletion and the real model close",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r4_the_real_commit_survives_the_expiry_and_the_original_token_revokes_it and test_r4_the_persistent_change_stops_the_bound_task",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R4",
+    "item": 4,
+    "observation": "the real commit registers the stop and the consumed handoff; the natural expiry and the original token revoke the task and the persistent change stops the bound task",
+    "owner": "the real commit of the handoff owner, the real lease revocation and the real persistent authority",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r5_the_proof_owns_the_task_before_the_primary_request",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R5",
+    "item": 5,
+    "observation": "the proof really holds the reservation at the model boundary, the primary request refuses and the other owner staging is untouched; the reservation is empty afterwards",
+    "owner": "the real transcript service reservation and the real primary request",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r6_the_input_drift_during_the_real_inference_is_refused and test_r6_the_cancellation_during_the_close_refuses_the_publication",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R6",
+    "item": 6,
+    "observation": "the staged bytes change during the real inference and the cancellation arrives during the close; both refuse the publication",
+    "owner": "the real staged input owner and the real final cancellation barrier",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r7_the_wait_for_the_native_lane_is_cancellable and test_r7_the_load_and_the_close_share_the_one_budget",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R7",
+    "item": 7,
+    "observation": "the lane wait is cancellable, the load and the close share ONE budget and the lane is held through the close; the budget is exhausted WITHOUT sleeping for the limit",
+    "owner": "the real native lane and the real monotonic budget of the transcript service",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   },
+   {
+    "case": "test_r8_the_final_catalog_carries_the_translated_and_the_movie_times",
+    "evidence": {
+     "cases": 52,
+     "elapsedSeconds": 151.54,
+     "failed": 1,
+     "note": "this run proves the R1 naming and the R8 exact anchor arrays PASSED; its single failure is the R7 combination identity collision",
+     "originalExitCode": 1,
+     "passed": 52,
+     "receiptSha256": "9d4de786f0ae5061cad1e181205ee83de12b320d86bd72928047cd542bc71774",
+     "run": "the frozen three-file targeted command of 2026-11-09 (attempt 06)"
+    },
+    "group": "R8",
+    "item": 8,
+    "observation": "the COMPLETE expected transcript anchor arrays: the subtitle route is [(0, 29500)] and the ASR route is [(offset, 29500 + offset)] with type(offset) is int; the authored transcript is six segments over 0..29500 ms, so the real compaction produces exactly ONE transcript bucket; the expectation is NOT derived from the observed catalog",
+    "owner": "the durable store of the product: the compaction buckets, the head and the catalog hash of the generation",
+    "state": "EXECUTED_AND_PASSED"
+   },
+   {
+    "case": "test_r9_the_old_local_handle_cannot_be_revived_after_the_owner_changed",
+    "evidence": {
+     "attempt": "attempt-03",
+     "deselected": 85,
+     "elapsedSeconds": 105.0,
+     "failed": 0,
+     "logSha256": "d2c978fbaff1fc1f78bc0bca229d189e55721f88ef8d463f56ca8e1ff8c6bdc2",
+     "originalExitCode": 0,
+     "passed": 19
+    },
+    "group": "R9",
+    "item": 9,
+    "observation": "a new runtime owner epoch cannot revive the old local handle while the completed consumption stays readable",
+    "owner": "the real persistent task store, the real handoff owner and the real consumption store",
+    "state": "EXECUTED_IN_THE_BOUNDED_DEBUG_DELEGATION"
+   }
+  ],
+  "combinationIdentityCollision": {
+   "case": "test_r7_the_load_and_the_close_share_the_one_budget",
+   "cause": "the earlier SR7 case really stopped the task media_task_+a*32 on the shared owned_app and this case reused the same literal id, so the production correctly returned V3_MEDIA_SOURCE_PROOF_STOPPED and the load never ran",
+   "correction": "ONLY the literal per-case identities changed: the load task and acquisition use 5dfe900e3a407d3f4b1a34c055ffb29d and the close ones ebe452c174cfcca0e08d339788c625bf; the earlier SR7 case, its stop latch, the attempts, the budgets and every assertion are untouched",
+   "productionChanged": false,
+   "state": "WRITTEN_AND_NOT_EXECUTED"
+  },
+  "groupCompositions": [
+   "the acquisition and handoff lifecycle",
+   "the handoff authorization and recovery",
+   "the auxiliary consumption direct owner",
+   "the single clock budget and the final time axis"
+  ],
+  "noNewFramework": "the cases reuse the existing owned fixture, the existing Event barriers and the existing input construction",
+  "notExecuted": [
+   "the frozen three-file targeted command over the whole three files",
+   "the full Runtime suite",
+   "the frontend typecheck, the frontend build and the frontend targeted files",
+   "the consolidated Stage B suite",
+   "the fixture identity correction of this round (the literal per-case task and acquisition ids of test_r7_the_load_and_the_close_share_the_one_budget)"
+  ],
+  "round": "2026-11-09 concentrated evidence completion of the existing R groups",
+  "scope": [
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py"
+  ],
+  "scopeNote": "no production, frontend, policy or private helper file was changed in this round",
+  "selection": "the bounded debug delegation selected the R group cases plus the real 250 ms audio lineage case; 19 cases passed with the original exit 0",
+  "staticAndDynamicEvidence": {
+   "dynamic": [
+    "the LEASE material of the selected context is empty at the REAL commit boundary",
+    "the REAL temporary cookiefile of this download is gone at the REAL commit boundary"
+   ],
+   "notClaimed": [
+    "the caller's local credentials list is not captured directly",
+    "no physical memory erasure is claimed"
+   ],
+   "static": [
+    "the production order credentials.clear() -> _release_access() -> _commit_handoff() acts on the SAME selected context"
+   ]
+  }
+ },
+ "finalNarrowDelta": {
+  "actualReceiptsPreserved": {
+   "composition15": "PASSED 43 with stable sources and closed groups",
+   "node15": "PASSED 6, FAILED 1, original/wrapper 1: the genuine guarded native refusal POSITIVE PASSED and the new wrong-source negative was rejected EARLIER by the actual pinned sitecustomize startup (exit 75, exact safe stderr 'validation operator bootstrap refused'), not by the payload's later identity check",
+   "receipts": "the actual composition15 and Node15 receipts are historical attempts of this batch; they are preserved unchanged and are not re-issued or re-interpreted"
+  },
+  "changedFileCount": 4,
+  "changedFileCountNote": "the ACTUAL number of files this narrow delta changed; it is measured by the modification times of the whole repository and it is exactly the four active writable files",
+  "changedFiles": [
+   "scripts/stage_b_b5_3/test/operator_python_environment.node-test.mjs",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/wp0_r4_harness.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the verified listener bridge REFUSES a missing class declaration method: the comparison is never skipped and the actual class method must be the bound method function of the genuine guard; the successful-instance ownership of the actual private guard is relied upon and no process, caller PID or protocol is fabricated",
+   "2": "the WP0 parent log handles are owned from the FIRST successful open, so a failed stderr open still closes stdout; the exact owned child is always reaped, even when the SIGTERM finds it already exited; after the kill and the wait a None is NOT a successful cleanup and the observable cleanup failure is stronger than the startup failure while the original startup cause, the owned PID and the child logs are preserved; no process name and no process group is ever killed",
+   "3": "the guard root is compared with its RAW supplied string before the path normalization can erase a lexical alias: the dot-segment, the symlink and the dotdot forms are ROOT-specific refusals and never a normalization into a valid authority; the SAME existing root-negative matrix uses a dot-segment lexical alias beside the symlink alias with otherwise valid preceding inputs and no new combinatorial matrix",
+   "4": "the wrong-source negative asserts the EXACT boundary of its mode: the verified operator mode expects the pinned sitecustomize startup refusal with exit 75 and the exact safe diagnostic and the non-entry into the payload and the native imports, the ordinary mode keeps its actual payload-side refusal and that refusal is the payload's FIRST identity fact, the missing operator marker, so it never depends on whether a stock distribution sitecustomize is loaded; an arbitrary non-zero exit and a broadened regex are not accepted, no native module is imported or called in the ordinary mode, the real negative receipt is preserved and there is no native fallback"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; Codex runs the small impacted root and launch proofs and the required serial gates",
+  "round": "GC-B6B-P1P2-RUNTIME12-FINAL-NARROW-DELTA-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "f8577d18d14bedc9b2b3df38636148d1a886631fcb50e27d49148ac59c47aa89",
+  "supportSetSize": 77
+ },
+ "focusedRuntimeGate": {
+  "argv": [
+   "-m",
+   "pytest",
+   "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+   "tests/test_v3_b6b_subtitle_source_proof.py",
+   "tests/test_v3_b6b_processing_handoff.py",
+   "-q"
+  ],
+  "attemptId": "p1p2-focused-runtime-14-20261108T160704Z",
+  "caseCount": 30,
+  "coversSourceState": "the source state as of this attempt; the consolidated product corrections and the NEW decisive cases of 2026-11-09 are NOT covered by it",
+  "failed": 0,
+  "note": "the 30 assertions are the six diagnostic cases, the twelve source-proof cases and the twelve handoff cases of the focused Runtime gate",
+  "originalExitCode": 0,
+  "passed": 30,
+  "stale": true
+ },
+ "frontendGates": {
+  "policyNodeTest": {
+   "argv": [
+    "node",
+    "--test",
+    "scripts/stage_b_b5_3/test/b6_source_proof_policy.node-test.mjs"
+   ],
+   "attemptId": "p1p2-node-test-02-20261108T152119Z",
+   "caseCount": 5,
+   "originalExitCode": 0
+  },
+  "typecheck": {
+   "argv": [
+    "pnpm",
+    "typecheck"
+   ],
+   "attemptId": "p1p2-fe-typecheck-05-20261108T160104Z",
+   "originalExitCode": 0
+  },
+  "vitest": {
+   "argv": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+    "src/modules/media_companion/tests/PortalProcessingOwnerComposition.test.ts"
+   ],
+   "attemptId": "p1p2-fe-vitest-04-20261108T160122Z",
+   "caseCount": 24,
+   "originalExitCode": 0
+  }
+ },
+ "frontendGroups": [
+  {
+   "group": "F1",
+   "owner": "the execution closure declarations",
+   "result": "PASS"
+  },
+  {
+   "group": "F2",
+   "owner": "the acquisition client, the page collector and the processing owner guard",
+   "result": "PASS"
+  },
+  {
+   "group": "F3",
+   "owner": "the Background tab events and the guard epoch",
+   "result": "PASS"
+  },
+  {
+   "group": "F4",
+   "owner": "the Background cancellation and revocation owners",
+   "result": "PASS"
+  },
+  {
+   "group": "F5",
+   "owner": "the authoritative terminal evidence of a lifetime binding",
+   "result": "PASS"
+  },
+  {
+   "group": "F6",
+   "note": "written on 2026-11-09 and NOT executed: the operator handoff validation is pending",
+   "oracle": "the lifetime message is accepted only from THIS extension with the exact frozen shape; the revocation stops exactly the REGISTERED tasks and a failed cancellation stays observable",
+   "owner": "the Background lifetime decision and the processing owner guard",
+   "result": "NOT_EXECUTED"
+  }
+ ],
+ "minimalContinuation": {
+  "items": [
+   {
+    "cause": "the fixture replaced the package symbols AFTER the application imported them, so the application's provider factory still built the uninstrumented class and the transcription observation stayed at zero",
+    "correction": "the observation is installed at the ACTUAL ML factory delegate, the class that the application instantiates, and it is restored afterwards; at the call point it READS the durable handoff row of its owner and never fills one in",
+    "group": "SR9 ASR",
+    "item": 1,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   },
+   {
+    "cause": "the source identity carried the unit 1 while the request carried the playback unit 41828944992, and the request validator correctly refused the mismatch",
+    "correction": "ONE legal identity is constructed, the unit of the source identity and the playback unit of the request are the same, the validator is unchanged, and the terminal old-ID refusal is proved AFTER the cancellation and BEFORE any new active task exists",
+    "group": "SR10 next resolve",
+    "item": 2,
+    "state": "IMPLEMENTED_NOT_EXECUTED"
+   }
+  ],
+  "round": "2026-11-09 minimal continuation of the two test wiring points",
+  "scope": [
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py"
+  ],
+  "scopeNote": "no production, frontend, policy or private helper file was changed in this round",
+  "staticDeltaReview": {
+   "bothReadOnly": true,
+   "frontendReviewer": "01a1bc37-d47e-7c23-8867-5f27e8074349",
+   "note": "the specified source delta has no remaining concrete Blocking or Major finding; this is NOT a whole-batch acceptance",
+   "runtimeReviewer": "01a1bc37-d453-7713-b8a9-93e23a2be6f1"
+  }
+ },
+ "note": "the six diagnostic cases and the source-proof groups are REGRESSION groups of one repair; they are not a new release denominator and they do not reopen the accepted 75 duties.  The corrected source of 2026-11-09 carries the eight consolidated corrections and the decisive cases; NONE of it has been gated.",
+ "packetId": "GC-B6B-P1P2-SOURCE-PROOF",
+ "residualGaps": [
+  {
+   "closed": false,
+   "gap": "the historical deletion of the five early attempts of the ORIGINAL diagnosis batch remains irrecoverable",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the private recorder probes of the OP1-OP6 correction are captured by the operator, not by this batch",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the fourteen source paths changed after the recorded focused gate carry the consolidated corrections and the new decisive cases; NO gate covers them yet",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the new SR9, SR10 and F6 cases are written but NOT executed: no test, no probe and no full gate was launched by this contributor after the helper ownership release",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the private helper bytes of the released revision are NOT executed by this contributor: the operator handoff validation and the outer capture belong to Codex",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the corrected source of 2026-11-09 was NOT gated by this contributor: the sixteen changed paths carry the corrections and the decisive cases and no gate covers them",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the SR9 subtitle composition and the SR9 primary-ASR composition are written and NOT executed: the controlled clock, the early handoff and the first visual after the expiry are unproved by this round",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the recorded 2026-11-09 runs (Runtime 36 with 3 failures and the frontend 59 with 1 failure) cover the PRE-correction source and are preserved unchanged; they are not evidence for the corrected source",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the historical side effect of the app-import smoke test on the DEFAULT database root and the DEFAULT managed-tool root remains UNKNOWN and is not reconstructed",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the two minimal-continuation corrections are written and NOT executed: the transcription observation, the handoff at the call point and the terminal old-ID refusal are unproved by this round",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the recorded Runtime run of 39 cases (37 passed, 2 failed, original exit 1) covers the source BEFORE the two corrections; the frontend run of 65 cases stays valid as TARGETED evidence because the frontend bytes are unchanged, and it is NOT a full gate",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the frontend 65/65 stays valid as TARGETED evidence because the frontend bytes are unchanged; it is NOT a full frontend gate and NOT a whole-batch acceptance",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the pre-declaration argv of the third debug attempt was erroneous and the start file was overwritten in the same minute the child started; the deviation is confined to the metadata and the ACTUAL execution was correct and within the allowed scope",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the original R group obligations are still finally recomputed by the independent reviewer from the receipts; the static closure and the targeted 19 cases do not turn them green by themselves",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the frozen three-file targeted command, the related audio lineage regression, the full Runtime suite, the frontend gates and the Stage B suite were NOT run by this contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the fixture identity correction of this round is written and NOT executed: the delegated starts are exhausted at 3 of 3",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the frozen three-file targeted command of 2026-11-09 was 52 passed / 1 failed with the original exit 1: its single failure is the R7 combination identity collision, which is corrected but not yet executed",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the full Runtime collection of 2026-11-09 produced 29 collection errors and ZERO test bodies with the original exit 2: the native credential guard correctly refused the eager application initialization.  It is NOT a collection pass and the guard is NOT weakened; the receipt d90060a5a74ad16a6c2846b0d1388cd0687d171101e93039cf0bd3151de67a9f is preserved",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the test bootstrap and boundary lifetime batch and the fixture identity correction are written and NOT executed: the delegated starts are exhausted at 3 of 3",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the bounded review delta A-D of the test bootstrap and boundary lifetime is written and NOT executed: the delegated starts are exhausted at 3 of 3",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the final narrow delta (the cold restoration source and the honest failed-setup labelling) is written and NOT executed: the delegated starts are exhausted at 3 of 3",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the guarded full collection of 2271 cases and the ordered cross-module smoke of 4 cases passed on the PRIOR 08 input; they are retained with that input and are NOT a whole product PASS and do not cover this round's delta",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the full Runtime of the source input 09 was SAFETY-INTERRUPTED (wrapper 143, original exit null, signal SIGTERM, group closed) after the legacy child PYTHONPATH replacement exposed a guard inheritance gap; the actual prior native child boundary state is UNKNOWN, so no complete pytest result and no zero side effect are claimed",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the previous five tests stay 4 passed / 1 error with the original exit 1: they are NOT a full run and NOT a product PASS",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the complete Runtime of the source input 11 was COST-STOPPED (wrapper 143, original exit null, signal SIGTERM, group empty) because the ordinary guard over-rejected the EXISTING display -I namespace, chroot and seccomp domain; there is NO completed full Runtime and NO product PASS",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the real affected legacy and native five stay 4 passed / 1 error with the original exit 1 (the uvloop registration case) and the repaired owned HTTP case is 1/1 with the original exit 0; neither is a full run",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the Runtime12 consolidated correction is written and NOT executed: the delegated starts are exhausted at 3 of 3 and Codex verifies the serial commands",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the actual full Runtime12 of the PRE-correction source ended with the original exit 1 (2092 passed, 109 failed, 72 errors, 3 skipped): it is an honest negative and NOT a full PASS",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the closure round of 2026-11-09 is written and NOT executed: the eleven changed files carry the nine grouped review corrections and no test, probe or build was launched by the contributor because the delegated starts are exhausted at 3 of 3",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the per-file input13 digest of seven of the eleven changed Python paths is NOT independently recorded in this package; those entries carry the FINAL digest only, the input13 aggregate is the bound for them and no before digest is invented",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the held audio_lineage fixture does NOT close the missed provenance 250 ms case: the claim is removed and the provenance fixture itself now selects the WAV-local ASR route",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the composition closure round of 2026-11-09 is written and NOT executed: the eight changed files carry the five grouped corrections and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the private operator listener declaration is Codex's: its own source binding, its noncontributor review and the bounded actual child, kernel and file descriptor proof are outstanding, so the WP0 positive and startup negative compositions are unproved by this round",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the fresh random owned root per actual subtitle child is source-confirmed ONLY: it does not prove the precise earlier stages-empty exception, which remains unknown until the actual rerun",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the final narrow delta of 2026-11-09 is written and NOT executed: the four changed files carry the four grouped corrections of the independent delta and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the Node15 negative is preserved as the real receipt it is: the corrected wrong-source oracle (the pinned startup refusal with exit 75 and the exact safe diagnostic) is written but only Codex can rerun it, so the corrected negative is unproved by this round",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the stop propagation closure round of 2026-11-09 is written and NOT executed: the sixteen changed files carry the two real Majors (the primary consumed a different Event and the acquisition child could not be cancelled) and the three existing frontend proofs, and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the per file submission16 digest is recorded for the five paths this package still holds and is NOT independently recorded for the other eleven; the submission16 aggregate is the bound for them and no before digest was invented",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the source17 consolidated correction is written and NOT executed: the nine changed files carry the eight Runtime and process items and the five frontend proof corrections, and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the persistent disable stops the bound task at the OWNER level; the primary of a task lease is never stopped by the persistent generation, which is a DIFFERENT authority, so no primary-level persistent case is claimed",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the source18 consumer proof completion is written and NOT executed: the five changed files carry the six consumer proof gaps and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the source19 exact test-wiring delta is written and NOT executed: the three changed files carry the five concrete gaps and no test, probe or build was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the offline semantic binding diagnosis is written and NOT executed: the seven allowed paths carry the private structural diagnostic, the strict runner projection and the focused cases, and no test, probe, build, import, model read, Runtime or network action was launched by the contributor",
+   "reconstructionAttempted": false
+  },
+  {
+   "closed": false,
+   "gap": "the five child10 rows stay UNATTRIBUTED: the packet makes the binding decision observable and it does not establish a production root cause",
+   "reconstructionAttempted": false
+  }
+ ],
+ "reviewClosure": {
+  "changedFileCount": 11,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; it is measured by the modification times of all 77 support paths and is not forced to 17, 18 or 22",
+  "changedFiles": [
+   "scripts/stage_b_b5_3/test/_fixtures/operator_python_environment.mjs",
+   "scripts/stage_b_b5_3/test/_fixtures/six_source_composition.mjs",
+   "scripts/stage_b_b5_3/test/operator_python_environment.node-test.mjs",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py",
+   "services/local-runtime/tests/test_v3_b6ae_c_provenance.py",
+   "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/test_v3_media_credential_channel.py",
+   "services/local-runtime/tests/test_v3_media_product_materializer.py",
+   "services/local-runtime/tests/test_v3_yt_dlp_downloader.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the failed 250 ms provenance case now selects the WAV-local credentialed_media_asr route IN ITS OWN fixture; the 250/350 and the original-input-not-mutated assertions are kept and the production guard is NOT weakened",
+   "2": "the visual wrong-task negative now uses a REAL pinned access owner for ANOTHER task and a current-signature boundary double that consumes the lazy access before any download; it asserts the frozen V3_MEDIA_LEASE_TASK_MISMATCH in the actual materializer wrapper with zero download, vision and staging residue",
+   "3": "the two cached-download boundary doubles accept the optional timeout keyword the production passes even when it is None; the real mux, PCM, cache and byte oracles are unchanged",
+   "4": "the revision negative mutates to the explicit OLD revision 1 and keeps the exact V3_MEDIA_POLICY_REVISION_MISMATCH with zero lease allocation",
+   "5": "the Python bootstrap consumes NAVIA_VALIDATION_GUARD_ROOT: key presence joins the absent and partial classification and the supplied canonical root must be the parent of the genuine loaded guard source; the guard is never imported or reloaded and no expected digest is generated",
+   "6": "ONE complete Node environment owner serves the six server sites and the app-importing seeders including the six-source SEEDER; the ordinary mode returns the authored child environment unchanged, the verified mode carries the bound authority and the owned mutable roots, the authored overrides win, a per-child substitution is refused before the spawn and there is no ambient-root fallback",
+   "7": "the Node fixtures are corrected: the synthetic guard root writes and hashes the explicit protocol file isolated_entry.py, the malformed case matches the real lowercase diagnostic, and the genuine child consumes the builder result directly and proves the loaded module, the bound source digest, the active finder type and globals and the native refusals before any OS delegate",
+   "8": "BD01 exercises a real external_guard_scope setup failure and a real body failure and asserts the exact six ENTRY restoration through the scope's own finally",
+   "9": "the metadata is reconciled against the correct before input: the actual change count is ELEVEN and is measured by the modification times of all 77 support paths; the earlier 17 and 18 were partial scope counts and the 22 was the writable scope"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "the delegated starts are exhausted at 3 of 3; the ACTUAL BD01 run, the existing real owned HTTP run, the focused Runtime12 gate and the serial complete gates are Codex's to execute",
+  "round": "GC-B6B-P1P2-RUNTIME12-REVIEW-CLOSURE-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "staticReviewSubmissions": [
+   "01a1bd41-0ba9-7a13-b285-4c6cceb2d389",
+   "01a1bd41-0bd4-7313-9c4b-2853b6059a1c",
+   "01a1bd41-0c04-7ee2-b0d8-813d05df190d"
+  ],
+  "supportSetMembership": "63 present declared paths + 1 lineage support file + 1 conftest bootstrap support file + 4 additional legacy Python tests + 8 Node support files",
+  "supportSetSize": 77
+ },
+ "runtime12Correction": {
+  "actualFullRuntime12": "original exit 1, 2092 passed, 109 failed, 72 errors, 3 skipped, 2155.04 s; NOT a full PASS",
+  "groups": {
+   "A": "the context resolution preserves the legacy direct list until the decision owner; the real mux and direct-list positives remain",
+   "B": "one narrow shared external-guard scope captures the ACTUAL six ENTRY objects, proves the REAL refusals and restores them in reverse order, also on a setup or body failure; the constructor wrappers capture each store's OWN initializer",
+   "C": "the local-import helper, the coordinator positives, the BrokenCoordinator, the real-app credential positives, the visual doubles, the pure 250 ms fixture and the P1 next-resolve identity are aligned to the current policy and the real owners",
+   "D": "one Node to Python environment owner serves the six server sites and the app-importing seeders; the authority is independent and a per-child substitution is refused before the spawn",
+   "E": "the evidence and the handoff"
+  },
+  "notAProductPass": true,
+  "reason": "the delegated starts are exhausted at 3 of 3; Codex verifies the serial commands",
+  "round": "2026-11-09 the Runtime12 consolidated correction",
+  "state": "WRITTEN_NOT_EXECUTED"
+ },
+ "schemaVersion": "navia-gc-b6b-p1p2-source-proof-results/v1",
+ "semanticBindingDiagnosis": {
+  "caseOwnerMap": {
+   "S1": "input_authority.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s1_the_reader_result_is_unchanged_with_the_facts",
+   "S10": "run_one_bvid.mjs -> b6b_semantic_binding_diagnostic.node-test.mjs::a missing binding keeps the EXISTING stable harness code",
+   "S11": "display_representation/service.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s11_the_diagnostic_carries_only_the_fixed_facts",
+   "S12": "binding_acquisition_fixture.py -> the owned roots and processes of the existing real compositions are unchanged",
+   "S2": "display_representation/service.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s2_* and test_v3_b6b_semantic_binding_diagnostic.py::test_s3_the_source_facts_are_fixed_enums_only",
+   "S3": "input_authority.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s3_a_skipped_dependency_is_never_false_and_never_a_proved_zero",
+   "S4": "binding_acquisition_fixture.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s4_the_real_subtitle_composition_reaches_a_bound_workspace and test_v3_b6b_subtitle_source_proof.py::test_sr1_the_real_composition_reaches_a_bound_workspace",
+   "S5": "binding_acquisition_fixture.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s5_the_diagnostic_binds_the_same_task_and_private_root",
+   "S6": "binding_acquisition_fixture.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s6_the_original_real_owners_remain_real",
+   "S7": "binding_acquisition_fixture.py -> test_v3_b6b_subtitle_source_proof.py::test_sr9_the_primary_asr_hands_off_before_the_inference (the existing fail-closed cases are unchanged)",
+   "S8": "display_representation/service.py -> test_v3_b6b_semantic_binding_diagnostic.py::test_s8_an_unwritable_diagnostic_sink_leaves_the_result_unchanged",
+   "S9": "run_one_bvid.mjs -> b6b_semantic_binding_diagnostic.node-test.mjs::the runner projects ONLY the fixed branch and the fixed facts"
+  },
+  "changedFileCount": 7,
+  "changedFiles": [
+   "scripts/stage_b_b5_3/run_one_bvid.mjs",
+   "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+   "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py"
+  ],
+  "diagnosticRecord": {
+   "bindingBranch": {
+    "owner": "display_representation/service.py",
+    "values": [
+     "no_head",
+     "missing_semantic_record",
+     "source_unqualified",
+     "bound"
+    ]
+   },
+   "keys": [
+    "schemaVersion",
+    "taskId",
+    "bindingBranch",
+    "sourceFacts"
+   ],
+   "never": "it is not a public API, not a workspace field, not an authority and never a gate",
+   "path": "<product-evidence>/diagnostics/<taskId>/semantic-binding-diagnostic.json",
+   "schemaVersion": "v3-media-semantic-binding-diagnostic/v1",
+   "sourceFacts": {
+    "keys": [
+     "sourceDocument",
+     "sourceMapping",
+     "sourceExtraction",
+     "sourceAsrConsumption",
+     "sourceAudioOrigin",
+     "inputAuthority"
+    ],
+    "owner": "input_authority.py",
+    "values": [
+     "present",
+     "absent",
+     "invalid",
+     "unavailable",
+     "not_applicable",
+     "not_checked"
+    ]
+   },
+   "write": "best effort, atomic (temporary file plus replace), mode 0600, under the owned product-evidence diagnostics root of the task"
+  },
+  "executed": false,
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "the writer executes no test, probe, build, import, model read, network or Runtime action; Codex owns the isolated serial verification lane",
+  "round": "GC-B6B-SEMANTIC-BINDING-DIAGNOSIS-2026-11-09",
+  "runnerProjection": {
+   "excluded": "the task identifier, every other identifier, a path, a URL, a Provider or model identity, a title, a text, a media and a secret",
+   "keys": [
+    "schemaVersion",
+    "bindingBranch",
+    "sourceFacts"
+   ],
+   "owner": "run_one_bvid.mjs"
+  },
+  "state": "WRITTEN_NOT_EXECUTED"
+ },
+ "source17Correction": {
+  "actualReceiptsPreserved": {
+   "focus16": "the frozen three-file Runtime focus16: 73 passed, original/wrapper 0, 153.42 s",
+   "receipts": "every actual receipt of this batch is preserved unchanged: it is neither re-issued, re-run nor re-interpreted",
+   "replay16": "all 181 actual Runtime12 negatives replay16: 180 passed, 1 failed, original/wrapper 1, 574.43 s",
+   "typecheck17": "the actual typecheck17 passed with original exit 0; it is a COMPILATION result and not implementation acceptance"
+  },
+  "beforeAggregateSha256": "60acb86208bf7b78a2482c17285ce31834733f1eb4fd9685c1a2dc75da52ff5b",
+  "changedFileCount": 9,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; the other paths of the sixteen keep their source17 bytes and are listed with their unchanged digests",
+  "changedFiles": [
+   "apps/chrome-extension/src/modules/media_companion/tests/MediaCompanionStageAComposition.test.tsx",
+   "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+   "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/processing_handoff.py",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+   "services/local-runtime/tests/test_v3_yt_dlp_downloader.py"
+  ],
+  "executed": false,
+  "frontendItems": {
+   "1": "each actual Chrome event name is bound to its OWN listener collector and the real Background listeners are driven",
+   "2": "the Runtime mocks match the actual runtimeClient contracts and are routed by BOTH the exact method and path, and an unknown transport refuses",
+   "3": "the actual revoke_policy keeps sendResponse PENDING until the real cancellation settles, a registration that spans the actual removal of its tab is refused and a genuine harmless reload with status loading survives",
+   "4": "the entry global property descriptors are snapshotted and restored and every owned deferred cancellation and the final retry are drained",
+   "5": "the real Stage A case is retained and asserts that the CREATED task revoked nothing before the genuine source change, and the resolved-false release branch AND the throwing-release coverage are preserved"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; Codex performs the safety review and the serial verification",
+  "round": "GC-B6B-P1P2-SOURCE17-CONSOLIDATED-CORRECTION-2026-11-09",
+  "runtimeAndProcessItems": {
+   "1": "the extraction checks the stop before the spawn, during the stderr processing and in the EOF-to-wait interval, that interval became a BOUNDED poll under the SAME total deadline, the stop is checked immediately before the successful return and the recorded OWNED group is evaluated after the launcher exit and reap: a residual owned group can never be a success and the cleanup never targets the parent group",
+   "2": "the downloader process cases use a CORRECTLY BOUND spawn replacement, capture the OWNED group at the spawn and prove that an ACTUAL child ran and that the ENTIRE owned group is gone",
+   "3": "the shared fixture keeps the credential observation separate, fires the COMPLETION observer once after the actual process success and never on a cancellation or a failure, and the delegating context manager returns its wrapper",
+   "4": "the commit CONSUMES the boolean of its second stop registration and refuses before any visible grant or consumed change, and a REAL false registration is exercised",
+   "5": "BD07 uses the REAL authority epoch of its store through the pinned access helper and the production fence is NOT relaxed",
+   "6": "the ACTUAL primary consumer cases stop the REAL inference at the provider barrier with the SAME Event: the active revoke and the natural expiry with the ORIGINAL token, and the primary publishes no private result, no consumption and no success",
+   "7": "the ACTUAL acquisition with a RUNNING owned child proves the signal propagation, the owned group exit, the worker-owned cleanup and the absence of a handoff or a consumption, and the executing cancel still returns 409",
+   "8": "the delayed authority callback is an ORDERED BARRIER after a real credential mutation and the local-processing authority guard rejects the publication while the Event is unset"
+  },
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "ed7ad7a2e5da3f2403629d0f222067be859c1635f52fc06170b735fc7f47c087",
+  "supportSetSize": 77,
+  "unchangedFileCount": 7
+ },
+ "source18ProofCompletion": {
+  "actualReceiptsPreserved": {
+   "command18": "the actual bounded source18 command is TERMINAL: the downloader file plus the two actual primary revoke cases 10 passed, 43.16 s, original/wrapper 0; receipt SHA 08a83e708370f98995b03b6f7320bc9f8922d007c417fa829521f095cb559e30, log SHA 4ae7e0bec4b22f78708e1dd9f04f7c51e2d65a94fbdc7352038a1b6ded99d293; the log was verified, the group and all preparation groups were proven empty and the 77 and 1986 selected sources stayed stable",
+   "receipts": "every actual receipt is preserved unchanged: it is neither re-issued, re-run nor re-interpreted, and the unchanged cases are NOT rerun merely to refresh numbers",
+   "typecheck18": "the actual typecheck18 exit 0, receipt SHA 570f29dafb64ed35b2faf025732d1bf5b608f71cf57a639af92cd10155da6528"
+  },
+  "beforeAggregateSha256": "43fb2c1fd4fffa3e3e21e7797c149d9c1581a26056d0a0528a845ba973e6da79",
+  "changedFileCount": 5,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; the other paths of the sixteen keep their source18 bytes",
+  "changedFiles": [
+   "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the persistent primary reuses the SR9 driver with the GENUINE app.media_portal_settings_store: the acquisition and its handoff really select the persistent_session mode and its generation, the persistent disable at the real provider transcribe barrier stops the ACTUAL consumer and no result, consumption or success is published",
+   "2": "the delayed callback commits the ACTUAL verified input FIRST, proves that the local-processing guard can enter BEFORE the revoke and refuses the publication while the Event is still unset, with the finally release and join kept",
+   "3": "the actual acquisition waits for the SPAWNED child's own readiness signal and retains its PGID, keeps the transport blocked after the cancellation until the stop terminates the group and the worker, uses the release file ONLY as the failure and finally fallback, reuses the helper for the revoke and the expiry triggers and asserts the actual cookie and staging residual counts, the absent handoff and consumption and the preserved executing-cancel 409",
+   "4": "the frontend imports the production PORTAL_SESSION_MESSAGE_TYPE, drives a successful revoke_policy and its actual response stays pending until the cancellation settles",
+   "5": "the frontend mocks answer with the COMPLETE MediaTranscriptProjection and MediaAcquisitionTask DTOs, are routed by BOTH the exact method and the exact task or source route and make the false complete refuse because the well-shaped evidence is INSUFFICIENT",
+   "6": "the frontend waits for the deferred authority request to ENTER before the tab removal and the release, snapshots every directly assigned Background global descriptor before the import and restores it in a finally, awaits the complete operations and lets the failed retry reach its completion"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; Codex performs the safety review and the serial verification",
+  "round": "GC-B6B-P1P2-SOURCE18-CONSUMER-PROOF-COMPLETION-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "61b26f415e8f5e7609a2bc8ca5f46539653c1ba1033a9693978737cfa40215b8",
+  "supportSetSize": 77,
+  "unchangedFileCount": 11
+ },
+ "source19TestWiringDelta": {
+  "actualReceiptsPreserved": {
+   "frontend19": "the actual three-file frontend execution is TERMINAL: 65 passed, 2 failed, 23.12 s, original/wrapper 1, receipt SHA 2649f211391e9394998a95fa20e7f448ec2adab562e12b3eaa5bdf42f863a5b1; both command logs were verified, the preparation and owned groups were closed and the 77 and 1986 sources stayed stable",
+   "receipts": "every actual receipt is preserved unchanged: the two actual frontend failures are kept as the real results they are",
+   "typecheck19": "the actual typecheck exit 0"
+  },
+  "beforeAggregateSha256": "5cf3c5af61bd832ae28cd027b450689d90784b93d612ede2d182e9b40c743d3a",
+  "changedFileCount": 3,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; production is unchanged from 18 and the other paths of the sixteen keep their source19 bytes",
+  "changedFiles": [
+   "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the acquisition driver binds the ACTUAL lease of THIS invocation, the whole after-spawn region runs inside a real try/finally with the fallback release, the join and the owned-group closure, and the observations recorded before the fallback are preserved so an emergency release can never make the case pass",
+   "2": "the expiry exercises the EXISTING bounded credential-dependent download deadline with no revoke call and no invented consumed marker, while the cancel and the revoke assert the ACTUAL cancellation failure code and the exit BEFORE the original download deadline, the owned-group exit and the cookie and staging cleanup",
+   "3": "the frontend harness exposes the authority counter as a LIVE getter and awaits the actual entered request before the tab removal",
+   "4": "every cancellation oracle is the EXACT DELETE of the task path and never a substring that the required evidence GET satisfies",
+   "5": "the failed retry awaits its ACTUAL diagnostic completion before the teardown and the teardown restores the direct global descriptors and the modules in a finally"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; Codex verifies the remaining actual paths and then the required complete batch gate",
+  "round": "GC-B6B-P1P2-SOURCE19-EXACT-TEST-WIRING-DELTA-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "9551e03aa243644658a7ada42a92f8729ca267b449beeaef105ad9ba976c5899",
+  "supportSetSize": 77,
+  "unchangedFileCount": 13
+ },
+ "sourceProofGroups": [
+  {
+   "group": "SR1",
+   "owner": "the real application composition with the auxiliary native consumption",
+   "result": "PASS"
+  },
+  {
+   "group": "SR2",
+   "owner": "the materializer's selected-input time basis",
+   "result": "PASS"
+  },
+  {
+   "group": "SR3",
+   "owner": "the proof reservation and the shared native lane",
+   "result": "PASS"
+  },
+  {
+   "group": "SR4",
+   "owner": "the real WAV, the staging owner and the cleanup ordering",
+   "result": "PASS"
+  },
+  {
+   "group": "SR5",
+   "owner": "the cancellation and publication fences",
+   "result": "PASS"
+  },
+  {
+   "group": "SR6",
+   "owner": "the cache reuse and the exact provenance",
+   "result": "PASS"
+  },
+  {
+   "group": "SR7",
+   "owner": "the metadata recovery, the handoff audit and the browser lifetime",
+   "result": "PASS"
+  },
+  {
+   "group": "SR8",
+   "owner": "the compatibility, the policy loader and the snapshot declarations",
+   "result": "PASS"
+  },
+  {
+   "group": "SR9",
+   "note": "written on 2026-11-09 and NOT executed: the operator handoff validation is pending",
+   "oracle": "the real handoff survives the natural expiry; a new visual downloader reuses the cache without a credential, a download or another auxiliary ASR; a task without an early handoff never reuses; an expiry between the download and the commit aborts the commit",
+   "owner": "the real primary acquisition, the real early handoff, the controlled expiry and a NEW visual downloader instance",
+   "result": "NOT_EXECUTED"
+  },
+  {
+   "group": "SR10",
+   "note": "written on 2026-11-09 and NOT executed: the operator handoff validation is pending",
+   "oracle": "a failure before the inference never ran the model and a failure after the real consumption did; neither publishes a durable consumption and neither is ever retried",
+   "owner": "the native lane, the staging owner and the auxiliary proof consumer",
+   "result": "NOT_EXECUTED"
+  }
+ ],
+ "stopPropagationClosure": {
+  "actualReceiptsPreserved": {
+   "composition15": "the actual source15 composition 43 and the source16 startup failure cleanup and both Node modes 7/7 are separate bounded proofs, not complete Runtime acceptance",
+   "focus16": "the frozen three-file Runtime focus16: 73 passed, original/wrapper 0, 153.42 s",
+   "receipts": "the actual receipts are historical attempts of this batch: they are preserved unchanged and are not re-issued, re-run or re-interpreted",
+   "replay16": "all 181 actual Runtime12 negatives replay16: 180 passed, 1 failed, original/wrapper 1, 574.43 s; the single failure is the legacy API positive that expected 200 and observed 403 without a selected access owner"
+  },
+  "beforeAggregateSha256": "37edea9715c881929198773df09e40fe743ff27ae9e96a1a318b60884b5d0c92",
+  "changedFileCount": 16,
+  "changedFileCountNote": "the ACTUAL number of files this round changed; it is measured by the modification times of the whole repository and it is exactly the sixteen active writable files",
+  "changedFiles": [
+   "apps/chrome-extension/src/modules/media_companion/tests/MediaCompanionStageAComposition.test.tsx",
+   "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerComposition.test.ts",
+   "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+   "services/local-runtime/navia_runtime/app.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/acquisition/transcript_service.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/credential_transport.py",
+   "services/local-runtime/navia_runtime/modules/media_companion/processing_handoff.py",
+   "services/local-runtime/tests/binding_acquisition_fixture.py",
+   "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py",
+   "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+   "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+   "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+   "services/local-runtime/tests/test_v3_media_acquisition_core.py",
+   "services/local-runtime/tests/test_v3_yt_dlp_downloader.py"
+  ],
+  "executed": false,
+  "items": {
+   "1": "the verified listener bridge REFUSES a missing class declaration method: the comparison is never skipped and the actual class method must be the bound method function of the genuine guard",
+   "2": "the WP0 parent log handles are owned from the FIRST successful open, the exact owned child is always reaped even when the SIGTERM finds it already exited, and a child that cannot be reaped after the kill is an observable cleanup failure that is stronger than the startup failure",
+   "3": "the guard root is compared with its RAW supplied string before the path normalization can erase a lexical alias and the SAME existing root-negative matrix uses a dot-segment lexical alias beside the symlink alias",
+   "4": "the wrong-source negative asserts the EXACT boundary of its mode: the verified operator mode expects the pinned sitecustomize startup refusal with exit 75 and the exact safe diagnostic and the non-entry into the payload and the native imports, and the ordinary mode keeps its actual payload-side refusal",
+   "5": "the actual consumer stop closure: ONE task stop owner with ONE Event, the early acquisition binding, the task publication gate shared with the stop, the credentialed primary that consumes the owner's Event, the coordinator's signal-only stop, the real owned process lifecycle with one physical-spawn seam, the legacy API positive repaired with its real selected access composition and the three existing frontend proofs"
+  },
+  "notAProductPass": true,
+  "productAcceptance": false,
+  "reason": "one writer and no tests, probes or builds by the contributor; the actual stop, OS boundary and frontend compositions and the serial gates belong to Codex",
+  "round": "GC-B6B-P1P2-STOP-PROPAGATION-CLOSURE-2026-11-09",
+  "state": "WRITTEN_NOT_EXECUTED",
+  "supportSetFinalAggregateSha256": "f8577d18d14bedc9b2b3df38636148d1a886631fcb50e27d49148ac59c47aa89",
+  "supportSetSize": 77
+ },
+ "testBootstrapBatch": {
+  "boundedReviewDelta": {
+   "A": "the already loaded application keeps its exact ENTRY aliases; only a newly imported application loses its captured fake aliases",
+   "B": "only the fixture owned work is joined, the liveness is checked after every bounded wait, the existing owner cancels a still live owned task and a still live owned task aborts the execution BEFORE the restore",
+   "C": "the regressions drive the actual shared setup and teardown path with small explicit boundary doubles",
+   "D": "a missing marker and a present but empty marker differ, and the loaded guard must be the pinned source with active hook facts",
+   "regressions": [
+    "test_the_bootstrap_state_is_recognised_without_importing_the_guard",
+    "test_a_stand_in_guard_is_not_the_pinned_source",
+    "test_the_loaded_application_keeps_its_exact_entry_aliases",
+    "test_a_newly_imported_application_loses_its_captured_fake_aliases",
+    "test_a_failed_setup_still_restores_the_entry_objects",
+    "test_a_live_owned_worker_refuses_the_restore"
+   ],
+   "state": "WRITTEN_AND_NOT_EXECUTED"
+  },
+  "finalNarrowDelta": {
+   "alreadyLoadedPathUntouched": true,
+   "coldRestorationSource": "the COLD application restoration uses the app's REAL import source: the media_companion.asr PACKAGE and the media_companion.vision PACKAGE, and not their defining submodules; the cold regression carries distinct package and module ENTRY aliases so the actual source is proved",
+   "failedSetupLabelling": "the manual failed-setup regression is a PARTIAL-INSTALL teardown unit combined with the STATIC fixture finally and the ACTUAL normal setup and teardown; it is NOT an injected setup fault",
+   "state": "WRITTEN_AND_NOT_EXECUTED"
+  },
+  "independentDesignReviews": [
+   "01a1bc9e-5c90-76f1-b9e6-146cb9b63882",
+   "01a1bc9e-5cbf-7a00-b9a0-37b860dff40c"
+  ],
+  "items": [
+   {
+    "change": "after the five owned roots are bound the ALREADY LOADED genuine sitecustomize guard and its NAVIA_VALIDATION_GUARD_ACTIVE marker are RECOGNIZED without importing the guard; both absent preserves the normal factory and a partial, malformed or mismatched state refuses immediately; only under the verified operator mode are BOTH vision secret factory exports bound to a fresh ordinary MemorySecretStore BEFORE any application collection",
+    "constraintsKept": [
+     "the native classes, their constructors and their storage_kind are NOT replaced",
+     "the native access is NEVER retried and no operating system proof is faked",
+     "the C7 live seed, prerequisite and skip meaning are unchanged"
+    ],
+    "item": 1,
+    "owner": "the shared owned fixture and the conftest bootstrap"
+   },
+   {
+    "change": "the ENTRY objects are snapshotted before any double is installed and restored in REVERSE order in a finally, including when the setup fails: the AsrModelManager settings, catalog and model_path, the module and package FunAsrLlamaCppProviderAdapter, both secret factory exports, the LocalOcrAdapter constructor and the loaded application alias; sys.modules is only INSPECTED, the own work is awaited and the application, the stores, the database, the stop latches and the operator guards are never reloaded, cleared or removed",
+    "item": 2,
+    "owner": "the owned_app fixture boundary"
+   },
+   {
+    "change": "two NARROW regressions of the shared owners: the bootstrap state and its refusal, and the restoration after a normal setup and after a setup failure; the conftest is never imported a second time and the production rules are never copied",
+    "item": 3,
+    "owner": "the allowed processing handoff test"
+   }
+  ],
+  "operatorV2Alignment": {
+   "absence": "all three absent preserves the ordinary mode; ANY partial, missing, empty, malformed or mismatched authority refuses immediately",
+   "privateImplementation": "the consolidated PRIVATE v2 implementation is NOT execution accepted and this batch neither claims it passed nor reimplements it in the tests",
+   "regressions": [
+    "test_the_bootstrap_state_is_absent_without_any_operator_authority",
+    "test_a_partial_or_malformed_operator_authority_refuses_immediately",
+    "test_a_same_version_fake_module_without_the_active_finder_refuses"
+   ],
+   "removed": "the hardcoded private source digest: the expected identity is only CONSUMED from the wrapper supplied binding",
+   "required": [
+    "a genuine types.ModuleType",
+    "the exact version and marker",
+    "the ACTUAL source bytes equal to the supplied identity",
+    "the EXACT active finder type whose find_spec closes over the module's OWN globals",
+    "the EXACT finder TYPE of the loaded guard module"
+   ],
+   "state": "WRITTEN_AND_NOT_EXECUTED",
+   "version": "codex-operational-v2"
+  },
+  "preserved": [
+   "the honest R1 lease facts",
+   "the complete R8 anchors",
+   "the actual 250 ms lineage proof"
+  ],
+  "reason": "the delegated starts are exhausted at 3 of 3 and no fourth root may be created",
+  "round": "2026-11-09 the same-batch test bootstrap and boundary lifetime",
+  "scope": "TEST ONLY: four test files; no production, frontend, policy or private recorder change",
+  "state": "WRITTEN_AND_NOT_EXECUTED"
+ }
+}

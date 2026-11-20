@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-t107-claudecode-quota-stop/v1",
+  "observedAtUtc": "2026-11-14T09:53:37.276Z",
+  "coordinate": "V3 / V3-5.10 / Stage B / B-6 / T107 offline correction",
+  "taskId": "task_ba974612ffb5",
+  "dispatchId": "ctx_f2318ffe2476",
+  "initialInputRequest": "e9f260e6-f1db-4901-acb6-a02905359e50",
+  "terminal": "term_77f700be-ea61-4c24-8c72-f82ec95db585",
+  "incarnation": "147d07d4-2623-4f5f-8549-1b5dba7edf59",
+  "logicalSessionId": "80656c7b-bc24-489d-b14c-dc7ccf3c6556",
+  "actualNewClaudeCode429": true,
+  "errorClass": "Token_Plan_quota_limit",
+  "cliInternalRetryObserved": {
+    "firstObservedAttempt": 7,
+    "lastObservedAttempt": 8,
+    "coordinatorResends": 0,
+    "notRetroactivelyCompliant": true
+  },
+  "structuredStop": {
+    "state": "stopped",
+    "requestId": "09d74e3c-8e6e-404b-94f9-e51eb881cd5b",
+    "processAction": "none",
+    "didNotProvePhysicalIdle": true
+  },
+  "necessaryCancellation": {
+    "bareEscapeSentOnce": true,
+    "inputReceiptId": "8ce3044c-a5d6-4e48-8f18-e8b5cc1b24e5",
+    "purpose": "cancel observed CLI automatic retry under standing USER NEW429 STOP, not implementation steering",
+    "actualPostEscapeTuiIdleObserved": true,
+    "originalTerminalClosed": false
+  },
+  "actual166ImplementationComplete": false,
+  "source26Match167": true,
+  "protected9Match167": true,
+  "mismatches": [],
+  "allSourceAndTestExecutionOff": true,
+  "newQ0Started": false,
+  "Q1Started": false,
+  "Q2Started": false,
+  "newVisibleCandidate": false,
+  "productProviderRecoveryInferred": false,
+  "productKeyProbePerformed": false,
+  "substituteOrTakeover": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "oldQ0Negative": "157-t107-q0-actual-negative.json",
+  "lastHeldStatic": "165-t107-actual-gap-static-return.json",
+  "remainingStaticCorrection": "166-claudecode-t107-phase-oracle-final-static.md",
+  "resumptionRequires": "USER ClaudeCode quota-restored notice; exact same-session/task/custody revalidation and separate activation, never automatic retry"
+}

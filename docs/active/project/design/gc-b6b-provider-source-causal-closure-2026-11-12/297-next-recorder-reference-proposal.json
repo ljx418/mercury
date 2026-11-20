@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "navia-recorder-reference-amendment-proposal/v1",
+  "status": "PLAN_ONLY_NOT_APPLIED",
+  "applicationAllowed": false,
+  "candidateDataPreparationAllowed": false,
+  "authorizationIssuanceAllowed": false,
+  "liveAllowed": false,
+  "target": "docs/active/project/design/gc-b6b-fresh-six-recorder-inputs-2026-11-12.json",
+  "expectedBeforeSha256": "15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e",
+  "preserveOldExactBytesBeforeApplication": true,
+  "onlyReplacements": [
+    {
+      "pointer": "/sourceReadinessI1",
+      "before": {
+        "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/119-signal-finality-codex-checkpoint.md",
+        "sha256": "6d15dad9a1b3419c981f9ce20844d67c2c63e37829a1fc906f335b4edffce364",
+        "reviews": [
+          "msg_c4308baef0fe",
+          "msg_e8e84cca9814"
+        ],
+        "sourceFreeze": {
+          "snapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/115-signal-finality-static-return.json",
+          "sha256": "5990974771e4010b7f0a2c66ac67e4c899bc7f9aced6c2ecfd0648c4ead1a700",
+          "digest": "b03b5ceab5508cbcfb3829f9c5b1ce3dec6152c8f4dd2c7204959b6c86c4e66d",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_sourceFiles_in_document_order_no_trailing_newline",
+          "sourceFiles": 25
+        },
+        "selectedInventory": {
+          "path": "/home/administrator/navia-private/b6-signal-finality-qualification-20261113T155148Z/selected-source-inventory.json",
+          "sha256": "c584de2a6ffa6ae1aaca1b3160229bfe47e1b0cf7d834dd9b786d101762a2bca",
+          "digest": "d23facb226ca18c7235e9c0d6ff0e6b42543ee251dab5d9badbee60b4efe65d0",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_files_in_document_order_no_trailing_newline",
+          "selectedPaths": 2141,
+          "universalExtraFileOrDependencyProof": false
+        }
+      },
+      "value": {
+        "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/295-method-custody-closeout-and-next-goal.md",
+        "sha256": "97744bd21852f06556e466f7fef6801b86b7f9b1a66b55d12559804d435dda57",
+        "reviews": [
+          "msg_f97d3e2c99b1",
+          "msg_bd2376f20f2b",
+          "msg_3bb79615f295"
+        ],
+        "sourceFreeze": {
+          "snapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/261-child-status-corrected-held.json",
+          "sha256": "e2ba2f3c33c6c205aa6ce80e5cdbbe0718cf36c2970f0565af2f377a8f3e4756",
+          "digest": "119505d083a86309c31865a9210504f954ce25d1c07e7409ba7ade89d732f06f",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_sourceFiles_in_document_order_no_trailing_newline",
+          "sourceFiles": 26
+        },
+        "selectedInventory": {
+          "path": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z/selected-source-inventory.json",
+          "sha256": "f4fab17088ac3d7127915236717538e8525ba332704a73a022b1350c6bac516f",
+          "digest": "08cb51c0ad7bf24f8da68272ea94441b7a61bab845274b9581d9f0f91a686778",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_files_in_document_order_no_trailing_newline",
+          "selectedPaths": 2141,
+          "universalExtraFileOrDependencyProof": false
+        }
+      }
+    }
+  ],
+  "otherOwnerPinsUnchanged": 15,
+  "privateCodeChanged": false,
+  "scopeSchemaChanged": false,
+  "environmentRulesChanged": false,
+  "historicalQualificationRelabeled": false,
+  "hypotheticalAfterSha256": "891dbe7202121a84fa46661a473b73411f74ea918410f3cbe00602542aec44fe",
+  "independentActualInputReviewRequiredBeforeLive": true,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

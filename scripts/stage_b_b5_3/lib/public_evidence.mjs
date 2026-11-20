@@ -19,10 +19,29 @@ import path from "node:path";
 
 import { AGGREGATE_POSITIVE, evaluateAggregate } from "./aggregate.mjs";
 import { buildCandidateAuthority, candidateAuthorityDefects } from "./b6_authority.mjs";
-import { evaluateB6Aggregate } from "./b6_aggregate.mjs";
-import { readReviewBundle } from "./review_capture.mjs";
+import { validatePublicDisplayProjection } from "./display_v2.mjs";
+import { candidateAuthorityV2Defects } from "./b6_authority_v2.mjs";
+import { evaluateB6AggregateV2 } from "./b6_aggregate_v2.mjs";
+import {
+  B6_SEMANTIC_NO_GO_FAILURES,
+  evaluateB6Aggregate,
+  isPublishableSemanticNoGo,
+} from "./b6_aggregate.mjs";
+import {
+  CAPTURE_DIAGNOSTIC_KEYS as CAPTURE_DIAGNOSTIC_KEY_SET,
+  readReviewBundle,
+  validateCaptureDiagnostic,
+} from "./review_capture.mjs";
+import { readDisplayReviewBundle } from "./display_capture.mjs";
+import {
+  CLEANUP_PHASE_KEYS as CLEANUP_PHASE_KEY_SET,
+  STAGE_A_DIAGNOSTIC_KEYS,
+  validateCleanupPhases,
+  validateStageADiagnostic,
+} from "./stage_a_diagnostics.mjs";
 import { validateReviewBundle } from "./review_bundle.mjs";
 import { reviewPrecommitDefects } from "./review_protocol.mjs";
+import { reviewPrecommitDefectsV2 } from "./review_protocol_v2.mjs";
 import { publicRetentionDefects, publicRetentionProjection } from "./retention_ledger.mjs";
 import {
   CANDIDATE_DEPENDENCY_IDENTITY_KEYS,
@@ -30,13 +49,15 @@ import {
 } from "./candidate_dependencies.mjs";
 import { publicFailureCodeDefect } from "./stable_failure_codes.mjs";
 import {
+  EXECUTION_CLOSURE_FILES,
   EXECUTION_CLOSURE_SCHEMA,
   EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS,
 } from "./execution_closure.mjs";
 import { FROZEN_SIX, RESERVE_SOURCES } from "./registry.mjs";
+import { publicBrowserTransportAuthorityDefects } from "./browser_launch.mjs";
 
 /** The public evidence schema version. */
-export const PUBLIC_EVIDENCE_SCHEMA = "v3-5.10-b6-public-evidence/v2";
+export const PUBLIC_EVIDENCE_SCHEMA = "v3-5.10-b6-public-evidence/v3";
 
 /** The stable public-evidence defect codes. */
 export const PUBLIC_EVIDENCE_FAILURE = Object.freeze({
@@ -61,10 +82,10 @@ export const PUBLIC_EVIDENCE_FAILURE = Object.freeze({
 });
 
 const MACHINE_ROW_KEYS = Object.freeze([
-  "order", "bvid", "disposition", "failureCode", "providerOutboundHttpAttempts",
+  "order", "bvid", "attempted", "disposition", "failureCode", "providerOutboundHttpAttempts",
   "publishedRequestCount", "derivativeSha256", "reviewCaptureStatus",
   "reviewCaptureFailureCodes", "uploadCounters", "cleanup", "muteAudioVerified",
-  "quality", "stageADiagnostic", "executionClosure",
+  "quality", "stageADiagnostic", "captureDiagnostic", "executionClosure",
 ]);
 
 const QUALITY_KEYS = Object.freeze([
@@ -78,17 +99,34 @@ const UPLOAD_COUNTER_KEYS = Object.freeze([
   "cookieUploadCount", "apiKeyDisclosureCount", "localPathUploadCount",
 ]);
 
-const STAGE_A_KEYS = Object.freeze([
-  "code", "phase", "authorityPollCount", "authorityRowCount",
-  "exactIdentityMatchCount", "authorityStateClass", "mediaTaskPollCount",
-  "mediaTaskRowCount", "mediaTaskStateClass", "elapsedBucket", "enableState",
-  "permissionState", "resolveStatusClass",
-]);
+// GC-B6M: the EXACT key sets come from their ONE owners. A missing or an
+// extra field fails the package closed.
+const STAGE_A_KEYS = Object.freeze([...STAGE_A_DIAGNOSTIC_KEYS]);
+const CAPTURE_DIAGNOSTIC_KEYS = Object.freeze([...CAPTURE_DIAGNOSTIC_KEY_SET]);
+const CLEANUP_PHASE_KEYS = Object.freeze([...CLEANUP_PHASE_KEY_SET]);
 
 const CLOSURE_KEYS = Object.freeze([
   "stage", "present", "ok", "codes", "fileCount", "driftedCount", "missingCount",
-  "extraCount",
+  "extraCount", "contractInputs",
 ]);
+
+// GC-B6O: the SAFE identity of a runtime-loaded contract. It is a KEY, a
+// digest and a byte count: never a path, never a byte, never an exception.
+const CONTRACT_INPUT_KEYS = Object.freeze(["key", "sha256", "byteCount"]);
+
+/**
+ * The MANDATORY contract identity key set.
+ *
+ * It is derived from the PRODUCTION OWNER (`EXECUTION_CLOSURE_FILES`), never
+ * from a duplicated list: a package may carry exactly the identities of the
+ * declared runtime-loaded contracts, one of each, and nothing else.
+ */
+const OWNER_CONTRACT_IDENTITY_KEYS = Object.freeze(
+  [...EXECUTION_CLOSURE_FILES.map((entry) => entry.key)].sort(),
+);
+
+// GC-B6O: the booleans of the snapshot-native contract probe.
+const CONTRACT_PROBE_KEYS = Object.freeze(["ok", "underSnapshot", "keywordSupport", "exitCode"]);
 
 const BUNDLE_KEYS = Object.freeze([
   "order", "bvid", "present", "validationOk", "manifestOk", "captureStatus",
@@ -128,6 +166,68 @@ function hasExactKeys(value, keys) {
 }
 
 /**
+ * The defects of a set of contract identities.
+ *
+ * GC-B6O: an identity is a KEY, a digest and a byte count, and the SET is
+ * the EXACT owner key set: one identity per declared runtime-loaded
+ * contract, no missing, no extra, no unknown, no duplicate. An EMPTY set is
+ * a defect: the frozen contracts are never optional.
+ */
+function contractInputDefects(value) {
+  if (!Array.isArray(value)) return true;
+  if (value.length !== OWNER_CONTRACT_IDENTITY_KEYS.length) return true;
+  const seen = new Set();
+  for (const entry of value) {
+    if (!hasExactKeys(entry, CONTRACT_INPUT_KEYS)) return true;
+    if (typeof entry.key !== "string" || !entry.key.trim()) return true;
+    if (seen.has(entry.key)) return true;
+    seen.add(entry.key);
+    if (!OWNER_CONTRACT_IDENTITY_KEYS.includes(entry.key)) return true;
+    if (typeof entry.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(entry.sha256)) return true;
+    if (!Number.isInteger(entry.byteCount) || entry.byteCount <= 0) return true;
+  }
+  for (const key of OWNER_CONTRACT_IDENTITY_KEYS) {
+    if (!seen.has(key)) return true;
+  }
+  return false;
+}
+
+/**
+ * The identity map of a set of contract identities.
+ */
+function contractIdentityMap(value) {
+  const map = new Map();
+  for (const entry of value ?? []) {
+    if (!entry || typeof entry.key !== "string") continue;
+    map.set(entry.key, { sha256: entry.sha256, byteCount: entry.byteCount });
+  }
+  return map;
+}
+
+/**
+ * The defects of the BINDING between the contract identities of a machine
+ * row and the identities of the candidate lock.
+ *
+ * GC-B6O: an ATTEMPTED row carries the SAME identities as the lock, with
+ * the same digest and the same byte count. A row may not substitute, omit
+ * or weaken a frozen contract identity.
+ */
+function contractBindingDefects(rowIdentities, lockIdentities) {
+  if (contractInputDefects(rowIdentities)) return true;
+  if (contractInputDefects(lockIdentities)) return true;
+  const rows = contractIdentityMap(rowIdentities);
+  const lock = contractIdentityMap(lockIdentities);
+  if (rows.size !== lock.size) return true;
+  for (const [key, identity] of lock) {
+    const observed = rows.get(key);
+    if (!observed) return true;
+    if (observed.sha256 !== identity.sha256) return true;
+    if (observed.byteCount !== identity.byteCount) return true;
+  }
+  return false;
+}
+
+/**
  * The machine gate of a set of public machine rows.
  *
  * It is the FROZEN threshold of the production aggregate, applied to the
@@ -141,13 +241,15 @@ export function machineGateFromRows(rows) {
     limited: list.filter((row) => row.disposition === "limited").length,
     blocked: list.filter((row) => row.disposition === "blocked").length,
     failed: list.filter((row) => row.disposition === "failed").length,
+    notAttempted: list.filter((row) => row.disposition === "not_attempted").length,
     total: list.length,
   };
   const positive = counts.total === AGGREGATE_POSITIVE.requiredSources
     && counts.complete >= AGGREGATE_POSITIVE.completeMinimum
     && counts.blocked <= AGGREGATE_POSITIVE.blockedMaximum
     && counts.limited <= AGGREGATE_POSITIVE.limitedMaximum
-    && counts.failed <= AGGREGATE_POSITIVE.failedMaximum;
+    && counts.failed <= AGGREGATE_POSITIVE.failedMaximum
+    && counts.notAttempted === 0;
   return { positive, counts };
 }
 
@@ -183,12 +285,14 @@ function publicQuality(artifactBytes) {
  */
 function publicMachineRow(row) {
   const receipt = row.receipt ?? {};
+  const wasAttempted = row.attempted !== false;
   const published = receipt.provider?.published ?? null;
   const attempted = receipt.provider?.attempted ?? null;
   return {
     order: String(row.order ?? ""),
     bvid: String(row.bvid ?? ""),
-    disposition: String(row.disposition ?? "unknown"),
+    attempted: wasAttempted,
+    disposition: wasAttempted ? String(row.disposition ?? "unknown") : "not_attempted",
     failureCode: receipt.failureCode ?? null,
     providerOutboundHttpAttempts: attempted?.requestCount ?? null,
     publishedRequestCount: published?.requestCount ?? null,
@@ -197,13 +301,22 @@ function publicMachineRow(row) {
     reviewCaptureFailureCodes: Array.isArray(receipt.reviewCaptureFailureCodes)
       ? receipt.reviewCaptureFailureCodes
       : [],
-    uploadCounters: receipt.uploadCounters ?? {},
+    uploadCounters: receipt.uploadCounters ?? {
+      rawVideoUploadCount: 0,
+      rawAudioUploadCount: 0,
+      frameByteUploadCount: 0,
+      cookieUploadCount: 0,
+      apiKeyDisclosureCount: 0,
+      localPathUploadCount: 0,
+    },
     cleanup: receipt.cleanup ?? null,
     muteAudioVerified: receipt.muteAudioVerified ?? null,
     quality: publicQuality(row.artifact?.bytes ?? null),
     // The GC-B6H-R durable diagnostics: the Stage A observation and the
     // execution-closure verdict of THIS source.
     stageADiagnostic: receipt.stageADiagnostic ?? null,
+    // GC-B6M: the capture diagnostic of THIS source.
+    captureDiagnostic: receipt.captureDiagnostic ?? null,
     executionClosure: receipt.executionClosure ?? null,
   };
 }
@@ -284,11 +397,100 @@ function verifyBundle({ directory, order, bvid }) {
 }
 
 /**
+ * Re-read and re-validate ONE private DISPLAY bundle of the v2 family.
+ *
+ * The production display reader decides: a missing, a drifted or an
+ * incomplete display bundle is a defect of the candidate, never a row that
+ * claims to be present.  The public shape is the one of the v1 bundle
+ * projection, so the package carries the same facts for both families.
+ */
+function verifyDisplayBundle({ directory, order, bvid, admittedBundle }) {
+  const base = {
+    order: String(order ?? ""),
+    bvid: String(bvid ?? ""),
+    present: false,
+    validationOk: false,
+    manifestOk: false,
+    captureStatus: null,
+    captureCounts: null,
+    captureClosure: null,
+    bundleSha256: null,
+    reviewBindingSha256: null,
+    artifactSha256: null,
+    evidenceCount: null,
+    thumbnailCount: null,
+    chapterCount: null,
+    code: null,
+    authorityFacts: null,
+  };
+  if (!directory || !existsSync(directory)) {
+    return { ...base, code: PUBLIC_EVIDENCE_FAILURE.BUNDLE_MISSING };
+  }
+  const bundle = admittedBundle;
+  if (!bundle?.ok) {
+    // The bundle IS there and it does NOT read: it is MALFORMED, never
+    // absent.
+    return { ...base, present: true, code: PUBLIC_EVIDENCE_FAILURE.BUNDLE_INVALID };
+  }
+  const receipt = bundle.receipt ?? null;
+  const source = bundle.bundle?.source ?? null;
+  const identityMatches = String(source?.order ?? "") === String(order)
+    && source?.bvid === bvid;
+  const validationOk = receipt?.status === "captured" && identityMatches;
+  return {
+    ...base,
+    present: true,
+    validationOk,
+    manifestOk: validationOk,
+    captureStatus: receipt?.status ?? null,
+    captureCounts: receipt?.counts ?? null,
+    captureClosure: receipt?.closure ?? null,
+    bundleSha256: receipt?.digests?.bundleSha256 ?? null,
+    reviewBindingSha256: receipt?.digests?.reviewBindingSha256 ?? null,
+    artifactSha256: receipt?.digests?.artifactSha256 ?? null,
+    evidenceCount: receipt?.counts?.evidence ?? null,
+    thumbnailCount: receipt?.counts?.thumbnails ?? null,
+    chapterCount: receipt?.counts?.chapters ?? null,
+    code: validationOk ? null : PUBLIC_EVIDENCE_FAILURE.BUNDLE_INVALID,
+    authorityFacts: validationOk ? {
+      taskId: bundle.bundle?.reviewBinding?.binding?.taskId ?? null,
+      taskRevision: bundle.bundle?.reviewBinding?.binding?.taskRevision ?? null,
+      sourceIdentity: bundle.bundle?.reviewBinding?.binding?.sourceIdentity ?? null,
+      dependencyGeneration: bundle.bundle?.reviewBinding?.binding?.dependencyGeneration ?? null,
+      captureArtifactSha256: receipt?.digests?.artifactSha256 ?? null,
+      bundleSha256: receipt?.digests?.bundleSha256 ?? null,
+      reviewBindingSha256: receipt?.digests?.reviewBindingSha256 ?? null,
+      captureStatus: receipt?.status ?? null,
+      captureCounts: receipt?.counts ?? null,
+      captureClosure: receipt?.closure ?? null,
+    } : null,
+  };
+}
+
+/**
  * Build the public evidence package from the RAW production authorities.
  *
  * Every payload is derived. The narrative is GENERATED from the machine
  * facts, so it can never contradict them.
  */
+export const PUBLIC_DISPLAY_PROJECTION_FILENAME = "08-display-projection.json";
+
+const admittedV2BundleSets = new WeakSet();
+
+export async function buildPublicEvidenceAsync(options = {}) {
+  if (options.reviewFamily !== "v2") return buildPublicEvidence(options);
+  const admitted = new Map();
+  for (const order of options.registryOrder ?? []) {
+    admitted.set(String(order), await readDisplayReviewBundle({
+      directory: options.bundleDirectories?.[String(order)] ?? null,
+      preparedPythonPath: options.preparedPythonPath,
+      contractRoot: options.frozenContractRoot,
+    }));
+  }
+  admittedV2BundleSets.add(admitted);
+  return buildPublicEvidence({ ...options, _admittedDisplayBundles: admitted });
+}
+
 export function buildPublicEvidence({
   runId,
   registrySha256 = null,
@@ -303,9 +505,22 @@ export function buildPublicEvidence({
   lock = null,
   retentionRecords = [],
   scan = null,
+  displayProjection = null,
+  v2Authority = null,
   repoRoot = null,
+  // GC-B6AE-C (H01): the REVIEW FAMILY of the candidate.  The v1 precommit
+  // is validated against the v1 canonical protocol and the v2 precommit
+  // against the SEALED v2 package of the frozen acceptance contract.  The
+  // v1 validator is never called on a v2 document.
+  reviewFamily = "v1",
+  reviewContractRoot = null,
+  _admittedDisplayBundles = null,
 } = {}) {
   const codes = [];
+  if (reviewFamily !== "v1" && reviewFamily !== "v2") codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+  const v2AdmissionKnown = _admittedDisplayBundles !== null
+    && admittedV2BundleSets.has(_admittedDisplayBundles);
+  if (reviewFamily === "v2" && !v2AdmissionKnown) codes.push(PUBLIC_EVIDENCE_FAILURE.BUNDLE_INVALID);
 
   // 1. The MACHINE GATE is recomputed by the production aggregate.
   const aggregateVerdict = evaluateAggregate({
@@ -327,11 +542,22 @@ export function buildPublicEvidence({
     const bvid = (aggregateRows.find((row) => String(row.order) === String(order))?.bvid)
       ?? (registryOrder.find?.((entry) => String(entry.order) === String(order))?.bvid)
       ?? "";
-    const verified = verifyBundle({
-      directory: bundleDirectories?.[String(order)] ?? null,
-      order,
-      bvid,
-    });
+    // GC-B6AE-C (H02): the bundle of the candidate's OWN family is
+    // re-read: the v1 review bundle for the v1 family and the DISPLAY
+    // bundle for the v2 family.  The v1 reader is never called on a v2
+    // document and a v2 bundle is never read as a v1 one.
+    const verified = reviewFamily === "v2"
+      ? verifyDisplayBundle({
+        directory: bundleDirectories?.[String(order)] ?? null,
+        order,
+        bvid,
+        admittedBundle: v2AdmissionKnown ? _admittedDisplayBundles.get(String(order)) : null,
+      })
+      : verifyBundle({
+        directory: bundleDirectories?.[String(order)] ?? null,
+        order,
+        bvid,
+      });
     if (verified.authorityFacts) bundleAuthority.set(String(order), verified.authorityFacts);
     const { authorityFacts: _authorityFacts, ...publicBundle } = verified;
     bundles.push(publicBundle);
@@ -379,8 +605,18 @@ export function buildPublicEvidence({
     },
   });
   const authorityDefects = candidateAuthorityDefects(derivedAuthority, { registrySha256 });
-  const authorityMirrorMatches = JSON.stringify(authority) === JSON.stringify(derivedAuthority);
-  if (machineGatePositive && (authorityDefects.length > 0 || !authorityMirrorMatches)) {
+  // GC-B6AE-C (H01): the authority MIRROR is compared with the authority
+  // of the candidate's OWN family.  A v2 candidate is compared with the
+  // RECOMPUTED v2 authority and a v1 candidate with the unchanged v1
+  // authority: a v1 authority is never used as a v2 surrogate.
+  const authorityIsV2 = Boolean(v2Authority);
+  const authorityMirrorMatches = authorityIsV2
+    ? JSON.stringify(authority) === JSON.stringify(v2Authority)
+    : JSON.stringify(authority) === JSON.stringify(derivedAuthority);
+  const authorityFamilyDefects = authorityIsV2
+    ? candidateAuthorityV2Defects(v2Authority, { registrySha256 })
+    : authorityDefects;
+  if (machineGatePositive && (authorityFamilyDefects.length > 0 || !authorityMirrorMatches)) {
     codes.push(PUBLIC_EVIDENCE_FAILURE.AUTHORITY);
   }
 
@@ -396,7 +632,9 @@ export function buildPublicEvidence({
     0,
   );
   const providerCallsInLedger = Number(ledgerTotals.candidate?.providerCall ?? 0);
-  const ledgerIntegrityOk = ledgerTotals.integrityOk === true;
+  const ledgerIntegrityOk = ledgerTotals.integrityOk === true
+    && (reviewFamily !== "v2" || aggregateRows.every((row) => row.attempted === false
+      || row.receipt?.reviewDisplayAccountingKnown === true));
   if (!ledgerIntegrityOk) codes.push(PUBLIC_EVIDENCE_FAILURE.LEDGER);
   if (providerCallsInLedger !== providerCallsInReceipts) codes.push(PUBLIC_EVIDENCE_FAILURE.LEDGER);
 
@@ -410,11 +648,16 @@ export function buildPublicEvidence({
     codes.push(PUBLIC_EVIDENCE_FAILURE.SCAN);
   }
 
-  // 7. The PRECOMMIT is validated against the canonical protocol.
-  const precommitVerdict = reviewPrecommitDefects(precommit, {
-    repoRoot,
-    expectedRegistryOrder: registryOrder,
-  });
+  // 7. The PRECOMMIT is validated against the protocol of its OWN family.
+  const precommitVerdict = reviewFamily === "v2"
+    ? reviewPrecommitDefectsV2(precommit, {
+      contractRoot: reviewContractRoot,
+      expectedRegistryOrder: registryOrder,
+    })
+    : reviewPrecommitDefects(precommit, {
+      repoRoot,
+      expectedRegistryOrder: registryOrder,
+    });
   if (!precommitVerdict.ok) codes.push(PUBLIC_EVIDENCE_FAILURE.PRECOMMIT);
 
   // 8. The LOCK must bind the run and the registry.
@@ -431,17 +674,44 @@ export function buildPublicEvidence({
   if (reviewAuthorized) {
     const rubricSha256 = precommit?.protocol?.rubric?.sha256 ?? null;
     const promptSha256 = precommit?.protocol?.prompt?.sha256 ?? null;
-    reviewVerdict = evaluateB6Aggregate({
-      rows: Array.isArray(reviewRows) ? reviewRows : [],
-      sentinel: Array.isArray(sentinelReviews)
-        ? { reviews: sentinelReviews }
-        : null,
-      authority: derivedAuthority,
-      expected: { rubricSha256, promptSha256 },
-    });
+    // GC-B6AE-C (H01): the aggregate is DISPATCHED by the family of the
+    // authority.  The v1 aggregate is never invoked on a v2 authority and
+    // the v2 adapter is never invoked on a v1 authority.
+    // The v2 family uses ITS OWN authority: it is recomputed from the
+    // re-read display bundles and the unchanged machine gate.  The v1
+    // authority is never used as a v2 surrogate.
+    const reviewAuthority = authorityIsV2 ? v2Authority : derivedAuthority;
+    reviewVerdict = authorityIsV2
+      ? evaluateB6AggregateV2({
+        precommit,
+        rows: Array.isArray(reviewRows) ? reviewRows : [],
+        sentinel: Array.isArray(sentinelReviews)
+          ? { reviews: sentinelReviews }
+          : null,
+        authority: reviewAuthority,
+        expected: { rubricSha256, promptSha256 }
+      })
+      : evaluateB6Aggregate({
+        rows: Array.isArray(reviewRows) ? reviewRows : [],
+        sentinel: Array.isArray(sentinelReviews)
+          ? { reviews: sentinelReviews }
+          : null,
+        authority: derivedAuthority,
+        expected: { rubricSha256, promptSha256 }
+      });
+    // The two aggregates answer with different shapes: the v1 verdict is
+    // POSITIVE, the v2 verdict is OK.
+    const reviewPositive = authorityIsV2
+      ? reviewVerdict.ok === true
+      : reviewVerdict.positive === true;
+    reviewVerdict = authorityIsV2
+      ? { positive: reviewPositive, failures: reviewVerdict.failures, counts: reviewVerdict.counts }
+      : reviewVerdict;
     blindReviewPerformed = Array.isArray(reviewRows) && reviewRows.length === 6
       && Array.isArray(sentinelReviews) && sentinelReviews.length === 2;
-    if (!blindReviewPerformed || reviewVerdict.failures.length > 0) {
+    const reviewEvidenceValid = reviewVerdict.positive
+      || isPublishableSemanticNoGo(reviewVerdict.failures);
+    if (!blindReviewPerformed || !reviewEvidenceValid) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.REVIEW);
     }
   } else if ((Array.isArray(reviewRows) && reviewRows.length > 0)
@@ -525,7 +795,9 @@ export function buildPublicEvidence({
         reviewFailures: reviewVerdict ? reviewVerdict.failures.map((failure) => failure.code) : [],
         // The narrative is GENERATED from the machine facts.
         summary: machineGatePositive
-          ? "The machine gate is positive; the blind review is authorized by the precommitment."
+          ? (reviewVerdict?.positive
+            ? "The machine gate and semantic review are positive."
+            : "The machine gate is positive; the completed blind review is a semantic NO-GO.")
           : `The machine gate is negative (${counts.complete} complete, ${counts.limited} limited, ${counts.blocked} blocked, ${counts.failed} failed of ${counts.total}); no blind review is performed.`,
       }, null, 2)}\n`,
     },
@@ -548,6 +820,15 @@ export function buildPublicEvidence({
       }, null, 2)}\n`,
     },
   ];
+  if (displayProjection) {
+    // The GC-B6AE display projection is emitted as a SEPARATELY named
+    // document of its own family. The v1 publisher never rewrites one of its
+    // own payloads to carry it.
+    payloads.push({
+      name: PUBLIC_DISPLAY_PROJECTION_FILENAME,
+      content: `${JSON.stringify(displayProjection, null, 2)}\n`,
+    });
+  }
   return {
     payloads,
     counts,
@@ -578,8 +859,17 @@ export function validateCandidateLock(lock, {
   }
   if (!hasExactKeys(lock, [
     "schemaVersion", "batch", "lockedBeforeAnyExternalAction", "lockedAtUtc",
-    "runId", "registry", "harness", "executionClosure", "dependencies",
-  ]) || lock.schemaVersion !== "v3-5.10-b6-candidate-lock/v2") {
+    "runId", "registry", "harness", "executionClosure", "dependencies", "browserAuthority",
+    "displayMode",
+  ]) || lock.schemaVersion !== "v3-5.10-b6-candidate-lock/v3") {
+    codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
+  }
+  // The SEALED acceptance family of the candidate: it is dispatched to
+  // every runner and an ambient switch can never select it.
+  if (lock.displayMode !== null && lock.displayMode !== "v1" && lock.displayMode !== "v2") {
+    codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
+  }
+  if (!publicBrowserTransportAuthorityDefects(lock.browserAuthority).ok) {
     codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
   }
   if (typeof lock.runId !== "string" || !lock.runId.trim()) {
@@ -670,7 +960,7 @@ export function validateCandidateLock(lock, {
     }
   }
   const closure = lock.executionClosure;
-  if (!hasExactKeys(closure, ["schemaVersion", "fileCount", "toolIdentities"])
+  if (!hasExactKeys(closure, ["schemaVersion", "fileCount", "toolIdentities", "contractInputs", "contractProbe"])
     || closure.schemaVersion !== EXECUTION_CLOSURE_SCHEMA
     || !Number.isInteger(closure.fileCount)
     || closure.fileCount <= 0
@@ -678,6 +968,25 @@ export function validateCandidateLock(lock, {
     || EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS.some((key) => closure.toolIdentities?.[key] === null
       || closure.toolIdentities?.[key] === undefined
       || closure.toolIdentities?.[key] === "")) {
+    codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
+  }
+  // GC-B6O: the RUNTIME-LOADED CONTRACT identities of the lock and the
+  // booleans of the snapshot-native probe. They carry no path and no byte.
+  // The identities are the EXACT owner key set: an empty set, a missing
+  // contract, an unknown key or a duplicate is a defect.
+  if (contractInputDefects(closure?.contractInputs)) {
+    codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
+  }
+  // The PROBE is MANDATORY: a lock that does not carry the proof that the
+  // snapshot loaded its own frozen contract is refused. A null probe is a
+  // defect, never an exemption.
+  const probe = closure?.contractProbe ?? null;
+  if (probe === null
+    || !hasExactKeys(probe, CONTRACT_PROBE_KEYS)
+    || probe.ok !== true
+    || probe.underSnapshot !== true
+    || probe.keywordSupport !== true
+    || probe.exitCode !== 0) {
     codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
   }
   return { ok: codes.length === 0, codes: [...new Set(codes)].sort() };
@@ -697,9 +1006,42 @@ export function validatePublicEvidence(payloads, {
   expectedRegistryOrder = null,
   registrySha256 = null,
   repoRoot = null,
+  displayProjection = null,
+  // GC-B6AE-C (H01): the review family of the validated package.
+  reviewFamily = "v1",
+  reviewContractRoot = null,
 } = {}) {
   const codes = [];
   const byName = new Map((payloads ?? []).map((payload) => [payload.name, payload]));
+  if (reviewFamily !== "v1" && reviewFamily !== "v2") codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+  // The v1 publisher accepts EXACTLY its own payload set. The GC-B6AE
+  // display projection is a NEW document of a NEW family: the v1 publisher
+  // must not silently accept it, and it never guesses a shape.
+  const KNOWN_PAYLOAD_NAMES = Object.freeze([
+    "00-review-precommit.json",
+    "01-candidate-lock.json",
+    "02-six-source-machine-results.json",
+    "03-bundle-verification.json",
+    "04-action-ledger-reconciliation.json",
+    "05-review-decision.json",
+    "06-retention-ledger.json",
+    "07-scan.json",
+  ]);
+  for (const payload of payloads ?? []) {
+    if (!KNOWN_PAYLOAD_NAMES.includes(payload?.name)) {
+      // The v2 acceptance mode adds ONE separately named document of its
+      // own family.  It is accepted only when the caller passed it and the
+      // v2 validator accepts it; the v1 publisher never guesses a shape.
+      if (
+        payload?.name === PUBLIC_DISPLAY_PROJECTION_FILENAME
+        && displayProjection
+        && validatePublicDisplayProjection(payload.content ? JSON.parse(payload.content) : null).ok
+      ) {
+        continue;
+      }
+      codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+    }
+  }
   const parse = (name) => {
     const payload = byName.get(name);
     if (!payload) {
@@ -743,19 +1085,45 @@ export function validatePublicEvidence(payloads, {
     codes.push(PUBLIC_EVIDENCE_FAILURE.RUN_BINDING);
   }
 
+  // GC-B6O: the contract identities of the CANDIDATE LOCK are the
+  // authority of the row identities: every attempted row must carry exactly
+  // the same identities, with the same digest and the same byte count.
+  const lockContractIdentities = lock.executionClosure?.contractInputs ?? null;
+
   const rows = machine.sources ?? [];
   for (const row of rows) {
     if (!hasExactKeys(row, MACHINE_ROW_KEYS)) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
       continue;
     }
-    if (!["complete", "limited", "blocked", "failed", "unknown"].includes(row.disposition)) {
+    if (!["complete", "limited", "blocked", "failed", "unknown", "not_attempted"].includes(row.disposition)) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.DISPOSITION);
+    }
+    if ((row.attempted === false) !== (row.disposition === "not_attempted")) {
+      codes.push(PUBLIC_EVIDENCE_FAILURE.DISPOSITION);
+    }
+    if (row.attempted === false) {
+      const zeroUploads = UPLOAD_COUNTER_KEYS.every((key) => row.uploadCounters?.[key] === 0);
+      if (row.failureCode !== null
+        || row.providerOutboundHttpAttempts !== null
+        || row.publishedRequestCount !== null
+        || row.derivativeSha256 !== null
+        || row.reviewCaptureStatus !== null
+        || row.reviewCaptureFailureCodes.length !== 0
+        || row.cleanup !== null
+        || row.muteAudioVerified !== null
+        || row.quality !== null
+        || row.stageADiagnostic !== null
+        || row.captureDiagnostic !== null
+        || row.executionClosure !== null
+        || !zeroUploads) {
+        codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+      }
     }
     // The terminal code is a STABLE, allowlisted code. A generic `Error`, an
     // exception name, an exception message, a path, a database name, a
     // credential and a Provider identity are never published.
-    if (!publicFailureCodeDefect(row.failureCode).ok) {
+    if (!publicFailureCodeDefect(row.failureCode, { reviewFamily }).ok) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.FAILURE_CODE);
     }
     if (!hasExactKeys(row.uploadCounters ?? {}, UPLOAD_COUNTER_KEYS)) {
@@ -764,10 +1132,43 @@ export function validatePublicEvidence(payloads, {
     if (row.quality !== null && !hasExactKeys(row.quality, QUALITY_KEYS)) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
     }
-    if (row.stageADiagnostic !== null && !hasExactKeys(row.stageADiagnostic, STAGE_A_KEYS)) {
+    if (row.captureDiagnostic !== null && !hasExactKeys(row.captureDiagnostic, CAPTURE_DIAGNOSTIC_KEYS)) {
+      codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+    }
+    if (row.captureDiagnostic !== null && !validateCaptureDiagnostic(row.captureDiagnostic).ok) {
+      codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+    }
+    if (row.cleanup !== null && row.cleanup.phases !== undefined) {
+      if (!hasExactKeys(row.cleanup.phases, CLEANUP_PHASE_KEYS)
+        || !validateCleanupPhases(row.cleanup.phases).ok) {
+        codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+      }
+    }
+    if (row.stageADiagnostic !== null && !validateStageADiagnostic(row.stageADiagnostic).ok) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
     }
     if (row.executionClosure !== null && !hasExactKeys(row.executionClosure, CLOSURE_KEYS)) {
+      codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+    } else if (row.executionClosure !== null
+      && contractInputDefects(row.executionClosure.contractInputs)) {
+      // GC-B6O: the contract identities of a row are exact-shaped.
+      codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+    }
+    // GC-B6O: an ATTEMPTED row carries the SAME contract identities as the
+    // candidate lock, with the same digest and the same byte count. A row
+    // may not substitute, omit or weaken a frozen contract identity.
+    // A NOT-ATTEMPTED row keeps the null semantics.
+    if (row.attempted === true) {
+      if (row.executionClosure === null) {
+        codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+      } else if (contractBindingDefects(
+        row.executionClosure.contractInputs,
+        lockContractIdentities,
+      )) {
+        codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
+      }
+    } else if (row.executionClosure !== null
+      && contractInputDefects(row.executionClosure.contractInputs)) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.SCHEMA);
     }
   }
@@ -794,11 +1195,13 @@ export function validatePublicEvidence(payloads, {
     codes.push(PUBLIC_EVIDENCE_FAILURE.REVIEW);
   }
   if (declaredGate) {
+    const reviewFailuresAreSemantic = Array.isArray(decision.reviewFailures)
+      && decision.reviewFailures.every((code) => B6_SEMANTIC_NO_GO_FAILURES.includes(code));
     if (decision.blindReviewPerformed !== true
       || Number(decision.reviewRows ?? 0) !== 6
       || Number(decision.sentinelReceipts ?? 0) !== 2
       || !Array.isArray(decision.reviewFailures)
-      || decision.reviewFailures.length !== 0
+      || !reviewFailuresAreSemantic
       || !Array.isArray(decision.aggregateFailures)
       || decision.aggregateFailures.length !== 0) {
       codes.push(PUBLIC_EVIDENCE_FAILURE.REVIEW);
@@ -853,11 +1256,16 @@ export function validatePublicEvidence(payloads, {
   // The LOCK must bind the run and the registry.
   const lockVerdict = validateCandidateLock(lock, { runId, registrySha256 });
   if (!lockVerdict.ok) codes.push(PUBLIC_EVIDENCE_FAILURE.LOCK);
-  // The PRECOMMIT must be the canonical one.
-  const precommitVerdict = reviewPrecommitDefects(precommit, {
-    repoRoot,
-    expectedRegistryOrder,
-  });
+  // The PRECOMMIT must be the canonical one OF ITS FAMILY.
+  const precommitVerdict = reviewFamily === "v2"
+    ? reviewPrecommitDefectsV2(precommit, {
+      contractRoot: reviewContractRoot,
+      expectedRegistryOrder,
+    })
+    : reviewPrecommitDefects(precommit, {
+      repoRoot,
+      expectedRegistryOrder,
+    });
   if (!precommitVerdict.ok) codes.push(PUBLIC_EVIDENCE_FAILURE.PRECOMMIT);
   // The PUBLIC RETENTION records may never carry a path.
   for (const record of retention.records ?? []) {

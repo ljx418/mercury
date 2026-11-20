@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 
 import { resolveOwnedProductPaths, visionProviderHelper } from "./owned_session.mjs";
 
@@ -50,6 +51,7 @@ export const CANDIDATE_DEPENDENCY_KIND = Object.freeze({
   ASR_ROOT: "asrRoot",
   VISION_PROVIDER_DB: "visionProviderSourceDb",
   EXTENSION_ROOT: "extensionRoot",
+  RUNTIME_PYTHON: "runtimePython",
 });
 
 /** The child environment variable of every dependency. */
@@ -58,6 +60,7 @@ export const CANDIDATE_DEPENDENCY_ENV = Object.freeze({
   ASR_ROOT: "NAVIA_ASR_ROOT",
   VISION_PROVIDER_DB: "NAVIA_WP_B_VISION_PROVIDER_DB",
   EXTENSION_ROOT: "NAVIA_WP_B_EXTENSION_ROOT",
+  RUNTIME_PYTHON: "NAVIA_RUNTIME_PYTHON",
 });
 
 /** The EXACT key set of one public dependency identity. */
@@ -66,7 +69,47 @@ export const CANDIDATE_DEPENDENCY_IDENTITY_KEYS = Object.freeze({
   [CANDIDATE_DEPENDENCY_KIND.ASR_ROOT]: ["kind", "present", "fileCount", "treeSha256"],
   [CANDIDATE_DEPENDENCY_KIND.VISION_PROVIDER_DB]: ["kind", "present", "providerMetadataSha256"],
   [CANDIDATE_DEPENDENCY_KIND.EXTENSION_ROOT]: ["kind", "present", "fileCount", "treeSha256"],
+  [CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON]: [
+    "kind", "present", "executable", "binarySha256",
+    "implementation", "version", "distributionCount", "distributionsSha256",
+    "requiredMissingCount",
+  ],
 });
+
+/**
+ * The distributions the isolated Runtime REQUIRES.
+ *
+ * A missing required distribution means the interpreter cannot run the
+ * product's Runtime: the dependency is MISSING and the candidate stops
+ * before the authorization is consumed.
+ */
+export const REQUIRED_RUNTIME_DISTRIBUTIONS = Object.freeze(["uvicorn", "fastapi"]);
+
+/**
+ * The ENVIRONMENT probe of the prepared interpreter.
+ *
+ * The interpreter ITSELF reports its implementation, its version and the
+ * installed distribution set. The output is normalized (the PEP 503 name
+ * form), sorted and hashed by the caller: no path, no package location, no
+ * environment variable and no command output is ever published.
+ */
+const RUNTIME_ENVIRONMENT_PROBE = [
+  "import json, re, sys",
+  "from importlib import metadata",
+  "def _navia_norm(name):",
+  "    return re.sub(r'[-_.]+', '-', name).lower()",
+  "_navia_distributions = {}",
+  "for _navia_dist in metadata.distributions():",
+  "    try:",
+  "        _navia_name = _navia_dist.metadata['Name']",
+  "        _navia_version = _navia_dist.version",
+  "    except Exception:",
+  "        continue",
+  "    if _navia_name:",
+  "        _navia_distributions[_navia_norm(_navia_name)] = _navia_version",
+  "_navia_lines = sorted(f'{_navia_key}=={_navia_value}' for _navia_key, _navia_value in _navia_distributions.items())",
+  "print(json.dumps({'implementation': sys.implementation.name, 'version': '.'.join(str(_navia_part) for _navia_part in sys.version_info[:3]), 'distributions': _navia_lines}))",
+].join("\n");
 
 /** The environment variable that carries the prepared dependency object. */
 export const CANDIDATE_DEPENDENCY_FILE_ENV = "NAVIA_B6_CANDIDATE_DEPENDENCIES";
@@ -132,6 +175,49 @@ function directoryIdentity(directory, { hashContents = null } = {}) {
 }
 
 /**
+ * The stable identity of the product-owned managed-tool publication.
+ *
+ * `dependency-jobs.json`, `staging/` and `verifiedAt` are mutable Runtime
+ * state. They are deliberately outside this identity. The active version,
+ * its declared digest and the exact content-addressed executable are the
+ * execution authority and therefore remain sealed.
+ */
+function managedToolsIdentity(directory) {
+  const manifestPath = path.join(directory, "active.json");
+  let manifest = null;
+  try {
+    const stat = fs.lstatSync(manifestPath);
+    if (!stat.isFile() || stat.isSymbolicLink()) {
+      return { present: false, fileCount: 0, treeSha256: null };
+    }
+    manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  } catch {
+    return { present: false, fileCount: 0, treeSha256: null };
+  }
+  const digest = manifest?.sha256;
+  const version = manifest?.version;
+  if (typeof digest !== "string" || !/^[0-9a-f]{64}$/.test(digest)
+    || typeof version !== "string" || !version.trim()) {
+    return { present: false, fileCount: 0, treeSha256: null };
+  }
+  const executable = path.join(directory, "versions", "yt-dlp", version, digest, "yt-dlp");
+  try {
+    const stat = fs.lstatSync(executable);
+    if (!stat.isFile() || stat.isSymbolicLink()) {
+      return { present: false, fileCount: 0, treeSha256: null };
+    }
+    const observed = sha256(fs.readFileSync(executable));
+    if (observed !== digest) {
+      return { present: false, fileCount: 0, treeSha256: null };
+    }
+    const authority = JSON.stringify({ digest, version, executableSize: stat.size });
+    return { present: true, fileCount: 2, treeSha256: sha256(authority) };
+  } catch {
+    return { present: false, fileCount: 0, treeSha256: null };
+  }
+}
+
+/**
  * The default provider metadata probe.
  *
  * It uses the PRODUCT's own owner of the selected and verified Provider
@@ -157,6 +243,160 @@ export function defaultProviderMetadataProbe(sourceDb, { ownedRoot } = {}) {
 }
 
 /**
+ * The identity of the Runtime interpreter.
+ *
+ * The interpreter may be a SYMLINK (a virtual environment points at its base
+ * interpreter): the CONTENT identity is the resolved binary and the
+ * EXECUTABLE proof is the resolved file. The path itself never enters the
+ * public identity.
+ */
+function runtimePythonIdentity(interpreterPath) {
+  const empty = {
+    present: false,
+    executable: false,
+    binarySha256: null,
+    implementation: null,
+    version: null,
+    distributionCount: 0,
+    distributionsSha256: null,
+    requiredMissingCount: REQUIRED_RUNTIME_DISTRIBUTIONS.length,
+  };
+  let resolved = null;
+  try {
+    const stat = fs.lstatSync(interpreterPath);
+    if (!stat.isFile() && !stat.isSymbolicLink()) return empty;
+    resolved = fs.realpathSync(interpreterPath);
+    const resolvedStat = fs.statSync(resolved);
+    if (!resolvedStat.isFile()) return empty;
+  } catch {
+    return empty;
+  }
+  const executable = (() => {
+    try {
+      return (fs.statSync(resolved).mode & 0o111) !== 0;
+    } catch {
+      return false;
+    }
+  })();
+  let binarySha256 = null;
+  try {
+    binarySha256 = sha256(fs.readFileSync(resolved));
+  } catch {
+    return { ...empty, present: true, executable };
+  }
+  // The ENVIRONMENT identity: the interpreter reports its own implementation,
+  // its version and the installed distribution set.
+  const environment = runtimePythonEnvironmentIdentity(interpreterPath);
+  return {
+    present: true,
+    executable,
+    binarySha256,
+    implementation: environment.implementation,
+    version: environment.version,
+    distributionCount: environment.distributionCount,
+    distributionsSha256: environment.distributionsSha256,
+    requiredMissingCount: environment.requiredMissingCount,
+  };
+}
+
+/**
+ * The ENVIRONMENT identity of the prepared interpreter.
+ *
+ * The interpreter is asked for its implementation, its version and its
+ * installed distributions. The names are normalized, the set is sorted and
+ * the result is hashed: the published identity never carries a path, a
+ * package location, an environment variable or the command output.
+ */
+export function runtimePythonEnvironmentIdentity(interpreterPath) {
+  const failed = {
+    implementation: null,
+    version: null,
+    distributionCount: 0,
+    distributionsSha256: null,
+    requiredMissingCount: REQUIRED_RUNTIME_DISTRIBUTIONS.length,
+  };
+  if (typeof interpreterPath !== "string" || !interpreterPath) return failed;
+  let result = null;
+  try {
+    result = spawnSync(interpreterPath, ["-c", RUNTIME_ENVIRONMENT_PROBE], {
+      encoding: "utf8",
+      timeout: 60_000,
+      maxBuffer: 16 * 1024 * 1024,
+    });
+  } catch {
+    return failed;
+  }
+  if (!result || result.status !== 0 || !result.stdout) return failed;
+  let parsed = null;
+  try {
+    const line = String(result.stdout).trim().split("\n").filter(Boolean).pop() ?? "";
+    parsed = JSON.parse(line);
+  } catch {
+    return failed;
+  }
+  if (!parsed || !Array.isArray(parsed.distributions)) return failed;
+  const lines = parsed.distributions.map((entry) => String(entry)).sort();
+  const installed = new Set(lines.map((line) => line.split("==")[0]));
+  const requiredMissing = REQUIRED_RUNTIME_DISTRIBUTIONS.filter((name) => !installed.has(name));
+  return {
+    implementation: typeof parsed.implementation === "string" ? parsed.implementation : null,
+    version: typeof parsed.version === "string" ? parsed.version : null,
+    distributionCount: lines.length,
+    distributionsSha256: sha256(lines.join("\n")),
+    requiredMissingCount: requiredMissing.length,
+  };
+}
+
+/**
+ * Resolve the Runtime interpreter of a candidate.
+ *
+ * The EXPLICIT binding wins: it is the prepared value that the preparation
+ * resolved from the ORIGINAL tool root and that the child must consume. A
+ * child without the binding NEVER infers an interpreter below its own root,
+ * never searches the PATH and never copies a virtual environment.
+ *
+ * @returns {{path: string, identity: object}}
+ */
+export function resolveRuntimePython({
+  toolRoot = null,
+  environment = process.env,
+} = {}) {
+  const bound = environment[CANDIDATE_DEPENDENCY_ENV.RUNTIME_PYTHON] ?? null;
+  const candidate = bound
+    ? path.resolve(bound)
+    : path.join(
+      path.resolve(toolRoot ?? process.cwd()),
+      "services/local-runtime/.venv/bin/python",
+    );
+  return { path: candidate, identity: runtimePythonIdentity(candidate) };
+}
+
+/**
+ * Read the SEALED prepared dependency object.
+ *
+ * The prepared object is the file the preparation wrote for its children.
+ * It carries the PRIVATE paths of the resolved dependencies, so a consumer
+ * reads the interpreter that was SEALED for this candidate instead of
+ * resolving the working tree again.
+ *
+ * @returns {{object|null}} the private dependency form, or null when the
+ *   prepared object is absent or unreadable.
+ */
+export function readPreparedDependencyObject({
+  environment = process.env
+} = {}) {
+  const file = environment[CANDIDATE_DEPENDENCY_FILE_ENV] ?? null;
+  if (!file) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (!parsed || typeof parsed !== "object" || !parsed.paths) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Resolve the candidate dependency object.
  *
  * The resolution uses the PRODUCT's own path owner
@@ -177,7 +417,7 @@ export function resolveCandidateDependencies({
   const productPaths = resolveOwnedProductPaths({ environment, repositoryRoot: root });
   const probe = providerMetadataProbe ?? defaultProviderMetadataProbe;
 
-  const managedTools = directoryIdentity(productPaths.managedTools);
+  const managedTools = managedToolsIdentity(productPaths.managedTools);
   const asrRoot = directoryIdentity(productPaths.asrRoot);
   // The extension build is the EXECUTED bundle: its CONTENT is its identity.
   const extensionRoot = directoryIdentity(productPaths.extensionRoot, { hashContents: () => true });
@@ -191,6 +431,10 @@ export function resolveCandidateDependencies({
       sha256: null,
     }
     : probe(productPaths.visionProviderSourceDb, { ownedRoot });
+
+  // The Runtime interpreter: resolved from the ORIGINAL tool root and bound
+  // explicitly. The child consumes the prepared value.
+  const runtimePython = resolveRuntimePython({ toolRoot: root, environment });
 
   const dependencies = {
     [CANDIDATE_DEPENDENCY_KIND.MANAGED_TOOLS]: {
@@ -216,6 +460,20 @@ export function resolveCandidateDependencies({
       fileCount: extensionRoot.fileCount,
       treeSha256: extensionRoot.treeSha256,
     },
+    [CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON]: {
+      kind: CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON,
+      present: runtimePython.identity.present === true,
+      executable: runtimePython.identity.executable === true,
+      binarySha256: runtimePython.identity.binarySha256,
+      // The ENVIRONMENT identity of the prepared interpreter: its own
+      // implementation, its own version and the digest of its installed
+      // distribution set.
+      implementation: runtimePython.identity.implementation,
+      version: runtimePython.identity.version,
+      distributionCount: runtimePython.identity.distributionCount,
+      distributionsSha256: runtimePython.identity.distributionsSha256,
+      requiredMissingCount: runtimePython.identity.requiredMissingCount,
+    },
   };
 
   const childEnvironment = {
@@ -223,6 +481,7 @@ export function resolveCandidateDependencies({
     [CANDIDATE_DEPENDENCY_ENV.ASR_ROOT]: productPaths.asrRoot,
     [CANDIDATE_DEPENDENCY_ENV.VISION_PROVIDER_DB]: productPaths.visionProviderSourceDb,
     [CANDIDATE_DEPENDENCY_ENV.EXTENSION_ROOT]: productPaths.extensionRoot,
+    [CANDIDATE_DEPENDENCY_ENV.RUNTIME_PYTHON]: runtimePython.path,
   };
 
   return {
@@ -235,6 +494,7 @@ export function resolveCandidateDependencies({
       [CANDIDATE_DEPENDENCY_KIND.ASR_ROOT]: productPaths.asrRoot,
       [CANDIDATE_DEPENDENCY_KIND.VISION_PROVIDER_DB]: productPaths.visionProviderSourceDb,
       [CANDIDATE_DEPENDENCY_KIND.EXTENSION_ROOT]: productPaths.extensionRoot,
+      [CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON]: runtimePython.path,
     },
     childEnvironment,
   };
@@ -310,6 +570,20 @@ function dependencyObjectShapeDefects(value, { mode = "identity" } = {}) {
           || !/^[0-9a-f]{64}$/.test(identity.providerMetadataSha256))) {
         codes.push(CANDIDATE_DEPENDENCY_CODE.ENV_INCOMPLETE);
       }
+    } else if (kind === CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON) {
+      if (typeof identity.executable !== "boolean"
+        || (mode === "identity"
+          && (typeof identity.binarySha256 !== "string"
+            || !/^[0-9a-f]{64}$/.test(identity.binarySha256)
+            || typeof identity.implementation !== "string"
+            || typeof identity.version !== "string"
+            || !Number.isInteger(identity.distributionCount)
+            || identity.distributionCount <= 0
+            || typeof identity.distributionsSha256 !== "string"
+            || !/^[0-9a-f]{64}$/.test(identity.distributionsSha256)
+            || !Number.isInteger(identity.requiredMissingCount)))) {
+        codes.push(CANDIDATE_DEPENDENCY_CODE.ENV_INCOMPLETE);
+      }
     } else if (!Number.isInteger(identity.fileCount) || identity.fileCount <= 0
       || typeof identity.treeSha256 !== "string" || !/^[0-9a-f]{64}$/.test(identity.treeSha256)) {
       codes.push(CANDIDATE_DEPENDENCY_CODE.ENV_INCOMPLETE);
@@ -340,6 +614,13 @@ export function candidateDependencyDefects(resolved, {
       continue;
     }
     if (identity.present !== true) {
+      codes.push(CANDIDATE_DEPENDENCY_CODE.MISSING);
+      continue;
+    }
+    if (kind === CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON
+      && Number(identity.requiredMissingCount ?? 0) > 0) {
+      // The interpreter cannot run the product's Runtime: a required
+      // distribution is absent from its environment.
       codes.push(CANDIDATE_DEPENDENCY_CODE.MISSING);
       continue;
     }

@@ -23,6 +23,12 @@ from typing import Any
 
 import pytest
 
+from semantic_head_fixtures import (
+    assert_no_semantic_publication,
+    semantic_head_path,
+    semantic_publication_snapshot,
+)
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.service import _BRIEF_COMPOSER_FAILURES
 from navia_runtime.modules.media_companion.comprehension.synthesis import GroundedSynthesisReceipt
@@ -246,7 +252,7 @@ def test_coverage_only_brief_is_composed_without_another_provider_request(tmp_pa
     assert calls == {"initial": 1, "repair": 0}
     assert projection["quality"]["status"] == "complete"
     assert projection["grounded"]["brief"]["origin"] == "deterministic_claim_composer"
-    stored_path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    stored_path = semantic_head_path(store, private, TASK)
     stored = json.loads(stored_path.read_text())
     assert stored["quality"]["failureCodes"] == []
     assert stored["receipt"]["requestCount"] == 1
@@ -294,7 +300,7 @@ def test_repair_refreshes_v2_1_receipt_extras_before_publication(tmp_path: Path)
 
     service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider)
     service.synthesize(TASK, task["revision"], True, "structured")
-    stored_path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    stored_path = semantic_head_path(store, private, TASK)
     receipt = json.loads(stored_path.read_text())["receipt"]
     assert receipt["attemptId"] == "attempt-b5-2stub1"
     assert receipt["requestSha256"] == "1" * 64
@@ -355,7 +361,7 @@ def test_ar2_chapter_failure_does_not_enter_composer(tmp_path: Path):
     # 非 brief 失败不应降级
     assert caught.value.code not in {"V3510B_BRIEF_LENGTH_INVALID", "V3510B_BRIEF_RAW_PREFIX"}
     assert calls == {"initial": 1, "repair": 1}
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 # ---------------------------------------------------------------------------
@@ -447,7 +453,7 @@ def test_ar3_no_valid_subset_does_not_invoke_a_second_compose(tmp_path: Path):
     with pytest.raises(MediaTaskStoreError) as caught:
         service.synthesize(TASK, task["revision"], True, "structured")
     assert caught.value.code == "V3510B_BRIEF_LENGTH_INVALID"
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 # ---------------------------------------------------------------------------
@@ -479,7 +485,7 @@ def test_ar4_v2_1_publish_is_0600_atomic_replace(tmp_path: Path):
 
     service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider)
     service.synthesize(TASK, task["revision"], True, "structured")
-    path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    path = semantic_head_path(store, private, TASK)
     assert path.is_file()
     assert path.stat().st_mode & 0o777 == 0o600
     assert json.loads(path.read_text())["schemaVersion"] == "v3-media-grounded-comprehension/v2.1"
@@ -518,8 +524,9 @@ def test_ar5_failed_v2_1_attempt_preserves_prior_bytes(tmp_path: Path):
 
     service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider)
     service.synthesize(TASK, task["revision"], True, "structured")
-    path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    path = semantic_head_path(store, private, TASK)
     before = path.read_bytes()
+    before_publication = semantic_publication_snapshot(store, private, TASK)
     before_hash = hashlib.sha256(before).hexdigest()
 
     state["invalid"] = True
@@ -527,6 +534,7 @@ def test_ar5_failed_v2_1_attempt_preserves_prior_bytes(tmp_path: Path):
         service.synthesize(TASK, task["revision"], True, "structured")
     assert caught.value.code == "V3510B_PROVIDER_RESPONSE_INVALID"
     assert path.read_bytes() == before
+    assert semantic_publication_snapshot(store, private, TASK) == before_publication
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before_hash
 
 
@@ -571,7 +579,7 @@ def test_ar6_status_502_and_ar7_uploads_zero(tmp_path: Path):
         service.synthesize(TASK, task["revision"], True, "structured")
     # quality.py::_fail 默认 status=502 (沿用)
     assert caught.value.status == 502
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
     # 走一个成功路径,验证六个计数全是 0
     class OkProvider(Provider):
@@ -594,7 +602,7 @@ def test_ar6_status_502_and_ar7_uploads_zero(tmp_path: Path):
     projection = service.synthesize(TASK, task["revision"], True, "structured")
     rcpt = projection["authorization"]
     assert rcpt["rawMediaUploadCount"] == 0
-    path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    path = semantic_head_path(store, private, TASK)
     stored = json.loads(path.read_text())
     for key in (
         "rawVideoUploadCount", "rawAudioUploadCount", "frameByteUploadCount",

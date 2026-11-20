@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "navia-source-readiness-verification/v1",
+  "status": "static18_actual_complete_Runtime03_and_WHOLE_StageB01_independent_I1_ALL_S1_S8_ACCEPTED",
+  "independentAcceptance": {"decision": "docs/active/project/design/gc-b6b-source-readiness-i1-decision-2026-11-12.md", "reviews": ["01a1cbaf-21f1-7141-a102-87cc47eb528f", "01a1cbaf-221f-7403-b815-39df97ef3df1"], "freshB6OrLiveActivation": false},
+  "packet": "docs/active/project/design/gc-b6b-source-readiness-repair-2026-11-11.md",
+  "commandsEnabled": false,
+  "enabledCommandIds": [],
+  "originalInFlightCommandAllowedToFinish": null,
+  "completeFocusedPython02": {
+    "sourceSnapshot": "static15",
+    "passed": 92,
+    "failed": 0,
+    "skipped": 1,
+    "seconds": 321.18,
+    "originalExitCode": 0,
+    "wrapperExitCode": 0,
+    "mode": "off",
+    "S5OffSkipNotReadinessAcceptance": true,
+    "source11Stable": true,
+    "wrapperAndPreparationGroupsEmpty": true,
+    "logSha256": "e9be4e96dd3612d99283f7c0240edb677fd5d45d089832a74bd50b02c99a0965",
+    "receiptSha256": "80be96a897f2b053c3783b524df527d55dde36012a87f3be28ff31bdc05af548"
+  },
+  "actualLineageProof01": {
+    "sourceSnapshot": "static15",
+    "passed": 5,
+    "deselected": 25,
+    "seconds": 16.08,
+    "originalExitCode": 0,
+    "wrapperExitCode": 0,
+    "mode": "off",
+    "logSha256": "e50bc3a98620d53c7c6b517476c1b6a59a93e9b3ff1c9bf485cf8bf06d5dce6c",
+    "receiptSha256": "a9927a7d24c76381fba7194b8d247ec3731cd200cfd4c4188bbdafd51f170265",
+    "completeF1Acceptance": false
+  },
+  "completeFocusedPython01": {
+    "sourceSnapshot": "static14",
+    "passed": 87,
+    "failed": 4,
+    "skipped": 1,
+    "originalExitCode": 1,
+    "wrapperExitCode": 1,
+    "seconds": 315.52,
+    "mode": "off",
+    "S5SkipNotReadinessAcceptance": true,
+    "source11AndSelected2140Stable": true,
+    "wrapperAndPreparationGroupsEmpty": true,
+    "logSha256": "0ec75acf7503345505c9456d1d4e2210b813d3f5695a9b6f9fd96b61b5749552",
+    "receiptSha256": "6c17d42f13974fe4589de2f22a5fa9e9c3a1d16933f10a4c0f41d4139d1517d5"
+  },
+  "actualOwnerCompositionF0": {
+    "attempt": "owner-positive-03",
+    "sourceSnapshot": "static07",
+    "originalExitCode": 0,
+    "wrapperExitCode": 0,
+    "passed": 5,
+    "failed": 0,
+    "deselected": 49,
+    "seconds": 62.68,
+    "actualMode": "off",
+    "source11AndSelected2140Stable": true,
+    "operationalIdentityDrift": false,
+    "wrapperGroupsEmpty": true,
+    "exactOwnedTransientArchivedComparedRemoved": true,
+    "cleanupReceiptSha256": "b533ba2eb950d1e0d6063a3ccaba38b2a6637268928ef5f2b71759065f245a16",
+    "effectiveRetentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "fullF1OrS5Acceptance": false
+  },
+  "actualF0Replay": {
+    "attempt": "owner-positive-02",
+    "sourceSnapshot": "static06",
+    "originalExitCode": 1,
+    "wrapperExitCode": 1,
+    "passed": 2,
+    "failed": 3,
+    "deselected": 48,
+    "testSeconds": 85.57,
+    "mode": "off",
+    "sourceFilesStable": 11,
+    "operationalIdentityDrift": false,
+    "mainAndPreparationGroupsProvenEmpty": true,
+    "logSha256": "a09f9224a82818bfe6c05ae4e70faeb4c53e04e56faaf24dee13b7cf44c79bb3",
+    "receiptSha256": "63962ba476ef1b6c4d9bccf350acbdef79fb7662f98767dd9bbae77304eb3d87",
+    "T2OrS5Passed": false,
+    "historicalRealCauseEstablished": false,
+    "effectiveRetentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+  },
+  "actualF0": {
+    "attempt": "owner-positive-01",
+    "sourceSnapshot": "static05",
+    "originalExitCode": 1,
+    "wrapperExitCode": 1,
+    "passed": 1,
+    "failed": 4,
+    "deselected": 48,
+    "testSeconds": 74.92,
+    "mode": "off",
+    "allSourceFilesStable": 11,
+    "operationalIdentityDrift": false,
+    "mainAndPreparationGroupsProvenEmpty": true,
+    "logSha256": "ad43b6d5baf683cf2c6f1f5023a79226c5bb5d956a6cbc6f6b30f14f7192f969",
+    "receiptSha256": "3ebbd8d283ac8ff9952b750b0e574ab27a87c5bee9539bfe8cc4470e8bbb0b37",
+    "T2OrS5Passed": false,
+    "scope": "bounded negative, not complete F1; D6 owner unit passed but narrower branch gaps remain",
+    "effectiveRetentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "rawWrapperLaterDefaultRetainedNotExtended": true
+  },
+  "orderingDecision": "Actual early01 on14 original0/wrapper0 plus both finalstaticREADY; complete original F1,F2,F3 only, one serial lane. Source/tool writes held. F4/F5 still disabled.",
+  "owner": "Codex",
+  "oneSerialLane": true,
+  "repositoryCwd": "/mnt/c/workSpace/navia",
+  "plannedFreshOutputParent": "/home/administrator/navia-private/source-readiness-repair-20261111",
+  "outputParentCreated": true,
+  "wrapper": "/home/administrator/navia-private/b6ae-c/wrappers/bd_run.mjs",
+  "toolPins": {
+    "wrapperSha256": "39e33d894057e884293f843f23ee6e8fb92312aa9ff351480820dce42e80b692",
+    "guardSha256": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+    "pythonProbeSha256": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1",
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "assetHelperSha256": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1",
+    "nodeGuardSha256": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+    "nodeProbeSha256": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+  },
+  "sourceFreeze": {
+    "snapshot": "/home/administrator/navia-private/source-readiness-repair-20261111/static18/snapshot.json",
+    "sha256": "2b97158fe247a9ea692a801696f4e5798be91f09ea3b92eab7651a2a4437f487",
+    "digest": "3cfbae38edb0df14e5ccb05b06cd64c00223528cd97e420e5453f4601b511bae",
+    "sourceFiles": 12
+  },
+  "broadSourceInventory": {
+    "path": "/home/administrator/navia-private/source-readiness-repair-20261111/static18/selected-source-inventory.json",
+    "sha256": "992a85473b015b0e8b73c8a5ff12d433c0d7814ffcb5da85b0b66eb122c2bf77",
+    "digest": "e023edf000c951474af3d4c3e0d5721e8542073b82352700459455067cb68f87",
+    "selectedPaths": 2140,
+    "universalExtraFileOrDependencyProof": false
+  },
+  "implementationBeforeSnapshot": {
+    "snapshot": "/home/administrator/navia-private/source-readiness-repair-20261111/static02/snapshot.json",
+    "sha256": "28f2db433d9c58bde0a33a449933189aa8cc7b938786939ec68197d39997b43e",
+    "digest": "4b4c6038d4b300d3b457a5014c5259559be1ee650f57baca0f339fec54e93970",
+    "sourceFiles": 11,
+    "role": "C2_C8_unverified_return_plus_S1_extra_BEFORE_not_test_acceptance"
+  },
+  "privateEligibilityAmendment": "docs/active/project/design/gc-b6b-single-container-owner-activation-2026-11-11.md",
+  "historicalStatic01Snapshot": {
+    "snapshot": "/home/administrator/navia-private/source-readiness-repair-20261111/static01/snapshot.json",
+    "sha256": "0c0841ec2db02edceecbc16605652880d2a363bc9e9b4bcf0ec1c7828dc3ccb5",
+    "digest": "3c9966387f767e0095770fa75e793454b8b9726710da34576a5b657369c5f927",
+    "testsExecuted": false
+  },
+  "historicalStatic01Inventory": {
+    "path": "/home/administrator/navia-private/source-readiness-repair-20261111/static01/selected-source-inventory.json",
+    "sha256": "ece2fe226feb3ea1cc4e343993fa71ae17ed22b3b3815af90103bca02d228425",
+    "digest": "ad3cd8d2ce2d0c0ab1b310ec4ba88bc026b1753289158f5810bf2bca21b439ac",
+    "selectedPaths": 2140,
+    "universalExtraFileOrDependencyProof": false
+  },
+  "ownedReadinessAssetIdentities": null,
+  "readOnlyAssetSourcePrecheck": {
+    "scope": "stat and sha256sum only, no product import or model execution; NOT owned preparation or readiness PASS",
+    "llama-funasr-sensevoice": {
+      "bytes": 2442392,
+      "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+    },
+    "sensevoice-small-q8.gguf": {
+      "bytes": 254208320,
+      "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+    },
+    "fsmn-vad.gguf": {
+      "bytes": 1720512,
+      "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+    },
+    "catalogByteIdentitiesMatched": true,
+    "actualWrapperPrepareVerifyStillRequired": true
+  },
+  "independentStaticClosure": {
+    "status": "bounded_STATIC_READY",
+    "reviews": [
+      "01a1ca8e-ed05-7573-a0d4-4e448a8eaf7f",
+      "01a1ca8e-ed2b-74c0-8508-f51d3cf1a9b9"
+    ],
+    "sourceSnapshot": "static14",
+    "notI1": true
+  },
+  "beforeByteComparison": {
+    "verifiedHistoricalSourceCopyRoot": "/home/administrator/navia-private/source-producer-closure-20261110/source-static-closure03/files",
+    "matchingBeforeCopies": 7,
+    "missingBeforeCopy": "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py",
+    "missingCopyBeforeSha256": "b86ff79ad96e4ed722f665b3dd008c39e5d4e4d2c193305cfa6a6dc47752b1e0",
+    "limit": "Seven old source copies match the eight-file input manifest exactly. The lineage test is untracked and absent in that historical snapshot; no full eight-file before-byte comparison is claimed. Preserve actual patch history and explicitly audit retained legacy test obligations in final source. Never reconstruct missing before bytes as original evidence."
+  },
+  "defaultEnvironmentPolicy": "scrub preload/fault/test overrides; explicit per-command mode; existing wrapper owns all child roots/guards/carrier; no host DB or credentials",
+  "readinessEnvironment": {
+    "NAVIA_OPERATOR_STAGEB_MODE": "readiness",
+    "NAVIA_OPERATOR_ASR_SOURCE": "/mnt/c/workspace/navia/.navia/asr",
+    "NAVIA_OPERATOR_BROWSER_ROOT": "/home/administrator/.cache/ms-playwright"
+  },
+  "readinessAssetPolicy": "Paths are proposed explicit sources, not proof of validity. Bind actual selected catalog-valid owned copies before test entry; stop on missing/drift, no install or fallback. Keep ordinary ASR root empty for unrelated negatives.",
+  "S5Route": "BOUND existing Node normal+controlledstop case -> exact explicit pinned Python carrier, ownedASR and actual coordinator/dependency readiness/custody/ACK/finalqualification",
+  "dispatchReview": "01a1c98a-537a-7df0-8be1-a4b457044f4c; commands/modes feasible but actual S5 route remains prerequisite",
+  "S5ExplicitCarrierCandidate": {
+    "status": "static_feasibility_only_not_bound_or_executed",
+    "review": "01a1c99a-0da0-7140-b71e-c3296dbcca02",
+    "route": "Existing allowed Node test may explicitly invoke the same pinned isolated_entry.py carrier, not rely on automatic Node interception. No private tool change.",
+    "requiredFrozenBindings": [
+      "actual case and payload/source identity",
+      "interpreter path and bytes equal prepared binding",
+      "physical argv and Python flags",
+      "exact envelope and truthful origArgv",
+      "guard/carrier identities",
+      "owned root/environment authority",
+      "actual owned-ASR selection",
+      "child identity and original exit",
+      "guard/finder facts",
+      "real coordinator/dependency readiness",
+      "termination and exact cleanup"
+    ],
+    "limits": "Carrier does not independently pin interpreter/payload or validate physical argv, and this route has no automatic Node launch journal. Exact test assertions must prove those facts; guard startup alone is not S5. Missing capability remains blocked."
+  },
+  "commands": [
+    {
+      "id": "F0-PINNED-ORACLE",
+      "outputChild": "pinned-extractor-01",
+      "mode": "off",
+      "environment": {"NAVIA_OPERATOR_STAGEB_MODE": "off"},
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 300,
+      "argv": ["-m", "pytest", "-q", "tests/test_v3_b6ae_c_selected_download.py"],
+      "intendedCases": 19,
+      "completeAffectedFileNotFullF4": true
+    },
+    {
+      "id": "F1-LINEAGE-COMPLETE",
+      "outputChild": "complete-lineage-01",
+      "mode": "off",
+      "environment": {"NAVIA_OPERATOR_STAGEB_MODE": "off"},
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 600,
+      "argv": ["-m", "pytest", "-q", "tests/test_v3_b6ae_c_acquisition_lineage.py"],
+      "intendedCases": 42,
+      "completeFileNotCompleteFourFileF1": true
+    },
+    {
+      "id": "F1-DIRECT",
+      "outputChild": "direct-identity-proof-01",
+      "mode": "off",
+      "environment": {"NAVIA_OPERATOR_STAGEB_MODE": "off"},
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 300,
+      "argv": ["-m", "pytest", "-q", "tests/test_v3_b6ae_c_acquisition_lineage.py", "-k", "direct_identity_route or the_pending_proof_records or matched_no_fault_control or observation_budget_classifies"],
+      "intendedCases": 16,
+      "notCompleteFileOrWholeStage": true
+    },
+    {
+      "id": "F1-LINEAGE",
+      "outputChild": "lineage-proof-01",
+      "mode": "off",
+      "environment": {"NAVIA_OPERATOR_STAGEB_MODE": "off"},
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 300,
+      "argv": ["-m", "pytest", "-q", "tests/test_v3_b6ae_c_acquisition_lineage.py", "-k", "the_pending_proof_records or matched_no_fault_control"],
+      "intendedCases": 5,
+      "notCompleteFileOrWholeStage": true
+    },
+    {
+      "id": "F2-EARLY",
+      "outputChild": "focused-early-01",
+      "mode": "readiness",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "readiness",
+        "NAVIA_OPERATOR_ASR_SOURCE": "/mnt/c/workspace/navia/.navia/asr",
+        "NAVIA_OPERATOR_BROWSER_ROOT": "/home/administrator/.cache/ms-playwright"
+      },
+      "cwdArgument": ".",
+      "deadlineSeconds": 300,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=early child exit",
+        "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+      ],
+      "intendedCases": 1,
+      "notCompleteFileOrWholeStage": true
+    },
+    {
+      "id": "F2-S5",
+      "outputChild": "focused-s5-03",
+      "mode": "readiness",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "readiness",
+        "NAVIA_OPERATOR_ASR_SOURCE": "/mnt/c/workspace/navia/.navia/asr",
+        "NAVIA_OPERATOR_BROWSER_ROOT": "/home/administrator/.cache/ms-playwright"
+      },
+      "cwdArgument": ".",
+      "deadlineSeconds": 900,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=S5:|the custody reconciliation|the final qualification|typed owned",
+        "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+      ],
+      "intendedCases": 6,
+      "notCompleteFileOrWholeStage": true
+    },
+    {
+      "id": "F0-OWNER-FAULT",
+      "outputChild": "owner-fault-02",
+      "mode": "off",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "off"
+      },
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 300,
+      "argv": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_v3_b6b_source_producer_closure.py",
+        "-k",
+        "conservative_owned_group_check or final_journal_fsync_refusal or work_root_cleanup_failure"
+      ],
+      "scope": "actual helper/group and finalization boundary proof, no fullS5; independent causal sufficiency review separate"
+    },
+    {
+      "id": "F0",
+      "scope": "bounded actual single-container positive/refusals and parser/budget owners; not complete F1 or S5 readiness",
+      "outputChild": "owner-positive-04",
+      "mode": "off",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "off"
+      },
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 900,
+      "argv": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_v3_b6b_source_producer_closure.py",
+        "tests/test_v3_b6ae_c_acquisition_lineage.py",
+        "-k",
+        "single_audio_video_container or explicit_audio_absence or ambiguous_stream_count or versioned_selected_source_parser or observation_budget_classifies or selected_id_agreement"
+      ],
+      "sourceAndToolIdentityPrecheckRequired": true,
+      "allOtherCommandsStillDisabled": true
+    },
+    {
+      "id": "F1",
+      "outputChild": "focused-python-02",
+      "mode": "off",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "off"
+      },
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 1800,
+      "argv": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_v3_b6b_source_producer_closure.py",
+        "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+        "tests/test_v3_b6b_semantic_binding_diagnostic.py",
+        "tests/test_v3_b6ae_c_acquisition_lineage.py"
+      ],
+      "doesNotProve": "real model readiness under off mode"
+    },
+    {
+      "id": "F2",
+      "outputChild": "focused-node-readiness-01",
+      "mode": "readiness",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "readiness",
+        "NAVIA_OPERATOR_ASR_SOURCE": "/mnt/c/workspace/navia/.navia/asr",
+        "NAVIA_OPERATOR_BROWSER_ROOT": "/home/administrator/.cache/ms-playwright"
+      },
+      "cwdArgument": ".",
+      "deadlineSeconds": 900,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6_lifecycle.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6ae_c_t23_runner.node-test.mjs",
+        "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs"
+      ],
+      "S5RequiresActualNewCase": true
+    },
+    {
+      "id": "F3",
+      "outputChild": "source-regressions-01",
+      "mode": "off",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "off"
+      },
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 1200,
+      "argv": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_v3_b6b_subtitle_source_proof.py",
+        "tests/test_v3_b6b_processing_handoff.py"
+      ]
+    },
+    {
+      "id": "F4",
+      "outputChild": "full-runtime-03",
+      "mode": "off",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "off"
+      },
+      "cwdArgument": "services/local-runtime",
+      "deadlineSeconds": 7200,
+      "argv": [
+        "-m",
+        "pytest",
+        "tests/",
+        "-q",
+        "-r",
+        "s"
+      ],
+      "entry": "focused actual passes plus independent consolidated static closure; product/test/tool source stable"
+    },
+    {
+      "id": "F5",
+      "outputChild": "whole-stageb-01",
+      "mode": "readiness",
+      "environment": {
+        "NAVIA_OPERATOR_STAGEB_MODE": "readiness",
+        "NAVIA_OPERATOR_ASR_SOURCE": "/mnt/c/workspace/navia/.navia/asr",
+        "NAVIA_OPERATOR_BROWSER_ROOT": "/home/administrator/.cache/ms-playwright"
+      },
+      "cwdArgument": ".",
+      "deadlineSeconds": 7200,
+      "argv": [
+        "node",
+        "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+      ],
+      "entry": "F4 original success and stable source; whole isolated+main, not a subset"
+    }
+  ],
+  "invocationForm": "node <wrapper> <absolute fresh OUT> <cwdArgument> <deadlineSeconds> -- <argv...>",
+  "focusedFailures": "preserve original receipt/log and stable inputs; one consolidated same-batch correction, fresh attempt paths only after explicit dispatch update; no parallel heavy gate or automatic retry",
+  "actualPassRequirements": [
+    "original exit0",
+    "wrapper exit0",
+    "correct actual mode and guard/carrier facts",
+    "verified owned readiness assets when required",
+    "all source/tool identities stable",
+    "owned process groups closed",
+    "exact owned transient cleanup",
+    "raw logs retained under unchanged deadlines"
+  ],
+  "externalActionsAllowed": false,
+  "candidateOrReviewAllowed": false,
+  "finalAcceptance": "concentrated independent S1-S8 I1; no T2/S5 gap may be replaced by diagnostic-only PASS"
+}

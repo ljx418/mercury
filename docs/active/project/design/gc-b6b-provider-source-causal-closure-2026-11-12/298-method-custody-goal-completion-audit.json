@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "navia-bounded-custody-goal-audit/v1",
+  "atUtc": "2026-11-15T09:32:21.470Z",
+  "requirements": [
+    {
+      "id": "retain_p1_technical_and_noncompliant_separate",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/280-concentrated-i1-actual-decisions.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/294-method-custody-independent-acceptance.json"
+      ]
+    },
+    {
+      "id": "recover_23_plus_18_bounded_official_provenance",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/285-official-record-provenance-and-inventory.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/286-static-data-lineage.json"
+      ],
+      "officialSessionRestorationNeeded": false
+    },
+    {
+      "id": "unknowns_not_fabricated",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/294-method-custody-independent-acceptance.json",
+      "remainingUnknowns": [
+        "original numeric Python exits",
+        "740-byte damaged record",
+        "global history completeness",
+        "historical full-byte authenticity of generated patches and dump"
+      ]
+    },
+    {
+      "id": "only_proven_owned_custody_and_deletion",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/289-method-ownership-actual-decision.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/291-method-exact-custody-actual-result.json"
+      ],
+      "actualItems": 41
+    },
+    {
+      "id": "independent_actual_confirmation_before_readiness_plan",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/294-method-custody-independent-acceptance.json",
+      "message": "msg_3bb79615f295"
+    },
+    {
+      "id": "readiness_plan_only_stop_before_admission",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/295-method-custody-closeout-and-next-goal.md",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/296-fresh-readiness-continuous-workpack-plan.md",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/297-next-recorder-reference-proposal.json"
+      ],
+      "activeDesignChanged": false,
+      "newCandidateRootsOrAuthorizationCreated": false
+    },
+    {
+      "id": "report_p0_p5_and_complete_v3_outline",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/295-method-custody-closeout-and-next-goal.md"
+    }
+  ],
+  "actualFinalAudit": {
+    "requirementsVerified": true,
+    "exact41OriginalsAbsent": true,
+    "retained41Bytes": 304794,
+    "privateModesVerified": true,
+    "source26Protected8AndHelpers7Stable": true,
+    "independentDisposition": "msg_3bb79615f295",
+    "activeRecorderInputUnchanged": true,
+    "proposalNotApplied": true,
+    "noActualFreshAdmission": true,
+    "allSourceTestDataNativeLiveFlagsOff": true,
+    "archiveRetainedWithNov18Deadline": true,
+    "retentionDeletionReceiptStillRequired": true,
+    "authorityPins": {
+      "docs/active/project/design/v3-execution-control.json": "c32b8f2495edb75030e7ad1f485c4ee87d8bd7a63adc4d8baf3ee031c9723f96",
+      "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "c02f76a3f544dca690d25fd62c1ffc7062f8abe8dbe684348aaf344838899d8a",
+      "docs/active/project/design/v3-delivery-plan-2026-11-05/plan.json": "de0f3a959eaab0d2c65a271fd459c68360f524354731329f606143406f15db09"
+    }
+  },
+  "staticValidators": [
+    {
+      "cmd": "python3 -B scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "output": "V3 stage packet OK: 3 workpacks, status=offline_design_required\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exitCode": 0,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exitCode": 0,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}\n"
+    }
+  ],
+  "diffCheckExit": 0,
+  "methodDisclosures": [
+    "Initial JSONL parser bound10000 lines hit; exact wc19204 then used same <=64MiB exact-file bound, no directory discovery.",
+    "NUL-only invalid line preserved; first sanitized stdout truncated and reread compactly, no evidence fabricated.",
+    "Initial static data reconstruction omitted Name-bound old/new constants for one file; mismatch retained in tool history, final explicit constant/name reconstruction matched all five without executing original code.",
+    "First metadata generator exceeded OS argv limit before process creation; recovered by direct apply_patch artifacts, no shell file write.",
+    "Mistaken run_once_test.py basename check returned absent; exact official allowedNewSourceFiles supplied recorder_test.py; no search or helper execution.",
+    "An unavailable task-show command returned invalid_argument; current official help was consulted, no orchestration mutation from that call."
+  ],
+  "notClaimed": [
+    "method compliance restored",
+    "global zero historical residues",
+    "archive deletion already completed",
+    "fresh candidate actual readiness",
+    "B6/StageB/C/V3 PASS"
+  ],
+  "remainingObligation": {
+    "ownedArchive": "/home/administrator/navia-private/b6-method-custody-20261115T091308Z",
+    "deadlineUtc": "2026-11-18T08:09:59.689Z",
+    "futureExactDeletionReceiptRequired": true,
+    "originalClaudeConversationAndMemoryNotDeletionScope": true
+  }
+}

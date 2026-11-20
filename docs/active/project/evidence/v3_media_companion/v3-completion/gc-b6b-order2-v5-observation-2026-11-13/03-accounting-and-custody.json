@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "navia-single-source-accounting-closeout/v1",
+  "ledgerCounts": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 1,
+    "providerCall": 1,
+    "sourceCompletion": 0,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0
+  },
+  "ledgerProviderCallCoverage": "recorded_comprehension_attempts_only",
+  "mediaRuntimeCount": 1,
+  "additionalPreflightRuntimeCount": 1,
+  "normalPreflightPassed": true,
+  "issuedGrantCount": 6,
+  "onlyConsumedGrantOrder": "2",
+  "grantConsumptionProved": true,
+  "physicalCredentialReads": null,
+  "physicalReadReason": "not_instrumented",
+  "globalVisionHttpCount": null,
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "audioOutputCount": 0,
+  "tabCaptureCount": 0,
+  "muteAudioVerified": true,
+  "cleanup": {
+    "batchOk": true,
+    "batchRemoved": true,
+    "batchReason": null,
+    "ownedLeakCount": 0,
+    "killedOwnedCount": 0,
+    "survivorCount": 0,
+    "dependencyRootDeletion": {
+      "deleted": true,
+      "failure": null
+    },
+    "snapshotDeletion": {
+      "deleted": true,
+      "failure": null
+    },
+    "sourceCleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailureKnown": true,
+      "cleanupFailure": null
+    },
+    "cleanupKnown": true
+  },
+  "postSourceClosure": {
+    "ok": true,
+    "fileCount": 613,
+    "driftedCount": 0,
+    "missingCount": 0,
+    "extraCount": 0
+  },
+  "privateRootReference": "path-ref:9186a402f5d1323e8db135cc4c26a12b",
+  "retention": {
+    "owner": "Codex",
+    "diagnosisOnly": true,
+    "deadlineUtc": "2026-11-18T08:09:59.689Z",
+    "deletionReceiptRequired": true
+  },
+  "rawEvidenceDigests": {
+    "receipt": "adf6c52611f6a8c2c40c29c7d0dd283f7f6d52ff6b9ab55de729f2fe82992287",
+    "projection": "c9a24bd3d59ba43eb3091136f2e0b50a7fbc359669c41448dea2bfc71fa5210d",
+    "machine": "65a44af721bd04bd24a140d82cb4391a123e59b6c77ce95b64ce0d66bd872afb",
+    "diagnostic": "1030ba7d709cacbea003d71a4f24f03361cdeb31bfd5408400d1aaac311668f5",
+    "ledger": "be0606845ee705b3571c523e6e00425784129d40aaa645637b845949e234b343"
+  }
+}

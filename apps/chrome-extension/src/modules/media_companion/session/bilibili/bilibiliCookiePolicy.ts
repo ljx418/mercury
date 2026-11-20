@@ -19,7 +19,10 @@ export const BILIBILI_SESSION_POLICY_DEFINITION: PortalSessionPolicyDefinition =
   adapterId: "bilibili",
   sessionAdapterId: "bilibili-cookie-session",
   policyId: "bilibili-media-consent/v1",
-  policyRevision: 1,
+  // P1/P2: the approved profile is revision 2.  A revision-1 grant is
+  // never upgraded: it does not match this definition and the consent
+  // store therefore requires a FRESH confirmation of the same five scopes.
+  policyRevision: 2,
   permissionDescriptor: Object.freeze({
     permissions: Object.freeze(["cookies"] as chrome.runtime.ManifestPermission[]),
     origins: Object.freeze(["https://*.bilibili.com/*"])

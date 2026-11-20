@@ -19,6 +19,10 @@ import { fileURLToPath } from "node:url";
 import { consumeAuthorization } from "../lib/authorization.mjs";
 import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } from "../lib/registry.mjs";
 import { makeTempRoot } from "../lib/temp_roots.mjs";
+import {
+  TASK_ID as HARNESS_TASK_ID,
+  driveRunner as driveRunnerHarness,
+} from "./_fixtures/attempt_harness.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../../..");
@@ -175,65 +179,77 @@ test("C2: a directly invoked child without a valid parent grant is refused", () 
   }
 });
 
-test("C3: the redacted chapter diagnostic survives the failed finalization", () => {
-  const stageRoot = makeTempRoot("navia-b5-stage-");
-  const evidenceRoot = makeTempRoot("navia-b5-failure-");
-  const diagnosticFile = path.join(evidenceRoot, "chapter-diagnostic.json");
-  fs.writeFileSync(
-    diagnosticFile,
-    JSON.stringify({
-      schemaVersion: "v3-media-grounded-chapter-diagnostic/v1",
-      stage: "validator_initial",
-      failureCode: "V3510B_CHAPTER_TIME_INVALID",
-      candidateShape: {
-        candidateType: "object",
-        chapters: { containerType: "list", count: 3, invalidChapterIndexes: [1] },
-        shapeViolation: "chapter_field_set",
-      },
-      evidenceCapacity: {
-        evidenceCount: 12,
-        distinctStartCount: 7,
-        duplicateStartGroupCount: 2,
-        maximumDuplicateStartMultiplicity: 2,
-        firstStartMs: 0,
-        lastStartMs: 90000,
-        hasTwoStrictlyIncreasingAnchors: true,
-      },
-      // A FORBIDDEN value: the sanitizer must drop it.
-      leaked: "这是绝不能进入证据的字幕原文 /home/administrator/secret",
-    }),
-    { mode: 0o600 },
-  );
-  const completed = spawnSync(
-    process.execPath,
-    [
-      runnerPath,
-      "--order=1",
-      "--bvid=BV11t8w6oEtP",
-      "--run-id=gc-b5r-offline-corrective",
-      `--evidence-root=${evidenceRoot}`,
-    ],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        NAVIA_B5_FAULT_POINT: "provider_rejection",
-        NAVIA_B5_STAGE_ROOT: stageRoot,
-        NAVIA_B5_AUTHORIZATION_ID: "offline-corrective-diagnostic",
-        NAVIA_B5_DIAGNOSTIC_FILE: diagnosticFile,
-        NAVIA_BILIBILI_COOKIE_FILE: path.join(evidenceRoot, "no-cookie-file.txt"),
-      },
-      timeout: 120_000,
-    },
-  );
-  assert.notEqual(completed.status, 0);
-  const bvidDir = path.join(evidenceRoot, "bvid-1-BV11t8w6oEtP");
-  const receipt = JSON.parse(fs.readFileSync(path.join(bvidDir, "b5-source-receipt.json"), "utf8"));
+test("C3: the redacted chapter diagnostic survives the failed finalization", async () => {
+  // The INJECTED private diagnostic of the OWNED run: the double observes
+  // the task of this run and the runner binds the record to its OWN
+  // observation of it.
+  const diagnostic = {
+      schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v2",
+      taskId: HARNESS_TASK_ID,
+      stages: [{
+        schemaVersion: "v3-media-grounded-chapter-diagnostic/v2",
+        stage: "validator_initial",
+        failureCode: "V3510B_CHAPTER_TIME_INVALID",
+        candidateShape: {
+          candidateType: "object",
+          chapters: { containerType: "list", count: 3, invalidChapterIndexes: [1] },
+          shapeViolation: "chapter_field_set",
+          // A FORBIDDEN value: the sanitizer must drop it.  It lives
+          // INSIDE an allowed structure because the stage key set of the
+          // CURRENT profile is EXACT.
+          leaked: "这是绝不能进入证据的字幕原文 /home/administrator/secret",
+        },
+        evidenceCapacity: {
+          evidenceCount: 12,
+          distinctStartCount: 7,
+          duplicateStartGroupCount: 2,
+          maximumDuplicateStartMultiplicity: 2,
+          firstStartMs: 0,
+          lastStartMs: 90000,
+          hasTwoStrictlyIncreasingAnchors: true,
+        },
+        anchors: {
+          chapterAnchorCount: 3,
+          duplicateAnchorCount: 0,
+          nonIncreasingAnchorCount: 0,
+          unknownEvidenceReference: false,
+          firstChapterIncludesBoundaryEvidence: true,
+          lastChapterIncludesBoundaryEvidence: false,
+        },
+        chapterBalance: {
+          chapterCount: 3,
+          startConcentration: 0.4,
+          maximumChapterSpanRatio: 0.5,
+          substantiveRegionCount: 3,
+          violationClass: "none",
+          violationCode: null,
+        },
+        quality: { status: "unknown", failureCodes: [] },
+        repair: { repairAttemptCount: 1, finalOutcome: "fail_closed" },
+        providerOutboundHttpAttempts: 1,
+        // The REQUIRED provider transport of the CURRENT v2 stage.  The
+        // count is KNOWN and it agrees with the attempts of this stage: a
+        // KNOWN count with a positive attempt count is the only shape the
+        // strict reader admits.
+        providerTransport: {
+          schemaVersion: "navia-private-provider-transport/v1",
+          attemptCountKnown: true,
+          attempts: [{ upstreamHttpStatus: 502, errorFamily: "http_error" }],
+        },
+      }],
+  };
+  const run = await driveRunnerHarness({
+    mode: "rejected",
+    requestCount: Number(diagnostic.stages[0].providerOutboundHttpAttempts),
+    diagnostic,
+  });
+  assert.notEqual(run.completed.status, 0);
+  const receipt = run.receipt;
   assert.ok(receipt.chapterDiagnostic, "the diagnostic must survive the failed finalization");
-  assert.equal(receipt.chapterDiagnostic.stage, "validator_initial");
-  assert.equal(receipt.chapterDiagnostic.failureCode, "V3510B_CHAPTER_TIME_INVALID");
-  assert.equal(receipt.chapterDiagnostic.evidenceCapacity.distinctStartCount, 7);
+  const stage = receipt.chapterDiagnostic.stages[0];
+  assert.equal(stage.stage, "validator_initial");
+  assert.equal(stage.failureCode, "V3510B_CHAPTER_TIME_INVALID");
+  assert.equal(stage.evidenceCapacity.distinctStartCount, 7);
   // The FORBIDDEN value never enters the evidence.
   const serialized = JSON.stringify(receipt);
   assert.ok(!serialized.includes("绝不能进入证据"));

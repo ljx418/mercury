@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-seek-map/v2"
+    },
+    "displayGenerationId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "displayManifestSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Chapter"
+      },
+      "minItems": 2,
+      "maxItems": 12
+    },
+    "targetChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapterId": {
+            "type": "string",
+            "pattern": "^chapter_[a-f0-9]{16}$"
+          },
+          "frameId": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+          },
+          "targetSha256": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+          },
+          "targetBound": {
+            "type": "boolean"
+          },
+          "commandAccepted": {
+            "type": "boolean"
+          },
+          "observedTimeAvailable": {
+            "type": "boolean"
+          },
+          "observedTime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+                  },
+                  {
+                    "properties": {
+                      "numerator": {
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "chapterId",
+          "frameId",
+          "targetSha256",
+          "targetBound",
+          "commandAccepted",
+          "observedTimeAvailable",
+          "observedTime"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "observedTimeAvailable": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "observedTime": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+                    },
+                    {
+                      "properties": {
+                        "numerator": {
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "observedTime": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "targetBound": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "commandAccepted": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "commandAccepted": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "observedTimeAvailable": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "displayGenerationId",
+    "displayManifestSha256",
+    "chapters",
+    "targetChecks"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "observedAtUtc": "2026-11-10T00:55:30.990Z",
+  "phase": "R4 proof-only exact delta before any snapshot03 test execution",
+  "priorSnapshotDigest": "e7fe9b527f835588fabcd1db5bb5735db39ae9b8dba5ee5d83234be9167a8d9c",
+  "snapshotDigest": "8d493d27dee39a13fd18eaa2b54511377382500fbf6dcfed1317a9b1826237f9",
+  "digestAlgorithm": "sha256(JSON.stringify(sorted [{file,sha256}]))",
+  "changedFiles": [
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py"
+  ],
+  "files": [
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "1c4aab25db0bcaaf755363e43596ff22e2da4d9d24b918c4d434df4ae7851388"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "770baeeb84a0cda432c8dd4980f73b73bf993f0ca14c51d3fbec0853bf5088e2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "8144e2365a3e7b5a9b312853097338f534f1a32bafcacfd7f77ae8f7ceadb38e"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "d4e0d29fdb6571bea9c12907fe8d86b8ae5dc6c3c9c77c2cae3a098ba5c005fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "a923c86f2164ca73596c01743c52a93dd3bddbfd3e9223b170fcf719479ebfbb"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "4a7c80cb4d4af7f839bbef0dadecea67ca59b5e4071051cf27a8eae8c87a322c"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "5440495b612e099698f7355dbd337aa3f40958d23d37ea86d922ccd4c64b1489"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+      "sha256": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "055e3d7bdf4890e37c79b3115e2f85480042bfc6b1ba9ff163f7e5884aa5ad22"
+    }
+  ],
+  "fullF4F5NotRerunOnThisSnapshot": true,
+  "scope": "nine packet files; full suites snapshot02 plus explicit one-test snapshot03 completeF1 proof delta; not universal dependency or model byte proof"
+}

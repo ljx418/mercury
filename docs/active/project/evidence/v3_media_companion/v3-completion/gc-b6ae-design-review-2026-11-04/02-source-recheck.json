@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "navia-design-source-recheck/v1",
+  "baseline": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6ad-codex-checkpoint-2026-11-04/02-source-inventory.json",
+  "checked": 14,
+  "driftCount": 0,
+  "files": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/quality.py",
+      "expectedSha256": "f1aab0451046f9b52ba66eb0be96df669a03d69170935cfc9b21c89a7b2e3135",
+      "actualSha256": "f1aab0451046f9b52ba66eb0be96df669a03d69170935cfc9b21c89a7b2e3135",
+      "bytes": 35284,
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "expectedSha256": "d5f22b8004c2924328e0545842f7f273d6faf99094f0a7f26c509c00bc76cfe9",
+      "actualSha256": "d5f22b8004c2924328e0545842f7f273d6faf99094f0a7f26c509c00bc76cfe9",
+      "bytes": 86827,
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "expectedSha256": "f8c4879ecca581532fd7b097942cf0df27594562ab10454be63bf917c43a4d89",
+      "actualSha256": "f8c4879ecca581532fd7b097942cf0df27594562ab10454be63bf917c43a4d89",
+      "bytes": 36592,
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6ac_visual_seek_alignment.py",
+      "expectedSha256": "64d375673de53de7e801e321f01d2a549782a1c6c53740028bdbe0d948896b2b",
+      "actualSha256": "64d375673de53de7e801e321f01d2a549782a1c6c53740028bdbe0d948896b2b",
+      "bytes": 6553,
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6ad_representation_coverage.py",
+      "expectedSha256": "47a8947fb6d6a91ab35d611fa3ee65d0c8ae497c2d357105c988b60ed6775008",
+      "actualSha256": "47a8947fb6d6a91ab35d611fa3ee65d0c8ae497c2d357105c988b60ed6775008",
+      "bytes": 17655,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6_seek_closure.node-test.mjs",
+      "expectedSha256": "a3d5f3238a42a56cfc4ea4b4e7dd9e0f6000721a422727bdf24d4f1afd1c411e",
+      "actualSha256": "a3d5f3238a42a56cfc4ea4b4e7dd9e0f6000721a422727bdf24d4f1afd1c411e",
+      "bytes": 14637,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6_review_bundle.node-test.mjs",
+      "expectedSha256": "89e1ab73fcb307165fd36761f2f2afd6f3e1f09c864b59e00c144457362cac59",
+      "actualSha256": "89e1ab73fcb307165fd36761f2f2afd6f3e1f09c864b59e00c144457362cac59",
+      "bytes": 17931,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "expectedSha256": "1850e03996d8d06329959125f95ae7ed5d4df625138c355242178de6bb9d79b6",
+      "actualSha256": "1850e03996d8d06329959125f95ae7ed5d4df625138c355242178de6bb9d79b6",
+      "bytes": 7228,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "expectedSha256": "6acdd691c370d3596f46535c8faca8c523da142cceb7ef6dd6105ffd17c7935c",
+      "actualSha256": "6acdd691c370d3596f46535c8faca8c523da142cceb7ef6dd6105ffd17c7935c",
+      "bytes": 9745,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "expectedSha256": "58487ffe63e5c9fb747429dda48b28181f1a666cc3d31b0b95896dd891a081df",
+      "actualSha256": "58487ffe63e5c9fb747429dda48b28181f1a666cc3d31b0b95896dd891a081df",
+      "bytes": 9416,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/review_capture.mjs",
+      "expectedSha256": "ca2721965538d2e75ab8e59788a3ee1f9cb69c6ac3fdc0891378a429e3bc8481",
+      "actualSha256": "ca2721965538d2e75ab8e59788a3ee1f9cb69c6ac3fdc0891378a429e3bc8481",
+      "bytes": 35759,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/review_bundle.mjs",
+      "expectedSha256": "dfff005d0d3fc118a7f3d778c369ea15262185370e699d2b0e3862ad3768d3fc",
+      "actualSha256": "dfff005d0d3fc118a7f3d778c369ea15262185370e699d2b0e3862ad3768d3fc",
+      "bytes": 45564,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/protocol/review-rubric.v1.md",
+      "expectedSha256": "60a32cd9a9334a702a6b588ae864194426c82c7130d43cd2f979748e1255f5de",
+      "actualSha256": "60a32cd9a9334a702a6b588ae864194426c82c7130d43cd2f979748e1255f5de",
+      "bytes": 3838,
+      "unchanged": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/protocol/review-prompt.v1.md",
+      "expectedSha256": "6c1f53f2aab1981937aa0f97f8c95a9102ed0ff763e30212bc65ae89826e87d2",
+      "actualSha256": "6c1f53f2aab1981937aa0f97f8c95a9102ed0ff763e30212bc65ae89826e87d2",
+      "bytes": 5353,
+      "unchanged": true
+    }
+  ]
+}

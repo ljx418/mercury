@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "navia-causal-implementation-static-return/v1",
+  "capturedAtUtc": "2026-11-12T05:17:13.322Z",
+  "owner": "Codex",
+  "explicitUserAuthority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/27-codex-temporary-takeover.md",
+  "precedingSnapshot": "25-quota-partial-inputs.json",
+  "implementationAccepted": false,
+  "testsRun": false,
+  "staticChecks": {
+    "pythonAst": true,
+    "topLevelDuplicateNames": false,
+    "embeddedBootstrapDefinedBeforeCalls": true,
+    "diffCheck": true
+  },
+  "files": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "role": "actual_HTTP_boundary_facts",
+      "required": true,
+      "beforeSha256": "4d01339fcc94415f08f705b416a040dd4ed63600ae72a4a20a2ea1b0ec4a5bc4",
+      "partialSha256": "4d01339fcc94415f08f705b416a040dd4ed63600ae72a4a20a2ea1b0ec4a5bc4",
+      "previousStaticSha256": "4d01339fcc94415f08f705b416a040dd4ed63600ae72a4a20a2ea1b0ec4a5bc4",
+      "finalSha256": "4d01339fcc94415f08f705b416a040dd4ed63600ae72a4a20a2ea1b0ec4a5bc4"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "role": "private_chapter_v2_owner",
+      "required": true,
+      "beforeSha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc",
+      "partialSha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc",
+      "previousStaticSha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc",
+      "finalSha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "role": "terminal_fact_collection",
+      "required": true,
+      "beforeSha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574",
+      "partialSha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574",
+      "previousStaticSha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574",
+      "finalSha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "role": "private_producer_v4_owner",
+      "required": true,
+      "beforeSha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054",
+      "partialSha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054",
+      "previousStaticSha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054",
+      "finalSha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "role": "actual_descriptor_observation_boundaries",
+      "required": true,
+      "beforeSha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10",
+      "partialSha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10",
+      "previousStaticSha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10",
+      "finalSha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "role": "strict_private_reader_sanitizer",
+      "required": true,
+      "beforeSha256": "4c5abd7af4988960b1c06840ceb739a48fc38d7e13e593c3ca97218ff3d97401",
+      "partialSha256": "4c5abd7af4988960b1c06840ceb739a48fc38d7e13e593c3ca97218ff3d97401",
+      "previousStaticSha256": "4c5abd7af4988960b1c06840ceb739a48fc38d7e13e593c3ca97218ff3d97401",
+      "finalSha256": "4c5abd7af4988960b1c06840ceb739a48fc38d7e13e593c3ca97218ff3d97401"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "role": "conditional_proved_physical_owner_fix",
+      "required": false,
+      "beforeSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc",
+      "partialSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc",
+      "previousStaticSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc",
+      "finalSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "role": "conditional_proved_physical_owner_fix",
+      "required": false,
+      "beforeSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef",
+      "partialSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef",
+      "previousStaticSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef",
+      "finalSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "role": "production_env_cwd_boundary_composition",
+      "required": true,
+      "beforeSha256": "6b7e2801d148b8a1f1d11cae98dee2cf66a93a4cb54e6d5fa3f8a2782f046846",
+      "partialSha256": "9368735a2690251dea27f08993585101117a7e53ed1c7a67bfe36a62547ea65f",
+      "previousStaticSha256": "9368735a2690251dea27f08993585101117a7e53ed1c7a67bfe36a62547ea65f",
+      "finalSha256": "74a5f251a44796457417753ee0e13ca94c008849edb4be1949af8830c5ac3de3"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "role": "actual_producer_v4_composition_oracles",
+      "required": true,
+      "beforeSha256": "d1f371b43b8901d285acff4421673c4310e4d924bfd3844d5ef7314babca817d",
+      "partialSha256": "d1f371b43b8901d285acff4421673c4310e4d924bfd3844d5ef7314babca817d",
+      "previousStaticSha256": "d1f371b43b8901d285acff4421673c4310e4d924bfd3844d5ef7314babca817d",
+      "finalSha256": "8d85f72bd3ae7f118ebbd574c75a868e0cece723dbdd0824ca7a3fef30af1207"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "role": "actual_provider_boundary_private_v2_oracles",
+      "required": true,
+      "beforeSha256": "81f5bc61aa3836daa5a90b1c19dc6b4516d13e84b9187aa9a12e44da9ddd2c53",
+      "partialSha256": "9c83734351899f87973d74752dfa2ac18329550bd135ddba62f334ee51869999",
+      "previousStaticSha256": "9c83734351899f87973d74752dfa2ac18329550bd135ddba62f334ee51869999",
+      "finalSha256": "99f6ea882f882caf58228a585c3a32d48ca5a07c733068d851ecb4eba4a035f1"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "role": "actual_runner_private_version_oracles",
+      "required": true,
+      "beforeSha256": "8bb1d743600046ffa408a33ea0aaf857de0254f45a1a6d2a0d367b509c54c71b",
+      "partialSha256": "8bb1d743600046ffa408a33ea0aaf857de0254f45a1a6d2a0d367b509c54c71b",
+      "previousStaticSha256": "8bb1d743600046ffa408a33ea0aaf857de0254f45a1a6d2a0d367b509c54c71b",
+      "finalSha256": "8bb1d743600046ffa408a33ea0aaf857de0254f45a1a6d2a0d367b509c54c71b"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635",
+      "partialSha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635",
+      "previousStaticSha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635",
+      "finalSha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "1fbe60272e61f31b80145fb4eee853b5e07a43ded70ba3c89fe4d2e6e7d550bd",
+      "partialSha256": "1fbe60272e61f31b80145fb4eee853b5e07a43ded70ba3c89fe4d2e6e7d550bd",
+      "previousStaticSha256": "1fbe60272e61f31b80145fb4eee853b5e07a43ded70ba3c89fe4d2e6e7d550bd",
+      "finalSha256": "1fbe60272e61f31b80145fb4eee853b5e07a43ded70ba3c89fe4d2e6e7d550bd"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463",
+      "partialSha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463",
+      "previousStaticSha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463",
+      "finalSha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983",
+      "partialSha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983",
+      "previousStaticSha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983",
+      "finalSha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f",
+      "partialSha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f",
+      "previousStaticSha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f",
+      "finalSha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f"
+    }
+  ]
+}

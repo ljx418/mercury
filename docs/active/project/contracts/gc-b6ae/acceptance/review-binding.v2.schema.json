@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-review-binding/v2"
+    },
+    "source": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Source"
+    },
+    "binding": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+    },
+    "displayGenerationId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "displayManifestSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "captureManifestSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "protocol": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Protocol"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "binding",
+    "displayGenerationId",
+    "displayManifestSha256",
+    "captureManifestSha256",
+    "protocol"
+  ],
+  "additionalProperties": false
+}

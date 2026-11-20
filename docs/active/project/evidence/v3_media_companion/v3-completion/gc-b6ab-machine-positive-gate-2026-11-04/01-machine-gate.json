@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-v3-b6-machine-gate-checkpoint/v1",
+  "runId": "gc-b6b-20261103T173353Z",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "counts": {
+    "complete": 6,
+    "limited": 0,
+    "blocked": 0,
+    "failed": 0,
+    "notAttempted": 0,
+    "total": 6
+  },
+  "capture": {
+    "capturedBundles": 6,
+    "thumbnailCountsInRegistryOrder": [8, 8, 8, 8, 5, 8],
+    "allIdentityClosed": true,
+    "allCatalogClosed": true,
+    "allThumbnailsClosed": true,
+    "allSeekClosed": true
+  },
+  "actions": {
+    "sourceAttempt": 6,
+    "browserLaunchAttempt": 6,
+    "chromeLaunch": 6,
+    "visibleWindow": 6,
+    "runtimeStart": 6,
+    "cookieInjection": 168,
+    "mediaTask": 6,
+    "runtimeSynthesize": 6,
+    "providerCall": 28,
+    "sourceCompletion": 6,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0
+  },
+  "integrity": {
+    "ledgerIntegrityOk": true,
+    "malformedLedgerLines": 0,
+    "ownedProcessLeakCount": 0,
+    "stillAliveAtCloseout": 0,
+    "forbiddenUploadCountersAllZero": true,
+    "officialFlowCleanupOk": true
+  }
+}

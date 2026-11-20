@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "navia-fresh-readiness-goal-completion/v1",
+  "atUtc": "2026-11-15T13:49:09.867Z",
+  "requirements": [
+    {
+      "id": "baseline261_280_294_current_control_checked",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/300a-readiness-before-baseline.json"
+    },
+    {
+      "id": "old_active_bytes_archived_and_only297_pointer_applied",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/301-recorder-input-before-reference.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/302-readiness-actual-data-receipt.json"
+      ],
+      "outsideLiteralBytesUnchanged": true,
+      "canonicalAndPhysicalDigestDistinguished": true
+    },
+    {
+      "id": "15_ownerpins_private_code_protocol_contract_history_unchanged",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/300a-readiness-before-baseline.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/305-fresh-r2-actual-input-decisions.json"
+      ]
+    },
+    {
+      "id": "one_fresh0700_root_exact_three0600_inputs_26_2141_2291",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/302-readiness-actual-data-receipt.json"
+    },
+    {
+      "id": "explicit_parent_environment_budget_and_retention_plan",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/305-fresh-r2-actual-input-decisions.json",
+      "actualImmediateParentAdmissionNotPerformed": true
+    },
+    {
+      "id": "no_cookie_db_key_or_target_execution",
+      "met": true,
+      "evidence": [
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/302-readiness-actual-data-receipt.json",
+        "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/305-fresh-r2-actual-input-decisions.json"
+      ]
+    },
+    {
+      "id": "concentrated_noncontributor_actual_input_review",
+      "met": true,
+      "messages": [
+        "msg_4b3395e1e9a9",
+        "msg_4e705903cd15"
+      ],
+      "decision": "BOTH_READY_INPUTS"
+    },
+    {
+      "id": "preserve_unknown_noncompliant_and_nov18_deletion_duties",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/306-r1-r2-ready-checkpoint-and-next-goal.md"
+    },
+    {
+      "id": "stop_before_r3_report_complete_outline",
+      "met": true,
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/306-r1-r2-ready-checkpoint-and-next-goal.md"
+    }
+  ],
+  "actualFinalAudit": {
+    "requirementsVerified": true,
+    "source26Protected8Typed2141Path2291Stable": true,
+    "owner15Private2Stable": true,
+    "oldExactBytesPreserved": true,
+    "onlyOnePointerChanged": true,
+    "allOutsideLiteralBytesPreserved": true,
+    "threeInputsPrivateModes": true,
+    "actualDecisions": [
+      "msg_4b3395e1e9a9",
+      "msg_4e705903cd15"
+    ],
+    "oldAuthorizationAndInvocationStillSpent": true,
+    "R3ActualAdmissionPerformed": false,
+    "allActionFlagsOff": true,
+    "scopeRetainsOriginalNov18Deadline": true,
+    "root": "/home/administrator/navia-private/b6b-20261115T133115Z",
+    "activeDesignSha256": "e27df0e7db411a60bd4beb0d93a640cd32b4376d0ab8be9dc6bba67de51fcda9",
+    "retentionRemainingSeconds": 238884,
+    "authorityPins": {
+      "docs/active/project/design/v3-execution-control.json": "b61799b2d3eac16f0f1cd671089f7899a7d3724a60874f23868f83d6d8bdca72",
+      "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "c5efd4819deaf32a79dba9b1c31aa27b4754644b7c0b574af33ab91c9a389d57",
+      "docs/active/project/design/v3-delivery-plan-2026-11-05/plan.json": "777f9f96aa0bdb7b6d6e270429701c9218b5a6fd96b8921380b2389650413b93"
+    }
+  },
+  "finalFiveValidators": [
+    {
+      "cmd": "python3 -B scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "output": "V3 stage packet OK: 3 workpacks, status=offline_design_required\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exitCode": 0,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exitCode": 0,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}\n"
+    }
+  ],
+  "diffCheckExit": 0,
+  "reviewWorkersSettledAndReleased": true,
+  "correctionDisclosure": "Initial full-serialization generator rejected qualification literal-tail drift before any active edit. Same-pack300 clarification used standard JSONDecoder value span/apply_patch; exact proposed parsed object and all outside bytes preserved, actual physical hash e27 differs from canonical hypothetical891d. No source or scope weakening, both independent reviewers explicitly accepted.",
+  "newClaudeCodeRequests": 0,
+  "fullSuiteRerun": false,
+  "actualR3AuthorizationOrAdmissionIssued": false,
+  "oldSpentAuthorityPreserved": true,
+  "stagePassClaimed": false,
+  "next": "Separate explicit R3 authority/current-parent admission on SAME accepted inputs; no repeated R1/R2 unless actual drift"
+}

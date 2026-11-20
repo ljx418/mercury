@@ -73,6 +73,7 @@ import { buildPregrantedFixture } from "../lib/extension_fixture.mjs";
 import { spawn, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { harnessFetch } from "../lib/http_client.mjs";
 
 import {
   parseNetscape,
@@ -130,7 +131,7 @@ async function waitForRuntime(port, timeoutMs = 30_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/v1/health`);
+      const res = await harnessFetch(`http://127.0.0.1:${port}/v1/health`);
       if (res.ok) return;
     } catch { /* still starting */ }
     await new Promise((r) => setTimeout(r, 250));
@@ -551,6 +552,18 @@ test("PH0-AR-12: pregranted-fixture canary on BV1pohR6rEEh — pre-computed path
     fs.chmodSync(dbPath, 0o600);
     mediaTaskRoot = path.join(scratch, "media-tasks");
     fs.mkdirSync(mediaTaskRoot, { mode: 0o700, recursive: true });
+    // GC-B6AE-C (F1): the FIVE OWNED roots of this Runtime.  The ASR task
+    // root, the download cache root and the Provider database are bound
+    // EXPLICITLY: the ambient environment of the machine may never decide
+    // where the Runtime writes, and the default roots and the historical
+    // data are never read and never written.
+    const mediaAsrTaskRoot = path.join(scratch, "media-asr-tasks");
+    fs.mkdirSync(mediaAsrTaskRoot, { mode: 0o700, recursive: true });
+    const mediaDownloadCacheRoot = path.join(scratch, "media-downloads");
+    fs.mkdirSync(mediaDownloadCacheRoot, { mode: 0o700, recursive: true });
+    const visionProviderDbPath = path.join(scratch, "vision-provider.sqlite3");
+    fs.writeFileSync(visionProviderDbPath, "");
+    fs.chmodSync(visionProviderDbPath, 0o600);
     runtimeProc = spawn(runtimePython, [
       "-m", "uvicorn", "navia_runtime.app:app",
       "--host", "127.0.0.1", "--port", String(runtimePort),
@@ -562,6 +575,10 @@ test("PH0-AR-12: pregranted-fixture canary on BV1pohR6rEEh — pre-computed path
         PYTHONPATH: ".",
         NAVIA_DB_PATH: dbPath,
         NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
+        NAVIA_MEDIA_ASR_TASK_ROOT: mediaAsrTaskRoot,
+        NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT: mediaDownloadCacheRoot,
+        NAVIA_VISION_PROVIDER_DB_PATH: visionProviderDbPath,
+        NAVIA_WP_B_VISION_PROVIDER_DB: visionProviderDbPath,
         NAVIA_LOCAL_FILES_EXTENSION_ID: actualExtensionId,
       },
       stdio: ["ignore", "pipe", "pipe"],
@@ -576,7 +593,7 @@ test("PH0-AR-12: pregranted-fixture canary on BV1pohR6rEEh — pre-computed path
 
     try {
       await waitForRuntime(runtimePort, 30_000);
-      const sessionRes = await fetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
+      const sessionRes = await harnessFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
         method: "POST",
         headers: { origin: extensionOrigin },
       });

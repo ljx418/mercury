@@ -23,6 +23,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 
+import { V21_SCHEMA_KEY, V21_SCHEMA_RELATIVE } from "./v21_artifact.mjs";
+
 /** The execution-closure manifest schema. */
 export const EXECUTION_CLOSURE_SCHEMA = "v3-5.10-b6-execution-closure/v2";
 
@@ -41,6 +43,11 @@ export const EXECUTION_CLOSURE_FAILURE = Object.freeze({
   UNRESOLVED: "EXECUTION_CLOSURE_UNRESOLVED_IMPORT",
   TOOL_BINDING: "EXECUTION_CLOSURE_TOOL_BINDING_INVALID",
   SNAPSHOT_EXTRA: "EXECUTION_CLOSURE_SNAPSHOT_EXTRA_FILE",
+  // GC-B6O: the DECLARATION defects. A manifest may never weaken the owner
+  // constants: the declared roots, contract files and tool bindings are an
+  // exact-shape declaration.
+  DECLARATION: "EXECUTION_CLOSURE_DECLARATION_INVALID",
+  CONTRACT_UNREPRESENTED: "EXECUTION_CLOSURE_CONTRACT_UNREPRESENTED",
 });
 
 /**
@@ -69,7 +76,109 @@ export const EXECUTION_CLOSURE_FILES = Object.freeze([
   { key: "extensionTsConfig", relative: "apps/chrome-extension/tsconfig.json", kind: "config" },
   { key: "extensionToolkit", relative: "apps/chrome-extension/e2e/chrome-v2-t01-r1-frontend.mjs", kind: "harness" },
   { key: "runtimePackage", relative: "services/local-runtime/navia_runtime/__init__.py", kind: "contract" },
+  // GC-B6O: the RUNTIME-LOADED frozen contract. It is a DATA dependency of
+  // the validator: the import graph cannot discover it, so it is declared
+  // explicitly and its path comes from the ONE owner in v21_artifact.mjs.
+  { key: V21_SCHEMA_KEY, relative: V21_SCHEMA_RELATIVE, kind: "contract" },
+  // GC-B6AE: the APPROVED contract package of the display generation. It is
+  // a RUNTIME-LOADED data dependency of the product (the schema registry)
+  // and of the acceptance harness (the prepared Python validation child),
+  // so the import graph cannot discover it: every file of the approved
+  // package is declared explicitly.
+  { key: "gcB6aeAdjudicationMd", relative: "docs/active/project/contracts/gc-b6ae/ADJUDICATION.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceEncodingMd", relative: "docs/active/project/contracts/gc-b6ae/acceptance/ENCODING.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceReadmeMd", relative: "docs/active/project/contracts/gc-b6ae/acceptance/README.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceActionLedgerV3SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/action-ledger.v3.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceAuthorityV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/authority.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceBlindProjectionV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/blind-projection.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceCaptureManifestV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/capture-manifest.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceCaptureReceiptV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/capture-receipt.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceCasesJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/cases.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceCoordinatorOnlyV2Md", relative: "docs/active/project/contracts/gc-b6ae/acceptance/coordinator-only.v2.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceDefinitionsV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/definitions.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/public-display-projection.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceReviewBindingV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/review-binding.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceReviewBundleV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/review-bundle.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceReviewPromptV2Md", relative: "docs/active/project/contracts/gc-b6ae/acceptance/review-prompt.v2.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceReviewRubricV2Md", relative: "docs/active/project/contracts/gc-b6ae/acceptance/review-rubric.v2.md", kind: "contract" },
+  { key: "gcB6aeAcceptanceSeekMapV2SchemaJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/seek-map.v2.schema.json", kind: "contract" },
+  { key: "gcB6aeAcceptanceSemanticObligationsJson", relative: "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json", kind: "contract" },
+  { key: "gcB6aeFreezeJson", relative: "docs/active/project/contracts/gc-b6ae/freeze.json", kind: "contract" },
+  { key: "gcB6aeIndependentReviewJson", relative: "docs/active/project/contracts/gc-b6ae/independent-review.json", kind: "contract" },
+  { key: "gcB6aePolicyJson", relative: "docs/active/project/contracts/gc-b6ae/policy.json", kind: "contract" },
+  { key: "gcB6aeProductReadmeMd", relative: "docs/active/project/contracts/gc-b6ae/product/README.md", kind: "contract" },
+  { key: "gcB6aeProductBindingSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/binding.schema.json", kind: "contract" },
+  { key: "gcB6aeProductCasesJson", relative: "docs/active/project/contracts/gc-b6ae/product/cases.json", kind: "contract" },
+  { key: "gcB6aeProductChapterSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/chapter.schema.json", kind: "contract" },
+  { key: "gcB6aeProductCountersSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/counters.schema.json", kind: "contract" },
+  { key: "gcB6aeProductDefinitionsSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/definitions.schema.json", kind: "contract" },
+  { key: "gcB6aeProductDisplayErrorSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/display-error.schema.json", kind: "contract" },
+  { key: "gcB6aeProductFrameSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/frame.schema.json", kind: "contract" },
+  { key: "gcB6aeProductManifestSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/manifest.schema.json", kind: "contract" },
+  { key: "gcB6aeProductMappingReceiptSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/mapping-receipt.schema.json", kind: "contract" },
+  { key: "gcB6aeProductOperationSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/operation.schema.json", kind: "contract" },
+  { key: "gcB6aeProductRationalSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/rational.schema.json", kind: "contract" },
+  { key: "gcB6aeProductRequestSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/request.schema.json", kind: "contract" },
+  { key: "gcB6aeProductSeekReceiptSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/seek-receipt.schema.json", kind: "contract" },
+  { key: "gcB6aeProductSemanticObligationsJson", relative: "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json", kind: "contract" },
+  { key: "gcB6aeProductSemanticProjectionSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/semantic-projection.schema.json", kind: "contract" },
+  { key: "gcB6aeProductSourceConsumptionReceiptSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/source-consumption-receipt.schema.json", kind: "contract" },
+  { key: "gcB6aeProductTimelineMappingSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/timeline-mapping.schema.json", kind: "contract" },
+  { key: "gcB6aeProductWorkspaceSchemaJson", relative: "docs/active/project/contracts/gc-b6ae/product/workspace.schema.json", kind: "contract" },
+  // GC-B6B P1/P2: the APPROVED source-proof policy package. It is a
+  // RUNTIME-LOADED data dependency of the product (the sealed policy
+  // loader) and of the harness (the policy checker), so the import graph
+  // cannot discover it: every file of the approved package is declared
+  // explicitly. These are DATA declarations only.
+  { key: "gcB6bSourceProofAdjudicationMd", relative: "docs/active/project/contracts/gc-b6b-source-proof/ADJUDICATION.md", kind: "contract" },
+  { key: "gcB6bSourceProofPayloadManifestSha256", relative: "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256", kind: "contract" },
+  { key: "gcB6bSourceProofBaselineSourceInputsJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/baseline-source-inputs.json", kind: "contract" },
+  { key: "gcB6bSourceProofFreezeJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/freeze.json", kind: "contract" },
+  { key: "gcB6bSourceProofIndependentReviewJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/independent-review.json", kind: "contract" },
+  { key: "gcB6bSourceProofLocalProcessingHandoffSchemaJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/local-processing-handoff.schema.json", kind: "contract" },
+  { key: "gcB6bSourceProofPolicyJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/policy.json", kind: "contract" },
+  { key: "gcB6bSourceProofProcessingOwnerMessageSchemaJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/processing-owner-message.schema.json", kind: "contract" },
+  { key: "gcB6bSourceProofReviewInputsJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/review-inputs.json", kind: "contract" },
+  { key: "gcB6bSourceProofShapeFixturesJson", relative: "docs/active/project/contracts/gc-b6b-source-proof/shape-fixtures.json", kind: "contract" },
+  // GC-B6B-OWNER-DIAGNOSTIC-V6: the SHARED runtime refusal catalog.  It
+  // is the ONE finite map of the refusing conditions and the runner
+  // reads it as an EXPLICIT data input: the import traversal cannot
+  // discover a data read and the catalog is never discovered by
+  // accident.
+  { key: "timelineRefusalPredicatesJson", relative: "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json", kind: "contract" },
 ]);
+
+/**
+ * The EXACT key set of ONE declaration.
+ *
+ * A declaration is a KEY, a repository-RELATIVE path and a KIND. It never
+ * carries a digest, a size or an absolute path: the manifest owns those.
+ */
+export const EXECUTION_CLOSURE_DECLARATION_KEYS = Object.freeze(["key", "relative", "kind"]);
+
+/**
+ * The declaration kinds of the closure.
+ *
+ * A CONTRACT is a frozen input of the candidate: it is a byte-exact input of
+ * the executed product or of the acceptance harness. A CONFIG is a build or
+ * a tool configuration. A HARNESS is an executed harness file.
+ */
+export const EXECUTION_CLOSURE_DECLARATION_KINDS = Object.freeze(["contract", "config", "harness"]);
+
+/**
+ * The declaration lists of a manifest, in their contractual order.
+ *
+ * The order IS contractual: the manifest declares the roots, the contract
+ * files and the tool bindings in exactly this sequence. It is built AFTER
+ * the three owner constants.
+ */
+function declarationLists() {
+  return [
+    ["roots", EXECUTION_CLOSURE_ROOTS],
+    ["contractFiles", EXECUTION_CLOSURE_FILES],
+    ["toolBindings", EXECUTION_CLOSURE_TOOL_BINDINGS],
+  ];
+}
 
 /**
  * The TOOL BINDINGS of a candidate.
@@ -274,6 +383,13 @@ export function resolveExecutionClosure({ repoRoot } = {}) {
     const absolute = path.join(root, entry.relative);
     if (!fs.existsSync(absolute)) {
       unresolved.add(`${entry.key}:${entry.relative}`);
+      continue;
+    }
+    // GC-B6O: a DECLARED contract may never be a symbolic link: the seal is
+    // a byte identity and a link is a mutable path.
+    const stat = fs.lstatSync(absolute);
+    if (stat.isSymbolicLink()) {
+      collected.set(entry.relative, { relative: entry.relative, sha256: null, byteCount: 0, symlink: true });
       continue;
     }
     const bytes = fs.readFileSync(absolute);
@@ -523,6 +639,12 @@ export const EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS = Object.freeze([
   "runtimeDependencyTreeSha256", "runtimeDependencyCount",
 ]);
 
+function installedToolIdentityDefects(manifest, root) {
+  const observed = resolveToolIdentities({ repoRoot: root });
+  return EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS.some((key) => manifest.toolIdentities[key] !== observed[key])
+    ? [EXECUTION_CLOSURE_FAILURE.TOOL] : [];
+}
+
 /**
  * Build the execution-closure manifest of a candidate.
  */
@@ -545,6 +667,98 @@ export function buildExecutionClosureManifest({ repoRoot, runId = null } = {}) {
 }
 
 /**
+ * TRUE when a declared relative path is a safe repository-relative path.
+ *
+ * A declaration may never be absolute, may never escape the repository and
+ * may never carry a platform separator: the manifest is portable.
+ */
+export function isSafeClosureRelative(relative) {
+  if (typeof relative !== "string" || !relative) return false;
+  if (relative.startsWith("/")) return false;
+  if (relative.includes("\\")) return false;
+  if (relative.includes("..")) return false;
+  if (relative.split("/").some((part) => part === "")) return false;
+  return true;
+}
+
+/**
+ * The defects of the DECLARATIONS of a manifest.
+ *
+ * GC-B6O: the roots, the contract files and the tool bindings are an
+ * EXACT-SHAPE declaration. A missing, an extra, a duplicated, a reordered,
+ * a re-keyed, a re-kinded, an outside-root or a symlinked declaration is a
+ * defect: a caller may never weaken the owner constants.
+ */
+export function executionClosureDeclarationDefects(manifest) {
+  const codes = [];
+  if (!manifest || typeof manifest !== "object") {
+    return { ok: false, codes: [EXECUTION_CLOSURE_FAILURE.DECLARATION] };
+  }
+  for (const [field, constant] of declarationLists()) {
+    const declared = manifest[field];
+    if (!Array.isArray(declared)) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+      continue;
+    }
+    if (declared.length !== constant.length) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+      continue;
+    }
+    for (let index = 0; index < constant.length; index += 1) {
+      const entry = declared[index];
+      const expected = constant[index];
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+        continue;
+      }
+      const keys = Object.keys(entry).sort();
+      const expectedKeys = [...EXECUTION_CLOSURE_DECLARATION_KEYS].sort();
+      if (keys.length !== expectedKeys.length || !keys.every((key, position) => key === expectedKeys[position])) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+        continue;
+      }
+      if (entry.key !== expected.key || entry.relative !== expected.relative || entry.kind !== expected.kind) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+        continue;
+      }
+      if (!isSafeClosureRelative(entry.relative)) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.OUTSIDE);
+      }
+      if (field === "contractFiles" && !EXECUTION_CLOSURE_DECLARATION_KINDS.includes(entry.kind)) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+      }
+    }
+  }
+  return { ok: codes.length === 0, codes: [...new Set(codes)].sort() };
+}
+
+/**
+ * The CONTRACT INPUTS of a manifest: the safe identity of every declared
+ * contract and configuration file.
+ *
+ * The identity is a KEY, a digest and a byte count. It never carries a path,
+ * a byte or a Provider identity.
+ */
+export function contractInputIdentities(manifest) {
+  const files = new Map();
+  for (const entry of manifest?.files ?? []) {
+    if (typeof entry?.relative !== "string") continue;
+    files.set(entry.relative, entry);
+  }
+  const identities = [];
+  for (const declaration of EXECUTION_CLOSURE_FILES) {
+    const entry = files.get(declaration.relative);
+    if (!entry) continue;
+    identities.push({
+      key: declaration.key,
+      sha256: typeof entry.sha256 === "string" ? entry.sha256 : null,
+      byteCount: Number.isInteger(entry.byteCount) ? entry.byteCount : null,
+    });
+  }
+  return identities.sort((left, right) => left.key.localeCompare(right.key));
+}
+
+/**
  * The defects of a manifest itself.
  *
  * An unresolved import, a missing root, an absent tool identity and a
@@ -556,6 +770,8 @@ export function executionClosureManifestDefects(manifest) {
   if (!manifest || typeof manifest !== "object" || manifest.schemaVersion !== EXECUTION_CLOSURE_SCHEMA) {
     return { ok: false, codes: [EXECUTION_CLOSURE_FAILURE.SCHEMA] };
   }
+  const declarationVerdict = executionClosureDeclarationDefects(manifest);
+  for (const code of declarationVerdict.codes) codes.push(code);
   if (!Array.isArray(manifest.files) || manifest.files.length === 0) {
     codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_ROOT);
   }
@@ -575,6 +791,35 @@ export function executionClosureManifestDefects(manifest) {
     if (entry?.symlink === true) codes.push(EXECUTION_CLOSURE_FAILURE.SYMLINK);
     if (typeof entry?.relative === "string" && (entry.relative.startsWith("/") || entry.relative.includes(".."))) {
       codes.push(EXECUTION_CLOSURE_FAILURE.OUTSIDE);
+    }
+  }
+  // GC-B6O: every DECLARED contract and configuration file must be
+  // represented EXACTLY ONCE in the manifest files, with a digest and a
+  // byte count. A declaration that is absent, duplicated or unidentified is
+  // an UNREPRESENTED contract: the manifest may not claim a closure it does
+  // not carry.
+  const represented = new Map();
+  for (const entry of manifest.files ?? []) {
+    if (typeof entry?.relative !== "string") continue;
+    represented.set(entry.relative, (represented.get(entry.relative) ?? 0) + 1);
+  }
+  for (const declaration of EXECUTION_CLOSURE_FILES) {
+    const count = represented.get(declaration.relative) ?? 0;
+    if (count !== 1) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED);
+      continue;
+    }
+    const entry = (manifest.files ?? []).find((candidate) => candidate?.relative === declaration.relative);
+    if (!entry || entry.symlink === true) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.SYMLINK);
+      continue;
+    }
+    if (typeof entry.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(entry.sha256)) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED);
+      continue;
+    }
+    if (!Number.isInteger(entry.byteCount) || entry.byteCount <= 0) {
+      codes.push(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED);
     }
   }
   for (const key of EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS) {
@@ -640,12 +885,7 @@ export function verifyExecutionClosure({ manifest, repoRoot } = {}) {
       break;
     }
   }
-  const observedTools = resolveToolIdentities({ repoRoot: root });
-  for (const key of EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS) {
-    if (manifest.toolIdentities[key] !== observedTools[key]) {
-      codes.push(EXECUTION_CLOSURE_FAILURE.TOOL);
-    }
-  }
+  codes.push(...installedToolIdentityDefects(manifest, root));
   return {
     ok: codes.length === 0,
     codes: [...new Set(codes)].sort(),
@@ -735,6 +975,7 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
       drifted: [],
       missing: [],
       extra: [],
+      contract: { missing: [], drifted: [], extra: [] },
     };
   }
   const declared = new Set((manifest.files ?? []).map((entry) => entry.relative));
@@ -783,7 +1024,9 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
       if (!declared.has(member.relative)) extra.push(member.relative);
     }
   }
-  // The TOOL BINDINGS must exist and must resolve.
+  const tools = typeof toolRoot === "string" && path.isAbsolute(toolRoot) ? path.resolve(toolRoot) : null;
+  if (!tools) codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_MISSING);
+  // Resolve only the caller-bound tool root, never discover authority from a snapshot link.
   for (const binding of manifest.toolBindings ?? []) {
     const link = path.join(target, binding.relative);
     let stat = null;
@@ -793,13 +1036,23 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
       codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
       continue;
     }
-    if (!stat.isSymbolicLink()) {
+    if (!stat.isSymbolicLink() || !tools) {
       codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
       continue;
     }
     let resolved = null;
     try {
+      const expected = path.join(tools, binding.relative);
+      const linkTarget = path.resolve(path.dirname(link), fs.readlinkSync(link));
+      if (linkTarget !== expected || !fs.statSync(expected).isDirectory()) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
+        continue;
+      }
       resolved = fs.realpathSync(link);
+      if (resolved !== fs.realpathSync(expected)) {
+        codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
+        continue;
+      }
     } catch {
       codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
       continue;
@@ -808,15 +1061,49 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
       codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
     }
   }
+  if (tools) codes.push(...installedToolIdentityDefects(manifest, tools));
   if (missing.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_FILE);
   if (drifted.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.DRIFT);
   if (extra.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.SNAPSHOT_EXTRA);
+  // GC-B6O: the CONTRACT facts of the snapshot. A missing, a drifted, a
+  // RELOCATED (an undeclared byte beside the declared contract) or a
+  // SYMLINKED contract is reported by its own list, so the causal boundary
+  // is visible without a path.
+  const contractDirectories = new Set(
+    EXECUTION_CLOSURE_FILES.map((entry) => path.posix.dirname(entry.relative)),
+  );
+  const contractMissing = [];
+  const contractDrifted = [];
+  for (const declaration of EXECUTION_CLOSURE_FILES) {
+    const file = path.join(target, declaration.relative);
+    let stat = null;
+    try {
+      stat = fs.lstatSync(file);
+    } catch {
+      contractMissing.push(declaration.relative);
+      continue;
+    }
+    if (stat.isSymbolicLink()) {
+      contractDrifted.push(declaration.relative);
+      continue;
+    }
+    const recorded = (manifest.files ?? []).find((entry) => entry?.relative === declaration.relative);
+    if (!recorded || sha256(fs.readFileSync(file)) !== recorded.sha256) {
+      contractDrifted.push(declaration.relative);
+    }
+  }
+  const contractExtra = extra.filter((relative) => contractDirectories.has(path.posix.dirname(relative)));
   return {
     ok: codes.length === 0,
     codes: [...new Set(codes)].sort(),
     drifted: drifted.sort(),
     missing: missing.sort(),
     extra: extra.sort(),
+    contract: {
+      missing: contractMissing.sort(),
+      drifted: contractDrifted.sort(),
+      extra: contractExtra.sort(),
+    },
   };
 }
 

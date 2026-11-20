@@ -2293,6 +2293,14 @@ V3-5.2 代码与真实 MiniMax 候选已实现：三视频结构化投影 3/3，
 
 ## 19. 跨阶段原型、文档、开发与审查主线
 
+> **2026-10-26 自动连续开发基线**：V3 当前坐标不再从本文件的历史追加段落
+> 推断，统一读取 `design/v3-execution-control.json`。剩余 Stage B closeout、
+> Stage C/D/E、V3-6/V3-7 与复盘的 workpack 骨架、Stage batch 连续开发规则、
+> 授权分类和硬停止条件见
+> `design/v3-continuous-development-and-acceptance-plan.md`。同一 Stage 内已冻结的
+> 离线低风险 workpack 可由一个 ClaudeCode 会话连续完成；跨 Stage、外部/私有
+> 动作、人类签署与独立审查仍必须停下。
+
 后续每个单一开发阶段（V1、V2、V3 等）统一执行以下循环；完整的中断恢复、Gemini 原型包、Archify/Draw.io、外审、可视化报告、Git 和进展同步规则见 [项目阶段循环与跨会话交接规则](design/project-stage-workflow.md)。本节是执行流程，不覆盖各阶段 PRD、固定验收分母或已有审计结论。
 
 ```text
@@ -2339,3 +2347,18 @@ WP-A 已于 2026-10-19 通过单次 Codex checkpoint：固定 A01-A24 `24/24`，
 WP-B 按 `B0 文档/合同 -> B1 contracts/store/manager -> B2 privileged 认证流式 API -> B3 媒体验证/准备 -> B4 同任务 ASR/视觉 durable barrier -> B5 Extension 组件 -> B6 生命周期恢复 -> B7 自动化验收 -> B8 checkpoint` 顺序实施。核心边界是浏览器显式单文件、请求/store 无路径、ASGI chunk 由 writer 内切 <=1 MiB、原 task/SourceAuthority，以及音频 owner receipt 与视觉 receipt 均 durable 后才删除原视频。
 
 实施前冻结包、代码实体、四个 endpoint、18 个失败码、SQLite store、内部 receipt、真实大文件资产 registry、B01-B30 分母和 ClaudeCode 唯一 goal 位于 `evidence/v3_media_companion/v3-completion/wp-b-explicit-local-media-import-preimplementation-2026-10-19/`。focused 独立 Codex 审查 Fatal/Major 清零且 verifier 全绿前，产品实现 NO-GO；实施完成后只能停在 `WP-B AWAITING CODEX CHECKPOINT`，WP-C 不自动开始。
+
+### 19.4 GC-B6AE 连续实施批次（2026-11-04）
+
+执行坐标以 `design/v3-execution-control.json` 为准。本节不自授权限。
+D0 设计已形成；D1 实际合同/安全冻结须独立审查。批准后按
+`P1 真解码/隔离证明 -> P2 store + P3 source/provenance -> P4 UI/API + P5 B6接线 -> I1`
+连续推进，同一批不因每个小工作包完成而再请求授权。每文件只有一个写 owner。
+P1 能力失败、政策变化、重大风险/权威漂移立即停止；不为六源成功增加预算。
+
+完整 scope、owner、验证命令和停止条件：
+`design/gc-b6ae-d1-contract-freeze/02-implementation-packet.md`。
+完整可复制 ClaudeCode 提示词：同目录 `03-claudecode-prompt.md`。
+Codex 管合同/门禁，ClaudeCode 管冻结实现，未参与实现者管独立审查，人类管最终体验签署。
+I1 后仍须 fresh B6 -> independent host review -> B7 -> Stage C/D/E -> H01..H10 ->
+V3-6/V3-7 -> V3-CLOSEOUT-R；最终出门必须完成项目流程复盘，不能省略。

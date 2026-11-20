@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+  "kind": "machine-results",
+  "runId": "gc-b6b-20261101T075054Z",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "machineGate": {
+    "positive": false,
+    "counts": {
+      "complete": 0,
+      "limited": 0,
+      "blocked": 2,
+      "failed": 1,
+      "notAttempted": 3,
+      "total": 6
+    }
+  },
+  "sources": [
+    {
+      "order": "1",
+      "bvid": "BV11t8w6oEtP",
+      "attempted": true,
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+        "phase": "authority-timeout",
+        "authorityPollCount": 103,
+        "authorityRowCount": 0,
+        "exactIdentityMatchCount": 0,
+        "authorityStateClass": "absent",
+        "mediaTaskPollCount": 0,
+        "mediaTaskRowCount": 0,
+        "mediaTaskStateClass": "absent",
+        "elapsedBucket": "5m-20m",
+        "enableState": "clicked",
+        "permissionState": "granted",
+        "resolveStatusClass": "absent"
+      },
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 508,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0
+      }
+    },
+    {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_CAPTURE_SEEK_UNCLOSED",
+      "providerOutboundHttpAttempts": 2,
+      "publishedRequestCount": 2,
+      "derivativeSha256": "d09ed3c39514058b7170dada837786cb5e26b363a9f89108bdacaeed0d8905d1",
+      "reviewCaptureStatus": "failed",
+      "reviewCaptureFailureCodes": [
+        "B6_CAPTURE_SEEK_UNCLOSED"
+      ],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": {
+        "qualityStatus": "complete",
+        "qualityFailureCodes": [],
+        "maxChapterStartConcentration": 0.3,
+        "maxChapterSpanRatio": 0.152785,
+        "sourceCoverageRatio": 1,
+        "claimCount": 7,
+        "chapterCount": 10,
+        "regionCount": 3
+      },
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "authorityPollCount": 2,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 27,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "enableState": "clicked",
+        "permissionState": "granted",
+        "resolveStatusClass": "absent"
+      },
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 508,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0
+      }
+    },
+    {
+      "order": "3",
+      "bvid": "BV1v58B6GEan",
+      "attempted": true,
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+        "phase": "authority-timeout",
+        "authorityPollCount": 102,
+        "authorityRowCount": 0,
+        "exactIdentityMatchCount": 0,
+        "authorityStateClass": "absent",
+        "mediaTaskPollCount": 0,
+        "mediaTaskRowCount": 0,
+        "mediaTaskStateClass": "absent",
+        "elapsedBucket": "5m-20m",
+        "enableState": "clicked",
+        "permissionState": "granted",
+        "resolveStatusClass": "absent"
+      },
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 508,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0
+      }
+    },
+    {
+      "order": "4",
+      "bvid": "BV1M5tJ6kEvw",
+      "attempted": false,
+      "disposition": "not_attempted",
+      "failureCode": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": null,
+      "muteAudioVerified": null,
+      "quality": null,
+      "stageADiagnostic": null,
+      "executionClosure": null
+    },
+    {
+      "order": "5",
+      "bvid": "BV1HTbi6LERi",
+      "attempted": false,
+      "disposition": "not_attempted",
+      "failureCode": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": null,
+      "muteAudioVerified": null,
+      "quality": null,
+      "stageADiagnostic": null,
+      "executionClosure": null
+    },
+    {
+      "order": "6",
+      "bvid": "BV1qM9fB8Eb2",
+      "attempted": false,
+      "disposition": "not_attempted",
+      "failureCode": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": null,
+      "muteAudioVerified": null,
+      "quality": null,
+      "stageADiagnostic": null,
+      "executionClosure": null
+    }
+  ]
+}

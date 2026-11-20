@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "navia-signal-finality-before/v1",
+  "gateId": "GC-B6B-SIGNAL-TEST-FINALITY",
+  "prompt": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/111-claudecode-signal-finality-prompt.md",
+  "sourceFiles": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "67bbc52d28ac9df423a4bd63ab59be4657ce73217ca4192089b59129a4be10ed"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "sha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "bca75f1b2ba87fd377bafdcf65766c7e59dbef25cdbaa5fdccb72395efe35e38"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "sha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "sha256": "eea284ac4141ee4197c40717499b0fe9dde753d6be141a2d9e0500b6aefa85ea"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "sha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "sha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f"
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "sha256": "c549e8fc8cfbdd64a7fb436249b3a6c46730dced615fe759b977ed4d3cdd470e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "sha256": "5fade2e151408d8a9605891c21682b31412aefa78bb8c4c8fd61ef68cb9a8653"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "d8990e113516da46319cd769d264f1b23ccf5a0e5fa3f1489473a067db4620ea"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "f36f777193e6a830be341cb74ed9d2920b7de5c4c72ba392279d8f1c6921b3c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "6cee96b8f971a85e854f3c5737bf8cff1cd91bdb3a6a2bf539aaf7fc93dbe590"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "2364fe5741a3750541371bd1d4b1668bb81230af60a36a8f9c90577159aba3d0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "sha256": "8e0bd11b74a4dd1ac1bbeb98b3b48dd3b726039ce1af0f4daedb05650db87c93"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "sha256": "ed079b040461b64da79094dcd6b2d16ac6c7e219930ab64f48f9fb66de43ae54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "sha256": "b886a7839a0a013e77c7428cbabc7e4ac9c35fd0d485b774934c28abed91b7b6"
+    }
+  ],
+  "allowedFiles": [
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "sha256": "ed079b040461b64da79094dcd6b2d16ac6c7e219930ab64f48f9fb66de43ae54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "sha256": "b886a7839a0a013e77c7428cbabc7e4ac9c35fd0d485b774934c28abed91b7b6"
+    }
+  ],
+  "protectedProduction": {
+    "file": "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "sha256": "c905a15f8e7f7a1980ce70dd4bb110308f122bfbf8d5e0e98366d5542c6b6142"
+  },
+  "inventoryPath": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-bridge03/selected-source-inventory.json",
+  "inventorySha256": "d839a96dc698f3bfcbfac7e41cd0b0709af0949b74684c4ebbf5b93e96a5508f",
+  "selectedLeaves": 2141,
+  "sourceEntrySetPath": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-bridge03/source-entry-set.json",
+  "sourceEntrySetSha256": "12d28ff258e897cef896be23f9da1f8cffd4e711c4c98bed8a93df01e295b792",
+  "qualifiedTools": {
+    "/home/administrator/navia-private/b6ae-c/wrappers/bd_run.mjs": "39e33d894057e884293f843f23ee6e8fb92312aa9ff351480820dce42e80b692",
+    "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation/sitecustomize.py": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+    "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_probe.py": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1",
+    "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation/isolated_entry.py": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "/home/administrator/navia-private/b6ae-c/wrappers/stageb_assets.py": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1",
+    "/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_guard.mjs": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+    "/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_probe.mjs": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+  },
+  "requiredNativeAssets": {
+    "/usr/bin/ffmpeg": {
+      "sha256": "ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41",
+      "required": true,
+      "skipAllowed": false
+    },
+    "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe": {
+      "sha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+      "required": true,
+      "skipAllowed": false
+    }
+  },
+  "testExecutionAllowed": false,
+  "staticOnly": true,
+  "architectureMessages": [
+    "msg_fa11cb78ae6f",
+    "msg_3c8ef95e8533"
+  ],
+  "testMessage": "msg_b734d364a909",
+  "candidate": false,
+  "productSourceChangesAllowed": false,
+  "testFixtureChangesAllowed": true
+}

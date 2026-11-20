@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "navia-gc-b6ae-freeze/v1",
+  "status": "approved",
+  "approvedBy": "Codex",
+  "approvedAt": "2026-11-04",
+  "contractChange": "explicit_versioned_product_and_acceptance_changes",
+  "implementationAllowed": true,
+  "visibleActionAllowed": false,
+  "localSyntheticTestsAllowed": true,
+  "scope": "P1 capability gate then P2..P5 offline implementation; stop at independent I1; no candidate, private source, external Provider or review",
+  "review": {
+    "independent": true,
+    "result": "bounded_pass",
+    "record": "independent-review.json",
+    "sha256": "b8166384adacec52757340aef4ecd5ca0a730c8215358dd1f9fe44e155451bfb"
+  },
+  "references": [
+    {
+      "path": "docs/active/project/01-prd.md",
+      "sha256": "461876342f0308d002b52d080e526ca7bba7314df4fff3b8fe03af9afd640be3"
+    },
+    {
+      "path": "docs/active/project/02-architecture.md",
+      "sha256": "189288da06400d225df3961a7d7415659db4f7d42fb1c4a037255f44f3a12f32"
+    },
+    {
+      "path": "docs/active/project/03-development-plan.md",
+      "sha256": "d681f025ac07ccd8dd318f9a7e0436cae564cba4eb27790659d98d1e518eede6"
+    },
+    {
+      "path": "docs/active/project/04-acceptance-plan.md",
+      "sha256": "e17b678950ee3538b3c3ead197d0498fb2b00c7e5dabe6eb50326e7b053c0676"
+    },
+    {
+      "path": "docs/active/project/06-api-contract.md",
+      "sha256": "ca3f2f7af7068f011987a677ced62f28036f63969721962371740c2539678ced"
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_acquisition_contracts.schema.json",
+      "sha256": "7657d9a2b6b5b02b2b794b27252583413e02c7949380481c40df48caa392516e"
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_dependency_status_v1.schema.json",
+      "sha256": "8bfba9f89f5973c103fc508a16aed9fcef92386c60b949d4e91463b6bcb4d57f"
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_grounded_comprehension_v2_1.schema.json",
+      "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135"
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_outline_taskstore_v2.schema.json",
+      "sha256": "e328e12e3cd1e70a0241cd40ebd5c98e934ab3f8a443c876a5906681c4532b4e"
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_workspace_comprehension_v1.schema.json",
+      "sha256": "7e7b91ece12c854f26408747f63f38c166073e96b351c175e860fbc7187af117"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6ae-chapter-representations/PAYLOAD_MANIFEST.sha256",
+      "sha256": "64bbad0fded4eaf9de6d31e9b42442ea2aaa164391bea895e9a465370bc365ca"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6ae-d1-contract-freeze/01-security-and-integration.md",
+      "sha256": "36c5f9a74fc84fc306559a117258eff9509577b9fac5f6450f271726458b05ca"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6ae-d1-contract-freeze/02-implementation-packet.md",
+      "sha256": "c9f84531f8408059dab33665fde59132d8c3f230e44d1a660724c6307f21b270"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6ae-d1-contract-freeze/03-claudecode-prompt.md",
+      "sha256": "f5b1e962bf676d9aa748a18470ee1e26b0aaf615d920fb1e2f4882495cf01023"
+    },
+    {
+      "path": "docs/active/project/stage-gates/v3-media-companion.md",
+      "sha256": "15db8306aadf8241aa550c55dbd0d5852cbb395c23d3edfc474a5627a24d1dcf"
+    },
+    {
+      "path": "scripts/test_verify_gc_b6ae_contracts.py",
+      "sha256": "733a0081ce70fcec5b702abfe884e416be2d5e3fa76df49308eea33d1be5278c"
+    },
+    {
+      "path": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b"
+    },
+    {
+      "path": "scripts/verify_gc_b6ae_contracts.py",
+      "sha256": "90648b444128f9c3fc880d19d370153a957ab9a876aab9ed29731ee5277f64b3"
+    },
+    {
+      "path": "scripts/verify_v3_execution_control.py",
+      "sha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6"
+    },
+    {
+      "path": "scripts/verify_v3_stage_packet.py",
+      "sha256": "00b4603e1194f3538e0dcc297462500ce872b5ea684fbc5cedaaf7907a444ed2"
+    }
+  ],
+  "protocols": [
+    {
+      "path": "acceptance/coordinator-only.v2.md",
+      "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2"
+    },
+    {
+      "path": "acceptance/review-prompt.v2.md",
+      "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120"
+    },
+    {
+      "path": "acceptance/review-rubric.v2.md",
+      "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995"
+    }
+  ],
+  "compatibility": "legacy v1 APIs, V2.1 semantic derivative and v1 review protocol bytes preserved; new versions explicitly dispatched",
+  "nextStop": "GC-B6AE OFFLINE IMPLEMENTED AWAITING CODEX CHECKPOINT",
+  "capabilityFailureStop": "GC-B6AE P1 BLOCKED; no P2..P5",
+  "amendedAt": "2026-11-12",
+  "governanceReferenceAmendment": {
+    "scope": "Only two controller-script reference identities; public payloads and all other references unchanged",
+    "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/38-governance-reference-requalification.md",
+    "decisionSha256": "97a11b2d50e57836a774c23bbc3a23381d8c7b96ec16a25cc795fd13e79cd47f",
+    "proposalSha256": "d33da337f5d4a1e909060d92a9f82eaf8944ffd7ccc9d4510317ca4dce76db9f",
+    "previousManifestSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+    "previousFreezeSha256": "73110975181a220c140d472672ded282aa641c108d7447016335696e80ac2947",
+    "previousReviewSha256": "4e3301eb9c2b20d76a1eba62499632d6f26cd91c21bc4761421a0902601ddd68",
+    "beforeArchiveInventorySha256": "d819aca504e4f8ef0977d34f72834f72b5afe786b56d5bf1d97139c21646ad1f",
+    "changedReferences": [
+      {
+        "path": "scripts/test_verify_v3_execution_control.py",
+        "beforeSha256": "59354f1aa6c640b1e6b9bedeb5a17b39265b2749788044621e995e0da3a600f2",
+        "afterSha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b"
+      },
+      {
+        "path": "scripts/verify_v3_execution_control.py",
+        "beforeSha256": "cd650aec085aa9c31fc16276ce153c4abe3d4bc920e88285d3765444eb3e9319",
+        "afterSha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6"
+      }
+    ],
+    "publicContractChanged": false
+  }
+}

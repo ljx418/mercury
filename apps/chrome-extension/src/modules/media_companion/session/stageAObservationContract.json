@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "navia-stage-a-observation-contract/v1",
+  "keys": [
+    "phase",
+    "permissionNamed",
+    "permissionHost",
+    "policy",
+    "capability",
+    "runtime",
+    "credential",
+    "acquisition",
+    "failureCode",
+    "transitionCount"
+  ],
+  "phases": [
+    "idle",
+    "permission_requested",
+    "permission_granted",
+    "permission_denied",
+    "consent_recorded",
+    "policy_refreshed",
+    "capability_checked",
+    "runtime_required",
+    "waiting_runtime",
+    "credential_establishing",
+    "credential_ready",
+    "context_collected",
+    "resolving",
+    "acquired",
+    "denied",
+    "failed"
+  ],
+  "policyStates": [
+    "absent",
+    "not_granted",
+    "granted",
+    "unknown"
+  ],
+  "capabilityStates": [
+    "absent",
+    "available",
+    "unavailable",
+    "unknown"
+  ],
+  "runtimeStates": [
+    "absent",
+    "connected",
+    "disconnected",
+    "unknown"
+  ],
+  "credentialStates": [
+    "absent",
+    "idle",
+    "establishing",
+    "ready",
+    "failed",
+    "unknown"
+  ],
+  "acquisitionStates": [
+    "absent",
+    "idle",
+    "starting",
+    "input_acquired",
+    "awaiting_capture",
+    "blocked",
+    "published",
+    "attached",
+    "failed",
+    "unknown"
+  ],
+  "failureCodes": [
+    "V3_MEDIA_SESSION_ADAPTER_UNSUPPORTED",
+    "V3_MEDIA_SESSION_READ_FAILED",
+    "V3_MEDIA_SESSION_COOKIE_MISSING",
+    "V3_MEDIA_SESSION_PERMISSION_REQUIRED",
+    "V3_MEDIA_PAGE_CONTEXT_UNAVAILABLE",
+    "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE",
+    "V3_MEDIA_POLICY_NOT_GRANTED",
+    "V3_MEDIA_POLICY_SWITCH_CONFLICT",
+    "V3_MEDIA_CREDENTIAL_TRANSPORT_FAILED",
+    "V3_MEDIA_CREDENTIAL_LEASE_INVALID",
+    "V3_MEDIA_TASK_INVALID",
+    "V3_MEDIA_PERSISTENT_SESSION_UNAVAILABLE",
+    "V3_MEDIA_PERSISTENT_SESSION_ADAPTER_MISMATCH",
+    "V3_MEDIA_CAPTURE_NOT_ELIGIBLE",
+    "V3_MEDIA_PUBLIC_TRANSCRIPT_READER_UNAVAILABLE",
+    "V3_MEDIA_SUBTITLE_UNAVAILABLE",
+    "V3_MEDIA_PLATFORM_REJECTED",
+    "V3_MEDIA_RUNTIME_UNAVAILABLE",
+    "V3_MEDIA_STAGE_A_FAILED",
+    "V3_MEDIA_STAGE_A_ATTEMPT_CONFLICT"
+  ]
+}

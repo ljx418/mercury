@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "navia-signal-finality-input-receipt/v1",
+  "prepared": true,
+  "root": "/home/administrator/navia-private/b6-signal-finality-qualification-20261113T155148Z",
+  "files": [
+    "authority-before-baseline.json",
+    "inputs-signal-qual-s2-01.json",
+    "inputs-signal-qual-whole-stageb-03.json",
+    "selected-source-inventory.json",
+    "source-entry-set.json"
+  ],
+  "sourceFiles": 25,
+  "selectedLeaves": 2141,
+  "pathKindEntries": 2291,
+  "qualifiedTools": 7,
+  "declaredChangedFiles": [
+    "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs"
+  ],
+  "inputs": [
+    {
+      "attemptId": "signal-qual-s2-01",
+      "inputManifest": "/home/administrator/navia-private/b6-signal-finality-qualification-20261113T155148Z/inputs-signal-qual-s2-01.json",
+      "inputManifestSha256": "a9c2964e2f284b81ef22d8abb06a848f5845858f98238bb2da0127af0eb5b2f2",
+      "mode": "off",
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^S2: a signal closes the batch root and leaves a non-zero exit$",
+        "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs"
+      ],
+      "deadlineSeconds": 300
+    },
+    {
+      "attemptId": "signal-qual-whole-stageb-03",
+      "inputManifest": "/home/administrator/navia-private/b6-signal-finality-qualification-20261113T155148Z/inputs-signal-qual-whole-stageb-03.json",
+      "inputManifestSha256": "ca79e14d3f3f91364dbe5e6849dc66dd5c7bf19799ddfcb82cb30253b25d6d18",
+      "mode": "readiness",
+      "argv": [
+        "node",
+        "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+      ],
+      "deadlineSeconds": 7200
+    }
+  ],
+  "inventorySha256": "c584de2a6ffa6ae1aaca1b3160229bfe47e1b0cf7d834dd9b786d101762a2bca",
+  "sourceEntrySetSha256": "cf5cc5ec2ac0162a96d40744bf2766987d7149f3d3145d559d6c627f393f5acf",
+  "authorityBeforeBaselineSha256": "5ed518415cfcc7b5a2d7c437ac361e0b8a739fbb0ec684c4a3736520198e31f0",
+  "claimsCreated": 0,
+  "targetInvocations": 0,
+  "codeFilesCreated": 0,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

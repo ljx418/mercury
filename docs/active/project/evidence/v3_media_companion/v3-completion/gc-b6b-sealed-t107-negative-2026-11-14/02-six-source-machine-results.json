@@ -1,0 +1,2173 @@
+{
+  "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+  "kind": "machine-results",
+  "runId": "gc-b6b-20261114T025715Z",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "machineGate": {
+    "positive": false,
+    "counts": {
+      "complete": 0,
+      "limited": 0,
+      "blocked": 0,
+      "failed": 6,
+      "notAttempted": 0,
+      "total": 6
+    }
+  },
+  "sources": [
+    {
+      "order": "1",
+      "bvid": "BV11t8w6oEtP",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 5,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "absent",
+        "acquisitionState": "idle",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 39,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 4,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "absent",
+        "acquisitionState": "idle",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 30,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "3",
+      "bvid": "BV1v58B6GEan",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 6,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 28,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "4",
+      "bvid": "BV1M5tJ6kEvw",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 5,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "idle",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 30,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "5",
+      "bvid": "BV1HTbi6LERi",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 2,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "absent",
+        "acquisitionState": "idle",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 19,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "under-1m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "6",
+      "bvid": "BV1qM9fB8Eb2",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "providerOutboundHttpAttempts": 4,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "absent",
+        "acquisitionState": "idle",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 37,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 614,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "gcB6aeAcceptanceActionLedgerV3SchemaJson",
+            "sha256": "a582c065d0568593038b73569d0084161276890798eb594f5ea46169ec1fd7e6",
+            "byteCount": 8250
+          },
+          {
+            "key": "gcB6aeAcceptanceAuthorityV2SchemaJson",
+            "sha256": "549c019cf22b0cd8484b158a3906fcd2709bbb0f0227ab24fa5eb0294eb594fa",
+            "byteCount": 16901
+          },
+          {
+            "key": "gcB6aeAcceptanceBlindProjectionV2SchemaJson",
+            "sha256": "13fae352f853e4476d11d94d9c93fd27a739cfe4b0bb7bc867d600ca8827b7d1",
+            "byteCount": 2816
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureManifestV2SchemaJson",
+            "sha256": "450c3930b798ffb556d29bbdf41a6c644b37d84a0ffda40bfffa2950d3d99898",
+            "byteCount": 1375
+          },
+          {
+            "key": "gcB6aeAcceptanceCaptureReceiptV2SchemaJson",
+            "sha256": "54010ed2e3f1a0ec7d5e6e84bb65ebbf7ec51caedfa009b8fec6712e9c84e4f6",
+            "byteCount": 3830
+          },
+          {
+            "key": "gcB6aeAcceptanceCasesJson",
+            "sha256": "7c9ac500b91eae5c930acbb428acd5bee9b0c6c9de94d2ddc028a7f1217fa273",
+            "byteCount": 394148
+          },
+          {
+            "key": "gcB6aeAcceptanceCoordinatorOnlyV2Md",
+            "sha256": "521ea5ec21d54b0ee75bcb95f1727ecc59797727764a29b45cf957c9791924c2",
+            "byteCount": 1879
+          },
+          {
+            "key": "gcB6aeAcceptanceDefinitionsV2SchemaJson",
+            "sha256": "b45bba895fb22f1bd62feb9078fc8876e5152f57839f2842fe39a346a3bd24f2",
+            "byteCount": 19065
+          },
+          {
+            "key": "gcB6aeAcceptanceEncodingMd",
+            "sha256": "e12f8f38849134cea44466ce94cfba41d9f67c13740724834f1fd373038fdab2",
+            "byteCount": 21279
+          },
+          {
+            "key": "gcB6aeAcceptancePublicDisplayProjectionV2SchemaJson",
+            "sha256": "90add2699db71ee3d3730d0d1a5a8d66b91d519488ff99b06231a5ed2049eeee",
+            "byteCount": 66645
+          },
+          {
+            "key": "gcB6aeAcceptanceReadmeMd",
+            "sha256": "750e9cfe8dac2d25c5fbab29520434da47372fa3c5451c3d2c544b8e32d3b3e8",
+            "byteCount": 6310
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBindingV2SchemaJson",
+            "sha256": "52e8bd83a8881f44457ba52d4e9d52de12126f465c068e5f9906fd311176a98e",
+            "byteCount": 1313
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewBundleV2SchemaJson",
+            "sha256": "7e165cdd6868afe10a6a874003c662735375c7ec8751db9c63589d2cedf68396",
+            "byteCount": 3004
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewPromptV2Md",
+            "sha256": "2f521ce753246e12f437c5c337a8264c4d936a387338a7c37031d4307e736120",
+            "byteCount": 7196
+          },
+          {
+            "key": "gcB6aeAcceptanceReviewRubricV2Md",
+            "sha256": "a3e29d96efd634f1b8df0898bc5cd32512784b53ae90c0d42527a3b96b640995",
+            "byteCount": 5842
+          },
+          {
+            "key": "gcB6aeAcceptanceSeekMapV2SchemaJson",
+            "sha256": "f392c8239f8345e882f578f78f68f8fe5a3593e2754204da60f33828cabc3c25",
+            "byteCount": 4306
+          },
+          {
+            "key": "gcB6aeAcceptanceSemanticObligationsJson",
+            "sha256": "34c625eb6816263abdd896f9830703a7ebcba48ccfc66678d89b91e17a3c7db1",
+            "byteCount": 18364
+          },
+          {
+            "key": "gcB6aeAdjudicationMd",
+            "sha256": "8a043c534e15d352cd4a6df9d98b4d1f5bfc23a98a9cb399ee5c09219a4e6971",
+            "byteCount": 8807
+          },
+          {
+            "key": "gcB6aeFreezeJson",
+            "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+            "byteCount": 6663
+          },
+          {
+            "key": "gcB6aeIndependentReviewJson",
+            "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+            "byteCount": 11349
+          },
+          {
+            "key": "gcB6aePolicyJson",
+            "sha256": "1a7bab52ea624fe828426bca8625c49b19221cbd8f98b2adf9f1bd8f854512c4",
+            "byteCount": 3282
+          },
+          {
+            "key": "gcB6aeProductBindingSchemaJson",
+            "sha256": "565658965263c8bf089a1e06ae241b008352ca7e4bd059062d408c01e8a6f737",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCasesJson",
+            "sha256": "7f79e4543122b941d20edb745bc9078d9106d9d8e63e71576aa86ea248af886f",
+            "byteCount": 444809
+          },
+          {
+            "key": "gcB6aeProductChapterSchemaJson",
+            "sha256": "afff2231ae2aed18858d7dbea15616fec75d2d883d2203c3dd4a677527b67989",
+            "byteCount": 355
+          },
+          {
+            "key": "gcB6aeProductCountersSchemaJson",
+            "sha256": "2779700a6a087e3c20d490984495b1648d3c253148ad14cd63c90fbf7175a2de",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductDefinitionsSchemaJson",
+            "sha256": "e49eb1e604486e23b7a13eb150714f97a9a40f475a81cde66a627484e6829396",
+            "byteCount": 38084
+          },
+          {
+            "key": "gcB6aeProductDisplayErrorSchemaJson",
+            "sha256": "3e54906f90f11d992aca31401e7b79898a26ebd9390993323a6c226ca7bdd8f8",
+            "byteCount": 372
+          },
+          {
+            "key": "gcB6aeProductFrameSchemaJson",
+            "sha256": "1dcaa58685e25256478c6c565a1f2014f03ec0e7048abfe283ac1ec54813b17f",
+            "byteCount": 349
+          },
+          {
+            "key": "gcB6aeProductManifestSchemaJson",
+            "sha256": "b28f674cd44f865c1160fa8d52b8c3d86d7e4532d94fc7b3dc390196f3ccb009",
+            "byteCount": 1484
+          },
+          {
+            "key": "gcB6aeProductMappingReceiptSchemaJson",
+            "sha256": "e8df7b81cd19681f75c03ef0e4de9c88c352f6f306b3e74c13e2c4dda4bee742",
+            "byteCount": 6017
+          },
+          {
+            "key": "gcB6aeProductOperationSchemaJson",
+            "sha256": "b30b49e817b618dea71acb471fdac146c4c6a8853ebbebb820d6e282a6c17eda",
+            "byteCount": 6946
+          },
+          {
+            "key": "gcB6aeProductRationalSchemaJson",
+            "sha256": "aaf11400265dc524dbc2cbd9356d2ba730ddb446f3d35c17b23eb7ec5835f08f",
+            "byteCount": 358
+          },
+          {
+            "key": "gcB6aeProductReadmeMd",
+            "sha256": "17da7894b85a762195fac80f5679cb1dde4b92d9d4a57b9dd57cfa70f34d7b4b",
+            "byteCount": 4549
+          },
+          {
+            "key": "gcB6aeProductRequestSchemaJson",
+            "sha256": "958068b7411bad964eba1429f37f571f5b29c4674a0dd2a9182b183e2e0e22ec",
+            "byteCount": 1075
+          },
+          {
+            "key": "gcB6aeProductSeekReceiptSchemaJson",
+            "sha256": "885a462349c3936dc0e2c765808dbb095995164c66c95a347fb1734be94a4778",
+            "byteCount": 3110
+          },
+          {
+            "key": "gcB6aeProductSemanticObligationsJson",
+            "sha256": "abbd89cb4cee632b4a50f39605bc3a330ab5b11e2039517737acdd2736edd3d5",
+            "byteCount": 24155
+          },
+          {
+            "key": "gcB6aeProductSemanticProjectionSchemaJson",
+            "sha256": "4f4328b1cedff1eade85de67610b306e5cfa746a4456b212fd204d74fa12d51d",
+            "byteCount": 390
+          },
+          {
+            "key": "gcB6aeProductSourceConsumptionReceiptSchemaJson",
+            "sha256": "54ecf59d5463a800af07eb98b818d276f81d028681ac3d1b764db8c51b14ec97",
+            "byteCount": 2612
+          },
+          {
+            "key": "gcB6aeProductTimelineMappingSchemaJson",
+            "sha256": "4c434ef1f665db3ccf150cef3ee61a7cb3ff5ffcac68e5fc910a31460daab045",
+            "byteCount": 381
+          },
+          {
+            "key": "gcB6aeProductWorkspaceSchemaJson",
+            "sha256": "f1305025fba7f65c5b1d51f2bb38a7d5e13b3f6c81db86c9e556c0ec00422c3a",
+            "byteCount": 5791
+          },
+          {
+            "key": "gcB6bSourceProofAdjudicationMd",
+            "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4",
+            "byteCount": 10178
+          },
+          {
+            "key": "gcB6bSourceProofBaselineSourceInputsJson",
+            "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6",
+            "byteCount": 8710
+          },
+          {
+            "key": "gcB6bSourceProofFreezeJson",
+            "sha256": "9fca673b18488e54af0c924046bceddb0289076f1be7b61d084bf97c3aa022c7",
+            "byteCount": 781
+          },
+          {
+            "key": "gcB6bSourceProofIndependentReviewJson",
+            "sha256": "d63df66b62e9ea6feb2b6986dbb8ddbb2c08739aa1b39a9bdf31fb8536786fde",
+            "byteCount": 1225
+          },
+          {
+            "key": "gcB6bSourceProofLocalProcessingHandoffSchemaJson",
+            "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c",
+            "byteCount": 2300
+          },
+          {
+            "key": "gcB6bSourceProofPayloadManifestSha256",
+            "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+            "byteCount": 799
+          },
+          {
+            "key": "gcB6bSourceProofPolicyJson",
+            "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89",
+            "byteCount": 3283
+          },
+          {
+            "key": "gcB6bSourceProofProcessingOwnerMessageSchemaJson",
+            "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd",
+            "byteCount": 1140
+          },
+          {
+            "key": "gcB6bSourceProofReviewInputsJson",
+            "sha256": "4f6fc46fc0aa3bf58ba32be285d7de5135ed8996699a3fc2561bac479b68f0c8",
+            "byteCount": 2152
+          },
+          {
+            "key": "gcB6bSourceProofShapeFixturesJson",
+            "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87",
+            "byteCount": 13794
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "timelineRefusalPredicatesJson",
+            "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+            "byteCount": 46634
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    }
+  ]
+}

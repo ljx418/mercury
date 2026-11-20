@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "gc-b6b-single-source-binding-observation-public/v1",
+  "kind": "single-source-binding-observation",
+  "runId": "gc-b6b-binding-observation-20261112T112526Z",
+  "source": {
+    "order": "2",
+    "bvid": "BV1QcYx6VEAj"
+  },
+  "displayMode": "v2",
+  "canary": "order2-diagnostic",
+  "semanticState": "legacy_readonly",
+  "bindingBranch": "source_unqualified",
+  "sourceFacts": {
+    "sourceDocument": "absent",
+    "sourceMapping": "not_checked",
+    "sourceExtraction": "not_checked",
+    "sourceAsrConsumption": "not_checked",
+    "sourceAudioOrigin": "not_checked",
+    "inputAuthority": "present"
+  },
+  "candidate": false,
+  "semanticReviewPerformed": false,
+  "stagePass": false,
+  "sourceCompletion": 0,
+  "policySourceCompletions": 0,
+  "attempts": {
+    "chromeLaunchCount": 1,
+    "runtimeStartCount": 1,
+    "providerCallCount": 5,
+    "synthesisInvocationCount": 1,
+    "sourceCompletionCount": 0
+  },
+  "dispatch": {
+    "issuedGrantCount": 6,
+    "consumedGrantOrder": "2",
+    "grantConsumptionProved": true
+  },
+  "cleanup": {
+    "batchOk": true,
+    "ownedLeakCount": 0,
+    "survivorCount": 0,
+    "cleanupKnown": true
+  },
+  "exitCode": 1,
+  "signal": null,
+  "rawLogSha256": "f33e2388b40f23e27389de2d71439764b11b7f0b8b19f52bb86bcc691cb0ad21",
+  "retention": {
+    "deadlineUtc": "2026-11-18T08:09:59.689Z",
+    "days": 7
+  },
+  "diagnosisOnly": true
+}

@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "navia-r3-r4-actual-result/v1",
+  "runId": "gc-b6b-20261114T025715Z",
+  "operationId": "fresh-six-candidate-20261114T025715Z",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/R3-R4 executed; machine NEGATIVE",
+  "R3": {
+    "admittedBy": "USER active goal; document137 based on134 dual READY_INPUTS",
+    "authorityReceiptSha256": "53b8565d90de41a06d34a87300187d34d5662f7ed9e4cb8b17251ab78ad0f394",
+    "parentAdmissionSha256": "ad7ee8feb12670e2cb81c62349c450f46ae4cd7b20f07d52861528c518b6ad77",
+    "actualOriginalParentCheckedBeforeIsolation": true,
+    "nonemptyPreloadNames": [],
+    "originalNaviaNames": [],
+    "declaredPATHOverrideOnly": true,
+    "pythonLaunchAttempts": 1,
+    "officialPreparePopenAttempts": 1,
+    "parentEnvironmentValidated": true,
+    "downstreamEnvironmentObservation": "not_instrumented",
+    "preflightPassed": true,
+    "preflightCheckCount": 46,
+    "preflightFailedChecks": [],
+    "closure": {
+      "present": true,
+      "ok": true,
+      "codes": [],
+      "fileCount": 614,
+      "driftedCount": 0,
+      "missingCount": 0,
+      "extraCount": 0
+    },
+    "contractProbe": {
+      "ok": true,
+      "code": null
+    },
+    "preparedProviderBinding": "matched"
+  },
+  "R4": {
+    "startedAtUtc": "2026-11-14T03:53:39.763Z",
+    "finishedAtUtc": "2026-11-14T04:14:51.804Z",
+    "originalExitCode": 1,
+    "recorderExitCode": 1,
+    "signal": null,
+    "recorderFailureCode": null,
+    "invocationSpent": true,
+    "normalAuthorizationConsumed": true,
+    "issuedGrants": 6,
+    "usedGrants": 6,
+    "sourceOrderMatchesFrozen": true,
+    "retries": 0,
+    "reservesUsed": 0,
+    "sources": [
+      {
+        "order": "1",
+        "bvid": "BV11t8w6oEtP",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 5,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      },
+      {
+        "order": "2",
+        "bvid": "BV1QcYx6VEAj",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 4,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      },
+      {
+        "order": "3",
+        "bvid": "BV1v58B6GEan",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 6,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      },
+      {
+        "order": "4",
+        "bvid": "BV1M5tJ6kEvw",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 5,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      },
+      {
+        "order": "5",
+        "bvid": "BV1HTbi6LERi",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 2,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      },
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2",
+        "exitCode": 1,
+        "disposition": "failed",
+        "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+        "runtimeSynthesizeAttempts": 1,
+        "providerHttpAttempts": 4,
+        "publication": null,
+        "displayBundleCaptured": false,
+        "sourceProducer": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "entered": 1,
+          "completed": 0,
+          "descriptorState": "ready",
+          "readState": "read",
+          "payloadClass": "failure_envelope",
+          "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+          "predicateCode": "t107",
+          "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "muteAudioVerified": true,
+        "uploadCounters": {
+          "rawVideoUploadCount": 0,
+          "rawAudioUploadCount": 0,
+          "frameByteUploadCount": 0,
+          "cookieUploadCount": 0,
+          "apiKeyDisclosureCount": 0,
+          "localPathUploadCount": 0
+        },
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0
+      }
+    ],
+    "counts": {
+      "complete": 0,
+      "limited": 0,
+      "blocked": 0,
+      "failed": 6,
+      "notAttempted": 0,
+      "total": 6
+    },
+    "sequencerFailureCodes": [
+      "AGG_FAILED_SOURCE",
+      "AGG_AUDIT_FAILED"
+    ],
+    "machineGatePositive": false,
+    "privateDisplayBundles": 0,
+    "publicationCount": 0
+  },
+  "accounting": {
+    "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+    "kind": "action-ledger-reconciliation",
+    "runId": "gc-b6b-20261114T025715Z",
+    "integrityOk": true,
+    "malformedLines": 0,
+    "eventCount": 60,
+    "candidateTotals": {
+      "sourceAttempt": 6,
+      "browserLaunchAttempt": 6,
+      "chromeLaunch": 6,
+      "visibleWindow": 6,
+      "runtimeStart": 6,
+      "cookieInjection": 168,
+      "focusEvent": 6,
+      "mediaTask": 6,
+      "runtimeSynthesize": 6,
+      "providerCall": 26,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0,
+      "displayOperation": 0,
+      "decodeAttempt": 0,
+      "pngPublished": 0
+    },
+    "eventTally": {
+      "sourceAttempt": 6,
+      "browserLaunchAttempt": 6,
+      "chromeLaunch": 6,
+      "visibleWindow": 6,
+      "runtimeStart": 6,
+      "cookieInjection": 168,
+      "focusEvent": 6,
+      "mediaTask": 6,
+      "runtimeSynthesize": 6,
+      "providerCall": 26,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0,
+      "displayOperation": 0,
+      "decodeAttempt": 0,
+      "pngPublished": 0
+    },
+    "providerCallsInLedger": 26,
+    "providerCallsInReceipts": 26,
+    "scope": "this fresh candidate/stage ledger only; not historical totals or all host actions",
+    "runtimeStartIsMediaRuntimeLedgerCounter": true,
+    "preflightRuntimeAccounting": "official prerequisite Runtime is separate from this media counter",
+    "credentialPhysicalReads": null,
+    "credentialPhysicalReadReason": "not_instrumented",
+    "globalVisionRequests": null,
+    "globalVisionRequestReason": "not_instrumented_as_global_total"
+  },
+  "review": {
+    "reviewAuthorized": false,
+    "blindReviewPerformed": false,
+    "reviewRows": 0,
+    "sentinelReceipts": 0,
+    "precommitFrozenButUnused": true,
+    "publicMachineDisplayProjectionIsNotBlindReview": true
+  },
+  "cleanup": {
+    "sourceCount": 6,
+    "sourceScratchAndProfilesDeleted": true,
+    "sourceCleanupFailures": 0,
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0,
+    "recorderSampledCleanupKnown": true,
+    "recorderSampledCleanupOk": true,
+    "scope": "sampled_owned_linux_processes_and_log_descriptors_only",
+    "transientSnapshotRemoved": true,
+    "dependencyPreflightRootAbsent": true,
+    "originalPidsAbsent": true,
+    "port17861Listeners": 0,
+    "privateCleanupReceiptSha256": "0a970482cffd5232d9af20cbbd1e12d0450d11977ee2d39a4c2673016fa9e50e"
+  },
+  "publicEvidence": {
+    "packageRelativePath": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-sealed-t107-negative-2026-11-14",
+    "payloadCount": 9,
+    "manifestSha256": "b2a19c4ca2c7b8a03d3c2607e2d0cc7958297448ecfe7f3d07c006add24c0eea",
+    "publisherInvocations": 1,
+    "publisherExit": 0,
+    "builderCodes": [],
+    "validatorCodes": [],
+    "scan": {
+      "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+      "kind": "scan",
+      "runId": "gc-b6b-20261114T025715Z",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    "originalRetentionRecords": 0,
+    "supplementaryRetention": "139-retention-supplement.json",
+    "originalPackageUnmodified": true
+  },
+  "causalFinding": {
+    "observedPredicate": "t107",
+    "catalogOwnerFunction": "_read_stream_sequence",
+    "predicateMeaning": "codec/container has no sealed single-access-unit proof",
+    "catalogBeforeLine": 1393,
+    "currentReadOnlySourceLine": 1415,
+    "specificCodecObserved": false,
+    "codecName": null,
+    "notProvenAV1": true,
+    "noPhysicalOrSemanticRepairPerformed": true
+  },
+  "retention": {
+    "privateLedgerSha256": "75f43e051afe8789bb7ed9d695092507f7ffae2c0b2f5f75e659abc67e103816",
+    "records": 2,
+    "deadlineUtc": "2026-11-18T08:09:59Z",
+    "originalCapUtc": "2026-11-18T08:09:59.689Z",
+    "deadlineFlooredNotExtended": true,
+    "deletionReceiptRequired": true,
+    "diagnosisOnly": true,
+    "eligibleAsFutureCandidateOrBlindInput": false,
+    "publicCanonicalRetentionOmissionDisclosed": true
+  },
+  "privateEvidencePins": {
+    "recorder": "cd4dee961139efbcf8b85f7a7877595195077b9946c19a5990f9cdd63d426e89",
+    "summary": "054ffc06b6a82959ef55aadcc2e173c42f42a90d1c287a6c035bbf0dbf0cc946",
+    "actionLedger": "25a85f5f3fcf13334426a2453b8d854e78c55b747b2217add3173ff18b1a5f63",
+    "executionClosureManifest": "d562fffbe7db39c0116d05fe8453bf25c3d71a12de94b3618b100c6904482bc3"
+  },
+  "implementationChanges": false,
+  "contractsThresholdsRegistryProtocolsChanged": false,
+  "fullTestSuiteRerun": false,
+  "additionalProviderProbe": false,
+  "B7OrStageCEntered": false,
+  "stageBOrV3Passed": false
+}

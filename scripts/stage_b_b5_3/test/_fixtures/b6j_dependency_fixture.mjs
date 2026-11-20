@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 import { makeTempRoot } from "../../lib/temp_roots.mjs";
 import {
@@ -31,15 +32,20 @@ export function createProductState(prefix = "navia-b6j-state-") {
   const database = path.join(root, "vision-providers.sqlite3");
   const extension = path.join(root, "extension");
 
-  fs.mkdirSync(path.join(tools, "bin"), { recursive: true, mode: 0o700 });
-  fs.writeFileSync(
-    path.join(tools, "bin", "ffmpeg"),
-    "#!/bin/sh\nexit 0\n",
-    { mode: 0o700 },
-  );
+  const toolBytes = Buffer.from("#!/bin/sh\nexit 0\n");
+  const toolDigest = createHash("sha256").update(toolBytes).digest("hex");
+  const toolVersion = "synthetic-1";
+  const toolFile = path.join(tools, "versions", "yt-dlp", toolVersion, toolDigest, "yt-dlp");
+  fs.mkdirSync(path.dirname(toolFile), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(toolFile, toolBytes, { mode: 0o700 });
   fs.writeFileSync(
     path.join(tools, "active.json"),
-    `${JSON.stringify({ tool: "ffmpeg", version: "0" })}\n`,
+    `${JSON.stringify({ sha256: toolDigest, version: toolVersion, verifiedAt: "synthetic" })}\n`,
+    { mode: 0o600 },
+  );
+  fs.writeFileSync(
+    path.join(tools, "dependency-jobs.json"),
+    `${JSON.stringify({ jobs: {}, latestJobId: null })}\n`,
     { mode: 0o600 },
   );
 

@@ -61,7 +61,8 @@ test("the ledger is append-only and records the attempts and the counters", () =
   assert.equal(text.trim().split("\n").length, 4);
   for (const line of text.trim().split("\n")) {
     const record = JSON.parse(line);
-    assert.equal(record.schemaVersion, "v3-5.10-b5-stage-action/v1");
+    // The WRITER schema is explicit: the current writer emits v2.
+    assert.equal(record.schemaVersion, "v3-5.10-b5-stage-action/v2");
     assert.ok(LEDGER_EVENTS.includes(record.event));
   }
 });
@@ -105,6 +106,8 @@ test("a malformed prior ledger line is skipped, not fatal", () => {
     { mode: 0o600 },
   );
   const { events, malformed } = readLedgerEvents({ stageRoot });
+  // The historical v1 records stay READABLE and are never reinterpreted: the
+  // first one counts. The broken line and the unknown event stay malformed.
   assert.equal(events.length, 1);
   assert.equal(malformed, 2);
   const totals = readStageTotals({ stageRoot });

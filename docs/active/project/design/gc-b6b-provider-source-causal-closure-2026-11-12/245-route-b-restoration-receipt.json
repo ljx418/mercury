@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-route-b-restoration/v1",
+  "decisions": [
+    "msg_d4aa85778dec",
+    "msg_cacf859170fc"
+  ],
+  "restoredGovernanceFiles": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e",
+      "bytes": 12838
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+      "bytes": 19825
+    }
+  ],
+  "source26Matched": true,
+  "target2BeforeMatched": true,
+  "protected8Matched": true,
+  "discardedDelta": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/243-discarded-governance-delta.patch",
+  "discardedDeltaSha256": "3cd35c9cddabbe9eb90f45e4e0d6ca157231088c8002af4ef2535d09ef29571e",
+  "negative241Preserved": true,
+  "validators": {
+    "executionControl": 0,
+    "stagePacket": 0,
+    "deliveryPlan": 0,
+    "d1": 0,
+    "sourceProof": 0
+  },
+  "publicContractMetadataChanged": false
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "navia-preview-governance-return/v1",
+  "implementationOwner": "Codex",
+  "sourceHeld": true,
+  "before": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/239-codex-preview-takeover-before.json",
+  "governanceFiles": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e",
+      "bytes": 12838,
+      "afterSha256": "04f92c7eca5d693c6f110bf81243999e9d578dbb51392550821d012bc5b7343a",
+      "afterBytes": 19304
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+      "bytes": 19825,
+      "afterSha256": "60d4d443d1b54086eaa97ce99d3241f614f07da7268e60cc2c87ccea4016edde",
+      "afterBytes": 30268
+    }
+  ],
+  "source26Drift": [
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_execution_control.py"
+  ],
+  "target2Unchanged": true,
+  "protected8Unchanged": true,
+  "actualCommand": {
+    "cwd": "scripts",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-q",
+      "test_verify_v3_execution_control"
+    ],
+    "exitCode": 1,
+    "total": 34,
+    "failures": 3,
+    "errors": 3,
+    "seconds": 10.326,
+    "remainingPassed": 28,
+    "failedNames": [
+      "test_current_control_is_valid",
+      "test_exact_temporary_codex_product_owner_is_accepted",
+      "test_preview_governance_owner_accepts_exact_new_authority_without_target_tests",
+      "test_mandatory_stop_cannot_be_removed",
+      "test_roadmap_cannot_have_two_current_items",
+      "test_unknown_dependency_is_rejected"
+    ],
+    "sharedObservedStop": "ValueError: freeze reference drift at unchanged verify_gc_b6ae_contracts.py223-224",
+    "completeGovernanceQualificationPassed": false
+  },
+  "newBranchScope": "governance_static only; target_static explicitly refused until independent authority binding; not a product acceptance",
+  "integrationGap": "Governance scripts are D1 frozen references; changing them couples D1 review/manifest and SourceProof continuation. No reference amendment performed.",
+  "targetTestsExecuted": false,
+  "nativeOrLiveExecuted": false,
+  "contractMetadataChanged": false,
+  "independentAcceptance": false,
+  "nextDecision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/242-governance-reference-conflict-decision.md"
+}

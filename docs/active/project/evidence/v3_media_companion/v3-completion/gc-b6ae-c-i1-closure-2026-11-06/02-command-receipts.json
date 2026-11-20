@@ -1,0 +1,160 @@
+{
+  "attempts": {
+    "player": {
+      "argv": [
+        "node",
+        "e2e/v3-b6ae-local-player.mjs"
+      ],
+      "attemptId": "takeover-player-final-bound-2gywzhov",
+      "cwd": "apps/chrome-extension",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 11.063,
+      "logSha256": "acbd7a1ca7634b4a9c7706e101597ee4a3ac7a25e4470af586b1d62841bd4d8e",
+      "originalExit": 0,
+      "receiptSha256": "d3ab959e23b7d49a10af4ce8fafb7932c6259fe4999eb6dc51dc798ce596d43d",
+      "recordedInputCount": 2078,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "productionT20Delta": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs"
+      ],
+      "attemptId": "takeover-production-t20-delta-dve60oj2",
+      "cwd": ".",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 111.223,
+      "logSha256": "f4ef25ce39c5e91514d6aa1f8bf4bb278d502b3ccae39bcde2034cf562bc1ddb",
+      "originalExit": 0,
+      "receiptSha256": "534e671d3f39776acc170f9a65c25573df9ec7920e2821325ddc7462a723449e",
+      "recordedInputCount": 2080,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "rawCapacityTestDelta": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs"
+      ],
+      "attemptId": "takeover-f4-raw-cap-delta-jw6dyd1b",
+      "cwd": ".",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 37.306,
+      "logSha256": "b025cd2ac30766bd024ad396ce7644256c4d605af614249398436a1f3c2e0dce",
+      "originalExit": 0,
+      "receiptSha256": "17b157d6832ad911a4db24cf70691559a7b754fecebecdd4b320f951632ed859",
+      "recordedInputCount": 2080,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "runtimeBaseline": {
+      "argv": [
+        "{repository}/services/local-runtime/.venv/bin/python",
+        "-u",
+        "-m",
+        "pytest",
+        "tests/",
+        "-vv",
+        "--tb=short",
+        "-o",
+        "faulthandler_timeout=180",
+        "--junitxml={owned-attempt}/junit.xml",
+        "--basetemp={owned-attempt}/test-temp"
+      ],
+      "attemptId": "takeover-runtime-final-stable-h_0fg2kf",
+      "cwd": "services/local-runtime",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 2633.289,
+      "logSha256": "ff26043005938132738789dbdc02710c105996b105214d86151b96cc391c831d",
+      "originalExit": 0,
+      "receiptSha256": "109728a4e269c8dc693e3128841ed94634b541f995dff4242c83ba43ca03afa5",
+      "recordedInputCount": 2078,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "runtimeTestDelta": {
+      "argv": [
+        "{repository}/services/local-runtime/.venv/bin/python",
+        "-u",
+        "-m",
+        "pytest",
+        "tests/test_v3_b6ae_c_final_window_edges.py",
+        "tests/test_v3_b6ae_c_frozen_budget_edges.py",
+        "-vv",
+        "--tb=short",
+        "-o",
+        "faulthandler_timeout=180",
+        "--junitxml={owned-attempt}/junit.xml",
+        "--basetemp={owned-attempt}/test-temp"
+      ],
+      "attemptId": "takeover-original-duty-test-delta-nzjq4gla",
+      "cwd": "services/local-runtime",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 48.842,
+      "logSha256": "da43d487eda699b117e6273d41ce9d4fc70e5ef97ea08804b1e2c1a412980c24",
+      "originalExit": 0,
+      "receiptSha256": "d0a1a337503533f41891bde5f28b07ab77c2bfab8534a9649d82dbbf2c7cd3fb",
+      "recordedInputCount": 2080,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "stageBWholeBaseline": {
+      "argv": [
+        "node",
+        "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+      ],
+      "attemptId": "takeover-stageb-positive-final-q2czz79e",
+      "cwd": ".",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 3008.413,
+      "logSha256": "28a786492f331ee2a3503a274fc32dc28d90b7377c12d6ba9d0492ff955f9134",
+      "originalExit": 0,
+      "receiptSha256": "7fd16c3169fd3f6f141d9a5b98a7bfd5e992c68237b34b5bdf2991dc44b848cb",
+      "recordedInputCount": 2080,
+      "recordedInputsStable": true,
+      "signal": null
+    },
+    "workflow": {
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "scripts/test_verify_gc_b6ae_contracts.py",
+        "scripts/test_verify_v3_delivery_plan.py",
+        "scripts/test_verify_v3_active_execution_control.py",
+        "scripts/test_verify_v3_execution_control.py",
+        "scripts/tests/test_verify_v3_stage_packet.py",
+        "-q"
+      ],
+      "attemptId": "takeover-workflow-final-ckbfxpyo",
+      "cwd": ".",
+      "driverSha256": "0dab567007c35e28dfb5cf77ccbffa62fd510ecdb99f020ef757228d54d660a0",
+      "driverStable": true,
+      "durationSeconds": 39.274,
+      "logSha256": "516e3a1ac062d3ab8d3613ed2a0fd58388898505a5bec6682fd800bade0f15e4",
+      "originalExit": 0,
+      "receiptSha256": "36f45f1fcb08633f29e2dc91235ea0c0d6d0156ae799e34f6b5a770a196b0efe",
+      "recordedInputCount": 2080,
+      "recordedInputsStable": true,
+      "signal": null
+    }
+  },
+  "certifiesProductOrStagePass": false,
+  "measurementLimit": "Recorded source/config/build/contract set only; not a sealed candidate or complete installed-environment identity.",
+  "reusePolicy": "Original full baselines and explicitly separate test-only deltas; no fictitious enlarged single full execution.",
+  "schemaVersion": "navia-offline-verification-projection/v1",
+  "wholeStageBToFinalChangedInputs": [
+    "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs"
+  ]
+}

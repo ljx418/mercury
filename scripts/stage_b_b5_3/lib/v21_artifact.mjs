@@ -29,11 +29,26 @@ export const V21_ARTIFACT_FILENAME = "derivative-v2.1.json";
 /** The frozen schema version of the derivative. */
 export const V21_SCHEMA_VERSION = "v3-media-grounded-comprehension/v2.1";
 
+/**
+ * The REPOSITORY-RELATIVE path of the frozen V2.1 contract schema.
+ *
+ * GC-B6O: this is the ONE owner of the runtime-loaded contract path. The
+ * validator derives its absolute path from this value and the execution
+ * closure declares THIS value, so the path literal exists in exactly one
+ * module.
+ */
+export const V21_SCHEMA_RELATIVE = "docs/active/project/contracts/v3_media_grounded_comprehension_v2_1.schema.json";
+
+/**
+ * The closure key of the frozen V2.1 contract schema.
+ *
+ * It names the contract in a manifest, a lock and a receipt. It is never a
+ * path.
+ */
+export const V21_SCHEMA_KEY = "v21GroundedComprehensionSchema";
+
 /** The path of the frozen contract. */
-export const V21_SCHEMA_PATH = path.join(
-  repoRoot,
-  "docs/active/project/contracts/v3_media_grounded_comprehension_v2_1.schema.json",
-);
+export const V21_SCHEMA_PATH = path.join(repoRoot, V21_SCHEMA_RELATIVE);
 
 /** The sha256 of a string or a buffer. */
 export function sha256Hex(value) {

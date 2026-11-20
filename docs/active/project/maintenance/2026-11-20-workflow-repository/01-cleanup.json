@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "navia-repository-maintenance/v1",
+  "date": "2026-11-20",
+  "scope": "USER approved repository organization; NOT external private-root retention disposal",
+  "missingWorktreeRegistrationsPruned": 14,
+  "dirtyDetachedWorktreesPreserved": [
+    {
+      "name": "navia-t02.2-durable-forget-20260912",
+      "dirtyEntries": 4498
+    },
+    {
+      "name": "navia-t02.3-status-20260913",
+      "dirtyEntries": 3064
+    },
+    {
+      "name": "navia-t02.4-runtime-offline-20260914",
+      "dirtyEntries": 71
+    }
+  ],
+  "cacheDirectoriesRemoved": 36,
+  "cacheFilesRemoved": 741,
+  "logicalBytesRemoved": 31316202,
+  "emptyUntrackedNulRemoved": true,
+  "archives": [
+    {
+      "file": "docs/history/V3/process-2026-11-20/AGENTS.md",
+      "bytes": 187463,
+      "sha256": "3491dda7f4b900f4cc7367cd3c3b8dd9781a04bd5704e3bd985cdcbaebbe387f"
+    },
+    {
+      "file": "docs/history/V3/process-2026-11-20/00-master-plan.md",
+      "bytes": 45535,
+      "sha256": "977a6923237a8240d8e641e95ab4e809d38bce7d2c2f8c3996bfc2d314003651"
+    },
+    {
+      "file": "docs/history/V3/process-2026-11-20/07-stage-c-fast-path.md",
+      "bytes": 20812,
+      "sha256": "490042597de8b595d56ceecdb5defcceb4f10bfea0502992d588896c519a2630"
+    }
+  ],
+  "archiveReadbackExact": true,
+  "sourceFilesDeleted": false,
+  "privateRootsDeleted": false,
+  "dirtyWorktreesDeleted": false,
+  "deferred": [
+    ".tmp profiles/tools/models require exact ownership/disposition; not blanket deleted",
+    ".navia product DB/models unchanged",
+    "Nov18 external-private-root deletion debt still OPEN"
+  ],
+  "ignoredLogDisposition": {
+    "safeIgnoredLogsStaged": 13,
+    "withheld": [
+      {
+        "file": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b5r-b5-real-run-2026-10-24/run/bvid-1-BV11t8w6oEtP/chrome_launch.log",
+        "reason": "historical ignored log contains absolute path; not newly published or modified"
+      },
+      {
+        "file": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b5r-b5-real-run-2026-10-24/run/bvid-2-BV1QcYx6VEAj/chrome_launch.log",
+        "reason": "historical ignored log contains absolute path; not newly published or modified"
+      },
+      {
+        "file": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b5r-b5-real-run-2026-10-24/run/bvid-6-BV1qM9fB8Eb2/chrome_launch.log",
+        "reason": "historical ignored log contains absolute path; not newly published or modified"
+      },
+      {
+        "file": "docs/active/project/evidence/v3_media_companion/v3-completion/wp-b-explicit-local-media-import-final-corrective-implementation-2026-10-20/11-extension-media-companion-subtree.log",
+        "reason": "historical ignored log contains absolute path; not newly published or modified"
+      }
+    ],
+    "absentDependencyCount": 0
+  }
+}

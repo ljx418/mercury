@@ -1,0 +1,58 @@
+{
+  "packageFiles": [
+    {
+      "path": "ADJUDICATION.md",
+      "sha256": "d701daa6c5dd6e2a1827ebe434bf5199b2ab1f1dd3fbaec15863860fa81622b4"
+    },
+    {
+      "path": "baseline-source-inputs.json",
+      "sha256": "5c0e624e71eb2208bd21ee3f279d696d2180d0f70afc0a7ad039f2886c83ceb6"
+    },
+    {
+      "path": "local-processing-handoff.schema.json",
+      "sha256": "e4a445bf2b5ba2cd7f0c66d85791f74e18ec0180d057e6299b427b64c313198c"
+    },
+    {
+      "path": "policy.json",
+      "sha256": "58fff9d9a57dc32f51d57ed2c4bff74c2fa485c4741b70d5a8855f6ab0091c89"
+    },
+    {
+      "path": "processing-owner-message.schema.json",
+      "sha256": "1f1e496132d3834a5712d9d4858931818b321f421dd6c52ccf294ca53e72f0cd"
+    },
+    {
+      "path": "shape-fixtures.json",
+      "sha256": "6cc55fa1b08a847a1fcab9c8126ece7d6bac7c5695b368421b1344f22f5b9c87"
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/00-architecture.md",
+      "sha256": "d5aa1eec25a4cea2e27a62bbcdabaa6cc24a94f0bd5b3b3881935242b3bcad36"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/01-policy-decision.md",
+      "sha256": "7b5151c2c68be885a62d58bbe3881cb34bb0ea63e687957b19ded128464ba2d9"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/03-implementation-packet.json",
+      "sha256": "5d8e4df13695d086979916ed112d346306d810f7230ddf5fdcf8800ee09e87a4"
+    },
+    {
+      "path": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/04-claudecode-prompt.md",
+      "sha256": "2d14aa28a2898680a06c042da46ff673a0754552e6c8ba849bf61ca1f7e0b58f"
+    },
+    {
+      "path": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "sha256": "48143438f16ee5ae931c608ff30b1f086db192200f655a9c0754d6582efe0ecf"
+    },
+    {
+      "path": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "sha256": "701684924c3c2d0a5bed31d93b486d2bb974add7328a7626aec76c2e2d97273e"
+    }
+  ]
+}

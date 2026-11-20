@@ -1,0 +1,97 @@
+{
+  "contractAndControlFilesChangedByThisBatch": false,
+  "newFiles": [
+    {
+      "bytes": 56197,
+      "path": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "f8b03655fdbe079419e04a4645af38f4a9230648e45cb371816ab33f5530eb3b"
+    },
+    {
+      "bytes": 13140,
+      "path": "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+      "sha256": "9e91c3fc2f04ebeb59b4a9c727449802c52e3680f992b9a1f463baa1b56217fd"
+    }
+  ],
+  "packetId": "GC-B6B-BINDING-DIAGNOSIS",
+  "productInputChangeProof": "every listed production file carries a modification time from 2026-11-04..2026-11-06, which precedes this batch (2026-11-08); this batch added only the two new test files and this evidence directory",
+  "productInputsChangedByThisBatch": false,
+  "schemaVersion": "navia-gc-b6b-binding-diagnosis-digests/v1",
+  "unchangedProductInputs": [
+    {
+      "path": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "defdda40045055fa426780a665c1d0904566a09f1107353fb12e6b8666c8a6a9"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py",
+      "sha256": "9b1476b65e02abce88e0a522b31fc4c2258a6f306db7c7fb0d1cc9074d108335"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "dfd98f458ca3c0a9b6bc4d97cd80cbf4f363e98c87299865b4e6ad5e62ff24e4"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "391b5f835311c819f7b28ec1926a04084b7d0efc4af604846bb0c5571723154f"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "7296c12e9f4b160343ac4abf0ef98efe501bda3f7f612ba9adfb788306d5923e"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/transcript_service.py",
+      "sha256": "979f54b0e6a18d9ec375f431ab064eb8cb5d07238835c91f260bdc0e3286c143"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/quality.py",
+      "sha256": "f1aab0451046f9b52ba66eb0be96df669a03d69170935cfc9b21c89a7b2e3135"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "9c8d7c70f3eadbb7da75d2aa67237101457e8d7ee1e8fb6b10dfc4f8ad5aca0d"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "d5f22b8004c2924328e0545842f7f273d6faf99094f0a7f26c509c00bc76cfe9"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/dependencies/catalog.py",
+      "sha256": "b171526ea7ddce255d11437303bf0323d013642d465381f7f09e4f7f1f1f8269"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/dependencies/manager.py",
+      "sha256": "d431e736978a8a7c2a47c2a0bbeaf72bd75702fa4ef3d1082637c9373323d7f2"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "8d2afc72f4af80dc56f1cc7e11769b2cd9f0bf4bee7e29f2a4b6a19c506809c3"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "06319b4ab75b27281f6038ce27b2a74a1cc1e601fe8a8170e4c8660e4f3becca"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "76368bad6d54e968a6276cd30ae5e2de5eee287365d7dd6a0f97cf000e4646eb"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "sha256": "8891a522cc5079be0d62f40fcd8e3549fcac3e5ecdbf53fa577f093061c722b6"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/transcript_projection.py",
+      "sha256": "f9d65ce43968f544b2bca7ff7ab7d4deb1fd21ef5fa1c96036337a511d4fd218"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py",
+      "sha256": "f60b5d8a0ddab407abce5e542c21b85409764ee37ebde6559082e980e30c9f06"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/vision/ocr.py",
+      "sha256": "ceaed74778f440e8bbd798e40d09c03ecaa0d1c5c4faae70365f519da529a45a"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "38a4f7b60e2460c393083f8768bd3ef43d854fd59a7c1678beaa086882d3657c"
+    }
+  ]
+}

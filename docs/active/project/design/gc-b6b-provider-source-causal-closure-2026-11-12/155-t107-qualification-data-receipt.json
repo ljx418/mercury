@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-t107-qualification-data-receipt/v1",
+  "authority": "154-t107-qualification-data-admission.md",
+  "sourceSnapshot": "153-t107-corrected-static-return.json",
+  "status": "SIX_DATA_FILES_MATERIALIZED_REREAD_VERIFIED_NO_CLAIMS",
+  "root": "/home/administrator/navia-private/b6-t107-qualification-20261114T084100Z",
+  "files": [
+    {
+      "name": "selected-source-inventory.json",
+      "sha256": "0ed8069ef687dfc76edda575672259e785c9e979644f6c002ba91bf595cdf7ae",
+      "bytes": 498534
+    },
+    {
+      "name": "source-entry-set.json",
+      "sha256": "a7e55547c8874b6c96a33fc5dabc189ea28db1f850e026cbc52ac1f94e6a8789",
+      "bytes": 339222
+    },
+    {
+      "name": "authority-before-baseline.json",
+      "sha256": "3eebd1cfebd8bd13f528ca083f2bcf345e18eaf8834e2badab0e3499ca69d00d",
+      "bytes": 1288
+    },
+    {
+      "name": "inputs-t107-qual-focused-01.json",
+      "sha256": "aa954b79a82920494f9b5744f3d51d5a35f0e6724cfef7828ccec60110a06ea8",
+      "bytes": 22176
+    },
+    {
+      "name": "inputs-t107-qual-full-runtime-01.json",
+      "sha256": "e12b12648bc2aeb76f6522768bedb1c14804a6c0d9cef4c0896277b60f074c37",
+      "bytes": 20077
+    },
+    {
+      "name": "inputs-t107-qual-readiness-node-01.json",
+      "sha256": "62354de2ffb7845617ebb5a036843552dc0a4805c4afbbf28a68afd8721a433c",
+      "bytes": 20241
+    }
+  ],
+  "sourceFiles": 26,
+  "typedEntries": 2141,
+  "pathKindEntries": 2291,
+  "changedLeafHashes": 4,
+  "claimsCreated": 0,
+  "targetInvocations": 0,
+  "allPrivatePinsVerified": true,
+  "sourceWrites": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "privateCodeChanged": false,
+  "sourceInventoryOverlay": "ONLY four153 declared file hashes; all remaining leaf hashes and both link targets match; exact2291 path-kind set unchanged",
+  "fivePlanningValidatorsExit0BeforeData": true,
+  "liveActionsAllowed": false
+}

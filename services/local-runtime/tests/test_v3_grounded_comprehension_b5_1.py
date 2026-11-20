@@ -17,6 +17,11 @@ from typing import Any
 import httpx
 import pytest
 
+from semantic_head_fixtures import (
+    assert_no_semantic_publication,
+    semantic_head_path,
+)
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.quality import validate_grounded_comprehension
 from navia_runtime.modules.media_companion.comprehension.service import _NO_RETRY_FAILURES
@@ -333,7 +338,7 @@ def test_ar3_provider_refusal_does_not_enter_repair_or_composer(tmp_path: Path):
     assert caught.value.status == 403
     assert provider.calls == {"synthesize_v2": 1, "repair_v2": 0}
     # V2.1 产物未被发布
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_ar4_provider_authorization_denied_does_not_enter_repair_or_composer(tmp_path: Path):
@@ -348,7 +353,7 @@ def test_ar4_provider_authorization_denied_does_not_enter_repair_or_composer(tmp
     assert caught.value.code == "V3510B_PROVIDER_AUTHORIZATION_DENIED"
     assert caught.value.status == 401
     assert provider.calls == {"synthesize_v2": 1, "repair_v2": 0}
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_ar4_401_unauthorized_translates_to_authorization_denied_without_repair(tmp_path: Path):
@@ -383,7 +388,7 @@ def test_ar4_401_unauthorized_translates_to_authorization_denied_without_repair(
     assert caught.value.status == 401
     # 网络仅被首次调用,任何 repair / composer 重试都未发起
     assert captured["calls"] == 1
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_ar4_403_forbidden_translates_to_authorization_denied_without_repair(tmp_path: Path):
@@ -415,7 +420,7 @@ def test_ar4_403_forbidden_translates_to_authorization_denied_without_repair(tmp
     assert caught.value.code == "V3510B_PROVIDER_AUTHORIZATION_DENIED"
     assert caught.value.status == 401
     assert captured["calls"] == 1
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_provider_b5_receipt_extras_records_endpoint_class_and_structure_mode():
@@ -504,4 +509,4 @@ def test_non_no_retry_failure_still_routes_through_repair_v2(tmp_path: Path):
     assert calls == {"synthesize_v2": 1, "repair_v2": 1}
     # 修复后的 V2.1 产物落盘且 brief 来源 = provider
     assert projection["grounded"]["brief"]["origin"] == "provider"
-    assert (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert semantic_head_path(store, private, TASK).is_file()

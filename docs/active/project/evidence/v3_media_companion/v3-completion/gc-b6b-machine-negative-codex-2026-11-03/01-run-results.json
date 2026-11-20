@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-v3-gc-b6b-codex-checkpoint/v1",
+  "runId": "gc-b6b-20261102T165747Z",
+  "authorizationId": "authorization-stageb-20261102T165747Z",
+  "authorizationConsumed": true,
+  "machineGatePositive": false,
+  "counts": {
+    "complete": 2,
+    "limited": 1,
+    "blocked": 2,
+    "failed": 0,
+    "notAttempted": 1,
+    "total": 6
+  },
+  "sources": [
+    { "order": 1, "bvid": "BV11t8w6oEtP", "attempted": true, "disposition": "complete", "capture": "captured" },
+    { "order": 2, "bvid": "BV1QcYx6VEAj", "attempted": true, "disposition": "blocked", "failureCode": "B6_STAGE_A_AUTHORITY_TIMEOUT", "controlState": "click-failed" },
+    { "order": 3, "bvid": "BV1v58B6GEan", "attempted": true, "disposition": "complete", "capture": "captured" },
+    { "order": 4, "bvid": "BV1M5tJ6kEvw", "attempted": true, "disposition": "limited", "qualityFailureCode": "V3510B_EVIDENCE_CONFLICT_UNRESOLVED", "capture": "captured" },
+    { "order": 5, "bvid": "BV1HTbi6LERi", "attempted": true, "disposition": "blocked", "failureCode": "B6_STAGE_A_AUTHORITY_TIMEOUT", "controlState": "click-failed" },
+    { "order": 6, "bvid": "BV1qM9fB8Eb2", "attempted": false, "disposition": "not_attempted" }
+  ],
+  "reviewPerformed": false,
+  "sentinelPerformed": false,
+  "contractChange": "none",
+  "publicEvidence": "gc-b6b-fresh-sealed-gc-b6b-20261102T165747Z"
+}

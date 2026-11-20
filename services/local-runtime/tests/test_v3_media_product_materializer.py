@@ -8,6 +8,7 @@ from threading import Event
 from types import SimpleNamespace
 
 import pytest
+import binding_acquisition_fixture as fixture
 from fastapi.testclient import TestClient
 
 from navia_runtime import app as app_module
@@ -19,6 +20,21 @@ from navia_runtime.modules.media_companion.task_store import MediaTaskStore, Med
 
 TASK = "media_task_" + "a" * 32
 SOURCE = "portal:bilibili:BV1ZpYd66ELP:41828944992:1"
+
+
+class OwnedConsent:
+    """The consent composition the REAL materializer uses."""
+
+    def __init__(self):
+        self.state = "not_granted"
+
+    def grant(self):
+        self.state = "granted"
+        return {"state": self.state}
+
+    def revoke(self, task_id):
+        self.state = "revoked"
+        return {"state": self.state}
 
 
 class Projection:
@@ -96,9 +112,13 @@ def test_visual_materializer_commits_typed_evidence_and_cleans_media(tmp_path: P
             return [{"name": "SESSDATA", "value": "private", "domain": ".bilibili.com"}]
 
     class Downloader:
-        def acquire_video_section(self, task_id, identity, credentials, *, start_seconds, end_seconds):
+        def acquire_video_section(self, task_id, identity, access, *, start_seconds, end_seconds):
+            # The LAZY selected access is consumed: a callable is never
+            # indexed as a list and no credential is resolved early.  A task
+            # that is not the bound one refuses BEFORE the download.
+            context = access() if callable(access) else access
+            assert context.task_id == TASK
             assert identity.media_id == "BV1ZpYd66ELP"
-            assert credentials[0]["value"] == "private"
             assert (start_seconds, end_seconds) == (23, 31)
             return sandbox.write_bytes(task_id, "video", b"private-video"), 8_000
 
@@ -119,18 +139,6 @@ def test_visual_materializer_commits_typed_evidence_and_cleans_media(tmp_path: P
         def observe(self, task_id, artifact):
             return SimpleNamespace(blocks=(SimpleNamespace(text="真实画面文字"),))
 
-    class Consent:
-        def __init__(self):
-            self.state = "not_granted"
-
-        def grant(self):
-            self.state = "granted"
-            return {"state": self.state}
-
-        def revoke(self, task_id):
-            self.state = "revoked"
-            return {"state": self.state}
-
     class Governed:
         def __init__(self, *args):
             pass
@@ -143,12 +151,16 @@ def test_visual_materializer_commits_typed_evidence_and_cleans_media(tmp_path: P
     monkeypatch.setattr(module, "FrameExtractor", Extractor)
     monkeypatch.setattr(module, "LocalOcrAdapter", Ocr)
     monkeypatch.setattr(module, "GovernedMediaVisionAdapter", Governed)
-    consent = Consent()
+    consent = OwnedConsent()
+    # The REAL access owner with a REAL pinned selected lease: the visual
+    # step selects exactly ONE authority and never indexes a callable.
+    pinned = fixture.compose_pinned_access_owner(TASK, root=tmp_path)
     service = MediaProductMaterializer(
         store,
         Projection(),
         tmp_path / "private",
         lease_store=LeaseStore(),
+        access_owner=pinned.owner,
         visual_sandbox=sandbox,
         visual_downloader=Downloader(),
         vision_consent=consent,
@@ -156,7 +168,7 @@ def test_visual_materializer_commits_typed_evidence_and_cleans_media(tmp_path: P
         vision_adapters=object(),
     )
     monkeypatch.setattr(service, "_distributed_frame_timestamps", lambda duration_ms: (25_000, 25_000))
-    result = service.materialize_visual(TASK, "pcl_" + "b" * 32)
+    result = service.materialize_visual(TASK, pinned.lease_id)
     assert result["state"] == "ready"
     assert result["projections"]["outline"]["title"] == "真实视频标题"
     kinds = {item["kind"] for item in result["projections"]["evidenceCatalog"]}
@@ -306,29 +318,67 @@ def test_visual_materializer_rejects_missing_dependencies(tmp_path: Path) -> Non
     assert captured.value.code == "VISUAL_PIPELINE_UNAVAILABLE"
 
 
-def test_visual_materializer_rejects_wrong_task_lease_before_download(tmp_path: Path) -> None:
-    class LeaseStore:
-        def resolve_credentials(self, lease_id, task_id):
-            raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+def test_visual_materializer_rejects_wrong_task_lease_before_download(tmp_path: Path, monkeypatch) -> None:
+    """A lease of ANOTHER task refuses BEFORE any physical download."""
+
+    calls = {"boundary": 0, "download": 0, "vision": 0}
 
     class Downloader:
-        def acquire_video_section(self, *args):
+        def acquire_video_section(self, task_id, identity, access, *, start_seconds, end_seconds):
+            # The LAZY selected access is consumed BEFORE any physical
+            # download.  A wrong task never reaches a physical download: the
+            # boundary is entered, the authority is refused and the physical
+            # download counter stays at zero.
+            calls["boundary"] += 1
+            # The LAZY selected access is consumed BEFORE any physical
+            # download: a wrong task never reaches a physical download.
+            if callable(access):
+                access()
+            calls["download"] += 1
             raise AssertionError("download must not start for a mismatched task lease")
 
+    class Governed:
+        def __init__(self, *args):
+            pass
+
+        def dispatch(self, selected):
+            calls["vision"] += 1
+            return SimpleNamespace(caption="画面中展示了真实界面和人物")
+
+    import navia_runtime.modules.media_companion.product_materializer as module
+    monkeypatch.setattr(module, "GovernedMediaVisionAdapter", Governed)
+    # The REAL access owner with a REAL pinned lease of ANOTHER task and its
+    # REAL lease store: the materializer resolves the authority itself.
+    other = fixture.compose_pinned_access_owner("media_task_" + "e" * 32, root=tmp_path)
+    sandbox = TaskArtifactSandbox(tmp_path / "visual")
+    consent = OwnedConsent()
     service = MediaProductMaterializer(
         MediaTaskStore(tmp_path / "runtime.sqlite3"),
         Projection(),
         tmp_path / "private",
-        lease_store=LeaseStore(),
-        visual_sandbox=TaskArtifactSandbox(tmp_path / "visual"),
+        lease_store=other.leases,
+        access_owner=other.owner,
+        visual_sandbox=sandbox,
         visual_downloader=Downloader(),
-        vision_consent=object(),
+        vision_consent=consent,
         vision_providers=object(),
         vision_adapters=object(),
     )
 
-    with pytest.raises(MediaCredentialFailure) as captured:
-        service.materialize_visual(TASK, "pcl_" + "b" * 32)
+    with pytest.raises(MediaTaskStoreError) as captured:
+        service.materialize_visual(TASK, other.lease_id)
 
+    # The frozen credential failure code survives the materializer's wrapper.
     assert captured.value.code == "V3_MEDIA_LEASE_TASK_MISMATCH"
-    assert not (tmp_path / "visual" / TASK).exists()
+    # ZERO physical download and ZERO vision dispatch.  Entering the lazy
+    # boundary and granting the consent are NOT a physical download.
+    assert calls["boundary"] == 1
+    assert calls["download"] == 0
+    assert calls["vision"] == 0
+    # ZERO staging residue: the actual sandbox holds no task and its
+    # dedicated root is empty.
+    assert sandbox.active_task_count() == 0
+    assert not list((tmp_path / "visual").iterdir())
+    # The consent was granted on the way to the boundary and it is revoked
+    # again by the failure path.
+    assert consent.state == "revoked"

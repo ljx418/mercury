@@ -1,0 +1,70 @@
+{
+  "runId": "gc-b6b-binding-observation-20261109T165725Z",
+  "preflight": {
+    "passed": true,
+    "checks": 45,
+    "readinessRuntimeStarts": 1
+  },
+  "mediaLedger": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 1,
+    "providerCall": 4,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0,
+    "displayOperation": 0,
+    "decodeAttempt": 0,
+    "pngPublished": 0
+  },
+  "stageTotals": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 1,
+    "providerCall": 4,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0,
+    "displayOperation": 0,
+    "decodeAttempt": 0,
+    "pngPublished": 0
+  },
+  "ledgerIntegrity": true,
+  "malformedLedgerLines": 0,
+  "mediaDisposition": "failed",
+  "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "sourceCleanup": {
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "cleanupFailure": null
+  },
+  "originalOperatorExitCode": 1,
+  "originalRunnerExitCode": 1,
+  "sourceCompletion": 0,
+  "reviewPerformed": false,
+  "scope": "fresh_single_source_non_candidate_only"
+}

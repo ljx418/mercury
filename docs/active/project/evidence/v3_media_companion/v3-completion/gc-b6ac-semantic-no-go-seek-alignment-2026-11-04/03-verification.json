@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-v3-b6ac-verification/v1",
+  "status": "passed",
+  "commands": [
+    {
+      "command": "python -m pytest tests/test_v3_gc_b6ac_visual_seek_alignment.py -q",
+      "result": "4 passed",
+      "exitCode": 0
+    },
+    {
+      "command": "node --test b6_blind_projection b6_review_bundle b6_seek_closure b6_thumbnail_seek b6_lifecycle",
+      "result": "76 passed",
+      "exitCode": 0
+    },
+    {
+      "command": "python -m pytest tests/ -q",
+      "result": "1365 passed, 3 skipped",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+      "result": "986 passed, 0 failed; OFFLINE SUITE PASSED",
+      "exitCode": 0
+    }
+  ],
+  "note": "The first consolidated Node run exposed one stale fixture-count assertion after the fixture gained a second in-chapter frame. The assertion was corrected from 4/1 to 5/2 evidence/thumbnails, its 76-test impact set passed, and the final consolidated run passed 986/986."
+}

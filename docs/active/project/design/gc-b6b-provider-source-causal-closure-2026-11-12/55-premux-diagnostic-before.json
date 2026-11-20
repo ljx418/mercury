@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "navia-premux-diagnostic-scope-before/v1",
+  "gateId": "GC-B6B-PREMUX-PRIVATE-FAILURE-DIAGNOSTIC",
+  "status": "proposal_before_not_implementation_activation",
+  "authority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/27-codex-temporary-takeover.md",
+  "authoritySha256": "2ddcf29f61db838952fd4d7d9bb487225f0d4b8da264361582227ce130743c80",
+  "design": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/54-premux-private-failure-diagnostic-design.md",
+  "designSha256": "cb418da596b3797b7fffc18c35cce58b22722a2897f89a8270b4b47461b74402",
+  "productFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "role": "private_v5_owner",
+      "beforeSha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "role": "failure_diagnostic_only_not_physical_fix",
+      "beforeSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "role": "current_invocation_and_single_read",
+      "beforeSha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "role": "strict_private_v5_reader",
+      "beforeSha256": "0abf7eedea5ac4ce2d1c4d31f5b3d7af484abb17071bcbfcdd30684f858a8959"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "role": "actual_wrapper_controls",
+      "beforeSha256": "d4dfad332d54127cc874e70b28e79d092d13136221cab234badddb15ae7f3968"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "role": "production_diagnostic_proof",
+      "beforeSha256": "f9d0920d76071b79f3a7f4533a5b96d06c7898a6ac67040989f092824744da50"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py",
+      "role": "conditional_exact_profile_migration_only",
+      "beforeSha256": "23c1ebc8724ba51294ce2c01820236fc45b642a147ab87a38efe7a225a8634f4"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+      "role": "conditional_exact_profile_migration_only",
+      "beforeSha256": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "role": "private_v5_reader_tests",
+      "beforeSha256": "a4e381c05a31bb173ff995c9d5d153024bf9e47e277ff4a30c5ac66cecee81bc"
+    }
+  ],
+  "governanceFiles": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "beforeSha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "beforeSha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b"
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "1c0b098fdfcd850b2942f969742a375e0977b607d2e1a0268e5b21d3f7a74908"
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "664dd5cc15c1fb0b60aaa3bc72bd75f310659d34addb7e00ae24f140b4749967"
+    }
+  ],
+  "priorFrozenScope": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/37-correction-before.json",
+  "priorScopeSha256": "bdf47f037815a0ee6d4fc6d3a747b929ed97aabc7883082498ca94abc8101ba4",
+  "priorScopeBytesUnchanged": true,
+  "publicPayloadsChanged": false,
+  "physicalFixAllowed": false,
+  "qualifiedHelperChangesAllowed": false,
+  "liveAllowed": false,
+  "testsActivated": false,
+  "implementationActivated": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

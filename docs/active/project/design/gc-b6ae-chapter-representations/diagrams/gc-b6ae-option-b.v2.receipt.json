@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "revision": "v2",
+  "designStatus": "proposed_not_implemented",
+  "gate": "GC-B6AE DESIGN ONLY",
+  "authoritativeDocuments": [
+    "../00-architecture.md",
+    "../01-contracts.md"
+  ],
+  "supersedes": "gc-b6ae-option-b.architecture.json (historical v1 draft retained)",
+  "primaryNodeCount": 8,
+  "language": "zh-CN",
+  "correctionRounds": 0,
+  "inheritedGeometry": "Reuses the single diagnosed v1 label placement; no v2 geometry correction required.",
+  "semanticCorrections": [
+    "Immutable semantic objects/generations; the current head/reference is mutable and updated transactionally with CAS.",
+    "Independent representation operation validates true frame timing for every chapter; portal decoding may cover all chapter windows, not only missing windows.",
+    "Legacy requested-time frame labels are not proof of decoded PTS.",
+    "Lease close releases handles only; cached raw bytes remain governed by their unchanged original TTL and cache-owner deletion/eviction.",
+    "Local imports retain deletion before ASR and may use only existing prepared frames with true PTS proof; no portal fallback."
+  ],
+  "deliveryExitCode": 0,
+  "delivery": {
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "architecture",
+    "input": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.v2.architecture.json",
+    "output": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.v2.html",
+    "specification": {
+      "sha256": "8351e676e0b3cc108010560e782e26f12899571c909611b41cb43b86e3f25851",
+      "bytes": 3620
+    },
+    "artifact": {
+      "sha256": "f15eacc002c048ada5a979b68475f43dc705a7c0170e6643c96609b0ae15a17a",
+      "bytes": 807691
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "validationLimits": {
+    "browserEvidence": "not_run",
+    "visualReview": "not_performed",
+    "reason": "Current design-only execution gate and coordinator instruction excluded browser launch",
+    "notVerified": [
+      "Actual viewport containment and font rendering",
+      "Perceptual layout",
+      "Viewer interactions and exports",
+      "Product implementation and runtime behavior"
+    ]
+  },
+  "updateChecker": {
+    "command": "node /home/administrator/.agents/skills/archify/scripts/check-update.mjs",
+    "runCount": 1,
+    "exitCode": 0,
+    "result": {
+      "status": "silent",
+      "reason": "check-failed"
+    },
+    "interpretation": "One checker invocation for this handoff, also recorded in the corrected v1 receipt; not a second invocation. Update availability was not established. No install or update performed."
+  },
+  "scope": "Only diagram artifacts and receipts changed under this diagrams directory. V1 JSON/HTML retained unchanged. No main-doc, product-source, execution-control or committed-evidence edits."
+}

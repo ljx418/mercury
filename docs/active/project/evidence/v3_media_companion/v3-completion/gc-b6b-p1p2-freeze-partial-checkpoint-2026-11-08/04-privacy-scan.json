@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "navia-checkpoint-scan/v1",
+  "scope": "public partial checkpoint payloads",
+  "detectors": [
+    "production detectSecretHits",
+    "production detectAbsolutePaths",
+    "explicit data-URI/PNG/JPEG/RIFF base64 probes"
+  ],
+  "notAFullBinaryOrSemanticAudit": true,
+  "rows": [
+    {
+      "file": "00-checkpoint.md",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaProbeHits": 0
+    },
+    {
+      "file": "01-partial-source-inventory.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaProbeHits": 0
+    },
+    {
+      "file": "02-attempt-index.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaProbeHits": 0
+    },
+    {
+      "file": "03-retention-and-stop.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaProbeHits": 0
+    }
+  ]
+}

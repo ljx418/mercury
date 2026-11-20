@@ -2632,3 +2632,20 @@ Provider 入口只接受 `evidenceId/kind/timestampStartMs/timestampEndMs/text`�
 Runtime capture stream 不提交 durable 产品终态。`RuntimeCaptureSink.finalize -> transcript create -> TaskAudioStager.stage(copy+fsync+SHA-256+length+WAV shape) -> owner manifest temp O_EXCL write -> file fsync -> atomic replace -> parent-directory fsync -> transfer receipt -> worker start` 构成同步 handoff 屏障：屏障前 acquisition sandbox 归 handler，屏障后 staged audio 与 acquisition sandbox 归 transcript service，handler 禁止再次 cleanup。recover 只凭 authoritativeTaskId 在 `private_asr_staging_root/<taskId>/owner.json` 发现 owner，八类缺失/损坏均 fail-closed。hard crash 后由 existing recover 内部的 `MediaRecoveryCleanupCoordinator` 依次清 acquisition、ASR stage、未发布产品证据并验证 active sink，四项残留全零后才允许 fresh begin。terminal frame 只是最佳努力 handoff 通知。唯一 durable 产品 authority 是既有 SQLite `MediaTaskStore.commit_terminal(ready|degraded)`；不得新增第二持久存储，也不得用进程内 coordinator succeeded 冒充跨重启成功。错误归一化冻结 11 个精确 source scope 的 semantic AST boundary set 所推导的 40 个现行 source code、20 个 relay target code 及 shared/rename/public-only 三类完备分类；R0 中央 registry、四个递归 discovery root、non-relay allowlist 与源码 universe 必须精确闭合。
 
 恢复按 phase 和 staging ownership 分派 owner：`connecting` 且合法 start 未发生，由新 worker 调既有已认证 DELETE acquisition 后 GET；合法 start 且 Runtime 存活，屏障前由 handler、屏障后由 transcript service 清理；graceful SIGTERM 或 hard crash 后，当前产品上下文重新附着并调用既有 recover。recover 只有在 SQLite 产品终态存在时返回 published，否则返回 abandoned 并清理；fresh begin 证明单 sink。GET 404 停止轮询并保持 recovery pending；marker expiry 只清 marker。Port 身份与 Chrome 116 约束保持。身份规则要求各层 taskId/sourceIdentity 一致；consent、transcript、product revision 是三个不同域，各自单调/受 fence，不强求跨域相等。v1-v8 均为历史拒绝合同，当前机器权威仅为 internal relay v9。
+
+## GC-B6AE 目标架构增量（2026-11-04）
+
+当前执行许可只读 execution-control；下述目标不表示已经实现。D1 合同在
+`contracts/gc-b6ae/`，设计图保留于 `design/gc-b6ae-chapter-representations/`（v3图为准）。
+具体安全与实现约束位于 `design/gc-b6ae-d1-contract-freeze/`。
+
+一个 task-store publication owner 管理不可变 semantic/display 对象和事务 heads；
+单槽、配额、取消/revoke epoch、CAS、恢复均持久化。跨 Runtime 的 cache/dependency/worker
+容量属于工具根共享 owner；清理在提交之前，失败锁存，重启只清理不重新解码。
+正常初次采集的 timeline_provenance owner 观察真实输入/输出及音频偏移；后续 display
+只读借用原 cache。PyAV 同一个 frame 提供实际 PTS 和像素，精确 rational 决定严格窗内归属。
+新展示帧与旧 evidence ID 分离；v1 不改写，新 v2 API/验收版本显式分派。
+
+P1 先证明本机硬隔离、资源和时间映射能力；若不成立，停止而非弱化安全约束。
+具体库内容身份、网络/额外媒体访问拒绝、父退出及文件句柄回收均须真实测试。
+旧 relay/Provider/八次 comprehension 预算和原输入保留政策不属于本包可修改范围。

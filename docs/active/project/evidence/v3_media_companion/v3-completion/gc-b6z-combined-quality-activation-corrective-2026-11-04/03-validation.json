@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "navia-v3-validation/v1",
+  "commands": [
+    {"command":"node --test scripts/stage_b_b5_3/test/b6w_stage_a_activation.node-test.mjs","result":"13 passed","exitCode":0},
+    {"command":"pytest tests/test_v3_gc_b6x_conflict_resolution.py -q","result":"6 passed","exitCode":0},
+    {"command":"pytest tests/ -q","result":"1361 passed, 3 skipped","exitCode":0},
+    {"command":"node scripts/stage_b_b5_3/test/run_offline_suite.mjs","result":"6/6 isolated real Runtime plus 982/982 remaining; OFFLINE SUITE PASSED","exitCode":0},
+    {"command":"git diff --check","result":"clean","exitCode":0}
+  ]
+}

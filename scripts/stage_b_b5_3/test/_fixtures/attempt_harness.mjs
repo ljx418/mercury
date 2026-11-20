@@ -73,7 +73,9 @@ export function createRuntimeDatabase(dbPath) {
  * Runtime refuses and its INTERNAL diagnostic carries the number of the
  * outbound attempts it made).
  */
-export function startRuntimeDouble({ mode, requestCount, mediaTaskRoot, diagnosticPath }) {
+export function startRuntimeDouble({
+  mode, requestCount, mediaTaskRoot, diagnosticPath, diagnostic = null,
+}) {
   const server = http.createServer((request, response) => {
     const send = (status, value) => {
       response.writeHead(status, { "content-type": "application/json" });
@@ -105,6 +107,23 @@ export function startRuntimeDouble({ mode, requestCount, mediaTaskRoot, diagnost
       return;
     }
     if (url.includes("/comprehension/synthesize")) {
+      // GC-B6Q-R: the DURABLE attempt journal of the task. The production
+      // Runtime creates it before the first send and commits one record per
+      // outbound attempt, so the double does exactly the same.
+      const journalDirectory = path.join(mediaTaskRoot, "product-evidence", "diagnostics", TASK_ID);
+      fs.mkdirSync(journalDirectory, { recursive: true, mode: 0o700 });
+      const journalRecords = [];
+      for (let sequence = 1; sequence <= Number(requestCount ?? 0); sequence += 1) {
+        journalRecords.push(JSON.stringify({
+          schemaVersion: "v3-media-provider-attempt-journal/v1",
+          taskId: TASK_ID,
+          sequence,
+        }));
+      }
+      fs.writeFileSync(
+        path.join(journalDirectory, "provider-attempt-journal.jsonl"),
+        journalRecords.map((line) => `${line}\n`).join(""),
+      );
       if (mode === "published") {
         // The Runtime publishes the derivative and reports the ACTUAL number
         // of outbound Provider HTTP attempts in its receipt.
@@ -132,16 +151,65 @@ export function startRuntimeDouble({ mode, requestCount, mediaTaskRoot, diagnost
       // The Runtime refuses. Its INTERNAL diagnostic carries the ACTUAL
       // number of outbound Provider HTTP attempts it made.
       fs.mkdirSync(path.dirname(diagnosticPath), { recursive: true, mode: 0o700 });
-      fs.writeFileSync(diagnosticPath, JSON.stringify({
-        schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v1",
+      // The INTERNAL diagnostic of the CURRENT private profile.  The
+      // INJECTED diagnostic of a case replaces it verbatim.  Its transport
+      // count is KNOWN and it agrees with the attempts the double really
+      // made: a KNOWN count with a positive attempt count is the only
+      // shape the strict reader admits.
+      const record = diagnostic ?? {
+        schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v2",
         taskId: TASK_ID,
         stages: [{
-          schemaVersion: "v3-media-grounded-chapter-diagnostic/v1",
+          schemaVersion: "v3-media-grounded-chapter-diagnostic/v2",
           stage: "provider_attempt",
           failureCode: "V3510B_PROVIDER_RESPONSE_INVALID",
+          candidateShape: {
+            candidateType: "object",
+            conflictFlagType: "boolean",
+            shapeViolation: "none",
+          },
+          evidenceCapacity: {
+            evidenceCount: 0,
+            distinctStartCount: 0,
+            duplicateStartGroupCount: 0,
+            maximumDuplicateStartMultiplicity: 1,
+            firstStartMs: 0,
+            lastStartMs: 0,
+            hasTwoStrictlyIncreasingAnchors: false,
+          },
+          anchors: {
+            chapterAnchorCount: 0,
+            duplicateAnchorCount: 0,
+            nonIncreasingAnchorCount: 0,
+            unknownEvidenceReference: false,
+            firstChapterIncludesBoundaryEvidence: false,
+            lastChapterIncludesBoundaryEvidence: false,
+          },
+          chapterBalance: {
+            chapterCount: 0,
+            startConcentration: 0,
+            maximumChapterSpanRatio: 0,
+            substantiveRegionCount: 0,
+            violationClass: "none",
+            violationCode: null,
+          },
+          quality: { status: "unknown", failureCodes: [] },
+          repair: { repairAttemptCount: 0, finalOutcome: "fail_closed" },
           providerOutboundHttpAttempts: requestCount,
+          // The REQUIRED provider transport of the CURRENT v2 stage.  The
+          // double carries no instrumented boundary: the count is UNKNOWN
+          // and it is never a zero physical request count.
+          providerTransport: {
+            schemaVersion: "navia-private-provider-transport/v1",
+            attemptCountKnown: true,
+            attempts: Array.from(
+              { length: Number(requestCount ?? 0) },
+              () => ({ upstreamHttpStatus: 502, errorFamily: "http_error" }),
+            ),
+          },
         }],
-      }));
+      };
+      fs.writeFileSync(diagnosticPath, JSON.stringify(record));
       send(502, {
         ok: false,
         data: null,
@@ -191,7 +259,7 @@ export function ledgerTotals(stageRoot) {
 }
 
 /** Run the runner once and return its receipt, its ledger and its exit. */
-export async function driveRunner({ mode, requestCount }) {
+export async function driveRunner({ mode, requestCount, diagnostic = null }) {
   const evidenceRoot = makeTempRoot("navia-b5-rc3-");
   const stageRoot = makeTempRoot("navia-b5-rc3-stage-");
   const mediaTaskRoot = makeTempRoot("navia-b5-rc3-media-");
@@ -211,6 +279,7 @@ export async function driveRunner({ mode, requestCount }) {
     requestCount,
     mediaTaskRoot,
     diagnosticPath,
+    diagnostic,
   });
   const consumed = consumeAuthorization({
     stageRoot,

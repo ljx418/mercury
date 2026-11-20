@@ -202,6 +202,25 @@ export function reviewPrecommitDefects(precommit, { repoRoot, expectedRegistryOr
       codes.push(REVIEW_PROTOCOL_FAILURE.CALLER_SUPPLIED);
     }
   }
+  codes.push(...reviewPrecommitStructureDefects(precommit, { expectedRegistryOrder }));
+  return { ok: codes.length === 0, codes: [...new Set(codes)].sort() };
+}
+
+/**
+ * The STRUCTURAL defects of a review precommit.
+ *
+ * The structure is the part that does NOT depend on the protocol family:
+ * the run binding, the immutable registry order, the random review order,
+ * the two distinct sessions, the sentinel source and the two distinct
+ * sentinel positions.  The v1 and the v2 precommit share these rules and
+ * NOTHING else: the protocol bytes and their digests are the family's own.
+ *
+ * @param {object} precommit the precommit
+ * @param {object} expected the expected registry order
+ * @returns {string[]} the defect codes
+ */
+export function reviewPrecommitStructureDefects(precommit, { expectedRegistryOrder = null } = {}) {
+  const codes = [];
   const registryOrder = Array.isArray(precommit.registryOrder) ? precommit.registryOrder.map(String) : [];
   const reviewOrder = Array.isArray(precommit.reviewOrder) ? precommit.reviewOrder.map(String) : [];
   if (expectedRegistryOrder) {
@@ -265,7 +284,7 @@ export function reviewPrecommitDefects(precommit, { repoRoot, expectedRegistryOr
       codes.push(REVIEW_PROTOCOL_FAILURE.PASS_POSITION);
     }
   }
-  return { ok: codes.length === 0, codes: [...new Set(codes)].sort() };
+  return codes;
 }
 
 /**

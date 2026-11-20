@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "navia-v3-validation/v1",
+  "commands": [
+    {"command":"pytest focused conflict/invariant/balance/correction files","result":"118 passed","exitCode":0},
+    {"command":"pytest tests/ -q","result":"1360 passed, 3 skipped","exitCode":0},
+    {"command":"node scripts/stage_b_b5_3/test/run_offline_suite.mjs","result":"6/6 isolated real Runtime plus 981/981 remaining; OFFLINE SUITE PASSED","exitCode":0}
+  ]
+}

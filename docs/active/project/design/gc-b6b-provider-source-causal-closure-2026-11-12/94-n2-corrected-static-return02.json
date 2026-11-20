@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "navia-n2-static-return/v1",
+  "status": "corrected_source_held_not_tested",
+  "previousReturnSha256": "f30abebf4f78211de898737156fdb0a320da6d5f75e1dc11683ada61770b2e77",
+  "correctionPromptSha256": "a16fd9a23dfbf003656b38f691681eae9a9e2098f29367478fb0cdc3b547f372",
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "beforeSha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7",
+      "byteCount": 110670,
+      "copy": "source/services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py.after.txt"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "beforeSha256": "60659c64fde47337a8f7401d5a991cdbb95ae250f28616284c2269985b662284",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220",
+      "byteCount": 50972,
+      "copy": "source/services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py.after.txt"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "beforeSha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9",
+      "byteCount": 16923,
+      "copy": "source/services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py.after.txt"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "beforeSha256": "67bbc52d28ac9df423a4bd63ab59be4657ce73217ca4192089b59129a4be10ed",
+      "sha256": "67bbc52d28ac9df423a4bd63ab59be4657ce73217ca4192089b59129a4be10ed",
+      "byteCount": 189812,
+      "copy": "source/scripts/stage_b_b5_3/run_one_bvid.mjs.after.txt"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "beforeSha256": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572",
+      "sha256": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572",
+      "byteCount": 51901,
+      "copy": "source/scripts/stage_b_b5_3/lib/execution_closure.mjs.after.txt"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "beforeSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+      "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+      "byteCount": 46634,
+      "copy": "source/services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json.after.txt"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "beforeSha256": "408897e81f83c39345f64db430fe1a75ce1c53d5b95b3887e90b31db8250fbc0",
+      "sha256": "2364fe5741a3750541371bd1d4b1668bb81230af60a36a8f9c90577159aba3d0",
+      "byteCount": 142820,
+      "copy": "source/services/local-runtime/tests/test_v3_b6b_source_producer_closure.py.after.txt"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "beforeSha256": "3ccb8129086979058697977dab1837593d76170bd84d1f620ba6065236237ea6",
+      "sha256": "bca75f1b2ba87fd377bafdcf65766c7e59dbef25cdbaa5fdccb72395efe35e38",
+      "byteCount": 113343,
+      "copy": "source/scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs.after.txt"
+    }
+  ],
+  "actualChangedFrom92": [
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+  ],
+  "selectedSourceEntries": 2141,
+  "selectedSourceInventory": "/home/administrator/navia-private/b6-owner-diagnostic-n2-20261113/static-return02/selected-source-inventory.json",
+  "selectedSourceInventorySha256": "d839a96dc698f3bfcbfac7e41cd0b0709af0949b74684c4ebbf5b93e96a5508f",
+  "testsExecuted": false,
+  "targetImportsExecuted": false,
+  "originalWriterActualIdle": true,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "methodDeviationsDisclosed": {
+    "standardLibraryJsonDepthExperimentsExecuted": true,
+    "productQualificationClaim": false,
+    "retroapproved": false,
+    "earlier92DeviationsRetained": true
+  },
+  "candidateRuns": 0,
+  "providerRequestsAfterSpentNeutralDiagnostic": 0,
+  "captureNote": "Initial DATA capture completed; coordinator failed to retain yielded command receipt before patch output. No retry overwrite: existing exact copies reread and byte-compared for this document."
+}

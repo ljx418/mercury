@@ -21,6 +21,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { HarnessError } from "./plan.mjs";
 
+/**
+ * A HarnessError that carries the STAGE it was raised in.
+ *
+ * The stage marker is additive: it lets a consumer map a startup failure to
+ * its own stable code without parsing an English message. The message itself
+ * is unchanged.
+ */
+function stageError(stage, message) {
+  const error = new HarnessError(message);
+  error.browserStage = stage;
+  return error;
+}
+
 /** The Chrome flags. `--mute-audio` is not optional. */
 export function buildOwnedChromeArgs({ cdpPort, profileDir, extensionRoot, headless }) {
   return [
@@ -65,7 +78,8 @@ export async function waitForDevToolsActivePort({
   const receipt = path.join(profileDir, "DevToolsActivePort");
   for (;;) {
     if (child && (child.exitCode != null || child.signalCode != null)) {
-      throw new HarnessError(
+      throw stageError(
+        "endpoint",
         `Chrome exited before writing DevToolsActivePort (exit=${child.exitCode ?? "signal"}).`
       );
     }
@@ -85,7 +99,8 @@ export async function waitForDevToolsActivePort({
       // Chrome has not written a complete receipt or exposed its endpoint yet.
     }
     if ((clock?.now ? clock.now() : Date.now()) - started >= timeoutMs) {
-      throw new HarnessError(
+      throw stageError(
+        "endpoint",
         `EXTERNAL-INPUT BLOCK: Chrome did not publish DevToolsActivePort within ${timeoutMs} ms.`
       );
     }
@@ -98,7 +113,8 @@ export async function waitForCdp({ port, fetchAdapter, clock, child = null, time
   const started = clock?.now ? clock.now() : Date.now();
   for (;;) {
     if (child && (child.exitCode != null || child.signalCode != null)) {
-      throw new HarnessError(
+      throw stageError(
+        "cdp",
         `Chrome exited before exposing CDP (exit=${child.exitCode ?? "signal"}).`,
       );
     }
@@ -112,7 +128,8 @@ export async function waitForCdp({ port, fetchAdapter, clock, child = null, time
       // Chrome has not exposed CDP yet.
     }
     if ((clock?.now ? clock.now() : Date.now()) - started >= timeoutMs) {
-      throw new HarnessError(
+      throw stageError(
+        "cdp",
         `EXTERNAL-INPUT BLOCK: Chrome did not expose CDP on port ${port} within ${timeoutMs} ms.`,
       );
     }
@@ -236,9 +253,13 @@ export async function launchOwnedChrome({ plan, adapters, clock }) {
     const startupDiagnostic = processAdapter.inspectBrowserStartup?.(child, plan.cdpPort) ?? null;
     await processAdapter.terminateBrowserTree(child);
     if (startupDiagnostic && error instanceof HarnessError) {
-      throw new HarnessError(
+      const wrapped = new HarnessError(
         `${error.message} startupDiagnostic=${JSON.stringify(startupDiagnostic)}`
       );
+      // The STAGE marker of the original failure is preserved: a consumer
+      // maps the stage to its own stable code and never parses the message.
+      if (error.browserStage) wrapped.browserStage = error.browserStage;
+      throw wrapped;
     }
     throw error;
   }

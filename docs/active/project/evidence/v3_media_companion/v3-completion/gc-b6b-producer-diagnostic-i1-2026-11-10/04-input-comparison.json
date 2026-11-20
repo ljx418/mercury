@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-input-comparison/v1",
+  "phase": "snapshot03_after_complete_F1",
+  "observedAtUtc": "2026-11-10T01:06:39.126Z",
+  "checked": 2140,
+  "expectedEntryOverrides": [
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "previousSha256": "1fd72e8e940845c8ac7f5c61eeea7e1a6ebc602c171060b98b80d77af544d761",
+      "sha256": "055e3d7bdf4890e37c79b3115e2f85480042bfc6b1ba9ff163f7e5884aa5ad22"
+    }
+  ],
+  "expectedEntriesSha256": "474eaf3c66ba75f0438c239dd8ff7a1f02168206df4ca77a96b9666705b8d515",
+  "observedEntriesSha256": "474eaf3c66ba75f0438c239dd8ff7a1f02168206df4ca77a96b9666705b8d515",
+  "drift": [],
+  "newFilesInDeclaredRoots": [],
+  "fullSuitesRemainSnapshot02Baseline": true,
+  "symlinksFollowed": false
+}

@@ -11,7 +11,9 @@ const policy = {
   schemaVersion: MEDIA_CONSENT_POLICY_SCHEMA_VERSION,
   policyId: BILIBILI_SESSION_POLICY_DEFINITION.policyId,
   adapterId: BILIBILI_SESSION_POLICY_DEFINITION.adapterId,
-  policyRevision: 1,
+  // The CURRENT policy definition: the positive fixture is not a frozen
+  // revision-1 grant.
+  policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision,
   status: "granted" as const,
   scopeGrants: BILIBILI_SESSION_POLICY_DEFINITION.consentScopeIds.map((scopeId) => ({ scopeId, granted: true })),
   decidedAt: "2026-09-17T08:00:00Z",

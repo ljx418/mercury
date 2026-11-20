@@ -2467,3 +2467,21 @@ WP-A 不实现用户本地视频导入，不升格 `tabCapture`，不改变 Cook
 原始视频、WAV 和未选帧不得进入 Provider、知识库、日志、Trace 或公开证据。Runtime 必须使用无 token/name/path 的 SQLite import store；input bind、audio owner receipt 与 visual receipt 均 durable 后才可删除原视频。ASR 与视觉产品分别提交 terminal receipt，第二个到达后由单一 consumer barrier 清理 WAV、双沙箱和非证据帧；清理失败不得发布成功。取消、断连、页面切换、Runtime 重启或 30 分钟过期均须终止 worker、释放 active slot 并清理未发布字节；重启 GET 返回持久 `RUNTIME_RESTARTED` 或 `CLEANUP_INCOMPLETE`，要求重选且不伪造断点续传。
 
 WP-B 不创建 `file:*` SourceAuthority，不改变自动 route 顺序、Cookie/Provider 边界或 relay v11，不支持目录/批量/音频-only/URL 粘贴/云同步。固定实施前包位于 `evidence/v3_media_companion/v3-completion/wp-b-explicit-local-media-import-preimplementation-2026-10-19/`；B01-B30 全绿和单次 Codex checkpoint 前不得声明 WP-B 或 V3 PASS。
+
+### 18.14 GC-B6AE 章节展示代际增量（2026-11-04）
+
+本节的实施生效条件是 `design/v3-execution-control.json` 明确开放 GC-B6AE-P1-P5，
+并且 `python3 scripts/verify_gc_b6ae_contracts.py` 验证批准冻结包通过；候选文档不自动生效。
+合同包为 `contracts/gc-b6ae/`，这是显式版本化产品/验收变更，不能声明 contract none。
+
+门户媒体已发布的章节应有来自实际源、严格位于章节时间窗内的 PNG 和精确跳转目标。
+采用独立 display generation，原 V2.1 semantic bytes、catalog、引用、质量及 Provider 收据不变；
+截图仅供展示，不增加 claim 证据，不把 limited 升为 complete。无可用真实帧时诚实不可用。
+只有本任务实际消费过、尚未过期且有可靠时间映射的完整 Bilibili part cache 可借用；
+不新增 raw copy/硬链/下载/云调用，不延长 expiry/accessedAt，不豁免清理/LRU。
+首版新操作不支持 local import，既有 v1 功能及原视频早删保证不变，不倒退 WP-B 已验收能力。
+
+正常 UI 和验收 runner 走同一产品 API。刷新/GET 不触发生成，操作可取消，旧/无 provenance
+任务只读；新操作同语义代际与策略仅一次。清理失败不可发布成功，跨任务/代际响应必须拒绝。
+目标体验、资源上限、状态与 API 详见 D1 security/integration 和 implementation packet。
+该增量仍须离线真实合成组合、fresh 六源、独立语义评审及 B7；不替代人类体验验收。

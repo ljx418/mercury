@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "navia-recorder-reference-amendment-proposal/v1",
+  "status": "proposal_only_not_applied",
+  "candidateDataPreparationAllowed": false,
+  "authorizationIssuanceAllowed": false,
+  "liveAllowed": false,
+  "target": "docs/active/project/design/gc-b6b-fresh-six-recorder-inputs-2026-11-12.json",
+  "expectedBeforeSha256": "9b286091f78d3836a0f6219e6ad0e005210dea64061b391da24ed3ef28970b3c",
+  "preserveOldExactBytesBeforeApplication": true,
+  "onlyReplacements": [
+    {
+      "pointer": "/sourceReadinessI1",
+      "beforeDecisionSha256": "6129684e721453cfa44d59bf1488672b0f6b9e2c71400d887e3c264c34ea5e85",
+      "beforeSelectedInventorySha256": "992a85473b015b0e8b73c8a5ff12d433c0d7814ffcb5da85b0b66eb122c2bf77",
+      "value": {
+        "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/119-signal-finality-codex-checkpoint.md",
+        "sha256": "6d15dad9a1b3419c981f9ce20844d67c2c63e37829a1fc906f335b4edffce364",
+        "reviews": ["msg_c4308baef0fe", "msg_e8e84cca9814"],
+        "sourceFreeze": {
+          "snapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/115-signal-finality-static-return.json",
+          "sha256": "5990974771e4010b7f0a2c66ac67e4c899bc7f9aced6c2ecfd0648c4ead1a700",
+          "digest": "b03b5ceab5508cbcfb3829f9c5b1ce3dec6152c8f4dd2c7204959b6c86c4e66d",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_sourceFiles_in_document_order_no_trailing_newline",
+          "sourceFiles": 25
+        },
+        "selectedInventory": {
+          "path": "/home/administrator/navia-private/b6-signal-finality-qualification-20261113T155148Z/selected-source-inventory.json",
+          "sha256": "c584de2a6ffa6ae1aaca1b3160229bfe47e1b0cf7d834dd9b786d101762a2bca",
+          "digest": "d23facb226ca18c7235e9c0d6ff0e6b42543ee251dab5d9badbee60b4efe65d0",
+          "digestMethod": "sha256_utf8_JS_JSON.stringify_files_in_document_order_no_trailing_newline",
+          "selectedPaths": 2141,
+          "universalExtraFileOrDependencyProof": false
+        }
+      }
+    },
+    {
+      "pointer": "/ownerPins/scripts~1stage_b_b5_3~1lib~1execution_closure.mjs",
+      "before": "75fb85e18bd4b6739833e0566e0ad4409d799f5c6a9903ce8154e3f5fe3d356c",
+      "value": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572"
+    }
+  ],
+  "otherOwnerPinsUnchanged": 14,
+  "privateCodeChanged": false,
+  "scopeSchemaChanged": false,
+  "environmentRulesChanged": false,
+  "historicalQualificationRelabeled": false,
+  "independentActualInputReviewRequiredBeforeLive": true,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

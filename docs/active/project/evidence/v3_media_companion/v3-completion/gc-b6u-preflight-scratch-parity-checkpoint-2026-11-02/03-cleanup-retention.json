@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "navia-gc-b6u-cleanup-retention/v1",
+  "runId": "gc-b6b-20261102T085613Z",
+  "cleanup": {
+    "ownedRootsClosed": true,
+    "browserScratchCleanup": true,
+    "ownedProcessCount": 0,
+    "port17861Listening": false,
+    "stageAuthorizationMarkerPresent": false,
+    "stageFileCount": 0
+  },
+  "retainedPrivateEvidence": {
+    "policy": "diagnostic_only",
+    "containsCandidateOutput": false,
+    "containsReviewOutput": false,
+    "deleteByUtc": "2026-11-09T23:59:59Z",
+    "deletionReceiptRequired": true
+  },
+  "privacy": {
+    "cookieContentPublished": false,
+    "privatePathPublished": false,
+    "providerIdentityPublished": false,
+    "rawMediaPublished": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "navia-concentrated-review-dispatch/v1",
+  "packet": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/278-concentrated-p1-independent-i1.md",
+  "tracks": [
+    {
+      "track": "architecture",
+      "dispatchId": "ctx_cb237842d20c",
+      "taskId": "task_e07a1c278c77",
+      "runId": "run_1f5b4ac5eb05",
+      "state": "ready",
+      "agent": "codex",
+      "mode": "terminal",
+      "terminal": "term_3f503c58-d242-44bc-abd5-7e4cfc6bcd94",
+      "workspace": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+      "next": "Orca wakes you when workers report; end your turn when you're done."
+    },
+    {
+      "track": "test_and_evidence",
+      "dispatchId": "ctx_d93047f164b9",
+      "taskId": "task_8d34c2708632",
+      "runId": "run_1f5b4ac5eb05",
+      "state": "outcome_unknown",
+      "agent": "codex",
+      "mode": "terminal",
+      "terminal": "term_fd89256a-41d6-4886-a1d4-3fd8972c1625",
+      "workspace": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+      "next": "Task typed in but the worker hasn't been seen starting; don't resend or abandon it. End your turn; Orca wakes you when it reports. If nothing arrives, run \"orca-ide\" \"orchestration\" \"worker-show\" \"--dispatch\" \"ctx_d93047f164b9\"."
+    }
+  ],
+  "independentDecisionsReceived": false,
+  "productAcceptance": false,
+  "testStartUnknownNotDead": true,
+  "noResend": true
+}

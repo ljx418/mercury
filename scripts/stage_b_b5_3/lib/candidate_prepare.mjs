@@ -16,10 +16,12 @@ import { spawn } from "node:child_process";
 import {
   EXECUTION_CLOSURE_FAILURE,
   buildExecutionClosureManifest,
+  contractInputIdentities,
   executionClosureManifestDefects,
   materializeExecutionSnapshot,
   verifyExecutionSnapshot,
 } from "./execution_closure.mjs";
+import { probeSnapshotContract } from "./contract_probe.mjs";
 import {
   CANDIDATE_DEPENDENCY_FILE_ENV,
   candidateDependencyDefects,
@@ -28,6 +30,19 @@ import {
   resolveCandidateDependencies,
   writeCandidateDependencyFile,
 } from "./candidate_dependencies.mjs";
+import {
+  BROWSER_SCRATCH_CHILD_ENV,
+  BROWSER_SCRATCH_ENV,
+  BROWSER_SCRATCH_IDENTITY_ENV,
+  createBrowserScratchBatch,
+} from "./browser_scratch.mjs";
+import {
+  BROWSER_AUTHORITY_ENV,
+  browserTransportAuthorityDefects,
+  publicBrowserTransportAuthority,
+  resolveBrowserTransportAuthority,
+  serializeBrowserTransportAuthority,
+} from "./browser_launch.mjs";
 
 /** The candidate-preparation schema version. */
 export const CANDIDATE_PREPARE_SCHEMA = "v3-5.10-b6-candidate-prepare/v1";
@@ -48,10 +63,18 @@ export const CANDIDATE_ENV = Object.freeze({
   SNAPSHOT_ROOT: "NAVIA_B6_SNAPSHOT_ROOT",
   TOOL_ROOT: "NAVIA_B6_TOOL_ROOT",
   REPO_ROOT: "NAVIA_B6_REPO_ROOT",
+  // GC-B6O: the PRIVATE root of the candidate. The snapshot lives inside it
+  // and it is the trusted boundary of the snapshot-native contract probe.
+  PRIVATE_ROOT: "NAVIA_B6_PRIVATE_ROOT",
   CLOSURE_MANIFEST: "NAVIA_B6_EXECUTION_CLOSURE",
   REQUIRE_SNAPSHOT: "NAVIA_B6_REQUIRE_SNAPSHOT",
   STAGE_ROOT: "NAVIA_B5_STAGE_ROOT",
   DEPENDENCIES: CANDIDATE_DEPENDENCY_FILE_ENV,
+  // The EXACT run and registry authority of the candidate. Every child
+  // compares them with the browser scratch markers before it writes any
+  // private state.
+  RUN_ID: "NAVIA_B6_RUN_ID",
+  REGISTRY_SHA256: "NAVIA_B6_REGISTRY_SHA256",
 });
 
 /**
@@ -154,6 +177,11 @@ export function prepareCandidate({
   snapshotName = null,
   providerMetadataProbe = null,
   environment = process.env,
+  sources = [],
+  registrySha256 = null,
+  applyAcl = null,
+  inspectAcl = null,
+  probeOptions = null,
 } = {}) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const tools = path.resolve(toolRoot ?? root);
@@ -169,6 +197,25 @@ export function prepareCandidate({
     };
   }
   fs.mkdirSync(path.resolve(privateRoot), { recursive: true, mode: 0o700 });
+
+  // The ONE browser transport authority of the candidate. It is resolved
+  // before scratch creation and carried unchanged into every sealed child.
+  const browserAuthorityVerdict = resolveBrowserTransportAuthority({
+    environment,
+    platform: process.platform,
+  });
+  if (!browserAuthorityVerdict.ok) {
+    return {
+      ok: false,
+      codes: browserAuthorityVerdict.codes,
+      detail: "the browser transport authority is invalid",
+      manifest: null,
+      manifestPath: null,
+      snapshotRoot: null,
+      browserAuthority: null,
+    };
+  }
+  const browserAuthority = browserAuthorityVerdict.authority;
 
   const manifest = buildExecutionClosureManifest({ repoRoot: root, runId });
   const manifestVerdict = executionClosureManifestDefects(manifest);
@@ -225,6 +272,37 @@ export function prepareCandidate({
       snapshotRoot,
     };
   }
+
+  // GC-B6O: the SNAPSHOT-NATIVE CONTRACT PROBE. It runs AFTER the
+  // materialization and the byte verification and BEFORE the dependency
+  // resolution, the browser scratch, the preflight, the authorization
+  // marker, the Cookie, the Chrome, the Runtime, the download and the
+  // Provider. A snapshot that cannot load the frozen contract from its own
+  // execution root is refused here, with a stable closure code.
+  const probe = probeSnapshotContract({
+    snapshotRoot,
+    manifest,
+    // GC-B6O: the BOUNDED authority. The probe may only run against this
+    // prepared snapshot inside this private root, and the private root is
+    // never inside the repository.
+    repositoryRoot: root,
+    privateRoot: path.resolve(privateRoot),
+    ...(probeOptions ?? {}),
+  });
+  if (!probe.ok) {
+    return {
+      ok: false,
+      codes: [probe.code],
+      detail: "the sealed snapshot cannot load its frozen runtime contract",
+      drifted: verified.drifted,
+      missing: verified.missing,
+      extra: verified.extra,
+      manifest,
+      manifestPath: null,
+      snapshotRoot,
+      contractProbe: probe,
+    };
+  }
   const manifestPath = path.join(path.resolve(privateRoot), "execution-closure.manifest.json");
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, { mode: 0o600 });
 
@@ -256,6 +334,34 @@ export function prepareCandidate({
   const dependencyFile = path.join(path.resolve(privateRoot), "candidate-dependencies.json");
   writeCandidateDependencyFile(dependencyFile, dependencies);
 
+  // The OFFICIAL browser scratch BATCH. It is created ONCE, here, and it
+  // owns the private browser state of the whole candidate: EXACTLY six
+  // predeclared source children and ONE preflight child. It is separate from
+  // the private, evidence and stage roots.
+  const scratch = resolveCandidateBrowserScratch({
+    browserAuthority,
+    runId,
+    registrySha256,
+    sources,
+    privateRoot: path.resolve(privateRoot),
+    repositoryRoot: root,
+    applyAcl,
+    inspectAcl,
+  });
+  if (!scratch.ok) {
+    return {
+      ok: false,
+      codes: scratch.codes,
+      detail: scratch.reason,
+      manifest,
+      manifestPath: null,
+      snapshotRoot: null,
+      dependencies,
+      dependencyFile,
+      batch: null,
+    };
+  }
+
   return {
     ok: true,
     codes: [],
@@ -265,8 +371,72 @@ export function prepareCandidate({
     snapshotRoot,
     fileCount: materialized.fileCount,
     toolIdentities: manifest.toolIdentities,
+    // GC-B6O: the SAFE identities of the runtime-loaded contracts and the
+    // facts of the snapshot-native probe. They carry a key, a digest and a
+    // byte count: never a path.
+    contractInputs: contractInputIdentities(manifest),
+    contractProbe: probe,
     dependencies,
     dependencyFile,
+    browserAuthority,
+    batch: scratch.batch,
+  };
+}
+
+/**
+ * Resolve the OFFICIAL browser scratch BATCH of a candidate.
+ *
+ * Only the Windows transport needs one: the Linux transport keeps its own
+ * WSL-native scratch. The base is EXPLICIT and dedicated: the configured
+ * base, or the repository-ignored `.navia/owned-browser-scratch`. There is
+ * no drive-root fallback.
+ */
+export function resolveCandidateBrowserScratch({
+  browserAuthority = null,
+  environment = process.env,
+  platform = process.platform,
+  runId = null,
+  registrySha256 = null,
+  sources = [],
+  privateRoot = null,
+  repositoryRoot = null,
+  evidenceRoots = [],
+  applyAcl = null,
+  inspectAcl = null,
+} = {}) {
+  const authorityVerdict = browserTransportAuthorityDefects(browserAuthority);
+  if (!authorityVerdict.ok) {
+    return {
+      ok: false,
+      codes: authorityVerdict.codes,
+      reason: "the prepared browser authority is invalid",
+      batch: null,
+    };
+  }
+  if (browserAuthority.scratchRequired !== true) {
+    return {
+      ok: true,
+      codes: [],
+      reason: "the linux transport does not need a windows browser scratch",
+      batch: null,
+    };
+  }
+  const created = createBrowserScratchBatch({
+    runId,
+    registrySha256,
+    sources,
+    environment,
+    platform,
+    repositoryRoot,
+    evidenceRoots: [privateRoot, ...evidenceRoots].filter(Boolean),
+    applyAcl,
+    inspectAcl,
+  });
+  return {
+    ok: created.ok,
+    codes: created.codes,
+    reason: created.reason,
+    batch: created.batch,
   };
 }
 
@@ -283,17 +453,29 @@ export function candidateEnvironment({
   toolRoot,
   snapshotRoot,
   manifestPath,
+  privateRoot = null,
   stageRoot = null,
   dependencies = null,
   dependencyFile = null,
+  browserAuthority = null,
+  batch = null,
+  runId = null,
+  registrySha256 = null,
 } = {}) {
   const next = { ...environment };
   next[CANDIDATE_ENV.SNAPSHOT_ROOT] = path.resolve(snapshotRoot);
   next[CANDIDATE_ENV.TOOL_ROOT] = path.resolve(toolRoot);
   next[CANDIDATE_ENV.REPO_ROOT] = path.resolve(repoRoot);
+  // GC-B6O: the child carries the trusted private root, so the
+  // snapshot-native probe can prove its boundary before it runs.
+  if (privateRoot) next[CANDIDATE_ENV.PRIVATE_ROOT] = path.resolve(privateRoot);
   next[CANDIDATE_ENV.CLOSURE_MANIFEST] = path.resolve(manifestPath);
   next[CANDIDATE_ENV.REQUIRE_SNAPSHOT] = "1";
   if (stageRoot) next[CANDIDATE_ENV.STAGE_ROOT] = path.resolve(stageRoot);
+  // The EXACT run and registry authority of the candidate: every child
+  // compares it with the browser scratch markers.
+  if (runId) next[CANDIDATE_ENV.RUN_ID] = String(runId);
+  if (registrySha256) next[CANDIDATE_ENV.REGISTRY_SHA256] = String(registrySha256);
   // The EXPLICIT dependency values of the snapshot child. Without them the
   // child resolves the product inputs below its OWN root, which is the
   // snapshot, and the product state is absent there.
@@ -303,6 +485,24 @@ export function candidateEnvironment({
     }
   }
   if (dependencyFile) next[CANDIDATE_ENV.DEPENDENCIES] = path.resolve(dependencyFile);
+  const serializedBrowserAuthority = serializeBrowserTransportAuthority(browserAuthority);
+  if (serializedBrowserAuthority) {
+    next[BROWSER_AUTHORITY_ENV] = serializedBrowserAuthority;
+  } else {
+    delete next[BROWSER_AUTHORITY_ENV];
+  }
+  // The OFFICIAL browser scratch BATCH binding: the batch root and its
+  // digest. The CHILD is NOT bound here: the preflight and every source
+  // runner receive ONLY their own child id.
+  if (batch && batch.root) {
+    next[BROWSER_SCRATCH_ENV] = path.resolve(batch.root);
+    next[BROWSER_SCRATCH_IDENTITY_ENV] = batch.pathDigest;
+    delete next[BROWSER_SCRATCH_CHILD_ENV];
+  } else {
+    delete next[BROWSER_SCRATCH_ENV];
+    delete next[BROWSER_SCRATCH_IDENTITY_ENV];
+    delete next[BROWSER_SCRATCH_CHILD_ENV];
+  }
   return next;
 }
 
@@ -318,12 +518,13 @@ export function launchSequencerFromSnapshot({
   args = [],
   stdio = "inherit",
   onExit = null,
+  nodeExecutable = null,
 } = {}) {
   const script = path.join(path.resolve(snapshotRoot), "scripts/stage_b_b5_3/sequencer.mjs");
   if (!fs.existsSync(script)) {
     return { ok: false, code: CANDIDATE_PREPARE_FAILURE.LAUNCH_FAILED, child: null };
   }
-  const child = spawn(process.execPath, [script, ...args], {
+  const child = spawn(nodeExecutable ?? process.execPath, [script, ...args], {
     cwd: path.resolve(snapshotRoot),
     env: environment,
     stdio,
@@ -360,6 +561,9 @@ export function buildCandidateLock({
   registryPath = null,
   lockedAtUtc = null,
   dependencies = null,
+  contractProbe = null,
+  browserAuthority = null,
+  displayMode = null,
 } = {}) {
   const harness = (manifest?.files ?? [])
     .filter((entry) => entry.relative.startsWith("scripts/stage_b_b5_3/")
@@ -367,11 +571,15 @@ export function buildCandidateLock({
     .map((entry) => ({ file: entry.relative, sha256: entry.sha256 }))
     .sort((left, right) => left.file.localeCompare(right.file));
   return {
-    schemaVersion: "v3-5.10-b6-candidate-lock/v2",
+    schemaVersion: "v3-5.10-b6-candidate-lock/v3",
     batch: "GC-B6 CANDIDATE LOCK",
     lockedBeforeAnyExternalAction: true,
     lockedAtUtc: lockedAtUtc ?? new Date().toISOString(),
     runId: runId ?? null,
+    // GC-B6AE-C (H01): the acceptance family is SEALED here.  The mode is
+    // dispatched to every runner in the ARGUMENT VECTOR; an ambient
+    // environment switch can never select the family.
+    displayMode: displayMode ?? null,
     registry: {
       activeRegistryPath: registryPath,
       activeRegistrySha256: registrySha256 ?? null,
@@ -388,6 +596,18 @@ export function buildCandidateLock({
       schemaVersion: manifest?.schemaVersion ?? null,
       fileCount: Number(manifest?.fileCount ?? 0),
       toolIdentities: manifest?.toolIdentities ?? null,
+      // GC-B6O: the SAFE identity of every runtime-loaded contract and the
+      // booleans of the snapshot-native probe. They carry a key, a digest
+      // and a byte count: never a path, never a byte, never an exception.
+      contractInputs: contractInputIdentities(manifest),
+      contractProbe: contractProbe?.facts
+        ? {
+          ok: true,
+          underSnapshot: contractProbe.facts.underSnapshot === true,
+          keywordSupport: contractProbe.facts.keywordSupport === true,
+          exitCode: Number(contractProbe.facts.exitCode ?? 0),
+        }
+        : null,
     },
     // The SAFE identities of the product dependencies. They carry no path, no
     // database name, no credential and no Provider identity.
@@ -397,6 +617,7 @@ export function buildCandidateLock({
         identities: publicDependencyIdentities(dependencies.dependencies),
       }
       : null,
+    browserAuthority: publicBrowserTransportAuthority(browserAuthority),
   };
 }
 

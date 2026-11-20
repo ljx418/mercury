@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "navia-r2-actual-input-review-progress/v1",
+  "status": "two_actual_read_only_reviews_dispatched_not_yet_accepted",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/R1 complete/R2 pending",
+  "runId": "run_1f5b4ac5eb05",
+  "inputPacket": "132-r2-actual-input-review-packet.md",
+  "inputPacketSha256": "5d6c43c15daf9f560c5b69f7e8ec6d3389db97e127d85757e80686baa901b47d",
+  "dataReceipt": "131-r1-actual-data-receipt.json",
+  "dataReceiptSha256": "0505e5cb285e97f4bdffdaf68f040b432ee9f3942dcd63e87618823f34e8c6c3",
+  "reviews": [
+    {"role": "architecture", "followUpOf": "ctx_bb0b99007d88", "dispatchId": "ctx_7a11b6504f15", "taskId": "task_9641bfcd33c7", "terminal": "term_cd1916f11319a9665927c71928f0ad47", "delivery": "reopened", "decision": null},
+    {"role": "test_evidence", "followUpOf": "ctx_dd79994c5b31", "dispatchId": "ctx_9accb6645b13", "taskId": "task_f96bcf1957d1", "terminal": "term_ce652c00db93f89e7baa7cf80d339af5", "delivery": "reopened", "decision": null}
+  ],
+  "planningResultsAfterR1": {
+    "executionControl": 0,
+    "stagePacket": 0,
+    "deliveryPlanInitial": 1,
+    "deliveryPlanCorrected": 0,
+    "executionControlAfterCorrection": 0,
+    "scope": "planning checks only, no product test or qualification rerun"
+  },
+  "metadataDispatchOrderDisclosure": {
+    "event": "An unnecessary gate-id rename made delivery-plan report current gate disagrees. The serial controller command logged the nonzero return but did not abort, so two RO review sends were delivered before the correction.",
+    "repair": "Restored original stable gate id GC-B6B-NEXT-CANDIDATE-READINESS-DESIGN; delivery-plan and execution-control then actual0. No delivery-plan bytes/source/contract/private DATA changed.",
+    "reviewersNotified": ["msg_1c04bf7808b9", "msg_6d918965341b"],
+    "retroactiveAllGreenBeforeSendClaimed": false,
+    "liveOrProductActionDuringMismatch": false,
+    "dataWritesWereAlreadyClosed": true
+  },
+  "permissions": {
+    "sourceOrPrivateCodeWrite": false,
+    "dataWrite": false,
+    "targetImportsOrTests": false,
+    "authorizationIssuanceOrConsumption": false,
+    "cookieReadStatOrHash": false,
+    "providerDatabaseContentsOrKey": false,
+    "preparePreflightOrOperatorExecution": false,
+    "browserRuntimeProviderNetworkLive": false,
+    "semanticReviewB7OrC": false
+  },
+  "newClaudeCode429Rule": "Immediate STOP/no retry/reroute/PRODUCT takeover",
+  "historicalAuthorizationAndDispatchObjectsUnchanged": true,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "notB6StageBOrV3Pass": true
+}

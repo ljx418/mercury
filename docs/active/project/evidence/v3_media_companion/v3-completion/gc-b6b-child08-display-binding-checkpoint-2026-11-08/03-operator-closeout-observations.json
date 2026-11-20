@@ -1,0 +1,17 @@
+{
+  "candidateInvocations": 1,
+  "candidateRetries": 0,
+  "additionalProviderRequestsDuringCloseout": 0,
+  "firstCloseoutHelperExit": 1,
+  "reason": "fractional_UTC_deadline_rejected_by_existing_retention_validator",
+  "snapshotRemovedBeforeHelperRefusal": true,
+  "canonicalDeadlineCorrectionOnly": true,
+  "secondCloseoutHelperExit": 0,
+  "originalNoGoPublisherExit": 0,
+  "originalNoGoPackageRetentionRecords": 0,
+  "originalNoGoPackageUnchanged": true,
+  "finalRetentionInThisSupplement": true,
+  "initialPublisherContinuedAfterLocalHelperFailure": true,
+  "safeguard": "Future closeout orchestration must test each helper result before publication; no source or candidate rerun was used here",
+  "immutableNoGoManifestSha256": "d7cdfc040b67d2883b78384b69acb21e3e67d4b6466762edeefa57ed8bb5ebe0"
+}

@@ -62,16 +62,34 @@ AUDIO_INPUT_ROUTES: tuple[str, ...] = ("credentialed_media_asr", "explicit_local
 
 
 class MediaAcquisitionCoordinator:
-    def __init__(self, sandbox: TaskArtifactSandbox, *, adapter_policies: dict[str, tuple[str, int]] | None = None, authority_store: Any = None) -> None:
+    def __init__(
+        self,
+        sandbox: TaskArtifactSandbox,
+        *,
+        adapter_policies: dict[str, tuple[str, int]] | None = None,
+        access_owner: Any | None = None,
+        authority_store: Any = None,
+        dependency_generation_resolver: Any = None,
+    ) -> None:
         self.sandbox = sandbox
         self._authority_store = authority_store
+        # GC-B6AE-C (R01): the owner of the CURRENT verified dependency
+        # generation.  It is a resolver, never a global map: a generation
+        # that cannot be verified is a refusal.
+        self._dependency_generation_resolver = dependency_generation_resolver
         self._adapter_policies = dict(adapter_policies or {"bilibili": ("bilibili-media-consent/v1", 1)})
+        # P2: the credential access owner of this acquisition.
+        self._access_owner = access_owner
         self._tasks: dict[str, dict[str, Any]] = {}
         self._requests: dict[str, MediaAcquisitionRequest] = {}
         # WP-B: local-import bindings are keyed by the SAME task; this is not a
         # second task registry and never creates a second source authority.
         self._local_imports: dict[str, dict[str, Any]] = {}
         self._cancel_hooks: dict[str, list[Callable[[], None]]] = {}
+        # The SIGNAL-ONLY stop callbacks of a task.  They only latch a stop:
+        # they never clean an input and they are not another stop-state
+        # owner.
+        self._stop_signals: dict[str, list[Callable[[], None]]] = {}
         self._inputs: dict[str, dict[str, Any]] = {}
         self._public_segments: dict[str, tuple[dict[str, Any], ...]] = {}
         self._route_failures: dict[str, list[dict[str, str]]] = {}
@@ -434,6 +452,10 @@ class MediaAcquisitionCoordinator:
             "mediaId": request.media_id,
             "playbackUnitId": request.playback_unit_id,
             "partId": request.part_id,
+            # GC-B6AE-C (R01): the acquisition record id is minted ONCE by
+            # the acquisition owner and never changes.  The consumption
+            # receipt and the ASR reference bind the SAME id.
+            "acquisitionRecordId": f"mar_{secrets.token_hex(16)}",
             "state": "created",
             "consentPolicyId": request.consent_policy_id,
             "consentPolicyRevision": request.consent_policy_revision,
@@ -595,9 +617,19 @@ class MediaAcquisitionCoordinator:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "No registered media acquirer exists.")
             task["state"] = "acquiring"
         try:
-            credentials = lease_store.resolve_for_task(task_id, request.adapter_id)
+            # P2: the credential authority is SELECTED once and the
+            # material is resolved only for the call that needs it.  The
+            # coordinator never keeps a naked credential list across the
+            # local processing.
+            access = self._select_access(task_id, request.adapter_id)
             try:
-                identity = acquirer.resolve_identity(request.media_id, request.playback_unit_id, request.part_id, credentials)
+                credentials = self._resolve_credentials(access)
+                try:
+                    identity = acquirer.resolve_identity(
+                        request.media_id, request.playback_unit_id, request.part_id, credentials
+                    )
+                finally:
+                    credentials.clear()
             except MediaAcquisitionError as exc:
                 if not preserve_expected_failures or exc.code not in ROUTE_FAILURE_CODES:
                     raise
@@ -610,7 +642,7 @@ class MediaAcquisitionCoordinator:
                 }
             subtitle_failures: list[str] = []
             try:
-                discovery = acquirer.probe_subtitles_with_receipt(identity, credentials)
+                discovery = acquirer.probe_subtitles_with_receipt(identity, self._resolve_credentials(access))
                 candidates = discovery.candidates
                 discovery_receipt = {
                     "authority": "acquisition_task",
@@ -626,7 +658,7 @@ class MediaAcquisitionCoordinator:
                 subtitle_failures.append(exc.code)
             for candidate in candidates:
                 try:
-                    subtitle = acquirer.acquire_subtitle(identity, candidate, credentials)
+                    subtitle = acquirer.acquire_subtitle(identity, candidate, self._resolve_credentials(access))
                     payload = json.dumps({
                         "language": subtitle.language,
                         "bodySha256": subtitle.body_sha256,
@@ -660,7 +692,7 @@ class MediaAcquisitionCoordinator:
             else:
                 first_failure = subtitle_failures[0] if subtitle_failures else "V3_MEDIA_SUBTITLE_UNAVAILABLE"
                 try:
-                    media = acquirer.acquire_audio(task_id, identity, credentials)
+                    media = acquirer.acquire_audio(task_id, identity, access)
                 except MediaAcquisitionError as exc:
                     if not preserve_expected_failures or exc.code not in ROUTE_FAILURE_CODES:
                         raise
@@ -741,6 +773,57 @@ class MediaAcquisitionCoordinator:
             self.get(task_id)
             return tuple(dict(item) for item in self._public_segments.get(task_id, ()))
 
+    def acquisition_context(self, task_id: str) -> dict[str, Any] | None:
+        """Return the bound acquisition facts of a task.
+
+        The facts are the ONCE minted acquisition record id, the consent
+        revision of the task and the CURRENT verified dependency generation.
+        A generation that cannot be verified is a refusal, never a
+        placeholder.
+        """
+
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if task is None:
+                return None
+            record_id = self._stable_acquisition_record_id(task)
+            consent_revision = int(task.get("consentPolicyRevision") or 0)
+        if not record_id:
+            return None
+        generation = self._current_dependency_generation(task_id)
+        if not generation:
+            return None
+        return {
+            "acquisitionRecordId": record_id,
+            "consentRevision": consent_revision,
+            "dependencyGeneration": generation,
+        }
+
+    def _current_dependency_generation(self, task_id: str) -> str | None:
+        """Return the CURRENT verified dependency generation of a task."""
+
+        if self._dependency_generation_resolver is None:
+            return None
+        try:
+            generation = self._dependency_generation_resolver(task_id)
+        except Exception:  # noqa: BLE001 - an unverifiable generation is a refusal
+            return None
+        return generation if isinstance(generation, str) and generation else None
+
+    @staticmethod
+    def _stable_acquisition_record_id(task: dict[str, Any]) -> str:
+        """Return the ONCE minted acquisition record id of a task.
+
+        The id belongs to the acquisition, not to a reader of it: the
+        consumption receipt and the ASR reference bind the SAME id.
+        """
+
+        record_id = str(task.get("acquisitionRecordId") or "")
+        if not record_id:
+            record_id = f"mar_{secrets.token_hex(16)}"
+            task["acquisitionRecordId"] = record_id
+        return record_id
+
     def audio_reference(self, task_id: str) -> AcquisitionAudioRef:
         """Rebuild a private, task-bound ASR input from a successful audio route."""
         with self._lock:
@@ -756,7 +839,7 @@ class MediaAcquisitionCoordinator:
             return AcquisitionAudioRef(
                 task_id=task_id,
                 source_identity=task["sourceIdentity"],
-                acquisition_record_id=f"mar_{secrets.token_hex(16)}",
+                acquisition_record_id=self._stable_acquisition_record_id(task),
                 artifact=ArtifactRef(
                     task_id=task_id,
                     artifact_id=str(artifact["artifactId"]),
@@ -779,8 +862,43 @@ class MediaAcquisitionCoordinator:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Task cannot accept cancellation work.", status=409)
             self._cancel_hooks[task_id].append(callback)
 
+    def register_stop_signal(self, task_id: str, callback: Callable[[], None]) -> None:
+        """Register a SIGNAL-ONLY stop callback of ONE task.
+
+        A signal callback only LATCHES a stop: it never deletes an input,
+        never removes an artifact and never runs a cleanup.  It is callback
+        WIRING and not another stop-state owner: the task stop latch and its
+        publication gate stay with their single owner.
+        """
+
+        if not callable(callback):
+            raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Stop signal must be callable.")
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if task is None:
+                raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Media acquisition task was not found.", status=404)
+            self._stop_signals.setdefault(task_id, []).append(callback)
+
+    def _emit_stop_signals(self, task_id: str, signals: tuple[Callable[[], None], ...]) -> None:
+        """Emit the signal-only stop callbacks of ONE task.
+
+        The emission happens OUTSIDE the coordinator lock and BEFORE any
+        cleanup hook runs.  A failing callback is OBSERVABLE and never a
+        success.
+        """
+
+        for callback in signals:
+            try:
+                callback()
+            except Exception as exc:
+                raise MediaAcquisitionError(
+                    "V3_MEDIA_CLEANUP_INCOMPLETE", "The task stop signal failed.", status=500
+                ) from exc
+
     def cancel(self, task_id: str) -> dict[str, Any]:
         wait_for_cleanup: Event | None = None
+        stop_signals: tuple[Callable[[], None], ...] = ()
+        executing = False
         with self._lock:
             task = self._tasks.get(task_id)
             if task is None:
@@ -789,17 +907,26 @@ class MediaAcquisitionCoordinator:
                 return dict(task)
             if task["state"] in TERMINAL_STATES:
                 return dict(task)
+            # The signal-only stop callbacks are collected here and emitted
+            # OUTSIDE the coordinator lock.
+            stop_signals = tuple(self._stop_signals.get(task_id, ()))
             if task_id in self._executing:
-                raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Acquisition must finish before task cleanup can begin.", status=409)
-            cleanup_event = self._cleanup_events[task_id]
-            if task["state"] == "cleaning":
-                wait_for_cleanup = cleanup_event
-                hooks = ()
+                executing = True
             else:
-                cleanup_event.clear()
-                task["state"] = "cleaning"
-                hooks = tuple(self._cancel_hooks.get(task_id, ()))
-                self._cancel_hooks[task_id] = []
+                cleanup_event = self._cleanup_events[task_id]
+                if task["state"] == "cleaning":
+                    wait_for_cleanup = cleanup_event
+                    hooks = ()
+                else:
+                    cleanup_event.clear()
+                    task["state"] = "cleaning"
+                    hooks = tuple(self._cancel_hooks.get(task_id, ()))
+                    self._cancel_hooks[task_id] = []
+        # The stop is emitted BEFORE any cleanup hook: a running acquisition
+        # is signalled first and its own worker owns its cleanup.
+        self._emit_stop_signals(task_id, stop_signals)
+        if executing:
+            raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Acquisition must finish before task cleanup can begin.", status=409)
         if wait_for_cleanup is not None:
             if not wait_for_cleanup.wait(timeout=30):
                 raise MediaAcquisitionError("V3_MEDIA_CLEANUP_INCOMPLETE", "Task cleanup did not reach a terminal state.", status=500)
@@ -843,7 +970,11 @@ class MediaAcquisitionCoordinator:
             else:
                 cleanup_event.clear()
                 task["state"] = "cleaning"
-                hooks = tuple(self._cancel_hooks.get(task_id, ()))
+                # R6: the NORMAL completion is NOT a cancellation.  The
+                # cancellation hooks belong to `cancel()` only: a successful
+                # cleanup must never latch a stop on the local work of a
+                # task that is finishing normally.
+                hooks = ()
                 self._cancel_hooks[task_id] = []
         if wait_for_cleanup is not None:
             if not wait_for_cleanup.wait(timeout=30):
@@ -876,6 +1007,26 @@ class MediaAcquisitionCoordinator:
         with self._lock:
             return sum(task["state"] not in TERMINAL_STATES for task in self._tasks.values())
 
+    def _select_access(self, task_id: str, adapter_id: str) -> Any:
+        """Select EXACTLY ONE credential authority for THIS acquisition."""
+
+        owner = self._access_owner
+        if owner is None:
+            raise MediaAcquisitionError(
+                "V3_MEDIA_LEASE_REQUIRED", "No credential access owner is composed.", status=403
+            )
+        return owner.select_for_task(task_id=task_id, adapter_id=adapter_id)
+
+    def _resolve_credentials(self, access: Any) -> list[dict[str, Any]]:
+        """Resolve the credential material of the SELECTED authority."""
+
+        owner = self._access_owner
+        if owner is None:
+            raise MediaAcquisitionError(
+                "V3_MEDIA_LEASE_REQUIRED", "No credential access owner is composed.", status=403
+            )
+        return owner.resolve(access)
+
     def _validate_request(self, request: MediaAcquisitionRequest) -> None:
         identity = SOURCE_IDENTITY_RE.fullmatch(request.source_identity)
         policy = POLICY_RE.fullmatch(request.consent_policy_id)
@@ -889,7 +1040,12 @@ class MediaAcquisitionCoordinator:
             or identity.groups()[1:] != (request.media_id, request.playback_unit_id, request.part_id)
             or any(not isinstance(value, str) or not value or len(value) > 128 for value in (request.media_id, request.playback_unit_id, request.part_id))
             or policy is None
-            or int(policy.group(1)) != request.consent_policy_revision
+            # The REGISTERED frozen policy is the authority of the consent
+            # REVISION.  The policy ID keeps its stable name and its version
+            # suffix is a legacy name, not the revision: the approved P1/P2
+            # profile is `bilibili-media-consent/v1` at revision 2.  A
+            # revision-1 grant therefore never matches the registered
+            # revision-2 policy and is refused here.
             or registered_policy != (request.consent_policy_id, request.consent_policy_revision)
         ):
             raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Media acquisition request is outside the frozen contract.")

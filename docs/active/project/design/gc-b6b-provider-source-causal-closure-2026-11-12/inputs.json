@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "navia-v3-provider-source-causal-closure-inputs/v1",
+  "capturedAtUtc": "2026-11-11T20:59:35.931Z",
+  "status": "DESIGN_ONLY_NO_WRITE_OR_TEST_ACTIVATION",
+  "repositoryRoot": "/mnt/c/workSpace/navia",
+  "coordinate": "V3/V3-5.10/StageB/B6",
+  "writer": "verified_original_ClaudeCode_CLI_only_after_freeze_activation_and_actual_availability",
+  "writerCurrentlyUnavailable": {
+    "originalCli": "same_verified_original_CLI",
+    "terminal": "term_e45db48d-5c0e-4880-bae8-21aaf2db5fd0",
+    "incarnation": "b0afa19c-60c6-4358-89a1-c491076eb596",
+    "pid": 25105,
+    "startTicks": "292853",
+    "latestRequest": "d170e789-017d-4291-bf5d-a8d6884bf37a",
+    "status": "idle_after_terminal_backend_429_2056_no_task_read_observed",
+    "newDispatchAllowed": false,
+    "requiresMaterialBackendQuotaRestoration": true,
+    "productCredentialRerouteForbidden": true
+  },
+  "acceptedSourceReadiness": "docs/active/project/design/gc-b6b-source-readiness-i1-decision-2026-11-12.md",
+  "actualConsumedRun": "gc-b6b-20261111T194403Z",
+  "actualCheckpoint": "docs/active/project/design/gc-b6b-fresh-six-provider-source-checkpoint-2026-11-12.md",
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "role": "actual_HTTP_boundary_facts",
+      "required": true,
+      "beforeSha256": "d5f22b8004c2924328e0545842f7f273d6faf99094f0a7f26c509c00bc76cfe9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "role": "private_chapter_v2_owner",
+      "required": true,
+      "beforeSha256": "f8c4879ecca581532fd7b097942cf0df27594562ab10454be63bf917c43a4d89"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "role": "terminal_fact_collection",
+      "required": true,
+      "beforeSha256": "9c8d7c70f3eadbb7da75d2aa67237101457e8d7ee1e8fb6b10dfc4f8ad5aca0d"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "role": "private_producer_v4_owner",
+      "required": true,
+      "beforeSha256": "40a35eae94e984277e41d985c5191ee403c71fe3707f444edabd5a9f16d83eb9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "role": "actual_descriptor_observation_boundaries",
+      "required": true,
+      "beforeSha256": "3f8d8b6885c18626d1b3b78cd5cc574c136708cb04ba09cb0faac9a032e928ee"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "role": "strict_private_reader_sanitizer",
+      "required": true,
+      "beforeSha256": "20be75d62ac162ada66b48d4fc838fa9652ecc6f31446b93c8ac2efc65ee7f5b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "role": "conditional_proved_physical_owner_fix",
+      "required": false,
+      "beforeSha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "role": "conditional_proved_physical_owner_fix",
+      "required": false,
+      "beforeSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "role": "production_env_cwd_boundary_composition",
+      "required": true,
+      "beforeSha256": "03d251b53741710a244f4dc77baa6bbfe84146a55896944e9b98528e6efd0c4f"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "role": "actual_producer_v4_composition_oracles",
+      "required": true,
+      "beforeSha256": "629a3a695adb32b555f4792f3ef638711a3d7f78bd07674beb100f29e639b653"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "role": "actual_provider_boundary_private_v2_oracles",
+      "required": true,
+      "beforeSha256": "092ae06f2095b73332b4c35bc00fb082bb747fbfb6b89c84c0ea8db5f17a34d7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "role": "actual_runner_private_version_oracles",
+      "required": true,
+      "beforeSha256": "84b9702b0f25ce0cce72249d01daf4d6fb44d16bc359a82f32d5d4e46a3531b2"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "dc6c2a1171facc131fae83698da6911767ccc24e7ea861b1d24a8e58de5a61c9"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "e1c73abda9ec3f216796f2457c2541c66e99e2544e9e10cecdc465244b6d2df4"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "06482e22fb73d399b762b9b862f1a7ba9b3bbd1a82a8d91f89eac308ff249823"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "57774262923056b51c1ea6a270769dda9dcf44a945766c215753ac49449bdb8e"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "role": "conditional_exact_private_profile_migration_only",
+      "required": false,
+      "beforeSha256": "350980d962f67a2ba02dd18416c94c83c075c88867f1859841dadecc2b5ad368"
+    }
+  ],
+  "privateVersionDecision": {
+    "producer": {
+      "before": "navia-media-source-producer-diagnostic/v3",
+      "after": "navia-media-source-producer-diagnostic/v4"
+    },
+    "chapter": {
+      "before": "v3-media-grounded-chapter-diagnostic/v1",
+      "after": "v3-media-grounded-chapter-diagnostic/v2"
+    },
+    "historicalBytesUnchanged": true,
+    "currentFactsNotInferredFromHistoricalProfiles": true,
+    "publicProductContractsChanged": false,
+    "chapterEnvelope": {
+      "before": "v3-media-grounded-chapter-diagnostic-set/v1",
+      "after": "v3-media-grounded-chapter-diagnostic-set/v2",
+      "exactRawKeys": [
+        "schemaVersion",
+        "taskId",
+        "stages"
+      ],
+      "currentEnvelopeRequiresOnlyCurrentStages": true,
+      "historicalEnvelopeRequiresOnlyHistoricalStages": true,
+      "mixedProfilesAllowed": false
+    },
+    "transport": {
+      "schemaVersion": "navia-private-provider-transport/v1",
+      "placement": "required_providerTransport_on_each_v2_stage_only",
+      "exactKeys": [
+        "schemaVersion",
+        "attemptCountKnown",
+        "attempts"
+      ],
+      "attemptExactKeys": [
+        "upstreamHttpStatus",
+        "errorFamily"
+      ],
+      "upstreamHttpStatus": "null_or_true_integer100_through599_not_boolean",
+      "errorFamilies": [
+        "none",
+        "http_error",
+        "timeout",
+        "transport_error",
+        "response_invalid",
+        "unknown"
+      ],
+      "maximumRecordsPerAdapterInstance": 8,
+      "knownFalseRequiresEmptyList": true,
+      "knownTrueCurrentCountMustMatchProviderOutboundAttempts": true,
+      "noneFamilyRequiresObservedHttpStatus": true
+    }
+  },
+  "qualifiedTools": {
+    "root": "/home/administrator/navia-private/b6ae-c/wrappers/",
+    "pins": {
+      "wrapper": "39e33d894057e884293f843f23ee6e8fb92312aa9ff351480820dce42e80b692",
+      "guard": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+      "pythonProbe": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1",
+      "carrier": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+      "assetHelper": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1",
+      "nodeGuard": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+      "nodeProbe": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+    }
+  },
+  "requestLimitPerAdapter": 8,
+  "fullOuterSeconds": 7200,
+  "sourceWritesActivated": false,
+  "testsActivated": false,
+  "liveActivated": false,
+  "privateToolChangesActivated": false,
+  "sourceScopeExpansionAllowed": false,
+  "conditionalPhysicalOwnerRequiresActualReproduction": true,
+  "allFailedAttemptsRetained": true,
+  "privateProfileClarification": {
+    "previousDesignInputSha256": "0dcfe45f1f21468cc0656f4ed639205aa20faa69014b39e6177d9e2f4f532111",
+    "reason": "separate_raw_chapter_set_envelope_and_stage_profiles_explicit_transport_placement",
+    "sourceScopeUnchanged": true
+  }
+}

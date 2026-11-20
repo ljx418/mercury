@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "navia-bounded-implementation-inputs/v1",
+  "status": "proposed_not_active",
+  "writer": "ClaudeCode",
+  "productAndTestFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "present": true,
+      "sha256": "a934da289258fab084200bb8573d010c8db2f2b7102ef4cf86199b1cc2f4aa32"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "present": true,
+      "sha256": "ca77b8d0dc54d690277a05ffb5ab39d9c3c83646c5af64a831abd200b45c9df6"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "present": true,
+      "sha256": "c923a2d5ff381f47c9237285c296e044d4a75f24a17a9617701e97c92ffbb12d"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "present": true,
+      "sha256": "6f20f4ba5934e4f9c8ec3882ffb623bf46bd448b0b5f63e8ecab74c52d6f20f9"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "present": true,
+      "sha256": "bcc1839c874fb6faefc784594b94e8ee017ccb23866acd8ecb70fbc54a8047ac"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+      "present": true,
+      "sha256": "8c7533e00e580ef7a29f4be51e20470172cd2d0ea3d4c9c5ed988629593ff219"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "present": true,
+      "sha256": "e200a720264bc7fb0497a1b22d634052300be82bea1083c92eb49c349f57b89c"
+    }
+  ],
+  "expectedNewFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py"
+  ],
+  "sourceInvariant": "all non-allowlisted production/contracts/protocol files remain unchanged",
+  "privateToolWriter": "Codex only after separately reviewed two-file scope",
+  "executionInventory": {
+    "file": "execution-inputs.json",
+    "sha256": "f6233504f37e6ba5114ded65b2b2540ea63cebeba9af390f977639714ba1dfb4",
+    "fileCount": 612
+  }
+}

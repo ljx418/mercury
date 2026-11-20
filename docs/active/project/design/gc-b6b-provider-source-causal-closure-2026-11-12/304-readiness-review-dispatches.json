@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "navia-fresh-readiness-review-dispatch/v1",
+  "atUtc": "2026-11-15T13:42:04.799Z",
+  "packet": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/303-concentrated-readiness-actual-input-review.md",
+  "tracks": [
+    {
+      "track": "architecture",
+      "delivery": "reopened",
+      "followUpOf": "ctx_cb237842d20c",
+      "dispatchId": "ctx_c477c49b601b",
+      "taskId": "task_fa2bdb4a7f65",
+      "runId": "run_1f5b4ac5eb05",
+      "state": "outcome_unknown",
+      "agent": "codex",
+      "terminal": "term_dcb8d96f102c41644857f89c1d0a27fb",
+      "workspace": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+      "next": "Task typed in but the worker hasn't been seen starting; don't resend or abandon it. End your turn; Orca wakes you when it reports. If nothing arrives, run \"orca-ide\" \"orchestration\" \"worker-show\" \"--dispatch\" \"ctx_c477c49b601b\"."
+    },
+    {
+      "track": "test_and_evidence",
+      "delivery": "reopened",
+      "followUpOf": "ctx_835c5393adf6",
+      "dispatchId": "ctx_6231cf2303b8",
+      "taskId": "task_37700a8cbd29",
+      "runId": "run_1f5b4ac5eb05",
+      "state": "outcome_unknown",
+      "agent": "codex",
+      "terminal": "term_eceb9c6ae8e150c970462f9540b2f62f",
+      "workspace": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+      "next": "Task typed in but the worker hasn't been seen starting; don't resend or abandon it. End your turn; Orca wakes you when it reports. If nothing arrives, run \"orca-ide\" \"orchestration\" \"worker-show\" \"--dispatch\" \"ctx_6231cf2303b8\"."
+    }
+  ],
+  "decisionsPending": true,
+  "noResend": true,
+  "allSourceTestDataNativeLiveFlagsOff": true,
+  "R3Allowed": false
+}

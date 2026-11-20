@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "navia-premux-tests-before/v1",
+  "scope": "two_existing_test_files_only",
+  "owner": "Codex explicit temporary USER takeover",
+  "design": "50-premux-offline-reproduction-design.md",
+  "files": [
+    {
+      "path": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "61a15cf884616af116e2ad1d47c91a37867d1baf65ec0f3472eeb0c217d1fc57"
+    },
+    {
+      "path": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "8d85f72bd3ae7f118ebbd574c75a868e0cece723dbdd0824ca7a3fef30af1207"
+    }
+  ],
+  "productRuntimeSourceChangesAllowed": false,
+  "physicalFixAllowed": false,
+  "qualifiedHelperChangesAllowed": false,
+  "privateToolChangesAllowed": false,
+  "testsAllowedDuringImplementation": false,
+  "externalActionsAllowed": false
+}

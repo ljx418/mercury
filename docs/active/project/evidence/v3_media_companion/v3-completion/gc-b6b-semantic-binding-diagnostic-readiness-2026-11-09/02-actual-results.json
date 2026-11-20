@@ -1,0 +1,75 @@
+{
+  "scope": "focused_diagnostic_readiness_only",
+  "cases": [
+    {
+      "attempt": "domain-rebind01",
+      "passed": 54,
+      "failed": 0,
+      "originalExitCode": 0,
+      "wrapperExitCode": 0,
+      "logSha256": "a8d13ce4cfa65b88020871fd49b0a4390bbc8e5d254bb6c9d2441074c425f18e",
+      "receiptSha256": "a81fda0450b1aa6dd988532896cc8d79f31c875e1f6924877f1f7aaae9eaad0e",
+      "recordedInventoryChanged": false,
+      "operationalIdentityDrift": false,
+      "processGroupClosed": true,
+      "processGroupProvenEmpty": true,
+      "cleanup": {
+        "ownedGroupClosed": true,
+        "ownedGroupProvenEmpty": true,
+        "ownedTransientRootRemoved": true,
+        "originalLogUnchanged": true,
+        "originalReceiptPreserved": true,
+        "noPrefixSweep": true
+      }
+    },
+    {
+      "attempt": "node-focus03",
+      "passed": 23,
+      "failed": 0,
+      "originalExitCode": 0,
+      "wrapperExitCode": 0,
+      "logSha256": "ffe18be040f350bdf93b8bc52fd16d126feedded961ba4fbac145c95f57428c9",
+      "receiptSha256": "b2db603ac692c45580fa19c4aa30a6b1d93f850264830e8ce2284d9c11261621",
+      "recordedInventoryChanged": false,
+      "operationalIdentityDrift": false,
+      "processGroupClosed": true,
+      "processGroupProvenEmpty": true,
+      "cleanup": {
+        "ownedGroupClosed": true,
+        "ownedGroupProvenEmpty": true,
+        "ownedTransientRootRemoved": true,
+        "originalLogUnchanged": true,
+        "originalReceiptPreserved": true,
+        "noPrefixSweep": true
+      }
+    },
+    {
+      "attempt": "runtime-focus02",
+      "passed": 71,
+      "failed": 0,
+      "originalExitCode": 0,
+      "wrapperExitCode": 0,
+      "logSha256": "71c5ff391348376efb5fdf1afdb693b14506850b9c39f3ec00e3bfc4e5f337b9",
+      "receiptSha256": "0ce26c81fc4e4c80c96f23ee80b070c9891985a806f7a2c5ca60345e41965aaa",
+      "recordedInventoryChanged": false,
+      "operationalIdentityDrift": false,
+      "processGroupClosed": true,
+      "processGroupProvenEmpty": true,
+      "cleanup": {
+        "ownedGroupClosed": true,
+        "ownedGroupProvenEmpty": true,
+        "ownedTransientRootRemoved": true,
+        "originalLogUnchanged": true,
+        "originalReceiptPreserved": true,
+        "noPrefixSweep": true
+      }
+    }
+  ],
+  "priorNegativeAttemptsPreserved": [
+    "runtime-focus01",
+    "node-focus01",
+    "node-focus02"
+  ],
+  "completeRuntimeCurrentSource": false,
+  "candidate": false
+}

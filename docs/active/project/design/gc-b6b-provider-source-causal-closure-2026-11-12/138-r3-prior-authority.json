@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "navia-retained-prior-authority/v1",
+  "retainedFor": "USER R3 activation after134",
+  "currentAuthorization": {
+    "authorizationId": "authorization-order2-causal-20261112T171839Z",
+    "consumed": true,
+    "runId": "gc-b6b-binding-observation-20261112T171839Z",
+    "reservedRunId": "gc-b6b-binding-observation-20261112T171839Z",
+    "kind": "noncandidate_single_order2_observation",
+    "privateReceiptPath": "/home/administrator/navia-private/b6-order2-v5-observation-20261112T171839Z/authority/scope-authorization.json",
+    "privateReceiptSha256": "01458d789a6830727536c9713f7963de48120681e6f838793b8d1fa8c982142d",
+    "cookiePathReferenceSha256": "cefd70cbe7e00765dacd78e02d401b1947a8585ee58b51a5345d84ca4e8798ab",
+    "standingUserScope": true,
+    "source": {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj"
+    },
+    "candidateAllowed": false,
+    "observedConsumedAtUtc": "2026-11-12T17:58:21.109Z",
+    "scopeInvocationSpent": true,
+    "normalGrantConsumptionProved": true,
+    "issuedGrantCount": 6,
+    "consumedGrantOrder": "2"
+  },
+  "freshRecorderDispatch": {
+    "gateId": "GC-B6B-FRESH-SEALED-SIX-SOURCE",
+    "state": "terminal_pending_actual_result_adjudication",
+    "operatorInvocationSpent": true,
+    "operatorLaunchStarted": true,
+    "operationId": "fresh-six-candidate-20261111T194403Z",
+    "runId": "gc-b6b-20261111T194403Z",
+    "operationRoot": "/home/administrator/navia-private/b6b-20261111T194403Z",
+    "scopePath": "/home/administrator/navia-private/b6b-20261111T194403Z/scope.json",
+    "scopeSha256": "7c920d853c0be5f6f1386559819b7f08594f730b07d40a2365c867dc02c46f2e",
+    "inputInventorySha256": "764043914a18e899950272febbe28599fa555a81e1f6c0dc212e64b47bccdf24",
+    "readinessDataSha256": "75d9fcc61e8d5a54d6e2ba6fbe0c1bacf4af7ae23be79f5f417f51df23302009",
+    "designInputSha256": "9b286091f78d3836a0f6219e6ad0e005210dea64061b391da24ed3ef28970b3c",
+    "operatorPath": "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/run_once.py",
+    "sourcePins": {
+      "run_once.py": "472b6158f016f18326244a33602ac7bd5d3efe4c68d2b4a7c23cf715bdc883f0",
+      "recorder_test.py": "bf1b1b69729630fed3c3d18745edd30f801b21f2db528ca74efe9cbb94bb8840"
+    },
+    "pythonExecutable": "/usr/bin/python3.12",
+    "pythonSha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "preInterpreterPreloadAdmission": "controller_checked_absent_before_launch",
+    "wallSeconds": 14400,
+    "settlementAllowanceSeconds": 300,
+    "sourceImplementationHeld": true,
+    "semanticReviewAllowed": false,
+    "readinessReviews": [
+      "01a1cc38-7b75-7531-b3a2-baecaec721b3",
+      "01a1cc38-7b9c-7fd3-9a6c-db8aa8d25a76"
+    ],
+    "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "deletionReceiptRequired": true,
+    "noAdditionalLaunchAllowed": true,
+    "preInterpreterAdmissionAtUtc": "2026-11-11T20:18:53.878Z",
+    "operatorLaunchStartedAtUtc": "2026-11-11T20:18:53.878Z",
+    "invocationClaimObservedAtUtc": "2026-11-11T20:19:06.278Z",
+    "recorderPid": 1695973,
+    "recorderExitCode": 1,
+    "recorderSignal": null,
+    "recorderExitedAtUtc": "2026-11-11T20:26:27.956Z",
+    "actualResult": {
+      "machineGatePositive": false,
+      "failedSources": 6,
+      "completeSources": 0,
+      "sourceFailureCode": "V3510B_PROVIDER_UNAVAILABLE",
+      "originalExitCode": 1,
+      "recorderExitCode": 1,
+      "recorderFailureCode": null,
+      "preparedProviderBinding": "matched",
+      "cleanupKnown": true,
+      "cleanupOk": true,
+      "ownedSurvivorSightings": 0,
+      "semanticReviewPerformed": false,
+      "receiptSha256": "507cf93674c54f1f6297a9ae95411c050138d339f378e678aed6420604a25d2f",
+      "summarySha256": "ee0a0c126b5f088a4e0fbd6cde7e744486b9ff22cffc5b6a451d744f6b1be562",
+      "authorizationConsumed": true,
+      "usedGrants": 6,
+      "execSessionId": 61455,
+      "execSessionClosed": true
+    },
+    "independentActualAdjudication": {
+      "decision": "ACCEPT_honest_negative_evidence_scoped_cleanup_NOT_productPASS",
+      "reviews": [
+        "01a1cc59-580a-7e33-959b-ad518a5112ef",
+        "01a1cc59-5835-73c0-8f05-2cdc7ec22ceb"
+      ],
+      "productAccepted": false
+    }
+  }
+}

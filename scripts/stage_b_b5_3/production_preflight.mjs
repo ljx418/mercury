@@ -41,9 +41,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
   ACTIVE_REGISTRY_PATH,
@@ -55,14 +54,44 @@ import {
 } from "./lib/registry.mjs";
 import {
   inspectCookieFile,
+  ownedChromeHelpers,
   productPreflight,
   realAdapters,
   resolveCookieFile,
   resolveOwnedProductPaths,
   visionProviderHelper,
 } from "./lib/owned_session.mjs";
+import {
+  BROWSER_FAILURE,
+  resolveBrowserLaunchPlan,
+  verifyBrowserTransportAuthority,
+} from "./lib/browser_launch.mjs";
+import {
+  PREFLIGHT_RUNTIME_CODE,
+  startOwnedPreflightRuntime,
+  stopOwnedPreflightRuntime,
+} from "./lib/preflight_runtime.mjs";
+import {
+  BROWSER_SCRATCH_FAILURE,
+  BROWSER_SCRATCH_CHILD_ENV,
+  BROWSER_SCRATCH_ENV,
+  BROWSER_SCRATCH_IDENTITY_ENV,
+  BROWSER_SCRATCH_KIND,
+  beginScratchChildConsumption,
+  browserScratchBindingFromEnvironment,
+  completeScratchChildConsumption,
+  describeScratchChild,
+  readScratchMarker,
+  readScratchState,
+  removeScratchChild,
+  validateBatchMarker,
+  validateScratchMarker,
+  validateScratchState,
+  verifyScratchChild,
+} from "./lib/browser_scratch.mjs";
 import { buildPregrantedFixture, inspectPregrantedManifest } from "./lib/extension_fixture.mjs";
 import {
+  CANDIDATE_DEPENDENCY_CODE,
   CANDIDATE_DEPENDENCY_FILE_ENV,
   preflightDependencyCheck,
 } from "./lib/candidate_dependencies.mjs";
@@ -70,7 +99,11 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
 const runtimeRoot = path.join(repoRoot, "services/local-runtime");
-const runtimePython = path.join(runtimeRoot, ".venv/bin/python");
+// GC-B6L-R7: the Runtime interpreter is NEVER inferred below the own root
+// of this script (the sealed snapshot carries the product SOURCE but not
+// the tool-root virtual environment). The ONLY source is the EXPLICIT
+// prepared binding of the candidate dependency authority.
+const runtimePython = process.env.NAVIA_RUNTIME_PYTHON || null;
 
 /** The action counts. Every one of them is zero in this preflight. */
 const ZERO_ACTIONS = Object.freeze({
@@ -98,6 +131,9 @@ const FREE_MEMORY_MIN_BYTES = 512 * 1024 ** 2;
 
 const checks = [];
 let blocked = null;
+// The GC-B6L browser-plane identity: the transport class and the executable
+// digest. Never an absolute path and never a command line.
+let browserLaunchIdentity = null;
 let metadata = [];
 let cookieResolution = { path: null, source: "unresolved" };
 let cookieInspection = { readable: false, requiredNamesPresent: false, missingRequiredNames: ["SESSDATA"], usableCookieCount: 0, allowedNameSetSha256: null, failureCode: "COOKIE_PREREQ_NO_ENV" };
@@ -156,16 +192,109 @@ async function freePort() {
   });
 }
 
-async function waitForRuntime(port, timeoutMs = 180_000) {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    try {
-      const res = await fetch(`http://127.0.0.1:${port}/v1/health`);
-      if (res.ok) return true;
-    } catch { /* still starting */ }
-    await new Promise((resolve) => setTimeout(resolve, 400));
+/**
+ * The EXACT scratch authority of this preflight.
+ *
+ * The batch marker and the child marker must bind the SAME run and the SAME
+ * registry as the preflight itself. The comparison is unconditional: a
+ * preflight that does not know its run and its registry may never write
+ * into a browser scratch child.
+ */
+function evaluateScratchAuthority({
+  binding,
+  expectedRunId,
+  expectedRegistrySha256,
+  inspectAcl = null,
+  toWindowsPath = null,
+}) {
+  const codes = [];
+  if (!binding?.ok) {
+    return { ok: false, codes: binding?.codes ?? [BROWSER_SCRATCH_FAILURE.MISSING], child: null };
   }
-  return false;
+  if (!expectedRunId) {
+    codes.push(BROWSER_SCRATCH_FAILURE.MISSING);
+  }
+  if (!expectedRegistrySha256) {
+    codes.push(BROWSER_SCRATCH_FAILURE.MISSING);
+  }
+  if (codes.length > 0) return { ok: false, codes, child: null };
+  const batchRoot = binding.binding.batchRoot;
+  const batchMarker = readScratchMarker({
+    markerPath: path.join(batchRoot, ".navia-browser-scratch.json"),
+  });
+  // The batch marker: the exact declarations and their equality with the
+  // markers of the children on disk.
+  const batchVerdict = validateBatchMarker({
+    marker: batchMarker,
+    expected: { runId: expectedRunId, registrySha256: expectedRegistrySha256 },
+    batchRoot,
+  });
+  if (!batchVerdict.ok) {
+    return { ok: false, codes: [batchVerdict.code ?? BROWSER_SCRATCH_FAILURE.MARKER], child: null };
+  }
+  const childMarker = readScratchMarker({ markerPath: binding.binding.markerPath });
+  const childVerdict = validateScratchMarker({
+    marker: childMarker,
+    keys: [
+      "schemaVersion", "runId", "registrySha256", "kind", "order", "bvid",
+      "childId", "createdAtUtc",
+    ],
+    kind: BROWSER_SCRATCH_KIND.PREFLIGHT,
+    expected: {
+      runId: expectedRunId,
+      registrySha256: expectedRegistrySha256,
+      childId: binding.binding.childId,
+    },
+  });
+  if (!childVerdict.ok) {
+    return { ok: false, codes: [childVerdict.code ?? BROWSER_SCRATCH_FAILURE.MARKER], child: null };
+  }
+  // The LIFECYCLE state: the exact declared set, the run, the registry and
+  // the canonical instants.
+  const state = readScratchState({ batchRoot });
+  const stateVerdict = validateScratchState({
+    state,
+    marker: batchMarker,
+    expected: { runId: expectedRunId, registrySha256: expectedRegistrySha256 },
+  });
+  if (!stateVerdict.ok) {
+    return { ok: false, codes: [stateVerdict.code ?? BROWSER_SCRATCH_FAILURE.STATE], child: null };
+  }
+  const stateEntry = (state.children ?? []).find((entry) => entry?.childId === binding.binding.childId) ?? null;
+  if (!stateEntry) {
+    return { ok: false, codes: [BROWSER_SCRATCH_FAILURE.UNKNOWN_CHILD], child: null };
+  }
+  if (stateEntry.state !== "declared") {
+    return { ok: false, codes: [BROWSER_SCRATCH_FAILURE.CONSUMED], child: null };
+  }
+  // The SHAPE, the ACL and the reparse facts of the child: the exact
+  // filesystem shape BEFORE the fixture and the three owned paths inspected
+  // separately.
+  const child = {
+    ...describeScratchChild({
+      batchRoot,
+      childId: binding.binding.childId,
+    }),
+    kind: BROWSER_SCRATCH_KIND.PREFLIGHT,
+    order: null,
+    bvid: null,
+  };
+  const childVerdictShape = verifyScratchChild({
+    child,
+    expected: {
+      runId: expectedRunId,
+      registrySha256: expectedRegistrySha256,
+      order: null,
+      bvid: null,
+    },
+    phase: "pre_fixture",
+    inspectAcl,
+    toWindowsPath,
+  });
+  if (!childVerdictShape.ok) {
+    return { ok: false, codes: childVerdictShape.codes, child };
+  }
+  return { ok: true, codes: [], child };
 }
 
 const args = parseArgs(process.argv.slice(2));
@@ -194,28 +323,147 @@ const ownedExtensionId = "b".repeat(32);
 let runtime = null;
 let runtimePort = null;
 let visionProvider = { providerId: null, dbPath: null };
+// GC-B6L-R2: the PREFLIGHT CHILD of the browser scratch batch. It is the
+// only directory this preflight may write into and the only one it removes.
+let preflightChild = null;
+let preflightChildRemoval = null;
+// GC-B6L-R7: the STABLE code of an isolated Runtime failure.
+let runtimeFailureCode = null;
 
-// --- 0. the CANDIDATE DEPENDENCIES (GC-B6J) --------------------------------
+// --- the TEST-ONLY boundaries of the preflight ----------------------------
+//
+// The Windows ACL and path conversion, the isolated Runtime and the public
+// metadata endpoint are the ONLY doubled boundaries. They are off unless
+// the environment names them.
+const testScratchAdaptersPath = process.env.NAVIA_B5_TEST_SCRATCH_ADAPTERS || null;
+// The TEST-ONLY cleanup fault: it makes the removal of the preflight child
+// fail, so the TERMINAL cleanup semantics of the preflight can be proved.
+const testScratchCleanupFault = process.env.NAVIA_B5_TEST_SCRATCH_CLEANUP_FAULT === "1";
+const testNoRuntime = process.env.NAVIA_B5_TEST_NO_RUNTIME === "1";
+const testMetadataBaseUrl = process.env.NAVIA_B5_TEST_METADATA_BASE_URL || null;
+
+// --- the BOUNDARY COUNTERS (GC-B6L-R4) ------------------------------------
+//
+// Every counter records whether a boundary was ENTERED. They are the proof
+// that an authority failure stops the preflight BEFORE the dependency
+// probe, the public metadata request, the Cookie resolution, the Runtime
+// creation, the fixture write, the Provider metadata read, the browser
+// process and the authorization access.
+const boundaries = {
+  dependencyProbe: 0,
+  metadataRequest: 0,
+  cookieResolution: 0,
+  runtimeSpawn: 0,
+  fixtureWrite: 0,
+  providerMetadataRead: 0,
+  browserProcess: 0,
+  authorizationAccess: 0,
+};
+
+// --- 0a. the SCRATCH AUTHORITY (GC-B6L-R3 / GC-B6L-R4) ----------------------
+//
+// The EXACT run and registry authority of this preflight. It is compared
+// with the batch marker and with the child marker UNCONDITIONALLY, before
+// the fixture is created and before any other local preflight work.
+//
+// A preflight that does not know its run and its registry may never write
+// into a browser scratch child.
+//
+// GC-B6L-R4: the authority phase covers the binding, the batch marker, the
+// child marker, the lifecycle state, the exact shape, the ACL and the
+// reparse facts. A failure of ANY of them stops the preflight HERE, with a
+// minimal private failed receipt and an immediate exit.
+const expectedRunId = args["run-id"] || process.env.NAVIA_B6_RUN_ID || null;
+const expectedRegistrySha256 = args["registry-sha256"]
+  || process.env.NAVIA_B6_REGISTRY_SHA256
+  || ACTIVE_REGISTRY_SHA256;
+const browserAuthorityVerdict = verifyBrowserTransportAuthority({ environment: process.env });
+record(
+  "chrome.browserTransportAuthority",
+  browserAuthorityVerdict.ok,
+  browserAuthorityVerdict.ok
+    ? "the prepared browser transport authority matches this child"
+    : `the browser transport authority is invalid: ${browserAuthorityVerdict.codes.join(",")}`,
+);
+const scratchRequired = browserAuthorityVerdict.authority?.scratchRequired === true;
+const scratchEnvironmentPresent = [
+  BROWSER_SCRATCH_ENV,
+  BROWSER_SCRATCH_IDENTITY_ENV,
+  BROWSER_SCRATCH_CHILD_ENV,
+].some((key) => typeof process.env[key] === "string" && process.env[key].length > 0);
+const scratchBinding = browserScratchBindingFromEnvironment({ environment: process.env });
+const scratchAdapters = testScratchAdaptersPath
+  ? (await import(pathToFileURL(path.resolve(testScratchAdaptersPath)).href)).scratchAdapters ?? null
+  : null;
+const scratchAuthority = !browserAuthorityVerdict.ok
+  ? { ok: false, codes: browserAuthorityVerdict.codes, child: null }
+  : scratchRequired
+    ? evaluateScratchAuthority({
+      binding: scratchBinding,
+      expectedRunId,
+      expectedRegistrySha256,
+      inspectAcl: scratchAdapters?.inspectAcl,
+      toWindowsPath: scratchAdapters?.toWindowsPath ?? realAdapters.toWindowsPath,
+    })
+    : scratchEnvironmentPresent
+      ? { ok: false, codes: [BROWSER_FAILURE.AUTHORITY_DRIFTED], child: null }
+      : { ok: true, codes: [], child: null };
+record(
+  "chrome.browserScratchAuthority",
+  scratchAuthority.ok,
+  scratchAuthority.ok
+    ? (scratchRequired
+      ? "the browser scratch markers bind this run and this registry"
+      : "the prepared linux transport requires no browser scratch")
+    : `the browser scratch authority is invalid: ${scratchAuthority.codes.join(",")}`,
+);
+
+// GC-B6L-R7: the EARLY STOP never exits from here. The authority failure
+// SKIPS every later boundary, and the ONE exit path at the end of this
+// module removes the owned roots, writes the FINAL receipt and exits. The
+// cleanup and the receipt therefore ALWAYS happen, and the owned scratch is
+// never leaked.
+const authorityFailure = scratchAuthority.ok ? null : {
+  codes: scratchAuthority.codes,
+  detail: `the browser scratch authority is invalid: ${scratchAuthority.codes.join(",")}`,
+};
+
+// --- 0b. the CANDIDATE DEPENDENCIES (GC-B6J) --------------------------------
 //
 // The preflight resolves the product dependency inputs ONCE and it validates
 // the EXACT dependency object that the snapshot child will consume. The
 // resolution is a local operation: it reads the product state and it copies
 // the selected Provider metadata into the owned scratch. It performs no
 // external action.
+// GC-B6L-R7: the dependency probe is a LATER boundary: an authority
+// failure skips it, so its counter stays at zero.
+let dependencyIdentities = {};
+let dependencyCheck = { ok: false, codes: [CANDIDATE_DEPENDENCY_CODE.PREFLIGHT], identities: {} };
 const dependencyFile = args["dependencies"] || process.env[CANDIDATE_DEPENDENCY_FILE_ENV] || null;
-const dependencyProbeRoot = path.join(ownedRoot, "dependency-probe");
-const dependencyCheck = preflightDependencyCheck({
-  environment: process.env,
-  repositoryRoot: repoRoot,
-  dependencyFile,
-  ownedRoot: dependencyProbeRoot,
-});
-try {
-  fs.rmSync(dependencyProbeRoot, { recursive: true, force: true });
-} catch { /* the probe scratch is an owned temporary artifact */ }
-const dependencyIdentities = dependencyCheck.identities;
+if (!authorityFailure) {
+  const dependencyProbeRoot = path.join(ownedRoot, "dependency-probe");
+  boundaries.dependencyProbe += 1;
+  dependencyCheck = preflightDependencyCheck({
+    environment: process.env,
+    repositoryRoot: repoRoot,
+    dependencyFile,
+    ownedRoot: dependencyProbeRoot,
+  });
+  try {
+    fs.rmSync(dependencyProbeRoot, { recursive: true, force: true });
+  } catch { /* the probe scratch is an owned temporary artifact */ }
+  dependencyIdentities = dependencyCheck.identities;
+}
 
 try {
+  if (authorityFailure) {
+    // GC-B6L-R7: the authority failure UNWINDS to the catch below. Every
+    // later boundary is skipped, the finally still removes the owned roots
+    // and the FINAL receipt is written after it.
+    const authorityError = new Error(authorityFailure.detail);
+    authorityError.preflightAuthorityFailure = true;
+    throw authorityError;
+  }
   // --- 1. the active registry ------------------------------------------
   let registry = null;
   try {
@@ -260,10 +508,11 @@ try {
 
   // --- 2. the public metadata (no cookie, no media) --------------------
   metadata = [];
+  boundaries.metadataRequest += 1;
   for (const entry of FROZEN_SIX) {
     let observation = { bvid: entry.bvid, order: entry.order, reachable: false, bound: false, pay: null, ugcPay: null, download: null, code: null };
     try {
-      const url = `https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(entry.bvid)}`;
+      const url = `${testMetadataBaseUrl ?? "https://api.bilibili.com"}/x/web-interface/view?bvid=${encodeURIComponent(entry.bvid)}`;
       const res = await fetch(url, {
         headers: { "user-agent": "navia-b5-preflight/1" },
         signal: AbortSignal.timeout(20_000),
@@ -292,22 +541,16 @@ try {
   record("metadata.notPaywalled", notPaywalled,
     "no source reports a pay/charge-exclusive flag");
 
-  // --- 3. the authorized Cookie file -----------------------------------
-  cookieResolution = resolveCookieFile({ environment: process.env });
-  cookieInspection = inspectCookieFile({ cookieFile: cookieResolution.path });
-  record("cookie.fileReadable", cookieInspection.readable,
-    `cookie source ${cookieResolution.source}; required names present: ${cookieInspection.requiredNamesPresent}`);
-  record("cookie.requiredNames", cookieInspection.requiredNamesPresent,
-    `missing required names: ${(cookieInspection.missingRequiredNames || []).join(",") || "none"}`);
-
-  // --- 4. the owned Chrome and the extension bundle ---------------------
+  // --- 3. the owned browser and the extension bundle -------------------
   // The runner launches the OWNED Playwright Chromium from the extension's
   // own Playwright install. An explicitly configured executable must exist
   // as well. The user's own Chrome is never touched.
   const playwrightUrl = `file://${path.join(repoRoot, "apps/chrome-extension/node_modules/playwright/index.mjs").replaceAll("\\", "/")}`;
   let ownedChromium = null;
+  let playwrightChromium = null;
   try {
     const { chromium } = await import(playwrightUrl);
+    playwrightChromium = chromium;
     ownedChromium = chromium.executablePath();
   } catch (error) {
     record("chrome.executable", false, `the owned Playwright Chromium does not resolve: ${error?.message ?? error}`);
@@ -320,6 +563,126 @@ try {
     record("chrome.configuredExecutable", fs.existsSync(process.env.NAVIA_BROWSER_EXECUTABLE),
       "the configured owned Chrome executable is present");
   }
+
+  // --- 3b. the GC-B6L LAUNCH PLAN parity (zero-action) ------------------
+  // The preflight resolves the SAME launch plan the runner will resolve.
+  // It never launches a browser: it validates the CONSTRUCTION, the
+  // transport class, the path representation, the required adapters and the
+  // executable identity, and it refuses here — before the authorization is
+  // consumed, before the Cookie is read and before any process is started —
+  // when the plan cannot be built.
+  // The OFFICIAL browser scratch. The preflight and the snapshot child
+  // consume the SAME BATCH: the batch identity is the parity token, and the
+  // preflight binds the PREFLIGHT child of that batch.
+  const browserRoot = scratchRequired && scratchBinding.ok ? scratchBinding.binding : null;
+  // GC-B6L-R2: the preflight revalidates its OWN child BEFORE it writes
+  // anything: the SHAPE, the ACL, the reparse state, the marker, the owner
+  // and the exact directory shape. It never touches a source child's private
+  // state.
+  // GC-B6L-R3: the verification is BOUND to the run and the registry of this
+  // preflight. The comparison is unconditional.
+  let preflightChildVerdict = null;
+  if (browserRoot) {
+    preflightChild = {
+      ...describeScratchChild({
+        batchRoot: browserRoot.batchRoot,
+        childId: browserRoot.childId,
+      }),
+      kind: BROWSER_SCRATCH_KIND.PREFLIGHT,
+      order: null,
+      bvid: null,
+      batchRoot: browserRoot.batchRoot,
+    };
+    preflightChildVerdict = verifyScratchChild({
+      child: preflightChild,
+      expected: {
+        runId: expectedRunId,
+        registrySha256: expectedRegistrySha256,
+        order: null,
+        bvid: null,
+      },
+      inspectAcl: scratchAdapters?.inspectAcl,
+      toWindowsPath: scratchAdapters?.toWindowsPath ?? realAdapters.toWindowsPath,
+    });
+  }
+  record("chrome.browserScratch", scratchRequired ? scratchBinding.ok : !scratchEnvironmentPresent,
+    scratchRequired
+      ? (scratchBinding.ok
+        ? "the official browser scratch binding is present and consistent"
+        : `the browser scratch binding is unusable: ${scratchBinding.codes.join(",")}`)
+      : "the linux transport carries no browser scratch binding");
+  record("chrome.browserScratchChild", scratchRequired ? preflightChildVerdict?.ok === true : true,
+    scratchRequired
+      ? (preflightChildVerdict?.ok === true
+        ? "the preflight child revalidates its shape, its acl, its reparse state and its marker"
+        : `the preflight child is unusable: ${(preflightChildVerdict?.codes ?? [BROWSER_SCRATCH_FAILURE.MISSING]).join(",")}`)
+      : "the linux transport requires no preflight scratch child");
+  // The preflight constructs the REAL fixture shape under its OWN child of
+  // the batch, validates the real profile/fixture path pair and removes that
+  // child afterwards. It never passes the profile path as a fake extension
+  // root, and the launch plan is resolved while the REAL fixture still
+  // exists.
+  let preflightFixture = null;
+  let preflightFixturePath = null;
+  if (browserRoot && preflightChildVerdict?.ok === true) {
+    boundaries.fixtureWrite += 1;
+    const built = buildPregrantedFixture(
+      path.join(repoRoot, "apps/chrome-extension/chrome-mv3-unpacked"),
+      browserRoot.fixtureDir,
+    );
+    preflightFixturePath = built.fixturePath;
+    const manifest = inspectPregrantedManifest(path.join(built.fixturePath, "manifest.json"));
+    preflightFixture = {
+      cookiesRequired: manifest.cookiesRequired === true,
+      optionalHostPermissions: manifest.optionalHostPermissions ?? 0,
+      underBrowserRoot: built.fixturePath.startsWith(browserRoot.fixtureDir),
+      profileAndFixtureShareTheRoot: browserRoot.profileDir.startsWith(browserRoot.root)
+        && built.fixturePath.startsWith(browserRoot.root),
+    };
+  }
+  if (preflightFixture) {
+    record("chrome.preflightFixture", preflightFixture.cookiesRequired
+      && preflightFixture.optionalHostPermissions === 0
+      && preflightFixture.underBrowserRoot
+      && preflightFixture.profileAndFixtureShareTheRoot,
+      "the preflight built the real fixture shape under its own child of the batch");
+  }
+  const launchPlan = resolveBrowserLaunchPlan({
+    environment: process.env,
+    platform: process.platform,
+    repositoryRoot: repoRoot,
+    chromium: playwrightChromium,
+    profileDir: browserRoot ? browserRoot.profileDir : path.join(ownedRoot, "chrome-profile"),
+    // The REAL, EXTANT fixture: the launch plan is resolved BEFORE the
+    // preflight child is removed.
+    extensionRoot: preflightFixturePath ?? (browserRoot ? browserRoot.fixtureDir : path.join(ownedRoot, "chrome-profile")),
+    browserScratch: browserRoot,
+    headless: false,
+    adapters: {
+      process: realAdapters.createProcessAdapter({ repositoryRoot: repoRoot }),
+      browser: realAdapters.createChromeAdapter({ chromium: playwrightChromium }),
+      context: realAdapters.createBrowserContextAdapter(),
+      fetch: realAdapters.createFetchAdapter(),
+      readDevToolsActivePort: (file) => fs.readFileSync(file, "utf8"),
+    },
+    buildArgs: ownedChromeHelpers.buildOwnedChromeArgs,
+    toWindowsPath: realAdapters.toWindowsPath,
+  });
+  browserLaunchIdentity = launchPlan.identity;
+  record("chrome.launchPlan", launchPlan.ok,
+    launchPlan.ok
+      ? `the launch plan is constructible: transport=${launchPlan.identity.transportClass} path=${launchPlan.identity.pathRepresentation}`
+      : `the launch plan is not constructible: ${launchPlan.codes.join(",")}`);
+  record("chrome.launchTransport", launchPlan.ok
+    ? launchPlan.identity.transportClass === browserAuthorityVerdict.authority?.transportClass
+    : false,
+    "the selected transport matches the prepared browser authority");
+  record("chrome.launchExecutable", launchPlan.ok
+    ? launchPlan.identity.source === "configured"
+      ? launchPlan.identity.present === true
+      : launchPlan.identity.source === "playwright_chromium"
+    : false,
+    "the selected executable is the configured one and it is present");
   const extensionRoot = path.join(repoRoot, "apps/chrome-extension/chrome-mv3-unpacked");
   const manifestPath = path.join(extensionRoot, "manifest.json");
   record("chrome.extensionBundle", fs.existsSync(manifestPath),
@@ -344,6 +707,15 @@ try {
   record("chrome.freeCdpPort", Boolean(cdpPort), `a free CDP port was selected`);
   record("chrome.freshProfile", fs.readdirSync(ownedProfileDir).length === 0,
     "the owned Chrome profile is fresh");
+
+  // --- 4. the authorized Cookie file -----------------------------------
+  boundaries.cookieResolution += 1;
+  cookieResolution = resolveCookieFile({ environment: process.env });
+  cookieInspection = inspectCookieFile({ cookieFile: cookieResolution.path });
+  record("cookie.fileReadable", cookieInspection.readable,
+    `cookie source ${cookieResolution.source}; required names present: ${cookieInspection.requiredNamesPresent}`);
+  record("cookie.requiredNames", cookieInspection.requiredNamesPresent,
+    `missing required names: ${(cookieInspection.missingRequiredNames || []).join(",") || "none"}`);
 
   // --- 5. the owned Runtime isolation -----------------------------------
   // The extension's Runtime URL is FROZEN at 17861. The port must be free:
@@ -395,6 +767,7 @@ try {
   }
 
   // --- 7. the supported Provider bootstrap ------------------------------
+  boundaries.providerMetadataRead += 1;
   try {
     visionProvider = visionProviderHelper.prepareOwnedVisionProviderMetadata({
       sourceDb: ownedProductPaths.visionProviderSourceDb,
@@ -407,12 +780,23 @@ try {
   }
 
   // --- 8. the isolated Runtime: the dependencies and the Provider -------
-  if (tools && senseVoice && visionProvider.providerId) {
+  // GC-B6L-R3: the TEST-ONLY boundary. The isolated Runtime is a local
+  // verification, never a media action, and the offline suite doubles it.
+  if (testNoRuntime) {
+    record("runtime.testDoubled", true, "the isolated runtime is doubled by the offline suite");
+  } else if (tools && senseVoice && visionProvider.providerId) {
+    boundaries.runtimeSpawn += 1;
     runtimePort = runtimePortCandidate;
-    runtime = spawn(runtimePython, [
-      "-m", "uvicorn", "navia_runtime.app:app",
-      "--host", "127.0.0.1", "--port", String(runtimePort),
-    ], {
+    // GC-B6L-R7: ONE settle-once owner of the spawn error, the early exit
+    // and the health timeout. An absent interpreter, an asynchronous ENOENT
+    // and an early exit become a STABLE code and the final receipt is still
+    // written: no uncaught child event may terminate the process.
+    const started = await startOwnedPreflightRuntime({
+      command: runtimePython,
+      args: [
+        "-m", "uvicorn", "navia_runtime.app:app",
+        "--host", "127.0.0.1", "--port", String(runtimePort),
+      ],
       cwd: runtimeRoot,
       env: {
         ...process.env,
@@ -426,10 +810,20 @@ try {
         NAVIA_LOCAL_FILES_EXTENSION_ID: ownedExtensionId,
         PYTHONPATH: ".",
       },
-      stdio: ["ignore", "pipe", "pipe"],
+      port: runtimePort,
+      startupTimeoutMs: Number(args["startup-timeout-ms"]) > 0
+        ? Number(args["startup-timeout-ms"])
+        : 180_000,
     });
-    const healthy = await waitForRuntime(runtimePort);
-    record("runtime.healthy", healthy, "the isolated Runtime became healthy");
+    runtime = started.child;
+    runtimeFailureCode = started.code;
+    const healthy = started.ok === true;
+    record("runtime.healthy", healthy, healthy
+      ? "the isolated Runtime became healthy"
+      : `the isolated Runtime did not become healthy: ${started.code}`);
+    if (!healthy) {
+      record("runtime.start", false, `the isolated Runtime could not start: ${started.code}`);
+    }
     if (healthy) {
       const origin = `chrome-extension://${ownedExtensionId}`;
       let sessionToken = null;
@@ -512,26 +906,93 @@ try {
   record("cleanup.handlers", typeof fs.rmSync === "function" && typeof fs.rmSync === "function",
     "the cleanup handlers are available");
 } catch (error) {
-  record("preflight.unhandled", false, error?.message ?? String(error));
+  if (error?.preflightAuthorityFailure === true) {
+    // The authority failure is already a failed check: the body was skipped
+    // on purpose and the cleanup still runs.
+  } else {
+    record("preflight.unhandled", false, error?.message ?? String(error));
+  }
 } finally {
   // The owned Runtime is stopped and every owned root is removed.
   if (runtime && runtime.exitCode === null) {
-    runtime.kill("SIGINT");
-    await new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        try { runtime.kill("SIGKILL"); } catch { /* noop */ }
-        resolve();
-      }, 4000);
-      runtime.once("exit", () => { clearTimeout(timer); resolve(); });
-    });
+    // GC-B6L-R7: the owned Runtime is stopped through the settle-once owner.
+    await stopOwnedPreflightRuntime({ child: runtime });
   }
-  try { fs.rmSync(ownedRoot, { recursive: true, force: true }); } catch { /* noop */ }
+  // The PREFLIGHT CHILD of the browser scratch batch is removed and its
+  // absence is PROVED. Only this preflight's own child is touched: the
+  // source children belong to the source runners and the batch root belongs
+  // to the preparation.
+  if (preflightChild) {
+    // GC-B6L-R4: the LIFECYCLE transition of the preflight child. The
+    // state moves to `closing` BEFORE the removal and to `consumed` ONLY
+    // after the absence is proved. A failed removal leaves the child in
+    // `closing`, so a recreated directory may never be bound again.
+    const begun = beginScratchChildConsumption({
+      batchRoot: preflightChild.batchRoot,
+      childId: preflightChild.childId,
+      runId: expectedRunId,
+      registrySha256: expectedRegistrySha256,
+    });
+    const removal = testScratchCleanupFault
+      ? { ok: false, removed: false, reason: "the injected scratch cleanup fault" }
+      : removeScratchChild({ child: preflightChild });
+    const completed = removal.ok === true && removal.removed === true
+      ? completeScratchChildConsumption({
+        batchRoot: preflightChild.batchRoot,
+        childId: preflightChild.childId,
+        runId: expectedRunId,
+        registrySha256: expectedRegistrySha256,
+        removed: true,
+      })
+      : { ok: false, removed: false, reason: "the removal was not proved" };
+    preflightChildRemoval = {
+      ok: begun.ok === true && removal.ok === true && completed.ok === true,
+      removed: removal.removed === true,
+    };
+  }
 }
+
+// GC-B6L-R7: the CLEANUP PHASE. It runs on EVERY path, before the FINAL
+// receipt: the owned Runtime roots are removed and their absence is proved,
+// and then the preflight browser scratch child is removed with its absence
+// proved. A cleanup failure is TERMINAL and it is STRONGER than the failure
+// that preceded it.
+let ownedRootsRemoved = true;
+try {
+  fs.rmSync(ownedRoot, { recursive: true, force: true });
+  ownedRootsRemoved = !fs.existsSync(ownedRoot);
+} catch {
+  ownedRootsRemoved = false;
+}
+record(
+  "cleanup.ownedRoots",
+  ownedRootsRemoved,
+  ownedRootsRemoved
+    ? "the owned Runtime roots were removed and their absence was proved"
+    : "the owned Runtime roots could not be removed",
+);
+
+// GC-B6L-R3: the removal of the preflight child is an ACTUAL CHECK. A
+// cleanup failure makes the receipt NOT green, even when every other check
+// passed: the child may hold state and its removal is the proof that it
+// does not.
+record(
+  "chrome.browserScratchCleanup",
+  preflightChild ? preflightChildRemoval?.ok === true : true,
+  preflightChild
+    ? (preflightChildRemoval?.ok === true
+      ? "the preflight child was removed and its absence was proved"
+      : `the preflight child could not be removed: ${BROWSER_SCRATCH_FAILURE.CLEANUP}`)
+    : "the preflight bound no browser scratch child: there was nothing to remove",
+);
 
 const failed = checks.filter((check) => !check.ok);
 const receipt = {
   schemaVersion: "v3-5.10-b5-production-preflight/v1",
   mode: "production-preflight",
+  // The phase of the preflight: the authority phase stops before every
+  // other boundary, the prerequisite phase runs them.
+  phase: authorityFailure ? "scratch-authority" : "prerequisites",
   generatedAtUtc: new Date().toISOString(),
   activeRegistryPath: path.relative(repoRoot, ACTIVE_REGISTRY_PATH),
   activeRegistrySha256: ACTIVE_REGISTRY_SHA256,
@@ -547,6 +1008,26 @@ const receipt = {
     allowedNameSetSha256: cookieInspection.allowedNameSetSha256,
   },
   visionProvider: { providerId: visionProvider.providerId },
+  // The browser-plane identity: enums and digests only.
+  browserLaunch: browserLaunchIdentity,
+  browserTransportAuthority: browserAuthorityVerdict.authority ?? null,
+  // The browser scratch child of THIS preflight: it is bound, it is removed
+  // and its absence is proved. Counts and booleans only, never a path.
+  browserScratchChild: {
+    bound: Boolean(preflightChild),
+    removed: preflightChildRemoval ? preflightChildRemoval.removed === true : !scratchRequired,
+    cleanupOk: preflightChildRemoval ? preflightChildRemoval.ok === true : !scratchRequired,
+  },
+  // The STABLE code of a terminal preflight failure. It is the canonical
+  // scratch cleanup code when the child could not be removed.
+  // The STABLE terminal code: the cleanup failure is stronger than the
+  // failure that preceded it, and the Runtime failure is stronger than a
+  // missing check.
+  failureCode: (preflightChild && preflightChildRemoval && preflightChildRemoval.ok !== true)
+    ? BROWSER_SCRATCH_FAILURE.CLEANUP
+    : (!ownedRootsRemoved
+      ? BROWSER_SCRATCH_FAILURE.CLEANUP
+      : (runtimeFailureCode ?? (authorityFailure ? authorityFailure.codes[0] ?? null : null))),
   // The SAFE dependency identities: no path, no database name, no
   // credential and no Provider identity.
   dependencies: {
@@ -554,6 +1035,8 @@ const receipt = {
     identities: dependencyIdentities,
   },
   actions: { ...ZERO_ACTIONS },
+  // The BOUNDARY counters: they record whether a boundary was ENTERED.
+  boundaries: { ...boundaries },
   checks,
   failedChecks: failed.map((check) => check.id),
   blocked,

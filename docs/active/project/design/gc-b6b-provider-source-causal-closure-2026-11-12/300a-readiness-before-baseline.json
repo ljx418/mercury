@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-readiness-before/v1",
+  "atUtc": "2026-11-15T13:32:56.537Z",
+  "activeDesign": "docs/active/project/design/gc-b6b-fresh-six-recorder-inputs-2026-11-12.json",
+  "activeBeforeSha256": "15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e",
+  "archive": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/301-recorder-input-before-reference.json",
+  "sourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/261-child-status-corrected-held.json",
+  "sourceSnapshotSha256": "e2ba2f3c33c6c205aa6ce80e5cdbbe0718cf36c2970f0565af2f377a8f3e4756",
+  "source26Protected8Matched": true,
+  "ownerPins": {
+    "scripts/stage_b_b5_3/prepare_candidate.mjs": "ae4fe70629a9094056a5ebac4f3808028cf4f07dd8a75d76b1a18c13e39372ec",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9dd4a3164ccd65dbb5a6adc56ca5e8bd671e038f7ef5a6bef850da7c0a956274",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "c905a15f8e7f7a1980ce70dd4bb110308f122bfbf8d5e0e98366d5542c6b6142",
+    "scripts/stage_b_b5_3/sequencer.mjs": "ed0fc1ec034f0dee7946b0c658ec1e2db17b9459b4cfe30a08943eb74c58fe6a",
+    "scripts/stage_b_b5_3/lib/candidate_dependencies.mjs": "bbc92082581240dd832db443b3252f72a964c9e7d605d9b6988077e8e0effc0c",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "96b512052eaa98c2785e8750b97cb058be3570fc9b07ec603b5d2a02d0e8888f",
+    "scripts/stage_b_b5_3/lib/browser_scratch.mjs": "f970a831d52e051919d57852b8cae2fd6f7b550d0166f39cbc163b128f1e19be",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "89c5487b4024450af40f08232f81ce90775b3b6d10e7b7aa2347d813d1cf6cef",
+    "scripts/stage_b_b5_3/lib/contracts.mjs": "4349868e367f3d0be595268233456b716a69a56f73194eef346cf3d079c5a0c8",
+    "scripts/stage_b_b5_3/lib/authorization.mjs": "6bbd44a7517738791ea1adb74cb48e7c4e37652accc1b9cb6c4f7ab0f4b47776",
+    "scripts/stage_b_b5_3/lib/process_ownership.mjs": "51c431f8e8bd9dff20070c5b45b0c132e77638b73de18a414d170f3aca282072",
+    "scripts/stage_b_b5_3/lib/review_protocol.mjs": "931cd54169442dbccb48b66c334716d962ca53a48a4409c5fa9856098b0f8f33",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572",
+    "scripts/stage_b_b5_3/lib/retention_ledger.mjs": "d2ce803759b1688ccc56e87489250170b18f91b672969e0a620d01519313b1bf",
+    "scripts/stage_b_b5_3/lib/public_evidence.mjs": "763d1f6787eb3b536e4264a434a476942ab2b5f6e2c6181f0dbf9e1e5656b548"
+  },
+  "privatePins": {
+    "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/run_once.py": "472b6158f016f18326244a33602ac7bd5d3efe4c68d2b4a7c23cf715bdc883f0",
+    "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py": "bf1b1b69729630fed3c3d18745edd30f801b21f2db528ca74efe9cbb94bb8840"
+  },
+  "authorityObjectPins": {
+    "currentAuthorization": "2eb182f6456574e9b9bf46a983647f19ea09f02adb8543a441d577d0455fcd47",
+    "freshRecorderDispatch": "b0c3974483120cab87d24bbeaf3045d9fb535444804ff05691c89db02cc2d4d4"
+  },
+  "oldAuthorizationConsumed": true,
+  "oldRecorderInvocationSpent": true,
+  "rootAbsent": true,
+  "reservedRoot": "/home/administrator/navia-private/b6b-20261115T133115Z",
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

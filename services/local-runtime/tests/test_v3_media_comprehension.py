@@ -6,6 +6,12 @@ from pathlib import Path
 import httpx
 from fastapi.testclient import TestClient
 
+from semantic_head_fixtures import (
+    assert_no_semantic_publication,
+    semantic_head_path,
+    semantic_publication_snapshot,
+)
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.synthesis import DeepSeekStrictGroundedSynthesisProvider, GroundedSynthesisReceipt, MiniMaxGroundedSynthesisProvider, _parse_json_object, synthesis_style, validate_synthesis
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
@@ -571,7 +577,7 @@ def test_stage_b_v2_1_is_revision_hash_bound_and_preserves_v1(tmp_path: Path):
     assert projection["grounded"]["brief"]["text"] == projection["outline"]["summary"]
     assert projection["grounded"]["brief"]["origin"] == "provider"
     assert len(projection["grounded"]["claims"]) == 2
-    path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    path = semantic_head_path(store, private, TASK)
     assert json.loads(path.read_text())["schemaVersion"] == "v3-media-grounded-comprehension/v2.1"
     assert path.stat().st_mode & 0o777 == 0o600
     assert not (private / "grounded-comprehension-v2" / TASK).exists()
@@ -604,8 +610,9 @@ def test_stage_b_invalid_provider_preserves_published_v2_1_bytes(tmp_path: Path)
 
     service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider)
     service.synthesize(TASK, task["revision"], True)
-    path = next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json"))
+    path = semantic_head_path(store, private, TASK)
     before = path.read_bytes()
+    before_publication = semantic_publication_snapshot(store, private, TASK)
     state["invalid"] = True
     try:
         service.synthesize(TASK, task["revision"], True)
@@ -613,6 +620,7 @@ def test_stage_b_invalid_provider_preserves_published_v2_1_bytes(tmp_path: Path)
     except MediaTaskStoreError as error:
         assert error.code == "V3510B_PROVIDER_RESPONSE_INVALID"
     assert path.read_bytes() == before
+    assert semantic_publication_snapshot(store, private, TASK) == before_publication
 
 
 def test_stage_b_route_2_repairs_once_then_composes_closed_brief(tmp_path: Path):
@@ -652,7 +660,7 @@ def test_stage_b_route_2_repairs_once_then_composes_closed_brief(tmp_path: Path)
     assert projection["quality"]["status"] == "complete"
     assert projection["grounded"]["brief"]["origin"] == "deterministic_claim_composer"
     assert len(projection["grounded"]["brief"]["sourceClaimIds"]) == 3
-    assert next((private / "grounded-comprehension-v2.1" / TASK).rglob("*.json")).is_file()
+    assert semantic_head_path(store, private, TASK).is_file()
 
 
 def test_stage_b_route_2_does_not_mask_non_brief_repair_failure(tmp_path: Path):
@@ -687,7 +695,7 @@ def test_stage_b_route_2_does_not_mask_non_brief_repair_failure(tmp_path: Path):
         raise AssertionError("chapter failure must remain fail-closed")
     except MediaTaskStoreError as error:
         assert error.code == "V3510B_CHAPTER_TIME_INVALID"
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_stage_b_route_2_changed_authority_before_commit_publishes_nothing(tmp_path: Path, monkeypatch):
@@ -722,7 +730,7 @@ def test_stage_b_route_2_changed_authority_before_commit_publishes_nothing(tmp_p
         raise AssertionError("changed authority must fail before publication")
     except MediaTaskStoreError as error:
         assert error.code == "V3510B_EVIDENCE_CATALOG_CHANGED"
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_stage_b_route_2_has_no_hidden_retry_when_no_claim_subset_is_valid(tmp_path: Path):
@@ -760,7 +768,7 @@ def test_stage_b_route_2_has_no_hidden_retry_when_no_claim_subset_is_valid(tmp_p
     except MediaTaskStoreError as error:
         assert error.code == "V3510B_BRIEF_LENGTH_INVALID"
     assert calls == {"initial": 1, "repair": 1}
-    assert not (private / "grounded-comprehension-v2.1" / TASK).exists()
+    assert_no_semantic_publication(store, private, TASK)
 
 def test_grounded_answer_retries_contract_failure_before_accepting():
     evidence = [{

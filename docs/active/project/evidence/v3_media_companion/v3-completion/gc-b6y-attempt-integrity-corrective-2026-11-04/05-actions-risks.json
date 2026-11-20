@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "navia-v3-actions-risks/v1",
+  "externalActions": {"chrome":0,"cookieReadOrInjection":0,"runtimeMediaTask":0,"provider":0,"download":0,"realBvid":0,"review":0,"sentinel":0,"authorizationConsumption":0},
+  "cleanup": {"ownedProcesses":0,"runtimePort17861Listening":false,"candidateRetry":false},
+  "remainingRisks": [
+    "A Provider may still consume the full eight-request budget without producing a contract-valid candidate; that remains an honest fail-closed result.",
+    "This checkpoint proves the corrected paths offline; a fresh sealed candidate is required for machine acceptance.",
+    "Independent semantic review remains forbidden until the six-row machine gate is positive."
+  ]
+}

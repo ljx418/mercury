@@ -5,17 +5,36 @@ import { Timeline } from "vis-timeline";
 import "@xyflow/react/dist/style.css";
 import "vis-timeline/styles/vis-timeline-graph2d.min.css";
 import {
+  downloadMediaDisplayFrame,
   downloadMediaEvidenceThumbnail,
   type MediaComprehensionChapter,
-  type MediaComprehensionProjection,
+  type MediaComprehensionProjection as LegacyMediaComprehensionProjection,
+  type MediaDisplayBinding,
+  type MediaDisplayChapter,
+  type MediaDisplayFrame,
   type MediaOutlineTask,
 } from "../../../runtimeClient";
-import { MediaJumpbackController, type MediaJumpbackOrigin, type MediaSeekReceipt } from "./MediaJumpbackController";
+import { MediaJumpbackController, type MediaDisplaySeekReceipt, type MediaJumpbackOrigin, type MediaSeekReceipt } from "./MediaJumpbackController";
 import { mediaChapterPath, mediaTaskPath } from "./MediaWorkspaceRouter";
 import { recordEvidenceReturn } from "./evidenceReturn";
 
+export type MediaComprehensionViewProjection = Omit<LegacyMediaComprehensionProjection, "schemaVersion"> & {
+  schemaVersion: LegacyMediaComprehensionProjection["schemaVersion"] | "navia-semantic-projection/v1";
+};
+type MediaComprehensionProjection = MediaComprehensionViewProjection;
 
-export function SemanticOutlineView({ task, projection, selectedChapterId = null }: { task: MediaOutlineTask; projection: MediaComprehensionProjection; selectedChapterId?: string | null }) {
+
+export type MediaDisplayChapterBinding = {
+  generationId: string;
+  manifestSha256: string;
+  // GC-B6AE-C (F3): the COMPLETE binding of the generation.  The exact
+  // seek target digest is computed from it, so it must be the real one.
+  binding: MediaDisplayBinding;
+  chapters: MediaDisplayChapter[];
+  frames: MediaDisplayFrame[];
+};
+
+export function SemanticOutlineView({ task, projection, selectedChapterId = null, display = null }: { task: MediaOutlineTask; projection: MediaComprehensionProjection; selectedChapterId?: string | null; display?: MediaDisplayChapterBinding | null }) {
   const [presentation, setPresentation] = useState<"video" | "article" | "note" | "column">("video");
   const recoveryFocusPending = useRef(false);
   const frameCount = projection.evidenceCatalog.filter((item) => item.kind === "frame").length;
@@ -54,12 +73,12 @@ export function SemanticOutlineView({ task, projection, selectedChapterId = null
       <FrameStack task={task} projection={projection} evidenceIds={projection.evidenceCatalog.filter((item) => item.kind === "frame").slice(0, 4).map((item) => item.evidenceId)} originKey={`lead-${presentation}`} compact />
     </article>
     {frameCount === 0 ? <VisualEvidenceNotice /> : null}
-  <OutlinePresentationContent task={task} projection={projection} presentation={presentation} />
+  <OutlinePresentationContent task={task} projection={projection} presentation={presentation} display={display} />
   </section>;
 }
 
 
-function OutlinePresentationContent({ task, projection, presentation }: { task: MediaOutlineTask; projection: MediaComprehensionProjection; presentation: "video" | "article" | "note" | "column" }) {
+function OutlinePresentationContent({ task, projection, presentation, display = null }: { task: MediaOutlineTask; projection: MediaComprehensionProjection; presentation: "video" | "article" | "note" | "column"; display?: MediaDisplayChapterBinding | null }) {
   const chapters = projection.outline.chapters;
   if (presentation === "video") return <div data-outline-layout="video">
     <nav className="media-chapter-index" aria-label="章节目录">
@@ -68,7 +87,7 @@ function OutlinePresentationContent({ task, projection, presentation }: { task: 
     <div className="media-chapter-list">
       {chapters.map((chapter, index) => <details id={chapter.chapterId} key={chapter.chapterId} open={index === 0}>
         <summary><span>{String(index + 1).padStart(2, "0")}</span><div><time>{formatTime(chapter.startMs)} - {formatTime(chapter.endMs)}</time><strong>{chapter.title}</strong></div></summary>
-        <div className="media-chapter-body"><ChapterFrameStack task={task} projection={projection} chapter={chapter} /><ChapterCopy task={task} chapter={chapter} /></div>
+        <div className="media-chapter-body"><ChapterFrameStack task={task} projection={projection} chapter={chapter} /><ChapterDisplayFrame task={task} display={display} chapter={chapter} /><ChapterCopy task={task} chapter={chapter} /></div>
       </details>)}
     </div>
   </div>;
@@ -90,6 +109,128 @@ function OutlinePresentationContent({ task, projection, presentation }: { task: 
   </div>;
 }
 
+
+/**
+ * The committed display frame of one chapter.
+ *
+ * The display frame is rendered *alongside* the existing semantic citation
+ * thumbnails: it never replaces them and its frame id never becomes a
+ * semantic evidence id.
+ */
+export function ChapterDisplayFrame({ task, display, chapter }: { task: MediaOutlineTask; display: MediaDisplayChapterBinding | null; chapter: MediaComprehensionChapter }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const displayChapter = display?.chapters.find((item) => item.chapterId === chapter.chapterId) ?? null;
+  const frame = displayChapter
+    ? display?.frames.find((item) => item.frameId === displayChapter.frameId) ?? null
+    : null;
+
+  useEffect(() => {
+    if (!display || !displayChapter || !frame) {
+      setUrl(null);
+      setState("idle");
+      return;
+    }
+    let cancelled = false;
+    let objectUrl: string | null = null;
+    setState("loading");
+    downloadMediaDisplayFrame(task.taskId, display.generationId, frame.frameId)
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setUrl(objectUrl);
+        setState("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setState("failed");
+      });
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [task.taskId, display?.generationId, displayChapter?.frameId, frame?.frameId]);
+
+  if (!display || !displayChapter || !frame) return null;
+  if (state === "failed") {
+    return <p role="status" className="media-display-frame-unavailable">截图不可用</p>;
+  }
+  return <figure className="media-display-frame" data-testid="media-display-frame" data-frame-id={frame.frameId}>
+    {state === "ready" && url
+      ? <img src={url} alt={`章节截图 ${chapter.title}`} width={frame.widthPx} height={frame.heightPx} />
+      : <span role="status">准备截图中</span>}
+    <figcaption>{formatTime(displayChapter.startMs)} - {formatTime(displayChapter.endMs)}</figcaption>
+    <DisplaySeekAction task={task} display={display} chapter={displayChapter} frame={frame} />
+  </figure>;
+}
+
+/**
+ * The exact seek of one committed display frame.
+ *
+ * The action sends the EXACT rational target of the frame through the
+ * production seek adapter.  The receipt keeps the three facts apart: the
+ * target was bound, the command was accepted and an observed time was
+ * available.  A frame that was presented is never claimed.
+ */
+function DisplaySeekAction({
+  task,
+  display,
+  chapter,
+  frame
+}: {
+  task: MediaOutlineTask;
+  display: MediaDisplayChapterBinding;
+  chapter: MediaDisplayChapter;
+  frame: MediaDisplayFrame;
+}) {
+  const [receipt, setReceipt] = useState<MediaDisplaySeekReceipt | null>(null);
+  const [busy, setBusy] = useState(false);
+  const seek = async () => {
+    setBusy(true);
+    setReceipt(null);
+    try {
+      setReceipt(await new MediaJumpbackController().seekToDisplayTarget(
+        task.sourceIdentity,
+        chapter.seekTarget,
+        { startMs: chapter.startMs, endMs: chapter.endMs },
+        "frame",
+        {
+          binding: display.binding,
+          displayGenerationId: display.generationId,
+          manifestSha256: display.manifestSha256,
+          chapterId: chapter.chapterId,
+          frameId: frame.frameId
+        }
+      ));
+    } catch {
+      setReceipt(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <span className="media-seek-control">
+      <button
+        type="button"
+        data-display-seek="true"
+        data-display-seek-chapter={chapter.chapterId}
+        data-display-seek-target={`${chapter.seekTarget.numerator}/${chapter.seekTarget.denominator}`}
+        onClick={(event) => { event.stopPropagation(); void seek(); }}
+        disabled={busy}
+      >{busy ? "定位中…" : "跳到该帧"}</button>
+      {receipt ? (
+        <small
+          role="status"
+          data-display-seek-outcome={receipt.targetBound && receipt.commandAccepted ? "located" : "blocked"}
+          data-display-seek-target-sha256={receipt.targetSha256 ?? ""}
+          data-display-seek-target-bound={String(receipt.targetBound)}
+          data-display-seek-command-accepted={String(receipt.commandAccepted)}
+          data-display-seek-observed-ms={receipt.observedMs === null ? "" : String(receipt.observedMs)}
+          data-display-seek-failure={receipt.failureCode ?? ""}
+        >{receipt.failureCode ? `未定位 · ${receipt.failureCode}` : "已定位"}</small>
+      ) : null}
+    </span>
+  );
+}
 
 function ChapterCopy({ task, chapter }: { task: MediaOutlineTask; chapter: MediaComprehensionChapter }) {
   return <div className="media-chapter-copy"><p>{chapter.thesis}</p><ol>{chapter.keyPoints.map((point) => <li key={point}>{point}</li>)}</ol>{chapter.evidenceNote ? <p className="media-evidence-note"><strong>证据校核</strong>{chapter.evidenceNote}</p> : null}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="从本章播放" /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`chapter-${chapter.chapterId}`} /></div></div>;

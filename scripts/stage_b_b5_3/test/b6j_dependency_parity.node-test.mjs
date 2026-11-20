@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -191,6 +192,8 @@ test("J2: dependencyChildEnvironment maps the prepared environment names, not en
     [CANDIDATE_DEPENDENCY_ENV.ASR_ROOT]: state.asr,
     [CANDIDATE_DEPENDENCY_ENV.VISION_PROVIDER_DB]: state.database,
     [CANDIDATE_DEPENDENCY_ENV.EXTENSION_ROOT]: state.extension,
+    // GC-B6L-R7: the Runtime interpreter is a dependency too.
+    [CANDIDATE_DEPENDENCY_ENV.RUNTIME_PYTHON]: resolved.paths[CANDIDATE_DEPENDENCY_KIND.RUNTIME_PYTHON],
   });
 });
 
@@ -249,12 +252,20 @@ test("J2: a DRIFTED dependency is refused by the identity comparison", () => {
     ownedRoot: makeTempRoot("navia-b6j-probe-"),
     providerMetadataProbe: syntheticProviderMetadataProbe(),
   });
-  // The managed tools change after the preflight.
-  fs.writeFileSync(
-    path.join(state.tools, "active.json"),
-    `${JSON.stringify({ tool: "ffmpeg", version: "1" })}\n`,
-    { mode: 0o600 },
+  // A real active executable replacement changes the sealed authority.
+  const replacement = Buffer.from("#!/bin/sh\nexit 9\n");
+  const replacementDigest = createHash("sha256").update(replacement).digest("hex");
+  const replacementVersion = "synthetic-2";
+  const replacementFile = path.join(
+    state.tools, "versions", "yt-dlp", replacementVersion, replacementDigest, "yt-dlp",
   );
+  fs.mkdirSync(path.dirname(replacementFile), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(replacementFile, replacement, { mode: 0o700 });
+  fs.writeFileSync(path.join(state.tools, "active.json"), `${JSON.stringify({
+    sha256: replacementDigest,
+    version: replacementVersion,
+    verifiedAt: "replacement",
+  })}\n`, { mode: 0o600 });
   const observed = resolveCandidateDependencies({
     repositoryRoot: repoRoot,
     environment: state.environment,
@@ -264,6 +275,30 @@ test("J2: a DRIFTED dependency is refused by the identity comparison", () => {
   const verdict = candidateDependencyDefects(observed, { expected: resolved, mode: "identity" });
   assert.equal(verdict.ok, false);
   assert.ok(verdict.codes.includes(CANDIDATE_DEPENDENCY_CODE.DRIFTED));
+});
+
+test("J2: product-owned managed-tool job maintenance does not change execution identity", () => {
+  const state = createProductState();
+  const before = resolveCandidateDependencies({
+    repositoryRoot: repoRoot,
+    environment: state.environment,
+    ownedRoot: makeTempRoot("navia-b6j-probe-"),
+    providerMetadataProbe: syntheticProviderMetadataProbe(),
+  });
+  fs.writeFileSync(path.join(state.tools, "dependency-jobs.json"), `${JSON.stringify({
+    jobs: { synthetic: { state: "failed" } },
+    latestJobId: "synthetic",
+  })}\n`, { mode: 0o600 });
+  fs.mkdirSync(path.join(state.tools, "staging", "recovered"), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(path.join(state.tools, "staging", "recovered", "part"), "partial", { mode: 0o600 });
+  const after = resolveCandidateDependencies({
+    repositoryRoot: repoRoot,
+    environment: state.environment,
+    ownedRoot: makeTempRoot("navia-b6j-probe-"),
+    providerMetadataProbe: syntheticProviderMetadataProbe(),
+  });
+  const verdict = candidateDependencyDefects(after, { expected: before, mode: "identity" });
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.codes));
 });
 
 test("J2: the preflight and the child identities that DIFFER are refused", () => {
@@ -545,6 +580,10 @@ test("J5: the sequencer refuses an invalid dependency binding BEFORE the authori
     toolRoot: repoRoot,
     snapshotRoot: prepared.snapshotRoot,
     manifestPath: prepared.manifestPath,
+    // GC-B6O: the EXPLICIT prepared private root. The sequencer's
+    // snapshot-native contract probe is bounded by it and fails closed
+    // without it.
+    privateRoot,
     dependencies: prepared.dependencies,
     dependencyFile: driftedFile,
     stageRoot,

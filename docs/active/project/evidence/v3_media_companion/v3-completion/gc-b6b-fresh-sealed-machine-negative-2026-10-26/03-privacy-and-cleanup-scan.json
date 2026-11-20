@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "v3-5.10-b6b-fresh-privacy-cleanup/v1",
+  "batch": "GC-B6B FRESH SEALED SIX-SOURCE CANDIDATE",
+  "runId": "gc-b6b-20261026T125627Z",
+  "scannedAtUtc": "2026-10-26T14:41:29.708Z",
+  "scope": {
+    "scannedFileCount": 25,
+    "note": "The RUN EVIDENCE of this candidate: the candidate lock, the review precommit, the sequencer summary and the two per-source evidence directories. The private roots (the sealed snapshot, the closure manifest, the private dependency object, the stage ledger, the authorization marker and the grants) stay OUTSIDE the repository and are never published."
+  },
+  "scanner": {
+    "secretPatterns": "scripts/stage_b_b5_3/lib/contracts.mjs :: SECRET_PATTERNS",
+    "pathDetector": "scripts/stage_b_b5_3/lib/privacy.mjs :: detectAbsolutePaths",
+    "rawMediaPatterns": [
+      "base64_payload_512_or_longer",
+      "zip_magic"
+    ]
+  },
+  "perFile": [
+    {
+      "file": "00-candidate-lock.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "00-review-precommit.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/b5-source-receipt.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/chrome_launch.log",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/cleanup.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/failure-diagnostic.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/final_disposition.txt",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/isolation.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/privacy-audit.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/provider_lock.txt",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/receipt.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/secret_scan.csv",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-1-BV11t8w6oEtP/task_namespace.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/b5-source-receipt.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/chrome_launch.log",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/cleanup.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/failure-diagnostic.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/final_disposition.txt",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/isolation.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/privacy-audit.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/provider_lock.txt",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/receipt.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/secret_scan.csv",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "bvid-2-BV1QcYx6VEAj/task_namespace.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "sequencer-summary.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    }
+  ],
+  "totals": {
+    "secretHits": 0,
+    "absolutePathHits": 0,
+    "rawMediaPayloadHits": 0
+  },
+  "cleanup": {
+    "ownedProcessesAtCloseout": 0,
+    "ownedProcessLeaks": 0,
+    "runtimePort17861Listening": false,
+    "transientRootsCreatedByThisRun": 0,
+    "note": "The runner removed its own profile and scratch roots in its finally path, the sequencer reported zero owned leaks and zero live owned descendants at the closeout, and the frozen product port is not listening. The eighteen navia-b5-3-* roots in the temporary directory belong to the EARLIER batches (2026-10-25) and were neither counted nor removed: the cleanup is by OWNERSHIP."
+  }
+}

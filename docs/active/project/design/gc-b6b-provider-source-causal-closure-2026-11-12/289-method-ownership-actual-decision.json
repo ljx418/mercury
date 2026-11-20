@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "navia-method-ownership-decision/v1",
+  "atUtc": "2026-11-15T09:23:36.521Z",
+  "reviewTask": "task_5caed0791325",
+  "dispatch": "ctx_1b2f4c87157b",
+  "workerDone": "msg_8bc33fa6ad37",
+  "decision": "OWNERSHIP_READY_41",
+  "exactInventory": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/285-official-record-provenance-and-inventory.json",
+  "acceptedCount": 41,
+  "excludedLeaves": 0,
+  "byteAuthenticityTiers": {
+    "directWrite": 28,
+    "reconstructedStrings": 5,
+    "heredoc": 2,
+    "payloadGeneratorLiteral": 3,
+    "generatedPatchAddedBytesOnly": 2,
+    "explicitDumpRedirectAndMetadataOnly": 1
+  },
+  "damaged740ByteRecordUnrecoverable": true,
+  "originalNumericPythonExits": "UNKNOWN",
+  "globalZeroExtraHistoricalWrites": "UNKNOWN",
+  "memoryMethod": "NONCOMPLIANT_NOT_ROLLED_BACK",
+  "source26Protected8Matched": true,
+  "actualDeletionProven": false,
+  "requiresActualReceiptConfirmation": true,
+  "noProductRetest": true,
+  "noFreshAdmission": true,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

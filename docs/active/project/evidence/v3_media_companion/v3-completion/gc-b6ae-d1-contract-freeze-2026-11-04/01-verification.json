@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "navia-contract-checkpoint-verification/v1",
+  "scope": "D1 contracts and workflow gates only; not product behavior",
+  "commands": [
+    {
+      "command": "python3 scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0,
+      "schemas": 26,
+      "cases": 230,
+      "positive": 69,
+      "negative": 161,
+      "manifestFiles": 40
+    },
+    {
+      "command": "python3 -m pytest scripts/test_verify_gc_b6ae_contracts.py scripts/test_verify_v3_execution_control.py -q",
+      "exitCode": 0,
+      "passed": 48,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "roadmapItems": 13
+    },
+    {
+      "command": "python3 scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "workpacks": 3,
+      "status": "offline_implementation_awaiting_claudecode"
+    },
+    {
+      "command": "sha256sum -c PAYLOAD_MANIFEST.sha256",
+      "scope": "new approved contract package",
+      "exitCode": 0,
+      "files": 40
+    },
+    {
+      "command": "sha256sum -c PAYLOAD_MANIFEST.sha256",
+      "scope": "sealed D0 design",
+      "exitCode": 0,
+      "files": 15
+    },
+    {
+      "command": "sha256sum -c PAYLOAD_MANIFEST.sha256",
+      "scope": "historical D0 review evidence",
+      "exitCode": 0,
+      "files": 4
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "retainedIntermediateFailure": {
+    "phase": "after switching current coordinate to valid implementation",
+    "passed": 47,
+    "failed": 1,
+    "exitCode": 1,
+    "cause": "negative test inherited valid contractRoot/hash from new live control",
+    "fix": "explicit local fixture removal of the two fields; validator unchanged",
+    "focusedRetest": {
+      "passed": 1,
+      "exitCode": 0
+    },
+    "independentFollowup": "same reviewer verified exact single-reference update; other 38 package and 19 reference bytes unchanged"
+  },
+  "notRun": [
+    "Runtime full product suite",
+    "Stage B full product suite",
+    "decoder",
+    "real media or visible candidate",
+    "semantic review",
+    "sentinel"
+  ],
+  "productActions": {
+    "chrome": 0,
+    "runtime": 0,
+    "cookie": 0,
+    "provider": 0,
+    "download": 0,
+    "realBvid": 0,
+    "authorizationCreatedOrConsumed": 0
+  },
+  "libraryBehaviorLimit": "full schema structure and examples, not complete semantic equivalence"
+}

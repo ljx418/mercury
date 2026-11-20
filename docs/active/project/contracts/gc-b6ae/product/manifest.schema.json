@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/manifest/v1",
+  "title": "GC-B6AE D1: manifest",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "binding",
+    "policyId",
+    "decoderIdentitySha256",
+    "timelineMapping",
+    "chapters",
+    "frames"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-display-manifest/v1"
+    },
+    "binding": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+    },
+    "policyId": {
+      "const": "chapter-display-local-v1"
+    },
+    "decoderIdentitySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "timelineMapping": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TimelineMapping"
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Chapter"
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Frame"
+      }
+    }
+  }
+}

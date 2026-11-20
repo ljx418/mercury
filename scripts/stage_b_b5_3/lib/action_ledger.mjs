@@ -14,9 +14,15 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { parseStrictJson, parseVersionEnvelope } from "./strict_json.mjs";
 
 /** Every countable external action of the Stage B runner. */
 export const LEDGER_EVENTS = Object.freeze([
+  // The number of browser PROCESS LAUNCH ATTEMPTS. An attempt that exits
+  // before the browser is established is still an attempt: it must never be
+  // reported as zero external actions.
+  "browserLaunchAttempt",
+  // The number of ESTABLISHED owned browsers.
   "chromeLaunch",
   "visibleWindow",
   "runtimeStart",
@@ -33,10 +39,44 @@ export const LEDGER_EVENTS = Object.freeze([
   "focusEvent",
   "sourceAttempt",
   "sourceCompletion",
+  // The GC-B6AE LOCAL display events.  They are never a runtimeSynthesize,
+  // a providerCall or a download: the display generation is produced
+  // locally, from the media that the task already consumed.
+  "displayOperation",
+  "decodeAttempt",
+  "pngPublished",
 ]);
 
-/** The ledger's schema. */
-export const LEDGER_SCHEMA = "v3-5.10-b5-stage-action/v1";
+/**
+ * The ledger's schema versions.
+ *
+ * `v1` is the HISTORICAL writer schema. It is READ, never rewritten, and
+ * its records are never reinterpreted: a v1 record simply carries no
+ * browser-launch attempt.
+ *
+ * `v2` is the CURRENT writer schema. It adds the browser launch ATTEMPT as
+ * an explicit event, so an attempt that never established a browser is
+ * never reported as zero external actions.
+ */
+export const LEDGER_SCHEMA_V1 = "v3-5.10-b5-stage-action/v1";
+export const LEDGER_SCHEMA_V2 = "v3-5.10-b5-stage-action/v2";
+/**
+ * `v3` is the CURRENT writer schema.  It keeps the fifteen existing event
+ * meanings and adds the three local display events.  A v1 or v2 record is
+ * read historically and is NEVER interpreted as evidence of zero display
+ * work.
+ */
+export const LEDGER_SCHEMA_V3 = "v3-5.10-b5-stage-action/v3";
+/**
+ * The CURRENT writer of the EXISTING candidate family.
+ *
+ * The writer schema is NOT changed by the display family: the historical
+ * candidate keeps writing the bytes it always wrote.  A v3 display record
+ * is written through the EXPLICIT `schemaVersion` dispatch below.
+ */
+export const LEDGER_SCHEMA = LEDGER_SCHEMA_V2;
+/** Every schema version the READER accepts. */
+export const LEDGER_READABLE_SCHEMAS = Object.freeze([LEDGER_SCHEMA_V1, LEDGER_SCHEMA_V2, LEDGER_SCHEMA_V3]);
 
 /**
  * The EXACT record shape of one ledger line.
@@ -54,6 +94,9 @@ export const LEDGER_DETAIL_ENUMS = Object.freeze({
     "authorization_granted",
     "authorization_refused",
     "chrome_launched",
+    // The GC-B6L browser LAUNCH ATTEMPT: a process launch that never
+    // established a browser is still an external action.
+    "browser_launch_attempted",
     "cookie_injected",
     "owned_window_focused",
     "runtime_started",
@@ -64,8 +107,108 @@ export const LEDGER_DETAIL_ENUMS = Object.freeze({
   ]),
 });
 
-/** The allowed detail KEYS. */
+/** The allowed detail KEYS of the v1 and v2 records. */
 export const LEDGER_DETAIL_KEYS = Object.freeze(Object.keys(LEDGER_DETAIL_ENUMS));
+
+/**
+ * The v3 display stages.
+ *
+ * A v3 display record carries the exact stage of its event.  The v1 and v2
+ * stage vocabulary is unchanged, so an old record keeps its meaning.
+ */
+export const LEDGER_DISPLAY_STAGES = Object.freeze([
+  "display_operation_reserved",
+  "display_decode_attempted",
+  "display_png_published",
+]);
+
+/** The exact detail keys of a v3 display record. */
+export const LEDGER_DISPLAY_DETAIL_KEYS = Object.freeze(["stage", "order", "operationId", "sequence"]);
+
+/** The display events of the v3 ledger. */
+export const LEDGER_DISPLAY_EVENTS = Object.freeze(["displayOperation", "decodeAttempt", "pngPublished"]);
+
+const UUID_PATTERN = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+
+/**
+ * Validate the detail of a v3 display record.
+ *
+ * The detail must carry exactly the stage, the six-source registry order,
+ * the operation identity and the monotonic journal sequence.
+ */
+function validateDisplayDetail(detail) {
+  if (!detail || typeof detail !== "object" || Array.isArray(detail)) {
+    return { ok: false, reason: "detail_not_an_object" };
+  }
+  const keys = Object.keys(detail).sort();
+  const expected = [...LEDGER_DISPLAY_DETAIL_KEYS].sort();
+  if (keys.length !== expected.length || keys.some((key, index) => key !== expected[index])) {
+    return { ok: false, reason: "display_detail_key_set_invalid" };
+  }
+  if (!LEDGER_DISPLAY_STAGES.includes(detail.stage)) {
+    return { ok: false, reason: "display_detail_stage_invalid" };
+  }
+  if (typeof detail.order !== "string" || detail.order.length !== 1 || !/^[1-6]$/.test(detail.order)) {
+    return { ok: false, reason: "display_detail_order_invalid" };
+  }
+  if (typeof detail.operationId !== "string" || detail.operationId.length !== 36 || !UUID_PATTERN.test(detail.operationId)) {
+    return { ok: false, reason: "display_detail_operation_id_invalid" };
+  }
+  if (!Number.isSafeInteger(detail.sequence) || detail.sequence < 1) {
+    return { ok: false, reason: "display_detail_sequence_invalid" };
+  }
+  return { ok: true, reason: null };
+}
+
+/** Validate the display-only wire payload shared by the projector and v3 ledger. */
+export function validateDisplayLedgerEvent(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)
+    || Object.keys(value).sort().join(",") !== "count,detail,event") {
+    return { ok: false, reason: "display_event_key_set_invalid" };
+  }
+  if (!LEDGER_DISPLAY_EVENTS.includes(value.event)) return { ok: false, reason: "unknown_display_event" };
+  const detail = validateDisplayDetail(value.detail);
+  if (!detail.ok) return detail;
+  const stage = {
+    displayOperation: "display_operation_reserved", decodeAttempt: "display_decode_attempted",
+    pngPublished: "display_png_published"
+  }[value.event];
+  if (value.detail.stage !== stage) return { ok: false, reason: "display_event_stage_mismatch" };
+  if (!Number.isSafeInteger(value.count) || (value.event === "pngPublished"
+    ? value.count < 2 || value.count > 12 : value.count !== 1)) {
+    return { ok: false, reason: "display_event_count_invalid" };
+  }
+  return { ok: true, reason: null };
+}
+
+function validateV3LedgerRecord(record) {
+  if (Object.keys(record).sort().join(",") !== [...LEDGER_RECORD_KEYS].sort().join(",")) {
+    return { ok: false, reason: "record_key_set_invalid" };
+  }
+  if (!Number.isSafeInteger(record.count) || record.count < 1) {
+    return { ok: false, reason: "count_not_a_positive_safe_integer" };
+  }
+  if (typeof record.candidateRunId !== "string"
+    || record.candidateRunId.length !== 23 || !/^gc-b6b-[0-9]{8}T[0-9]{6}Z$/.test(record.candidateRunId)) {
+    return { ok: false, reason: "candidate_run_id_invalid" };
+  }
+  if (typeof record.at !== "string" || !ISO_TIMESTAMP.test(record.at)) {
+    return { ok: false, reason: "timestamp_invalid" };
+  }
+  if (!isCanonicalInstant(record.at)) return { ok: false, reason: "timestamp_not_a_real_instant" };
+  if (LEDGER_DISPLAY_EVENTS.includes(record.event)) {
+    return validateDisplayLedgerEvent({ event: record.event, count: record.count, detail: record.detail });
+  }
+  if (record.detail === null) return { ok: true, reason: null };
+  if (!record.detail || typeof record.detail !== "object" || Array.isArray(record.detail)
+    || Object.keys(record.detail).join(",") !== "stage") {
+    return { ok: false, reason: "detail_key_set_invalid" };
+  }
+  if (!LEDGER_DETAIL_ENUMS.stage.includes(record.detail.stage)) {
+    return { ok: false, reason: "detail_value_not_allowed_stage" };
+  }
+  return { ok: true, reason: null };
+}
 
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 
@@ -74,6 +217,36 @@ const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
  *
  * @returns {{ok: boolean, reason: string|null}}
  */
+/**
+ * A canonical UTC instant.
+ *
+ * The lexical pattern is not enough: `2026-02-30T00:00:00.000Z` matches the
+ * pattern but is not a date.  The instant must be a real Gregorian instant
+ * and it must survive a strict parse and format round trip.
+ */
+export function isCanonicalInstant(value) {
+  if (typeof value !== "string") return false;
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})\.(\d{3})Z$/.exec(value);
+  if (!match) return false;
+  const [, year, month, day, hour, minute, second, millisecond] = match;
+  const date = new Date(Date.UTC(
+    Number(year), Number(month) - 1, Number(day),
+    Number(hour), Number(minute), Number(second), Number(millisecond)
+  ));
+  if (Number.isNaN(date.getTime())) return false;
+  const roundTrip = [
+    date.getUTCFullYear().toString().padStart(4, "0"),
+    "-", (date.getUTCMonth() + 1).toString().padStart(2, "0"),
+    "-", date.getUTCDate().toString().padStart(2, "0"),
+    "T", date.getUTCHours().toString().padStart(2, "0"),
+    ":", date.getUTCMinutes().toString().padStart(2, "0"),
+    ":", date.getUTCSeconds().toString().padStart(2, "0"),
+    ".", date.getUTCMilliseconds().toString().padStart(3, "0"),
+    "Z"
+  ].join("");
+  return roundTrip === value;
+}
+
 export function validateLedgerRecord(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) {
     return { ok: false, reason: "record_not_an_object" };
@@ -83,11 +256,15 @@ export function validateLedgerRecord(record) {
       return { ok: false, reason: `unknown_key_${key}` };
     }
   }
-  if (record.schemaVersion !== LEDGER_SCHEMA) {
+  if (!LEDGER_READABLE_SCHEMAS.includes(record.schemaVersion)) {
     return { ok: false, reason: "schema_version_mismatch" };
   }
   if (typeof record.event !== "string" || !LEDGER_EVENTS.includes(record.event)) {
     return { ok: false, reason: "unknown_event" };
+  }
+  if (record.schemaVersion === LEDGER_SCHEMA_V3) return validateV3LedgerRecord(record);
+  if (LEDGER_DISPLAY_EVENTS.includes(record.event)) {
+    return { ok: false, reason: "display_event_schema_mismatch" };
   }
   if (!Number.isInteger(record.count) || record.count < 0) {
     return { ok: false, reason: "count_not_a_non_negative_integer" };
@@ -97,6 +274,9 @@ export function validateLedgerRecord(record) {
   }
   if (typeof record.at !== "string" || !ISO_TIMESTAMP.test(record.at)) {
     return { ok: false, reason: "timestamp_invalid" };
+  }
+  if (!isCanonicalInstant(record.at)) {
+    return { ok: false, reason: "timestamp_not_a_real_instant" };
   }
   if (record.detail !== undefined) {
     if (!record.detail || typeof record.detail !== "object" || Array.isArray(record.detail)) {
@@ -134,20 +314,23 @@ function ensureDir(directory) {
 }
 
 /** Append one event. The file is append-only: nothing is ever rewritten. */
-export function appendLedgerEvent({ stageRoot, event, candidateRunId, count = 1, at = new Date().toISOString(), detail = null }) {
+export function appendLedgerEvent({ stageRoot, event, candidateRunId, count = 1, at = new Date().toISOString(), detail = null, schemaVersion = LEDGER_SCHEMA }) {
   if (!LEDGER_EVENTS.includes(event)) {
     throw new Error(`The stage ledger does not know the event "${event}".`);
   }
-  ensureDir(stageRoot);
+  if (!LEDGER_READABLE_SCHEMAS.includes(schemaVersion)) {
+    throw new Error(`The stage ledger does not know the schema version "${schemaVersion}".`);
+  }
+  if (schemaVersion !== LEDGER_SCHEMA_V3) ensureDir(stageRoot);
   const file = path.join(stageRoot, "stage-actions.jsonl");
   const record = {
-    schemaVersion: LEDGER_SCHEMA,
+    schemaVersion,
     event,
-    count: Number(count) || 0,
+    count: schemaVersion === LEDGER_SCHEMA_V3 ? count : Number(count) || 0,
     candidateRunId: candidateRunId ?? null,
     at,
   };
-  if (detail !== null && detail !== undefined) {
+  if (schemaVersion === LEDGER_SCHEMA_V3 || (detail !== null && detail !== undefined)) {
     // The detail may only carry a small, nonsecret classification.
     record.detail = detail;
   }
@@ -155,23 +338,51 @@ export function appendLedgerEvent({ stageRoot, event, candidateRunId, count = 1,
   if (!verdict.ok) {
     throw new Error(`The stage ledger record is invalid: ${verdict.reason}.`);
   }
+  if (schemaVersion === LEDGER_SCHEMA_V3) ensureDir(stageRoot);
   fs.appendFileSync(file, `${JSON.stringify(record)}\n`, { mode: 0o600 });
   return record;
 }
 
-/** Read every event of the ledger. A malformed line is SKIPPED, not fatal. */
+/** Reconcile retained facts without rewriting history; nonzero malformed makes all totals diagnostic only. */
 export function readLedgerEvents({ stageRoot }) {
   const file = path.join(stageRoot, "stage-actions.jsonl");
   if (!fs.existsSync(file)) return { events: [], malformed: 0 };
   const events = [];
+  const displayStreams = new Map();
   let malformed = 0;
-  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
-    if (!line.trim()) continue;
+  const bytes = fs.readFileSync(file);
+  let start = 0;
+  for (let index = 0; index <= bytes.length; index++) {
+    if (index !== bytes.length && bytes[index] !== 10) continue;
+    const line = bytes.subarray(start, index);
+    start = index + 1;
+    if (!line.toString("utf8").trim()) continue;
     try {
-      const parsed = JSON.parse(line);
+      const envelope = parseVersionEnvelope(line);
+      const parsed = envelope.schemaVersions.includes(LEDGER_SCHEMA_V3)
+        ? parseStrictJson(line) : envelope.value;
       // Only an EXACTLY valid record counts. A malformed, truncated or
       // unknown line is counted AND it breaks the integrity of the ledger.
       if (validateLedgerRecord(parsed).ok) {
+        if (parsed.schemaVersion === LEDGER_SCHEMA_V3 && LEDGER_DISPLAY_EVENTS.includes(parsed.event)) {
+          const detail = parsed.detail;
+          const key = JSON.stringify([parsed.candidateRunId, detail.operationId]);
+          let stream = displayStreams.get(key);
+          if (!stream) {
+            stream = { next: 1, order: detail.order, rows: new Map() };
+            displayStreams.set(key, stream);
+          }
+          const previous = stream.rows.get(detail.sequence);
+          if (previous) {
+            if (previous.event !== parsed.event || previous.count !== parsed.count
+              || previous.detail.stage !== detail.stage || previous.detail.order !== detail.order) malformed += 1;
+            continue;
+          }
+          // A physical gap/conflict remains invalid even if later lines fill or replay it.
+          if (detail.sequence !== stream.next || detail.order !== stream.order) malformed += 1;
+          stream.next = Math.max(stream.next, detail.sequence + 1);
+          stream.rows.set(detail.sequence, parsed);
+        }
         events.push(parsed);
       } else {
         malformed += 1;
@@ -183,9 +394,7 @@ export function readLedgerEvents({ stageRoot }) {
   return { events, malformed };
 }
 
-/** The totals of the WHOLE stage and of ONE candidate run. */
-export function readStageTotals({ stageRoot, candidateRunId = null }) {
-  const { events, malformed } = readLedgerEvents({ stageRoot });
+function stageTotalsFromRead({ events, malformed }, candidateRunId) {
   const stage = {};
   const candidate = {};
   const runs = new Set();
@@ -201,6 +410,12 @@ export function readStageTotals({ stageRoot, candidateRunId = null }) {
     stage[key] = stage[key] ?? 0;
     candidate[key] = candidate[key] ?? 0;
   }
+  // The v3 display events are counted with the same rule.  They are NOT
+  // part of the legacy event list: a missing v3 epoch never means a zero.
+  for (const key of LEDGER_DISPLAY_EVENTS) {
+    stage[key] = stage[key] ?? 0;
+    candidate[key] = candidate[key] ?? 0;
+  }
   return {
     stage,
     candidate,
@@ -209,6 +424,17 @@ export function readStageTotals({ stageRoot, candidateRunId = null }) {
     malformedLines: malformed,
     integrityOk: malformed === 0,
   };
+}
+
+/** Reconciled facts and both scopes from ONE retained-file snapshot. */
+export function readStageAccounting({ stageRoot, candidateRunId = null }) {
+  const ledger = readLedgerEvents({ stageRoot });
+  return { ledger, totals: stageTotalsFromRead(ledger, candidateRunId) };
+}
+
+/** The totals of the WHOLE stage and of ONE candidate run. */
+export function readStageTotals({ stageRoot, candidateRunId = null }) {
+  return readStageAccounting({ stageRoot, candidateRunId }).totals;
 }
 
 /**
@@ -222,13 +448,21 @@ export function openStageLedger({ stageRoot, candidateRunId }) {
   return {
     stageRoot,
     candidateRunId,
-    record(event, count = 1, detail = null) {
+    /**
+     * Record one event.
+     *
+     * The writer schema is the historical one unless the caller EXPLICITLY
+     * dispatches a different family, which is how the GC-B6AE display
+     * records are written without changing a single historical byte.
+     */
+    record(event, count = 1, detail = null, { schemaVersion = LEDGER_SCHEMA } = {}) {
       return appendLedgerEvent({
         stageRoot,
         event,
         candidateRunId,
         count,
         detail,
+        schemaVersion,
       });
     },
     totals,

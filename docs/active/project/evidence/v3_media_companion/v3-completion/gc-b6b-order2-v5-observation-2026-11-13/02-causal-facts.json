@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "navia-single-source-causal-facts/v1",
+  "comprehensionTransport": {
+    "recordedAttempts": 1,
+    "upstreamHttpStatus": 429,
+    "errorFamily": "http_error",
+    "runtimePublicStatus": 503,
+    "limitReason": "unknown",
+    "limitDuration": "unknown",
+    "keyExpiration": "not_inferred",
+    "claudeCodeQuota": "not_measured"
+  },
+  "sourceProducer": {
+    "schemaVersion": "navia-media-source-producer-diagnostic/v5",
+    "binding": {
+      "taskIdMatched": true,
+      "sourceIdentityMatched": true,
+      "acquisitionMatched": true
+    },
+    "observation": {
+      "descriptorState": "ready",
+      "lastObservationPhase": "transport_read",
+      "exceptionFamily": "value",
+      "causeClass": "untagged",
+      "enteredCount": 1,
+      "completedCount": 0,
+      "transport": {
+        "readState": "read",
+        "byteCount": 187,
+        "payloadClass": "failure_envelope",
+        "wrapperFailure": {
+          "operation": "merge_observation",
+          "exceptionFamily": "timeline",
+          "causeClass": "untagged"
+        }
+      }
+    },
+    "stages": {
+      "pending_proof": {
+        "outcome": "refused",
+        "refusal": "pending_proof_observation_absent"
+      },
+      "mapping_finalization": {
+        "outcome": "unreached",
+        "refusal": "none"
+      },
+      "callback_dispatch": {
+        "outcome": "refused",
+        "refusal": "callback_no_cache_provenance"
+      },
+      "qualification": {
+        "outcome": "unreached",
+        "refusal": "none"
+      },
+      "write_completion": {
+        "outcome": "unreached",
+        "refusal": "none"
+      }
+    },
+    "exactInnerCause": "unknown",
+    "physicalFixProved": false,
+    "realCodecInferredFromAuthoredControl": false
+  },
+  "publicationPresent": false,
+  "displayBindingBranch": null,
+  "globalVisionHttpCount": null
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "navia-signal-finality-qualification-progress/v1",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/bounded offline dual I1 ACCEPTED, candidate held",
+  "originalBinding": {
+    "logicalSessionId": "80656c7b-bc24-489d-b14c-dc7ccf3c6556",
+    "terminal": "term_a1cbe4d8-1dbb-446b-8151-bdf0f12adba6",
+    "mode": "official_context_only_task_lifecycle",
+    "automaticProcessRecognitionFixed": false,
+    "actualReadOnlyWorkerDone": "msg_e09dfb146433"
+  },
+  "implementation": {
+    "workerDone": "msg_480c3a681177",
+    "sourceSnapshot": "115-signal-finality-static-return.json",
+    "changedFiles": 2,
+    "sourceFiles": 25,
+    "productionUnchanged": true,
+    "testDefinitionsRetained": 37
+  },
+  "QSIG": {
+    "attemptId": "signal-qual-s2-01",
+    "actualNamedPass": true,
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "durationMs": 283.272471,
+    "other36DefinitionsNotExecutedNotPass": true,
+    "cleanup": {
+      "entries": 22,
+      "rawFilesUnchanged": 8,
+      "groupsClosed": 4,
+      "originalOwnedAbsent": true,
+      "originalPidsAbsent": true,
+      "sourceFilesStable": 25,
+      "selectedPathsStable": 2141,
+      "pathKindEntriesStable": 2291,
+      "qualifiedToolsStable": 7,
+      "sha256": "168f9bdfb649d6566506b749f98dd5086cc9371167c3f8a003777d5435f0a7ae"
+    },
+    "logSha256": "492e7e25ea89218d719dc6d4f0e9ee46c7a768e21f8c17d019e6f882b57332f2",
+    "receiptSha256": "17807074ae0747057681f653a7b421594c4204f6d9ed800d15b1eb5495bb9181"
+  },
+  "P5_03": {
+    "attemptId": "signal-qual-whole-stageb-03",
+    "dispatchId": "ctx_218374ec28da",
+    "taskId": "task_94f8782724aa",
+    "terminal": "term_25697dc33da43e24f3c1fd471b057a8e",
+    "dispatchState": "worker_done_succeeded",
+    "inputSha256": "ca79e14d3f3f91364dbe5e6849dc66dd5c7bf19799ddfcb82cb30253b25d6d18",
+    "claimCreatedAfterFiveValidators0": true,
+    "actualResult": {
+      "isolatedPassed": 6,
+      "isolatedFailed": 0,
+      "isolatedMs": 6786.25458,
+      "mainTests": 1506,
+      "mainPassed": 1506,
+      "mainFailed": 0,
+      "mainMs": 4770328.555887,
+      "skipped": 0,
+      "warnings": 0,
+      "originalExit": 0,
+      "wrapperExit": 0,
+      "S2Passed": true,
+      "ACLPassed": true,
+      "externalCanaryNotRunNotPass": true
+    },
+    "workerDone": "msg_b7ae53c27ff0",
+    "logSha256": "fe9e1d7e673dfd402dfee8ac0d283b2447689bedec8804e43ee2b75681db50cf",
+    "receiptSha256": "da3c533d916d8e01457d31f1c895513acd2b2c38d6f73bd3f359c6d3e2b24e86",
+    "cleanup": {
+      "sha256": "77828eba1e830a8816579bafe0c131a34b5c3c3fbd32b4aa395f1112c9dd40fd",
+      "entries": 215,
+      "regularFiles": 165,
+      "rawFilesUnchanged": 16,
+      "groupsClosed": 8,
+      "originalPidsAbsent": true,
+      "originalOwnedAbsent": true,
+      "sourceFilesStable": 25,
+      "selectedPathsStable": 2141,
+      "pathKindEntriesStable": 2291,
+      "qualifiedToolsStable": 7
+    }
+  },
+  "pending": [],
+  "priorP5NegativesRetained": true,
+  "liveCandidateAllowed": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "noGitWrite": true,
+  "I1": {
+    "status": "BOTH_ACTUAL_ACCEPT",
+    "packet": "118-concentrated-final-i1-packet.md",
+    "architecture": {
+      "dispatchId": "ctx_cc5250d418b8",
+      "taskId": "task_aa613ac167b6",
+      "decision": "ACCEPT",
+      "messageId": "msg_e8e84cca9814"
+    },
+    "test": {
+      "dispatchId": "ctx_688fee34e8f6",
+      "taskId": "task_8f7ab074da37",
+      "decision": "ACCEPT",
+      "messageId": "msg_c4308baef0fe",
+      "scope": "bounded offline workpack only"
+    }
+  },
+  "currentGoalCompleted": true,
+  "checkpoint": "119-signal-finality-codex-checkpoint.md",
+  "programB6Completed": false,
+  "nextGate": "separately admitted fresh sealed candidate readiness"
+}

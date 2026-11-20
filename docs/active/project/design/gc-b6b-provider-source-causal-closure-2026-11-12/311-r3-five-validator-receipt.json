@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-p2-r3-validator-receipt/v1",
+  "atUtc": "2026-11-15T14:58:13.416Z",
+  "authority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/309-p2-r3-r4-single-candidate-admission.md",
+  "authorityRoot": "/home/administrator/navia-private/b6b-r3-authority-20261115T145647Z",
+  "records": [
+    {
+      "name": "verify_v3_execution_control.py",
+      "chunk_id": "5d6b3a",
+      "wall_time_seconds": 0.000028134,
+      "exit_code": 0,
+      "original_token_count": 20,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review\n"
+    },
+    {
+      "name": "verify_v3_stage_packet.py",
+      "chunk_id": "401c79",
+      "wall_time_seconds": 0.000009582,
+      "exit_code": 0,
+      "original_token_count": 18,
+      "output": "V3 stage packet OK: 3 workpacks, status=authorized_awaiting_claudecode\n"
+    },
+    {
+      "name": "verify_v3_delivery_plan.py",
+      "chunk_id": "3e7f58",
+      "wall_time_seconds": 0.245054709,
+      "exit_code": 0,
+      "original_token_count": 18,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS\n"
+    },
+    {
+      "name": "verify_gc_b6ae_contracts.py",
+      "chunk_id": "d67cfe",
+      "wall_time_seconds": 1.425558309,
+      "exit_code": 0,
+      "original_token_count": 56,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}\n"
+    },
+    {
+      "name": "verify_gc_b6b_source_proof_policy.py",
+      "chunk_id": "db130b",
+      "wall_time_seconds": 3.944771468,
+      "exit_code": 0,
+      "original_token_count": 32,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}\n"
+    }
+  ],
+  "productBehaviorProven": false,
+  "allFiveZero": true
+}

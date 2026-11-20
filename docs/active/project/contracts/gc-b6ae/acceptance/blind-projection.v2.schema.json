@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-blind-projection/v2"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+        },
+        "bvid": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+        },
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+        },
+        "taskRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sourceIdentity": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+        }
+      },
+      "required": [
+        "order",
+        "bvid",
+        "taskId",
+        "taskRevision",
+        "sourceIdentity"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewBindingSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "protocol": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Protocol"
+        }
+      },
+      "required": [
+        "reviewBindingSha256",
+        "protocol"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/BlindEvidence"
+      },
+      "minItems": 1,
+      "maxItems": 9007199254740991
+    },
+    "thumbnails": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/SemanticThumbnail"
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "displayPngs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayPng"
+      },
+      "minItems": 2,
+      "maxItems": 12
+    },
+    "seekMap": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2"
+    },
+    "content": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/BlindContent"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "review",
+    "evidence",
+    "thumbnails",
+    "displayPngs",
+    "seekMap",
+    "content"
+  ],
+  "additionalProperties": false
+}

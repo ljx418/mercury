@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "v3-5.10-b6b-fresh-machine-rows/v1",
+  "batch": "GC-B6B FRESH SEALED SIX-SOURCE CANDIDATE",
+  "runId": "gc-b6b-20261026T125627Z",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "machineGatePositive": false,
+  "counts": {
+    "complete": 0,
+    "limited": 0,
+    "blocked": 1,
+    "failed": 1,
+    "total": 2
+  },
+  "aggregateFailures": [
+    "AGG_FAILED_SOURCE",
+    "AGG_INCOMPLETE_ATTEMPT_SET",
+    "AGG_FAILED_SOURCE",
+    "AGG_FAILED_SOURCE"
+  ],
+  "rows": [
+    {
+      "order": "1",
+      "bvid": "BV11t8w6oEtP",
+      "registryOrder": "1",
+      "attempted": true,
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+      "finishReason": "blocked",
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "muteAudioVerified": true,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "stageADiagnostic": {
+        "code": "B6_STAGE_A_AUTHORITY_TIMEOUT",
+        "phase": "authority-timeout",
+        "authorityPollCount": 98,
+        "authorityRowCount": 0,
+        "exactIdentityMatchCount": 0,
+        "authorityStateClass": "absent",
+        "mediaTaskPollCount": 0,
+        "mediaTaskRowCount": 0,
+        "mediaTaskStateClass": "absent",
+        "elapsedBucket": "5m-20m",
+        "enableState": "failed",
+        "permissionState": "denied",
+        "resolveStatusClass": "absent"
+      },
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 501,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0
+      },
+      "executionRoots": {
+        "productRootSource": "snapshot",
+        "runtimeTreeSha256": "d449731e7fdb214b89993047244c1e188acfc3f199798a4e9de1a21f914833f0",
+        "extensionTreeSha256": "d458b1bea082b1d5deba1ee0c62fdb4faa26c9550a261cd72493f2edccb52be4",
+        "harnessTreeSha256": "288c7c1d67cd8a5083506702582cf31da10c0ebbc14f1621c3671daeb48d9f2f",
+        "runnerFileSha256": "45f369629a712b1597245a19efec9edad2d976405c24a7c3df1163e9ee020f20",
+        "protocol": {
+          "rubricSha256": "60a32cd9a9334a702a6b588ae864194426c82c7130d43cd2f979748e1255f5de",
+          "promptSha256": "6c1f53f2aab1981937aa0f97f8c95a9102ed0ff763e30212bc65ae89826e87d2"
+        }
+      },
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 1,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": true
+      }
+    },
+    {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj",
+      "registryOrder": "2",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "B6_DEPENDENCY_INPUT_DRIFTED",
+      "finishReason": "failed",
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "muteAudioVerified": false,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "authorityPollCount": 0,
+        "authorityRowCount": 0,
+        "exactIdentityMatchCount": 0,
+        "authorityStateClass": "absent",
+        "mediaTaskPollCount": 0,
+        "mediaTaskRowCount": 0,
+        "mediaTaskStateClass": "absent",
+        "elapsedBucket": "under-1m",
+        "enableState": "not-attempted",
+        "permissionState": "unknown",
+        "resolveStatusClass": "absent"
+      },
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 501,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0
+      },
+      "executionRoots": {
+        "productRootSource": "snapshot",
+        "runtimeTreeSha256": "d449731e7fdb214b89993047244c1e188acfc3f199798a4e9de1a21f914833f0",
+        "extensionTreeSha256": "d458b1bea082b1d5deba1ee0c62fdb4faa26c9550a261cd72493f2edccb52be4",
+        "harnessTreeSha256": "288c7c1d67cd8a5083506702582cf31da10c0ebbc14f1621c3671daeb48d9f2f",
+        "runnerFileSha256": "45f369629a712b1597245a19efec9edad2d976405c24a7c3df1163e9ee020f20",
+        "protocol": {
+          "rubricSha256": "60a32cd9a9334a702a6b588ae864194426c82c7130d43cd2f979748e1255f5de",
+          "promptSha256": "6c1f53f2aab1981937aa0f97f8c95a9102ed0ff763e30212bc65ae89826e87d2"
+        }
+      },
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 0,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": true
+      }
+    },
+    {
+      "order": "3",
+      "bvid": "BV1v58B6GEan",
+      "registryOrder": "3",
+      "attempted": false,
+      "disposition": "failed",
+      "failureCode": null,
+      "finishReason": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": null,
+      "muteAudioVerified": null,
+      "cleanup": null,
+      "stageADiagnostic": null,
+      "executionClosure": null,
+      "executionRoots": null,
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 0,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": false
+      }
+    },
+    {
+      "order": "4",
+      "bvid": "BV1M5tJ6kEvw",
+      "registryOrder": "4",
+      "attempted": false,
+      "disposition": "failed",
+      "failureCode": null,
+      "finishReason": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": null,
+      "muteAudioVerified": null,
+      "cleanup": null,
+      "stageADiagnostic": null,
+      "executionClosure": null,
+      "executionRoots": null,
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 0,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": false
+      }
+    },
+    {
+      "order": "5",
+      "bvid": "BV1HTbi6LERi",
+      "registryOrder": "5",
+      "attempted": false,
+      "disposition": "failed",
+      "failureCode": null,
+      "finishReason": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": null,
+      "muteAudioVerified": null,
+      "cleanup": null,
+      "stageADiagnostic": null,
+      "executionClosure": null,
+      "executionRoots": null,
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 0,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": false
+      }
+    },
+    {
+      "order": "6",
+      "bvid": "BV1qM9fB8Eb2",
+      "registryOrder": "6",
+      "attempted": false,
+      "disposition": "failed",
+      "failureCode": null,
+      "finishReason": null,
+      "providerOutboundHttpAttempts": null,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "uploadCounters": null,
+      "muteAudioVerified": null,
+      "cleanup": null,
+      "stageADiagnostic": null,
+      "executionClosure": null,
+      "executionRoots": null,
+      "audits": {
+        "secretHitCount": 0,
+        "audioOutputCount": 0,
+        "tabCaptureCount": 0,
+        "focusEventCount": 0,
+        "ownedProcessLeakCount": 0,
+        "cleanupComplete": false
+      }
+    }
+  ]
+}

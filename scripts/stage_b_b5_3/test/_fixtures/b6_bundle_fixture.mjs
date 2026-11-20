@@ -59,6 +59,17 @@ export function buildBundleFixture({ order = 1, mutate = null } = {}) {
       thumbnailAvailable: index === 1,
     });
   }
+  const secondFrameText = evidenceText(4);
+  evidence.push({
+    evidenceId: `mtr_${String(5).padStart(32, "0")}`,
+    taskId,
+    kind: "frame",
+    timestampStartMs: 9_000,
+    timestampEndMs: 9_900,
+    contentSha256: sha256Hex(Buffer.from(normalizeEvidenceText(secondFrameText), "utf8")),
+    text: secondFrameText,
+    thumbnailAvailable: true,
+  });
 
   const catalogSha256 = evidenceCatalogSha256(evidence);
   const receipt = frozenReceipt({ requestCount: 3 });
@@ -102,22 +113,22 @@ export function buildBundleFixture({ order = 1, mutate = null } = {}) {
   const seekMap = {
     schemaVersion: "v3-5.10-b6-seek-map/v1",
     mediaDurationMs,
-    chapters: derivative.chapters.map((chapter) => ({
+    chapters: derivative.chapters.map((chapter, index) => ({
       chapterId: chapter.chapterId,
       order: chapter.order,
       startMs: chapter.startMs,
       endMs: chapter.endMs,
       evidenceIds: [...chapter.evidenceIds],
-      representativeFrameEvidenceId: evidence[1].evidenceId,
-      seekTimeMs: chapter.startMs,
+      representativeFrameEvidenceId: evidence[index === 0 ? 1 : 4].evidenceId,
+      seekTimeMs: evidence[index === 0 ? 1 : 4].timestampStartMs,
     })),
   };
 
-  const thumbnails = [{
-    evidenceId: evidence[1].evidenceId,
+  const thumbnails = [evidence[1], evidence[4]].map((item) => ({
+    evidenceId: item.evidenceId,
     sha256: sha256Hex(PNG_BYTES),
     bytes: PNG_BYTES,
-  }];
+  }));
 
   const source = {
     order: String(order),

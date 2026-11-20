@@ -89,7 +89,7 @@ function createRuntimeDatabase(dbPath) {
  * when the Provider attempt fails: it carries the ACTUAL number of outbound
  * Provider HTTP attempts.
  */
-function startRuntimeDouble({ failureCode, httpStatus, diagnosticPath = null, outboundHttpAttempts = 1 }) {
+function startRuntimeDouble({ failureCode, httpStatus, diagnosticPath = null, outboundHttpAttempts = 1, mediaTaskRoot = null }) {
   const server = http.createServer((request, response) => {
     const send = (status, value) => {
       response.writeHead(status, { "content-type": "application/json" });
@@ -125,17 +125,80 @@ function startRuntimeDouble({ failureCode, httpStatus, diagnosticPath = null, ou
       return;
     }
     if (url.includes("/comprehension/synthesize")) {
+      // GC-B6Q-R: the DURABLE attempt journal of the task. The production
+      // Runtime creates it before the first send and commits one record per
+      // outbound attempt, so the double does exactly the same.
+      if (mediaTaskRoot) {
+        const journalDirectory = path.join(mediaTaskRoot, "product-evidence", "diagnostics", TASK_ID);
+        fs.mkdirSync(journalDirectory, { recursive: true, mode: 0o700 });
+        const journalRecords = [];
+        for (let sequence = 1; sequence <= Number(outboundHttpAttempts ?? 0); sequence += 1) {
+          journalRecords.push(JSON.stringify({
+            schemaVersion: "v3-media-provider-attempt-journal/v1",
+            taskId: TASK_ID,
+            sequence,
+          }));
+        }
+        fs.writeFileSync(
+          path.join(journalDirectory, "provider-attempt-journal.jsonl"),
+          journalRecords.map((line) => `${line}\n`).join(""),
+        );
+      }
       // The structured Runtime failure: an allowlisted frozen code.
       if (diagnosticPath) {
         fs.mkdirSync(path.dirname(diagnosticPath), { recursive: true, mode: 0o700 });
         fs.writeFileSync(diagnosticPath, JSON.stringify({
-          schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v1",
+          schemaVersion: "v3-media-grounded-chapter-diagnostic-set/v2",
           taskId: TASK_ID,
           stages: [{
-            schemaVersion: "v3-media-grounded-chapter-diagnostic/v1",
+            schemaVersion: "v3-media-grounded-chapter-diagnostic/v2",
             stage: "provider_attempt",
             failureCode,
+            candidateShape: {
+              candidateType: "object",
+              conflictFlagType: "boolean",
+              shapeViolation: "none",
+            },
+            evidenceCapacity: {
+              evidenceCount: 0,
+              distinctStartCount: 0,
+              duplicateStartGroupCount: 0,
+              maximumDuplicateStartMultiplicity: 1,
+              firstStartMs: 0,
+              lastStartMs: 0,
+              hasTwoStrictlyIncreasingAnchors: false,
+            },
+            anchors: {
+              chapterAnchorCount: 0,
+              duplicateAnchorCount: 0,
+              nonIncreasingAnchorCount: 0,
+              unknownEvidenceReference: false,
+              firstChapterIncludesBoundaryEvidence: false,
+              lastChapterIncludesBoundaryEvidence: false,
+            },
+            chapterBalance: {
+              chapterCount: 0,
+              startConcentration: 0,
+              maximumChapterSpanRatio: 0,
+              substantiveRegionCount: 0,
+              violationClass: "none",
+              violationCode: null,
+            },
+            quality: { status: "unknown", failureCodes: [] },
+            repair: { repairAttemptCount: 0, finalOutcome: "fail_closed" },
             providerOutboundHttpAttempts: outboundHttpAttempts,
+            // The REQUIRED provider transport of the CURRENT v2 stage.
+            // The count is KNOWN and it agrees with the attempts the
+            // double really made: a KNOWN count with a positive attempt
+            // count is the only shape the strict reader admits.
+            providerTransport: {
+              schemaVersion: "navia-private-provider-transport/v1",
+              attemptCountKnown: true,
+              attempts: Array.from(
+                { length: Number(outboundHttpAttempts ?? 0) },
+                () => ({ upstreamHttpStatus: 502, errorFamily: "http_error" }),
+              ),
+            },
           }],
         }));
       }
@@ -177,10 +240,14 @@ test("FC3: a structured Runtime failure produces the exact safe failure code and
   );
 
   const diagnosticPath = path.join(evidenceRoot, "stage-b-diagnostic.json");
+  // The private task diagnostic domain of the Runtime: the durable attempt
+  // journal lives here and the runner reads it from the same place.
+  const mediaTaskRoot = makeTempRoot("navia-b5-fc3-media-");
   const { server, url } = await startRuntimeDouble({
     failureCode: "V3510B_CHAPTER_TIME_INVALID",
     httpStatus: 502,
     diagnosticPath,
+    mediaTaskRoot,
   });
 
   const consumed = consumeAuthorization({
@@ -208,6 +275,7 @@ test("FC3: a structured Runtime failure produces the exact safe failure code and
       NAVIA_B5_TEST_DB_PATH: dbPath,
       NAVIA_B5_TEST_NO_BROWSER: "1",
       NAVIA_B5_DIAGNOSTIC_FILE: diagnosticPath,
+      NAVIA_B5_TEST_MEDIA_TASK_ROOT: mediaTaskRoot,
       NAVIA_BILIBILI_COOKIE_FILE: cookieFile,
     });
   } finally {

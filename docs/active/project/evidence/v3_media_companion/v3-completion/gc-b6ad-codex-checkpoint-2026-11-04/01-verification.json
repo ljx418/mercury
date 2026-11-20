@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-offline-checkpoint-verification/v1",
+  "batch": "GC-B6AD",
+  "runtime": {
+    "cwd": "services/local-runtime",
+    "command": "timeout 3000 .venv/bin/python -m pytest tests/ -q 2>&1 | tail -15",
+    "passed": 1383,
+    "skipped": 3,
+    "warnings": 55,
+    "durationSeconds": 1694.57,
+    "wrapperExitCode": 0,
+    "directPytestExitCode": null,
+    "limitation": "No explicit pipefail or PIPESTATUS receipt; complete pytest success summary independently observed. No successful full rerun."
+  },
+  "stageB": {
+    "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+    "exitCode": 0,
+    "isolatedRuntimeApiPassed": 6,
+    "mainSuitePassed": 993,
+    "totalPassed": 999,
+    "failed": 0,
+    "mainSuiteDurationMs": 1577530.051028,
+    "fileConcurrency": 1,
+    "externalCanary": "external_not_run"
+  },
+  "workflow": {
+    "command": "python3 -m pytest scripts/test_verify_v3_execution_control.py -q",
+    "passed": 17,
+    "exitCode": 0,
+    "additionalChecks": [
+      "python3 scripts/verify_v3_execution_control.py",
+      "python3 scripts/verify_v3_stage_packet.py",
+      "git diff --check"
+    ]
+  },
+  "newVisibleCandidateRuns": 0,
+  "newChildAuthorizations": 0,
+  "semanticReviews": 0
+}

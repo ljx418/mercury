@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "navia-offline-checkpoint-privacy-cleanup/v1",
+  "scan": {
+    "files": 3,
+    "secretHits": 0,
+    "absolutePathHits": 0,
+    "rawMediaPayloadHits": 0,
+    "scope": "decision, verification and source inventory before this receipt and manifest"
+  },
+  "cleanup": {
+    "runtimeTestProcessAbsent": true,
+    "nodeSuiteProcessAbsent": true,
+    "nodeTestOwnerAbsent": true,
+    "completedSuitePollingShellAbsent": true,
+    "correctiveTempRootsRemaining": 0,
+    "runtimePort17861Listening": false,
+    "pytestStandardCacheRetention": "not deleted; not claimed empty"
+  },
+  "scope": {
+    "newVisibleRuns": 0,
+    "newChildrenIssued": 0,
+    "realCookieReads": 0,
+    "realProviderCalls": 0,
+    "realDownloads": 0,
+    "realMediaTasks": 0,
+    "blindReviews": 0,
+    "sentinels": 0
+  },
+  "notes": [
+    "Local test Runtime processes and synthetic runner/sequencer executions are part of offline tests, not zero local process activity.",
+    "One completed-suite polling shell was stopped after checking its owner and all test processes had exited; no test was cancelled.",
+    "No unrelated roots or processes were cleaned."
+  ]
+}

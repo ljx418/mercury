@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": "navia-offline-corrective-packet/v1",
+  "id": "GC-B6AE-C",
+  "status": "approved_for_offline_implementation",
+  "contractManifestSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+  "findings": [
+    {
+      "id": "I1-R01",
+      "pack": "F2",
+      "title": "Real acquisition identity/preimages",
+      "positive": "Actual selected metadata/input/output and acquisition ID; no zero/digest substitutes",
+      "negative": "Missing or substituted observations refuse eligibility; legacy remains unchanged",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R02",
+      "pack": "F2",
+      "title": "Exact units/audio/remux",
+      "positive": "Real positive/negative origins and WAV translation",
+      "negative": "Same-duration wrong-origin and unknown edit/priming refused",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R03",
+      "pack": "F1",
+      "title": "Shared source/epoch/dependency fence",
+      "positive": "Exact FD/cache generation under commit fence",
+      "negative": "Revoke/expire/replace between borrow and commit cannot publish",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R04",
+      "pack": "F1",
+      "title": "Cleanup/cancel/recovery",
+      "positive": "Cleanup verified before terminal publication; startup cleanup-only recovery",
+      "negative": "Cancel-first/installed orphan/deletion failure do not report cleanup complete",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R05",
+      "pack": "F1",
+      "title": "Physical quota/admission",
+      "positive": "Charge actual generation directories incl semantic/retired",
+      "negative": "Last-capacity two-process race, deletion failure and over-settle cannot undercharge",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R06",
+      "pack": "F1",
+      "title": "Reader/delete barrier",
+      "positive": "Generation/epoch-bound reads with bounded leases",
+      "negative": "Revoke and delete cannot ACK while a reader still owns bytes",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R07",
+      "pack": "F2",
+      "title": "Deadline/decoder and durable counters",
+      "positive": "Preroll/discard counts and one shared decoder slot",
+      "negative": "Per chapter/total/time/read one-over refused and retained",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-R08",
+      "pack": "F2",
+      "title": "Actual pixel transform/library identity",
+      "positive": "Real rotation/SAR/scale/SDR independent pixel oracle",
+      "negative": "HDR/unknown color refused; scaler encoder content drift changes identity",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H01",
+      "pack": "F4",
+      "title": "Official v2 family dispatch",
+      "positive": "Six isolated sources, valid UUID, complete producer chain",
+      "negative": "Mixed/unknown mode, source dir collision and any missing closure fail",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H02",
+      "pack": "F4",
+      "title": "Frozen full bundle/DAG/publication",
+      "positive": "Authenticated product publication roundtrip; recomputed nine predicates",
+      "negative": "Rehashed wrong identity, stale generation, caller summary/digest rejected",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H03",
+      "pack": "F4",
+      "title": "Durable display ledger",
+      "positive": "Journal exactly projected once incl failed reservations",
+      "negative": "Gap/conflicting replay/inferred legacy zero rejected",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H04",
+      "pack": "F4",
+      "title": "Bounded process/PNG/fetch",
+      "positive": "Real large bundle; capped input/output/stderr/memory; await exit cleanup",
+      "negative": "EPIPE/timeout/limit failure/PNG bomb bounded, no child leak",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H05",
+      "pack": "F4",
+      "title": "Strict source token parsing",
+      "positive": "Legal raw UTF8/numbers/canonical base64 preserved",
+      "negative": "Unsafe/nonfinite/-0/lone surrogate/pad bits invalid before normalization",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H06",
+      "pack": "F3",
+      "title": "Normal UI operation lifecycle",
+      "positive": "Ready POST/poll/committed refresh with one request",
+      "negative": "Task switch/cancel/late response fenced, read never starts POST",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    },
+    {
+      "id": "I1-H07",
+      "pack": "F3",
+      "title": "Actual source-bound exact seek",
+      "positive": "Production target through real local player/pixels",
+      "negative": "Command refused remains false; sent double out of window and stale source refused",
+      "status": "open",
+      "source": "02-consolidated-findings.md"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "product/JSON-01",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "JSON-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/RATIONAL-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "RATIONAL-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/BINDING-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "BINDING-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/SOURCE-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "SOURCE-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/SOURCE-02",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "SOURCE-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/MAPPING-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "MAPPING-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/MAPPING-02",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "MAPPING-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/MAPPING-03",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "MAPPING-03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/TIME-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "TIME-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/TIME-02",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "TIME-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/TIME-03",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "TIME-03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/FRAME-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "FRAME-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/MANIFEST-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "MANIFEST-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/MANIFEST-02",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "MANIFEST-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/PROJECTION-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "PROJECTION-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/PROJECTION-02",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "PROJECTION-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/PROJECTION-03",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "PROJECTION-03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/OPERATION-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "OPERATION-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/OPERATION-02",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "OPERATION-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/OPERATION-03",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "OPERATION-03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/COUNTERS-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "COUNTERS-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/COUNTERS-02",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "COUNTERS-02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/STORAGE-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "STORAGE-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/SEEK-01",
+      "pack": "F3",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "SEEK-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/SECURITY-01",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "SECURITY-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "product/LEGACY-01",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "normativeId": "LEGACY-01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A01",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A02",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A03",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A04",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A04",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A05",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A05",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A06",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A06",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A07",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A07",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A08",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A08",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A09",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A09",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A10",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A10",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A11",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A11",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A12",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A12",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A13",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A13",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A14",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A14",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A15",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A15",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A16",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A16",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A17",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A17",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A18",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A18",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A19",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A19",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A20",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A20",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "acceptance/A21",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/contracts/gc-b6ae/acceptance/semantic-obligations.json",
+      "normativeId": "A21",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen obligation and named mutations, not schema-fixture count"
+    },
+    {
+      "id": "D0/T01",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T01",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T02",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T02",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T03",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T03",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T04",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T04",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T05",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T05",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T06",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T06",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T07",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T07",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T08",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T08",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T09",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T09",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T10",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T10",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T11",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T11",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T12",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T12",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T13",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T13",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T14",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T14",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T15",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T15",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T16",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T16",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T17",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T17",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T18",
+      "pack": "F1",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T18",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T19",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T19",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T20",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T20",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T21",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T21",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T22",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T22",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T23",
+      "pack": "F3",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T23",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T24",
+      "pack": "F3",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T24",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T25",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T25",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T26",
+      "pack": "F4",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T26",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T27",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T27",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    },
+    {
+      "id": "D0/T28",
+      "pack": "F2",
+      "normativeFile": "docs/active/project/design/gc-b6ae-chapter-representations/02-workpacks-and-acceptance.md",
+      "normativeId": "T28",
+      "status": "required_not_executed",
+      "evidenceRequired": [
+        "production_owner",
+        "positive_case",
+        "negative_case",
+        "actual_exit",
+        "observed_fact"
+      ],
+      "oracle": "Exact frozen T row; reuse actual existing proofs when applicable, do not rerun identical facts solely to rename them"
+    }
+  ],
+  "extraMandatoryProofs": [
+    "large valid PNG bundle through actual prepared interpreter",
+    "exact/one-over transport/resource limits with cleanup",
+    "complete official v2 dispatch/production/aggregate/publisher",
+    "all existing v1 and V2.1 compatibility",
+    "P1 actual installed decoder/isolation capability remains supported"
+  ],
+  "writablePaths": [
+    "services/local-runtime/navia_runtime/modules/media_companion/display_representation/",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/",
+    "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/dependencies/",
+    "services/local-runtime/navia_runtime/app.py",
+    "services/local-runtime/tests/display_fixtures.py",
+    "services/local-runtime/tests/test_v3_b6ae_*.py",
+    "apps/chrome-extension/src/modules/media_companion/product/",
+    "apps/chrome-extension/src/runtimeClient.ts",
+    "apps/chrome-extension/e2e/v3-b6ae-local-player.mjs",
+    "scripts/stage_b_b5_3/lib/",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/sequencer.mjs",
+    "scripts/stage_b_b5_3/prepare_candidate.mjs",
+    "scripts/stage_b_b5_3/production_preflight.mjs",
+    "scripts/stage_b_b5_3/publish_public_evidence.mjs",
+    "scripts/stage_b_b5_3/test/",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6ae-c-offline-closure-2026-11-05/"
+  ],
+  "forbiddenWrites": [
+    "docs/active/project/contracts/",
+    "docs/active/project/design/gc-b6ae-chapter-representations/",
+    "docs/active/project/design/gc-b6ae-d1-contract-freeze/",
+    "any historical evidence",
+    "execution-control or policy decisions",
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession unless separately reviewed actual need"
+  ],
+  "permission": {
+    "localSynthetic": true,
+    "loopbackRuntime": true,
+    "ownedHeadlessLocalPlayer": true,
+    "realCandidate": false,
+    "visibleUserChrome": false,
+    "cookie": false,
+    "publicNetwork": false,
+    "provider": false,
+    "historicalPrivateSource": false,
+    "authorization": false,
+    "dependencyInstallation": false
+  },
+  "commands": [
+    {
+      "id": "runtime-capability",
+      "cwd": "services/local-runtime",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_v3_b6ae_p1_capability.py",
+        "tests/test_v3_b6ae_p1_isolation.py",
+        "-q"
+      ]
+    },
+    {
+      "id": "runtime-closure",
+      "cwd": "services/local-runtime",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_v3_b6ae_c_lifecycle.py",
+        "tests/test_v3_b6ae_c_provenance.py",
+        "tests/test_v3_b6ae_c_budgets.py",
+        "-q"
+      ],
+      "createTheseFocusedFiles": true
+    },
+    {
+      "id": "harness-closure",
+      "cwd": ".",
+      "argv": [
+        "node",
+        "--test",
+        "scripts/stage_b_b5_3/test/b6ae_c_versions.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6ae_c_transport.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6ae_c_closure.node-test.mjs"
+      ],
+      "createTheseFocusedFiles": true
+    },
+    {
+      "id": "player-real",
+      "cwd": "apps/chrome-extension",
+      "argv": [
+        "node",
+        "e2e/v3-b6ae-local-player.mjs"
+      ],
+      "createEntrypoint": true
+    },
+    {
+      "id": "runtime-full",
+      "cwd": "services/local-runtime",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/",
+        "-q"
+      ]
+    },
+    {
+      "id": "stageb-full",
+      "cwd": ".",
+      "argv": [
+        "node",
+        "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+      ]
+    },
+    {
+      "id": "extension-types",
+      "cwd": "apps/chrome-extension",
+      "argv": [
+        "npm",
+        "run",
+        "typecheck"
+      ]
+    },
+    {
+      "id": "extension-build",
+      "cwd": "apps/chrome-extension",
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "id": "extension-full",
+      "cwd": "apps/chrome-extension",
+      "argv": [
+        "npm",
+        "test"
+      ]
+    }
+  ],
+  "verificationPolicy": "Focused per pack; then heavy gates serial once stable. Record every real process exit incl reruns; no skips-as-pass. Actual P1/decoder/transaction/source/PNG/player facts cannot be mocked.",
+  "handoff": "GC-B6AE-C IMPLEMENTATION SUBMITTED / INDEPENDENT I1 REQUIRED",
+  "incompleteHandoff": "GC-B6AE-C INCOMPLETE with exact open obligation IDs"
+}

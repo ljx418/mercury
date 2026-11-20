@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "navia-n2-qualification-data/v1",
+  "status": "prepared_not_executed_pending_actual_input_review",
+  "prepared": true,
+  "root": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z",
+  "sourceFiles": 23,
+  "selectedLeaves": 2141,
+  "sourceEntrySetCount": 2291,
+  "directories": 150,
+  "qualifiedTools": 7,
+  "inputFiles": [
+    {
+      "attemptId": "n2-qual-focused-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-focused-01.json",
+      "inputManifestSha256": "9df04fcc9ce81c3b9fd27c239d68cb2b6c741e9e4f191d9fcbdc92b5b08aed1a",
+      "mode": "off",
+      "seconds": 900,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-affected-python-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-affected-python-01.json",
+      "inputManifestSha256": "5674fa806c0380c06be60deca520519196aa80823c100580635fe6e45b4ca5f2",
+      "mode": "off",
+      "seconds": 3600,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-affected-node-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-affected-node-01.json",
+      "inputManifestSha256": "ea1b668925c99bdb0160512a4e67aa0248e1dd8f777946f7abbf509d794acaf1",
+      "mode": "off",
+      "seconds": 600,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-readiness-node-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-readiness-node-01.json",
+      "inputManifestSha256": "d2f2b5ef404505ab83b810b99d78cb854a901493a60710e4deb829bfa3291b91",
+      "mode": "readiness",
+      "seconds": 1200,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-full-runtime-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-full-runtime-01.json",
+      "inputManifestSha256": "08af63c1dcd38bfebd5d7540e66aa69461e71eca2b9863936e60f87d2757bb69",
+      "mode": "off",
+      "seconds": 7200,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-whole-stageb-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z/inputs-n2-qual-whole-stageb-01.json",
+      "inputManifestSha256": "fcbe955be3ccf208b22dc5a97a0cc8067ee929d32e84ea88f83cdde3848e5bb8",
+      "mode": "readiness",
+      "seconds": 7200,
+      "sourceFiles": 23,
+      "claimsCreated": false
+    }
+  ],
+  "claims": 0,
+  "targetInvocations": 0,
+  "entrySetComparison": "exact2291_path_kind_entries_including150directories",
+  "requiredSourceFiles": 23,
+  "requiredNativeFfmpeg": "/usr/bin/ffmpeg",
+  "fixedPATH": "/usr/bin:/bin",
+  "p0ReportsActualNodeIds": true,
+  "claimsAllowed": false,
+  "sourceWritesAllowed": false,
+  "testsActivated": false,
+  "liveActivated": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "design": "98-n2-held-source-serial-qualification-plan.md",
+  "bindingAddendum": "99-n2-qualification-review-bindings.md"
+}

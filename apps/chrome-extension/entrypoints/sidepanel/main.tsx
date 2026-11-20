@@ -39,9 +39,10 @@ import {
   mediaSourceIdentity,
   useMediaAcquisitionTask,
   waitForMediaTranscript,
-  createChromeMediaContextCollector,
+  createChromeMediaPageCollector,
   type MediaAcquisitionUiState
 } from "../../src/modules/media_companion/acquisition";
+import { createPortalProcessingOwnerClient } from "../../src/modules/media_companion/createPortalProcessingOwnerClient";
 import {
   BILIBILI_CONSENT_SCOPE_ITEMS,
   BILIBILI_SESSION_POLICY_DEFINITION,
@@ -55,6 +56,15 @@ import {
   type PortalCredentialLease,
   type PortalSessionCapability
 } from "../../src/modules/media_companion/session";
+import {
+  StageAOrchestrator,
+  idleStageAObservation,
+  type StageAObservation,
+  type StageAResult
+} from "../../src/modules/media_companion/session/StageAOrchestrator";
+import {
+  createSidepanelStageAComposition
+} from "../../src/modules/media_companion/session/sidepanelStageAComposition";
 import {
   getHistorySessions,
   getSessionDisplayTitle,
@@ -137,6 +147,7 @@ import {
   type V3KnowledgeDraft,
   type V3KnowledgeItem
 } from "../../src/runtimeClient";
+import { createTaskSingleFlight } from "../../src/modules/media_companion/session/taskSingleFlight";
 
 declare const __NAVIA_E2E_BRIDGE__: boolean;
 import { installLocalImportDiagnostics } from "../../src/modules/media_companion/localImportDiagnostics";
@@ -158,12 +169,26 @@ const mediaCredentialChannelClient = new PortalCredentialChannelClient({
   messages: mediaCredentialMessageClient
 });
 const mediaCaptureMessageClient = new MediaCaptureMessageClient((message) => chrome.runtime.sendMessage(message));
-const collectCurrentMediaContext = createChromeMediaContextCollector();
+const mediaPageCollector = createChromeMediaPageCollector();
+const collectCurrentMediaContext = mediaPageCollector.collect;
+const mediaProcessingOwnerClient = createPortalProcessingOwnerClient(
+  (message) => chrome.runtime.sendMessage(message)
+);
 const mediaAcquisitionClient = new MediaAcquisitionClient({
   collectCurrentContext: collectCurrentMediaContext,
   resolve: resolveMediaAcquisition,
   execute: executeMediaAcquisition,
-  recordPublicSubtitleFailure: recordMediaCaptureRouteFailure
+  recordPublicSubtitleFailure: recordMediaCaptureRouteFailure,
+  // F4: a NEWLY created acquisition task is registered with its original
+  // tab BEFORE it executes.
+  registerProcessingOwner: (input) => mediaProcessingOwnerClient.register(input),
+  // The SAME selection that produced the page context: the tab is never
+  // selected a second time.
+  currentTabId: () => mediaPageCollector.currentTab()?.id ?? null,
+  // The existing task-projection cancellation owner and the release of the
+  // UNUSED lease of a task THIS attempt created.
+  cancelCreatedTask: (taskId) => cancelMediaTranscriptProjection(taskId),
+  releaseUnusedLease: (leaseId) => mediaCredentialMessageClient.revokeLease(leaseId).then((value) => value.ok)
 });
 
 type SideView = "chat" | "knowledge" | "agent" | "debug" | "settings";
@@ -255,6 +280,13 @@ function App() {
   const [pageContextState, setPageContextState] = useState<PageContextState>("unknown");
   const [mediaSessionAdapterId, setMediaSessionAdapterId] = useState<string | null>(null);
   const [mediaConsentPolicy, setMediaConsentPolicy] = useState<MediaConsentPolicyRecord | null>(null);
+  // GC-B6T: the EXACT, privacy-safe product observation of the Stage A
+  // chain. It is published by the ONE production owner and it carries an
+  // operation enum, allowlisted enums, booleans, a stable code and a
+  // counter. It never carries a title, a URL, a BVID, a task id, a Cookie,
+  // a token, a key, a Provider identity, a response body, a free-form
+  // error, a command or a path.
+  const [stageAObservation, setStageAObservation] = useState<StageAObservation>(idleStageAObservation());
   const [mediaSessionCapability, setMediaSessionCapability] = useState<PortalSessionCapability | null>(null);
   const [mediaSessionBusy, setMediaSessionBusy] = useState(false);
   const [mediaSessionError, setMediaSessionError] = useState<string | null>(null);
@@ -285,6 +317,53 @@ function App() {
   const [mediaTabRevision, setMediaTabRevision] = useState(0);
   const localImportClient = useMemo(() => createLocalImportRuntimeClient(), []);
   const mediaTabEpochRef = useRef(0);
+  // GC-B6T: the Runtime-connected FACT, read by the owner at the moment it
+  // needs it. A stale React closure may never report the Runtime as
+  // connected.
+  const mediaRuntimeConnectedRef = useRef(false);
+  const mediaPortalSettingsEnabledRef = useRef(false);
+  // GC-B6T: the ONE production Stage A orchestration owner. The sidepanel
+  // imports and uses it; the process-level composition test drives the SAME
+  // owner. The chain exists in exactly one place.
+  const stageAOrchestratorRef = useRef<StageAOrchestrator | null>(null);
+  if (stageAOrchestratorRef.current === null) {
+    stageAOrchestratorRef.current = new StageAOrchestrator({
+      adapterId: BILIBILI_SESSION_POLICY_DEFINITION.adapterId,
+      policyId: BILIBILI_SESSION_POLICY_DEFINITION.policyId,
+      policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision,
+      credentialNameSetSha256: BILIBILI_SESSION_POLICY_DEFINITION.credentialNameSetSha256,
+      permissionClient: mediaPermissionClient,
+      sessionMessageClient: mediaSessionMessageClient,
+      credentialChannelClient: mediaCredentialChannelClient,
+      credentialMessageClient: mediaCredentialMessageClient,
+      acquisitionClient: mediaAcquisitionClient,
+      runtimeConnected: () => mediaRuntimeConnectedRef.current,
+      tabEpoch: () => mediaTabEpochRef.current,
+      createTaskId: () => `media_task_${crypto.randomUUID().replace(/-/g, "")}`,
+      publish: (observation) => setStageAObservation(observation)
+    });
+  }
+  const stageAOrchestrator = stageAOrchestratorRef.current;
+  // GC-B6T: the SIDEPANEL composition seam. The sidepanel uses it and the
+  // process-level composition test drives the SAME seam.
+  const stageACompositionRef = useRef<ReturnType<typeof createSidepanelStageAComposition> | null>(null);
+  if (stageACompositionRef.current === null) {
+    stageACompositionRef.current = createSidepanelStageAComposition({
+      orchestrator: stageAOrchestrator,
+      credentialMode: () => (mediaPortalSettingsEnabledRef.current ? "configured" : "leased"),
+      onResult: (result) => applyStageAResult(result),
+      // GC-B6T: the records are applied as soon as the product knows them.
+      // The Runtime access surface is rendered from the GRANTED policy, so a
+      // chain that waits for the Runtime can only be resumed when the
+      // records are already applied.
+      onRecords: ({ policy, capability }) => {
+        if (policy) setMediaConsentPolicy(policy);
+        if (capability) setMediaSessionCapability(capability);
+      },
+      onError: (message) => setMediaSessionError(message),
+    });
+  }
+  const stageAComposition = stageACompositionRef.current;
   const [mediaOutlineError, setMediaOutlineError] = useState<string | null>(null);
   const cancelledMediaTaskIdsRef = useRef(new Set<string>());
   const mediaTaskAuthority = useMediaAcquisitionTask({
@@ -310,7 +389,8 @@ function App() {
     return () => { active = false; };
   }, [activeMediaTaskId, mediaRuntimeConnected]);
 
-  const materializeCurrentMediaTask = useCallback(async (taskId: string) => {
+  const mediaMaterializationSingleFlightRef = useRef(createTaskSingleFlight());
+  const materializeCurrentMediaTask = useCallback((taskId: string) => mediaMaterializationSingleFlightRef.current(taskId, async () => {
     setMediaOutlineState("materializing");
     setMediaOutlineError(null);
     let visualLease: PortalCredentialLease | null = null;
@@ -351,7 +431,7 @@ function App() {
     } finally {
       if (visualLease) await mediaCredentialMessageClient.revokeLease(visualLease.leaseId);
     }
-  }, [mediaPortalSettings?.enabled]);
+  }), [mediaPortalSettings?.enabled]);
 
   useEffect(() => {
     const projection = mediaTaskAuthority.projection;
@@ -484,13 +564,21 @@ function App() {
   }
 
   function handleMediaRuntimeAccessChange(change: LocalRuntimeAccessChange) {
+    mediaRuntimeConnectedRef.current = change.status === "connected";
     setMediaRuntimeConnected(change.status === "connected");
     setMediaRuntimeStatus(change.status);
     setMediaRuntimeError(change.error ?? null);
     if (change.status === "connected") {
-      void getMediaPortalSettings().then(setMediaPortalSettings).catch(() => setMediaPortalSettings(null));
+      void getMediaPortalSettings().then((settings) => {
+        mediaPortalSettingsEnabledRef.current = settings?.enabled === true;
+        setMediaPortalSettings(settings);
+      }).catch(() => {
+        mediaPortalSettingsEnabledRef.current = false;
+        setMediaPortalSettings(null);
+      });
     }
     if (change.status !== "connected") {
+      mediaPortalSettingsEnabledRef.current = false;
       setMediaPortalSettings(null);
       setMediaCredentialState("idle");
       setMediaCredentialLease(null);
@@ -539,23 +627,67 @@ function App() {
   function authorizeMediaSession() {
     if (!mediaSessionAdapterId || mediaSessionBusy) return;
     mediaAutoStartSourceRef.current = null;
-    const adapterId = mediaSessionAdapterId;
-    const permissionRequest = mediaPermissionClient.request(adapterId);
     setMediaSessionBusy(true);
     setMediaSessionError(null);
-    void permissionRequest
-      .then(async (permissionState) => {
-        const response = permissionState.namedPermissionGranted && permissionState.hostPermissionGranted
-          ? await mediaSessionMessageClient.recordGrant(adapterId)
-          : await mediaSessionMessageClient.recordDenial(adapterId);
-        if (!response.ok) throw new Error(response.failureCode);
-        setMediaConsentPolicy(response.value);
-        await refreshMediaSession(adapterId);
-      })
-      .catch((error) => {
-        setMediaSessionError(error instanceof Error ? error.message : "浏览器权限请求失败");
-      })
-      .finally(() => setMediaSessionBusy(false));
+    // GC-B6T: the composition seam issues the browser permission request
+    // from THIS click callback, so the trusted user gesture is preserved.
+    stageAComposition.authorize();
+    void Promise.resolve().finally(() => setMediaSessionBusy(false));
+  }
+
+  /**
+   * Apply the RESULT of the Stage A owner to the visible surface.
+   *
+   * The records (the policy, the capability, the lease and the acquisition)
+   * drive the UI; the OBSERVATION is the machine-readable fact and it never
+   * carries content.
+   */
+  function applyStageAResult(result: StageAResult) {
+    // A STALE result is SUPPRESSED: a tab switch must not backfill the new
+    // UI with the previous page's task, lease or policy.  A result whose
+    // epoch is NOT provably current is suppressed as well: the epoch is
+    // carried across the settle of the chain, so a missing epoch is never
+    // a current page.  The PROCESSING of the bound task continues under its
+    // own owner.
+    if (result.tabEpoch === null || result.tabEpoch !== mediaTabEpochRef.current) return;
+    if (result.policy) setMediaConsentPolicy(result.policy);
+    if (result.capability) setMediaSessionCapability(result.capability);
+    const observation = result.observation;
+    if (observation.failureCode) {
+      setMediaSessionError(observation.failureCode);
+      setMediaCredentialState(observation.credential === "ready" ? "ready" : "failed");
+      setMediaAcquisitionState(observation.acquisition === "idle" ? "idle" : "failed");
+      setMediaAcquisitionFailure(observation.failureCode);
+      return;
+    }
+    setMediaSessionError(null);
+    // The result owns the attempt-scoped lease state. Writing null is
+    // intentional: an attached/published task has already released its
+    // temporary lease and must not retain a prior task's credential in UI.
+    setMediaCredentialLease(result.lease);
+    if (!result.acquisition) {
+      setMediaCredentialState(observation.credential === "ready" ? "ready" : "idle");
+      setMediaAcquisitionState(observation.acquisition === "idle" ? "idle" : "starting");
+      return;
+    }
+    const acquisition = result.acquisition;
+    setMediaPolicyProvenance(acquisition.policyProvenance ?? null);
+    setMediaCredentialState("ready");
+    setRestoredMediaTaskId(acquisition.taskId);
+    if (acquisition.disposition !== "created") {
+      void getMediaOutlineTask(acquisition.taskId).then((published) => {
+        if (published.projections) {
+          setMediaOutlineTask(published);
+          setMediaOutlineState("ready");
+        }
+      }).catch(() => undefined);
+    }
+    setMediaAcquisitionInput(acquisition.execution?.input ?? null);
+    setMediaAcquisitionSourceIdentity(mediaSourceIdentity(acquisition.context));
+    setMediaAcquisitionFailure(acquisition.failureCode);
+    setMediaAcquisitionState(acquisition.status);
+    setMediaCaptureEligibility(acquisition.eligibility);
+    if (acquisition.execution?.transcript) void monitorMediaTranscript(acquisition.execution.transcript.taskId);
   }
 
   async function denyMediaSession() {
@@ -613,88 +745,13 @@ function App() {
       || !mediaRuntimeConnected
       || mediaCredentialState === "establishing"
     ) return;
-    const tabEpoch = mediaTabEpochRef.current;
-    const currentTab = () => mediaTabEpochRef.current === tabEpoch;
     setMediaCredentialState("establishing");
     setMediaCredentialLease(null);
     setMediaCredentialError(null);
-    try {
-      const policyResponse = await mediaSessionMessageClient.getPolicy(BILIBILI_SESSION_POLICY_DEFINITION.adapterId);
-      if (!currentTab()) return;
-      if (!policyResponse.ok || policyResponse.value.status !== "granted") {
-        if (policyResponse.ok) setMediaConsentPolicy(policyResponse.value);
-        throw new Error("V3_MEDIA_POLICY_NOT_GRANTED");
-      }
-      const capabilityResponse = await mediaSessionMessageClient.inspectCapability(
-        BILIBILI_SESSION_POLICY_DEFINITION.adapterId,
-        policyResponse.value.policyRevision
-      );
-      if (!currentTab()) return;
-      if (!capabilityResponse.ok || !capabilityResponse.value.ok || capabilityResponse.value.capability.status !== "available") {
-        throw new Error(capabilityResponse.ok && !capabilityResponse.value.ok
-          ? capabilityResponse.value.failureCode
-          : "V3_MEDIA_SESSION_PERMISSION_REQUIRED");
-      }
-      setMediaConsentPolicy(policyResponse.value);
-      setMediaSessionCapability(capabilityResponse.value.capability);
-      const result = await mediaCredentialChannelClient.establish({
-        taskId: switchedTaskId ?? `media_task_${crypto.randomUUID().replace(/-/g, "")}`,
-        adapterId: BILIBILI_SESSION_POLICY_DEFINITION.adapterId,
-        policyId: BILIBILI_SESSION_POLICY_DEFINITION.policyId,
-        policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision,
-        credentialNameSetSha256: BILIBILI_SESSION_POLICY_DEFINITION.credentialNameSetSha256
-      });
-      if (!result.ok) throw new Error(result.failureCode);
-      if (!isPortalCredentialLease(result.value)) throw new Error("V3_MEDIA_CREDENTIAL_TRANSPORT_FAILED");
-      if (!currentTab()) {
-        await mediaCredentialMessageClient.revokeLease(result.value.leaseId);
-        return;
-      }
-      setMediaCredentialLease(result.value);
-      setRestoredMediaTaskId(null);
-      setMediaOutlineTask(null);
-      setMediaOutlineState("idle");
-      setMediaOutlineError(null);
-      setMediaCredentialState("ready");
-      setMediaCaptureEligibility(null);
-      setMediaAcquisitionState("starting");
-      try {
-        const acquisition = await mediaAcquisitionClient.start(result.value, {
-          policyId: BILIBILI_SESSION_POLICY_DEFINITION.policyId,
-          policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision
-        });
-        if (!currentTab()) return;
-        setMediaPolicyProvenance(acquisition.policyProvenance ?? null);
-        if (acquisition.disposition !== "created") {
-          const revoked = await mediaCredentialMessageClient.revokeLease(result.value.leaseId);
-          if (!currentTab()) return;
-          if (!revoked.ok) throw new Error(revoked.failureCode);
-          setMediaCredentialLease(null);
-          setRestoredMediaTaskId(acquisition.taskId);
-          try {
-            const published = await getMediaOutlineTask(acquisition.taskId);
-            if (!currentTab()) return;
-            if (published.projections) { setMediaOutlineTask(published); setMediaOutlineState("ready"); }
-          } catch { /* The attached acquisition may still be running. */ }
-        }
-        setMediaAcquisitionInput(acquisition.execution?.input ?? null);
-        setMediaAcquisitionSourceIdentity(mediaSourceIdentity(acquisition.context));
-        setMediaAcquisitionFailure(acquisition.failureCode);
-        setMediaAcquisitionState(acquisition.status);
-        setMediaCaptureEligibility(acquisition.eligibility);
-        if (acquisition.execution?.transcript) void monitorMediaTranscript(acquisition.execution.transcript.taskId);
-      } catch (error) {
-        if (!currentTab()) return;
-        setMediaAcquisitionState("failed");
-        setMediaAcquisitionFailure(isRuntimeRequestError(error)
-          ? error.code ?? error.message
-          : error instanceof Error ? error.message : "V3_MEDIA_TASK_INVALID");
-      }
-    } catch (error) {
-      if (!currentTab()) return;
-      setMediaCredentialState("failed");
-      setMediaCredentialError(error instanceof Error ? error.message : "V3_MEDIA_CREDENTIAL_TRANSPORT_FAILED");
-    }
+    // GC-B6T: the ONE production Stage A owner runs the chain: the policy
+    // refresh, the capability inspection, the leased credential and the
+    // acquisition are one transition.
+    await stageAComposition.resumeLeased(switchedTaskId);
   }
 
   async function startConfiguredMediaSession(switchedTaskId?: string) {
@@ -705,54 +762,18 @@ function App() {
       || !mediaPortalSettings?.enabled
       || mediaCredentialState === "establishing"
     ) return;
-    const tabEpoch = mediaTabEpochRef.current;
-    const currentTab = () => mediaTabEpochRef.current === tabEpoch;
-    const taskId = switchedTaskId ?? `media_task_${crypto.randomUUID().replace(/-/g, "")}`;
     setMediaCredentialState("establishing");
     setMediaCredentialLease(null);
     setMediaCredentialError(null);
-    setRestoredMediaTaskId(taskId);
     setMediaOutlineTask(null);
     setMediaOutlineState("idle");
     setMediaOutlineError(null);
     setMediaCaptureEligibility(null);
     setMediaAcquisitionState("starting");
-    try {
-      const acquisition = await mediaAcquisitionClient.startConfigured(
-        taskId,
-        BILIBILI_SESSION_POLICY_DEFINITION.adapterId,
-        {
-          policyId: BILIBILI_SESSION_POLICY_DEFINITION.policyId,
-          policyRevision: BILIBILI_SESSION_POLICY_DEFINITION.policyRevision
-        }
-      );
-      if (!currentTab()) return;
-      setMediaPolicyProvenance(acquisition.policyProvenance ?? null);
-      setMediaCredentialState("ready");
-      setRestoredMediaTaskId(acquisition.taskId);
-      if (acquisition.disposition !== "created") {
-        try {
-          const published = await getMediaOutlineTask(acquisition.taskId);
-          if (!currentTab()) return;
-          if (published.projections) { setMediaOutlineTask(published); setMediaOutlineState("ready"); }
-        } catch { /* The attached acquisition may still be running. */ }
-      }
-      setMediaAcquisitionInput(acquisition.execution?.input ?? null);
-      setMediaAcquisitionSourceIdentity(mediaSourceIdentity(acquisition.context));
-      setMediaAcquisitionFailure(acquisition.failureCode);
-      setMediaAcquisitionState(acquisition.status);
-      setMediaCaptureEligibility(acquisition.eligibility);
-      if (acquisition.execution?.transcript) void monitorMediaTranscript(acquisition.execution.transcript.taskId);
-    } catch (error) {
-      if (!currentTab()) return;
-      setMediaCredentialState("failed");
-      setMediaAcquisitionState("failed");
-      const code = isRuntimeRequestError(error)
-        ? error.code ?? error.message
-        : error instanceof Error ? error.message : "V3_MEDIA_PERSISTENT_SESSION_UNAVAILABLE";
-      setMediaCredentialError(code);
-      setMediaAcquisitionFailure(code);
-    }
+    // GC-B6T: the ONE production Stage A owner runs the chain. The resume
+    // path never re-requests the browser permission: the gesture belongs to
+    // the click.
+    await stageAComposition.resume(switchedTaskId);
   }
 
   async function confirmMediaPolicySwitch() {
@@ -2281,6 +2302,16 @@ function App() {
     mediaAcquisitionState
   ]);
 
+  // GC-B6T: the RESUME of a paused attempt. The owner pauses in the
+  // non-terminal `waiting_runtime` state when the Runtime is not connected;
+  // the same logical attempt resumes here, without re-requesting the
+  // browser permission and without duplicating the acquisition.
+  useEffect(() => {
+    if (!mediaRuntimeConnected) return;
+    if (stageAObservation.phase !== "waiting_runtime") return;
+    void stageAComposition.resume();
+  }, [mediaRuntimeConnected, stageAObservation.phase]);
+
   useEffect(() => {
     const poller = createKnowledgeStatusPoller({
       onStatus(status) {
@@ -2493,6 +2524,7 @@ function App() {
                 acquisitionState={mediaActivity.state}
                 acquisitionError={visibleMediaFailure ?? (restoredOutlineTaskId ? null : mediaTaskAuthority.error)}
                 persistentSessionEnabled={mediaPortalSettings?.enabled === true}
+                stageAObservation={stageAObservation}
                 onEnable={authorizeMediaSession}
                 onRetry={retryAutomaticMediaFlow}
                 onRevoke={() => void revokeMediaSession()}
@@ -2823,7 +2855,10 @@ function App() {
               <button type="button" role="tab" aria-selected={settingsSection === "media"} className={settingsSection === "media" ? "active" : ""} onClick={() => setSettingsSection("media")}>媒体与语音</button>
             </div>
             {settingsSection === "media" ? <>
-              <MediaPortalSettingsPanel runtimeStatus={runtimeStatus} onSettingsChange={setMediaPortalSettings} />
+              <MediaPortalSettingsPanel runtimeStatus={runtimeStatus} onSettingsChange={(settings) => {
+                mediaPortalSettingsEnabledRef.current = settings?.enabled === true;
+                setMediaPortalSettings(settings);
+              }} />
               <VisionProviderSettingsPanel runtimeStatus={runtimeStatus} />
               <AsrModelSettingsPanel runtimeStatus={runtimeStatus} />
             </> : (

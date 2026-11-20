@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "navia-p2-r3-actual-admission/v1",
+  "atUtc": "2026-11-15T14:58:30.946Z",
+  "authority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/309-p2-r3-r4-single-candidate-admission.md",
+  "priorAuthority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/310-r3-prior-authority.json",
+  "validatorReceipt": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/311-r3-five-validator-receipt.json",
+  "parentAdmission": {
+    "atUtc": "2026-11-15T14:58:13.739Z",
+    "parentAdmissionReceiptSha256": "2f7662761b6d1a1e6a9ab9035072b4285300efb26ad1a726c9648d1c7d4161f6",
+    "relatedNames": [
+      "PATH"
+    ],
+    "nonemptyPreloadNames": [],
+    "passed": true
+  },
+  "sourceWrites": false,
+  "inputWrites": false,
+  "normalGrantsCreatedByController": false,
+  "officialRecorderInvocationsSoFar": 0,
+  "next": "ONE unchanged recorder; final parent and held-byte recheck in actual launcher"
+}

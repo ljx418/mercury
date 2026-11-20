@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-capture-manifest/v2"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(artifact\\.json|source\\.json|semantic-projection\\.json|evidence\\.jsonl|display-manifest\\.json|seek-map\\.json|display-operation\\.json|thumbnails/(mev|mtr)_[a-f0-9]{32}\\.png|display/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.png)$"
+          },
+          "sha256": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100663296
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "byteLength"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 9,
+      "maxItems": 27
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "files"
+  ],
+  "additionalProperties": false
+}

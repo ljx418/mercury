@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "navia-owner-diagnostic-proposed-before/v1",
+  "status": "N1_PROPOSED_BEFORE_NOT_IMPLEMENTATION_ADMISSION",
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "role": "explicit finite owner tags only",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef",
+      "beforeBytes": 105330
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "role": "private v6/failure v2 sole codec",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "d50dfd8289ba8d3741e44c917b38f2556e5d0dfbf5b3a4c9b67ad23d55057d7d",
+      "beforeBytes": 38188
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "role": "actual inner phase only",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "e0578390ea835eace474594027ab62b4f849e1415bca8c0c4fdc50beea1808d2",
+      "beforeBytes": 15450
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "role": "strict current reader from shared catalog",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "ad258635a805281b427c2e4fe514a85a02d1efbfac78f43b54fbec15064ea86a",
+      "beforeBytes": 183059
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "role": "fixed new data input declaration",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "75fb85e18bd4b6739833e0566e0ad4409d799f5c6a9903ce8154e3f5fe3d356c",
+      "beforeBytes": 51429
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "role": "NEW sole runtime finite catalog",
+      "conditional": false,
+      "exists": false,
+      "beforeSha256": null,
+      "beforeBytes": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "role": "exact codec and actual wrapper route proofs",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "3d0715a81de63250257383cedda6aaf90185b2367bc7424ec37e82281d937fef",
+      "beforeBytes": 121966
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "role": "strict runner reader proofs",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "39267fa3edf7bd5be8afb530e3d772f47f9eb03b5d97a922219647f4536d3083",
+      "beforeBytes": 101744
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "role": "conditional actual integration fixture only",
+      "conditional": true,
+      "exists": true,
+      "beforeSha256": "6cee96b8f971a85e854f3c5737bf8cff1cd91bdb3a6a2bf539aaf7fc93dbe590",
+      "beforeBytes": 316715
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+      "role": "conditional exact current-profile migration only",
+      "conditional": true,
+      "exists": true,
+      "beforeSha256": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78",
+      "beforeBytes": 30443
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_remux_boundary.py",
+      "role": "conditional exact current-profile migration only",
+      "conditional": true,
+      "exists": true,
+      "beforeSha256": "3d0bd30304fdfd0ba23aa9bdf7dc6ffee64f0052f90ac5bb2ec7ede6be2420a7",
+      "beforeBytes": 28192
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "role": "HELD unless actual single-read codec impact proves amendment necessary",
+      "conditional": true,
+      "exists": true,
+      "beforeSha256": "d8990e113516da46319cd769d264f1b23ccf5a0e5fa3f1489473a067db4620ea",
+      "beforeBytes": 119925
+    }
+  ],
+  "governanceFiles": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "role": "new fixed-scope owner/reference maintenance; not activated",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e",
+      "beforeBytes": 12838
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "role": "new fixed-scope owner/reference maintenance; not activated",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+      "beforeBytes": 19825
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "role": "new fixed-scope owner/reference maintenance; not activated",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "5fade2e151408d8a9605891c21682b31412aefa78bb8c4c8fd61ef68cb9a8653",
+      "beforeBytes": 28425
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "role": "new fixed-scope owner/reference maintenance; not activated",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "c549e8fc8cfbdd64a7fb436249b3a6c46730dced615fe759b977ed4d3cdd470e",
+      "beforeBytes": 13651
+    }
+  ],
+  "currentReferenceMetadata": [
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/freeze.json",
+      "role": "reference metadata only, payloads held",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784",
+      "beforeBytes": 6663
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/independent-review.json",
+      "role": "reference metadata only, payloads held",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a",
+      "beforeBytes": 11349
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "role": "reference metadata only, payloads held",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+      "beforeBytes": 3900
+    }
+  ],
+  "currentReferenceInputs": [
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/premux-reference-continuation/amendment.json",
+      "role": "current reference preserved before explicit new continuation",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "b2bd2a9cb64eac7eb757b571a4f1fcbffa2a3fc18e4407a14cd05ec1fb13385d",
+      "beforeBytes": 4375
+    },
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/premux-reference-continuation/review.json",
+      "role": "current reference preserved before explicit new continuation",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "4578b430652bc56c757c1a941783ec6005e6e04ced03f2d96757f0755573cd59",
+      "beforeBytes": 5063
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "role": "SourceProof manifest remains held",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+      "beforeBytes": 799
+    }
+  ],
+  "designs": [
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/76-next-owner-diagnostic-design.md",
+      "role": "N1 design input",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "37763bb3e83a985d333f20dd4de9d234757e858d0ec987d0c2b3aaae6111b641",
+      "beforeBytes": 7506
+    },
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/77-static-owner-refusal-inventory.json",
+      "role": "N1 design input",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "e68d91e980527c4949932c8c2e8f50acf8069dc38c9d9c6fecf8ed01dc0cc5cf",
+      "beforeBytes": 58216
+    },
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/78-design-review-and-checkpoint.md",
+      "role": "N1 design input",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "01d10b0d0271843d39e1fc32de16cf023f77fc0e42974b851d679e23f6174e78",
+      "beforeBytes": 4707
+    },
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/79-merge-refusal-catalog-proposal.json",
+      "role": "N1 design input",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "991adb1a8a0bda99764ed9df27a07aff759e97e35904e2072c704ef61ae3a5fb",
+      "beforeBytes": 85266
+    },
+    {
+      "file": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/80-owner-diagnostic-n1-contract.md",
+      "role": "N1 design input",
+      "conditional": false,
+      "exists": true,
+      "beforeSha256": "e4555424888178bc40ad8ab9d6fee75078dcc7c16315fb6f3f0551b5341648e1",
+      "beforeBytes": 13852
+    }
+  ],
+  "implementationActivated": false,
+  "testsActivated": false,
+  "liveActivated": false,
+  "old55AuthorityInsufficient": true,
+  "newGovernanceScopeRequired": true,
+  "conditionalPathsNotAutomaticallyActivated": true,
+  "qualifiedSevenHelpersUnchangedRequired": true,
+  "physicalFixAllowed": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

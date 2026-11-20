@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "gc-b6u-zero-action-privacy-cleanup/v1",
+  "externalActions": {
+    "visibleChrome": 0,
+    "cookieReadOrInjection": 0,
+    "providerCall": 0,
+    "downloadOrImport": 0,
+    "realMediaTask": 0,
+    "realBvid": 0,
+    "blindReview": 0,
+    "sentinel": 0,
+    "authorizationCreateOrConsume": 0
+  },
+  "privacy": {
+    "secretPayloadHitCount": 0,
+    "absolutePrivatePathHitCount": 0,
+    "rawMediaPayloadHitCount": 0,
+    "authorityContainsPath": false,
+    "publicAuthorityContainsFilename": false
+  },
+  "cleanup": {
+    "ownedProcessCount": 0,
+    "runtimePortListenerCount": 0,
+    "browserScratchEntryCount": 0,
+    "batchTempRootCount": 0
+  },
+  "sourceScanNotes": [
+    "source-only matches are fixed counter names, allowlisted Cookie-name checks, rejection vocabulary and comments",
+    "no source match is a credential value, private path or raw-media payload"
+  ]
+}

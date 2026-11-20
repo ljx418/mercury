@@ -29,6 +29,9 @@ BILIBILI_METADATA = {
     **METADATA,
     "adapterId": "bilibili",
     "policyId": "bilibili-media-consent/v1",
+    # The CURRENT Bilibili revision.  The EXAMPLE adapter above keeps its
+    # own historical revision and its stale-grant rejection.
+    "policyRevision": 2,
     "credentialNameSetSha256": "67166981712c0b024632614b43d1c7d4ecf7e23c2557b6f76dc58318a7530fc2",
 }
 MARKER_SECRET = "test-only-cookie-value-never-production"
@@ -39,7 +42,7 @@ def envelope_policy():
         adapter_id="bilibili",
         session_adapter_id="bilibili-cookie-session",
         policy_id="bilibili-media-consent/v1",
-        policy_revision=1,
+        policy_revision=2,
         envelope_schema_version="BilibiliCredentialEnvelope/v1",
         credential_name_set_sha256=BILIBILI_METADATA["credentialNameSetSha256"],
         allowed_credential_names=frozenset({"SESSDATA", "bili_jct"}),
@@ -286,7 +289,8 @@ def test_lease_store_rejects_envelope_replay_with_a_new_channel():
     (lambda body: body.update(taskId="media_task_" + "f" * 32), "V3_MEDIA_LEASE_TASK_MISMATCH"),
     (lambda body: body.update(adapterId="youtube"), "V3_MEDIA_ENVELOPE_INVALID"),
     (lambda body: body.update(policyId="other-media-consent/v1"), "V3_MEDIA_POLICY_NOT_GRANTED"),
-    (lambda body: body.update(policyRevision=2), "V3_MEDIA_POLICY_REVISION_MISMATCH"),
+    # The explicit OLD revision: the current revision is not a mismatch.
+    (lambda body: body.update(policyRevision=1), "V3_MEDIA_POLICY_REVISION_MISMATCH"),
     (lambda body: body.update(browserSessionBindingSha256="f" * 64), "V3_MEDIA_CHANNEL_INVALID"),
     (lambda body: body.update(credentialNameSetSha256="f" * 64), "V3_MEDIA_CREDENTIAL_SET_INVALID"),
     (lambda body: body["credentials"][0].update(name="not_allowed"), "V3_MEDIA_CREDENTIAL_SET_INVALID"),

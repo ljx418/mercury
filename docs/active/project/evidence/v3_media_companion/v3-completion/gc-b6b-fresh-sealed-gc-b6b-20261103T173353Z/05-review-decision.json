@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+  "kind": "review-decision",
+  "runId": "gc-b6b-20261103T173353Z",
+  "machineGatePositive": true,
+  "counts": {
+    "complete": 6,
+    "limited": 0,
+    "blocked": 0,
+    "failed": 0,
+    "notAttempted": 0,
+    "total": 6
+  },
+  "reviewAuthorized": true,
+  "blindReviewPerformed": true,
+  "reviewRows": 6,
+  "sentinelReceipts": 2,
+  "aggregateFailures": [],
+  "reviewFailures": [
+    "B6_AXIS_BELOW_MINIMUM",
+    "B6_AXIS_BELOW_MINIMUM",
+    "B6_CRITICAL_ERROR",
+    "B6_SENTINEL_REVERSED"
+  ],
+  "summary": "The machine gate is positive; the completed blind review is a semantic NO-GO."
+}

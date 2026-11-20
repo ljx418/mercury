@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "navia-method-static-lineage/v1",
+  "staticStrings": {
+    "staticDataOnly": true,
+    "noEvalOrTargetImports": true,
+    "events": [
+      {
+        "toolId": "call_b0c9ef5f6f92980b702355f4",
+        "atUtc": "2026-11-15T02:18:58.582Z",
+        "file": "/tmp/make_patch.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_ad458e4c8b3be3112e2d2f48",
+        "atUtc": "2026-11-15T02:19:23.493Z",
+        "file": "/tmp/check_resolver.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_e3b7f144e3780d864db42226",
+        "atUtc": "2026-11-15T02:19:59.600Z",
+        "file": "/tmp/check_engine.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_287c04be85baa76e9f08ca0c",
+        "atUtc": "2026-11-15T02:20:15.003Z",
+        "file": "/tmp/check_engine.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_287c04be85baa76e9f08ca0c",
+        "atUtc": "2026-11-15T02:20:15.003Z",
+        "file": "/tmp/check_engine.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_8725ff48b693ffe0993f8db1",
+        "atUtc": "2026-11-15T02:20:19.018Z",
+        "file": "/tmp/check_engine.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_a846fbef988a5af19bc4c081",
+        "atUtc": "2026-11-15T02:20:21.333Z",
+        "file": "/tmp/check_engine.py",
+        "changedLiteralReplacements": 2
+      },
+      {
+        "toolId": "call_1a79c46f858490556bb49ccf",
+        "atUtc": "2026-11-15T02:24:30.927Z",
+        "file": "/tmp/check_scenarios.py",
+        "changedLiteralReplacements": 2
+      },
+      {
+        "toolId": "call_9eadbb931e918c661e84b16c",
+        "atUtc": "2026-11-15T02:24:33.901Z",
+        "file": "/tmp/check_scenarios.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_017001ed9304ebd6dc840969",
+        "atUtc": "2026-11-15T02:24:40.199Z",
+        "file": "/tmp/check_scenarios.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_a5e4711fb42d0ba5933419ce",
+        "atUtc": "2026-11-15T02:25:21.611Z",
+        "file": "/tmp/check_scenarios.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_cdd1fed69a5f4eb2d1752e91",
+        "atUtc": "2026-11-15T02:25:30.007Z",
+        "file": "/tmp/check_scenarios.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_06030a2282ff0d25a0ec2ed6",
+        "atUtc": "2026-11-15T02:26:16.719Z",
+        "file": "/tmp/check_validator.py",
+        "changedLiteralReplacements": 1
+      },
+      {
+        "toolId": "call_bc5336768ba8f5b9c28ef0f4",
+        "atUtc": "2026-11-15T02:26:19.433Z",
+        "file": "/tmp/check_validator.py",
+        "changedLiteralReplacements": 1
+      }
+    ],
+    "rows": [
+      {
+        "file": "/tmp/check_engine.py",
+        "expectedFromCapturedStringsSha256": "0cd11dfea18c2c122c23bcbdb324eb32808c67f1a46f973ff0e77174554e1ca4",
+        "actualSha256": "0cd11dfea18c2c122c23bcbdb324eb32808c67f1a46f973ff0e77174554e1ca4",
+        "matches": true
+      },
+      {
+        "file": "/tmp/check_resolver.py",
+        "expectedFromCapturedStringsSha256": "c0441b293dddecf67e428211d1192a8a02f62fdef843f762b5823fb88506d847",
+        "actualSha256": "c0441b293dddecf67e428211d1192a8a02f62fdef843f762b5823fb88506d847",
+        "matches": true
+      },
+      {
+        "file": "/tmp/check_scenarios.py",
+        "expectedFromCapturedStringsSha256": "76ecf6b3bea3efdf6f9a8479ab9acb2770b8d1b82e1982aa2234410f27a8fefd",
+        "actualSha256": "76ecf6b3bea3efdf6f9a8479ab9acb2770b8d1b82e1982aa2234410f27a8fefd",
+        "matches": true
+      },
+      {
+        "file": "/tmp/check_validator.py",
+        "expectedFromCapturedStringsSha256": "601d6ebee849ad5be7341f2ceae35d440deb4cfe1801c6a3bd2e887ffa3d7cfe",
+        "actualSha256": "601d6ebee849ad5be7341f2ceae35d440deb4cfe1801c6a3bd2e887ffa3d7cfe",
+        "matches": true
+      },
+      {
+        "file": "/tmp/make_patch.py",
+        "expectedFromCapturedStringsSha256": "fddafd2f0ffbd7b6152f739d2aab7a7e1965e7884b92e22210aabc8bbb6e4ba3",
+        "actualSha256": "fddafd2f0ffbd7b6152f739d2aab7a7e1965e7884b92e22210aabc8bbb6e4ba3",
+        "matches": true
+      }
+    ]
+  },
+  "heredocs": [
+    {
+      "file": "/tmp/trace_lines.py",
+      "toolId": "call_d7a17a9a09e84919b9ea4e30",
+      "at": "2026-11-15T02:25:01.357Z",
+      "expectedSha256": "f55670ef294a91fa95974391cf6629bc3b0e5293fe50b9fd30323eb6d75b1c7f",
+      "actualSha256": "f55670ef294a91fa95974391cf6629bc3b0e5293fe50b9fd30323eb6d75b1c7f",
+      "matches": true
+    },
+    {
+      "file": "/tmp/check_prior.py",
+      "toolId": "call_35029b1db9e7e11e63435c49",
+      "at": "2026-11-15T02:26:58.935Z",
+      "expectedSha256": "bd45d59124560aa739f7829ae54af16a3e0da530362601ad0aeebff7341a7ae8",
+      "actualSha256": "bd45d59124560aa739f7829ae54af16a3e0da530362601ad0aeebff7341a7ae8",
+      "matches": true
+    }
+  ],
+  "payloads": [
+    {
+      "file": "/tmp/navia-synth.bin",
+      "sha256": "0c1d7815b00bdaf22e2fb5273c7cfb80d6bdd61f35dcb12d45b35176dbaaf109",
+      "matchedCapturedLiteral": "inval"
+    },
+    {
+      "file": "/tmp/navia-synthetic-observation.bin",
+      "sha256": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "matchedCapturedLiteral": "12345"
+    },
+    {
+      "file": "/tmp/navia-synthetic-payload.bin",
+      "sha256": "ffb38b22ee3e0ca90325ebce953a9846990f292faf44c50498771602e31cb61f",
+      "matchedCapturedLiteral": "{\"a\":"
+    }
+  ],
+  "generatedPatches": [
+    {
+      "file": "/tmp/obs_block.patch",
+      "sha256": "9c24f859eacbdb1842b8496e5fcc7a95e2870d0da3cd5f2d4a98588cb4a4a01d",
+      "declaredTargetMatched": true,
+      "addedBytesMatchCapturedParts": true,
+      "addedSha256": "b49df62e8d2c4a8d79a5d7b58415eef7d9c64443c3b38c6338e7ea8b1cfd919f",
+      "expectedAddedSha256": "b49df62e8d2c4a8d79a5d7b58415eef7d9c64443c3b38c6338e7ea8b1cfd919f",
+      "historicalRemovedBytesNotReconstructed": true
+    },
+    {
+      "file": "/tmp/test_block.patch",
+      "sha256": "78f3703c1003d2a91b3dca6f5bc88a2009424516647ab99d9242d69c40bd1a1e",
+      "declaredTargetMatched": true,
+      "addedBytesMatchCapturedParts": true,
+      "addedSha256": "f46092e85b927bd209548efcfca4cc3c3944bb50d22d4f57d75b0629ad600406",
+      "expectedAddedSha256": "f46092e85b927bd209548efcfca4cc3c3944bb50d22d4f57d75b0629ad600406",
+      "historicalRemovedBytesNotReconstructed": true
+    }
+  ],
+  "memoryDisposition": {
+    "editTool": "call_63242c811a68661cb4b319e9",
+    "directAppendTool": "call_ce88ceef3c8ebd7a6c1d352f",
+    "atUtc": "2026-11-15T02:28:27.365Z",
+    "shellForm": "cd exact-memory-directory && cat >> exact-memory-basename",
+    "reportMentionNotSecondWrite": "call_651af31fa3396a7808090dc7",
+    "memoryFileNotOpenedOrChangedThisGoal": true
+  },
+  "originalChildExitEvidence": {
+    "allToolResultShapesHaveNoNumericExitField": true,
+    "noneOf102SelectedResultsExposesOriginalPythonExitCode": true,
+    "pipeHeadTailGrepDoesNotProveOriginalChildExit": true,
+    "originalUnqualifiedRunsRemainUnknown": true
+  },
+  "originalCodeNeverExecuted": true,
+  "wr1": {
+    "toolId": "call_28174e94f65316151b7cf93b",
+    "kind": "explicit_shell_redirection",
+    "currentBytes": 36376,
+    "historicalReportedBytes": 36376,
+    "currentDigest": "17ffdc2e6c959105511486137b92524650aa09d39cad0650cd42e7fbeba66c7e",
+    "historicalFullBytesNotReconstructed": true
+  },
+  "custodyRoot": "/home/administrator/navia-private/b6-method-custody-20261115T091308Z"
+}

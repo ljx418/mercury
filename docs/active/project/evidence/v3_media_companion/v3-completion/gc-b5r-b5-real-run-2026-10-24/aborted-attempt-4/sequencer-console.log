@@ -1,0 +1,37 @@
+
+===== BVID 1/BV11t8w6oEtP START =====
+[2026-10-23T17:24:13.759Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:24:14.282Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-nAgqYj mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:24:15.789Z] Extension worker: id=ffaobhdcgnlkehophonoeifdnboflede
+[2026-10-23T17:24:22.912Z] Runtime ready on port 45449 (pid 905497)
+[2026-10-23T17:24:22.917Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:24:25.465Z] Navigated to https://www.bilibili.com/video/BV11t8w6oEtP
+[2026-10-23T17:24:25.992Z] media-companion-enable clicked
+[2026-10-23T17:24:54.595Z] authority poll attempt 10 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:25:26.130Z] authority poll attempt 20 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:25:57.628Z] authority poll attempt 30 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:26:29.320Z] authority poll attempt 40 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:27:00.810Z] authority poll attempt 50 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:27:32.369Z] authority poll attempt 60 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:28:03.957Z] authority poll attempt 70 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:28:35.621Z] authority poll attempt 80 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:29:07.267Z] authority poll attempt 90 for bvid=BV11t8w6oEtP; no row yet
+[2026-10-23T17:29:28.296Z] Stage A authority phase: {"phase":"timeout"}
+[2026-10-23T17:29:28.315Z] BVID BV11t8w6oEtP FAILED: Stage A authority did not converge within 7 minutes
+{
+  "bvid": "BV11t8w6oEtP",
+  "order": "1",
+  "finalDisposition": "blocked",
+  "finishReason": "stage_a_authority_timeout_for_bvid_BV11t8w6oEtP: no media_source_authority row after 5 minutes (enable_button=true; permission_denied=false)"
+}
+BVID 1/BV11t8w6oEtP disposition: blocked (exit 0)
+
+===== BVID 2/BV1QcYx6VEAj START =====
+[2026-10-23T17:29:33.416Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:29:34.020Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-Dowb3r mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:29:37.163Z] Extension worker: id=johgbfmoglhegjpgnibmmjbokofjlcdl
+[2026-10-23T17:29:45.306Z] Runtime ready on port 45009 (pid 970249)
+[2026-10-23T17:29:45.310Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:29:46.879Z] Navigated to https://www.bilibili.com/video/BV1QcYx6VEAj
+[2026-10-23T17:29:47.468Z] media-companion-enable clicked
+[2026-10-23T17:30:16.127Z] authority poll attempt 10 for bvid=BV1QcYx6VEAj; no row yet

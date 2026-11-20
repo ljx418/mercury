@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "v3-5.10-b6lr6-real-host-canary/v1",
+  "note": "The canary drove the PRODUCTION defaultAclApplier and defaultAclInspector, without any double, against ONE newly created owned directory under the dedicated browser-scratch base. The facts are the real Windows facts of that directory.",
+  "productionApplierUsed": true,
+  "productionInspectorUsed": true,
+  "anyDoubleUsed": false,
+  "ownedDirectoryUnder": "the dedicated browser-scratch base",
+  "applied": true,
+  "exactPolicyOk": true,
+  "exactPolicyVerdict": {
+    "ok": true,
+    "reasons": []
+  },
+  "facts": {
+    "owner": "WIN-IDGU3FG2NTF\\Administrator",
+    "currentUser": "WIN-IDGU3FG2NTF\\Administrator",
+    "inheritanceProtected": true,
+    "canonical": true,
+    "reparse": false,
+    "access": [
+      {
+        "principal": "NT AUTHORITY\\SYSTEM",
+        "type": "Allow",
+        "rights": "FullControl",
+        "inheritanceFlags": "ContainerInherit,ObjectInherit",
+        "propagationFlags": "None",
+        "isInherited": false
+      },
+      {
+        "principal": "WIN-IDGU3FG2NTF\\Administrator",
+        "type": "Allow",
+        "rights": "FullControl",
+        "inheritanceFlags": "ContainerInherit,ObjectInherit",
+        "propagationFlags": "None",
+        "isInherited": false
+      }
+    ]
+  },
+  "deleted": true,
+  "absenceProved": true,
+  "leftovers": []
+}

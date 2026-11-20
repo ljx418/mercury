@@ -11,14 +11,44 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX, RESERVE_SOURCES } from "../../lib/registry.mjs";
+import { EXECUTION_CLOSURE_FILES } from "../../lib/execution_closure.mjs";
 import { buildPublicEvidence, validatePublicEvidence } from "../../lib/public_evidence.mjs";
 import { buildReviewPrecommit } from "../../lib/review_protocol.mjs";
 import { makeTempRoot } from "../../lib/temp_roots.mjs";
 import { REVIEW_BUNDLE_MANIFEST, encodeBundleFiles, encodeManifestText } from "../../lib/review_bundle.mjs";
 import { buildBundleFixture } from "./b6_bundle_fixture.mjs";
+import {
+  publicBrowserTransportAuthority,
+  resolveBrowserTransportAuthority,
+} from "../../lib/browser_launch.mjs";
 
+// The run id of the OFFLINE v1 fixture.
+//
+// It is the ORIGINAL v1 shape and it stays that way: the v1 family has no
+// display projection, so the v1 RunId is never measured against the frozen
+// v2 RunId pattern.  The v2 fixtures declare the v2 family EXPLICITLY and
+// carry a canonical run id.
 export const RUN_ID = "gc-b6hr-offline";
 export const REGISTRY_ORDER = FROZEN_SIX.map((entry) => String(entry.order));
+
+/**
+ * The PRODUCTION-SHAPED contract identities of the fixture.
+ *
+ * The key set is derived from the PRODUCTION OWNER (`EXECUTION_CLOSURE_FILES`),
+ * never from a duplicated list, and every identity carries a digest and a
+ * byte count. The rows and the lock carry the SAME identities, so the
+ * binding between them is exercised by every case that uses this fixture.
+ */
+export const FIXTURE_CONTRACT_INPUTS = Object.freeze(
+  EXECUTION_CLOSURE_FILES
+    .map((entry, index) => ({
+      key: entry.key,
+      sha256: `${(index + 1).toString(16).padStart(64, "0")}`,
+      byteCount: 1024 + index,
+    }))
+    .sort((left, right) => left.key.localeCompare(right.key))
+    .map((entry) => Object.freeze(entry)),
+);
 
 const ZERO_UPLOADS = Object.freeze({
   rawVideoUploadCount: 0, rawAudioUploadCount: 0, frameByteUploadCount: 0,
@@ -76,6 +106,10 @@ export function syntheticRows({ dispositions = null, failureCode = null } = {}) 
           driftedCount: 0,
           missingCount: 0,
           extraCount: 0,
+          // GC-B6O: the SAFE identities of the runtime-loaded contracts.
+          // They are the EXACT owner key set and they are BOUND to the
+          // candidate lock.
+          contractInputs: FIXTURE_CONTRACT_INPUTS.map((entry) => ({ ...entry })),
         },
       },
       mirror: null,
@@ -95,8 +129,14 @@ export function syntheticRows({ dispositions = null, failureCode = null } = {}) 
 
 /** The synthetic candidate lock. */
 export function syntheticLock() {
+  const browserAuthority = resolveBrowserTransportAuthority({
+    environment: {},
+    platform: "linux",
+  }).authority;
   return {
-    schemaVersion: "v3-5.10-b6-candidate-lock/v2",
+    schemaVersion: "v3-5.10-b6-candidate-lock/v3",
+    // GC-B6AE-C: the sealed acceptance family of the candidate.
+    displayMode: null,
     batch: "GC-B6 CANDIDATE LOCK",
     lockedBeforeAnyExternalAction: true,
     lockedAtUtc: "2026-10-26T00:00:00.000Z",
@@ -124,6 +164,11 @@ export function syntheticLock() {
         runtimeDependencyTreeSha256: "9".repeat(64),
         runtimeDependencyCount: 8121,
       },
+      // GC-B6O: the SAFE identity of the runtime-loaded contracts and the
+      // booleans of the snapshot-native probe. The identities are the EXACT
+      // owner key set and they are the ones the rows carry.
+      contractInputs: FIXTURE_CONTRACT_INPUTS.map((entry) => ({ ...entry })),
+      contractProbe: { ok: true, underSnapshot: true, keywordSupport: true, exitCode: 0 },
     },
     // The SAFE dependency identities of the candidate. They carry no path, no
     // database name, no credential and no Provider identity.
@@ -153,8 +198,21 @@ export function syntheticLock() {
           fileCount: 91,
           treeSha256: "d".repeat(64),
         },
+        // GC-B6L-R7: the Runtime interpreter is a dependency too.
+        runtimePython: {
+          kind: "runtimePython",
+          present: true,
+          executable: true,
+          binarySha256: "e".repeat(64),
+          implementation: "cpython",
+          version: "3.12.3",
+          distributionCount: 69,
+          distributionsSha256: "f".repeat(64),
+          requiredMissingCount: 0,
+        },
       },
     },
+    browserAuthority: publicBrowserTransportAuthority(browserAuthority),
   };
 }
 
@@ -220,8 +278,9 @@ export function buildPackage({
   precommit = null,
   retention = [],
   runId = RUN_ID,
+  aggregateRows = null,
 } = {}) {
-  const rows = syntheticRows({ dispositions, failureCode });
+  const rows = aggregateRows ?? syntheticRows({ dispositions, failureCode });
   const directories = bundles ?? syntheticPrivateRoot().directories;
   return buildPublicEvidence({
     runId,

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-review-bundle/v2"
+    },
+    "source": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Source"
+    },
+    "artifactBase64": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/ArtifactBase64"
+    },
+    "semanticProjection": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticProjection"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Evidence"
+      },
+      "minItems": 1,
+      "maxItems": 9007199254740991
+    },
+    "thumbnails": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/SemanticThumbnail"
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "displayManifest": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/manifest/v1"
+    },
+    "displayOperation": {
+      "type": "object",
+      "properties": {
+        "operationId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "state": {
+          "const": "committed"
+        },
+        "cleanupState": {
+          "const": "complete"
+        },
+        "failureCode": {
+          "type": "null"
+        },
+        "counters": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Counters"
+        }
+      },
+      "required": [
+        "operationId",
+        "state",
+        "cleanupState",
+        "failureCode",
+        "counters"
+      ],
+      "additionalProperties": false
+    },
+    "displayPngs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayPng"
+      },
+      "minItems": 2,
+      "maxItems": 12
+    },
+    "seekMap": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2"
+    },
+    "captureManifest": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2"
+    },
+    "reviewBinding": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2"
+    },
+    "captureReceipt": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "artifactBase64",
+    "semanticProjection",
+    "evidence",
+    "thumbnails",
+    "displayManifest",
+    "displayOperation",
+    "displayPngs",
+    "seekMap",
+    "captureManifest",
+    "reviewBinding",
+    "captureReceipt"
+  ],
+  "additionalProperties": false
+}

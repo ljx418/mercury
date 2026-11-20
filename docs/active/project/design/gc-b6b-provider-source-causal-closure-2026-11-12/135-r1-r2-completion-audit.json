@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "navia-r1-r2-completion-audit/v1",
+  "objective": "基于126双READY结论，按123/124工作包单独准入并完成R1两处引用迁移与fresh输入准备，再集中完成R2独立实际输入核查。复用有效证据，不改产品代码、不重跑全量测试、不增加可选门槛；未获R3准入不消费授权或执行可见运行，遇新ClaudeCode429立即停止，完成后返回Codex checkpoint并报告阶段坐标。",
+  "result": "R1_COMPLETE_and_BOTH_actual_R2_READY_INPUTS_only",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/R1-R2 complete; R3 unactivated",
+  "checkpoint": {
+    "file": "134-r1-r2-actual-input-checkpoint.md",
+    "sha256": "29ef83b47b6b8d01f5c5385e79e2ccdfa6d7b3d743caa66ef403a1fd6bbb39c0"
+  },
+  "requirementAudit": [
+    {
+      "requirement": "Individually admit R1/R2 under126 dual READY and123/124, with no R3 activation",
+      "status": "achieved",
+      "evidence": ["USER active goal", "126 actual prior dual READY_DESIGN", "129 exact DOCREF/DATA/R2-only admission", "current r1r2Admission and all execution/data/auth flags closed"],
+      "limit": "Standing retry scope is not automatic live activation; no new currentAuthorization or ready unspent dispatch"
+    },
+    {
+      "requirement": "Preserve old exact input and apply ONLY the two approved reference replacements",
+      "status": "achieved",
+      "evidence": ["130 SHA9b286091f78d3836a0f6219e6ad0e005210dea64061b391da24ed3ef28970b3c", "active design SHA15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e", "controller expected-object equality and masked raw-byte comparison", "both R2 independent exact old/new comparisons"],
+      "detail": "Only sourceReadinessI1 and one execution_closure owner pin changed; all unrelated literal bytes including qualification tail unchanged;14 other owner pins unchanged;124 proposal and old proofs untouched"
+    },
+    {
+      "requirement": "Prepare one fresh0700 owned root with exactly three0600 inputs and fresh reserved labels",
+      "status": "achieved",
+      "evidence": ["131 actual exclusive creation/fsync/readback receipt", "132 same held actual input packet", "controller final exact shape/mode/uid/hash check", "both R2 actual checks"],
+      "detail": "No subdirectory, script, stage, private, evidence, snapshot, scratch, invocation claim, marker or grant; labels are reservations only"
+    },
+    {
+      "requirement": "Bind exact inventory/schema/source/pins/scope/environment/purposes/retention",
+      "status": "achieved_for_static_actual_inputs",
+      "evidence": ["2139 file and2 link maps exactly equal in both directions to accepted2141", "sourceInventorySha256 binds the actual NEW inventory file f1bf3722, not upstream c584de2a", "exact16-key scope/10 required plus1 optional env binding/two code pins", "all15 owner pins current", "controller final source25/selected2141 rehash currentDrift0", "both R2 static recorder owner tracing"],
+      "limit": "Future immediate parent environment, official seal/dependency identity, launch/inference/Provider/credential behavior remain deferred to R3/R4; no target execution claimed"
+    },
+    {
+      "requirement": "Complete concentrated independent R2 actual-input and launcher readiness review",
+      "status": "achieved",
+      "evidence": ["architecture actual worker_done msg_2b7bb00cef7b READY_INPUTS, detailed msg_72be4513a9f4", "test actual worker_done msg_dbe38aa715d3 READY_INPUTS", "both tasks actual succeeded/settled, liveness exited and terminal resources released"],
+      "limit": "Input readiness only, not R3 authorization, live-run permission or blind host review"
+    },
+    {
+      "requirement": "Reuse qualified evidence without product/private-code change, full-suite rerun or optional gates",
+      "status": "achieved",
+      "evidence": ["unchanged private run_once472b6158/recorder_testbf1b1b69 pins", "source25/current2141 bytes unchanged", "119/120/QSIG/P0-P5 and private95/95 retain original scopes", "planning/structure/policy validators only; no target tests/imports or native probe"],
+      "limit": "Historical skips/warnings/P4 refused endpoint attempt and both P5 negatives retained; no new DATA qualification test is invented"
+    },
+    {
+      "requirement": "No authorization consumption or visible operation before R3",
+      "status": "achieved",
+      "evidence": ["currentAuthorization object digest b67755600879a133cd53cd4849ecaabac397916184d888a18ef930bba386a341 unchanged", "historical freshRecorderDispatch object digest85c3a1d9b957a63fa631c9e9632989a5eb7cda170bad11e381be786f03266524 unchanged", "current authorization consumed and historical invocation terminal/spent/noAdditionalLaunch", "root still only three inputs", "all current action flags OFF"],
+      "detail": "No Cookie read/stat/hash, DB content/key/vault access, new authorization receipt/marker/grant/claim, recorder/prepare/preflight, browser/Runtime/Provider/network/live or semantic review"
+    },
+    {
+      "requirement": "Immediate STOP on new ClaudeCode429; no reroute or PRODUCT takeover",
+      "status": "respected_no_new429_reported",
+      "evidence": ["129/132/current AGENTS and control stop rule", "both actual worker_done reports no new429/no retry/reroute/takeover", "original product writer not dispatched"]
+    },
+    {
+      "requirement": "Resource finality, retained input custody and original deletion deadline",
+      "status": "achieved_for_this_nonrunning_input_stage",
+      "evidence": ["R1 materialization and final readback commands actually exit0", "both R2 worker resources released/exited", "root3 exact inputs intentionally retained for separate R3 decision", "deadline2026-11-18T08:09:59.689Z/deletion receipt required in scope/readiness/131/134"],
+      "limit": "No live process cleanup claimed because none launched. No broad process/directory cleanup or silent cap extension. Earlysignal OPEN risk and historical unknown cleanup outcomes retained."
+    },
+    {
+      "requirement": "Return Codex checkpoint with plan coordinate, remaining blocker and next gate",
+      "status": "achieved_in134",
+      "evidence": ["134 complete coordinate/R1-R2 result and next short goal", "current execution-control and AGENTS"],
+      "remainingOperationalWork": "R3 separately admitted receipt/active top-level dispatch and actual parent admission, then ONE R4 sealed six; positive-only fresh host -> B7 -> C/H-PREVIEW. No B6/StageB/V3 PASS."
+    }
+  ],
+  "finalControllerReadback": {
+    "observedAtUtc": "2026-11-14T03:15:28.121Z",
+    "exit": 0,
+    "rootShapeAndModesExact": true,
+    "root": "/home/administrator/navia-private/b6b-20261114T025715Z",
+    "initialFiles": [
+      {"name": "input-inventory.json", "bytes": 369957, "sha256": "f1bf3722d41dd5d9ca5819eef2018405850073a0f3e27ed49210025b92040453", "mode": "0600"},
+      {"name": "readiness-data.json", "bytes": 8080, "sha256": "223c92a54bfd33580fbcca9be14e60253ccced3b8c3eec2085f3d8b769f9421f", "mode": "0600"},
+      {"name": "scope.json", "bytes": 2403, "sha256": "d22ce291cf309464a5ea2045ca7f632500da83225f4f5ebe3edcb8d18ed50b6f", "mode": "0600"}
+    ],
+    "referenceMigrationExactTwoPointers": true,
+    "allOtherLiteralBytesUnchanged": true,
+    "sourceFilesVerified": 25,
+    "currentRegularFilesVerified": 2139,
+    "currentLinksVerified": 2,
+    "currentSourceDrift": 0,
+    "ownerPinsVerified": 15,
+    "scopeKeys": 16,
+    "sourceInventoryHashBindsWrittenFile": true,
+    "currentAuthorizationObjectUnchanged": true,
+    "historicalSpentDispatchUnchanged": true,
+    "allCurrentActionFlagsOff": true,
+    "candidateInvocationClaimCreated": false
+  },
+  "actualIndependentReviews": [
+    {"role": "architecture", "decision": "READY_INPUTS", "workerDone": "msg_2b7bb00cef7b", "detailedStatus": "msg_72be4513a9f4", "taskId": "task_9641bfcd33c7", "dispatchId": "ctx_7a11b6504f15", "state": "succeeded", "liveness": "exited", "terminalState": "released"},
+    {"role": "test_evidence", "decision": "READY_INPUTS", "workerDone": "msg_dbe38aa715d3", "taskId": "task_f96bcf1957d1", "dispatchId": "ctx_9accb6645b13", "state": "succeeded", "liveness": "exited", "terminalState": "released"}
+  ],
+  "processDeviationsRetained": [
+    {"event": "Initial control patch matched inactive historical producer DATA flag rather than current gate", "evidence": "131 planningValidation.metadataCorrectionDisclosure", "correction": "Restored historical false, set intended current R1 true and revalidated0 before any archive/reference/DATA action; no action under mistaken field"},
+    {"event": "Unnecessary gate-id rename caused delivery-plan exit1 and batch did not abort before RO review sends", "evidence": "133 metadataDispatchOrderDisclosure; both actual R2 decisions", "correction": "Stable id restored; planning validators actual0, input/code/contracts untouched; both reviewers found no blocking input consequence; NOT retroactively all-green-before-send"}
+  ],
+  "newImplementationOrFullQualificationClaimed": false,
+  "targetTestsOrImportsExecuted": false,
+  "authorizationIssuedOrConsumed": false,
+  "cookieFileReadStatOrHashPerformed": false,
+  "providerDatabaseContentsOrKeyRead": false,
+  "preparePreflightRecorderOrLiveExecuted": false,
+  "gitCommitPushResetCleanCheckoutRevert": false,
+  "allRequirementsSatisfiedForOriginalR1R2Goal": true,
+  "r3OrR4Activated": false,
+  "b6StageBOrV3Passed": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true
+}

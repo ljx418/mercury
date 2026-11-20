@@ -12,10 +12,19 @@ from jsonschema import Draft202012Validator
 
 from ..task_store import MediaTaskStoreError
 from .diagnostics import (
+    PROVIDER_TRANSPORT_SCHEMA_VERSION,
+    TRANSPORT_ERROR_FAMILIES,
+    TRANSPORT_ERROR_FAMILY_HTTP_ERROR,
+    TRANSPORT_ERROR_FAMILY_NONE,
+    TRANSPORT_ERROR_FAMILY_RESPONSE_INVALID,
+    TRANSPORT_ERROR_FAMILY_TIMEOUT,
+    TRANSPORT_ERROR_FAMILY_TRANSPORT_ERROR,
+    TRANSPORT_ERROR_FAMILY_UNKNOWN,
     candidate_contract_requirements,
     candidate_contract_trustworthy,
     evidence_capacity_diagnostic,
     stage_b_candidate_shape_violation,
+    validated_upstream_status,
 )
 from .quality import (
     ChapterBalanceAssessment,
@@ -33,7 +42,6 @@ _MAX_EVIDENCE_ITEMS = 240
 #: regeneration by the SAME selected Provider consumes it. The bound is
 #: exposed in the receipt's request count and in the tests.
 _STAGE_B_MAX_REQUESTS = 8
-
 
 SYNTHESIS_STYLES: dict[str, dict[str, str]] = {
     "concise": {
@@ -110,6 +118,33 @@ def _canonical(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
+def _validated_response_body(body: Any) -> tuple[Any, Any, Any]:
+    """The VALIDATED containers of ONE upstream response body.
+
+    The response is validated BEFORE any attribute access or any index
+    access: a body that is not an object, a choices container that is not
+    a list and a choice that is not an object are all an INVALID
+    response.  They use the EXISTING response-invalid mapping of the
+    adapter: the frozen error semantics, the retry rules, the durable
+    attempt journal and the eight-request bound are unchanged and an
+    invalid container never reaches a candidate.
+    """
+
+    if not isinstance(body, dict):
+        raise ValueError("response")
+    choices = body.get("choices")
+    if choices is None:
+        return body, None, None
+    if not isinstance(choices, list):
+        raise ValueError("response")
+    if not choices:
+        return body, [], None
+    first = choices[0]
+    if not isinstance(first, dict):
+        raise ValueError("response")
+    return body, choices, first
+
+
 def _strip_json_fence(value: str) -> str:
     candidate = value.strip()
     if candidate.startswith("```"):
@@ -182,10 +217,24 @@ class MiniMaxGroundedSynthesisProvider:
             lambda: httpx.Client(timeout=180.0, follow_redirects=False)
         )
         self._requests: list[bytes] = []
+        # GC-B6Q: the DURABLE outbound attempt observer. It is called
+        # immediately before every actual HTTP send, so the attempt count
+        # survives a lost response or a terminated Runtime. It is an
+        # INTERNAL record: it never changes a public envelope.
+        self._attempt_observer: Callable[[], None] | None = None
+        # The TASK-SCOPED attempts that were already recorded for this task
+        # before this adapter instance was created. The INSTANCE count and
+        # the task total share the ONE adapter-instance budget, and the
+        # durable journal remains the task-scoped authority.
+        self._attempt_baseline: int = 0
         self._usage = {"inputTokens": 0, "outputTokens": 0}
         # The redacted per-stage diagnostics of this adapter instance. They
         # are an INTERNAL record: they never reach a public envelope.
         self._stage_b_diagnostics: list[dict[str, Any]] = []
+        # The ACTUAL transport facts of THIS adapter instance: the
+        # validated upstream status and the closed error family of every
+        # real send, in the real send order.  It is an INTERNAL record.
+        self._transport_attempts: list[dict[str, Any]] = []
         self._response_sha256: str = ""
         self._attempt_id: str = ""
         self._latency_ms: int = 0
@@ -194,6 +243,39 @@ class MiniMaxGroundedSynthesisProvider:
             str(self.provider.get("adapterKind") or "minimax_chat_completions")
         )
         self._structure_mode: str = "openai_chat_object"
+
+    def bind_attempt_observer(
+        self,
+        observer: Callable[[], None] | None,
+        baseline: int = 0,
+    ) -> None:
+        """Bind the DURABLE outbound attempt observer of this instance.
+
+        The observer is called immediately before every actual HTTP send. It
+        is an INTERNAL record: it never changes a public envelope, a public
+        schema or a public error. The baseline is the number of attempts
+        that the task-scoped journal already carried for this task.
+        """
+        self._attempt_observer = observer
+        self._attempt_baseline = max(0, int(baseline or 0))
+
+    def _record_outbound_attempt(self) -> None:
+        """Commit ONE outbound Provider HTTP attempt BEFORE the send.
+
+        The in-memory request list and the durable journal share the ONE
+        count of this adapter instance: the initial synthesis, the
+        extraction, the regeneration, the repair and the bounded retry are
+        all counted against the unchanged hard cap of eight.
+
+        GC-B6Q-R: the commit is FAIL-CLOSED. A failed validation, a failed
+        lock, a failed append, a failed flush or a failed fsync raises the
+        internal accounting-integrity failure and the send MUST NOT happen:
+        an outbound action without a durable fact is forbidden.
+        """
+        observer = self._attempt_observer
+        if observer is None:
+            return
+        observer()
 
     def b5_provider_receipt_extras(self) -> dict[str, Any]:
         """Return the B-5 V2.1 receipt extras recorded from the latest request.
@@ -331,7 +413,7 @@ class MiniMaxGroundedSynthesisProvider:
             # when its structure is trusted, and the trusted extraction
             # partials otherwise. Nothing is ever normalized, reordered,
             # split, merged or rewritten locally.
-            trusted = self._trusted_repair_context(previous, partials)
+            trusted = self._trusted_repair_context(previous, partials, evidence=evidence)
             if shape_violation is not None:
                 payload = self._shape_repair_payload(
                     title=title,
@@ -424,7 +506,8 @@ class MiniMaxGroundedSynthesisProvider:
             # no partial context and the trusted fallback is empty.
             trusted = self._trusted_repair_context(
                 previous,
-                self._trusted_repair_context(candidate, None),
+                self._trusted_repair_context(candidate, None, evidence=evidence),
+                evidence=evidence,
             )
             if shape_violation is not None:
                 payload = self._shape_repair_payload(
@@ -459,6 +542,100 @@ class MiniMaxGroundedSynthesisProvider:
         )
         return repaired, self._receipt()
 
+    def resolve_conflict_v2(
+        self,
+        *,
+        title: str,
+        evidence: list[dict[str, Any]],
+        candidate: dict[str, Any],
+        style: str = "structured",
+    ) -> tuple[dict[str, Any], GroundedSynthesisReceipt]:
+        """Ask the same Provider to resolve one disclosed evidence conflict.
+
+        The request remains inside the adapter's task-wide request budget. It
+        carries derived text only, never raw media, and it explicitly permits
+        an honest ``true`` outcome when the supplied evidence cannot reconcile
+        the conflict. The independent validator remains the only publication
+        authority; this method never flips the disclosure flag locally.
+        """
+        style_spec = synthesis_style(style)
+        semantic_index = [{
+            "evidenceId": item["evidenceId"],
+            "kind": item["kind"],
+            "startMs": item["timestampStartMs"],
+            "endMs": item["timestampEndMs"],
+            "text": item["text"],
+        } for item in evidence]
+        resolved = self._complete({
+            "task": "resolve_grounded_comprehension_v2_evidence_conflict",
+            "videoTitle": title,
+            "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
+            "evidence": semantic_index,
+            "groundedContext": candidate,
+            "candidateContract": self._candidate_contract(
+                evidence=evidence,
+                chapter_count=(
+                    len(candidate.get("chapters"))
+                    if isinstance(candidate, dict) and isinstance(candidate.get("chapters"), list)
+                    else None
+                ),
+            ),
+            "requirements": [
+                "逐项复核 groundedContext 中的 brief、claims 与 chapters 是否被 evidence 直接支持。",
+                "若冲突可通过删除不受支持的表达、缩小结论范围或选择一致的直接证据解决，重新生成完整结果并将 unresolvedEvidenceConflict 设为 false。",
+                "若任一影响结论的冲突仍无法由输入证据解释，必须保留 unresolvedEvidenceConflict=true；不得隐藏冲突或编造消解理由。",
+                "不得本地归一化、拼接或改写 evidenceId；只能逐字使用输入中的 ID。",
+                "不得输出 Markdown、内部推理、路径、Cookie、密钥或原始媒体。",
+            ],
+            "outputSchema": {
+                "brief": {"text": "全视频精炼概括", "evidenceIds": ["直接证据 ID"]},
+                "claims": [{"text": "可核验的核心表达", "evidenceIds": ["直接证据 ID"]}],
+                "chapters": [{"title": "语义章节标题", "thesis": "章节核心结论", "evidenceIds": ["本章直接证据 ID"], "relationToPrevious": "opening|continuation|contrast|cause_effect|example|conclusion"}],
+                "unresolvedEvidenceConflict": False,
+            },
+        }, system_prompt=SYSTEM_PROMPT, temperature=0.0)
+
+        def regenerate(*, shape_violation, temporal_invalid, balance, previous):
+            trusted = self._trusted_repair_context(previous, candidate, evidence=evidence)
+            temporal_index = [{
+                "evidenceId": item["evidenceId"],
+                "kind": item["kind"],
+                "startMs": item["timestampStartMs"],
+                "endMs": item["timestampEndMs"],
+            } for item in evidence]
+            if shape_violation is not None:
+                payload = self._shape_repair_payload(
+                    title=title,
+                    index=temporal_index,
+                    violation=shape_violation,
+                    evidence=evidence,
+                    grounded_context=trusted,
+                )
+            elif temporal_invalid:
+                payload = self._temporal_repair_payload(
+                    title=title,
+                    index=temporal_index,
+                    candidate=trusted,
+                    evidence=evidence,
+                )
+            else:
+                payload = self._balance_repair_payload(
+                    title=title,
+                    index=temporal_index,
+                    evidence=evidence,
+                    assessment=balance,
+                    grounded_context=trusted,
+                )
+            return self._complete(payload, system_prompt=SYSTEM_PROMPT, temperature=0.0)
+
+        resolved = self._enforce_candidate(
+            candidate=resolved,
+            evidence=evidence,
+            regenerate=regenerate,
+            stage="conflict_resolution",
+        )
+        return resolved, self._receipt()
+
     def _receipt(self) -> GroundedSynthesisReceipt:
         return GroundedSynthesisReceipt(
             provider_id=str(self.provider["id"]),
@@ -475,6 +652,16 @@ class MiniMaxGroundedSynthesisProvider:
             structure_mode=self._structure_mode,
         )
 
+    def current_grounded_receipt(self) -> GroundedSynthesisReceipt:
+        """Return the receipt snapshot for every outbound attempt so far.
+
+        The service uses this only when a bounded follow-up request fails to
+        produce a publishable replacement. The semantic candidate may stay
+        unchanged, but its operational receipt must still account for the
+        follow-up request that actually happened.
+        """
+        return self._receipt()
+
     # -- the bounded regeneration of a malformed candidate -------------------
 
     @property
@@ -489,13 +676,52 @@ class MiniMaxGroundedSynthesisProvider:
         Every attempt is counted at the request boundary, so a timeout, a
         malformed response, a regeneration and a terminal rejection are all
         counted. It is a COUNT only.
+
+        GC-B6Q: the count is the TASK total: the attempts this instance
+        made plus the attempts the task-scoped journal already carried.
         """
-        return len(self._requests)
+        return self._attempt_baseline + len(self._requests)
 
     @property
     def stage_b_diagnostics(self) -> list[dict[str, Any]]:
         """The redacted diagnostics of the stages this adapter went through."""
         return list(self._stage_b_diagnostics)
+
+    @property
+    def provider_transport_observations(self) -> dict[str, Any]:
+        """The ACTUAL transport facts of THIS adapter instance.
+
+        The count is KNOWN whenever this instance recorded its own sends:
+        it is the real number of attempts this instance made and it is
+        never a guess.  An adapter that never instrumented its boundary
+        reports an UNKNOWN count and an empty list: that is not a zero
+        physical request count.
+        """
+
+        return {
+            "schemaVersion": PROVIDER_TRANSPORT_SCHEMA_VERSION,
+            "attemptCountKnown": True,
+            "attempts": [dict(attempt) for attempt in self._transport_attempts],
+        }
+
+    def _record_transport_attempt(
+        self, *, upstream_http_status: int | None, error_family: str
+    ) -> None:
+        """Record ONE ACTUAL Provider HTTP attempt at the REAL boundary.
+
+        The record is bounded by the SAME unchanged request budget of this
+        adapter instance and it carries the validated status and the
+        closed family only.
+        """
+
+        if error_family not in TRANSPORT_ERROR_FAMILIES:
+            error_family = TRANSPORT_ERROR_FAMILY_UNKNOWN
+        if len(self._transport_attempts) >= _STAGE_B_MAX_REQUESTS:
+            return
+        self._transport_attempts.append({
+            "upstreamHttpStatus": validated_upstream_status(upstream_http_status),
+            "errorFamily": error_family,
+        })
 
     def _record_stage_diagnostic(
         self,
@@ -521,17 +747,28 @@ class MiniMaxGroundedSynthesisProvider:
             repair_attempt_count=len(self._requests),
             final_outcome=final_outcome,
             provider_outbound_http_attempts=len(self._requests),
+            provider_transport=self.provider_transport_observations,
         ))
 
     def _request_budget_available(self) -> bool:
-        return len(self._requests) < _STAGE_B_MAX_REQUESTS
+        """The TASK-WIDE cap of the outbound attempts.
+
+        GC-B6Q-R: the cap is TASK-WIDE. The durable baseline of THIS task
+        (the attempts the task-scoped journal already carried when this
+        adapter instance was bound) and the attempts of THIS instance share
+        the ONE unchanged hard cap of eight: an adapter bound to a valid
+        baseline of eight refuses BEFORE the journal and BEFORE the HTTP
+        send, and a baseline of seven permits exactly one final send.
+        """
+        return (self._attempt_baseline + len(self._requests)) < _STAGE_B_MAX_REQUESTS
 
     def _guard_request_budget(self) -> None:
-        """The HARD global cap, immediately before an outbound HTTP attempt.
+        """The HARD task-wide cap, immediately before an outbound HTTP attempt.
 
         Every outbound attempt of this adapter instance counts: the initial
         extraction, the candidate generation, the shape repair, the temporal
-        repair and the service-level `repair_v2` share ONE cap.
+        repair and the service-level `repair_v2` share ONE cap, and the cap
+        is TASK-WIDE: the durable baseline counts with them.
         """
         if not self._request_budget_available():
             raise MediaTaskStoreError(
@@ -564,7 +801,12 @@ class MiniMaxGroundedSynthesisProvider:
         )
 
     @staticmethod
-    def _trusted_repair_context(candidate: Any, fallback: Any) -> Any:
+    def _trusted_repair_context(
+        candidate: Any,
+        fallback: Any,
+        *,
+        evidence: list[dict[str, Any]],
+    ) -> Any:
         """The rejected candidate as repair context, ONLY when it is trusted.
 
         A candidate with the EXACT frozen key vocabulary and safe container
@@ -576,7 +818,7 @@ class MiniMaxGroundedSynthesisProvider:
         Nothing is ever normalized, reordered, split, merged or rewritten
         locally.
         """
-        return candidate if candidate_contract_trustworthy(candidate) else fallback
+        return candidate if candidate_contract_trustworthy(candidate, evidence) else fallback
 
     @staticmethod
     def _temporal_index(evidence: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1281,6 +1523,15 @@ class MiniMaxGroundedSynthesisProvider:
             b"\x1f".join([user_bytes, str(time.time_ns()).encode("ascii")])
         ).hexdigest()[:16]
         self._attempt_id = f"attempt-{attempt_id}"
+        # GC-B6Q: the attempt is recorded IMMEDIATELY BEFORE the send and
+        # AFTER the request-budget guard.
+        self._record_outbound_attempt()
+        # GC-B6B-PROVIDER-SOURCE-CAUSAL-CLOSURE: the ACTUAL transport
+        # facts of THIS send.  The status is the validated upstream status
+        # and the family is the closed vocabulary: no response body, no
+        # header, no URL, no message and no identifier is ever recorded.
+        transport_status: int | None = None
+        transport_family = TRANSPORT_ERROR_FAMILY_UNKNOWN
         try:
             with self.client_factory() as client:
                 response = client.post(
@@ -1291,13 +1542,17 @@ class MiniMaxGroundedSynthesisProvider:
                     },
                     json=request,
                 )
+            transport_status = validated_upstream_status(response.status_code)
             response.raise_for_status()
             body = response.json()
             response_bytes = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
             self._response_sha256 = hashlib.sha256(response_bytes).hexdigest()
             self._latency_ms = round((time.monotonic() - started) * 1000)
-            choices = body.get("choices")
-            message = choices[0].get("message") if isinstance(choices, list) and choices else None
+            # The CONTAINERS are validated BEFORE any attribute access or
+            # any index access: an invalid nested container is the
+            # EXISTING invalid response and never an unhandled error.
+            body, choices, first = _validated_response_body(body)
+            message = first.get("message") if isinstance(first, dict) else None
             content = message.get("content") if isinstance(message, dict) else None
             if not isinstance(content, str):
                 raise ValueError("content")
@@ -1306,20 +1561,29 @@ class MiniMaxGroundedSynthesisProvider:
                 value = usage.get(source)
                 if type(value) is int:
                     self._usage[target] += value
-            finish = message.get("finish_reason") if isinstance(message, dict) else None
-            if not isinstance(finish, str) or not finish:
-                finish = body.get("choices", [{}])[0].get("finish_reason") if isinstance(body.get("choices"), list) and body["choices"] else None
+            message_finish = message.get("finish_reason")
+            choice_finish = first.get("finish_reason")
+            for finish_value in (message_finish, choice_finish):
+                if finish_value is not None and not isinstance(finish_value, str):
+                    raise ValueError("finish_reason")
+            finish = message_finish or choice_finish
             if finish in {"stop", "tool_calls", "length", "content_filter"}:
                 self._finish_reason = finish
             else:
                 self._finish_reason = "stop" if content else "empty"
             if message.get("refusal") if isinstance(message, dict) else False:
                 self._finish_reason = "refusal"
+            transport_family = TRANSPORT_ERROR_FAMILY_NONE
             return _parse_json_object(content)
         except httpx.TimeoutException as error:
+            transport_family = TRANSPORT_ERROR_FAMILY_TIMEOUT
             self._finish_reason = "timeout"
             raise MediaTaskStoreError("V352_SYNTHESIS_TIMEOUT", "高质量理解请求超时，原本地结果保持不变。", status=504) from error
         except httpx.HTTPStatusError as error:
+            transport_status = validated_upstream_status(
+                getattr(getattr(error, "response", None), "status_code", None)
+            )
+            transport_family = TRANSPORT_ERROR_FAMILY_HTTP_ERROR
             status = getattr(getattr(error, "response", None), "status_code", 0)
             if status in (401, 403):
                 self._finish_reason = "authorization_denied"
@@ -1331,8 +1595,17 @@ class MiniMaxGroundedSynthesisProvider:
             self._finish_reason = "unavailable"
             raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_UNAVAILABLE", "高质量理解服务请求失败，原本地结果保持不变。", status=503) from error
         except (httpx.HTTPError, json.JSONDecodeError, ValueError, KeyError) as error:
+            transport_family = (
+                TRANSPORT_ERROR_FAMILY_RESPONSE_INVALID
+                if transport_status is not None
+                else TRANSPORT_ERROR_FAMILY_TRANSPORT_ERROR
+            )
             self._finish_reason = "malformed"
             raise MediaTaskStoreError("V352_SYNTHESIS_RESPONSE_INVALID", "高质量理解服务返回了无效结构，原本地结果保持不变。", status=502) from error
+        finally:
+            self._record_transport_attempt(
+                upstream_http_status=transport_status, error_family=transport_family,
+            )
 
 
 class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
@@ -1414,6 +1687,7 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
             "regenerate_grounded_comprehension_v2_chapter_balance",
             "repair_grounded_comprehension_v2_temporal_contract",
             "repair_rejected_grounded_comprehension_v2",
+            "resolve_grounded_comprehension_v2_evidence_conflict",
         }:
             return {
                 "type": "object",
@@ -1526,6 +1800,15 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
             "max_tokens": 12_000,
             "stream": False,
         }
+        # GC-B6Q: the attempt is recorded IMMEDIATELY BEFORE the send and
+        # AFTER the request-budget guard. The strict adapter shares the ONE
+        # lowest outbound boundary owner with the MiniMax adapter.
+        self._record_outbound_attempt()
+        # The ACTUAL transport facts of THIS send: the validated upstream
+        # status and the closed error family, never a body, a header, a
+        # URL, a message or an identifier.
+        transport_status: int | None = None
+        transport_family = TRANSPORT_ERROR_FAMILY_UNKNOWN
         try:
             with self.client_factory() as client:
                 response = client.post(
@@ -1536,10 +1819,16 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
                     },
                     json=request,
                 )
+            transport_status = validated_upstream_status(response.status_code)
             response.raise_for_status()
             body = response.json()
-            choices = body.get("choices")
-            message = choices[0].get("message") if isinstance(choices, list) and len(choices) == 1 else None
+            # The CONTAINERS are validated BEFORE any attribute access or
+            # any index access: an invalid nested container is the
+            # EXISTING invalid response and never an unhandled error.
+            body, choices, first = _validated_response_body(body)
+            message = first.get("message") if (
+                isinstance(first, dict) and isinstance(choices, list) and len(choices) == 1
+            ) else None
             calls = message.get("tool_calls") if isinstance(message, dict) else None
             if not isinstance(calls, list) or len(calls) != 1:
                 raise ValueError("strict tool call missing")
@@ -1560,13 +1849,28 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
                 token_count = usage.get(source)
                 if type(token_count) is int:
                     self._usage[target] += token_count
+            transport_family = TRANSPORT_ERROR_FAMILY_NONE
             return value
         except httpx.TimeoutException as error:
+            transport_family = TRANSPORT_ERROR_FAMILY_TIMEOUT
             raise MediaTaskStoreError("V352_SYNTHESIS_TIMEOUT", "高质量理解请求超时，原本地结果保持不变。", status=504) from error
         except httpx.HTTPStatusError as error:
+            transport_status = validated_upstream_status(
+                getattr(getattr(error, "response", None), "status_code", None)
+            )
+            transport_family = TRANSPORT_ERROR_FAMILY_HTTP_ERROR
             raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_UNAVAILABLE", "高质量理解服务请求失败，原本地结果保持不变。", status=503) from error
         except (httpx.HTTPError, json.JSONDecodeError, ValueError, KeyError) as error:
+            transport_family = (
+                TRANSPORT_ERROR_FAMILY_RESPONSE_INVALID
+                if transport_status is not None
+                else TRANSPORT_ERROR_FAMILY_TRANSPORT_ERROR
+            )
             raise MediaTaskStoreError("V352_SYNTHESIS_RESPONSE_INVALID", "严格结构服务返回无效，原本地结果保持不变。", status=502) from error
+        finally:
+            self._record_transport_attempt(
+                upstream_http_status=transport_status, error_family=transport_family,
+            )
 
 
 def validate_synthesis(value: dict[str, Any], evidence: list[dict[str, Any]]) -> dict[str, Any]:

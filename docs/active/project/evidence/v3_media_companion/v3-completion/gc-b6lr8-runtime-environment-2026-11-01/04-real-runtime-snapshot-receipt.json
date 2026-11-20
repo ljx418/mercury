@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "v3-5.10-b6lr8-real-runtime-snapshot-receipt/v1",
+  "generatedAtUtc": "2026-11-01T07:08:53.904Z",
+  "realExecutionClosureMaterialized": true,
+  "closureFileCount": 508,
+  "snapshotCarriesRuntimeSource": true,
+  "snapshotCarriesVirtualEnvironment": false,
+  "preparedInterpreterIdentity": {
+    "kind": "runtimePython",
+    "present": true,
+    "executable": true,
+    "binarySha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "implementation": "cpython",
+    "version": "3.12.3",
+    "distributionCount": 69,
+    "distributionsSha256": "aeb509756db1698d221127f01fa48221a36a671877a7bcace0655f7d9c1a2877",
+    "requiredMissingCount": 0
+  },
+  "preflightScript": "the SNAPSHOT's own production preflight",
+  "runtimeDoubled": false,
+  "preflightExitCode": 0,
+  "receiptPassed": true,
+  "receiptPhase": "prerequisites",
+  "receiptFailedChecks": [],
+  "boundaries": {
+    "dependencyProbe": 1,
+    "metadataRequest": 1,
+    "cookieResolution": 1,
+    "runtimeSpawn": 1,
+    "fixtureWrite": 1,
+    "providerMetadataRead": 1,
+    "browserProcess": 0,
+    "authorizationAccess": 0
+  },
+  "runtimeSpawn": 1,
+  "localRouteChecks": {
+    "runtime.healthy": true,
+    "runtime.session": true,
+    "dependencies.verified": true,
+    "dependencies.digests": true,
+    "provider.single": true,
+    "provider.selectedId": true,
+    "provider.endpointClass": true
+  },
+  "actions": {
+    "chromeLaunchCount": 0,
+    "visibleWindowCount": 0,
+    "runtimeMediaWorkCount": 0,
+    "providerCallCount": 0,
+    "downloadCount": 0,
+    "importCount": 0,
+    "mediaTaskCount": 0,
+    "cookieInjectionCount": 0,
+    "audioOutputCount": 0,
+    "tabCaptureCount": 0,
+    "focusEventCount": 0,
+    "realSourceCompletionCount": 0
+  },
+  "browserScratchChild": {
+    "bound": true,
+    "removed": true,
+    "cleanupOk": true
+  },
+  "browserScratchChildAbsent": true,
+  "ownedPreflightRootsLeaked": 0,
+  "runtimePortFree": true,
+  "doublesUsed": [
+    "the public metadata endpoint",
+    "the Windows ACL boundary"
+  ],
+  "doubledBoundariesOnly": true,
+  "candidateEntrypointInvoked": false,
+  "authorizationConsumed": false
+}

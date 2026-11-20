@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "navia-contract-semantic-obligations/v1",
+  "status": "normative_only_under_approved_package_freeze",
+  "encoding": "ENCODING.md",
+  "validationRule": "JSON Schema acceptance is necessary but not sufficient. Every applicable obligation is mandatory; listed mutations are future validator/integration obligations, not executed tests.",
+  "obligations": [
+    {
+      "id": "A01",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3",
+        "https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2"
+      ],
+      "owner": "reader",
+      "requirement": "Reject duplicate JSON keys at every depth, invalid UTF-8/lone surrogates, noncanonical base64 and unsafe numeric tokens before schema validation; resolve all refs locally and fail on missing refs. Ledger at must be a real Gregorian UTC instant with millisecond spelling and strict parse/format round-trip, not merely a regex match; impossible dates and leap-second spellings fail.",
+      "failureCode": "B6_BUNDLE_SCHEMA_INVALID",
+      "negativeCases": [
+        "duplicate nested binding key",
+        "NaN literal",
+        "unsafe integer token",
+        "nonzero base64 pad bits",
+        "missing local product ref"
+      ]
+    },
+    {
+      "id": "A02",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2"
+      ],
+      "owner": "candidate authority",
+      "requirement": "Compare every Binding value, source/run/registry and full playback-unit/part against fresh immutable product and sealed machine authorities; no caller value or omitted comparison is accepted.",
+      "failureCode": "B6_BUNDLE_IDENTITY_MISMATCH",
+      "negativeCases": [
+        "different part with same BVID",
+        "substituted sourceMediaSha256 followed by rehash",
+        "replayed run",
+        "wrong dependency generation",
+        "missing consumption receipt"
+      ]
+    },
+    {
+      "id": "A03",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "capture reader",
+      "requirement": "Verify exact immutable derivative bytes/ETag/hash, original V2.1 schema/oracle, original Provider receipt digest and complete original catalog. Derive semanticProjection from these bytes using the product rules, not from an unrelated workspace.",
+      "failureCode": "B6_BUNDLE_ARTIFACT_INVALID",
+      "negativeCases": [
+        "canonicalized derivative replacing raw bytes",
+        "valid projection from another generation",
+        "quality changed from limited to complete",
+        "extra display frame evidence in catalog"
+      ]
+    },
+    {
+      "id": "A04",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "catalog owner",
+      "requirement": "Recompute frozen normalized text and catalog hashes; evidence ID/task/kind/time/content matches catalog; every brief/claim/chapter/region citation resolves without insertion or reordering. Include every catalog record, not only cited records.",
+      "failureCode": "B6_BUNDLE_CATALOG_HASH_MISMATCH",
+      "negativeCases": [
+        "uncited record removed",
+        "unknown claim ID reference",
+        "ECMAScript whitespace normalized differently",
+        "timestamps shifted before rehash"
+      ]
+    },
+    {
+      "id": "A05",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2"
+      ],
+      "owner": "bundle encoder",
+      "requirement": "Rebuild exact seven payload files plus named semantic/display PNGs from parsed content; byte-compare every manifest entry, length, name, order and digest; reject symlinks, hardlinks, duplicate paths, unlisted payloads and self/receipt/binding references.",
+      "failureCode": "B6_BUNDLE_MANIFEST_DRIFT",
+      "negativeCases": [
+        "receipt in capture manifest",
+        "self manifest entry",
+        "valid detached file bytes",
+        "duplicate renamed PNG",
+        "extra raw attachment"
+      ]
+    },
+    {
+      "id": "A06",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2"
+      ],
+      "owner": "hash owner",
+      "requirement": "Use exactly the ENCODING.md DAG and domain labels; preserve original D/C/receipt algorithms; recompute protocol hashes from separately sealed approved v2 bytes. Never trust receipt-supplied digests or hash a later DAG node.",
+      "failureCode": "B6_BUNDLE_RECEIPT_INVALID",
+      "negativeCases": [
+        "v1 receipt-only binding",
+        "wrong NUL separator",
+        "trailing LF in hash preimage",
+        "bundle digest includes capture receipt",
+        "caller rubric replacement"
+      ]
+    },
+    {
+      "id": "A07",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2"
+      ],
+      "owner": "timing owner",
+      "requirement": "Require reduced canonical fractions; prove PTS*timeBase-origin+sectionOffset equals timelineTime, midpoint request equals (startMs+endMs)/2000, seekTarget equals timelineTime, and startMs*V <= 1000*U < endMs*V. Chapter fields/citation arrays are unchanged.",
+      "failureCode": "B6_BUNDLE_SEEK_OUT_OF_RANGE",
+      "negativeCases": [
+        "non-reduced fraction",
+        "frame exactly at endMs",
+        "rounded sub-ms out-of-window target",
+        "requested time passed as actual PTS",
+        "reordered chapter evidenceIds"
+      ]
+    },
+    {
+      "id": "A08",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "product provenance and capture reader",
+      "requirement": "Validate authenticated committed manifest and mapping provenance; frames/chapters/PNG/targets form exact unique bijection in original chapter order. Source is full portal part under approved identity/affine-remux policy. Local import or old requested-time PNG cannot be upgraded.",
+      "failureCode": "B6_BUNDLE_IDENTITY_MISMATCH",
+      "negativeCases": [
+        "one frame reused by two chapters",
+        "same duration with wrong origin",
+        "local import provenance synthesized",
+        "mapping unsupported but declared affine",
+        "manifest from another semantic head"
+      ]
+    },
+    {
+      "id": "A09",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "decoder provenance verifier",
+      "requirement": "Require product proof of complete bounded window scan, midpoint-nearest actual frame, earlier PTS tie break, minimum ordinal for identical PTS/pixels, and refusal of equal-PTS different-pixel ambiguity. B6 does not reopen raw media to manufacture proof.",
+      "failureCode": "B6_BUNDLE_THUMBNAIL_INVALID",
+      "negativeCases": [
+        "scan stopped before window end",
+        "later equidistant frame chosen",
+        "equal PTS different pixels accepted",
+        "budget omitted preroll"
+      ]
+    },
+    {
+      "id": "A10",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "PNG reader",
+      "requirement": "Original semantic PNGs retain the old fixed ancillary allowlist. New display PNGs follow the sealed product RGB24 policy for approved BT.601/709/2020 SDR input: 8-bit truecolor RGB, IHDR/contiguous IDAT/IEND only, no PLTE or ancillary chunks. Validate signature/CRC/no trailing payload, fully decode within limits, compare dimensions/byte lengths/pngSha256 and canonical transformed RGB24 pixelSha256 to same product frame. Do not restrict new display input to BT.709 or permit arbitrary color metadata.",
+      "failureCode": "B6_BUNDLE_THUMBNAIL_INVALID",
+      "negativeCases": [
+        "valid CRC but corrupt IDAT",
+        "decompression bomb",
+        "extra tEXt chunk",
+        "pixel hash mismatch",
+        "wrong transform identity"
+      ]
+    },
+    {
+      "id": "A11",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2"
+      ],
+      "owner": "seek adapter",
+      "requirement": "Use the single product targetSha256 owner: SHA256(UTF8('navia-display-seek-target/v1\\n') || C({binding,displayGenerationId,manifestSha256,chapterId,frameId,seekTarget})), with one actual LF in the prefix. Map acceptance displayManifestSha256 to product manifestSha256 exactly; include complete private Binding from displayManifest. No acceptance-specific target hash. Compare product adapter source/task binding and independently report targetBound, commandAccepted and observed availability. Binding-only capture records false command/no observation; real command/observation requires a durable adapter receipt. Never infer presented pixels.",
+      "failureCode": "B6_BUNDLE_SEEK_OUT_OF_RANGE",
+      "negativeCases": [
+        "target hash from integer milliseconds",
+        "true command without receipt",
+        "observed availability without command",
+        "command acceptance treated as framePresented"
+      ]
+    },
+    {
+      "id": "A12",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+      ],
+      "owner": "capture owner",
+      "requirement": "Recompute all nine independent closure predicates and four counts; captured iff all predicates true; no default empty arrays or true flags. Re-read manifest/binding/semantic/display before and after capture. Retired historical bundle is diagnostic only, not fresh authority.",
+      "failureCode": "B6_BUNDLE_RECEIPT_INVALID",
+      "negativeCases": [
+        "one false predicate but captured",
+        "thumbnails inflated by display count",
+        "receipt self-consistent but source mismatched",
+        "stale head after final read"
+      ]
+    },
+    {
+      "id": "A13",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2"
+      ],
+      "owner": "operation owner and capture owner",
+      "requirement": "Require durable committed operation with exact manifest binding, cleanup complete, no prior cleanup failure, deadline/counters within product bounds, no active decoder/FD/lease and zero added Provider/OCR/VLM/download/upload actions. Counters.pngCount is staging count, never publication authority.",
+      "failureCode": "B6_BUNDLE_RECEIPT_INVALID",
+      "negativeCases": [
+        "cleanup incomplete",
+        "cleanup later succeeds after recorded failure then promoted",
+        "120001 ms reported successful",
+        "staged PNG counted as published",
+        "display causes Provider call"
+      ]
+    },
+    {
+      "id": "A14",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2"
+      ],
+      "owner": "blind projection owner",
+      "requirement": "Build from validated private bundle only. content is exact original derivative brief/claims/chapters/regions and status/failureCodes. Evidence drops taskId only; seekMap and images match capture. Do not pass product SemanticProjection.authorization, relativeArtifactRef, raw Binding, source hash or Provider receipt. Validate strings recursively without arbitrary depth truncation.",
+      "failureCode": "B6_BLIND_PROVIDER_LEAK",
+      "negativeCases": [
+        "providerId under content",
+        "private projection authorization copied",
+        "Provider identifier in free text",
+        "raw source SHA added to source",
+        "PNG bytes scanned as UTF-8 instead of parsed"
+      ]
+    },
+    {
+      "id": "A15",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2"
+      ],
+      "owner": "publisher",
+      "requirement": "Construct exact allowlisted six-row projection, rederive counts/closures/digests/summary from re-read valid bundles and machine receipts. Null means unavailable, zero means proved zero. No rawMedia/source hash/content/PNG/path/secret/Provider field or value can be copied through a digest slot.",
+      "failureCode": "B6_BUNDLE_SECRET_LEAK",
+      "negativeCases": [
+        "sourceMediaSha256 in public digests",
+        "raw content in unknown deep object",
+        "provider name in failureCode",
+        "caller digest without recomputation",
+        "missing row replaced by empty success"
+      ]
+    },
+    {
+      "id": "A16",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2"
+      ],
+      "owner": "aggregate owner",
+      "requirement": "Create positive authority only when all six fixed ordered primary rows are complete under all unchanged machine gates plus v2 capture and overall cleanup; exact summed closureCounts and binding digests. No reserves, historical reuse, retry, incomplete denominator or limited promotion. Negative runs retain six public rows and cannot create review authority.",
+      "failureCode": "B6_MACHINE_GATE_NOT_POSITIVE",
+      "negativeCases": [
+        "limited plus complete display",
+        "five-source authority",
+        "duplicate order",
+        "not-attempted source omitted",
+        "sourceCompletion before final cleanup"
+      ]
+    },
+    {
+      "id": "A17",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3"
+      ],
+      "owner": "durable operation journal and ledger projector",
+      "requirement": "Project displayOperation once per durable accepted slot, decodeAttempt for every durable charged attempt including failed spawn, pngPublished once at committed generation count; monotonic sequence/no gaps/idempotent exact replay. Reconcile candidate and stage scopes separately; retain old event meaning and old schema bytes.",
+      "failureCode": "B6_BUNDLE_RECEIPT_INVALID",
+      "negativeCases": [
+        "GET counted as display operation",
+        "failed decode disappears",
+        "same sequence conflicting count",
+        "staged PNG publication",
+        "old v2 absent display fields treated as zero",
+        "candidate total presented as lifetime"
+      ]
+    },
+    {
+      "id": "A18",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2"
+      ],
+      "owner": "review coordinator",
+      "requirement": "Require independent non-implementer host review, sealed v2 protocol bytes and precommitted positions. Keep existing judgment key sets under explicit version adapter; all identities/digests match v2 authority. Four axes integer 1..5, each >=4, critical list empty for positive; six bound review rows.",
+      "failureCode": "B6_ROW_BINDING_MISMATCH",
+      "negativeCases": [
+        "implementer signs own review",
+        "protocol hashes changed after capture",
+        "averaging weak axis",
+        "review on machine-negative",
+        "duplicate/omitted source review"
+      ]
+    },
+    {
+      "id": "A19",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2"
+      ],
+      "owner": "sentinel coordinator",
+      "requirement": "Order 3 reviewed exactly twice in distinct sessions at different precommitted positions, second blind to first judgments. Both use same binding/protocol; equal thesis verdict, identical full claim set/verdicts and each axis drift <=1; both independently >=4 and critical0. No third corrective review.",
+      "failureCode": "B6_SENTINEL_REVERSED",
+      "negativeCases": [
+        "same session",
+        "same position",
+        "missing material claim",
+        "thesis changed",
+        "axis drift 2",
+        "second session sees first score"
+      ]
+    },
+    {
+      "id": "A20",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/seek-map/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-manifest/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-binding/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/review-bundle/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/blind-projection/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2",
+        "https://navia.local/contracts/gc-b6ae/acceptance/action-ledger/v3",
+        "https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2"
+      ],
+      "owner": "version dispatcher and freeze owner",
+      "requirement": "Historical v1 contracts and protocol bytes retain exact semantics; mixed/unknown schema families refused. Candidate artifacts in this directory are not activated without independent D1 adjudication, approved content hashes, sealed closure and separate implementation permission.",
+      "failureCode": "B6_BUNDLE_SCHEMA_INVALID",
+      "negativeCases": [
+        "v1 bundle routed by shape into v2",
+        "unknown version fallback",
+        "candidate document used as authorization",
+        "v1 rubric overwritten"
+      ]
+    },
+    {
+      "id": "A21",
+      "schemas": [
+        "https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2"
+      ],
+      "owner": "publisher",
+      "requirement": "A machine-positive review-decision publication requires six independent bound rows and exactly two sentinel receipts; valid semantic negatives remain honest NO-GO. Structural defects remain invalid evidence. Display public evidence alone grants neither review nor B7/C.",
+      "failureCode": "B6_MACHINE_GATE_NOT_POSITIVE",
+      "negativeCases": [
+        "machine-positive public decision with no reviews",
+        "structural binding failure labeled mere low score",
+        "semantic negative erased by new display counts"
+      ]
+    }
+  ]
+}

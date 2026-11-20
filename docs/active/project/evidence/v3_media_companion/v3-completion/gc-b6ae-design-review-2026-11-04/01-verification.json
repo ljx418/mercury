@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "navia-design-verification/v1",
+  "batch": "GC-B6AE-D0",
+  "result": "bounded_design_review_closed_d1_pending",
+  "checks": [
+    {
+      "command": "python3 scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "result": "13 roadmap items; Stage B/B-6 current"
+    },
+    {
+      "command": "python3 scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "result": "3 workpacks; offline_design_required"
+    },
+    {
+      "command": "services/local-runtime/.venv/bin/python -m pytest scripts/test_verify_v3_execution_control.py -q",
+      "exitCode": 0,
+      "passed": 17,
+      "subtestsPassed": 15
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "sha256sum -c PAYLOAD_MANIFEST.sha256",
+      "scope": "GC-B6AD checkpoint",
+      "exitCode": 0,
+      "verified": 4
+    },
+    {
+      "command": "structured SHA-256 source recheck",
+      "exitCode": 0,
+      "checked": 14,
+      "drift": 0
+    },
+    {
+      "command": "Archify deliver architecture",
+      "exitCode": 0,
+      "checksPassed": 9,
+      "errors": 0,
+      "warnings": 0,
+      "browserCheckPerformed": false
+    }
+  ],
+  "notRun": [
+    "Runtime full pytest",
+    "Stage B full offline suite",
+    "decoder feasibility",
+    "product composition",
+    "visible candidate",
+    "host review",
+    "sentinel"
+  ],
+  "designReview": {
+    "contributors": 3,
+    "independentNonContributorReviewers": 1,
+    "initialMajor": 5,
+    "initialMinor": 1,
+    "closedWithinReviewedFindings": 6,
+    "implementationApproved": false,
+    "contractFreezeApproved": false
+  },
+  "productActions": {
+    "cookieRead": 0,
+    "chromeLaunch": 0,
+    "runtimeMediaTask": 0,
+    "providerCall": 0,
+    "download": 0,
+    "realBvid": 0,
+    "authorizationCreated": 0,
+    "authorizationConsumed": 0
+  },
+  "artifactScope": "Architecture documents and diagram only; no product behavior claim. Diagram skill update checker was invoked once and returned silent/check-failed; this is not a product action or an installed update.",
+  "nextGate": "GC-B6AE-D1 contract and security adjudication"
+}

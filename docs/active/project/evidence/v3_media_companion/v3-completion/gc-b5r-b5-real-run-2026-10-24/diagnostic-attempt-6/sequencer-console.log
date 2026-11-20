@@ -1,0 +1,434 @@
+
+===== BVID 1/BV11t8w6oEtP START =====
+[2026-10-23T17:35:41.306Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:35:41.872Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-74zi5H mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:35:43.377Z] Extension worker: id=ghpdlbgkbhmppkjggkfpopmgkbedeico
+[2026-10-23T17:35:51.435Z] Runtime ready on port 17861 (pid 997953)
+[2026-10-23T17:35:51.439Z] Companion session issued for the owned extension origin
+[2026-10-23T17:35:51.443Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:35:53.773Z] Navigated to https://www.bilibili.com/video/BV11t8w6oEtP
+[2026-10-23T17:35:54.389Z] media-companion-enable clicked
+[2026-10-23T17:35:57.403Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_88ab60a3b9094c4c8deafa8222e058ac","sourceIdentity":"portal:bilibili:BV11t8w6oEtP:41095398520:p1","state":"active"}
+[2026-10-23T17:35:57.411Z] outline-task created: taskId=media_task_88ab60a3b9094c4c8deafa8222e058ac revision=5
+[2026-10-23T17:36:25.901Z] media_tasks poll attempt 10 for taskId=media_task_88ab60a3b9094c4c8deafa8222e058ac; no terminal state yet
+[2026-10-23T17:36:55.961Z] media_tasks poll attempt 20 for taskId=media_task_88ab60a3b9094c4c8deafa8222e058ac; no terminal state yet
+[2026-10-23T17:37:06.425Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_88ab60a3b9094c4c8deafa8222e058ac","revision":7,"state":"ready"}
+[2026-10-23T17:37:06.425Z] Stage A converged: {"taskId":"media_task_88ab60a3b9094c4c8deafa8222e058ac","revision":7,"sourceIdentity":"portal:bilibili:BV11t8w6oEtP:41095398520:p1"}
+[2026-10-23T17:40:43.045Z] BVID BV11t8w6oEtP FAILED: Stage B synthesize returned no receipt
+{
+  "bvid": "BV11t8w6oEtP",
+  "order": "1",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize returned no receipt"
+}
+BVID 1/BV11t8w6oEtP disposition: failed (exit 1)
+
+===== BVID 2/BV1QcYx6VEAj START =====
+[2026-10-23T17:40:48.010Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:40:48.628Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-SpjrOB mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:40:50.133Z] Extension worker: id=ehgapeoinipnamedjbcjbncgkjlgflpg
+[2026-10-23T17:40:58.815Z] Runtime ready on port 17861 (pid 1005826)
+[2026-10-23T17:40:58.820Z] Companion session issued for the owned extension origin
+[2026-10-23T17:40:58.825Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:40:59.975Z] Navigated to https://www.bilibili.com/video/BV1QcYx6VEAj
+[2026-10-23T17:41:00.548Z] media-companion-enable clicked
+[2026-10-23T17:41:03.569Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_c8d45bcaa8e94c1eb47619bc5617d2df","sourceIdentity":"portal:bilibili:BV1QcYx6VEAj:41727364600:p1","state":"active"}
+[2026-10-23T17:41:03.576Z] outline-task created: taskId=media_task_c8d45bcaa8e94c1eb47619bc5617d2df revision=5
+[2026-10-23T17:41:32.161Z] media_tasks poll attempt 10 for taskId=media_task_c8d45bcaa8e94c1eb47619bc5617d2df; no terminal state yet
+[2026-10-23T17:42:02.212Z] media_tasks poll attempt 20 for taskId=media_task_c8d45bcaa8e94c1eb47619bc5617d2df; no terminal state yet
+[2026-10-23T17:42:33.823Z] media_tasks poll attempt 30 for taskId=media_task_c8d45bcaa8e94c1eb47619bc5617d2df; no terminal state yet
+[2026-10-23T17:42:59.414Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_c8d45bcaa8e94c1eb47619bc5617d2df","revision":7,"state":"ready"}
+[2026-10-23T17:42:59.414Z] Stage A converged: {"taskId":"media_task_c8d45bcaa8e94c1eb47619bc5617d2df","revision":7,"sourceIdentity":"portal:bilibili:BV1QcYx6VEAj:41727364600:p1"}
+[2026-10-23T17:45:54.301Z] BVID BV1QcYx6VEAj FAILED: Stage B synthesize rejected: HTTP 502 body={"ok":false,"data":null,"error":{"code":"V3510B_PROVIDER_RESPONSE_INVALID","message":"Chapter count is invalid.","recoverable":false},"request_id":null}
+{
+  "bvid": "BV1QcYx6VEAj",
+  "order": "2",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize rejected: HTTP 502 body={\"ok\":false,\"data\":null,\"error\":{\"code\":\"V3510B_PROVIDER_RESPONSE_INVALID\",\"message\":\"Chapter count is invalid.\",\"recoverable\":false},\"request_id\":null}"
+}
+BVID 2/BV1QcYx6VEAj disposition: failed (exit 1)
+
+===== BVID 3/BV1v58B6GEan START =====
+[2026-10-23T17:45:59.217Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:45:59.780Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-0hSt7A mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:46:01.285Z] Extension worker: id=ndljdpdklegiopiijbojbfpgdpopmngi
+[2026-10-23T17:46:09.982Z] Runtime ready on port 17861 (pid 1051317)
+[2026-10-23T17:46:09.986Z] Companion session issued for the owned extension origin
+[2026-10-23T17:46:09.991Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:46:12.338Z] Navigated to https://www.bilibili.com/video/BV1v58B6GEan
+[2026-10-23T17:46:12.755Z] media-companion-enable clicked
+[2026-10-23T17:46:15.769Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_07b432d66a394d718d0962ab958473db","sourceIdentity":"portal:bilibili:BV1v58B6GEan:41136295066:p1","state":"active"}
+[2026-10-23T17:46:15.776Z] outline-task created: taskId=media_task_07b432d66a394d718d0962ab958473db revision=5
+[2026-10-23T17:46:42.838Z] media_tasks poll attempt 10 for taskId=media_task_07b432d66a394d718d0962ab958473db; no terminal state yet
+[2026-10-23T17:47:14.662Z] media_tasks poll attempt 20 for taskId=media_task_07b432d66a394d718d0962ab958473db; no terminal state yet
+[2026-10-23T17:47:34.034Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_07b432d66a394d718d0962ab958473db","revision":7,"state":"ready"}
+[2026-10-23T17:47:34.034Z] Stage A converged: {"taskId":"media_task_07b432d66a394d718d0962ab958473db","revision":7,"sourceIdentity":"portal:bilibili:BV1v58B6GEan:41136295066:p1"}
+[2026-10-23T17:50:44.514Z] BVID BV1v58B6GEan FAILED: Stage B synthesize rejected: HTTP 502 body={"ok":false,"data":null,"error":{"code":"V3510B_PROVIDER_RESPONSE_INVALID","message":"Chapter count is invalid.","recoverable":false},"request_id":null}
+{
+  "bvid": "BV1v58B6GEan",
+  "order": "3",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize rejected: HTTP 502 body={\"ok\":false,\"data\":null,\"error\":{\"code\":\"V3510B_PROVIDER_RESPONSE_INVALID\",\"message\":\"Chapter count is invalid.\",\"recoverable\":false},\"request_id\":null}"
+}
+BVID 3/BV1v58B6GEan disposition: failed (exit 1)
+
+===== BVID 4/BV1M5tJ6kEvw START =====
+[2026-10-23T17:50:50.983Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:50:51.709Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-GDvOZD mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:50:53.216Z] Extension worker: id=aibnagahdnekefbfminjlfbheedceinc
+[2026-10-23T17:51:01.832Z] Runtime ready on port 17861 (pid 1211575)
+[2026-10-23T17:51:01.837Z] Companion session issued for the owned extension origin
+[2026-10-23T17:51:01.841Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:51:03.083Z] Navigated to https://www.bilibili.com/video/BV1M5tJ6kEvw
+[2026-10-23T17:51:04.315Z] media-companion-enable clicked
+[2026-10-23T17:51:07.332Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_5abb3e8a5f494156b2b5d11714952fdd","sourceIdentity":"portal:bilibili:BV1M5tJ6kEvw:41521119805:p1","state":"active"}
+[2026-10-23T17:51:07.350Z] outline-task created: taskId=media_task_5abb3e8a5f494156b2b5d11714952fdd revision=1
+[2026-10-23T17:51:35.660Z] media_tasks poll attempt 10 for taskId=media_task_5abb3e8a5f494156b2b5d11714952fdd; no terminal state yet
+[2026-10-23T17:52:00.911Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_5abb3e8a5f494156b2b5d11714952fdd","revision":7,"state":"degraded"}
+[2026-10-23T17:52:00.911Z] Stage A converged: {"taskId":"media_task_5abb3e8a5f494156b2b5d11714952fdd","revision":7,"sourceIdentity":"portal:bilibili:BV1M5tJ6kEvw:41521119805:p1"}
+[2026-10-23T17:52:02.039Z] BVID BV1M5tJ6kEvw FAILED: Stage B synthesize rejected: HTTP 503 body={"ok":false,"data":null,"error":{"code":"V3510B_PROVIDER_UNAVAILABLE","message":"高质量理解服务请求失败，原本地结果保持不变。","recoverable":false},"request_id":null}
+{
+  "bvid": "BV1M5tJ6kEvw",
+  "order": "4",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize rejected: HTTP 503 body={\"ok\":false,\"data\":null,\"error\":{\"code\":\"V3510B_PROVIDER_UNAVAILABLE\",\"message\":\"高质量理解服务请求失败，原本地结果保持不变。\",\"recoverable\":false},\"request_id\":null}"
+}
+BVID 4/BV1M5tJ6kEvw disposition: failed (exit 1)
+
+===== BVID 5/BV1HTbi6LERi START =====
+[2026-10-23T17:52:06.844Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:52:07.364Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-53iVGH mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:52:08.868Z] Extension worker: id=kkanknjecbjffihlplfehjaemcbajohi
+[2026-10-23T17:52:14.966Z] Runtime ready on port 17861 (pid 1253059)
+[2026-10-23T17:52:14.970Z] Companion session issued for the owned extension origin
+[2026-10-23T17:52:14.974Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:52:16.447Z] Navigated to https://www.bilibili.com/video/BV1HTbi6LERi
+[2026-10-23T17:52:18.423Z] media-companion-enable clicked
+[2026-10-23T17:52:21.435Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_b36a8cd7312a47e29c9ad507fba1af43","sourceIdentity":"portal:bilibili:BV1HTbi6LERi:41002929285:p1","state":"active"}
+[2026-10-23T17:52:21.442Z] outline-task created: taskId=media_task_b36a8cd7312a47e29c9ad507fba1af43 revision=5
+[2026-10-23T17:52:40.682Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_b36a8cd7312a47e29c9ad507fba1af43","revision":7,"state":"degraded"}
+[2026-10-23T17:52:40.682Z] Stage A converged: {"taskId":"media_task_b36a8cd7312a47e29c9ad507fba1af43","revision":7,"sourceIdentity":"portal:bilibili:BV1HTbi6LERi:41002929285:p1"}
+[2026-10-23T17:52:41.640Z] BVID BV1HTbi6LERi FAILED: Stage B synthesize rejected: HTTP 503 body={"ok":false,"data":null,"error":{"code":"V3510B_PROVIDER_UNAVAILABLE","message":"高质量理解服务请求失败，原本地结果保持不变。","recoverable":false},"request_id":null}
+{
+  "bvid": "BV1HTbi6LERi",
+  "order": "5",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize rejected: HTTP 503 body={\"ok\":false,\"data\":null,\"error\":{\"code\":\"V3510B_PROVIDER_UNAVAILABLE\",\"message\":\"高质量理解服务请求失败，原本地结果保持不变。\",\"recoverable\":false},\"request_id\":null}"
+}
+BVID 5/BV1HTbi6LERi disposition: failed (exit 1)
+
+===== BVID 6/BV1qM9fB8Eb2 START =====
+[2026-10-23T17:52:46.500Z] Owned vision Provider metadata prepared: providerId=minimax-cn-openai-vision
+[2026-10-23T17:52:47.028Z] Chrome launched via launchPersistentContext: pid=null profile=navia-t01-profile-0ZOGUv mute-audio=verified extension=pregranted-fixture
+[2026-10-23T17:52:48.534Z] Extension worker: id=aibhmbakokcmgpdllannbbfbdibpimba
+[2026-10-23T17:52:54.642Z] Runtime ready on port 17861 (pid 1281512)
+[2026-10-23T17:52:54.646Z] Companion session issued for the owned extension origin
+[2026-10-23T17:52:54.650Z] Owned profile received 26 authorized cookies (values never logged)
+[2026-10-23T17:52:55.749Z] Navigated to https://www.bilibili.com/video/BV1qM9fB8Eb2
+[2026-10-23T17:52:56.368Z] media-companion-enable clicked
+[2026-10-23T17:52:59.380Z] Stage A authority phase: {"phase":"authority-pending","taskId":"media_task_3b7f2fc8d0cc4b4b8b2a65cb910bb195","sourceIdentity":"portal:bilibili:BV1qM9fB8Eb2:38063116031:p1","state":"active"}
+[2026-10-23T17:52:59.394Z] outline-task created: taskId=media_task_3b7f2fc8d0cc4b4b8b2a65cb910bb195 revision=1
+[2026-10-23T17:53:24.640Z] Stage A media_tasks phase: {"phase":"ready","taskId":"media_task_3b7f2fc8d0cc4b4b8b2a65cb910bb195","revision":7,"state":"degraded"}
+[2026-10-23T17:53:24.640Z] Stage A converged: {"taskId":"media_task_3b7f2fc8d0cc4b4b8b2a65cb910bb195","revision":7,"sourceIdentity":"portal:bilibili:BV1qM9fB8Eb2:38063116031:p1"}
+[2026-10-23T17:53:25.454Z] BVID BV1qM9fB8Eb2 FAILED: Stage B synthesize rejected: HTTP 503 body={"ok":false,"data":null,"error":{"code":"V3510B_PROVIDER_UNAVAILABLE","message":"高质量理解服务请求失败，原本地结果保持不变。","recoverable":false},"request_id":null}
+{
+  "bvid": "BV1qM9fB8Eb2",
+  "order": "6",
+  "finalDisposition": "failed",
+  "finishReason": "Stage B synthesize rejected: HTTP 503 body={\"ok\":false,\"data\":null,\"error\":{\"code\":\"V3510B_PROVIDER_UNAVAILABLE\",\"message\":\"高质量理解服务请求失败，原本地结果保持不变。\",\"recoverable\":false},\"request_id\":null}"
+}
+BVID 6/BV1qM9fB8Eb2 disposition: failed (exit 1)
+
+===== SEQUENCER FINISHED =====
+{
+  "runId": "gc-b5r-b5-real-2026-10-24",
+  "bvids": [
+    {
+      "order": "1",
+      "bvid": "BV11t8w6oEtP",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "order": "3",
+      "bvid": "BV1v58B6GEan",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "order": "4",
+      "bvid": "BV1M5tJ6kEvw",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "order": "5",
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "order": "6",
+      "bvid": "BV1qM9fB8Eb2",
+      "disposition": "failed",
+      "exitCode": 1,
+      "signal": null
+    }
+  ],
+  "stopped": true,
+  "stopReason": "aggregate verdict is not positive: AGG_FAILED_SOURCE(source 1/BV11t8w6oEtP is failed); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks isolation.json); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks receipt.json); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 1/BV11t8w6oEtP lacks task_namespace.json); AGG_AUDIT_FAILED(source 1/BV11t8w6oEtP has a foreign provider id); AGG_AUDIT_FAILED(source 1/BV11t8w6oEtP has a foreign endpoint class); AGG_FAILED_SOURCE(source 2/BV1QcYx6VEAj is failed); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks isolation.json); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks receipt.json); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 2/BV1QcYx6VEAj lacks task_namespace.json); AGG_AUDIT_FAILED(source 2/BV1QcYx6VEAj has a foreign provider id); AGG_AUDIT_FAILED(source 2/BV1QcYx6VEAj has a foreign endpoint class); AGG_FAILED_SOURCE(source 3/BV1v58B6GEan is failed); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks isolation.json); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks receipt.json); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 3/BV1v58B6GEan lacks task_namespace.json); AGG_AUDIT_FAILED(source 3/BV1v58B6GEan has a foreign provider id); AGG_AUDIT_FAILED(source 3/BV1v58B6GEan has a foreign endpoint class); AGG_FAILED_SOURCE(source 4/BV1M5tJ6kEvw is failed); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks isolation.json); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks receipt.json); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 4/BV1M5tJ6kEvw lacks task_namespace.json); AGG_AUDIT_FAILED(source 4/BV1M5tJ6kEvw has a foreign provider id); AGG_AUDIT_FAILED(source 4/BV1M5tJ6kEvw has a foreign endpoint class); AGG_FAILED_SOURCE(source 5/BV1HTbi6LERi is failed); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks isolation.json); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks receipt.json); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 5/BV1HTbi6LERi lacks task_namespace.json); AGG_AUDIT_FAILED(source 5/BV1HTbi6LERi has a foreign provider id); AGG_AUDIT_FAILED(source 5/BV1HTbi6LERi has a foreign endpoint class); AGG_FAILED_SOURCE(source 6/BV1qM9fB8Eb2 is failed); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks isolation.json); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks receipt.json); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks provider_lock.txt); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks chrome_launch.log); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks secret_scan.csv); AGG_MISSING_EVIDENCE(source 6/BV1qM9fB8Eb2 lacks task_namespace.json); AGG_AUDIT_FAILED(source 6/BV1qM9fB8Eb2 has a foreign provider id); AGG_AUDIT_FAILED(source 6/BV1qM9fB8Eb2 has a foreign endpoint class); AGG_FAILED_SOURCE(6 sources are failed); AGG_FAILED_SOURCE(only 0 sources are complete (at least 5 are required))",
+  "verdict": {
+    "positive": false,
+    "counts": {
+      "complete": 0,
+      "limited": 0,
+      "blocked": 0,
+      "failed": 6,
+      "total": 6
+    },
+    "failures": [
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 1/BV11t8w6oEtP is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 1/BV11t8w6oEtP lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 1/BV11t8w6oEtP has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 1/BV11t8w6oEtP has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 2/BV1QcYx6VEAj is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 2/BV1QcYx6VEAj lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 2/BV1QcYx6VEAj has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 2/BV1QcYx6VEAj has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 3/BV1v58B6GEan is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 3/BV1v58B6GEan lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 3/BV1v58B6GEan has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 3/BV1v58B6GEan has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 4/BV1M5tJ6kEvw is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 4/BV1M5tJ6kEvw lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 4/BV1M5tJ6kEvw has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 4/BV1M5tJ6kEvw has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 5/BV1HTbi6LERi is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 5/BV1HTbi6LERi lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 5/BV1HTbi6LERi has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 5/BV1HTbi6LERi has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "source 6/BV1qM9fB8Eb2 is failed"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks isolation.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks receipt.json"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks provider_lock.txt"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks chrome_launch.log"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks secret_scan.csv"
+      },
+      {
+        "code": "AGG_MISSING_EVIDENCE",
+        "detail": "source 6/BV1qM9fB8Eb2 lacks task_namespace.json"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 6/BV1qM9fB8Eb2 has a foreign provider id"
+      },
+      {
+        "code": "AGG_AUDIT_FAILED",
+        "detail": "source 6/BV1qM9fB8Eb2 has a foreign endpoint class"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "6 sources are failed"
+      },
+      {
+        "code": "AGG_FAILED_SOURCE",
+        "detail": "only 0 sources are complete (at least 5 are required)"
+      }
+    ]
+  },
+  "processAudit": {
+    "leakedBefore": 0,
+    "leakedAfter": 0,
+    "ok": true,
+    "leakedPids": []
+  }
+}
+SEQUENCER_EXIT=1

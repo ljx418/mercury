@@ -176,15 +176,24 @@ test("no module-level function reads a block-scoped declaration", async () => {
   assert.deepEqual(offenders, [], "a module-level function may not read a block-scoped declaration");
 });
 
-test("the real persistent Chrome context is awaited before use", () => {
+test("the real owned browser is awaited before use", () => {
   const source = fs.readFileSync(
     path.join(repoRoot, "scripts/stage_b_b5_3/run_one_bvid.mjs"),
     "utf8",
   );
+  // The GC-B6L launch-plan owner resolves the owned browser. The context
+  // must be established before context.pages()/close() are used, and the
+  // Windows transport must never be handed to launchPersistentContext.
   assert.match(
     source,
-    /context\s*=\s*await\s+externalMilestone\("before_chrome"/,
-    "launchPersistentContext must resolve before context.pages()/close() are used",
+    /browserHandle\s*=\s*await\s+externalMilestone\("before_chrome"/,
+    "the owned browser must resolve before context.pages()/close() are used",
+  );
+  assert.match(source, /launchOwnedBrowser\(/, "the owned launch owner must be used");
+  assert.equal(
+    source.includes("chromium.launchPersistentContext("),
+    false,
+    "a windows executable must never be launched through launchPersistentContext",
   );
 });
 

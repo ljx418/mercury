@@ -1,0 +1,419 @@
+{
+  "schemaVersion": "v3-5.10-b6-provider-attempt-journal-vectors/v1",
+  "note": "The SHARED parity vectors of the durable Provider attempt journal. The Python reader (the Runtime owner) and the Node reader (the runner owner) MUST decide every vector identically. The expected state, count and reason below are the contract; a drift in either implementation fails its own suite.",
+  "journalSchemaVersion": "v3-media-provider-attempt-journal/v1",
+  "cap": 8,
+  "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "foreignTaskId": "media_task_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "maxBytes": 65536,
+  "maxLineBytes": 512,
+  "vectors": [
+    {
+      "id": "absent",
+      "lines": null,
+      "expected": {
+        "state": "absent",
+        "count": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "valid-empty",
+      "lines": [],
+      "expected": {
+        "state": "valid",
+        "count": 0,
+        "reason": null
+      }
+    },
+    {
+      "id": "valid-one",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        }
+      ],
+      "expected": {
+        "state": "valid",
+        "count": 1,
+        "reason": null
+      }
+    },
+    {
+      "id": "valid-three",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 2
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 3
+        }
+      ],
+      "expected": {
+        "state": "valid",
+        "count": 3,
+        "reason": null
+      }
+    },
+    {
+      "id": "valid-eight",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 2
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 3
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 4
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 5
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 6
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 7
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 8
+        }
+      ],
+      "expected": {
+        "state": "valid",
+        "count": 8,
+        "reason": null
+      }
+    },
+    {
+      "id": "foreign-task-id",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 1
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "task_mismatch"
+      }
+    },
+    {
+      "id": "foreign-task-id-after-valid",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 2
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "task_mismatch"
+      }
+    },
+    {
+      "id": "duplicate-sequence",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "sequence_invalid"
+      }
+    },
+    {
+      "id": "regressed-sequence",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 3
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "sequence_invalid"
+      }
+    },
+    {
+      "id": "gapped-sequence",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 3
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "sequence_invalid"
+      }
+    },
+    {
+      "id": "first-sequence-not-one",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 2
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "sequence_invalid"
+      }
+    },
+    {
+      "id": "zero-sequence",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 0
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "sequence_invalid"
+      }
+    },
+    {
+      "id": "nine-records",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 2
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 3
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 4
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 5
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 6
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 7
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 8
+        },
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 9
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "cap_exceeded"
+      }
+    },
+    {
+      "id": "malformed-json",
+      "lines": [
+        "{not json}"
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "truncated-json",
+      "lines": [
+        "{\"schemaVersion\": \"v3-media-provider-attempt-journal/v1\", \"taskId\""
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "extra-blank-record",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "   "
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "extra-key",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1,
+          "extra": true
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "missing-key",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "wrong-schema-version",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v2",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "non-object-record",
+      "lines": [
+        "[1, 2, 3]"
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "non-integer-sequence",
+      "lines": [
+        {
+          "schemaVersion": "v3-media-provider-attempt-journal/v1",
+          "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": "1"
+        }
+      ],
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "record_invalid"
+      }
+    },
+    {
+      "id": "unreadable-parent",
+      "kind": "unreadable-parent",
+      "lines": null,
+      "expected": {
+        "state": "invalid",
+        "count": null,
+        "reason": "unreadable"
+      }
+    }
+  ]
+}

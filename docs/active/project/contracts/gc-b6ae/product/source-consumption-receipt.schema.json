@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/source-consumption-receipt/v1",
+  "title": "GC-B6AE D1: source-consumption-receipt",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceBindingId",
+    "taskId",
+    "sourceIdentity",
+    "route",
+    "acquisitionRecordId",
+    "cacheEntryGeneration",
+    "sourceMediaSha256",
+    "byteLength",
+    "createdAtUtc",
+    "expiresAtUtc",
+    "consentRevision",
+    "dependencyGeneration",
+    "probeIdentitySha256",
+    "streamIndex",
+    "timelineMapping"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-source-consumption-receipt/v1"
+    },
+    "sourceBindingId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+    },
+    "sourceIdentity": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+    },
+    "route": {
+      "const": "portal_cache"
+    },
+    "acquisitionRecordId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/AcquisitionRecordId"
+    },
+    "cacheEntryGeneration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "sourceMediaSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483648
+    },
+    "createdAtUtc": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/UtcTimestamp"
+    },
+    "expiresAtUtc": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/UtcTimestamp"
+    },
+    "consentRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "dependencyGeneration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DependencyGeneration"
+    },
+    "probeIdentitySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "streamIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "timelineMapping": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TimelineMapping"
+    }
+  }
+}

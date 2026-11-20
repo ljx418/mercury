@@ -102,6 +102,12 @@ writeContractShapedEvidence({
 if (process.env.STUB_MUTE_AUDIO === "0") {
   fs.writeFileSync(path.join(dir, "chrome_launch.log"), "pid=12345 cdpPort=null profileRef=stub\\n--mute-audio present: false\\n");
 }
+if (process.env.STUB_NO_CHROME === "1") {
+  fs.writeFileSync(
+    path.join(dir, "chrome_launch.log"),
+    "pid=none cdpPort=null profileRef=stub\\n--mute-audio present: false\\nchromeLaunched=false\\n",
+  );
+}
 if (process.env.STUB_SECRET_HIT === "1") {
   fs.writeFileSync(path.join(dir, "secret_scan.csv"), "file_ref,classification,occurrences\\nfile-ref:stub,secret-pattern-0,1\\n");
 }
@@ -826,8 +832,28 @@ test("sequencer hard-stops when chrome_launch.log lacks --mute-audio", () => {
   }
   const summary = summaryOf(evidenceRoot);
   assert.equal(summary.stopped, true);
-  assert.match(summary.stopReason, /chrome_launch\.log.*--mute-audio/);
+  assert.match(summary.stopReason, /CHROME_MUTE_NOT_VERIFIED/);
   assert.notEqual(proc.status, 0);
+});
+
+test("sequencer does not treat a pre-launch closeout log as a mute violation", () => {
+  const evidenceRoot = makeEvidenceRoot();
+  makeStubRunner({ mode: "complete" });
+  const altSequencer = writeAlternateSequencer({ runnerAbsPath: stubRunnerPath });
+  let proc;
+  try {
+    proc = spawnSync("node", [altSequencer.path, `--run-id=test-${randomUUID().slice(0, 8)}`, `--evidence-root=${evidenceRoot}`], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      env: sequencerEnv({ stubMode: "complete", extra: { STUB_NO_CHROME: "1" } }),
+    });
+  } finally {
+    altSequencer.dispose();
+  }
+  const summary = summaryOf(evidenceRoot);
+  assert.equal(summary.stopped, false, summary.stopReason);
+  assert.equal(summary.bvids.length, 6);
+  assert.equal(proc.status, 0, proc.stderr);
 });
 
 test("sequencer hard-stops when secret_scan.csv has any hits", () => {

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "navia-source-readiness-profile-inputs/v1",
+  "purpose": "same_batch_S1_private_owner_extension_before_state",
+  "activationDocument": "docs/active/project/design/gc-b6b-single-container-owner-activation-2026-11-11.md",
+  "snapshotSha256": "28f2db433d9c58bde0a33a449933189aa8cc7b938786939ec68197d39997b43e",
+  "snapshotDigest": "4b4c6038d4b300d3b457a5014c5259559be1ee650f57baca0f339fec54e93970",
+  "files": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "d36fefe95f10d94d94339a3f2d81e33c98e46f7ceac22e2cd6aa2bd869d18df0",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "40a35eae94e984277e41d985c5191ee403c71fe3707f444edabd5a9f16d83eb9",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "e54d39730da127a591aafd47aabaab5a7c9dd9c0f5e1952c246db518d0496dcc",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "e18f80a9d28890b9f0a3866a59009e8da81c21cc173114606baf013ac5e83d0d",
+    "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py": "fec0ec26ff3ecec3293fc5e1acdc5eba8e89ae1346368803022fa2dba4e5ada3",
+    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "20be75d62ac162ada66b48d4fc838fa9652ecc6f31446b93c8ac2efc65ee7f5b",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "1586d78b58a95347fc26347e0412627ecb683f408f435ba06a916be106591b9a",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py": "7296c12e9f4b160343ac4abf0ef98efe501bda3f7f612ba9adfb788306d5923e",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "391b5f835311c819f7b28ec1926a04084b7d0efc4af604846bb0c5571723154f",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "78de59ed4268a1c52c8c90d2f4b8b07b188390490e891aad23d9b8c3efa58e1d"
+  },
+  "fileRoles": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "C2_C8_unverified_return",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "C2_C8_unverified_return",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "C2_C8_unverified_return",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "C2_C8_unverified_return",
+    "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py": "C2_C8_unverified_return",
+    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py": "C2_C8_unverified_return",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "C2_C8_unverified_return",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "C2_C8_unverified_return",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py": "S1_extra_before",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "S1_extra_before",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "S1_extra_before"
+  },
+  "testsEnabled": false,
+  "externalActionsEnabled": false
+}

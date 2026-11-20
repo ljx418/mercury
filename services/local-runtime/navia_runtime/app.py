@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 from concurrent.futures import Future, ThreadPoolExecutor
@@ -14,7 +15,7 @@ from pathlib import Path
 from typing import Any, Callable
 from weakref import WeakValueDictionary
 
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import BackgroundTasks, FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from starlette.requests import ClientDisconnect
 
@@ -33,13 +34,20 @@ from navia_runtime.modules.media_companion.credential_transport import (
     CredentialChannelStore,
     CredentialLeaseStore,
     MAX_ENVELOPE_BODY_BYTES,
+    CredentialAccessOwner,
     MediaCredentialAuthenticator,
     MediaCredentialFailure,
 )
 from navia_runtime.modules.companion import CompanionFailure, CompanionSessionBroker
 from navia_runtime.modules.media_companion.bilibili_policy import (
-    BILIBILI_CREDENTIAL_ENVELOPE_POLICY,
-    BILIBILI_CREDENTIAL_TRANSPORT_POLICY,
+    BILIBILI_SOURCE_PROOF_ENVELOPE_POLICY,
+    BILIBILI_SOURCE_PROOF_TRANSPORT_POLICY,
+)
+from navia_runtime.modules.media_companion.acquisition.source_proof import (
+    SourceProofConsumer,
+)
+from navia_runtime.modules.media_companion.processing_handoff import (
+    ProcessingHandoffOwner,
 )
 from navia_runtime.modules.media_companion.local_import import (
     ImportError as LocalMediaImportError,
@@ -108,6 +116,20 @@ from navia_runtime.modules.media_companion.task_store import MediaTaskStore, Med
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
 from navia_runtime.modules.media_companion.product_services import MediaAskService, MediaExportService
 from navia_runtime.modules.media_companion.media_cache import MediaCacheError, MediaDownloadCache
+from navia_runtime.modules.media_companion.display_representation.contracts import (
+    DisplayContractError,
+    strict_request_json_loads as display_strict_json_loads,
+)
+from navia_runtime.modules.media_companion.display_representation.contracts import (
+    canonical_hash as contracts_canonical_hash,
+)
+from navia_runtime.modules.media_companion.display_representation.service import (
+    DisplayOperationError,
+    DisplayRepresentationService,
+)
+from navia_runtime.modules.media_companion.display_representation.storage import (
+    DisplayStorageAccountant,
+)
 from navia_runtime.modules.media_companion.portal_settings import (
     MediaPortalSettingsError,
     MediaPortalSettingsStore,
@@ -225,12 +247,22 @@ companion_session_broker = CompanionSessionBroker()
 permission_service = PermissionService(knowledge_adapter, companion_session_broker.accepts)
 media_credential_authenticator = MediaCredentialAuthenticator(companion_session_broker.accepts)
 media_credential_channel_store = CredentialChannelStore(
-    policies=(BILIBILI_CREDENTIAL_TRANSPORT_POLICY,),
+    policies=(BILIBILI_SOURCE_PROOF_TRANSPORT_POLICY,),
 )
 media_credential_lease_store = CredentialLeaseStore(
-    policies=(BILIBILI_CREDENTIAL_ENVELOPE_POLICY,),
+    policies=(BILIBILI_SOURCE_PROOF_ENVELOPE_POLICY,),
 )
 media_credential_resolver = PreferredCredentialResolver(media_portal_settings_store, media_credential_lease_store)
+# P2: the ONE access owner.  It selects EXACTLY ONE authority before any
+# retrieval and never switches an expired or revoked authority to another
+# one.  The materializer receives an authority CONTEXT, never a credential
+# list.
+media_credential_access_owner = CredentialAccessOwner(
+    leases=media_credential_lease_store,
+    persistent=media_portal_settings_store,
+    authority_epoch=lambda task_id: media_outline_task_store.source_authority_epoch(task_id),
+)
+
 asr_model_manager = AsrModelManager(
     default_asr_root(),
 
@@ -245,6 +277,13 @@ media_dependency_manager = MediaDependencyManager(
     managed_root=default_managed_root(default_db_path()),
 )
 media_outline_task_store = MediaTaskStore(default_db_path())
+# P1/P2: the owner of the private local processing handoff and its
+# monotonic stop latch.  It is composed AFTER the task store it audits.
+media_processing_handoff_owner = ProcessingHandoffOwner(
+    store=media_outline_task_store,
+    leases=media_credential_lease_store,
+    access=media_credential_access_owner,
+)
 # WP-B: the local-import store is the durable truth; the manager owns the
 # in-process upload token, the streaming writer and cancellation. Neither ever
 # sees a client file name, a client path, a URL or a client-supplied hash.
@@ -253,7 +292,17 @@ local_media_import_manager = LocalImportManager(local_media_import_store)
 local_media_import_manager._media_root = str(default_media_task_root() / "local-imports")
 
 media_acquisition_coordinator = MediaAcquisitionCoordinator(
-    TaskArtifactSandbox(default_media_task_root()), authority_store=media_outline_task_store
+    TaskArtifactSandbox(default_media_task_root()),
+    authority_store=media_outline_task_store,
+    # P2: the coordinator selects EXACTLY ONE credential authority per
+    # acquisition and never keeps a naked credential list.
+    access_owner=media_credential_access_owner,
+    # GC-B6AE-C (R01): the acquisition owner resolves the CURRENT verified
+    # dependency generation; the resolver is called at use time.
+    dependency_generation_resolver=lambda task_id: _current_media_dependency_generation(task_id),
+    # P1/P2: the application EXPLICITLY composes the approved profile.  The
+    # legacy revision-1 grants are never upgraded.
+    adapter_policies={"bilibili": ("bilibili-media-consent/v1", 2)},
 )
 # C3: the eligibility query is the PRODUCTION coordinator's, not a fake. The
 # import surface may allocate a record, a token, a quota, a sandbox or a
@@ -269,11 +318,45 @@ V3_YT_DLP_SHA256 = "1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8
 V3_FFMPEG_SHA256 = "ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41"
 
 
+def _record_media_source_consumption(**kwargs) -> None:
+    """Record the source consumption receipt of an ACTUAL raw read.
+
+    The authority and the dependency generation are resolved at CALL time,
+    because the downloader is composed before them.  A failure is never
+    fatal: the receipt is an additional fact, and a task without a proved
+    receipt simply cannot use the new display operation.
+    """
+
+    authority = media_input_authority
+    if authority is None:
+        return
+    observations = kwargs.pop("observations", None)
+    kwargs.pop("dependency_generation", None)
+    # The PRIVATE producer trace of THIS acquisition.  It is handed over
+    # unchanged and it is never a cross-task or cross-call cache.
+    producer_trace = kwargs.pop("producer_trace", None)
+    try:
+        authority.record_portal_consumption(
+            **kwargs,
+            observations=observations,
+            dependency_generation=_current_media_dependency_generation(kwargs.get("task_id", "")),
+            producer_trace=producer_trace,
+        )
+    except Exception:  # noqa: BLE001 - a receipt is never fatal
+        return
+
+
+def _record_media_audio_extraction(**kwargs) -> None:
+    media_input_authority.record_audio_extraction(**kwargs)
+
+
 def build_media_downloader(
     sandbox: TaskArtifactSandbox,
     *,
     yt_dlp_path: Path | None = None,
     strict: bool = False,
+    source_proof_consumer: object | None = None,
+    access_owner: object | None = None,
 ):
     """Build the frozen local downloader for a private task sandbox."""
     yt_dlp = yt_dlp_path or Path(
@@ -289,6 +372,34 @@ def build_media_downloader(
                 ffmpeg=ffmpeg,
                 ffmpeg_sha256=V3_FFMPEG_SHA256,
                 media_cache=media_download_cache,
+                consumption_recorder=_record_media_source_consumption,
+                audio_extraction_recorder=_record_media_audio_extraction,
+                acquisition_context_provider=media_acquisition_coordinator.acquisition_context,
+                # P2: the credential material is resolved from an EXPLICIT,
+                # task-bound authority context inside the downloader.
+                access_owner=media_credential_access_owner if access_owner is None else access_owner,
+                # P1/P2: the private local handoff owner and the at-most-once
+                # auxiliary source-proof consumer.
+                handoff_owner=media_processing_handoff_owner,
+                source_proof_consumer=source_proof_consumer,
+                # The OWNED private root of the PRIVATE producer facts.  It is
+                # the same root as the source consumption receipts.
+                source_producer_root=default_media_task_root() / "product-evidence",
+                # The READ-ONLY owner binding of the STABLE producer tuple:
+                # the acquisition owner's own task, acquisition record and
+                # source identity.  It never resolves a credential and it
+                # never depends on a published source document, so it stays
+                # available at exactly the failure that has to be explained.
+                source_producer_identity_resolver=lambda task_id: (
+                    media_acquisition_coordinator.get(task_id)
+                ),
+                # The REAL durable ASR consumption of a task: a proof
+                # without its consumption is never reused as a complete
+                # proof.
+                consumption_present=(
+                    lambda task_id: media_transcript_service.private_audio_consumption(task_id)
+                    is not None
+                ),
             )
         except (OSError, MediaAcquisitionError):
             if strict:
@@ -354,6 +465,13 @@ def create_sensevoice_provider(snapshot: Any = None):
 media_audio_stager = TaskAudioStager(
     media_acquisition_coordinator.sandbox, default_media_asr_task_root(), default_db_path()
 )
+# P1: the visual sandbox and its OWN stager.  The auxiliary source proof
+# stages the verified visual input from THIS sandbox and uses the original
+# ASR task root and receipt DB.
+media_visual_sandbox = TaskArtifactSandbox(default_media_task_root() / "visual-products")
+media_visual_audio_stager = TaskAudioStager(
+    media_visual_sandbox, default_media_asr_task_root(), default_db_path()
+)
 media_transcript_service = SenseVoiceTranscriptService(
     media_audio_stager,
     create_sensevoice_provider,
@@ -363,19 +481,52 @@ media_transcript_service = SenseVoiceTranscriptService(
     # the shared input, so it submits a terminal receipt and never cleans it.
     deferred_routes=frozenset({"explicit_local_media_asr"}),
     barrier_terminal=lambda task_id: media_local_import_orchestrator.transcript_terminal(task_id),
+    proof_stager=media_visual_audio_stager,
+)
+
+
+def _credentialed_stop_owner(task_id: str, reference: Any) -> Any:
+    """The ACTUAL stop owner of the CREDENTIALED primary of ONE task.
+
+    The owner task, source and acquisition identity are verified against the
+    coordinator's OWN task record.  A mismatch REFUSES: the credentialed
+    primary never silently falls back to a new Event, and the legacy direct
+    service calls and the explicit local-import route keep their original
+    default behaviour.
+    """
+
+    task = media_acquisition_coordinator.get(task_id)
+    if (
+        task.get("sourceIdentity") != reference.source_identity
+        or str(task.get("acquisitionRecordId") or "") != reference.acquisition_record_id
+    ):
+        raise AsrProviderError(
+            "V3_MEDIA_TRANSCRIPT_SOURCE_MISMATCH",
+            "The credentialed transcript input does not belong to this acquisition.",
+        )
+    return media_processing_handoff_owner
+
+# P1: the ONE injected, private source-proof consumer.  It performs at most
+# one same-acquisition auxiliary native ASR consumption and publishes no
+# auxiliary text.
+media_source_proof_consumer = SourceProofConsumer(
+    transcript_service=media_transcript_service,
+    handoff_owner=media_processing_handoff_owner,
 )
 media_transcript_projection_service = MediaTranscriptProjectionService(
     media_acquisition_coordinator,
     media_transcript_service,
     media_outline_task_store,
 )
-media_visual_sandbox = TaskArtifactSandbox(default_media_task_root() / "visual-products")
 media_vision_consent_store = VisionConsentStore(default_db_path())
 media_product_materializer = MediaProductMaterializer(
     media_outline_task_store,
     media_transcript_projection_service,
     default_media_task_root() / "product-evidence",
     lease_store=media_credential_resolver,
+    # P2: the materializer selects ONE credential authority and hands the
+    # downloader an authority CONTEXT.  It never holds a credential list.
+    access_owner=media_credential_access_owner,
     visual_sandbox=media_visual_sandbox,
     # WP-A: there is NO second global dependency owner. The visual downloader is
     # resolved from the same per-task snapshot the acquisition and transcript
@@ -383,11 +534,18 @@ media_product_materializer = MediaProductMaterializer(
     visual_downloader_resolver=lambda snapshot: build_media_downloader(
         media_visual_sandbox,
         yt_dlp_path=resolve_managed_yt_dlp(snapshot),
+        source_proof_consumer=media_source_proof_consumer,
     ),
     snapshot_resolver=lambda task_id: media_dependency_manager.leased_snapshot(task_id),
     vision_consent=media_vision_consent_store,
     vision_providers=vision_provider_store,
     vision_adapters=vision_provider_adapter,
+    # R6: the local processing owner whose stop is latched before any
+    # task lock is taken.
+    handoff_owner=media_processing_handoff_owner,
+    # GC-B6AE-C (R02): the PROVED audio to movie offset of the acquisition.
+    # A task without a proved mapping keeps the legacy times unchanged.
+    audio_origin_resolver=lambda task_id: media_input_authority.audio_origin_milliseconds(task_id),
 )
 # WP-B C4: ONE Runtime-owned orchestrator drives T1..T4 for the explicit local
 # route. It reuses the SAME per-task dependency snapshot as acquisition,
@@ -609,14 +767,54 @@ media_input_authority = MediaInputAuthority(
     local_import_store=local_media_import_store,
     coordinator=media_acquisition_coordinator,
     generation_resolver=_current_media_dependency_generation,
+    private_root=default_media_task_root() / "product-evidence",
+    transcript_audio_resolver=media_transcript_service.private_audio_consumption,
 )
 
+# GC-B6AE: the display representation owner. It publishes a SEPARATE
+# immutable generation that is bound to the unchanged V2.1 semantic bytes.
+media_display_storage = DisplayStorageAccountant(default_media_task_root())
 media_comprehension_service = MediaComprehensionService(
     media_outline_task_store,
     default_media_task_root() / "product-evidence",
     synthesis_provider_factory=create_grounded_media_synthesis_provider,
     input_authority=media_input_authority,
+    storage_accountant=media_display_storage,
 )
+media_display_service = DisplayRepresentationService(
+    store=media_outline_task_store,
+    accountant=media_display_storage,
+    private_root=default_media_task_root() / "product-evidence",
+    cache=media_download_cache,
+    input_authority=media_input_authority,
+    comprehension=media_comprehension_service,
+    dependency_generation_resolver=_current_media_dependency_generation,
+    dependency_generation_guard=media_dependency_manager.guard_task_snapshot,
+)
+
+
+async def _recover_display_operations_on_startup() -> None:
+    """GC-B6AE-C (F1): the startup recovery of the display operations.
+
+    The recovery is CLEANUP ONLY: an operation that was interrupted is
+    aborted, its staged bytes are removed and its capacity is settled.  It
+    never decodes again, never restores a consumed operation slot and never
+    publishes a generation.
+    """
+
+    logger = logging.getLogger(__name__)
+    try:
+        media_comprehension_service.recover_semantic_publications()
+    except Exception:  # noqa: BLE001 - retain intents and capacity on uncertainty
+        logger.exception("semantic publication startup recovery failed")
+    try:
+        for entry in media_display_service.recover():
+            logger.warning("display operation recovered on startup: %s", entry)
+    except Exception:  # noqa: BLE001 - startup must never crash the Runtime
+        logger.exception("display operation startup recovery failed")
+
+
+app.router.on_startup.append(_recover_display_operations_on_startup)
 media_ask_service.set_comprehension(media_comprehension_service)
 media_ask_service.set_grounded_provider_factory(create_grounded_media_synthesis_provider)
 media_export_service = MediaExportService(
@@ -1112,7 +1310,7 @@ def delete_bilibili_portal_settings(request: Request):
         settings = media_portal_settings_store.delete()
         cleared = media_download_cache.clear()
         return success({"settings": settings, "cache": cleared}, request_id=request.headers.get("x-request-id"))
-    except MediaPortalSettingsError as error:
+    except (MediaPortalSettingsError, MediaCacheError) as error:
         return media_settings_error_response(error, request)
 
 
@@ -1144,11 +1342,14 @@ def clear_media_cache(request: Request):
     denied = authenticate_vision_request(request)
     if denied is not None:
         return denied
-    cleared = media_download_cache.clear()
-    return success(
-        {"cleared": cleared, "cache": media_download_cache.status()},
-        request_id=request.headers.get("x-request-id"),
-    )
+    try:
+        cleared = media_download_cache.clear()
+        return success(
+            {"cleared": cleared, "cache": media_download_cache.status()},
+            request_id=request.headers.get("x-request-id"),
+        )
+    except MediaCacheError as error:
+        return media_settings_error_response(error, request)
 
 
 @app.post("/v1/media/credential-channels", status_code=201)
@@ -1578,6 +1779,27 @@ async def execute_media_acquisition(task_id: str, request: Request):
             lock = asyncio.Lock()
             media_execute_locks[lock_key] = lock
         async with lock:
+            # R6: the Runtime's own task cancellation and the source
+            # replacement stop the auxiliary local work through the SAME
+            # owner that holds the lifetime binding.
+            try:
+                media_acquisition_coordinator.register_cancel_hook(
+                    task_id,
+                    lambda: media_processing_handoff_owner.request_stop(task_id, "task_cancel"),
+                )
+            except MediaAcquisitionError:
+                pass
+            try:
+                # The SIGNAL-ONLY stop of the task: it latches the stop even
+                # while the acquisition is still executing, and it never
+                # deletes an input.  The cleanup hook above stays the worker
+                # owned cleanup.
+                media_acquisition_coordinator.register_stop_signal(
+                    task_id,
+                    lambda: media_processing_handoff_owner.request_stop(task_id, "task_cancel"),
+                )
+            except MediaAcquisitionError:
+                pass
             task_before = media_acquisition_coordinator.get(task_id)
             result = media_acquisition_coordinator.selected_input(task_id) if task_before["state"] == "succeeded" else None
             if result is None:
@@ -1611,7 +1833,13 @@ async def execute_media_acquisition(task_id: str, request: Request):
                         pass
                     if transcript is None:
                         reference = media_acquisition_coordinator.audio_reference(task_id)
-                        transcript = media_transcript_service.create(TranscriptTask(reference))
+                        # The CREDENTIALED primary binds the ACTUAL stop
+                        # owner: the inference observes the owner's Event and
+                        # its publication is serialized with the owner's stop.
+                        transcript = media_transcript_service.create(
+                            TranscriptTask(reference),
+                            stop_owner=_credentialed_stop_owner(task_id, reference),
+                        )
                     transcript = media_transcript_service.start(transcript["taskId"])
                 elif result.get("route") == "credentialed_subtitle" and task_before["state"] != "succeeded":
                     media_acquisition_coordinator.complete(task_id)
@@ -4034,3 +4262,191 @@ def c_mindmap_adapter(invocation: dict[str, Any]) -> dict[str, Any]:
         "warnings": result.get("warnings", []),
         "error": None,
     }
+
+
+# ----------------------------------------------------------------------
+# GC-B6AE: the versioned chapter display representation API
+# ----------------------------------------------------------------------
+#
+# These routes are a NEW version family.  The existing /v1/media routes keep
+# their exact bytes, their exact fields and their exact behaviour; a display
+# frame is never mapped onto a semantic evidence id.
+
+
+def media_display_error_response(error: DisplayOperationError, request: Request):
+    """Return the public envelope of a display failure.
+
+    Only the stable public code and the approved copy leave the Runtime: no
+    path, no raw media, no credential and no arbitrary exception text.
+    """
+
+    response = JSONResponse(
+        status_code=error.status,
+        content={
+            "ok": False,
+            "data": None,
+            "error": {
+                "code": error.code,
+                "message": "Display operation unavailable.",
+                "recoverable": error.status < 500,
+            },
+            "request_id": request.headers.get("x-request-id"),
+        },
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/workspace")
+def v2_media_workspace(task_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        workspace = media_display_service.workspace(task_id)
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    response = JSONResponse(
+        content=success({"workspace": workspace}, request_id=request.headers.get("x-request-id"))
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/semantic-generations/{generation_id}/derivative")
+def v2_media_semantic_derivative(task_id: str, generation_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        payload = media_display_service.derivative_bytes(task_id, generation_id)
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    response = Response(content=payload, media_type="application/json")
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["ETag"] = '"' + hashlib.sha256(payload).hexdigest() + '"'
+    return response
+
+
+@app.post("/v2/media/tasks/{task_id}/display-representations")
+async def v2_media_display_representations(
+    task_id: str, request: Request, background_tasks: BackgroundTasks
+):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        body = display_strict_json_loads((await request.body()).decode("utf-8"))
+    except Exception:
+        return media_display_error_response(
+            DisplayOperationError("DISPLAY_REQUEST_INVALID", "The request body is not valid JSON.", status=400),
+            request,
+        )
+    semantic_generation_id = ""
+    policy_id = ""
+    if isinstance(body, dict):
+        expected = body.get("expected")
+        if isinstance(expected, dict):
+            semantic_generation_id = str(expected.get("semanticGenerationId") or "")
+        policy_id = str(body.get("policyId") or "")
+    existing = (
+        media_display_service.existing_operation(task_id, semantic_generation_id, policy_id)
+        if semantic_generation_id and policy_id
+        else None
+    )
+    try:
+        operation = media_display_service.request(task_id, body)
+    except DisplayContractError:
+        return media_display_error_response(
+            DisplayOperationError("DISPLAY_REQUEST_INVALID", "The display request is invalid.", status=400), request
+        )
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+    if existing is None:
+        background_tasks.add_task(
+            media_display_service.execute, task_id, operation["operationId"]
+        )
+        status_code = 202
+    else:
+        status_code = 200
+    response = JSONResponse(
+        status_code=status_code,
+        content=success({"operation": operation}, request_id=request.headers.get("x-request-id")),
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/display-operations/{operation_id}")
+def v2_media_display_operation(task_id: str, operation_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    operation = media_display_service.operation(task_id, operation_id)
+    if operation is None:
+        return media_display_error_response(
+            DisplayOperationError(
+                "DISPLAY_OPERATION_NOT_FOUND", "The display operation was not found.", status=404
+            ),
+            request,
+        )
+    response = JSONResponse(
+        content=success({"operation": operation}, request_id=request.headers.get("x-request-id"))
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.delete("/v2/media/tasks/{task_id}/display-operations/{operation_id}")
+def v2_media_cancel_display_operation(task_id: str, operation_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        operation = media_display_service.cancel(task_id, operation_id)
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    response = JSONResponse(
+        content=success({"operation": operation}, request_id=request.headers.get("x-request-id"))
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/display-generations/{generation_id}")
+def v2_media_display_generation(task_id: str, generation_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        manifest = media_display_service.display_generation(task_id, generation_id)
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    response = JSONResponse(
+        content=success({"manifest": manifest}, request_id=request.headers.get("x-request-id"))
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["ETag"] = '"' + contracts_canonical_hash(manifest) + '"'
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/display-generations/{generation_id}/frames/{frame_id}")
+def v2_media_display_frame(task_id: str, generation_id: str, frame_id: str, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        payload = media_display_service.frame_bytes(task_id, generation_id, frame_id)
+    except DisplayOperationError as error:
+        return media_display_error_response(error, request)
+    response = Response(content=payload, media_type="image/png")
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["ETag"] = '"' + hashlib.sha256(payload).hexdigest() + '"'
+    return response

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "navia-source-proof-reference-review/v1",
+  "amendmentId": "gc-b6b-source-proof-governance-continuation-20261112",
+  "result": "bounded_pass",
+  "independent": true,
+  "contributed": false,
+  "reviewers": [
+    "Codex-independent-source-proof-continuation-review-20261112-84c2",
+    "Nietzsche — 01a1cd66-9213-7201-8aeb-6036be20a49a"
+  ],
+  "recordSha256": "84c2b248c2fa97c6c08abd6f6d9cf18b193a8086b6494c04d41a61b52deb2c7a",
+  "reviewed": {
+    "schemaVersion": "navia-source-proof-reference-continuation/v1",
+    "amendmentId": "gc-b6b-source-proof-governance-continuation-20261112",
+    "scope": "governance_reference_continuity_only",
+    "sourceProofManifestSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+    "historicalD1ManifestSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+    "currentD1ManifestSha256": "02dde15262fbc74e98516c161b2c34fd79fc5c74b9f68327e60ec8c32c991376",
+    "blobs": [
+      {
+        "name": "d1-freeze.before.txt",
+        "sha256": "73110975181a220c140d472672ded282aa641c108d7447016335696e80ac2947"
+      },
+      {
+        "name": "d1-manifest.before.txt",
+        "sha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc"
+      },
+      {
+        "name": "d1-review.before.txt",
+        "sha256": "4e3301eb9c2b20d76a1eba62499632d6f26cd91c21bc4761421a0902601ddd68"
+      },
+      {
+        "name": "execution-checker.before.txt",
+        "sha256": "cd650aec085aa9c31fc16276ce153c4abe3d4bc920e88285d3765444eb3e9319"
+      },
+      {
+        "name": "execution-tests.before.txt",
+        "sha256": "59354f1aa6c640b1e6b9bedeb5a17b39265b2749788044621e995e0da3a600f2"
+      },
+      {
+        "name": "source-proof-checker.before.txt",
+        "sha256": "701684924c3c2d0a5bed31d93b486d2bb974add7328a7626aec76c2e2d97273e"
+      },
+      {
+        "name": "source-proof-tests.before.txt",
+        "sha256": "48143438f16ee5ae931c608ff30b1f086db192200f655a9c0754d6582efe0ecf"
+      }
+    ],
+    "continuations": [
+      {
+        "path": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+        "beforeSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+        "afterSha256": "02dde15262fbc74e98516c161b2c34fd79fc5c74b9f68327e60ec8c32c991376"
+      },
+      {
+        "path": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+        "beforeSha256": "48143438f16ee5ae931c608ff30b1f086db192200f655a9c0754d6582efe0ecf",
+        "afterSha256": "664dd5cc15c1fb0b60aaa3bc72bd75f310659d34addb7e00ae24f140b4749967"
+      },
+      {
+        "path": "scripts/verify_gc_b6b_source_proof_policy.py",
+        "beforeSha256": "701684924c3c2d0a5bed31d93b486d2bb974add7328a7626aec76c2e2d97273e",
+        "afterSha256": "1c0b098fdfcd850b2942f969742a375e0977b607d2e1a0268e5b21d3f7a74908"
+      }
+    ],
+    "d1AmendmentSha256": "d33da337f5d4a1e909060d92a9f82eaf8944ffd7ccc9d4510317ca4dce76db9f"
+  }
+}

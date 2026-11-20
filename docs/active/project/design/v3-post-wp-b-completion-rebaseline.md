@@ -1,6 +1,6 @@
 # V3 Post-WP-B Completion Rebaseline
 
-Status: **GC-B5R OFFLINE IMPLEMENTATION MAY START**  
+Status: **GC-B6K CODEX CORRECTIVE PASS / FRESH SEALED GC-B6B REQUIRES NEW EXPLICIT AUTHORIZATION**
 Date: 2026-10-23
 
 ## 1. Decision and current coordinate
@@ -15,13 +15,20 @@ contract.
 | WP-A media dependency readiness | PASS | preserve; use its verified snapshot |
 | WP-B explicit local media import | PASS, B01-B30 30/30 | preserve; use as the user-controlled fallback |
 | WP-C tabCapture requalification | not started | defer; experimental/default-off |
-| V3-5.10 Stage B B-5 | FAIL/REPLAN historically | resume as GC-B5R |
-| V3-5.10 B-6/B-7 | not complete | wait for B-5 candidate |
+| V3-5.10 Stage B B-5 | PASS after GC-B5R recovery | preserve; regression only |
+| V3-5.10 B-6 | current; GC-B6K offline gate passed | fresh sealed six-source candidate requires new explicit authorization |
+| V3-5.10 B-7 | blocked | independent exit after a positive B-6 candidate |
 | Stage C/D/E, V3-6/V3-7 | not complete | execute sequentially after Stage B exit |
 
 `WP-B` means explicit local media import. `Stage B` means grounded
 comprehension quality. New work must use the `GC-B5R` name so reports cannot
 confuse these scopes.
+
+The current coordinate and remaining route are machine-readable in
+`v3-execution-control.json`; the multi-workpack execution model and Stage C-E
+outline are in `v3-continuous-development-and-acceptance-plan.md`. Sections
+3.1-3.4 below preserve the original GC-B5R plan and are historical input, not
+permission to rerun an already consumed candidate.
 
 ## 2. Product route decision
 

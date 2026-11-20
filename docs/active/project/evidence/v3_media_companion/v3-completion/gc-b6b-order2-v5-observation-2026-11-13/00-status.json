@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "navia-single-source-diagnostic-status/v1",
+  "coordinate": "V3 / V3-5.10 / Stage B / B-6",
+  "runId": "gc-b6b-binding-observation-20261112T171839Z",
+  "source": {
+    "order": "2",
+    "bvid": "BV1QcYx6VEAj"
+  },
+  "disposition": "failed",
+  "failureCode": "V3510B_PROVIDER_UNAVAILABLE",
+  "controllerExitCode": 1,
+  "candidate": false,
+  "semanticReviewPerformed": false,
+  "stagePass": false,
+  "reusableAsFreshCandidate": false,
+  "decision": "independently_accepted_honest_negative_not_readiness",
+  "independentReviewRequests": [
+    "01a1d0ec-0e2a-72f2-abfc-1976560e223e",
+    "01a1d0ec-0e4d-7ab2-ad96-e8512a4be7a1"
+  ],
+  "publicProductContractChange": false
+}

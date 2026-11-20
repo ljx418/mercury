@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "navia-offline-evidence-scan/v1",
+  "scope": "This new final package only, not the historical draft directory or private logs",
+  "payloadFilesBeforeScanReceipt": 9,
+  "payloadFilesIncludingScanReceipt": 10,
+  "secretPatternOwner": "scripts/stage_b_b5_3/lib/contracts.mjs: SECRET_PATTERNS",
+  "absolutePathOwner": "scripts/stage_b_b5_3/lib/privacy.mjs: detectAbsolutePaths",
+  "rawPayloadCheck": "512 consecutive base64-alphabet bytes or ZIP local-file signature; supplemental file/content review excludes raw media",
+  "secretHits": 0,
+  "absolutePathHits": 0,
+  "rawMediaPayloadHits": 0,
+  "oldDraftsAreSanitized": false,
+  "binaryOrPrivateLogPayloadIncluded": false,
+  "manifestPurpose": "SHA-256 integrity/readback manifest, not an asymmetric cryptographic signature"
+}

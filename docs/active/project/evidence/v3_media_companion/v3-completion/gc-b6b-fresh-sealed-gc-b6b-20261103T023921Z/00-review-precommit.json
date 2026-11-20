@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "v3-5.10-b6-review-precommit/v2",
+  "batch": "GC-B6 BLIND SEMANTIC REVIEW",
+  "runId": "gc-b6b-20261103T023921Z",
+  "registryOrder": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "reviewOrder": [
+    "2",
+    "4",
+    "3",
+    "5",
+    "6",
+    "1"
+  ],
+  "protocol": {
+    "rubric": {
+      "path": "scripts/stage_b_b5_3/protocol/review-rubric.v1.md",
+      "present": true,
+      "byteCount": 3838,
+      "sha256": "60a32cd9a9334a702a6b588ae864194426c82c7130d43cd2f979748e1255f5de"
+    },
+    "prompt": {
+      "path": "scripts/stage_b_b5_3/protocol/review-prompt.v1.md",
+      "present": true,
+      "byteCount": 5353,
+      "sha256": "6c1f53f2aab1981937aa0f97f8c95a9102ed0ff763e30212bc65ae89826e87d2"
+    }
+  },
+  "firstPass": {
+    "sessionId": "b6-pass1-da1b1686b3bf60f1060d0ba9",
+    "order": [
+      "2",
+      "4",
+      "3",
+      "5",
+      "6",
+      "1"
+    ],
+    "sentinelPosition": 3
+  },
+  "secondPass": {
+    "sessionId": "b6-pass2-0cc499c15e8aeb2d03805c70",
+    "order": [
+      "2",
+      "4",
+      "3",
+      "5",
+      "6",
+      "1"
+    ],
+    "sentinelPosition": 1
+  },
+  "sentinel": {
+    "registryOrder": "3",
+    "firstPassPosition": 3,
+    "secondPassPosition": 1
+  }
+}

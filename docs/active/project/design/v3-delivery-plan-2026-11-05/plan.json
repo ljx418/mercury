@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "navia-v3-delivery-plan/v1",
+  "updatedAt": "2026-11-20T02:28:39.470Z",
+  "scope": "all_v3",
+  "current": "B6-CANDIDATE",
+  "currentGateId": "GC-B6B-FRESH-SIX-RECORDER-READINESS",
+  "currentProductCoordinate": "V3 / V3-5.10 / Stage B / B-6",
+  "planOnly": false,
+  "productImplementationAllowed": false,
+  "externalActionAllowed": false,
+  "formalHumanGate": "Stage-E/E3",
+  "nextHumanGate": "H-PREVIEW",
+  "contractChange": "explicit_versioned_product_security_policy P1/P2; prior D1 explicit_versioned_product_and_acceptance_changes retained",
+  "documents": [
+    "00-master-plan.md",
+    "01-batch-cards.md",
+    "02-prd-coverage.md",
+    "03-claudecode-planning-prompt.md",
+    "05-next-implementation-prompt.md",
+    "06-human-and-readiness.md",
+    "07-stage-c-fast-path.md"
+  ],
+  "statusVocabulary": {
+    "passed": "已通过指定范围，非整体V3",
+    "baseline": "已有基线，最终集成未证明",
+    "limited": "受限通过，残项保留",
+    "current": "当前/已交回待独立收口",
+    "unverified": "代码存在，完整验收未确认",
+    "blocked": "被前置门阻塞",
+    "planned": "已计划未执行",
+    "deferred": "明确延期，不计已完成"
+  },
+  "fixedRules": {
+    "primarySources": 6,
+    "finalBilibiliPages": 12,
+    "providerRequestBound": 8,
+    "retriesPerCandidate": 0,
+    "minimumReviewAxis": 4,
+    "criticalErrors": 0,
+    "child06Consumed": true,
+    "formalHumanCannotBeAutomated": true
+  },
+  "openDecisions": [
+    {
+      "id": "DEC-I1",
+      "owner": "Codex",
+      "before": "B6-CANDIDATE",
+      "topic": "Closed by the 2026-11-06 independent 75-duty/ENCODING I1; fresh candidate remains separately unproved",
+      "status": "closed",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6ae-c-i1-closure-2026-11-06/00-decision.md"
+    },
+    {
+      "id": "DEC-HUMAN",
+      "owner": "Codex",
+      "before": "Stage-E",
+      "topic": "Versioned H03/H10 reconciliation; preserve IDs and prohibit N/A-as-pass"
+    },
+    {
+      "id": "DEC-CD",
+      "owner": "Codex",
+      "before": "Stage-C",
+      "topic": "C0 exact UI/state contract plus authoritative concept-relationship representation and layout generation binding; current chapter-chain is not C3. D0 export contract remains before D writes.",
+      "lookahead": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/00-readiness-and-gaps.md",
+      "architectureCandidate": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/01-concept-graph-architecture-candidate.md",
+      "architectureCandidateStatus": "proposed_not_frozen_no_execution"
+    },
+    {
+      "id": "DEC-RK",
+      "owner": "Codex",
+      "before": "V3-4.1-5",
+      "topic": "R0/K0 current production API delta and integrated evidence"
+    },
+    {
+      "id": "DEC-MATRIX",
+      "owner": "Codex",
+      "before": "V3-6",
+      "topic": "Final fixed 12 URLs and additive web/knowledge samples plus external authorization"
+    },
+    {
+      "id": "DEC-B6-SOURCE-PROOF-POLICY",
+      "owner": "Codex",
+      "before": "B6-CANDIDATE",
+      "status": "closed_independently_frozen",
+      "topic": "P1 one provenance-only real local ASR after subtitles; P2 verified local-input handoff exception to natural credential expiry. Explicit versioned policy, not contract-none or renewed candidate permission.",
+      "evidence": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/05-freeze-and-dispatch.md"
+    }
+  ],
+  "stages": [
+    {
+      "id": "V3-0X",
+      "title": "规格与合同基线",
+      "status": "baseline",
+      "owner": "Codex",
+      "dependsOn": [],
+      "subphases": [
+        "范围/L0",
+        "版本合同",
+        "全局调度"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/contracts/gc-b6ae/freeze.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-1",
+      "title": "页面/会话/凭据",
+      "status": "baseline",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "V3-0X"
+      ],
+      "subphases": [
+        "页面身份",
+        "短会话",
+        "凭据租约"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/stage-gates/v3-media-companion.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "WP0",
+      "title": "主路径基线",
+      "status": "passed",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "V3-1"
+      ],
+      "subphases": [
+        "既定门"
+      ],
+      "acceptedSubphases": [
+        "既定门"
+      ],
+      "completionBasis": "existing_authority_not_reverified_this_batch",
+      "evidence": "docs/active/project/design/v3-execution-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "WP-A",
+      "title": "依赖就绪",
+      "status": "passed",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "WP0"
+      ],
+      "subphases": [
+        "既定门"
+      ],
+      "acceptedSubphases": [
+        "既定门"
+      ],
+      "completionBasis": "existing_authority_not_reverified_this_batch",
+      "evidence": "docs/active/project/design/v3-execution-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "WP-B",
+      "title": "显式本地导入",
+      "status": "passed",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "WP-A"
+      ],
+      "subphases": [
+        "既定门"
+      ],
+      "acceptedSubphases": [
+        "既定门"
+      ],
+      "completionBasis": "existing_authority_not_reverified_this_batch",
+      "evidence": "docs/active/project/design/v3-execution-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-2-4",
+      "title": "媒体/ASR/视觉/TaskStore",
+      "status": "baseline",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "WP-B"
+      ],
+      "subphases": [
+        "V3-2",
+        "V3-3",
+        "V3-4"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-media-companion-development-acceptance-plan.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-A",
+      "title": "状态/导航",
+      "status": "limited",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "V3-2-4"
+      ],
+      "subphases": [
+        "现行 LIMITED",
+        "E 复核"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-execution-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-B-B5",
+      "title": "理解/发布恢复",
+      "status": "passed",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "Stage-A"
+      ],
+      "subphases": [
+        "既定门"
+      ],
+      "acceptedSubphases": [
+        "既定门"
+      ],
+      "completionBasis": "existing_authority_not_reverified_this_batch",
+      "evidence": "docs/active/project/design/v3-execution-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "B6AE-D1",
+      "title": "展示代际设计/合同",
+      "status": "passed",
+      "owner": "Codex",
+      "dependsOn": [
+        "Stage-B-B5"
+      ],
+      "subphases": [
+        "D0",
+        "D1"
+      ],
+      "acceptedSubphases": [
+        "D0",
+        "D1"
+      ],
+      "completionBasis": "existing_authority_not_reverified_this_batch",
+      "evidence": "docs/active/project/contracts/gc-b6ae/freeze.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "B6AE-I1",
+      "title": "P1-P5 集中纠偏 / 独立 I1",
+      "status": "passed",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "B6AE-D1"
+      ],
+      "subphases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "I1"
+      ],
+      "acceptedSubphases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "I1"
+      ],
+      "completionBasis": "Independent noncontributor 49+26 original duties and ENCODING; offline implementation only",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6ae-c-i1-closure-2026-11-06/00-decision.md",
+      "acceptanceDecision": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6ae-c-i1-activation-2026-11-06/00-plan-acceptance.json",
+        "sha256": "6838eb4bc773f7aa074a056748cc8eda63a1dcf449f2ea27efb927299bdf5b01"
+      },
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "B6-CANDIDATE",
+      "title": "fresh 六源机器门",
+      "status": "current",
+      "owner": "Codex sole implementation writer / independent noncontributor acceptance",
+      "dependsOn": [
+        "B6AE-I1"
+      ],
+      "subphases": [
+        "新child/快照",
+        "一次六源",
+        "证据发布"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "Current T107 Runtime and causal results remain negative. USER Codex takeover238; no new machine-positive candidate or host review.",
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/119-signal-finality-codex-checkpoint.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false,
+      "history": [
+        {
+          "completionBasis": "Current key capability HTTP200 accepted. Latest order2 observation consumed/product-blocked before synthesis, deeper historical cause UNKNOWN. Same-batch eleven-file source-readiness S1/private-v2 and diagnostic-v3 implementation returned; final static review/tests held. No genuine T2/S5 or fresh positive candidate claimed.",
+          "evidence": "docs/active/project/design/gc-b6b-source-readiness-final-static-2026-11-11.md",
+          "scope": "before_signal_finality_checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "B6-REVIEW",
+      "title": "独立盲评/sentinel",
+      "status": "blocked",
+      "owner": "independent_host",
+      "dependsOn": [
+        "B6-CANDIDATE"
+      ],
+      "subphases": [
+        "六行评审",
+        "双session sentinel"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/contracts/gc-b6ae/acceptance/review-rubric.v2.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-B-B7",
+      "title": "Stage B 出门",
+      "status": "blocked",
+      "owner": "independent_codex",
+      "dependsOn": [
+        "B6-REVIEW"
+      ],
+      "subphases": [
+        "复算/审计"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-C",
+      "title": "可视工作台",
+      "status": "blocked",
+      "owner": "Codex sole implementation writer / independent noncontributor acceptance",
+      "dependsOn": [
+        "Stage-B-B7"
+      ],
+      "subphases": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/01-batch-cards.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "H-PREVIEW",
+      "title": "产品预览（非正式签署）",
+      "status": "planned",
+      "owner": "human",
+      "dependsOn": [
+        "Stage-C"
+      ],
+      "subphases": [
+        "五步反馈"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/01-batch-cards.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-1.4",
+      "title": "本机伴侣集成",
+      "status": "unverified",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "V3-1"
+      ],
+      "subphases": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "services/local-runtime/tests/test_v3_companion_runtime.py",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-4.1-5",
+      "title": "Chat/Know 完整闭环",
+      "status": "unverified",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "V3-1.4",
+        "V3-2-4"
+      ],
+      "subphases": [
+        "K0",
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "services/local-runtime/tests/test_v3_knowledge_workspace.py",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-D",
+      "title": "导出",
+      "status": "blocked",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "Stage-C"
+      ],
+      "subphases": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/01-batch-cards.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "Stage-E",
+      "title": "整合与正式人工",
+      "status": "blocked",
+      "owner": "ClaudeCode_and_human",
+      "dependsOn": [
+        "Stage-D",
+        "V3-1.4",
+        "V3-4.1-5"
+      ],
+      "subphases": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/01-batch-cards.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-6",
+      "title": "完整真实矩阵",
+      "status": "blocked",
+      "owner": "ClaudeCode",
+      "dependsOn": [
+        "Stage-E"
+      ],
+      "subphases": [
+        "12页+增量冻结",
+        "单run",
+        "独立复算"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-media-companion-development-acceptance-plan.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-7",
+      "title": "V3 独立出门",
+      "status": "blocked",
+      "owner": "independent_codex",
+      "dependsOn": [
+        "V3-6"
+      ],
+      "subphases": [
+        "完整审计/声明"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/stage-gates/v3-media-companion.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "V3-CLOSEOUT-R",
+      "title": "阶段复盘与交接",
+      "status": "planned",
+      "owner": "Codex",
+      "dependsOn": [
+        "V3-7"
+      ],
+      "subphases": [
+        "技术复盘",
+        "流程成本",
+        "迁移规范"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/00-master-plan.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    },
+    {
+      "id": "WP-C",
+      "title": "tabCapture 重新资格化",
+      "status": "deferred",
+      "owner": "Codex",
+      "dependsOn": [],
+      "subphases": [
+        "单独资格化"
+      ],
+      "acceptedSubphases": [],
+      "completionBasis": "no_new_independent_product_acceptance",
+      "evidence": "docs/active/project/design/v3-post-wp-b-completion-rebaseline.md",
+      "card": "01-batch-cards.md",
+      "implementationReady": false
+    }
+  ],
+  "activeImplementationScope": {
+    "activated": false,
+    "sourceHeld": true,
+    "readinessInputsAccepted": true,
+    "readinessCheckpoint": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/306-r1-r2-ready-checkpoint-and-next-goal.md",
+    "R3Allowed": false
+  },
+  "nearTermDelivery": {
+    "target": "H-PREVIEW",
+    "prerequisites": [
+      "P1P2_OFFLINE_RECOVERY_ACCEPTED",
+      "B6_MACHINE_AND_INDEPENDENT_REVIEW",
+      "Stage-B-B7",
+      "Stage-C_C0_C4_ACCEPTED"
+    ],
+    "route": "docs/active/project/design/v3-delivery-plan-2026-11-05/07-stage-c-fast-path.md",
+    "executionMode": "single_writer_consolidated_batch_review",
+    "preserveMandatoryGates": true,
+    "postStageCFeedback": true,
+    "formalHumanGate": "Stage-E/E3",
+    "lookahead": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/00-readiness-and-gaps.md"
+  },
+  "permissionScope": "USER2026-11-20 docs/plan/bounded repository organization/Git ONLY; P2 paused",
+  "openCapabilityObligations": [],
+  "completedCapabilityObligations": [
+    {
+      "id": "SOURCE-PRODUCER-T2-POSITIVE",
+      "status": "independently_accepted_offline_static18",
+      "previousStatus": "open_not_satisfied",
+      "owner": "Codex",
+      "scope": "Genuine single-container audio/video source admission and receipt binding; not ASR-audio plus DASH aggregate",
+      "blockingRule": "Offline genuine single A/V obligation closed with explicit PRIVATE amendment; fresh real six-source machine/content gates remain unpassed and are not waived.",
+      "previousDecision": "docs/active/project/design/gc-b6b-source-producer-closure/03-admission-scope-decision.md",
+      "decision": "docs/active/project/design/gc-b6b-source-readiness-i1-decision-2026-11-12.md",
+      "waived": false
+    }
+  ],
+  "previewFastPath": {
+    "authority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/238-shortest-route-to-human-preview.md",
+    "authoritySha256": "1ccde52ab9d74a19c3cc8db7e5ee8b11bfdca6f368136ce21d1da83b8658cbc2",
+    "owner": "Codex",
+    "milestones": [
+      {
+        "id": "P0",
+        "status": "completed",
+        "work": "handover and exact scope verification"
+      },
+      {
+        "id": "P1",
+        "status": "accepted_in_scope",
+        "work": "T107 implementation/measurement/qualification/I1"
+      },
+      {
+        "id": "P2",
+        "status": "current",
+        "work": "fresh six-source machine-positive candidate"
+      },
+      {
+        "id": "P3",
+        "status": "blocked_by_P2",
+        "work": "independent host/sentinel/B7"
+      },
+      {
+        "id": "P4",
+        "status": "blocked_by_P3",
+        "work": "Stage C C0-C4 continuous implementation/acceptance"
+      },
+      {
+        "id": "P5",
+        "status": "blocked_by_P4",
+        "work": "H-PREVIEW human feedback"
+      }
+    ],
+    "noAutomaticLiveRun": true,
+    "noQualityOrProofWaiver": true
+  },
+  "currentRoadmap": "docs/active/project/design/v3-delivery-plan-2026-11-20.md",
+  "processSpec": "docs/active/project/design/development-workflow.spec.md",
+  "nextPlanningGoal": "docs/active/project/design/v3-next-goal.md"
+}

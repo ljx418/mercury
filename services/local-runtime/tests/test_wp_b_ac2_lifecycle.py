@@ -47,7 +47,11 @@ from navia_runtime.modules.media_companion.local_import.store import (
     LocalMediaImportStore,
 )
 
-TASK_ID = "media_task_" + "b" * 32
+#: The MODULE-SPECIFIC task identity of this lifecycle file.  It is a valid
+#: production task id and it is DISTINCT from the common WP-B identity: two
+#: modules with two sources may never share one task id on the shared
+#: coordinator, or the second case would reuse the first case's task.
+TASK_ID = "media_task_" + "0" * 32
 SOURCE = "portal:bilibili:BV1AC2LIFE:cid:1"
 GENERATION = "depgen_" + "c" * 64
 IMPORT_ID = "media_import_" + "a" * 32

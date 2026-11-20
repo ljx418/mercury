@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-source-readiness-owner-inputs/v1",
+  "purpose": "same_batch_actual_projection_and_custody_owner_composition",
+  "beforeSnapshot": "source-readiness-repair-20261111/static06/snapshot.json",
+  "beforeSnapshotSha256": "d0b29e26e23b8487d2a7c8459f66f499a68c66795fab3f1f2a9b1e75d3e344e1",
+  "beforeDigest": "70ec35103c5b6e980e6ef2d0e6db76b116129d7b95b6e0d0f88793ede5de866a",
+  "proposal": "docs/active/project/design/gc-b6b-source-readiness-owner-composition-2026-11-11.md",
+  "proposalSha256": "bc3e4a5749d5dcfc69fe038267cac30a025142caaa39b3c5f4d55eb768c1338c",
+  "files": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "249047f6969f5955d6b9f196333c791bc5556b73bdbb855554551e3564fbbca4",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "40a35eae94e984277e41d985c5191ee403c71fe3707f444edabd5a9f16d83eb9",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "147595de86fb2a365b25fab0eb5065d8ecb5948d268ddbf70f2efaddd6a503cf",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "024e8d163c472900555f899854b5e2a154b8a3a6397d8e87447dce4ecccacec0",
+    "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py": "24f38f6cccf91db5b6ed9e6c88f8d2cd7fcabb9ed02ba8e1ab19e3e812b1e127",
+    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py": "92e91ef976e5c0f1c2d90f9b931c31d99ab9492e53ccd5f9b9e11731b35f0e78",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "20be75d62ac162ada66b48d4fc838fa9652ecc6f31446b93c8ac2efc65ee7f5b",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "28d35849ffbaba84e6b38106cafa280c04b32865fcf8dd45f7fac65eb090d0e9",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "ac7bb3321c19dfd1478679bbf797cb3b68af1461dfbeeca865b79456bd996c9c",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "0c6ac067db70641ba0ad056f9d63cb3b4b251eeb700406e0d5ec45f8e84ce922"
+  },
+  "writer": "original_verified_ClaudeCode_CLI",
+  "maximumExistingFiles": 11,
+  "privateToolChangesAllowed": false,
+  "writerTestsAllowed": false,
+  "externalActionsAllowed": false
+}

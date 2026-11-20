@@ -11,11 +11,11 @@
 //   `external_not_run` and it is NOT counted as a pass. Running it needs the
 //   separate real-run checkpoint.
 //
-// EVERY offline file runs CONCURRENTLY. The ownership tests are deterministic
-// on their own: the process audit is OWNERSHIP-based (the descendants of the
-// sequencer that this test started), so an unrelated runner of another file
-// is neither counted nor killed. Serialising the files would hide exactly
-// the defect that the concurrency exposes.
+// File-level execution is resource-bounded and serial. The ownership tests
+// still create their explicit concurrent participants: unrelated live runners
+// must never be counted or killed, and ordered transaction races remain real.
+// The full suite also contains real Runtime/decoder compositions; running all
+// of those simultaneously would measure host contention instead of the gates.
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -27,12 +27,14 @@ const repoRoot = path.resolve(here, "../../..");
 
 /** The external canary: real Chrome, real cookie, real Runtime. NOT offline. */
 const EXTERNAL_FILES = Object.freeze(["canary_bvid1.node-test.mjs"]);
+const ISOLATED_FILES = Object.freeze(["integration_runtime_api.node-test.mjs"]);
 
 function listTestFiles() {
   return fs
     .readdirSync(here)
     .filter((name) => name.endsWith(".node-test.mjs"))
     .filter((name) => !EXTERNAL_FILES.includes(name))
+    .filter((name) => !ISOLATED_FILES.includes(name))
     .sort();
 }
 
@@ -57,8 +59,10 @@ console.log(
 );
 
 let status = 0;
-const concurrentExit = runPhase("concurrent", all);
-if (concurrentExit !== 0) status = concurrentExit;
+const isolatedExit = runPhase("isolated real Runtime API", ISOLATED_FILES);
+if (isolatedExit !== 0) status = isolatedExit;
+const mainExit = runPhase("resource-bounded serial files", all);
+if (mainExit !== 0) status = mainExit;
 
 console.log(
   status === 0

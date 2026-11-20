@@ -1,0 +1,224 @@
+{
+  "attemptId": "bd-official-20261108T092401Z",
+  "cases": [
+    {
+      "assertion": "owned roots, owned aliases, verified pinned tool, guards installed before composition",
+      "caseId": "BD01",
+      "originalExitCode": 0,
+      "result": "PASS",
+      "title": "local isolation binds every mutable root before the import"
+    },
+    {
+      "assertion": "route=credentialed_media_asr, semanticState=current, bindingPresent=true, branch=bound",
+      "caseId": "BD02",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_media_asr",
+        "audioOriginPresent": true,
+        "bindingBranch": "bound",
+        "cacheEntryPresent": true,
+        "cacheProofForOtherTaskPresent": false,
+        "cacheProofForOwnTaskPresent": true,
+        "fallbackReasonCodeCount": 1,
+        "guards": [
+          "external-socket-guard",
+          "os-credential-store-guard"
+        ],
+        "headUnchangedAfterRefusals": true,
+        "mappingReceiptPresent": true,
+        "otherTaskBindingPresent": false,
+        "otherTaskSemanticState": "before_publication",
+        "retaggedConsumptionCreated": false,
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityFailureCodeCount": 0,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": true,
+        "sourceLifetimeUnchangedAfterRefusals": true,
+        "stageStatuses": {
+          "acquisition-create": 201,
+          "acquisition-execute": 200,
+          "acquisition-resolve": 201,
+          "credential-channel": 201,
+          "credential-lease": 201,
+          "materialize-visual": 200,
+          "outline-task": 201,
+          "synthesize": 200,
+          "workspace": 200
+        },
+        "taskState": "ready",
+        "transcriptProjectionState": "succeeded",
+        "transcriptSegmentCount": 6,
+        "transcriptTaskPresent": true,
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": true,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "current"
+      },
+      "originalExitCode": 0,
+      "result": "PASS",
+      "title": "the genuine ASR control reaches an admitted binding"
+    },
+    {
+      "assertion": "bindingPresent=true and a real semanticGenerationId (the INTENDED positive assertion)",
+      "caseId": "BD03",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_subtitle",
+        "audioOriginPresent": false,
+        "bindingBranch": "absent_mapping",
+        "cacheEntryPresent": true,
+        "cacheProofForOtherTaskPresent": false,
+        "cacheProofForOwnTaskPresent": false,
+        "fallbackReasonCodeCount": 0,
+        "guards": [
+          "external-socket-guard",
+          "os-credential-store-guard"
+        ],
+        "headUnchangedAfterRefusals": true,
+        "mappingReceiptPresent": false,
+        "otherTaskBindingPresent": false,
+        "otherTaskSemanticState": "before_publication",
+        "retaggedConsumptionCreated": false,
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityFailureCodeCount": 0,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": false,
+        "sourceLifetimeUnchangedAfterRefusals": true,
+        "stageStatuses": {
+          "acquisition-create": 201,
+          "acquisition-execute": 200,
+          "acquisition-resolve": 201,
+          "credential-channel": 201,
+          "credential-lease": 201,
+          "materialize-visual": 200,
+          "outline-task": 201,
+          "synthesize": 200,
+          "workspace": 200
+        },
+        "taskState": "ready",
+        "transcriptProjectionState": "succeeded",
+        "transcriptSegmentCount": 6,
+        "transcriptTaskPresent": false,
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": false,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "legacy_readonly"
+      },
+      "observedFailure": "the primary subtitle route publishes the semantic generation but the workspace admits no binding",
+      "originalExitCode": 1,
+      "result": "FAIL_RED",
+      "title": "the primary subtitle target reaches the intended admitted binding"
+    },
+    {
+      "assertion": "the branch is a frozen enum read from the task store, the input authority and the display service",
+      "caseId": "BD04",
+      "observed": {
+        "bindingBranch": "absent_mapping",
+        "semanticHeadPresent": true
+      },
+      "originalExitCode": 0,
+      "result": "PASS",
+      "title": "the first refusal is classified by the real owners"
+    },
+    {
+      "assertion": "the other task has no binding, the retag is refused, the head and the source lifetime are unchanged",
+      "caseId": "BD05",
+      "coverageGap": "the case proves ONE cross-task retag refusal (the real consumption owner refuses to project the control's own receipt onto another task) and that the refused attempt changes neither the semantic head nor the raw source lifetime.  It does NOT exercise the packet's per-item refusals for a REACHED positive precursor: a wrong/missing acquisition, a wrong/missing source and a wrong/missing actual audio consumption, each shown unable to create a binding on a task that already has a semantic generation.  The other task used here is a DIFFERENT source with no semantic head at all (before_publication), so its missing binding is not a refusal proof.",
+      "notProvedByThisCase": [
+        "a wrong or missing acquisition cannot create a binding on a task that has a semantic generation",
+        "a wrong or missing source cannot create a binding on a task that has a semantic generation",
+        "a wrong or missing actual audio consumption cannot create a binding on a task that has a semantic generation"
+      ],
+      "observed": {
+        "headUnchangedAfterRefusals": true,
+        "otherTaskBindingPresent": false,
+        "retaggedConsumptionCreated": false,
+        "sourceLifetimeUnchangedAfterRefusals": true
+      },
+      "originalExitCode": 0,
+      "provedByThisCase": [
+        "the other task has no binding of its own",
+        "the real consumption owner refuses the cross-task retag",
+        "the refused attempt leaves the semantic head and the source lifetime unchanged"
+      ],
+      "result": "PASS_PARTIAL",
+      "title": "a wrong acquisition, source or consumption cannot create a binding"
+    },
+    {
+      "assertion": "the cache proof exists for its own acquisition only and is absent for another task",
+      "caseId": "BD06",
+      "coverageGap": "the recorded evidence is a CACHE QUERY: the cache's acquisition provenance is read for the owning task and for another task.  The packet asks for CALL-LEVEL evidence of a subsequent VISUAL use of the SAME acquisition that hits the cache.  This run did execute a visual materialization after the ASR acquisition of the same task, but the case did not record the call facts (whether that visual use was served from the cache entry instead of a second download, and the identity with which its receipt stayed bound to the original acquisition), so the required cache-hit call proof is NOT established.",
+      "notProvedByThisCase": [
+        "a subsequent visual use of the SAME acquisition was observed to be served from the cache entry",
+        "the identity with which that visual use stayed bound to the original acquisition was recorded",
+        "the zero raw lifetime extension of the same-acquisition reuse was measured at the call level"
+      ],
+      "observed": {
+        "cacheEntryPresent": true,
+        "cacheProofForOtherTaskPresent": false,
+        "cacheProofForOwnTaskPresent": true
+      },
+      "originalExitCode": 0,
+      "provedByThisCase": [
+        "the cache entry of the owning acquisition exists",
+        "the cache's acquisition proof exists for its own acquisition and is absent for another task",
+        "the other task cannot bind and the refused retag changed nothing"
+      ],
+      "result": "PASS_PARTIAL",
+      "title": "a cache hit cannot retag another acquisition"
+    }
+  ],
+  "command": {
+    "argv": [
+      "-m",
+      "pytest",
+      "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+      "-vv",
+      "-ra"
+    ],
+    "cwd": "services/local-runtime",
+    "exitIsTheIntendedRedTarget": true,
+    "originalExitCode": 1,
+    "outerDeadlineSeconds": 1200,
+    "timeoutObserved": false
+  },
+  "evidenceGaps": [
+    {
+      "caseId": "BD05",
+      "closed": false,
+      "gap": "the three per-item provenance refusals on a reached positive precursor are not exercised",
+      "reconstructionAttempted": false
+    },
+    {
+      "caseId": "BD06",
+      "closed": false,
+      "gap": "the same-acquisition cache-hit call evidence of a subsequent visual use is not recorded",
+      "reconstructionAttempted": false
+    }
+  ],
+  "obligationCoverage": {
+    "BD01": "COMPLETE",
+    "BD02": "COMPLETE",
+    "BD03": "COMPLETE_RED_TARGET",
+    "BD04": "COMPLETE",
+    "BD05": "PARTIAL",
+    "BD06": "PARTIAL"
+  },
+  "packetId": "GC-B6B-BINDING-DIAGNOSIS",
+  "schemaVersion": "navia-gc-b6b-binding-diagnosis-results/v1",
+  "summary": {
+    "caseCount": 6,
+    "controlReachedBinding": true,
+    "evidenceGapCount": 2,
+    "evidenceGapSummary": "BD05 proves one cross-task retag refusal instead of the three per-item refusals the packet names; BD06 records a cache query instead of the same-acquisition cache-hit call evidence.  Both gaps are registered as they are; neither is closed by this batch and neither is closed by any other evidence.",
+    "firstMissingProof": "mapping receipt of the primary subtitle acquisition",
+    "obligationCompleteCount": 4,
+    "obligationPartialCount": 2,
+    "pytestFailedCount": 1,
+    "pytestPassedCount": 5,
+    "redTargetCount": 1,
+    "targetReachedBinding": false
+  }
+}

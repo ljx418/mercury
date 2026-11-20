@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "navia-goal-completion-audit/v1",
+  "atUtc": "2026-11-15T08:12:07.808Z",
+  "requirements": [
+    {
+      "id": "same_runtime_no_replay_actual_exit_and_custody",
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/273-v6-complete-runtime-actual-pass.json",
+      "met": true
+    },
+    {
+      "id": "serial_complete_node_and_real_s5",
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/277-node-s5-actual-pass.json",
+      "met": true
+    },
+    {
+      "id": "concentrated_independent_i1",
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/280-concentrated-i1-actual-decisions.json",
+      "met": true,
+      "scope": "Technical only; method explicitly UNACCEPTED"
+    },
+    {
+      "id": "readonly_c0_c4_pack",
+      "evidence": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/08-current-source-continuous-workpack-2026-11-15.md",
+      "met": true,
+      "status": "planning not freeze/implementation"
+    },
+    {
+      "id": "roadmap_report_stop_before_actual_candidate_admission",
+      "evidence": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/281-p1-technical-closeout-and-next-goal.md",
+      "met": true
+    }
+  ],
+  "notClaimed": [
+    "method custody closed",
+    "fresh candidate ready",
+    "B6/StageB/C/V3 PASS",
+    "host/sentinel/B7 complete",
+    "StageC implemented"
+  ],
+  "remainingNextTask": "Bounded historical custody Major for later fresh readiness",
+  "checkpointSha256": "f5a3a7851e757931c2537f1e219e6c3cc96efd9ce930bc78ca66f960ae6f6d29",
+  "finalFiveValidators": [
+    {
+      "cmd": "python3 -B scripts/verify_v3_execution_control.py",
+      "exit_code": 0,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exit_code": 0,
+      "output": "V3 stage packet OK: 3 workpacks, status=offline_design_required\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exit_code": 0,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exit_code": 0,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}\n"
+    },
+    {
+      "cmd": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exit_code": 0,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}\n"
+    }
+  ],
+  "finalDiffCheckExit": 0,
+  "operatorAndReviewTasksTerminal": [
+    "task_9c3864dce274",
+    "task_e07a1c278c77",
+    "task_8d34c2708632"
+  ],
+  "noNewVisibleRun": true,
+  "nextCandidateAdmissionIssued": false,
+  "controllerGenerationDisclosures": [
+    "First checkpoint generator had a JavaScript syntax error before tool execution; no patch from that call.",
+    "Corrected generator applied the patch but output helper name was shadowed, causing TypeError after apply_patch. Main read back actual files, did not replay applied patch, and reran all five validators0."
+  ]
+}

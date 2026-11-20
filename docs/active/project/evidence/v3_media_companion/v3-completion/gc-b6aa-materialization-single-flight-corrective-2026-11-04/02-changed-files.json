@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "navia-v3-changed-files/v1",
+  "files": [
+    {
+      "path": "apps/chrome-extension/src/modules/media_companion/session/taskSingleFlight.ts",
+      "sha256": "82893aa56475d6923b023eea0333adda688bb0316bbb704ac9e5f9a4a77cf16f",
+      "ownership": "created_in_this_batch"
+    },
+    {
+      "path": "apps/chrome-extension/src/modules/media_companion/session/tests/taskSingleFlight.test.ts",
+      "sha256": "40d0a8b4870522e0b7c9bb24f10a7efc80d5d9b8f68b48a5f74914ea2e1c84c5",
+      "ownership": "created_in_this_batch"
+    },
+    {
+      "path": "apps/chrome-extension/entrypoints/sidepanel/main.tsx",
+      "sha256": "d9f01c6bd47533c06585a8a6c1ac663a6434dbd6265b8b4073f7b76baac7f792",
+      "ownership": "preexisting_dirty_file_narrowly_edited",
+      "batchChange": "import the owner, create one stable ref and wrap materializeCurrentMediaTask"
+    }
+  ]
+}

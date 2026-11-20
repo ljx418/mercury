@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "navia-live-development-observation/v1",
+  "observedAtUtc": "2026-11-05 03:44:54 UTC",
+  "goalStatus": "active",
+  "turnClassification": "progress_then_verified_wait",
+  "coordinate": "V3 / V3-5.10 / Stage B / B-6 / GC-B6AE-C",
+  "claudeTerminal": "term_59382a7c-0f26-406f-89da-89148a25250b",
+  "liveState": [
+    {
+      "pane": "5dfd940a-cffc-4939-875f-bf8230790add:223f1ee4-b0ca-497a-beba-da3fca63d4cf",
+      "state": "working",
+      "programStatus": {
+        "state": "working",
+        "message": "Map F4 harness surface",
+        "observedAt": 1793850265574
+      }
+    }
+  ],
+  "screenFacts": [
+    "All four document gates green",
+    "243/243 input source baseline unchanged",
+    "P1 capability gate green: 10 passed, exit 0 (reported by actual implementation CLI, not independent final I1)",
+    "F1 owners and normative contracts being read; F4 surface survey active"
+  ],
+  "nextAction": "Poll the same live terminal; do not duplicate dispatch or restart. Review actual implementation handoff and evidence before independent I1.",
+  "stageCPreparation": {
+    "agentId": "01a1a9cc-d373-7773-9553-7075ee807a43",
+    "scope": "single-file documentation contribution only",
+    "output": "docs/active/project/design/gc-stage-c-visual-workspace/00-c0-preparation.md",
+    "acceptance": "not reviewed; Stage C remains blocked"
+  },
+  "productAcceptance": false,
+  "externalCandidateAllowed": false
+}

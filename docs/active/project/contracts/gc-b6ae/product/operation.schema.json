@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/operation/v1",
+  "title": "GC-B6AE D1: operation",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "requestSha256",
+    "binding",
+    "policyId",
+    "state",
+    "failureCode",
+    "displayGenerationId",
+    "manifestSha256",
+    "cleanupState",
+    "counters"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-display-operation/v1"
+    },
+    "operationId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "requestSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "binding": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+    },
+    "policyId": {
+      "const": "chapter-display-local-v1"
+    },
+    "state": {
+      "enum": [
+        "reserved",
+        "decoding",
+        "staged",
+        "cleaning",
+        "aborting",
+        "committed",
+        "failed",
+        "cancelled",
+        "stale"
+      ]
+    },
+    "failureCode": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+        }
+      ]
+    },
+    "displayGenerationId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        }
+      ]
+    },
+    "manifestSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "cleanupState": {
+      "enum": [
+        "pending",
+        "complete",
+        "incomplete"
+      ]
+    },
+    "counters": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Counters"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "state": {
+          "enum": [
+            "reserved",
+            "decoding",
+            "staged",
+            "cleaning"
+          ]
+        },
+        "failureCode": {
+          "const": null
+        },
+        "displayGenerationId": {
+          "const": null
+        },
+        "manifestSha256": {
+          "const": null
+        },
+        "cleanupState": {
+          "const": "pending"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "aborting"
+        },
+        "failureCode": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+            }
+          ]
+        },
+        "displayGenerationId": {
+          "const": null
+        },
+        "manifestSha256": {
+          "const": null
+        },
+        "cleanupState": {
+          "const": "pending"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "committed"
+        },
+        "failureCode": {
+          "const": null
+        },
+        "displayGenerationId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "manifestSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "cleanupState": {
+          "const": "complete"
+        },
+        "counters": {
+          "properties": {
+            "sourceBorrowAttempts": {
+              "const": 1
+            },
+            "decodeAttempts": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 12
+            },
+            "decodedFrames": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 32768
+            },
+            "pngCount": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 12
+            },
+            "pngBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100663296
+            },
+            "elapsedMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120000
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "failed"
+        },
+        "failureCode": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+        },
+        "displayGenerationId": {
+          "const": null
+        },
+        "manifestSha256": {
+          "const": null
+        },
+        "cleanupState": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "cancelled"
+        },
+        "failureCode": {
+          "const": null
+        },
+        "displayGenerationId": {
+          "const": null
+        },
+        "manifestSha256": {
+          "const": null
+        },
+        "cleanupState": {
+          "const": "complete"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "stale"
+        },
+        "failureCode": {
+          "enum": [
+            "DISPLAY_STALE_BINDING",
+            "DISPLAY_SOURCE_DRIFT",
+            "DISPLAY_REVOKED"
+          ]
+        },
+        "displayGenerationId": {
+          "const": null
+        },
+        "manifestSha256": {
+          "const": null
+        },
+        "cleanupState": {
+          "const": "complete"
+        }
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "cleanupState": {
+            "const": "incomplete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "failed"
+          },
+          "failureCode": {
+            "const": "DISPLAY_CLEANUP_FAILED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "reserved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "counters": {
+            "properties": {
+              "sourceBorrowAttempts": {
+                "const": 0
+              },
+              "decodeAttempts": {
+                "const": 0
+              },
+              "decodedFrames": {
+                "const": 0
+              },
+              "inputBytesRead": {
+                "const": 0
+              },
+              "pngCount": {
+                "const": 0
+              },
+              "pngBytes": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

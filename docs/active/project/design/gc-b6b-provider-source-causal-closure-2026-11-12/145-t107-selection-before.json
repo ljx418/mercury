@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "navia-t107-selection-repair-before/v1",
+  "capturedAtUtc": "2026-11-14T07:55:10.387Z",
+  "status": "design_only_not_implementation_permission",
+  "originalLogicalSessionId": "80656c7b-bc24-489d-b14c-dc7ccf3c6556",
+  "design": "144-t107-selection-repair-design.md",
+  "designSha256": "9e63b911dd8634be191b6f00e4f1b310fb792eb05ade11207228b29a2f80796e",
+  "writeCandidates": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "d8990e113516da46319cd769d264f1b23ccf5a0e5fa3f1489473a067db4620ea"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "c50d5c8e74a137ad4dd7f3a42a01dbf51930556fff2cb5485389f7160cfbed3e"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "6cee96b8f971a85e854f3c5737bf8cff1cd91bdb3a6a2bf539aaf7fc93dbe590"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "2364fe5741a3750541371bd1d4b1668bb81230af60a36a8f9c90577159aba3d0"
+    }
+  ],
+  "protected": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    }
+  ],
+  "productSourceWritesAllowed": false,
+  "testsAllowed": false,
+  "liveAllowed": false
+}

@@ -5,11 +5,12 @@ import hmac
 import os
 import re
 import secrets
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from threading import RLock, Timer
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 
 CHANNEL_TTL_SECONDS = 20
@@ -75,6 +76,49 @@ class MediaCredentialAuthenticator:
         raise MediaCredentialFailure("V3_MEDIA_RUNTIME_AUTH_REQUIRED", 401)
 
 
+@dataclass(frozen=True)
+class AcquisitionAccessContext:
+    """The EXPLICIT, task-bound authority for one credential-dependent step.
+
+    The context carries an authority IDENTITY, never a credential value:
+    the caller cannot read a Cookie or a key from it, and the material is
+    resolved exactly once by the owner that holds it.
+    """
+
+    mode: str
+    task_id: str
+    adapter_id: str
+    authority_epoch: int
+    credential_binding_sha256: str
+    issued_at: str
+    expires_at: str
+    lease_id: str | None = None
+    session_generation: str | None = None
+
+    def is_valid_identity(self) -> bool:
+        return (
+            self.mode in {"task_lease", "persistent_session"}
+            and bool(_TASK_ID.fullmatch(self.task_id))
+            and bool(_ADAPTER_ID.fullmatch(self.adapter_id))
+            and bool(_SHA256.fullmatch(self.credential_binding_sha256))
+            and type(self.authority_epoch) is int
+            and self.authority_epoch >= 0
+        )
+
+
+def credential_binding_digest(
+    *, mode: str, task_id: str, adapter_id: str, authority_id: str
+) -> str:
+    """The digest of an authority IDENTITY.
+
+    It is derived from the authority identity only.  A credential value and
+    every value-derived digest are excluded by construction.
+    """
+
+    payload = "|".join((mode, task_id, adapter_id, authority_id)).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
 @dataclass
 class _ChannelEntry:
     token: str
@@ -115,6 +159,194 @@ def schedule_expiry(delay_seconds: float, callback: Callable[[], None]) -> Calla
     timer.daemon = True
     timer.start()
     return timer.cancel
+
+
+class CredentialAccessOwner:
+    """Select EXACTLY ONE authority and resolve its material exactly once.
+
+    The selection happens BEFORE any retrieval: an explicit short lease or
+    the verified configured persistent session generation.  An expiry or a
+    revocation is never caught to switch to another authority, and the
+    caller never receives a naked credential list that it could keep.
+    """
+
+    def __init__(
+        self,
+        *,
+        leases: CredentialLeaseStore,
+        persistent: Any,
+        authority_epoch: Callable[[str], int] | None = None,
+    ) -> None:
+        self._leases = leases
+        self._persistent = persistent
+        self._authority_epoch = authority_epoch or (lambda task_id: 0)
+
+    def select(
+        self, *, task_id: str, adapter_id: str, lease_id: str | None = None
+    ) -> AcquisitionAccessContext:
+        """Bind ONE authority for ONE task-bound credential-dependent step."""
+
+        if not _TASK_ID.fullmatch(task_id) or not _ADAPTER_ID.fullmatch(adapter_id):
+            raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+        epoch = int(self._authority_epoch(task_id))
+        if lease_id:
+            public = self._leases.lease_authority(lease_id, task_id)
+            if public.get("adapterId") != adapter_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            context = AcquisitionAccessContext(
+                mode="task_lease",
+                task_id=task_id,
+                adapter_id=adapter_id,
+                authority_epoch=epoch,
+                credential_binding_sha256=credential_binding_digest(
+                    mode="task_lease",
+                    task_id=task_id,
+                    adapter_id=adapter_id,
+                    authority_id=lease_id,
+                ),
+                issued_at=str(public.get("issuedAt") or ""),
+                expires_at=str(public.get("expiresAt") or ""),
+                lease_id=lease_id,
+            )
+        else:
+            generation = self._persistent.session_generation(adapter_id)
+            context = AcquisitionAccessContext(
+                mode="persistent_session",
+                task_id=task_id,
+                adapter_id=adapter_id,
+                authority_epoch=epoch,
+                credential_binding_sha256=credential_binding_digest(
+                    mode="persistent_session",
+                    task_id=task_id,
+                    adapter_id=adapter_id,
+                    authority_id=str(generation),
+                ),
+                issued_at=str(generation.get("issuedAt") or ""),
+                expires_at=str(generation.get("expiresAt") or ""),
+                session_generation=str(generation.get("generation") or ""),
+            )
+        if not context.is_valid_identity():
+            raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+        return context
+
+    @contextmanager
+    def commit_guard(self, context: AcquisitionAccessContext) -> Iterator[dict[str, Any]]:
+        """Hold the SELECTED authority while a local handoff commits.
+
+        The expiry, the revoke and the persistent generation checks are
+        serialized with the commit: exactly one of them wins.
+        """
+
+        if context.mode == "task_lease" and context.lease_id:
+            with self._leases.commit_guard(context.lease_id, context.task_id):
+                yield dict(context.__dict__)
+            return
+        if context.mode == "persistent_session" and context.session_generation:
+            with self._persistent.session_generation_guard(
+                context.adapter_id, context.session_generation
+            ):
+                yield dict(context.__dict__)
+            return
+        raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+
+    def register_stop(self, context: AcquisitionAccessContext, stop: Callable[[], None]) -> bool:
+        """Register the stop of the local work that consumed the authority.
+
+        The registration is TASK scoped and happens inside the SAME guard
+        as the commit: a revocation can never pass between them.
+        """
+
+        if not callable(stop):
+            return False
+        if context.mode == "task_lease" and context.lease_id:
+            return self._leases.register_handoff_stop(context.lease_id, context.task_id, stop)
+        if context.mode == "persistent_session":
+            return bool(
+                self._persistent.register_authority_stop(context.task_id, stop)
+            )
+        return False
+
+    @contextmanager
+    def local_processing_guard(
+        self, context: AcquisitionAccessContext
+    ) -> Iterator[dict[str, Any]]:
+        """Hold the SELECTED authority while the local processing publishes.
+
+        A CONSUMED task lease may pass its NATURAL expiry: the local work was
+        already authorized and its handoff was consumed.  The guard requires
+        the actual in-memory consumed marker, the exact task and lease and a
+        lease that was not revoked.  It never resolves a credential, never
+        renews an expiry, never reconstructs a grant from the handoff audit
+        and never issues a token.
+
+        The persistent generation uses the EXISTING generation guard: it is
+        metadata only and it never reads a secret.  A missing runtime
+        context or a changed generation refuses.
+        """
+
+        if context.mode == "task_lease" and context.lease_id:
+            with self._leases.local_processing_guard(context.lease_id, context.task_id):
+                yield dict(context.__dict__)
+            return
+        if context.mode == "persistent_session" and context.session_generation:
+            with self._persistent.session_generation_guard(
+                context.adapter_id, context.session_generation
+            ):
+                yield dict(context.__dict__)
+            return
+        raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+
+    def select_for_task(
+        self, *, task_id: str, adapter_id: str
+    ) -> AcquisitionAccessContext:
+        """Select the authority of ONE task BEFORE any retrieval.
+
+        The configured persistent session is preferred and the task's lease
+        is the fallback.  The selection happens ONCE: an expiry or a
+        revocation is never caught to switch to another authority.
+        """
+
+        try:
+            return self.select(task_id=task_id, adapter_id=adapter_id)
+        except MediaCredentialFailure:
+            lease = self._leases.lease_for_task(task_id, adapter_id)
+            if lease is None:
+                raise
+            return self.select(
+                task_id=task_id, adapter_id=adapter_id, lease_id=str(lease["leaseId"])
+            )
+
+    def resolve(self, context: AcquisitionAccessContext) -> list[dict[str, Any]]:
+        """Resolve the credential material of the SELECTED authority once."""
+
+        if context.mode == "task_lease":
+            if not context.lease_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+            return self._leases.resolve_credentials(context.lease_id, context.task_id)
+        if context.mode == "persistent_session":
+            generation = self._persistent.session_generation(context.adapter_id)
+            if generation.get("generation") != context.session_generation:
+                # The persistent authority was disabled, deleted or replaced
+                # after the selection: the selection is never switched.
+                raise MediaCredentialFailure("V3_MEDIA_PERSISTENT_SESSION_UNAVAILABLE", 409)
+            return self._persistent.resolve_credentials()
+        raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+
+    def release(self, context: AcquisitionAccessContext) -> None:
+        """Release the credential material reference of the selected authority.
+
+        This is a reference and container release, never a claim of physical
+        erasure of an immutable string.  The release is TASK scoped: it never
+        broadcasts an unused lease release to another task and it never
+        restores an access.
+        """
+
+        if context.mode == "task_lease" and context.lease_id:
+            try:
+                self._leases.release_credentials(context.lease_id, context.task_id)
+            except Exception:
+                return
+        return None
 
 
 class CredentialChannelStore:
@@ -252,6 +484,12 @@ class CredentialLeaseStore:
         self._schedule = schedule
         self._leases: dict[str, _LeaseEntry] = {}
         self._seen_envelope_ids: set[str] = set()
+        # P2: an in-memory verifier of the ORIGINAL revocation token for the
+        # leases that actually consumed a local handoff.  The digest is never
+        # persisted and grants no access of its own.
+        self._revocation_digests: dict[str, str] = {}
+        self._consumed_handoffs: set[str] = set()
+        self._handoff_stops: dict[str, Callable[[], None]] = {}
         self._lock = RLock()
 
     @staticmethod
@@ -386,6 +624,9 @@ class CredentialLeaseStore:
                 cancel_expiry=lambda: None,
             )
             self._leases[lease_id] = entry
+            self._revocation_digests[lease_id] = hashlib.sha256(
+                revocation_token.encode("utf-8")
+            ).hexdigest()
             entry.cancel_expiry = self._schedule(
                 LEASE_TTL_SECONDS,
                 lambda: self._expire_lease(lease_id),
@@ -404,6 +645,119 @@ class CredentialLeaseStore:
             if entry is not None and entry.public["state"] == "active":
                 self._expire_entry(entry)
 
+    def lease_authority(self, lease_id: str, task_id: str) -> dict[str, Any]:
+        """The public authority record of ONE active lease of THIS task."""
+
+        if not _LEASE_ID.fullmatch(lease_id):
+            raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+            if entry.public["taskId"] != task_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            expires_at = self._parse_datetime(entry.public["expiresAt"])
+            if entry.public["state"] != "active" or self._now().astimezone(timezone.utc) > expires_at:
+                self._expire_entry(entry)
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+            return deepcopy(entry.public)
+
+    def release_credentials(self, lease_id: str, task_id: str) -> bool:
+        """Release the credential material of ONE lease of THIS task.
+
+        The release is task scoped: it never broadcasts an unused lease
+        release to another task, and it never restores an access.
+        """
+
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None or entry.public["taskId"] != task_id:
+                return False
+            entry.credentials.clear()
+            return True
+
+    def register_handoff_stop(
+        self, lease_id: str, task_id: str, stop: Callable[[], None]
+    ) -> bool:
+        """Register the stop of the local work that CONSUMED this lease.
+
+        The registration happens inside the SAME lock as the commit, so a
+        revocation can never pass between the commit and its stop.
+        """
+
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None or entry.public["taskId"] != task_id:
+                return False
+            self._handoff_stops[lease_id] = stop
+            return True
+
+    def mark_handoff_consumed(
+        self, lease_id: str, task_id: str, *, stop: Callable[[], None] | None = None
+    ) -> None:
+        """Record that this lease actually consumed a local handoff.
+
+        Only such a lease may later be revoked with its ORIGINAL token after
+        a natural expiry.  The marker is in memory and never authorizes a
+        credential access of its own.
+        """
+
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None or entry.public["taskId"] != task_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            self._consumed_handoffs.add(lease_id)
+            if stop is not None:
+                self._handoff_stops[lease_id] = stop
+
+    def consumed_handoff(self, lease_id: str) -> bool:
+        with self._lock:
+            return lease_id in self._consumed_handoffs
+
+    @contextmanager
+    def local_processing_guard(self, lease_id: str, task_id: str) -> Iterator[dict[str, Any]]:
+        """Hold a CONSUMED lease while the local processing continues.
+
+        The NATURAL expiry is allowed: the local work was already authorized
+        and its handoff was consumed.  The guard requires the ACTUAL in-memory
+        consumed marker, the exact task and lease and a lease that was not
+        revoked.  It never resolves a credential, never renews the expiry,
+        never reconstructs a grant from the audit and never issues a token.
+        """
+
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+            if entry.public["taskId"] != task_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            if lease_id not in self._consumed_handoffs:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_REQUIRED", 403)
+            if entry.public.get("state") == "revoked":
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_REVOKED", 403)
+            yield dict(entry.public)
+
+    @contextmanager
+    def commit_guard(self, lease_id: str, task_id: str) -> Iterator[dict[str, Any]]:
+        """Hold the selected lease authority while a local handoff commits.
+
+        The expiry and revoke checks are serialized with the commit: a
+        natural expiry that happens first aborts the commit, and a commit
+        that happens first keeps the already-authorized local work.
+        """
+
+        with self._lock:
+            entry = self._leases.get(lease_id)
+            if entry is None:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+            if entry.public["taskId"] != task_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            expires_at = self._parse_datetime(entry.public["expiresAt"])
+            if entry.public["state"] != "active" or self._now().astimezone(timezone.utc) > expires_at:
+                self._expire_entry(entry)
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+            yield dict(entry.public)
+
     def resolve_credentials(self, lease_id: str, task_id: str) -> list[dict[str, Any]]:
         if not _LEASE_ID.fullmatch(lease_id):
             raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
@@ -420,6 +774,30 @@ class CredentialLeaseStore:
             if entry.public["state"] != "active":
                 raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
             return deepcopy(entry.credentials)
+
+    def lease_for_task(self, task_id: str, adapter_id: str) -> dict[str, Any] | None:
+        """The public authority record of the ACTIVE lease of THIS task.
+
+        It is the identity of the authority, never its credential material.
+        """
+
+        if not _TASK_ID.fullmatch(task_id) or not _ADAPTER_ID.fullmatch(adapter_id):
+            return None
+        with self._lock:
+            now = self._now().astimezone(timezone.utc)
+            matches: list[dict[str, Any]] = []
+            for entry in self._leases.values():
+                if entry.public["state"] == "active" and now > self._parse_datetime(entry.public["expiresAt"]):
+                    self._expire_entry(entry)
+                if (
+                    entry.public["state"] == "active"
+                    and entry.public["taskId"] == task_id
+                    and entry.public["adapterId"] == adapter_id
+                ):
+                    matches.append(dict(entry.public))
+            if len(matches) != 1:
+                return None
+            return matches[0]
 
     def resolve_for_task(self, task_id: str, adapter_id: str) -> list[dict[str, Any]]:
         """Private task-bound lookup; public task records never need a lease capability."""
@@ -444,23 +822,52 @@ class CredentialLeaseStore:
     def revoke(self, lease_id: str, revocation_token: str) -> dict[str, Any]:
         if not _LEASE_ID.fullmatch(lease_id):
             raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+        stop: Callable[[], None] | None = None
         with self._lock:
             entry = self._leases.get(lease_id)
             if entry is None:
                 raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
-            if (
+            expired = (
                 entry.public["state"] != "active"
                 or self._now().astimezone(timezone.utc) > self._parse_datetime(entry.public["expiresAt"])
-            ):
-                self._expire_entry(entry)
-                raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
-            if not hmac.compare_digest(entry.revocation_token.encode("utf-8"), revocation_token.encode("utf-8")):
-                raise MediaCredentialFailure("V3_MEDIA_LEASE_REVOKED", 403)
-            entry.cancel_expiry()
-            entry.credentials.clear()
-            entry.revocation_token = ""
-            entry.public.update(state="revoked", failureCode="V3_MEDIA_LEASE_REVOKED")
-            return deepcopy(entry.public)
+            )
+            if expired:
+                # P2 (amended): an actually CONSUMED handoff keeps an in-memory
+                # verifier of the ORIGINAL token.  The original expiry is not
+                # changed and the credential access is not restored.  An
+                # expired lease WITHOUT a consumed handoff keeps the legacy
+                # expiry response.
+                digest = self._revocation_digests.get(lease_id)
+                if digest is None or lease_id not in self._consumed_handoffs:
+                    self._expire_entry(entry)
+                    raise MediaCredentialFailure("V3_MEDIA_LEASE_EXPIRED", 410)
+                observed = hashlib.sha256(revocation_token.encode("utf-8")).hexdigest()
+                if not hmac.compare_digest(digest.encode("utf-8"), observed.encode("utf-8")):
+                    raise MediaCredentialFailure("V3_MEDIA_LEASE_REVOKED", 403)
+                entry.cancel_expiry()
+                entry.credentials.clear()
+                entry.revocation_token = ""
+                entry.public.update(state="revoked", failureCode="V3_MEDIA_LEASE_REVOKED")
+                stop = self._handoff_stops.pop(lease_id, None)
+                result = deepcopy(entry.public)
+            else:
+                if not hmac.compare_digest(entry.revocation_token.encode("utf-8"), revocation_token.encode("utf-8")):
+                    raise MediaCredentialFailure("V3_MEDIA_LEASE_REVOKED", 403)
+                entry.cancel_expiry()
+                entry.credentials.clear()
+                entry.revocation_token = ""
+                entry.public.update(state="revoked", failureCode="V3_MEDIA_LEASE_REVOKED")
+                # An ACTIVE revocation stops the local work that consumed
+                # this authority exactly like the revoked-after-expiry one.
+                stop = self._handoff_stops.pop(lease_id, None)
+                result = deepcopy(entry.public)
+        if stop is not None:
+            # The stop is latched OUTSIDE the owner lock.
+            try:
+                stop()
+            except Exception:  # noqa: BLE001 - the revocation itself succeeded
+                pass
+        return result
 
     def clear(self) -> None:
         with self._lock:
@@ -470,6 +877,9 @@ class CredentialLeaseStore:
                 entry.revocation_token = ""
             self._leases.clear()
             self._seen_envelope_ids.clear()
+            self._revocation_digests.clear()
+            self._consumed_handoffs.clear()
+            self._handoff_stops.clear()
 
     def size(self) -> int:
         with self._lock:

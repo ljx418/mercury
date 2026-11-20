@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "navia-order2-causal-accounting/v1",
+  "events": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 1,
+    "providerCall": 5
+  },
+  "mediaRuntimeInstances": 1,
+  "prerequisiteRuntimeInstances": 1,
+  "runtimeCountsAreDistinct": true,
+  "preflightPassed": true,
+  "providerAttemptsExactlyReconciled": true,
+  "providerRequestsKnown": 5,
+  "adapterHardRequestBound": 8,
+  "physicalCredentialReads": null,
+  "physicalReadReason": "not_instrumented",
+  "credentialComparisons": [
+    "matched",
+    "matched",
+    "matched",
+    "matched",
+    "matched"
+  ],
+  "normalGrantsIssued": 6,
+  "usedGrantCount": 1,
+  "usedGrantOrder": "2",
+  "grantConsumptionProved": true,
+  "sourceCompletion": 0,
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "audioOutput": 0,
+  "tabCapture": 0,
+  "focusTargetOwned": true,
+  "muted": true,
+  "cleanup": {
+    "batchOk": true,
+    "batchRemoved": true,
+    "ownedLeakCount": 0,
+    "survivorCount": 0,
+    "dependencyRootDeleted": true,
+    "snapshotDeleted": true,
+    "sourceProfileDeleted": true,
+    "sourceScratchDeleted": true,
+    "cleanupFailure": null,
+    "cleanupKnown": true,
+    "operatorPidAbsent": true
+  },
+  "executionClosure": {
+    "stage": "post-source",
+    "ok": true,
+    "fileCount": 613,
+    "driftedCount": 0,
+    "missingCount": 0,
+    "extraCount": 0
+  },
+  "retention": {
+    "owner": "Codex",
+    "diagnosisOnly": true,
+    "deadlineUtc": "2026-11-18T08:09:59.689Z",
+    "deletionReceiptRequired": true,
+    "candidateReuse": false
+  },
+  "privateReceiptSha256": "7ba7946d4033dc96a808be66af20cd5da865dfee348be7da4a445e1e5685040a",
+  "machineReceiptSha256": "2db531450d745f998b6b8030c02578266bb3693977fca68a46f92f49cf0d4284",
+  "failureReceiptSha256": "929a275e91234b24b0582ae0cb52da840a19d072a55e4d82933e46130e12a82a",
+  "ledgerSha256": "ac6e9c5b269fa59d346ac45573883ecdad11e23eac096dc33da071952fa55e8f"
+}

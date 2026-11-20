@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/authority/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-candidate-authority/v2"
+    },
+    "runId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/RunId"
+    },
+    "registrySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/RegistrySha256"
+    },
+    "machineGatePositive": {
+      "const": true
+    },
+    "captureStatus": {
+      "const": "captured"
+    },
+    "protocol": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Protocol"
+    },
+    "closureCounts": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 9007199254740991
+        },
+        "thumbnails": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "chapters": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 72
+        },
+        "displayFrames": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 72
+        }
+      },
+      "required": [
+        "evidence",
+        "thumbnails",
+        "chapters",
+        "displayFrames"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "1"
+                },
+                "bvid": {
+                  "const": "BV11t8w6oEtP"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "2"
+                },
+                "bvid": {
+                  "const": "BV1QcYx6VEAj"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "3"
+                },
+                "bvid": {
+                  "const": "BV1v58B6GEan"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "4"
+                },
+                "bvid": {
+                  "const": "BV1M5tJ6kEvw"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "5"
+                },
+                "bvid": {
+                  "const": "BV1HTbi6LERi"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "taskId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+                },
+                "taskRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "sourceIdentity": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+                },
+                "dependencyGeneration": {
+                  "type": "string",
+                  "pattern": "^depgen_[a-f0-9]{64}$"
+                },
+                "semanticGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "displayGenerationId": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                },
+                "captureReceipt": {
+                  "allOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "captured"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "taskId",
+                "taskRevision",
+                "sourceIdentity",
+                "dependencyGeneration",
+                "semanticGenerationId",
+                "displayGenerationId",
+                "captureReceipt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "6"
+                },
+                "bvid": {
+                  "const": "BV1qM9fB8Eb2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "runId",
+    "registrySha256",
+    "machineGatePositive",
+    "captureStatus",
+    "protocol",
+    "closureCounts",
+    "sources"
+  ],
+  "additionalProperties": false
+}

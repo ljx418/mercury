@@ -41,9 +41,20 @@ export const CURRENT_RUN_FIELDS = Object.freeze([
   "derivativeSha256", "receiptSha256", "evidenceSha256", "chapterDiagnostic",
   // The B-6 review capture receipt: a current-run observation.
   "reviewCapture", "reviewCaptureFailureCodes", "stageADiagnostic", "executionClosure",
+  "semanticGenerationId", "reviewDisplay", "reviewDisplayAccountingKnown",
   // The GC-B6H-R execution-root identities: WHAT the candidate really
   // executed. A current-run observation.
   "executionRoots", "extensionManifestOriginalSha256", "extensionManifestFixtureSha256",
+  // The GC-B6L browser-plane identity: the transport class and the
+  // executable digest. Never a path and never a command line.
+  "browserLaunch",
+  // The GC-B6L-R2 browser-scratch cleanup facts: booleans only. They are
+  // the RETAINED evidence that the owned child was removed.
+  "browserScratchCleanup",
+  // The GC-B6M capture diagnostic: counts and allowlisted enums only.
+  "captureDiagnostic",
+  // The GC-B6Q causal facts: an operation enum, a stable code and counts.
+  "causalOperation",
 ]);
 
 /** The precedence of a disposition. An unknown disposition is the weakest. */
@@ -219,6 +230,43 @@ export function failureCodeStrength(code) {
 }
 
 /**
+ * Apply the typed diagnostic rules to ONE receipt.
+ *
+ * A malformed diagnostic is never published: the previous exact value is
+ * kept when there is one, and the diagnostic is absent otherwise.
+ */
+export function applyTypedDiagnostics(receipt, validators = null, previous = null) {
+  if (!validators || typeof validators !== "object") return receipt;
+  const next = { ...receipt };
+  for (const [field, validate] of Object.entries(validators)) {
+    if (typeof validate !== "function") continue;
+    next[field] = mergeTypedDiagnostic({
+      previous: previous?.[field] ?? null,
+      next: receipt[field] ?? null,
+      validate,
+    });
+  }
+  return next;
+}
+
+/**
+ * Merge ONE typed diagnostic.
+ *
+ * The NEXT value wins when it is exact; otherwise the PREVIOUS exact value
+ * is kept; otherwise the diagnostic is absent. A malformed diagnostic is
+ * never published.
+ */
+export function mergeTypedDiagnostic({ previous = null, next = null, validate = null } = {}) {
+  if (next !== null && next !== undefined && typeof validate === "function" && validate(next).ok) {
+    return next;
+  }
+  if (previous !== null && previous !== undefined && typeof validate === "function" && validate(previous).ok) {
+    return previous;
+  }
+  return null;
+}
+
+/**
  * The TERMINAL PAIR.
  *
  * The explicit precedence:
@@ -266,17 +314,36 @@ export function mergeTerminalPair({ previous, next }) {
  * @param {object|null} previous the receipt that is already on disk
  * @param {object} next the state of the current finalization
  */
-export function mergeMachineReceipt({ previous, next }) {
-  if (!previous || typeof previous !== "object") return next;
+export function mergeMachineReceipt({ previous, next, diagnosticValidators = null }) {
   if (!next || typeof next !== "object") return next;
+  // GC-B6M: the typed diagnostics are validated on EVERY path, so a
+  // malformed diagnostic is never published, not even by the first
+  // finalization.
+  if (!previous || typeof previous !== "object") {
+    return applyTypedDiagnostics(next, diagnosticValidators, null);
+  }
   // Evidence of a DIFFERENT run or a DIFFERENT source is never combined.
-  if (!sameRunAndSource(previous, next)) return next;
+  if (!sameRunAndSource(previous, next)) {
+    return applyTypedDiagnostics(next, diagnosticValidators, null);
+  }
 
   const merged = { ...previous };
   for (const key of CURRENT_RUN_FIELDS) {
     const value = next[key];
     if (value === null || value === undefined) continue;
     merged[key] = value;
+  }
+  // GC-B6M: the TYPED diagnostics are merged only when they are exact. A
+  // malformed diagnostic is never published: the previous exact one is kept.
+  if (diagnosticValidators) {
+    for (const [field, validate] of Object.entries(diagnosticValidators)) {
+      if (typeof validate !== "function") continue;
+      merged[field] = mergeTypedDiagnostic({
+        previous: previous[field],
+        next: next[field],
+        validate,
+      });
+    }
   }
   merged.cleanup = mergeCleanupFacts({ previous: previous.cleanup, next: next.cleanup });
   merged.provider = mergeProviderFacts({ previous: previous.provider, next: next.provider });

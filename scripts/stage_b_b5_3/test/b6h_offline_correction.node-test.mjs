@@ -114,7 +114,7 @@ test("H1: the snapshot is immutable and a symlinked or drifted snapshot file is 
   const snapshotRoot = path.join(scratch("navia-b6h-snapshot-"), "candidate");
   const materialized = materializeExecutionSnapshot({ manifest, repoRoot, snapshotRoot });
   assert.equal(materialized.ok, true, JSON.stringify(materialized.codes));
-  const verdict = verifyExecutionSnapshot({ manifest, snapshotRoot });
+  const verdict = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: repoRoot });
   assert.equal(verdict.ok, true, JSON.stringify(verdict.codes));
 
   // A symlink in the snapshot is a MUTABLE PATH: it is refused.
@@ -122,7 +122,7 @@ test("H1: the snapshot is immutable and a symlinked or drifted snapshot file is 
   const file = path.join(snapshotRoot, target.relative);
   fs.unlinkSync(file);
   fs.symlinkSync(path.join(repoRoot, target.relative), file);
-  const symlinkVerdict = verifyExecutionSnapshot({ manifest, snapshotRoot });
+  const symlinkVerdict = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: repoRoot });
   assert.equal(symlinkVerdict.ok, false);
   assert.ok(symlinkVerdict.codes.includes(EXECUTION_CLOSURE_FAILURE.SYMLINK));
 });

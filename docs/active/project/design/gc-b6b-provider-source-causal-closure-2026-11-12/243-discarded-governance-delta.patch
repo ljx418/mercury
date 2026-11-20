@@ -1,0 +1,332 @@
+--- scripts/verify_v3_execution_control.py.before
++++ scripts/verify_v3_execution_control.py.unaccepted
+@@ -17,6 +17,17 @@
+ TEMPORARY_CODEX_AUTHORITY_SHA256 = "2ddcf29f61db838952fd4d7d9bb487225f0d4b8da264361582227ce130743c80"
+ TEMPORARY_CODEX_SCOPE = "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/55-premux-diagnostic-before.json"
+ TEMPORARY_CODEX_SCOPE_SHA256 = "83669d51f7a07f7bc729999b14373f2f40829a1d37190104e721580e4813170b"
++PREVIEW_CODEX_ROOT = "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/"
++PREVIEW_CODEX_AUTHORITY = PREVIEW_CODEX_ROOT + "238-shortest-route-to-human-preview.md"
++PREVIEW_CODEX_AUTHORITY_SHA256 = "1ccde52ab9d74a19c3cc8db7e5ee8b11bfdca6f368136ce21d1da83b8658cbc2"
++PREVIEW_CODEX_SCOPE = PREVIEW_CODEX_ROOT + "239-codex-preview-takeover-before.json"
++PREVIEW_CODEX_SCOPE_SHA256 = "78f93154e1ddd1c0ed52483199eacdb19f9c25ae241349823b5d10b7e936c8ff"
++PREVIEW_CODEX_STOP = PREVIEW_CODEX_ROOT + "237-original234-new429-stop.json"
++PREVIEW_CODEX_STOP_SHA256 = "9948dab992beb6fff177b776e9e8164b0c25c36260b964569041a55b3c6f73af"
++PREVIEW_GOVERNANCE_FILES = (
++    "scripts/verify_v3_execution_control.py",
++    "scripts/test_verify_v3_execution_control.py",
++)
+ 
+ 
+ def require(condition: bool, message: str) -> None:
+@@ -24,7 +35,99 @@
+         raise ValueError(message)
+ 
+ 
++def validate_preview_takeover(data: dict[str, Any], gate: dict[str, Any], root: Path) -> None:
++    """Admit only the current user-authorized governance phase, never the old grant."""
++
++    takeover = data.get("previewTakeover")
++    require(isinstance(takeover, dict), "preview takeover is missing")
++    require(gate.get("owner") == "Codex"
++            and gate.get("previewTakeoverActivated") is True,
++            "preview takeover owner or activation is invalid")
++    require(gate.get("temporaryCodexTakeoverActivated") is False,
++            "preview takeover cannot activate the historical grant")
++    historical = data.get("temporaryImplementationTakeover")
++    require(not isinstance(historical, dict) or historical.get("active") is False,
++            "preview takeover conflicts with historical writer authority")
++    for field, expected in (
++        ("approvedBy", "user"), ("owner", "Codex"), ("active", True),
++        ("revoked", False), ("originalAssignmentStopped", True),
++        ("originalCLIIdleObserved", True), ("claudeDispatchAllowed", False),
++        ("independentAcceptanceRequired", True), ("implementerSelfAcceptanceAllowed", False),
++        ("newVisibleInvocationActivated", False),
++        ("expiresOn", "H-PREVIEW delivery or explicit USER cancellation/reassignment"),
++    ):
++        value = takeover.get(field)
++        require(value is expected if isinstance(expected, bool) else value == expected,
++                f"preview takeover {field} is invalid")
++    require(data.get("coordinate", {}).get("stage") == "Stage B"
++            and gate.get("id") == "GC-B6B-T107-SELECTION-REPAIR",
++            "preview takeover current gate is invalid")
++    for container, fields in (
++        (takeover, (("authority", PREVIEW_CODEX_AUTHORITY),
++                    ("authoritySha256", PREVIEW_CODEX_AUTHORITY_SHA256),
++                    ("scopeManifest", PREVIEW_CODEX_SCOPE),
++                    ("scopeManifestSha256", PREVIEW_CODEX_SCOPE_SHA256),
++                    ("stopReceipt", PREVIEW_CODEX_STOP),
++                    ("stopReceiptSha256", PREVIEW_CODEX_STOP_SHA256))),
++        (gate, (("entrypoint", PREVIEW_CODEX_AUTHORITY),
++                ("taskSha256", PREVIEW_CODEX_AUTHORITY_SHA256),
++                ("implementationScopeManifest", PREVIEW_CODEX_SCOPE),
++                ("implementationScopeManifestSha256", PREVIEW_CODEX_SCOPE_SHA256),
++                ("implementationWriter", "Codex"))),
++    ):
++        for field, expected in fields:
++            require(container.get(field) == expected, f"preview takeover binding {field} is invalid")
++    # Literal pins are owned here; a caller cannot bless replacement bytes by
++    # recomputing a digest. Reject symlinked path components as well as leaves.
++    for relative, expected in (
++        (PREVIEW_CODEX_AUTHORITY, PREVIEW_CODEX_AUTHORITY_SHA256),
++        (PREVIEW_CODEX_SCOPE, PREVIEW_CODEX_SCOPE_SHA256),
++        (PREVIEW_CODEX_STOP, PREVIEW_CODEX_STOP_SHA256),
++    ):
++        target = root / relative
++        require(target.is_file() and all(not (root / Path(*Path(relative).parts[:i])).is_symlink()
++                                        for i in range(1, len(Path(relative).parts) + 1)),
++                "preview takeover binding file is missing or symlinked")
++        require(hashlib.sha256(target.read_bytes()).hexdigest() == expected,
++                "preview takeover binding bytes drifted")
++    stop = json.loads((root / PREVIEW_CODEX_STOP).read_text(encoding="utf-8"))
++    writer = data.get("writerAvailability", {})
++    require(stop.get("assignmentStop", {}).get("state") == "stopped"
++            and stop.get("idleObservation", {}).get("tuiIdle") is True
++            and writer.get("currentDispatch") == stop.get("dispatchId")
++            and writer.get("terminal") == stop.get("terminal")
++            and writer.get("currentTask") == stop.get("taskId")
++            and writer.get("actualTuiIdle") is True
++            and writer.get("newDispatchAllowed") is False
++            and writer.get("codexTakeoverAuthorized") is True,
++            "preview takeover stopped idle writer binding is invalid")
++    require(takeover.get("phase") == "governance_static",
++            "preview takeover phase not admitted: target needs independent governance acceptance")
++    scope = json.loads((root / PREVIEW_CODEX_SCOPE).read_text(encoding="utf-8"))
++    require(scope.get("gateId") == gate.get("id")
++            and [row["file"] for row in scope["governanceFiles"]] == list(PREVIEW_GOVERNANCE_FILES)
++            and gate.get("allowedFiles") == list(PREVIEW_GOVERNANCE_FILES),
++            "preview takeover allowed files disagree with the exact phase")
++    for field in (
++        "productSourceChangesAllowed", "testFixtureChangesAllowed", "localSyntheticTestsAllowed",
++        "verificationCommandsEnabled", "qualifiedVerificationAllowed", "testDispatchAllowed",
++        "targetImportsAllowed", "dataPreparationAllowed", "visibleActionAllowed",
++        "semanticReviewAllowed", "privateToolImplementationAllowed", "syntheticExecutionActivated",
++        "candidateRunAllowed", "fullGatesAllowed",
++    ):
++        require(gate.get(field) is False, f"preview static phase must forbid {field}")
++    require(gate.get("staticOnly") is True, "preview static phase is missing")
++    require(gate.get("governanceUnitTestsAllowed") is True,
++            "preview governance unit-test scope is missing")
++
++
+ def validate_implementation_owner(data: dict[str, Any], gate: dict[str, Any], root: Path) -> None:
++    preview = data.get("previewTakeover")
++    if gate.get("previewTakeoverActivated") is True or (
++        isinstance(preview, dict) and "active" in preview and preview["active"] is not False
++    ):
++        validate_preview_takeover(data, gate, root)
++        return
+     takeover = data.get("temporaryImplementationTakeover")
+     if gate.get("owner") != "Codex":
+         require(gate.get("owner") == "ClaudeCode", "product implementation owner must be ClaudeCode or a bound temporary Codex takeover")
+@@ -126,7 +229,8 @@
+         require(gate.get("kind") == "offline_product_implementation", "product implementation gate has the wrong kind")
+         validate_implementation_owner(data, gate, root)
+         require(gate.get("implementationAllowed") is True, "product implementation permission is missing")
+-        require(gate.get("localSyntheticTestsAllowed") is True, "local synthetic test scope is missing")
++        if gate.get("previewTakeoverActivated") is not True:
++            require(gate.get("localSyntheticTestsAllowed") is True, "local synthetic test scope is missing")
+         for field in ("visibleActionAllowed", "semanticReviewAllowed"):
+             require(gate.get(field) is False, f"product implementation gate must forbid {field}")
+         require(isinstance(authorization, dict) and authorization.get("consumed") is True,
+--- scripts/test_verify_v3_execution_control.py.before
++++ scripts/test_verify_v3_execution_control.py.unaccepted
+@@ -5,10 +5,17 @@
+ import copy
+ import hashlib
+ import json
++import tempfile
+ import unittest
++from pathlib import Path
+ from unittest.mock import patch
+ 
+-from verify_v3_execution_control import CONTROL, ROOT, validate
++from verify_v3_execution_control import (
++    CONTROL, ROOT, PREVIEW_CODEX_AUTHORITY, PREVIEW_CODEX_AUTHORITY_SHA256,
++    PREVIEW_CODEX_SCOPE, PREVIEW_CODEX_SCOPE_SHA256,
++    PREVIEW_CODEX_STOP, PREVIEW_CODEX_STOP_SHA256, PREVIEW_GOVERNANCE_FILES,
++    validate, validate_implementation_owner,
++)
+ from verify_v3_stage_packet import DEFAULT_PACKET, validate_control as validate_packet_control
+ 
+ 
+@@ -189,7 +196,179 @@
+         })
+         if isinstance(candidate.get("temporaryImplementationTakeover"), dict):
+             candidate["temporaryImplementationTakeover"]["active"] = False
+-        return candidate
++        if isinstance(candidate.get("previewTakeover"), dict):
++            candidate["previewTakeover"]["active"] = False
++        candidate["nextClaudeCodeGate"]["previewTakeoverActivated"] = False
++        return candidate
++
++    def preview_codex_gate(self) -> dict:
++        candidate = self.implementation_gate()
++        gate = candidate["nextClaudeCodeGate"]
++        gate.update({
++            "id": "GC-B6B-T107-SELECTION-REPAIR", "owner": "Codex",
++            "previewTakeoverActivated": True, "implementationWriter": "Codex",
++            "entrypoint": PREVIEW_CODEX_AUTHORITY,
++            "taskSha256": PREVIEW_CODEX_AUTHORITY_SHA256,
++            "implementationScopeManifest": PREVIEW_CODEX_SCOPE,
++            "implementationScopeManifestSha256": PREVIEW_CODEX_SCOPE_SHA256,
++            "allowedFiles": list(PREVIEW_GOVERNANCE_FILES),
++            "staticOnly": True, "governanceUnitTestsAllowed": True,
++        })
++        for field in (
++            "productSourceChangesAllowed", "testFixtureChangesAllowed", "localSyntheticTestsAllowed",
++            "verificationCommandsEnabled", "qualifiedVerificationAllowed", "testDispatchAllowed",
++            "targetImportsAllowed", "dataPreparationAllowed", "visibleActionAllowed",
++            "semanticReviewAllowed", "privateToolImplementationAllowed", "syntheticExecutionActivated",
++            "candidateRunAllowed", "fullGatesAllowed",
++        ):
++            gate[field] = False
++        candidate["previewTakeover"] = {
++            "approvedBy": "user", "owner": "Codex", "active": True, "revoked": False,
++            "originalAssignmentStopped": True, "originalCLIIdleObserved": True,
++            "claudeDispatchAllowed": False, "independentAcceptanceRequired": True,
++            "implementerSelfAcceptanceAllowed": False, "newVisibleInvocationActivated": False,
++            "expiresOn": "H-PREVIEW delivery or explicit USER cancellation/reassignment",
++            "authority": PREVIEW_CODEX_AUTHORITY, "authoritySha256": PREVIEW_CODEX_AUTHORITY_SHA256,
++            "scopeManifest": PREVIEW_CODEX_SCOPE, "scopeManifestSha256": PREVIEW_CODEX_SCOPE_SHA256,
++            "stopReceipt": PREVIEW_CODEX_STOP, "stopReceiptSha256": PREVIEW_CODEX_STOP_SHA256,
++            "phase": "governance_static",
++        }
++        stop = json.loads((ROOT / PREVIEW_CODEX_STOP).read_text(encoding="utf-8"))
++        candidate["writerAvailability"].update({
++            "currentDispatch": stop["dispatchId"], "currentTask": stop["taskId"],
++            "terminal": stop["terminal"], "actualTuiIdle": True,
++            "newDispatchAllowed": False, "codexTakeoverAuthorized": True,
++        })
++        return candidate
++
++    def test_preview_governance_owner_accepts_exact_new_authority_without_target_tests(self) -> None:
++        candidate = self.preview_codex_gate()
++        validate(candidate)
++        self.assertFalse(candidate["nextClaudeCodeGate"]["localSyntheticTestsAllowed"])
++        self.assertFalse(candidate["temporaryImplementationTakeover"]["active"])
++
++    def test_preview_requires_explicit_flags_and_current_stopped_idle_writer(self) -> None:
++        for field, invalid in (
++            ("approvedBy", "agent"), ("owner", "ClaudeCode"), ("active", False),
++            ("revoked", True), ("originalAssignmentStopped", False),
++            ("originalCLIIdleObserved", False), ("claudeDispatchAllowed", True),
++            ("independentAcceptanceRequired", False), ("implementerSelfAcceptanceAllowed", True),
++            ("newVisibleInvocationActivated", True), ("expiresOn", "never"),
++        ):
++            for missing in (False, True):
++                candidate = self.preview_codex_gate()
++                if missing:
++                    candidate["previewTakeover"].pop(field)
++                else:
++                    candidate["previewTakeover"][field] = invalid
++                with self.subTest(field=field, missing=missing), self.assertRaises(ValueError):
++                    validate(candidate)
++        for field, invalid in (
++            ("currentDispatch", "other"), ("currentTask", "other"), ("terminal", "other"),
++            ("actualTuiIdle", False), ("newDispatchAllowed", True),
++            ("codexTakeoverAuthorized", False),
++        ):
++            candidate = self.preview_codex_gate()
++            candidate["writerAvailability"][field] = invalid
++            with self.subTest(writer_field=field), self.assertRaisesRegex(ValueError, "stopped idle"):
++                validate(candidate)
++
++    def test_preview_rejects_caller_resigned_and_historical_bindings(self) -> None:
++        for container, fields in (
++            ("previewTakeover", ("authority", "authoritySha256", "scopeManifest",
++                                 "scopeManifestSha256", "stopReceipt", "stopReceiptSha256")),
++            ("nextClaudeCodeGate", ("entrypoint", "taskSha256", "implementationScopeManifest",
++                                    "implementationScopeManifestSha256", "implementationWriter")),
++        ):
++            for field in fields:
++                for missing in (False, True):
++                    candidate = self.preview_codex_gate()
++                    if missing:
++                        candidate[container].pop(field)
++                    else:
++                        candidate[container][field] = "0" * 64
++                    with self.subTest(container=container, field=field, missing=missing), self.assertRaises(ValueError):
++                        validate(candidate)
++        candidate = self.preview_codex_gate()
++        candidate["previewTakeover"].update({
++            "authority": "AGENTS.md",
++            "authoritySha256": hashlib.sha256((ROOT / "AGENTS.md").read_bytes()).hexdigest(),
++        })
++        with self.assertRaisesRegex(ValueError, "binding authority"):
++            validate(candidate)
++
++    def test_preview_rejects_missing_drifted_and_symlinked_binding_files(self) -> None:
++        for relative in (PREVIEW_CODEX_AUTHORITY, PREVIEW_CODEX_SCOPE, PREVIEW_CODEX_STOP):
++            for mutation in ("missing", "drift", "symlink", "parent_symlink"):
++                with self.subTest(file=relative, mutation=mutation), tempfile.TemporaryDirectory() as directory:
++                    root = Path(directory)
++                    for binding in (PREVIEW_CODEX_AUTHORITY, PREVIEW_CODEX_SCOPE, PREVIEW_CODEX_STOP):
++                        target = root / binding
++                        target.parent.mkdir(parents=True, exist_ok=True)
++                        target.write_bytes((ROOT / binding).read_bytes())
++                    target = root / relative
++                    if mutation == "parent_symlink":
++                        parent = target.parent
++                        renamed = parent.with_name("owned-binding-copy")
++                        parent.rename(renamed)
++                        parent.symlink_to(renamed, target_is_directory=True)
++                    else:
++                        target.unlink()
++                        if mutation == "drift":
++                            target.write_bytes(b"not the frozen authority")
++                        elif mutation == "symlink":
++                            target.symlink_to(ROOT / relative)
++                    candidate = self.preview_codex_gate()
++                    with self.assertRaises(ValueError):
++                        validate_implementation_owner(candidate, candidate["nextClaudeCodeGate"], root)
++
++    def test_preview_rejects_wrong_phase_and_nonexact_file_lists(self) -> None:
++        scope = json.loads((ROOT / PREVIEW_CODEX_SCOPE).read_text(encoding="utf-8"))
++        target_files = [row["file"] for row in scope["writeCandidates"]]
++        for files in (
++            [], list(PREVIEW_GOVERNANCE_FILES[:1]),
++            list(PREVIEW_GOVERNANCE_FILES) + [PREVIEW_GOVERNANCE_FILES[0]],
++            list(reversed(PREVIEW_GOVERNANCE_FILES)), target_files,
++            list(PREVIEW_GOVERNANCE_FILES) + target_files,
++        ):
++            candidate = self.preview_codex_gate()
++            candidate["nextClaudeCodeGate"]["allowedFiles"] = files
++            with self.subTest(files=files), self.assertRaisesRegex(ValueError, "allowed files"):
++                validate(candidate)
++        for phase in (None, "target_static", "qualification", "live"):
++            candidate = self.preview_codex_gate()
++            candidate["previewTakeover"].update({"phase": phase, "governanceAccepted": True})
++            with self.subTest(phase=phase), self.assertRaisesRegex(ValueError, "phase not admitted"):
++                validate(candidate)
++
++    def test_preview_static_scope_cannot_enable_execution_or_relabel_the_owner(self) -> None:
++        for field in (
++            "productSourceChangesAllowed", "testFixtureChangesAllowed", "localSyntheticTestsAllowed",
++            "verificationCommandsEnabled", "qualifiedVerificationAllowed", "testDispatchAllowed",
++            "targetImportsAllowed", "dataPreparationAllowed", "visibleActionAllowed",
++            "semanticReviewAllowed", "privateToolImplementationAllowed", "syntheticExecutionActivated",
++            "candidateRunAllowed", "fullGatesAllowed",
++        ):
++            for invalid in (None, True, 0):
++                candidate = self.preview_codex_gate()
++                candidate["nextClaudeCodeGate"][field] = invalid
++                with self.subTest(field=field, invalid=invalid), self.assertRaises(ValueError):
++                    validate(candidate)
++        for field, invalid in (
++            ("owner", "ClaudeCode"), ("owner", "other"),
++            ("previewTakeoverActivated", False), ("temporaryCodexTakeoverActivated", True),
++            ("implementationWriter", "original_restored_ClaudeCode"),
++            ("staticOnly", False), ("governanceUnitTestsAllowed", False),
++            ("id", "GC-B6B-PREMUX-PRIVATE-FAILURE-DIAGNOSTIC"),
++        ):
++            candidate = self.preview_codex_gate()
++            candidate["nextClaudeCodeGate"][field] = invalid
++            with self.subTest(field=field, invalid=invalid), self.assertRaises(ValueError):
++                validate(candidate)
++        candidate = self.preview_codex_gate()
++        candidate["temporaryImplementationTakeover"]["active"] = True
++        with self.assertRaisesRegex(ValueError, "historical writer"):
++            validate(candidate)
+ 
+     def temporary_codex_gate(self) -> dict:
+         candidate = self.implementation_gate()

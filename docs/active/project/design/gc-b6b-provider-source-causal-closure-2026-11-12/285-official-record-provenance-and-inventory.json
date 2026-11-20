@@ -1,0 +1,3550 @@
+{
+  "schemaVersion": "navia-method-provenance/v1",
+  "atUtc": "2026-11-15T09:17:55.318Z",
+  "provenance": {
+    "record": "/home/administrator/.claude/projects/-mnt-c-workSpace-navia/80656c7b-bc24-489d-b14c-dc7ccf3c6556.jsonl",
+    "recordBytes": 45062039,
+    "recordMtimeUtc": "2026-11-15T04:57:06.350Z",
+    "window": {
+      "start": "2026-11-15T02:10:00.000Z",
+      "end": "2026-11-15T02:45:00.000Z"
+    },
+    "recordsRead": 19204,
+    "recordsSelected": 1560,
+    "invalidRecords": [
+      {
+        "line": 14191,
+        "bytes": 740,
+        "sha256": "ad9484f24235fdac13bba66e24d5ecc16b72c6de9bd27a3922f60833fe07679d",
+        "nulOnly": true
+      }
+    ],
+    "actions": [
+      {
+        "recordUuid": "de334500-002c-4870-9ee2-442730a0ef08",
+        "timestamp": "2026-11-15T02:18:05.040Z",
+        "toolId": "call_ac9705a672c82f32dbd668cb",
+        "name": "Write",
+        "target": "/tmp/obs_new.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "6dbcb471d7fe127d9758987522d982c741e0a1227b891f92fd24851e17cae1c5",
+        "contentBytes": 11842,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "5a2bc19a-786a-4c0e-971d-51863d4a1764",
+        "timestamp": "2026-11-15T02:18:12.573Z",
+        "toolId": "call_9cd9ac681a9c0c70386f382a",
+        "name": "Write",
+        "target": "/tmp/obs_new2.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "2574cb1335dc6c4a9c70c817a68a5581fd3761058e6b0b983fb1b4c33e418523",
+        "contentBytes": 7117,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "881f0df2-842a-42b5-8539-92afdd3aa501",
+        "timestamp": "2026-11-15T02:18:37.898Z",
+        "toolId": "call_6f3ef9dbc805eb0f85f094ee",
+        "name": "Write",
+        "target": "/tmp/obs_new3.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "52b9dd15fe671cefbdacde2603bea8da6510e0105254a4ba46debab6019c5880",
+        "contentBytes": 9608,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "e4d30b4d-8b93-488e-980d-4677ebee33cf",
+        "timestamp": "2026-11-15T02:18:45.442Z",
+        "toolId": "call_59e7a6178e34772f2153058a",
+        "name": "Write",
+        "target": "/tmp/obs_new4.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "57251deea5b5d0a2d1749f0161c230215d2f375af89f2a818ba7654144c40d0f",
+        "contentBytes": 8858,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "90d027e1-be04-4d67-a190-920c1580a90b",
+        "timestamp": "2026-11-15T02:18:51.469Z",
+        "toolId": "call_e2e06b09397829e885ff7288",
+        "name": "Write",
+        "target": "/tmp/make_patch.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "83ab8850f5850f02fcf75d110ba5a3b9a4384df59e9c2fedbe795e51c3a69615",
+        "contentBytes": 1521,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "6c75e99b-8038-408c-84bb-aa09acfc23b4",
+        "timestamp": "2026-11-15T02:18:58.582Z",
+        "toolId": "call_b0c9ef5f6f92980b702355f4",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/make_patch.py"
+        ],
+        "commandSha256": "e3d7a76fa10a642329a7cb83c20356a4a797d8ee4f45dfe8e3771244870fd842",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8b4cce9b-e738-4e0e-9d6c-27f7d015c04b",
+        "timestamp": "2026-11-15T02:19:00.193Z",
+        "toolId": "call_77f815e3da35d8ddf1fca6ec",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/obs_block.patch"
+        ],
+        "commandSha256": "5a2286c1f63d900a6dd33e958b909c3b4a198b499c8b3bcd3c676e6b80546611",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c96fc0b3-7f87-4101-95b6-e877d65c5a5e",
+        "timestamp": "2026-11-15T02:19:08.421Z",
+        "toolId": "call_df079b70cd5a15a0eb268e2a",
+        "name": "Write",
+        "target": "/tmp/route.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "4185cb34d8bdde25633a265323a68e0c2c6e461c7e4f4a1fa6ba03a83b529f0e",
+        "contentBytes": 3676,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "afeb982c-ef6d-4ff7-b4d8-2d99ce4f7103",
+        "timestamp": "2026-11-15T02:19:10.122Z",
+        "toolId": "call_ed955c206b053748b315027e",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/route.patch"
+        ],
+        "commandSha256": "d8837bcc0680661e49489f64ab250cb5083911995c614b96002cc897fb6b0c5c",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "b16f429a-1293-48c8-8d2f-efe7e7b65307",
+        "timestamp": "2026-11-15T02:19:20.031Z",
+        "toolId": "call_05100b22519611abfb4685cd",
+        "name": "Write",
+        "target": "/tmp/check_resolver.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "593ea5600335e5a1eb7f03d68c76d5e89bc01ce6fb7db831a0a5a9f6265bb8df",
+        "contentBytes": 2286,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "00c41dda-c312-4e0b-af46-2d594c8630ea",
+        "timestamp": "2026-11-15T02:19:23.493Z",
+        "toolId": "call_ad458e4c8b3be3112e2d2f48",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_resolver.py"
+        ],
+        "commandSha256": "afd38fd7b429278b314c26f87d2410b1a55e768dce8de866d13230e83a92e0f7",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8879305b-8a8a-48d2-a99b-ebc47ef40d71",
+        "timestamp": "2026-11-15T02:19:27.849Z",
+        "toolId": "call_548902ddd75c9ca723996f1d",
+        "name": "Write",
+        "target": "/tmp/imports.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "1c7cccbc264db3e90e8684cf3e42966aa3b5b7132b240d2e21d1762207c9bbb9",
+        "contentBytes": 2056,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "830cd448-cb03-4873-ae9b-4c0669f4d5dc",
+        "timestamp": "2026-11-15T02:19:29.480Z",
+        "toolId": "call_23b528315aa5df96c70e5606",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/imports.patch"
+        ],
+        "commandSha256": "fef15d247f8b5d4b833f74776e3fa130c90919e3d978b11ba545c11e88166dec",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "e284abdd-a612-4a42-81b9-8af8a316b89e",
+        "timestamp": "2026-11-15T02:19:42.566Z",
+        "toolId": "call_bdc9de7b6c724742e9fe8101",
+        "name": "Write",
+        "target": "/tmp/boundary.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "7a6efddeb16e7e1bca4ef675ef74a3d21bcdb15906b5f13a32c0173324818c8b",
+        "contentBytes": 645,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "fcd0bbe2-1c7e-468b-abb8-85d4c5db7e04",
+        "timestamp": "2026-11-15T02:19:44.372Z",
+        "toolId": "call_8ae9346768b910ef96e96fe0",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/boundary.patch"
+        ],
+        "commandSha256": "e34e1193c051e32cc0c4f03833e2bf4fe8c6181d548c1ef56c606ea36adb612b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8592bcbd-5b33-40fa-8554-c738951b4a3f",
+        "timestamp": "2026-11-15T02:19:55.233Z",
+        "toolId": "call_82eb44adbc650366484a579c",
+        "name": "Write",
+        "target": "/tmp/check_engine.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "e88d46286d9ac04b45a123dffba295d0f29875734b18bd648770dc77235c47e6",
+        "contentBytes": 4270,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "81f09e5d-a28f-4af2-9be5-80508bcfb4f8",
+        "timestamp": "2026-11-15T02:19:59.600Z",
+        "toolId": "call_e3b7f144e3780d864db42226",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_engine.py"
+        ],
+        "commandSha256": "4714f0f5f80c6b9c37d0e3e51026794a9ba2c64ba2c7cb5ca692d0d58d02b932",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "dbb4b93c-e3e2-461d-8617-2719c1df2ce4",
+        "timestamp": "2026-11-15T02:20:09.335Z",
+        "toolId": "call_7f241d21afb51c32cb19aa6b",
+        "name": "Write",
+        "target": "/tmp/check_engine.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "9b0c556f8e2a295853086784533163d3bafb37efbc9ec3d8de69446adcd6f342",
+        "contentBytes": 5649,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "b7bda3a5-bed3-4a80-8255-de39cc92bdcf",
+        "timestamp": "2026-11-15T02:20:15.003Z",
+        "toolId": "call_287c04be85baa76e9f08ca0c",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_engine.py"
+        ],
+        "commandSha256": "d067cfddfc864bdb0b8b47a4e58654f268b8ae900cd72b265ae438123a848a42",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "436a598f-3408-4d4c-81b9-707e0278c36f",
+        "timestamp": "2026-11-15T02:20:19.018Z",
+        "toolId": "call_8725ff48b693ffe0993f8db1",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_engine.py"
+        ],
+        "commandSha256": "f3f8e3ffd592586fbb150ee95cd52fe73a3a704b62174abb3bf7b48c2996779d",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ab93937c-1f36-4d02-9338-ae89e0034a48",
+        "timestamp": "2026-11-15T02:20:21.333Z",
+        "toolId": "call_a846fbef988a5af19bc4c081",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_engine.py"
+        ],
+        "commandSha256": "6cf02c07568b2c6d3feb43467311c813aed6964ae22577128eea0d11a4092aaa",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "81dc9a10-5f3b-443e-b1cf-0ecf27c99347",
+        "timestamp": "2026-11-15T02:20:30.721Z",
+        "toolId": "call_4de738bf92c7764048d316d3",
+        "name": "Write",
+        "target": "/tmp/check_engine2.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "fb98ccd101c5806423b0bf15b55f8bb13533dc997b2a06d280553521b318b423",
+        "contentBytes": 5669,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "d76a9703-f6fc-4ceb-9a08-1f3849a198fa",
+        "timestamp": "2026-11-15T02:20:45.512Z",
+        "toolId": "call_970fe8dc703e697dc4f1860d",
+        "name": "Write",
+        "target": "/tmp/restore.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "b9531a0dbd0d12a4ca24d148d3e8e6b70e68e22ee032afd1494bf9c650c6e426",
+        "contentBytes": 1747,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "751659ee-8a96-4976-bc1f-127dd3c96a46",
+        "timestamp": "2026-11-15T02:20:48.216Z",
+        "toolId": "call_f637d4aef692966d8e87c167",
+        "name": "Write",
+        "target": "/tmp/route2.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "1e9ee2c12b8502cbec3ca6de99ddc12b0215a357d5ce64017846cea6d4490267",
+        "contentBytes": 2020,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "2bc0e0b3-a00a-4c2b-906a-949dd50dff3a",
+        "timestamp": "2026-11-15T02:20:50.328Z",
+        "toolId": "call_f1bed513ff0e44e37cd12ff5",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/restore.patch",
+          "/tmp/route2.patch",
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "84207ba7eb12e662fc060c0be74412cbc6fa44896ed63e12a159dc4ac1f55fce",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "a6c20af4-6f00-48b2-9bb3-6fc2e20aaa49",
+        "timestamp": "2026-11-15T02:21:52.284Z",
+        "toolId": "call_fac5b8ff5fe9dfe5e9990051",
+        "name": "Write",
+        "target": "/tmp/handler.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "114b9a73088eb4c87de7ad3b85732beb35ee85a87f6fa1fd1604c39a2a8b369c",
+        "contentBytes": 798,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "221b8bfb-c0fd-4e09-8ec2-39951ecd5f9f",
+        "timestamp": "2026-11-15T02:21:54.499Z",
+        "toolId": "call_e1ec673993424fb1cb15aaef",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/handler.patch"
+        ],
+        "commandSha256": "c9d96889aa248ed6e9614778ffa01f77a69071ce34b86be92272003129c08300",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "4e457873-d2ec-4a7d-8ead-2d9f2c5b83f1",
+        "timestamp": "2026-11-15T02:22:54.691Z",
+        "toolId": "call_769ee31b0b5cf42d6f011c05",
+        "name": "Write",
+        "target": "/tmp/test_block.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "78407099037354315323275f9c7459df045ce28b31c78780dfbad64b3665127e",
+        "contentBytes": 14992,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "736a20cb-a533-4259-ba3f-e5269c3e207e",
+        "timestamp": "2026-11-15T02:23:32.564Z",
+        "toolId": "call_19ec43aed71c82aa9eb3232a",
+        "name": "Write",
+        "target": "/tmp/test_block2.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "fc462d1b77875e15a18253242747bbd06afeca6980d425d846bad9159b0c7e52",
+        "contentBytes": 26749,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c40cea8d-6835-47b2-858a-e3afda9cab4c",
+        "timestamp": "2026-11-15T02:23:53.313Z",
+        "toolId": "call_a1b1da082e0183ab03f58c88",
+        "name": "Write",
+        "target": "/tmp/test_block3.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "c5d4c794ae7109bcdc0e0aad95af4e0e163126998e81dab1f5347eba991c3624",
+        "contentBytes": 7323,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "017dd2ab-5157-403d-9ab7-a53f4c5bdfab",
+        "timestamp": "2026-11-15T02:23:59.495Z",
+        "toolId": "call_7f2d64af3b2fae69c9c7f29e",
+        "name": "Write",
+        "target": "/tmp/make_test_patch.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "13bb096b3342b9c0bd2528722d91ec43ce5ed9a778cd7d905f7dde083fbef480",
+        "contentBytes": 1739,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8b4e889a-1e06-4f94-8764-116e126aad99",
+        "timestamp": "2026-11-15T02:24:03.873Z",
+        "toolId": "call_c7974af0f482381947eb3545",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/test_block.patch"
+        ],
+        "commandSha256": "e5efe3408b89a01712797ee7d69d170fac52de2a7e94c95a075a8afa18d6ede8",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "23e23046-5aa2-4285-8c69-a55fccc6ad7a",
+        "timestamp": "2026-11-15T02:24:08.302Z",
+        "toolId": "call_524c0e26654601d5bb903e36",
+        "name": "Write",
+        "target": "/tmp/import_threading.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "52451e0d7c7c137f2c7f20b7789fb4dd0e3cb974330266f3a039a2c1436a4040",
+        "contentBytes": 208,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "bf4435c2-736c-490e-83fd-7b91736a5a2a",
+        "timestamp": "2026-11-15T02:24:10.454Z",
+        "toolId": "call_fe223139a3ecb36c06f57955",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/import_threading.patch"
+        ],
+        "commandSha256": "c5d13d25c9a2d7681a7215538898b894723396ab0e4eae7a6ac52ab60bb7b3ac",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "e0a327cd-2833-42da-851a-c1d1bd64e330",
+        "timestamp": "2026-11-15T02:24:13.466Z",
+        "toolId": "call_bc07373ffb0b66e5fd01eea5",
+        "name": "Write",
+        "target": "/tmp/check_synthetic.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "0af40648f85cbd76f566faa8428acac33252b54208f8b25af65f2798ef14bffc",
+        "contentBytes": 1856,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "1ac00bcc-7735-4f92-a410-b567c8b8512b",
+        "timestamp": "2026-11-15T02:24:22.937Z",
+        "toolId": "call_30ce01192f1236d68b7dcc5a",
+        "name": "Write",
+        "target": "/tmp/check_scenarios.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "57b7a1fd453b0e3634cd4d476096c0fe8655c514d3a67a6300d1dc267791ee7f",
+        "contentBytes": 4905,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "0c81cde6-f3b9-446e-8cca-a5c774ac6d3e",
+        "timestamp": "2026-11-15T02:24:30.927Z",
+        "toolId": "call_1a79c46f858490556bb49ccf",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_scenarios.py"
+        ],
+        "commandSha256": "cbb4370684e7825853b90ebcc75f0f3d11951d8e877d424ccd6fd37383f157eb",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "dfdc824b-6ce8-4787-a2cd-9f4d7239562d",
+        "timestamp": "2026-11-15T02:24:33.901Z",
+        "toolId": "call_9eadbb931e918c661e84b16c",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_scenarios.py"
+        ],
+        "commandSha256": "5c10b493ac862ac80a7ae1b9acb895373bbdd10f0922b24aae784093008b9304",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "9af123d4-1aa7-471c-9182-db7888570632",
+        "timestamp": "2026-11-15T02:24:40.199Z",
+        "toolId": "call_017001ed9304ebd6dc840969",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_scenarios.py"
+        ],
+        "commandSha256": "241098b38316e0ca57105dd66a08524eb17d84113590ef82ad714f0a76500a4d",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c5684134-400c-4361-8de7-ad3d712d62d3",
+        "timestamp": "2026-11-15T02:25:01.357Z",
+        "toolId": "call_d7a17a9a09e84919b9ea4e30",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/trace_lines.py",
+          "/tmp/navia-synth.bin"
+        ],
+        "commandSha256": "4fc1b33320a1801a44243da59f06cd4577654b946befb657c75de251cfd52c07",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "2051a852-0f45-4e00-a1ed-55097760f8fe",
+        "timestamp": "2026-11-15T02:25:15.789Z",
+        "toolId": "call_753fcfbb226c776837eb1758",
+        "name": "Write",
+        "target": "/tmp/parse_shape.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "6abe0b6b09cd13e77aee64f5a67c19b0064f341a7c1eb27dbdfc26b797feda43",
+        "contentBytes": 1417,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "5a5b9955-331c-4539-9d4c-4e5f9cd388f1",
+        "timestamp": "2026-11-15T02:25:18.042Z",
+        "toolId": "call_f7611eff80844ef0e4022abf",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/parse_shape.patch"
+        ],
+        "commandSha256": "30db9cfe363490c24f191922470a09944c3106dc66c51cc27d7ac3b463be7199",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "edd6cfd7-38a1-4d90-a51b-c8d19777352f",
+        "timestamp": "2026-11-15T02:25:21.611Z",
+        "toolId": "call_a5e4711fb42d0ba5933419ce",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_scenarios.py"
+        ],
+        "commandSha256": "5deff3083bccf6203f47935ab4a43e6f4beef7551454464f27a9ef88c895b602",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "b7329579-b0a0-4f70-9092-a521b7831473",
+        "timestamp": "2026-11-15T02:25:27.536Z",
+        "toolId": "call_efd79400e50b89ae9de21d36",
+        "name": "Write",
+        "target": "/tmp/sentinel_test.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "bd07ff99fffea1488f3aaa60c0c062977b4a47e78dfaeeb27b2aa794e7f304f0",
+        "contentBytes": 869,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "0e17b0e1-9253-428a-a04e-f8f8b711af43",
+        "timestamp": "2026-11-15T02:25:30.007Z",
+        "toolId": "call_cdd1fed69a5f4eb2d1752e91",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/sentinel_test.patch",
+          "/tmp/check_scenarios.py"
+        ],
+        "commandSha256": "1510d3bbc488be02019e19d9fbb377e918545f2174cad94a6566e8e34f40d9ff",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ed6c0bbd-bb01-4fd4-aafd-53caa6710aab",
+        "timestamp": "2026-11-15T02:25:37.724Z",
+        "toolId": "call_d1147d07dee17103475e8529",
+        "name": "Write",
+        "target": "/tmp/unrelated.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "4f5e136fea271698d22b44904b21761552c9bff84142e517645aca1fec9e026c",
+        "contentBytes": 642,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "28b53013-1d55-469b-9d04-3a3c14e56254",
+        "timestamp": "2026-11-15T02:25:40.082Z",
+        "toolId": "call_13d867fc2c4a91143ac72dcb",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/unrelated.patch"
+        ],
+        "commandSha256": "37ea1174df565c99682d1a0b97478cd71ac8d86dd707d338b13b4e17e5349c93",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "10b1dcba-38f6-465a-ab97-93acf0ab020c",
+        "timestamp": "2026-11-15T02:25:52.647Z",
+        "toolId": "call_b6863d9d1b80906c221464f3",
+        "name": "Write",
+        "target": "/tmp/resolver_test.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "482ee0eb9d2fc8753644ef29852e540463d2d8ee9209622a27a16b761d92c987",
+        "contentBytes": 1784,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8e1ff0ed-235f-47e9-bc3e-f46600420af4",
+        "timestamp": "2026-11-15T02:25:56.065Z",
+        "toolId": "call_a785e2cb974930a9afa86f93",
+        "name": "Write",
+        "target": "/tmp/ambiguity.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "bf5b15fad308e4bbbc8db251d1893d38050846d5853d21ff99cc8a2335c4aa6b",
+        "contentBytes": 759,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "a3f51a5c-0d60-40f8-a7cb-e5a8d9f0e9c4",
+        "timestamp": "2026-11-15T02:25:59.185Z",
+        "toolId": "call_2d9e206f34ed956e67aa174a",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/resolver_test.patch",
+          "/tmp/ambiguity.patch",
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "b5821bf42e4b241c1eca7b5e4126cf796046a29edf522fff0a5aa91f9573c7a0",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8f5fe328-2741-4f2d-a88f-dfabcdbd9ed0",
+        "timestamp": "2026-11-15T02:26:03.910Z",
+        "toolId": "call_c86908a9e3596a6be664fdc2",
+        "name": "Write",
+        "target": "/tmp/ambiguity2.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "b516d14dc40de9b8642c277cbc2e6547d59fbc9729496eb75f4f7f12f123932d",
+        "contentBytes": 761,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ff514c3a-26c7-439f-aca5-599b85af0a49",
+        "timestamp": "2026-11-15T02:26:06.746Z",
+        "toolId": "call_c4f7038783c69b29ba203e14",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/ambiguity2.patch"
+        ],
+        "commandSha256": "6e74dacf5c918e14e23de52db9f82663dfe9839ac3e3cbfb436a0a2f7d273c22",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "3d0492a2-cabc-462d-97e6-85bf895ccdf8",
+        "timestamp": "2026-11-15T02:26:12.224Z",
+        "toolId": "call_c3d33a09865f8cdefc017cc6",
+        "name": "Write",
+        "target": "/tmp/check_validator.py",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "d8ea294168a2e3fc4066c7e2174d80c8671f74cafcde1ac13b6ce64727f8cbd4",
+        "contentBytes": 4615,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "87411eec-c03d-4c83-a546-253b98879025",
+        "timestamp": "2026-11-15T02:26:16.719Z",
+        "toolId": "call_06030a2282ff0d25a0ec2ed6",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_validator.py"
+        ],
+        "commandSha256": "9647f8c5271699443fed378c0a92cef2954cecfcd187f0ef17bb078a7b7713c8",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "18715e40-f446-4c83-b36e-fb69d8b77ffb",
+        "timestamp": "2026-11-15T02:26:19.433Z",
+        "toolId": "call_bc5336768ba8f5b9c28ef0f4",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_validator.py"
+        ],
+        "commandSha256": "a2fb29da249c6afcdd26b93d28a0b4b7765907cd7e9462726bb5903dfd99a216",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "84cd52bb-2593-48be-8d78-0704f4a15ddf",
+        "timestamp": "2026-11-15T02:26:26.033Z",
+        "toolId": "call_bc86c331f4c77a6ceb9cfde8",
+        "name": "Write",
+        "target": "/tmp/settle.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "43078bea776dedb68e0d018d22ddbd7fca9fc84a29357b60910b1497f5f903b1",
+        "contentBytes": 720,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "7fa1f3b1-78ab-4eb8-8540-4a099de597b7",
+        "timestamp": "2026-11-15T02:26:28.564Z",
+        "toolId": "call_900e24036c3fd70afaf94c2c",
+        "name": "Write",
+        "target": "/tmp/validator_aggregate.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "a9eed7c2517778977f46c12d325cd320bc69b5930716fc8519be45b0487ecd25",
+        "contentBytes": 1157,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "4bfe9666-e7b6-400f-af62-75a610057ed1",
+        "timestamp": "2026-11-15T02:26:31.951Z",
+        "toolId": "call_f797ea86aebaafe7a1dec2df",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/settle.patch",
+          "/tmp/validator_aggregate.patch",
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "0a4f05aa511fe5e07a557f471a7e6fa4fc7296656461fcb920139487f543dc4b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "1cfcf05a-7455-46d3-9ff7-02730759633e",
+        "timestamp": "2026-11-15T02:26:41.863Z",
+        "toolId": "call_abef0d8a786ef77de8cd14f1",
+        "name": "Write",
+        "target": "/tmp/prior_trace.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "70444a37bc3e42d6687423277c97ad5a16c611b56e474faec9ce6ce59e540209",
+        "contentBytes": 1224,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "2628ed49-5261-4e36-ab6a-2fcc4faabc9c",
+        "timestamp": "2026-11-15T02:26:43.943Z",
+        "toolId": "call_e58a1cd482afbb384eef0c4e",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/prior_trace.patch"
+        ],
+        "commandSha256": "aeb32ec498b602a658542a8575b89044efb0f89e54d26fbe4a2c34b24fd0bda9",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "d1854c1d-0cd3-426d-9f29-e6ec5879b847",
+        "timestamp": "2026-11-15T02:26:50.914Z",
+        "toolId": "call_7dec38edbc3a06c12afa9788",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/prior_trace.patch"
+        ],
+        "commandSha256": "61129fa2be6d81c232b154c697e9ad7905986c3c0d30f640737f81ec48b45269",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "a70bd3bd-bc88-47e3-be07-d62865277641",
+        "timestamp": "2026-11-15T02:26:53.887Z",
+        "toolId": "call_80153df0df0d96a6069c5a93",
+        "name": "Write",
+        "target": "/tmp/prior_trace.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "1f2ee8b91cdd9d842d07516513e1b4a646bd2ca22e132b2c854a46542b6bdc34",
+        "contentBytes": 1134,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "23c2cef8-d567-41a9-b219-88ff4dbf9ea5",
+        "timestamp": "2026-11-15T02:26:56.157Z",
+        "toolId": "call_2703b568f3396ab2f0706e3f",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/prior_trace.patch",
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "62d5bb777bb0703944ccc7e67e18b4b77454100ce6fb0f8579b5c52e7326f65b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "acb767e9-0d1a-4a19-b28f-80b1ed8b96c6",
+        "timestamp": "2026-11-15T02:26:58.935Z",
+        "toolId": "call_35029b1db9e7e11e63435c49",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/check_prior.py",
+          "/tmp/check_validator.py"
+        ],
+        "commandSha256": "50b3a97bbf4a30ce3397a1828b859295dbeb8ab51b8692464d91a64e2baccacc",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ec2dbacf-5db8-4e99-ad3d-2f2ff0578ccc",
+        "timestamp": "2026-11-15T02:27:10.502Z",
+        "toolId": "call_7155bb59e604512c9aa1cb7b",
+        "name": "Write",
+        "target": "/tmp/disclosure.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "7664561183724ade2ac023d73baa5c37f384089e8c85af7e65f6f678c2be37df",
+        "contentBytes": 910,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "522c1cbd-8803-42dd-bfc9-7a865192d511",
+        "timestamp": "2026-11-15T02:27:12.745Z",
+        "toolId": "call_0f7c0139c689cb86a502a133",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/disclosure.patch"
+        ],
+        "commandSha256": "e7546b44bac1ecc9f971e46ab7508b4fdb4392697604d21e7f35ee5ff2cafe93",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "9e4bdda1-66bb-4121-83f1-3f388d6421d0",
+        "timestamp": "2026-11-15T02:27:20.849Z",
+        "toolId": "call_33302e460b01f1d47658ae4b",
+        "name": "Write",
+        "target": "/tmp/failed_flag.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "b8dc01f1d04983688fc3b5852be4e1d2eb30979ab96b60e36c140995a24e464d",
+        "contentBytes": 2050,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "9a804143-0218-4791-bf97-d73a266a4294",
+        "timestamp": "2026-11-15T02:27:23.117Z",
+        "toolId": "call_1a0072dd6400f97ee0402bd9",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/failed_flag.patch"
+        ],
+        "commandSha256": "86de118601cef86405b42f8eb8dbf2c4ff51b84e58d496bf66afed08da041ad2",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ab9ec6c4-7a89-4376-867e-1a5f501507e4",
+        "timestamp": "2026-11-15T02:27:31.124Z",
+        "toolId": "call_c37a1d04dde14273e48b948f",
+        "name": "Write",
+        "target": "/tmp/failed_flag.patch",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": "d4f1bc0038d7a201676e1f93a9b732ffbe5ad34cb92f4fc78264f29aba3553b1",
+        "contentBytes": 2157,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "9a0e58da-8efe-42ec-be54-05adfda229f6",
+        "timestamp": "2026-11-15T02:27:33.474Z",
+        "toolId": "call_85ffe2c3b408aacb34dee8bc",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux",
+          "/tmp/failed_flag.patch"
+        ],
+        "commandSha256": "3f4bb8154180d6f1374bd170bd5e35952d540a1616c8913ca2b832ddcf0d7449",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "6b5d0218-b86e-4861-a688-f6cacf375154",
+        "timestamp": "2026-11-15T02:28:14.762Z",
+        "toolId": "call_56584e64eb71527d6367be93",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "b0c7fb501bf71ab605b15151d14185aa5e62af5d9b2c5f1e698dea22480fdd25",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "32b4ad8d-0339-4ef6-bc48-da26b1048169",
+        "timestamp": "2026-11-15T02:28:18.242Z",
+        "toolId": "call_a856ffc9b7064e34a69c72ce",
+        "name": "Read",
+        "target": "/home/administrator/.claude/projects/-mnt-c-workSpace-navia/memory/navia-t107-bounded-observation.md",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "2c2d5a3c-ad0c-478a-8d9d-07b5730b86b2",
+        "timestamp": "2026-11-15T02:28:20.773Z",
+        "toolId": "call_63242c811a68661cb4b319e9",
+        "name": "Edit",
+        "target": "/home/administrator/.claude/projects/-mnt-c-workSpace-navia/memory/navia-t107-bounded-observation.md",
+        "commandRefs": [],
+        "commandSha256": null,
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": "c1568fff9be97c16072d04d9843d8cfd40747ec0f358d820cd5795f820db310e",
+        "editNewSha256": "45ec34c66a2baa697941a03b16173ea204804b7ccae5ab64f36e178206d69a9d"
+      },
+      {
+        "recordUuid": "548c9522-db8f-4021-a6bb-dff15e972de4",
+        "timestamp": "2026-11-15T02:37:30.193Z",
+        "toolId": "call_28174e94f65316151b7cf93b",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/wr1.txt"
+        ],
+        "commandSha256": "0e93e72aea96a65025ec6a47bdde02247ae9f35c2d3cd438d26e2b3e4710883e",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "dc003751-7453-4b44-9969-cbb86a50d041",
+        "timestamp": "2026-11-15T02:38:03.546Z",
+        "toolId": "call_f3701e7eeca1ad3924e6e1ca",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/obs_new.py",
+          "/tmp/obs_new2.py",
+          "/tmp/obs_new3.py",
+          "/tmp/obs_new4.py",
+          "/tmp/make_patch.py",
+          "/tmp/make_test_patch.py",
+          "/tmp/check_resolver.py",
+          "/tmp/check_engine.py",
+          "/tmp/check_engine2.py",
+          "/tmp/check_synthetic.py",
+          "/tmp/check_scenarios.py",
+          "/tmp/check_validator.py",
+          "/tmp/trace_lines.py",
+          "/tmp/check_prior.py",
+          "/tmp/obs_block.patch",
+          "/tmp/test_block.patch",
+          "/tmp/wr1.txt",
+          "/tmp/navia-synthetic-observation.bin",
+          "/tmp/navia-synthetic-payload.bin",
+          "/tmp/navia-synth.bin"
+        ],
+        "commandSha256": "d5899d447eecd978375ce4b16f77ac66c47858ea9cdbe15ca707de0a1b3f1edb",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8ef04cc9-3acf-47b0-bf26-8e8b54537db4",
+        "timestamp": "2026-11-15T02:38:37.354Z",
+        "toolId": "call_f802039c27579e67fce060aa",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "b2885592d6ba75a7c361cc9fb25b937d09398a840e38ce0ded7360e3d844cb28",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "012a4707-6f0c-45e1-a510-097c21955863",
+        "timestamp": "2026-11-15T02:38:40.790Z",
+        "toolId": "call_7643dfb480d98308f83ed5ee",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "88d3db3e1dacd0a4fa194672c72b16afc40ddc370cf180234e9628967118c148",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "4dd00c87-133d-40ce-b7af-5928f49a5971",
+        "timestamp": "2026-11-15T02:38:47.509Z",
+        "toolId": "call_fb45dd91fad392f1012d6826",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "216560b8f8107da77c1fb6daee0d6ad0efd8f8270ca6d13a4556736e2c0fd7fb",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "4d6dd227-aaf6-49d8-b939-97e319e0253d",
+        "timestamp": "2026-11-15T02:38:58.961Z",
+        "toolId": "call_4f005bd79cec55a9a374382a",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "74e1f7ed150fee34f3a11d53158899e3eb5680b5d0b8d3d462797884844e9597",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "39ffbb21-bd56-4af2-856a-616134ef206d",
+        "timestamp": "2026-11-15T02:39:07.577Z",
+        "toolId": "call_86bab3edf483bd78bfcf38f1",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "510891d49e332cc572bc2f763811628eff7bfa13545471a07f3be607283caa36",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "2befa3b7-0d94-4e65-8ce6-c5195fe423d8",
+        "timestamp": "2026-11-15T02:39:11.925Z",
+        "toolId": "call_21a167072d16c43e674ccac6",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "7ca9da4ca00e8ecb70f69825609e8e816ccda14c85cd86264522e4cb27b8013b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c6ffb6ae-85cb-42c6-841e-4fc77c8970ac",
+        "timestamp": "2026-11-15T02:39:14.920Z",
+        "toolId": "call_97e65bfb05692b47a9b27425",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "7fad03cfa8007f9c2b28dc0c3d6de086bbff9ee60cbd28b2f4e0f84b094462aa",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "4d1465f7-3b5f-48da-86d8-2587c3d9d4df",
+        "timestamp": "2026-11-15T02:39:24.455Z",
+        "toolId": "call_ea98d8006b96a747fd089c5d",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "9d750cb798ceb469b0e88100a30f736955dd1a416d558e03c3ed514039f9727f",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "1dd6ad2a-67af-4c57-8ed5-e19e581daff6",
+        "timestamp": "2026-11-15T02:39:44.077Z",
+        "toolId": "call_90c207817a53b8bc3580effd",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "fb20c7f1df0734201e437ba1d3c3bd2bd1b57d89e6a33c5cfd915dbae76cef7b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "5214ecb7-1beb-49c6-8b70-0df68185b510",
+        "timestamp": "2026-11-15T02:39:47.121Z",
+        "toolId": "call_f1ee3e9f3558642b1867129f",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "f6847391e8e56fd616f8e53625026e775f74edf4f0f42f84b8c0f80fa582e9c8",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "cce4b82f-7833-45f3-9e0f-3d1be43547ce",
+        "timestamp": "2026-11-15T02:39:50.773Z",
+        "toolId": "call_cb89e4f5df308204da52d90e",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "11cd6d7f86d4ad41c6b4e3a88a4c857d8dfe95ddba5eb060412d222bd218c22b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "82c0d65b-70d1-4159-945f-64c2ee8cf44b",
+        "timestamp": "2026-11-15T02:39:56.766Z",
+        "toolId": "call_1828aa71e83556846828b9b4",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "21e02bd15ef47681c6557747f34fde774afb7e1c4c7887b54dc5d7ba374b1d4a",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "7f2048b0-1f9f-48de-b77a-5d3f12b8cc83",
+        "timestamp": "2026-11-15T02:40:23.019Z",
+        "toolId": "call_e666cc46ef76dc4ca37bb95a",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "3d96c0d4bef6de0f3d9f30bafcbf1ec8b004da4492d64fca7ee46613b3933a12",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "5de672e8-9215-43f7-a056-08b2f859d5d5",
+        "timestamp": "2026-11-15T02:40:30.206Z",
+        "toolId": "call_27cd08ab3acf3f5d37df83a8",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "7e5ba50a136d8e40f13576e9f4a5a53cb23a98a8e78761f70a10641deb6de0b0",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "be686166-63ae-4aa4-a939-ffa7b8630381",
+        "timestamp": "2026-11-15T02:40:34.114Z",
+        "toolId": "call_84603be0fbe534ace4f3910d",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "9d1bec8169fb6ccb35f72f78df0a7e38a2342f217031e3003cc80c5ad5daff37",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "332a1ad3-08fc-4d25-b98b-2c842a028cd6",
+        "timestamp": "2026-11-15T02:40:36.808Z",
+        "toolId": "call_abb9e1c3374b8c65b63c1d84",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "1ab7f3febec5b72591ae1a217148518009da5f66b6ba8aafe88691491038e7f1",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "54d31e8c-18a9-4862-a99e-e95e05a79b12",
+        "timestamp": "2026-11-15T02:40:44.324Z",
+        "toolId": "call_e3032d6aa080aade3eff30d0",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "10df4b7bebcc9f7e0f500d2f24198fa4707d43ebfc2ada6beb91750bfcef4c88",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c1cd8e06-b31c-4091-b1f8-b44e729dc976",
+        "timestamp": "2026-11-15T02:40:51.900Z",
+        "toolId": "call_b2e4c64b0dd59706506d4453",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "1965eb4f69e9a0d8d112dedd965f0518e2a16ba089d8d8bf40e5398652f82682",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ac8e8212-6b97-40a1-9003-b622a80a06c3",
+        "timestamp": "2026-11-15T02:40:56.226Z",
+        "toolId": "call_e88ee6d64dbb9e5aa9a805e3",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "cf4e4b2eb60f02d70b4445ff63fefb207508b2ca881389c283c3c92108663822",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "fa8b3773-d4aa-4691-a2aa-7a324ab54951",
+        "timestamp": "2026-11-15T02:41:00.413Z",
+        "toolId": "call_5a16c16c0b2833b7eea4ae71",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "482cbf6b7788531a4c1dfafad3e101546449dd39596d637e26cd711e8da199b8",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "f72de01f-84b0-4be5-b1db-0506e74afcd8",
+        "timestamp": "2026-11-15T02:41:07.048Z",
+        "toolId": "call_b3f795e140dcc40d360860e8",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "00c34ef77587d0e6ece4198a6118a369224eb793f790e8af60c2291a2b68c90b",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "66ad9c10-27e1-452f-9780-985cc4733ef7",
+        "timestamp": "2026-11-15T02:41:10.940Z",
+        "toolId": "call_6c03db174e0053e4d649ff64",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "120744744aacf2ffbe559e226d88928f98069a83f90909f8f3c8d8787ef2377d",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "8a3176bb-c59a-4114-9a22-1ec1c51f3575",
+        "timestamp": "2026-11-15T02:41:14.427Z",
+        "toolId": "call_3ebadf39c746af5af8014c97",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "f3dbea8dfc22dd5d2db96865bdb5b2b810c02be7236518b997ab8aedff8b2c47",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "c791a638-df77-4bfd-b2f6-b0feebcc2cc1",
+        "timestamp": "2026-11-15T02:41:21.579Z",
+        "toolId": "call_5813de2645ac57c45fbd7487",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "a14a3164a92fa8bf08b22efa7d0e5e0899bd6b6af4ad7335c925c76c0ab31585",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "6729170d-1ed3-4468-9461-cc27f343cfbd",
+        "timestamp": "2026-11-15T02:41:24.989Z",
+        "toolId": "call_e9f887c4ee4185f55477a94e",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/arg0-linux"
+        ],
+        "commandSha256": "189be0506180b8e689ce30228cdf7e43bb6b1e205e1bb18905fb7c029a546583",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "ef4b5ea3-301b-4705-96a4-723703dd6b43",
+        "timestamp": "2026-11-15T02:42:24.214Z",
+        "toolId": "call_a7f390a1462052a0141d5963",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/wr1.txt"
+        ],
+        "commandSha256": "dae664b1dfc8ba965604605f4afc16cfc8e77fac79af00267a1af70c62094ca2",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      },
+      {
+        "recordUuid": "3fab18a2-deb4-4d6c-8157-ce245caa2090",
+        "timestamp": "2026-11-15T02:42:44.328Z",
+        "toolId": "call_651af31fa3396a7808090dc7",
+        "name": "Bash",
+        "target": null,
+        "commandRefs": [
+          "/tmp/obs_new.py",
+          "/tmp/obs_new2.py",
+          "/tmp/obs_new3.py",
+          "/tmp/obs_new4.py",
+          "/tmp/make_patch.py",
+          "/tmp/obs_block.patch",
+          "/tmp/trace_lines.py",
+          "/tmp/check_prior.py",
+          "/tmp/test_block.patch",
+          "/tmp/make_test_patch.py",
+          "/tmp/test_block.py",
+          "/tmp/test_block2.py",
+          "/tmp/test_block3.py",
+          "/tmp/check_resolver.py",
+          "/tmp/check_engine.py",
+          "/tmp/check_engine2.py",
+          "/tmp/check_synthetic.py",
+          "/tmp/check_scenarios.py",
+          "/tmp/check_validator.py",
+          "/tmp/navia-synthetic-observation.bin",
+          "/tmp/navia-synthetic-payload.bin",
+          "/tmp/navia-synth.bin",
+          "/tmp/wr1.txt"
+        ],
+        "commandSha256": "1f46712d7f733e8a6e98854dabe412c3d832b1e8e18fad3f412a86d1f3164f15",
+        "contentSha256": null,
+        "contentBytes": null,
+        "editOldSha256": null,
+        "editNewSha256": null
+      }
+    ],
+    "results": [
+      {
+        "recordUuid": "23724674-7c4f-41b7-9dda-651bf41a9a56",
+        "timestamp": "2026-11-15T02:18:05.112Z",
+        "toolId": "call_ac9705a672c82f32dbd668cb",
+        "isError": null,
+        "outputSha256": "25e3d4efbc762454c269ca5dee7e31963eaff9adb6617f7db3deb1c47494020b",
+        "outputBytes": 113,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/obs_new.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "670c5d50-5f01-491c-a605-2a76364c4156",
+        "timestamp": "2026-11-15T02:18:12.636Z",
+        "toolId": "call_9cd9ac681a9c0c70386f382a",
+        "isError": null,
+        "outputSha256": "cd5d2217507220d68158a1cc9d5e8ce1c3d270832a411f0d76fc14132f26db1e",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/obs_new2.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "e0f688a1-1ef8-4dac-b55c-23a07dbda598",
+        "timestamp": "2026-11-15T02:18:37.975Z",
+        "toolId": "call_6f3ef9dbc805eb0f85f094ee",
+        "isError": null,
+        "outputSha256": "da8afb0d65b603d419fa773e377ed2ce8f93f725711d640f92cf367731e1035f",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/obs_new3.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "a36d60df-d333-4cd3-883d-158ff9086150",
+        "timestamp": "2026-11-15T02:18:45.517Z",
+        "toolId": "call_59e7a6178e34772f2153058a",
+        "isError": null,
+        "outputSha256": "a36fcf252ca133547ca918a570924b52c396d4590e0dbd56983df1eaceb1c145",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/obs_new4.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "14828727-0308-4228-a167-335018a3c11b",
+        "timestamp": "2026-11-15T02:18:51.532Z",
+        "toolId": "call_e2e06b09397829e885ff7288",
+        "isError": null,
+        "outputSha256": "cc825a3d74341ff372326279f2d2d8a4b6a4d4fd4d3608f8ec38a8e5d6047432",
+        "outputBytes": 116,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/make_patch.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "9b1dc598-ccc4-41df-ac7e-9e27876a4568",
+        "timestamp": "2026-11-15T02:18:58.672Z",
+        "toolId": "call_b0c9ef5f6f92980b702355f4",
+        "isError": false,
+        "outputSha256": "65effb63955cfd6c19f36d6461f0db435231c058d9371dc12b9373f72bebbf5f",
+        "outputBytes": 248,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "25d06c6d-fdff-4c80-ac70-14e940260be5",
+        "timestamp": "2026-11-15T02:19:00.270Z",
+        "toolId": "call_77f815e3da35d8ddf1fca6ec",
+        "isError": false,
+        "outputSha256": "36f3adbb22ac52b9ca28d4a78a311f6d2819f39c6a08813a672740959897b78d",
+        "outputBytes": 106,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "498e8d6e-2db7-4573-a14d-8cf72526aeff",
+        "timestamp": "2026-11-15T02:19:08.484Z",
+        "toolId": "call_df079b70cd5a15a0eb268e2a",
+        "isError": null,
+        "outputSha256": "6f34e8b00da4c9ef9ea5b84c8f30fb7ec7b2a3c41cf090b5c1d29bf831c4b686",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/route.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "229d9637-bdde-4200-8cff-118db8614ed2",
+        "timestamp": "2026-11-15T02:19:10.278Z",
+        "toolId": "call_ed955c206b053748b315027e",
+        "isError": false,
+        "outputSha256": "556a4972d61389b55ce62798a6108cca7e3b40e50bc5ba0b82007c6475dcc042",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "cb7ea909-b517-4d8c-91c4-4a6c6a657509",
+        "timestamp": "2026-11-15T02:19:20.099Z",
+        "toolId": "call_05100b22519611abfb4685cd",
+        "isError": null,
+        "outputSha256": "51990543a803e4c7d45ca9cf2d81563cf49e731373013ad1cef561af3015a599",
+        "outputBytes": 120,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_resolver.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "f3b7ef0e-76b7-41c8-9864-1b4ad9e2d72d",
+        "timestamp": "2026-11-15T02:19:23.652Z",
+        "toolId": "call_ad458e4c8b3be3112e2d2f48",
+        "isError": false,
+        "outputSha256": "ee1322dfc829fcaec92ea1cab86e14e2b816dd1ddc39ed140452e0e44a6b858d",
+        "outputBytes": 422,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "0feabbb2-0ef2-41f1-a3c5-2ee1e086a7dd",
+        "timestamp": "2026-11-15T02:19:27.951Z",
+        "toolId": "call_548902ddd75c9ca723996f1d",
+        "isError": null,
+        "outputSha256": "6282c8ce9f615b7f5609627a4465bd3a7d19a8b49c51700f781bb36c1d24ce28",
+        "outputBytes": 116,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/imports.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "f5e38011-5563-4e6d-acfc-98752c80b0d5",
+        "timestamp": "2026-11-15T02:19:29.726Z",
+        "toolId": "call_23b528315aa5df96c70e5606",
+        "isError": false,
+        "outputSha256": "ea7ba3416fb683c376499ff48532b0e229f9e57845c0b37c6672c4c7f9820ffb",
+        "outputBytes": 3533,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "6a90f798-1975-4f2d-a7b5-d3b5538e37e1",
+        "timestamp": "2026-11-15T02:19:42.625Z",
+        "toolId": "call_bdc9de7b6c724742e9fe8101",
+        "isError": null,
+        "outputSha256": "8341af1180c76bbf962915944e131febda40929f84c21edd9c6811c4c0b44b6e",
+        "outputBytes": 117,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/boundary.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "dea6fe06-bbfe-42f0-a30a-c0d9ee0ad23f",
+        "timestamp": "2026-11-15T02:19:44.528Z",
+        "toolId": "call_8ae9346768b910ef96e96fe0",
+        "isError": false,
+        "outputSha256": "556a4972d61389b55ce62798a6108cca7e3b40e50bc5ba0b82007c6475dcc042",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "9bdc063b-7608-40ae-bce0-576006729fc2",
+        "timestamp": "2026-11-15T02:19:55.293Z",
+        "toolId": "call_82eb44adbc650366484a579c",
+        "isError": null,
+        "outputSha256": "9331641fb28832ebe41c2c6050ad851cc05d626beb4b3e4273bb0626e6e9bcdd",
+        "outputBytes": 118,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_engine.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "f30a6c3a-e7f8-4c36-a702-be557704ed01",
+        "timestamp": "2026-11-15T02:19:59.841Z",
+        "toolId": "call_e3b7f144e3780d864db42226",
+        "isError": false,
+        "outputSha256": "b2614031bc3fbeccd783e644180ea37e0ffd53a05ebca678ee21939b3a43a648",
+        "outputBytes": 1058,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "ad04f280-49b6-4b64-81ad-480680589d91",
+        "timestamp": "2026-11-15T02:20:09.721Z",
+        "toolId": "call_7f241d21afb51c32cb19aa6b",
+        "isError": null,
+        "outputSha256": "0eb850ba1df83363a508ceb8f150a8816e8e989bdb79e021613881d9c6ee6587",
+        "outputBytes": 128,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "760c2c3a-8a4a-4840-a659-9ccdbba4d7c7",
+        "timestamp": "2026-11-15T02:20:15.246Z",
+        "toolId": "call_287c04be85baa76e9f08ca0c",
+        "isError": false,
+        "outputSha256": "aea9a5f37536f3a9332656095b5010d8c8e94cfe66adcf4b0dc3ca6db67fb478",
+        "outputBytes": 3705,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "8063f6bc-b053-4de9-b58f-8b57df3c9c84",
+        "timestamp": "2026-11-15T02:20:19.252Z",
+        "toolId": "call_8725ff48b693ffe0993f8db1",
+        "isError": false,
+        "outputSha256": "d8850d7d23a794be3ccf6a3c7cb434a28e6ed85d0402ae48b09d9cdea1e8195a",
+        "outputBytes": 1772,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "1536c9c2-aed7-4fdb-8f4d-70c71971d872",
+        "timestamp": "2026-11-15T02:20:21.561Z",
+        "toolId": "call_a846fbef988a5af19bc4c081",
+        "isError": false,
+        "outputSha256": "a8c627173e896ee706266c0f75e04bddc708cd8c3b8169c49e63f15146a69519",
+        "outputBytes": 3803,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "f40d1abf-0012-4c22-9411-c63787c08c63",
+        "timestamp": "2026-11-15T02:20:30.791Z",
+        "toolId": "call_4de738bf92c7764048d316d3",
+        "isError": null,
+        "outputSha256": "d7fccc9e7acaa9e497f0b5e1430fae301b2d409aa226ca731d686b3b78ca4689",
+        "outputBytes": 119,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_engine2.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "3fbef226-cbd1-4f8b-a211-3d3d1c1339fe",
+        "timestamp": "2026-11-15T02:20:45.583Z",
+        "toolId": "call_970fe8dc703e697dc4f1860d",
+        "isError": null,
+        "outputSha256": "c8ec11437399c18eb3c85ba09734820b687c4f481d43b06ccc07887b76c50b66",
+        "outputBytes": 116,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/restore.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "cbae5c02-7970-4a8f-8a6d-9b25d3221dd5",
+        "timestamp": "2026-11-15T02:20:48.281Z",
+        "toolId": "call_f637d4aef692966d8e87c167",
+        "isError": null,
+        "outputSha256": "94b634326a0d63864863bb3c880318e3de2895095751ac58d01eeea3e33e27a7",
+        "outputBytes": 115,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/route2.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "3dcf083d-68bd-4c6c-ae8b-9d66d3ea35ba",
+        "timestamp": "2026-11-15T02:20:50.691Z",
+        "toolId": "call_f1bed513ff0e44e37cd12ff5",
+        "isError": false,
+        "outputSha256": "6c2fb936c9fe3459c02b9bc44b7ad47aa3c74f1a9ede425b7ab05c4a2b7cc6b3",
+        "outputBytes": 2118,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "0e214a2b-e7e9-4121-aa26-4cfb472da0eb",
+        "timestamp": "2026-11-15T02:21:52.349Z",
+        "toolId": "call_fac5b8ff5fe9dfe5e9990051",
+        "isError": null,
+        "outputSha256": "3917d78260d94cc0c9830bcbba30cfb575af5527240fd6c0806dfc56dd8db776",
+        "outputBytes": 116,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/handler.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "655cfa78-a5b5-40aa-ad69-d2a865e7dd65",
+        "timestamp": "2026-11-15T02:21:54.852Z",
+        "toolId": "call_e1ec673993424fb1cb15aaef",
+        "isError": false,
+        "outputSha256": "00da7754e7f10921fa5317229229822c6ca3a12cf3aa10303d87d6cf09129284",
+        "outputBytes": 1400,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "27f7f8ba-6ff9-49cb-8ba5-0451098cc235",
+        "timestamp": "2026-11-15T02:22:54.761Z",
+        "toolId": "call_769ee31b0b5cf42d6f011c05",
+        "isError": null,
+        "outputSha256": "242326b84b0773e8ede556a00690d9e13bdcdb753301c64cc9b0aaa60a499482",
+        "outputBytes": 116,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/test_block.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "c6acc943-919d-4c4d-8cc9-94f056a62952",
+        "timestamp": "2026-11-15T02:23:32.628Z",
+        "toolId": "call_19ec43aed71c82aa9eb3232a",
+        "isError": null,
+        "outputSha256": "b8b3535beea8a9faaa038aedfe4903298c53909981a45ee5d2620b80bb99e34b",
+        "outputBytes": 117,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/test_block2.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "3f13bdc1-4af6-4e11-b666-e55fb0b05558",
+        "timestamp": "2026-11-15T02:23:53.377Z",
+        "toolId": "call_a1b1da082e0183ab03f58c88",
+        "isError": null,
+        "outputSha256": "9b994f340ddc1b561f8432df7f048d4facbe67284e98bf1285dd912cec36096c",
+        "outputBytes": 117,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/test_block3.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "4fbd506e-d093-4b7c-ad19-3b295cf38983",
+        "timestamp": "2026-11-15T02:23:59.554Z",
+        "toolId": "call_7f2d64af3b2fae69c9c7f29e",
+        "isError": null,
+        "outputSha256": "5f696cfba2e00e83606bef2df8efce3cfe06e0117056d3bf97351e5a455eaeeb",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/make_test_patch.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "5b70013d-d5bc-43fc-8f56-72210e79dbd8",
+        "timestamp": "2026-11-15T02:24:03.997Z",
+        "toolId": "call_c7974af0f482381947eb3545",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "5afd55a5-015b-4a25-abda-1d054b442f3f",
+        "timestamp": "2026-11-15T02:24:08.361Z",
+        "toolId": "call_524c0e26654601d5bb903e36",
+        "isError": null,
+        "outputSha256": "a7bc95ec3dbbc73319ee839aca3a520bac45767eca31783207adf69162154ec2",
+        "outputBytes": 125,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/import_threading.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "71b0eab3-037c-4d52-84e8-6c6c64578939",
+        "timestamp": "2026-11-15T02:24:10.578Z",
+        "toolId": "call_fe223139a3ecb36c06f57955",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "f2804cc9-ea95-4b3a-8329-96ce4de31f45",
+        "timestamp": "2026-11-15T02:24:13.593Z",
+        "toolId": "call_bc07373ffb0b66e5fd01eea5",
+        "isError": null,
+        "outputSha256": "5f8faece96ac825a64383d11b5e4eb2eede9240c9420e0281116d5fa711157aa",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_synthetic.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "8bdc3e76-19ae-444c-9541-9bf755aaaf6e",
+        "timestamp": "2026-11-15T02:24:23.065Z",
+        "toolId": "call_30ce01192f1236d68b7dcc5a",
+        "isError": null,
+        "outputSha256": "392380883d933e6a2287d5e2c67e8c0a38c774ee743ffad0e3d7bfb0c461dbc7",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_scenarios.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "06fe7d29-5932-40f2-94fd-51f14aef050e",
+        "timestamp": "2026-11-15T02:24:31.245Z",
+        "toolId": "call_1a79c46f858490556bb49ccf",
+        "isError": false,
+        "outputSha256": "6c026363fdaec3d4a64c4184d419ecb12379962c6312e65eb09fb1a94c527f03",
+        "outputBytes": 402,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "8ba069df-f0bc-439e-a80e-59facb127aef",
+        "timestamp": "2026-11-15T02:24:34.225Z",
+        "toolId": "call_9eadbb931e918c661e84b16c",
+        "isError": false,
+        "outputSha256": "c8e0b29f8b824f149926e328013d31e93ba7ccad8cc3ecc31ea4ccbd2c1a0562",
+        "outputBytes": 3886,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "1278b04c-9cdf-436f-ab2d-e04363e5536c",
+        "timestamp": "2026-11-15T02:24:40.526Z",
+        "toolId": "call_017001ed9304ebd6dc840969",
+        "isError": false,
+        "outputSha256": "1eedcaecca9b16cb9bca6bc1da5490e0cef7866a608bba32264a4289b852f98b",
+        "outputBytes": 3882,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "dc9e575d-3eaa-4526-82e1-c92e4e5de3bb",
+        "timestamp": "2026-11-15T02:25:01.717Z",
+        "toolId": "call_d7a17a9a09e84919b9ea4e30",
+        "isError": false,
+        "outputSha256": "5123245c82a2598e028ee3580ab53e3c803ed5b9517e1103d6d2c98c915f3168",
+        "outputBytes": 523,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "1ede8a5e-8a7f-4b7c-aacd-159e959b1f82",
+        "timestamp": "2026-11-15T02:25:15.892Z",
+        "toolId": "call_753fcfbb226c776837eb1758",
+        "isError": null,
+        "outputSha256": "71cdb9d35e0ce1e6f810433e04a48eb16817fbe183a485ef5b142af34dbf3737",
+        "outputBytes": 120,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/parse_shape.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "7f9dd358-64d1-4615-ac5c-b9d4a3b0010a",
+        "timestamp": "2026-11-15T02:25:18.515Z",
+        "toolId": "call_f7611eff80844ef0e4022abf",
+        "isError": false,
+        "outputSha256": "4c2df5a95719e881c3ec864ef4ee8d54454899dc9b8dea5264c3db1641009758",
+        "outputBytes": 3772,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "225e6b9e-55d5-4f93-8bac-a37994ae59b5",
+        "timestamp": "2026-11-15T02:25:22.022Z",
+        "toolId": "call_a5e4711fb42d0ba5933419ce",
+        "isError": false,
+        "outputSha256": "4db4c8593ea91fe87f484b4882ee318bf336685ba5329ba2579deab9789fb30f",
+        "outputBytes": 3880,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a6af4ec2-1b3d-4d92-9e37-4b4505375a88",
+        "timestamp": "2026-11-15T02:25:27.629Z",
+        "toolId": "call_efd79400e50b89ae9de21d36",
+        "isError": null,
+        "outputSha256": "7721f2b6db33f2d4a429803c47b672b14cdb5b12f372c0d86278e3bab9571cf4",
+        "outputBytes": 122,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/sentinel_test.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "9800ba5e-5542-4df6-8a0b-010c1cbd0904",
+        "timestamp": "2026-11-15T02:25:30.470Z",
+        "toolId": "call_cdd1fed69a5f4eb2d1752e91",
+        "isError": false,
+        "outputSha256": "93c887d0564f3c217007957032a65d890f2a326e5a141b16e097a47bcc7c4961",
+        "outputBytes": 3423,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "81cf379a-12bb-4195-a989-756207639a32",
+        "timestamp": "2026-11-15T02:25:37.798Z",
+        "toolId": "call_d1147d07dee17103475e8529",
+        "isError": null,
+        "outputSha256": "b2487022d50356730da4ba18337233cfc21065e7a912d54fc2ddaa12ba63cd4a",
+        "outputBytes": 118,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/unrelated.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "6594c570-9aa3-4f99-94be-346b86dac0e6",
+        "timestamp": "2026-11-15T02:25:40.514Z",
+        "toolId": "call_13d867fc2c4a91143ac72dcb",
+        "isError": false,
+        "outputSha256": "358a5e0ec3722765b9818a7f97b38f565c4b0be401214158add0530449ab2932",
+        "outputBytes": 750,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "ecc01172-648d-41ac-9730-9a9a7ebd22df",
+        "timestamp": "2026-11-15T02:25:52.746Z",
+        "toolId": "call_b6863d9d1b80906c221464f3",
+        "isError": null,
+        "outputSha256": "d9d9fe5704f30cf5ead65d7a7bcce1727b960801f0bdfbceab6af3a02c8cad3a",
+        "outputBytes": 122,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/resolver_test.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "f7f06e5e-987f-4ea1-8adf-b83c102fac76",
+        "timestamp": "2026-11-15T02:25:56.152Z",
+        "toolId": "call_a785e2cb974930a9afa86f93",
+        "isError": null,
+        "outputSha256": "b9c696a3d039829335faf8e5316b6c342d7ea595f1afc22444472033a2f6cdba",
+        "outputBytes": 118,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/ambiguity.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "38165db5-cf03-4183-ad0d-93e937470a06",
+        "timestamp": "2026-11-15T02:25:59.357Z",
+        "toolId": "call_2d9e206f34ed956e67aa174a",
+        "isError": false,
+        "outputSha256": "d30eb1f5a13dc5573ef85ad5f684badf3851929f10f3b15e3b2cb201dc3a09b1",
+        "outputBytes": 791,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "4f32c6fb-78d2-4693-b72d-e8f698db5649",
+        "timestamp": "2026-11-15T02:26:03.998Z",
+        "toolId": "call_c86908a9e3596a6be664fdc2",
+        "isError": null,
+        "outputSha256": "60b37a9adbd4038a28df79db9815d944723e8ba7e0a4debf2947707af92156a8",
+        "outputBytes": 119,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/ambiguity2.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "8ac3546e-1a83-4899-994c-960cc81ede1c",
+        "timestamp": "2026-11-15T02:26:06.890Z",
+        "toolId": "call_c4f7038783c69b29ba203e14",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "de6c7d7d-29d7-467f-aa4e-b6a4a19d4407",
+        "timestamp": "2026-11-15T02:26:12.339Z",
+        "toolId": "call_c3d33a09865f8cdefc017cc6",
+        "isError": null,
+        "outputSha256": "b205cc61df70efadbf01e3de7ebd8f055d0a0b96104c10a1d18d07b02b075208",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/check_validator.py (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "4b251106-c1f5-4e76-9d80-187f29c796d4",
+        "timestamp": "2026-11-15T02:26:17.081Z",
+        "toolId": "call_06030a2282ff0d25a0ec2ed6",
+        "isError": false,
+        "outputSha256": "ddf005608f783018f99d3675945ef8ccaa0006f0a0d9bf042e8b68f7cbfe3515",
+        "outputBytes": 399,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "ebfeb89e-620e-4f77-9226-c55b9dad8e22",
+        "timestamp": "2026-11-15T02:26:19.859Z",
+        "toolId": "call_bc5336768ba8f5b9c28ef0f4",
+        "isError": false,
+        "outputSha256": "13a386e20253cc4044818a4895878b87e17c5f8f358d3222b4ae193a6eb8f27f",
+        "outputBytes": 488,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "fdf8412e-1b25-4049-8b1d-cb8c7ddd331d",
+        "timestamp": "2026-11-15T02:26:26.108Z",
+        "toolId": "call_bc86c331f4c77a6ceb9cfde8",
+        "isError": null,
+        "outputSha256": "8158e553f0776d47c51c8bc50bfdff70c6cc8aa1c550019d2c4db30e546493be",
+        "outputBytes": 115,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/settle.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "7845d9af-f92c-4aaf-baae-a802ecef16ee",
+        "timestamp": "2026-11-15T02:26:28.658Z",
+        "toolId": "call_900e24036c3fd70afaf94c2c",
+        "isError": null,
+        "outputSha256": "122955665409e8c085a2ba6f985c21226d187c91150c79c2b42a661a7d7238f8",
+        "outputBytes": 128,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/validator_aggregate.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "da908fcb-54af-4472-a284-6306c18be77a",
+        "timestamp": "2026-11-15T02:26:32.500Z",
+        "toolId": "call_f797ea86aebaafe7a1dec2df",
+        "isError": false,
+        "outputSha256": "c17afd84584db21fa85cabd1ba777e970f148c10dc13b257cf533f314b492466",
+        "outputBytes": 806,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a956bef9-c30e-4929-bf81-8b539ae87156",
+        "timestamp": "2026-11-15T02:26:41.938Z",
+        "toolId": "call_abef0d8a786ef77de8cd14f1",
+        "isError": null,
+        "outputSha256": "177b224d1893afc477802022239edfe72c4a4f4f44f8c066fb56ec6905ba88de",
+        "outputBytes": 120,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/prior_trace.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "2419a55d-6720-46b9-ba96-af25eb21f07a",
+        "timestamp": "2026-11-15T02:26:44.077Z",
+        "toolId": "call_e58a1cd482afbb384eef0c4e",
+        "isError": false,
+        "outputSha256": "1ce5b532853d57abba8474492a1b7ee9afe49fd258483381aee466fc1e49f077",
+        "outputBytes": 824,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "89f3d211-bb56-4c03-bc75-3bbd6a509d51",
+        "timestamp": "2026-11-15T02:26:50.985Z",
+        "toolId": "call_7dec38edbc3a06c12afa9788",
+        "isError": false,
+        "outputSha256": "198824a45bdca8ed2aae11ea761a2b070f7e68a3d886d9e2d2cdbe03df73ec34",
+        "outputBytes": 773,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "e920b61e-8491-44c8-b67f-383330648b80",
+        "timestamp": "2026-11-15T02:26:53.970Z",
+        "toolId": "call_80153df0df0d96a6069c5a93",
+        "isError": null,
+        "outputSha256": "507c980e090ca10194372a448c3c48c2d3e5f398bcb25a0b3efc3c7d91eff80c",
+        "outputBytes": 130,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a8c6ac49-945c-4383-96d3-6a5df831a740",
+        "timestamp": "2026-11-15T02:26:56.414Z",
+        "toolId": "call_2703b568f3396ab2f0706e3f",
+        "isError": false,
+        "outputSha256": "49405668d27932a1b880750da41a3e817c0336422c4948238dc0fb38eaf2f9db",
+        "outputBytes": 132,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "597bba7b-dc94-474c-8372-5bba16fa25ec",
+        "timestamp": "2026-11-15T02:26:59.294Z",
+        "toolId": "call_35029b1db9e7e11e63435c49",
+        "isError": false,
+        "outputSha256": "41096c7396a7e96ecd3996759d61a3266c6da1d0d705e09b3966d51c7b7a79f6",
+        "outputBytes": 580,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "639efc7d-0228-451a-9d9c-13acf1f21b02",
+        "timestamp": "2026-11-15T02:27:10.597Z",
+        "toolId": "call_7155bb59e604512c9aa1cb7b",
+        "isError": null,
+        "outputSha256": "46ddf4cdfd1c6652f7635468d1429eff0b34f5291a331da95631a8aef6e39201",
+        "outputBytes": 119,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/disclosure.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "f4a36f5d-2570-42ee-9221-94c100c09489",
+        "timestamp": "2026-11-15T02:27:12.987Z",
+        "toolId": "call_0f7c0139c689cb86a502a133",
+        "isError": false,
+        "outputSha256": "3d89d20269381025124f1c5c67f7b2b90d9e3c19f6a510c0eb628a2651bab714",
+        "outputBytes": 264,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "fe34f643-e1fb-4335-aa0b-cf47fa2e4714",
+        "timestamp": "2026-11-15T02:27:20.921Z",
+        "toolId": "call_33302e460b01f1d47658ae4b",
+        "isError": null,
+        "outputSha256": "80d846b01e9790547897143b1288284bfa27e95c646ee0a16acba8ca540746e8",
+        "outputBytes": 120,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": "File created successfully at: /tmp/failed_flag.patch (file state is current in your context — no need to Read it back)"
+      },
+      {
+        "recordUuid": "2746b6ae-c4ac-4aeb-9a20-6ccba2890f03",
+        "timestamp": "2026-11-15T02:27:23.662Z",
+        "toolId": "call_1a0072dd6400f97ee0402bd9",
+        "isError": false,
+        "outputSha256": "49c8d3e772f5d00bde67d566a8ec04f9f80d032fed6bb8af16b6750ad93f68f8",
+        "outputBytes": 717,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "3fa85aa3-1793-46ae-b69a-f845356b33b4",
+        "timestamp": "2026-11-15T02:27:31.201Z",
+        "toolId": "call_c37a1d04dde14273e48b948f",
+        "isError": null,
+        "outputSha256": "03ee93d107dd02705e096f58cbf223e8ae907464416e496a68863e8d9a5d8435",
+        "outputBytes": 130,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "237913dc-a177-4293-88e7-3752fb5ce978",
+        "timestamp": "2026-11-15T02:27:34.256Z",
+        "toolId": "call_85ffe2c3b408aacb34dee8bc",
+        "isError": false,
+        "outputSha256": "d06afeeab671ffbed1e276211b11658d618c4b3a2eb1815bc3d0ad4b70dc2527",
+        "outputBytes": 3186,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "2c5a8eaa-9f55-44a6-aa3e-b20b30a22c93",
+        "timestamp": "2026-11-15T02:28:15.685Z",
+        "toolId": "call_56584e64eb71527d6367be93",
+        "isError": false,
+        "outputSha256": "9699e4c9c623df5bff00eb6ee29a0caff89c0cefbeb088328df9b1d286198ba6",
+        "outputBytes": 84,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "b5226bb7-bfb0-405d-8bc4-0f5ca8800488",
+        "timestamp": "2026-11-15T02:28:18.304Z",
+        "toolId": "call_a856ffc9b7064e34a69c72ce",
+        "isError": null,
+        "outputSha256": "80685f3e2131cb7836b53e19ed286da49554e1e034712b6eb8e9c3ae67544f05",
+        "outputBytes": 1199,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "03e68eb7-ed4d-46c7-99e7-4b985917f354",
+        "timestamp": "2026-11-15T02:28:20.855Z",
+        "toolId": "call_63242c811a68661cb4b319e9",
+        "isError": null,
+        "outputSha256": "aa408c3c9a310d0803b11601492c996ea45730e69f22bd01ad0eb381273282ed",
+        "outputBytes": 140,
+        "observedExitCodes": [],
+        "successfulWrite": true,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "e28e3dde-ab01-4310-9c39-5fa7f35bfef8",
+        "timestamp": "2026-11-15T02:37:30.883Z",
+        "toolId": "call_28174e94f65316151b7cf93b",
+        "isError": false,
+        "outputSha256": "48195ab7879a474ab42fb025f6216c6cb5690e9198235e6783d8e0dbd088971c",
+        "outputBytes": 584,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a62e82d1-4584-4f38-90b8-12d87ff62e85",
+        "timestamp": "2026-11-15T02:38:03.619Z",
+        "toolId": "call_f3701e7eeca1ad3924e6e1ca",
+        "isError": false,
+        "outputSha256": "7b37cc21e9713348b132570e2c69c9791431e7701016f6c95fde23e94c2033f0",
+        "outputBytes": 1644,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "ba357916-e3ad-4f83-99ce-70ac3dc59303",
+        "timestamp": "2026-11-15T02:38:37.424Z",
+        "toolId": "call_f802039c27579e67fce060aa",
+        "isError": false,
+        "outputSha256": "36f3adbb22ac52b9ca28d4a78a311f6d2819f39c6a08813a672740959897b78d",
+        "outputBytes": 106,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "f5eb9741-0e3f-4c86-9a83-ffc8f2c422bd",
+        "timestamp": "2026-11-15T02:38:40.940Z",
+        "toolId": "call_7643dfb480d98308f83ed5ee",
+        "isError": false,
+        "outputSha256": "fce18970454f551b4becfd2ca295cf134f8147f1caea517eab7aa1340fa814e6",
+        "outputBytes": 930,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "53f1624a-0d3d-4587-ac1f-ffb2929bd196",
+        "timestamp": "2026-11-15T02:38:47.680Z",
+        "toolId": "call_fb45dd91fad392f1012d6826",
+        "isError": false,
+        "outputSha256": "556a4972d61389b55ce62798a6108cca7e3b40e50bc5ba0b82007c6475dcc042",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "083b64ac-dcd7-4ab8-9898-d6b7fc92d3aa",
+        "timestamp": "2026-11-15T02:38:59.140Z",
+        "toolId": "call_4f005bd79cec55a9a374382a",
+        "isError": false,
+        "outputSha256": "556a4972d61389b55ce62798a6108cca7e3b40e50bc5ba0b82007c6475dcc042",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "05cb50cf-ab2b-48e1-a234-edcf95a3049c",
+        "timestamp": "2026-11-15T02:39:07.851Z",
+        "toolId": "call_86bab3edf483bd78bfcf38f1",
+        "isError": false,
+        "outputSha256": "1fcf73eb5bc7ed9edb5c9e217a34e07733c3332e12718d585ccd0eda4e843506",
+        "outputBytes": 1719,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "75fe73c5-d21d-4b47-a555-fdf1d0ad52d1",
+        "timestamp": "2026-11-15T02:39:12.013Z",
+        "toolId": "call_21a167072d16c43e674ccac6",
+        "isError": false,
+        "outputSha256": "1d5b6f82b56b710ace48526e787505622c8bd88097647453aa3f4c6f04e208dc",
+        "outputBytes": 107,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "c5534d19-9070-40ac-a253-f4fe8fb82a7a",
+        "timestamp": "2026-11-15T02:39:15.112Z",
+        "toolId": "call_97e65bfb05692b47a9b27425",
+        "isError": false,
+        "outputSha256": "638e538946031cf0062e60d6b83c747c8d6385b16ca1377c4bef3fc6ca5e357d",
+        "outputBytes": 230,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "c5b8838b-be4a-4252-b3b9-87f791c74d90",
+        "timestamp": "2026-11-15T02:39:24.603Z",
+        "toolId": "call_ea98d8006b96a747fd089c5d",
+        "isError": false,
+        "outputSha256": "556a4972d61389b55ce62798a6108cca7e3b40e50bc5ba0b82007c6475dcc042",
+        "outputBytes": 121,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a044b213-4742-477e-a1bc-6e3719b4b203",
+        "timestamp": "2026-11-15T02:39:44.163Z",
+        "toolId": "call_90c207817a53b8bc3580effd",
+        "isError": false,
+        "outputSha256": "ac119b80ca4203d009e92031f74af57886210f20c6d6538ab35d77869942ab5d",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "e4bd7270-9e2f-4f73-a087-92550a73762b",
+        "timestamp": "2026-11-15T02:39:47.185Z",
+        "toolId": "call_f1ee3e9f3558642b1867129f",
+        "isError": false,
+        "outputSha256": "ac119b80ca4203d009e92031f74af57886210f20c6d6538ab35d77869942ab5d",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "57c7e261-93bd-459e-9f0a-92c6ed7d9f70",
+        "timestamp": "2026-11-15T02:39:50.919Z",
+        "toolId": "call_cb89e4f5df308204da52d90e",
+        "isError": false,
+        "outputSha256": "fc024a3216fef7e6a2a66b195caf6cdf0ff68c622face745bbd20c63cef651dd",
+        "outputBytes": 246,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "4f3a20a9-3a5d-462a-a447-76887c27490d",
+        "timestamp": "2026-11-15T02:39:56.896Z",
+        "toolId": "call_1828aa71e83556846828b9b4",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "b68c77cc-04e1-40ab-baa3-b000ee8077ba",
+        "timestamp": "2026-11-15T02:40:23.144Z",
+        "toolId": "call_e666cc46ef76dc4ca37bb95a",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "94c5b8ba-ad3e-42fd-a4f5-6f86aeb6b880",
+        "timestamp": "2026-11-15T02:40:30.336Z",
+        "toolId": "call_27cd08ab3acf3f5d37df83a8",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "39822d12-1ce1-40b4-a722-862d4ca760fe",
+        "timestamp": "2026-11-15T02:40:34.187Z",
+        "toolId": "call_84603be0fbe534ace4f3910d",
+        "isError": false,
+        "outputSha256": "ac119b80ca4203d009e92031f74af57886210f20c6d6538ab35d77869942ab5d",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "2de2ef97-c290-4d88-9eb4-f45ae2cea5dd",
+        "timestamp": "2026-11-15T02:40:36.881Z",
+        "toolId": "call_abb9e1c3374b8c65b63c1d84",
+        "isError": false,
+        "outputSha256": "ac119b80ca4203d009e92031f74af57886210f20c6d6538ab35d77869942ab5d",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "0df98a52-2863-43f0-a7ca-e315d7a673e9",
+        "timestamp": "2026-11-15T02:40:44.461Z",
+        "toolId": "call_e3032d6aa080aade3eff30d0",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "3f2f69b6-3c8a-417d-b1d9-93454b899e1c",
+        "timestamp": "2026-11-15T02:40:52.025Z",
+        "toolId": "call_b2e4c64b0dd59706506d4453",
+        "isError": false,
+        "outputSha256": "0ce920d060102760249f9fd455ea5c86c6009938cf21561ab434c1098c499566",
+        "outputBytes": 1904,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "3ab08b44-2b90-4c98-817e-74cc299104f1",
+        "timestamp": "2026-11-15T02:40:56.290Z",
+        "toolId": "call_e88ee6d64dbb9e5aa9a805e3",
+        "isError": false,
+        "outputSha256": "ac119b80ca4203d009e92031f74af57886210f20c6d6538ab35d77869942ab5d",
+        "outputBytes": 114,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "d1066032-d9e3-4da6-b6b0-6e1d0be51e17",
+        "timestamp": "2026-11-15T02:41:00.594Z",
+        "toolId": "call_5a16c16c0b2833b7eea4ae71",
+        "isError": false,
+        "outputSha256": "86cae74b4545226910d8a65ba8883129a2e4fcac14e05c60122c487072e21aba",
+        "outputBytes": 563,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "e691fea8-aee7-4ce1-87d8-f5f2bcd33746",
+        "timestamp": "2026-11-15T02:41:07.169Z",
+        "toolId": "call_b3f795e140dcc40d360860e8",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "3e20b296-3e77-438f-9c42-a4c8c9f9b9b9",
+        "timestamp": "2026-11-15T02:41:11.014Z",
+        "toolId": "call_6c03db174e0053e4d649ff64",
+        "isError": false,
+        "outputSha256": "bcbe4db9d8863e8ffd803bb5f1140cde40a98fefe1f3a186a880b9d0daf01c05",
+        "outputBytes": 115,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "851846ab-0241-4055-82e2-a1207efd4a34",
+        "timestamp": "2026-11-15T02:41:14.597Z",
+        "toolId": "call_3ebadf39c746af5af8014c97",
+        "isError": false,
+        "outputSha256": "fc024a3216fef7e6a2a66b195caf6cdf0ff68c622face745bbd20c63cef651dd",
+        "outputBytes": 246,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "c4cd2404-5889-4f79-be86-18b826eb3404",
+        "timestamp": "2026-11-15T02:41:21.662Z",
+        "toolId": "call_5813de2645ac57c45fbd7487",
+        "isError": false,
+        "outputSha256": "bcbe4db9d8863e8ffd803bb5f1140cde40a98fefe1f3a186a880b9d0daf01c05",
+        "outputBytes": 115,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "78990722-a14d-4c33-b55a-915fb9c8ffe9",
+        "timestamp": "2026-11-15T02:41:25.149Z",
+        "toolId": "call_e9f887c4ee4185f55477a94e",
+        "isError": false,
+        "outputSha256": "74142385a4ffe7920236b681e8ca3dcc09ea6d043587c25ad0690e288a1741b5",
+        "outputBytes": 129,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "3974dcc5-d342-4f28-b414-c85b0aa721c8",
+        "timestamp": "2026-11-15T02:42:24.495Z",
+        "toolId": "call_a7f390a1462052a0141d5963",
+        "isError": false,
+        "outputSha256": "518f54cc38a3106c65855012296842f70f9d89564bfd1a11f958aae3a4f62742",
+        "outputBytes": 534,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      },
+      {
+        "recordUuid": "a3f4ff07-70d0-4e9e-b137-22784f046be8",
+        "timestamp": "2026-11-15T02:42:45.406Z",
+        "toolId": "call_651af31fa3396a7808090dc7",
+        "isError": false,
+        "outputSha256": "a6df8f41e8faa91048d5ef7bdf5b7e6665f446b9757e48eeb30a054d5b6aaf5c",
+        "outputBytes": 84,
+        "observedExitCodes": [],
+        "successfulWrite": false,
+        "outputPrefix": null
+      }
+    ],
+    "temporaryReferences": [
+      "/tmp/ambiguity.patch",
+      "/tmp/ambiguity2.patch",
+      "/tmp/boundary.patch",
+      "/tmp/check_engine.py",
+      "/tmp/check_engine2.py",
+      "/tmp/check_prior.py",
+      "/tmp/check_resolver.py",
+      "/tmp/check_scenarios.py",
+      "/tmp/check_synthetic.py",
+      "/tmp/check_validator.py",
+      "/tmp/disclosure.patch",
+      "/tmp/failed_flag.patch",
+      "/tmp/handler.patch",
+      "/tmp/import_threading.patch",
+      "/tmp/imports.patch",
+      "/tmp/make_patch.py",
+      "/tmp/make_test_patch.py",
+      "/tmp/navia-synth.bin",
+      "/tmp/navia-synthetic-observation.bin",
+      "/tmp/navia-synthetic-payload.bin",
+      "/tmp/obs_block.patch",
+      "/tmp/obs_new.py",
+      "/tmp/obs_new2.py",
+      "/tmp/obs_new3.py",
+      "/tmp/obs_new4.py",
+      "/tmp/parse_shape.patch",
+      "/tmp/prior_trace.patch",
+      "/tmp/resolver_test.patch",
+      "/tmp/restore.patch",
+      "/tmp/route.patch",
+      "/tmp/route2.patch",
+      "/tmp/sentinel_test.patch",
+      "/tmp/settle.patch",
+      "/tmp/test_block.patch",
+      "/tmp/test_block.py",
+      "/tmp/test_block2.py",
+      "/tmp/test_block3.py",
+      "/tmp/trace_lines.py",
+      "/tmp/unrelated.patch",
+      "/tmp/validator_aggregate.patch",
+      "/tmp/wr1.txt"
+    ],
+    "sourceUnchanged": true,
+    "executionPerformed": false,
+    "ignoredReference": {
+      "file": "/tmp/arg0-linux",
+      "reason": "substring from .codex/tmp tooling path, not a top-level /tmp residue; never searched or cleaned"
+    },
+    "scanLimitDisclosures": [
+      "Initial parser stopped at10000 lines before result; exact wc found19204; same45MB record then bounded to19204",
+      "One740-byte NUL-only invalid line14191 retained as unrecoverable; cannot prove global-zero extra writes",
+      "First large sanitized stdout was truncated; no artifact from that result; compact bounded re-read recovered valid JSON",
+      "Initial static reconstruction refused a variable-based replace for one file; final literal-variable data reconstruction matches all5, without executing captured code"
+    ],
+    "newCliRequests": 0,
+    "mirrorExecutionPerformed": false,
+    "recordSha256": "fc4ef597dfca0c1e11e38106a2b46eafeeb60c59a5117b4e486886b367b39a17",
+    "recordBytesActual": 45062039
+  },
+  "inventory": {
+    "rows": [
+      {
+        "file": "/tmp/ambiguity.patch",
+        "kind": "file",
+        "bytes": 759,
+        "sha256": "bf5b15fad308e4bbbc8db251d1893d38050846d5853d21ff99cc8a2335c4aa6b",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063907,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709556125.1602,
+        "ctimeMs": 1794709556132.9543,
+        "latestWrite": {
+          "toolId": "call_a785e2cb974930a9afa86f93",
+          "sha256": "bf5b15fad308e4bbbc8db251d1893d38050846d5853d21ff99cc8a2335c4aa6b",
+          "bytes": 759,
+          "at": "2026-11-15T02:25:56.065Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/ambiguity2.patch",
+        "kind": "file",
+        "bytes": 761,
+        "sha256": "b516d14dc40de9b8642c277cbc2e6547d59fbc9729496eb75f4f7f12f123932d",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063912,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709563969.1304,
+        "ctimeMs": 1794709563973.0256,
+        "latestWrite": {
+          "toolId": "call_c86908a9e3596a6be664fdc2",
+          "sha256": "b516d14dc40de9b8642c277cbc2e6547d59fbc9729496eb75f4f7f12f123932d",
+          "bytes": 761,
+          "at": "2026-11-15T02:26:03.910Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/boundary.patch",
+        "kind": "file",
+        "bytes": 645,
+        "sha256": "7a6efddeb16e7e1bca4ef675ef74a3d21bcdb15906b5f13a32c0173324818c8b",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063812,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709182600.8838,
+        "ctimeMs": 1794709182608.6724,
+        "latestWrite": {
+          "toolId": "call_bdc9de7b6c724742e9fe8101",
+          "sha256": "7a6efddeb16e7e1bca4ef675ef74a3d21bcdb15906b5f13a32c0173324818c8b",
+          "bytes": 645,
+          "at": "2026-11-15T02:19:42.566Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/check_engine.py",
+        "kind": "file",
+        "bytes": 6281,
+        "sha256": "0cd11dfea18c2c122c23bcbdb324eb32808c67f1a46f973ff0e77174554e1ca4",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063841,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709221377.8147,
+        "ctimeMs": 1794709221377.8147,
+        "latestWrite": {
+          "toolId": "call_7f241d21afb51c32cb19aa6b",
+          "sha256": "9b0c556f8e2a295853086784533163d3bafb37efbc9ec3d8de69446adcd6f342",
+          "bytes": 5649,
+          "at": "2026-11-15T02:20:09.335Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/check_engine2.py",
+        "kind": "file",
+        "bytes": 5669,
+        "sha256": "fb98ccd101c5806423b0bf15b55f8bb13533dc997b2a06d280553521b318b423",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063484,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709230766.4275,
+        "ctimeMs": 1794709230770.3223,
+        "latestWrite": {
+          "toolId": "call_4de738bf92c7764048d316d3",
+          "sha256": "fb98ccd101c5806423b0bf15b55f8bb13533dc997b2a06d280553521b318b423",
+          "bytes": 5669,
+          "at": "2026-11-15T02:20:30.721Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/check_prior.py",
+        "kind": "file",
+        "bytes": 559,
+        "sha256": "bd45d59124560aa739f7829ae54af16a3e0da530362601ad0aeebff7341a7ae8",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063979,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709618984.0605,
+        "ctimeMs": 1794709618984.0605,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/check_resolver.py",
+        "kind": "file",
+        "bytes": 2321,
+        "sha256": "c0441b293dddecf67e428211d1192a8a02f62fdef843f762b5823fb88506d847",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 1039586,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709163541.9119,
+        "ctimeMs": 1794709163541.9119,
+        "latestWrite": {
+          "toolId": "call_05100b22519611abfb4685cd",
+          "sha256": "593ea5600335e5a1eb7f03d68c76d5e89bc01ce6fb7db831a0a5a9f6265bb8df",
+          "bytes": 2286,
+          "at": "2026-11-15T02:19:20.031Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/check_scenarios.py",
+        "kind": "file",
+        "bytes": 5482,
+        "sha256": "76ecf6b3bea3efdf6f9a8479ab9acb2770b8d1b82e1982aa2234410f27a8fefd",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 1039708,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709530124.9226,
+        "ctimeMs": 1794709530124.9226,
+        "latestWrite": {
+          "toolId": "call_30ce01192f1236d68b7dcc5a",
+          "sha256": "57b7a1fd453b0e3634cd4d476096c0fe8655c514d3a67a6300d1dc267791ee7f",
+          "bytes": 4905,
+          "at": "2026-11-15T02:24:22.937Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/check_synthetic.py",
+        "kind": "file",
+        "bytes": 1856,
+        "sha256": "0af40648f85cbd76f566faa8428acac33252b54208f8b25af65f2798ef14bffc",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063889,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709453545.4233,
+        "ctimeMs": 1794709453549.3167,
+        "latestWrite": {
+          "toolId": "call_bc07373ffb0b66e5fd01eea5",
+          "sha256": "0af40648f85cbd76f566faa8428acac33252b54208f8b25af65f2798ef14bffc",
+          "bytes": 1856,
+          "at": "2026-11-15T02:24:13.466Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/check_validator.py",
+        "kind": "file",
+        "bytes": 4827,
+        "sha256": "601d6ebee849ad5be7341f2ceae35d440deb4cfe1801c6a3bd2e887ffa3d7cfe",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063918,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709579491.8345,
+        "ctimeMs": 1794709579491.8345,
+        "latestWrite": {
+          "toolId": "call_c3d33a09865f8cdefc017cc6",
+          "sha256": "d8ea294168a2e3fc4066c7e2174d80c8671f74cafcde1ac13b6ce64727f8cbd4",
+          "bytes": 4615,
+          "at": "2026-11-15T02:26:12.224Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/disclosure.patch",
+        "kind": "file",
+        "bytes": 910,
+        "sha256": "7664561183724ade2ac023d73baa5c37f384089e8c85af7e65f6f678c2be37df",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 470669,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709630569.297,
+        "ctimeMs": 1794709630573.1926,
+        "latestWrite": {
+          "toolId": "call_7155bb59e604512c9aa1cb7b",
+          "sha256": "7664561183724ade2ac023d73baa5c37f384089e8c85af7e65f6f678c2be37df",
+          "bytes": 910,
+          "at": "2026-11-15T02:27:10.502Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/failed_flag.patch",
+        "kind": "file",
+        "bytes": 2157,
+        "sha256": "d4f1bc0038d7a201676e1f93a9b732ffbe5ad34cb92f4fc78264f29aba3553b1",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063978,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709651170.456,
+        "ctimeMs": 1794709651178.249,
+        "latestWrite": {
+          "toolId": "call_c37a1d04dde14273e48b948f",
+          "sha256": "d4f1bc0038d7a201676e1f93a9b732ffbe5ad34cb92f4fc78264f29aba3553b1",
+          "bytes": 2157,
+          "at": "2026-11-15T02:27:31.124Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/handler.patch",
+        "kind": "file",
+        "bytes": 798,
+        "sha256": "114b9a73088eb4c87de7ad3b85732beb35ee85a87f6fa1fd1604c39a2a8b369c",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063719,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709312326.314,
+        "ctimeMs": 1794709312330.2083,
+        "latestWrite": {
+          "toolId": "call_fac5b8ff5fe9dfe5e9990051",
+          "sha256": "114b9a73088eb4c87de7ad3b85732beb35ee85a87f6fa1fd1604c39a2a8b369c",
+          "bytes": 798,
+          "at": "2026-11-15T02:21:52.284Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/import_threading.patch",
+        "kind": "file",
+        "bytes": 208,
+        "sha256": "52451e0d7c7c137f2c7f20b7789fb4dd0e3cb974330266f3a039a2c1436a4040",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063864,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709448332.5452,
+        "ctimeMs": 1794709448340.33,
+        "latestWrite": {
+          "toolId": "call_524c0e26654601d5bb903e36",
+          "sha256": "52451e0d7c7c137f2c7f20b7789fb4dd0e3cb974330266f3a039a2c1436a4040",
+          "bytes": 208,
+          "at": "2026-11-15T02:24:08.302Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/imports.patch",
+        "kind": "file",
+        "bytes": 2056,
+        "sha256": "1c7cccbc264db3e90e8684cf3e42966aa3b5b7132b240d2e21d1762207c9bbb9",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063826,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709167903.3123,
+        "ctimeMs": 1794709167907.207,
+        "latestWrite": {
+          "toolId": "call_548902ddd75c9ca723996f1d",
+          "sha256": "1c7cccbc264db3e90e8684cf3e42966aa3b5b7132b240d2e21d1762207c9bbb9",
+          "bytes": 2056,
+          "at": "2026-11-15T02:19:27.849Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/make_patch.py",
+        "kind": "file",
+        "bytes": 1521,
+        "sha256": "fddafd2f0ffbd7b6152f739d2aab7a7e1965e7884b92e22210aabc8bbb6e4ba3",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063814,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709138637.8464,
+        "ctimeMs": 1794709138637.8464,
+        "latestWrite": {
+          "toolId": "call_e2e06b09397829e885ff7288",
+          "sha256": "83ab8850f5850f02fcf75d110ba5a3b9a4384df59e9c2fedbe795e51c3a69615",
+          "bytes": 1521,
+          "at": "2026-11-15T02:18:51.469Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/make_test_patch.py",
+        "kind": "file",
+        "bytes": 1739,
+        "sha256": "13bb096b3342b9c0bd2528722d91ec43ce5ed9a778cd7d905f7dde083fbef480",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063865,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709439529.384,
+        "ctimeMs": 1794709439533.266,
+        "latestWrite": {
+          "toolId": "call_7f2d64af3b2fae69c9c7f29e",
+          "sha256": "13bb096b3342b9c0bd2528722d91ec43ce5ed9a778cd7d905f7dde083fbef480",
+          "bytes": 1739,
+          "at": "2026-11-15T02:23:59.495Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/navia-synth.bin",
+        "kind": "file",
+        "bytes": 5,
+        "sha256": "0c1d7815b00bdaf22e2fb5273c7cfb80d6bdd61f35dcb12d45b35176dbaaf109",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063898,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709653846.1497,
+        "ctimeMs": 1794709653846.1497,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/navia-synthetic-observation.bin",
+        "kind": "file",
+        "bytes": 5,
+        "sha256": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063844,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709314804.6462,
+        "ctimeMs": 1794709314804.6462,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/navia-synthetic-payload.bin",
+        "kind": "file",
+        "bytes": 5,
+        "sha256": "ffb38b22ee3e0ca90325ebce953a9846990f292faf44c50498771602e31cb61f",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063897,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709654183.9585,
+        "ctimeMs": 1794709654183.9585,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/obs_block.patch",
+        "kind": "file",
+        "bytes": 57950,
+        "sha256": "9c24f859eacbdb1842b8496e5fcc7a95e2870d0da3cd5f2d4a98588cb4a4a01d",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063816,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709138648.9497,
+        "ctimeMs": 1794709138648.9497,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/obs_new.py",
+        "kind": "file",
+        "bytes": 11842,
+        "sha256": "6dbcb471d7fe127d9758987522d982c741e0a1227b891f92fd24851e17cae1c5",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063800,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709085084.5342,
+        "ctimeMs": 1794709085092.3237,
+        "latestWrite": {
+          "toolId": "call_ac9705a672c82f32dbd668cb",
+          "sha256": "6dbcb471d7fe127d9758987522d982c741e0a1227b891f92fd24851e17cae1c5",
+          "bytes": 11842,
+          "at": "2026-11-15T02:18:05.040Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/obs_new2.py",
+        "kind": "file",
+        "bytes": 7117,
+        "sha256": "2574cb1335dc6c4a9c70c817a68a5581fd3761058e6b0b983fb1b4c33e418523",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063810,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709092611.991,
+        "ctimeMs": 1794709092619.7803,
+        "latestWrite": {
+          "toolId": "call_9cd9ac681a9c0c70386f382a",
+          "sha256": "2574cb1335dc6c4a9c70c817a68a5581fd3761058e6b0b983fb1b4c33e418523",
+          "bytes": 7117,
+          "at": "2026-11-15T02:18:12.573Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/obs_new3.py",
+        "kind": "file",
+        "bytes": 9608,
+        "sha256": "52b9dd15fe671cefbdacde2603bea8da6510e0105254a4ba46debab6019c5880",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063520,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709117941.3076,
+        "ctimeMs": 1794709117949.098,
+        "latestWrite": {
+          "toolId": "call_6f3ef9dbc805eb0f85f094ee",
+          "sha256": "52b9dd15fe671cefbdacde2603bea8da6510e0105254a4ba46debab6019c5880",
+          "bytes": 9608,
+          "at": "2026-11-15T02:18:37.898Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/obs_new4.py",
+        "kind": "file",
+        "bytes": 8858,
+        "sha256": "57251deea5b5d0a2d1749f0161c230215d2f375af89f2a818ba7654144c40d0f",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063802,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709125492.2188,
+        "ctimeMs": 1794709125496.1133,
+        "latestWrite": {
+          "toolId": "call_59e7a6178e34772f2153058a",
+          "sha256": "57251deea5b5d0a2d1749f0161c230215d2f375af89f2a818ba7654144c40d0f",
+          "bytes": 8858,
+          "at": "2026-11-15T02:18:45.442Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/parse_shape.patch",
+        "kind": "file",
+        "bytes": 1417,
+        "sha256": "6abe0b6b09cd13e77aee64f5a67c19b0064f341a7c1eb27dbdfc26b797feda43",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063858,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709515849.7163,
+        "ctimeMs": 1794709515853.634,
+        "latestWrite": {
+          "toolId": "call_753fcfbb226c776837eb1758",
+          "sha256": "6abe0b6b09cd13e77aee64f5a67c19b0064f341a7c1eb27dbdfc26b797feda43",
+          "bytes": 1417,
+          "at": "2026-11-15T02:25:15.789Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/prior_trace.patch",
+        "kind": "file",
+        "bytes": 1134,
+        "sha256": "1f2ee8b91cdd9d842d07516513e1b4a646bd2ca22e132b2c854a46542b6bdc34",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063901,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709613942.0864,
+        "ctimeMs": 1794709613949.8774,
+        "latestWrite": {
+          "toolId": "call_80153df0df0d96a6069c5a93",
+          "sha256": "1f2ee8b91cdd9d842d07516513e1b4a646bd2ca22e132b2c854a46542b6bdc34",
+          "bytes": 1134,
+          "at": "2026-11-15T02:26:53.887Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/resolver_test.patch",
+        "kind": "file",
+        "bytes": 1784,
+        "sha256": "482ee0eb9d2fc8753644ef29852e540463d2d8ee9209622a27a16b761d92c987",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063893,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709552707.3882,
+        "ctimeMs": 1794709552715.1824,
+        "latestWrite": {
+          "toolId": "call_b6863d9d1b80906c221464f3",
+          "sha256": "482ee0eb9d2fc8753644ef29852e540463d2d8ee9209622a27a16b761d92c987",
+          "bytes": 1784,
+          "at": "2026-11-15T02:25:52.647Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/restore.patch",
+        "kind": "file",
+        "bytes": 1747,
+        "sha256": "b9531a0dbd0d12a4ca24d148d3e8e6b70e68e22ee032afd1494bf9c650c6e426",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063733,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709245557.4048,
+        "ctimeMs": 1794709245561.299,
+        "latestWrite": {
+          "toolId": "call_970fe8dc703e697dc4f1860d",
+          "sha256": "b9531a0dbd0d12a4ca24d148d3e8e6b70e68e22ee032afd1494bf9c650c6e426",
+          "bytes": 1747,
+          "at": "2026-11-15T02:20:45.512Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/route.patch",
+        "kind": "file",
+        "bytes": 3676,
+        "sha256": "4185cb34d8bdde25633a265323a68e0c2c6e461c7e4f4a1fa6ba03a83b529f0e",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063815,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709148458.4067,
+        "ctimeMs": 1794709148462.3013,
+        "latestWrite": {
+          "toolId": "call_df079b70cd5a15a0eb268e2a",
+          "sha256": "4185cb34d8bdde25633a265323a68e0c2c6e461c7e4f4a1fa6ba03a83b529f0e",
+          "bytes": 3676,
+          "at": "2026-11-15T02:19:08.421Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/route2.patch",
+        "kind": "file",
+        "bytes": 2020,
+        "sha256": "1e9ee2c12b8502cbec3ca6de99ddc12b0215a357d5ce64017846cea6d4490267",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063849,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709248260.0056,
+        "ctimeMs": 1794709248263.9,
+        "latestWrite": {
+          "toolId": "call_f637d4aef692966d8e87c167",
+          "sha256": "1e9ee2c12b8502cbec3ca6de99ddc12b0215a357d5ce64017846cea6d4490267",
+          "bytes": 2020,
+          "at": "2026-11-15T02:20:48.216Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/sentinel_test.patch",
+        "kind": "file",
+        "bytes": 869,
+        "sha256": "bd07ff99fffea1488f3aaa60c0c062977b4a47e78dfaeeb27b2aa794e7f304f0",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063900,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709527590.9326,
+        "ctimeMs": 1794709527594.965,
+        "latestWrite": {
+          "toolId": "call_efd79400e50b89ae9de21d36",
+          "sha256": "bd07ff99fffea1488f3aaa60c0c062977b4a47e78dfaeeb27b2aa794e7f304f0",
+          "bytes": 869,
+          "at": "2026-11-15T02:25:27.536Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/settle.patch",
+        "kind": "file",
+        "bytes": 720,
+        "sha256": "43078bea776dedb68e0d018d22ddbd7fca9fc84a29357b60910b1497f5f903b1",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063946,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709586080.3809,
+        "ctimeMs": 1794709586084.278,
+        "latestWrite": {
+          "toolId": "call_bc86c331f4c77a6ceb9cfde8",
+          "sha256": "43078bea776dedb68e0d018d22ddbd7fca9fc84a29357b60910b1497f5f903b1",
+          "bytes": 720,
+          "at": "2026-11-15T02:26:26.033Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/test_block.patch",
+        "kind": "file",
+        "bytes": 67303,
+        "sha256": "78f3703c1003d2a91b3dca6f5bc88a2009424516647ab99d9242d69c40bd1a1e",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063867,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709441743.489,
+        "ctimeMs": 1794709441743.489,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/test_block.py",
+        "kind": "file",
+        "bytes": 14992,
+        "sha256": "78407099037354315323275f9c7459df045ce28b31c78780dfbad64b3665127e",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063845,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709374737.5166,
+        "ctimeMs": 1794709374741.404,
+        "latestWrite": {
+          "toolId": "call_769ee31b0b5cf42d6f011c05",
+          "sha256": "78407099037354315323275f9c7459df045ce28b31c78780dfbad64b3665127e",
+          "bytes": 14992,
+          "at": "2026-11-15T02:22:54.691Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/test_block2.py",
+        "kind": "file",
+        "bytes": 26749,
+        "sha256": "fc462d1b77875e15a18253242747bbd06afeca6980d425d846bad9159b0c7e52",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063861,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709412604.5557,
+        "ctimeMs": 1794709412608.451,
+        "latestWrite": {
+          "toolId": "call_19ec43aed71c82aa9eb3232a",
+          "sha256": "fc462d1b77875e15a18253242747bbd06afeca6980d425d846bad9159b0c7e52",
+          "bytes": 26749,
+          "at": "2026-11-15T02:23:32.564Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/test_block3.py",
+        "kind": "file",
+        "bytes": 7323,
+        "sha256": "c5d4c794ae7109bcdc0e0aad95af4e0e163126998e81dab1f5347eba991c3624",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063853,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709433348.1897,
+        "ctimeMs": 1794709433355.9917,
+        "latestWrite": {
+          "toolId": "call_a1b1da082e0183ab03f58c88",
+          "sha256": "c5d4c794ae7109bcdc0e0aad95af4e0e163126998e81dab1f5347eba991c3624",
+          "bytes": 7323,
+          "at": "2026-11-15T02:23:53.313Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/trace_lines.py",
+        "kind": "file",
+        "bytes": 2946,
+        "sha256": "f55670ef294a91fa95974391cf6629bc3b0e5293fe50b9fd30323eb6d75b1c7f",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063862,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709501407.0608,
+        "ctimeMs": 1794709501407.0608,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      },
+      {
+        "file": "/tmp/unrelated.patch",
+        "kind": "file",
+        "bytes": 642,
+        "sha256": "4f5e136fea271698d22b44904b21761552c9bff84142e517645aca1fec9e026c",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063904,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709537772.6675,
+        "ctimeMs": 1794709537776.5347,
+        "latestWrite": {
+          "toolId": "call_d1147d07dee17103475e8529",
+          "sha256": "4f5e136fea271698d22b44904b21761552c9bff84142e517645aca1fec9e026c",
+          "bytes": 642,
+          "at": "2026-11-15T02:25:37.724Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/validator_aggregate.patch",
+        "kind": "file",
+        "bytes": 1157,
+        "sha256": "a9eed7c2517778977f46c12d325cd320bc69b5930716fc8519be45b0487ecd25",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3063947,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794709588621.3098,
+        "ctimeMs": 1794709588625.207,
+        "latestWrite": {
+          "toolId": "call_900e24036c3fd70afaf94c2c",
+          "sha256": "a9eed7c2517778977f46c12d325cd320bc69b5930716fc8519be45b0487ecd25",
+          "bytes": 1157,
+          "at": "2026-11-15T02:26:28.564Z",
+          "successful": true
+        },
+        "latestWriteByteMatch": true
+      },
+      {
+        "file": "/tmp/wr1.txt",
+        "kind": "file",
+        "bytes": 36376,
+        "sha256": "17ffdc2e6c959105511486137b92524650aa09d39cad0650cd42e7fbeba66c7e",
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 3064070,
+        "nlink": 1,
+        "mode": 420,
+        "mtimeMs": 1794710250787.734,
+        "ctimeMs": 1794710250787.734,
+        "latestWrite": null,
+        "latestWriteByteMatch": false
+      }
+    ],
+    "total": 41,
+    "directWriteMatches": 28
+  },
+  "heldSourceSha256": "e2ba2f3c33c6c205aa6ce80e5cdbbe0718cf36c2970f0565af2f377a8f3e4756",
+  "source26Protected8Stable": true,
+  "ownershipNotYetIndependentlyAccepted": true
+}

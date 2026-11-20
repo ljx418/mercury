@@ -1,0 +1,1158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/definitions/v1",
+  "title": "GC-B6AE D1: definitions",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "$ref": "#/$defs/Binding",
+  "$defs": {
+    "V21Sha256": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Sha256"
+    },
+    "V21TaskId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/TaskId"
+    },
+    "V21EvidenceId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/EvidenceId"
+    },
+    "V21EvidenceIds": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/EvidenceIds"
+    },
+    "V21RegionName": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/RegionName"
+    },
+    "V21ClaimId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/ClaimId"
+    },
+    "V21Binding": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Binding"
+    },
+    "V21Brief": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Brief"
+    },
+    "V21Claim": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Claim"
+    },
+    "V21Chapter": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter"
+    },
+    "V21Region": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Region"
+    },
+    "V21Quality": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Quality"
+    },
+    "V21FailureCode": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/FailureCode"
+    },
+    "V21Receipt": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Receipt"
+    },
+    "V21ProviderFinishReason": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/ProviderFinishReason"
+    },
+    "Sha256": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Sha256"
+    },
+    "TaskId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/TaskId"
+    },
+    "SourceIdentity": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Binding/properties/sourceIdentity"
+    },
+    "EvidenceId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/EvidenceId"
+    },
+    "EvidenceIds": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/EvidenceIds"
+    },
+    "ChapterId": {
+      "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/chapterId"
+    },
+    "Uuid": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$(?![\\s\\S])",
+      "$comment": "Candidate canonical lowercase non-nil RFC variant UUID; minting policy requires D1 approval."
+    },
+    "DependencyGeneration": {
+      "type": "string",
+      "pattern": "^depgen_[a-f0-9]{64}$"
+    },
+    "AcquisitionRecordId": {
+      "type": "string",
+      "pattern": "^mar_[a-f0-9]{32}$"
+    },
+    "UtcTimestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$(?![\\s\\S])",
+      "$comment": "Cache owner's millisecond UTC spelling with bounded components. Calendar validity, nonzero year and strict round trip require semantic validation; no optional format checker is assumed."
+    },
+    "Rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "properties": {
+        "numerator": {
+          "type": "string",
+          "pattern": "^(?:0|-?(?:[1-9][0-9]{0,37}|[1-2][0-9]{38}|3[0-3][0-9]{37}|340[0-1][0-9]{35}|3402[0-7][0-9]{34}|34028[0-1][0-9]{33}|340282[0-2][0-9]{32}|3402823[0-5][0-9]{31}|34028236[0-5][0-9]{30}|340282366[0-8][0-9]{29}|3402823669[0-1][0-9]{28}|340282366920[0-8][0-9]{26}|3402823669209[0-2][0-9]{25}|34028236692093[0-7][0-9]{24}|340282366920938[0-3][0-9]{23}|3402823669209384[0-5][0-9]{22}|34028236692093846[0-2][0-9]{21}|340282366920938463[0-3][0-9]{20}|3402823669209384634[0-5][0-9]{19}|34028236692093846346[0-2][0-9]{18}|340282366920938463463[0-2][0-9]{17}|3402823669209384634633[0-6][0-9]{16}|34028236692093846346337[0-3][0-9]{15}|340282366920938463463374[0-5][0-9]{14}|34028236692093846346337460[0-6][0-9]{12}|340282366920938463463374607[0-3][0-9]{11}|3402823669209384634633746074[0-2][0-9]{10}|340282366920938463463374607430[0-9]{9}|340282366920938463463374607431[0-6][0-9]{8}|3402823669209384634633746074317[0-5][0-9]{7}|34028236692093846346337460743176[0-7][0-9]{6}|340282366920938463463374607431768[0-1][0-9]{5}|34028236692093846346337460743176820[0-9]{4}|340282366920938463463374607431768210[0-9]{3}|340282366920938463463374607431768211[0-3][0-9]{2}|3402823669209384634633746074317682114[0-4][0-9]{1}|34028236692093846346337460743176821145[0-4]|340282366920938463463374607431768211455))$(?![\\s\\S])"
+        },
+        "denominator": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,37}|[1-2][0-9]{38}|3[0-3][0-9]{37}|340[0-1][0-9]{35}|3402[0-7][0-9]{34}|34028[0-1][0-9]{33}|340282[0-2][0-9]{32}|3402823[0-5][0-9]{31}|34028236[0-5][0-9]{30}|340282366[0-8][0-9]{29}|3402823669[0-1][0-9]{28}|340282366920[0-8][0-9]{26}|3402823669209[0-2][0-9]{25}|34028236692093[0-7][0-9]{24}|340282366920938[0-3][0-9]{23}|3402823669209384[0-5][0-9]{22}|34028236692093846[0-2][0-9]{21}|340282366920938463[0-3][0-9]{20}|3402823669209384634[0-5][0-9]{19}|34028236692093846346[0-2][0-9]{18}|340282366920938463463[0-2][0-9]{17}|3402823669209384634633[0-6][0-9]{16}|34028236692093846346337[0-3][0-9]{15}|340282366920938463463374[0-5][0-9]{14}|34028236692093846346337460[0-6][0-9]{12}|340282366920938463463374607[0-3][0-9]{11}|3402823669209384634633746074[0-2][0-9]{10}|340282366920938463463374607430[0-9]{9}|340282366920938463463374607431[0-6][0-9]{8}|3402823669209384634633746074317[0-5][0-9]{7}|34028236692093846346337460743176[0-7][0-9]{6}|340282366920938463463374607431768[0-1][0-9]{5}|34028236692093846346337460743176820[0-9]{4}|340282366920938463463374607431768210[0-9]{3}|340282366920938463463374607431768211[0-3][0-9]{2}|3402823669209384634633746074317682114[0-4][0-9]{1}|34028236692093846346337460743176821145[0-4]|340282366920938463463374607431768211455)$(?![\\s\\S])"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "numerator": {
+                "const": "0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "denominator": {
+                "const": "1"
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Reduced fraction; gcd=1 requires semantic validation. Magnitude <= 2^128-1. Signed canonical numerator, positive canonical denominator."
+    },
+    "PositiveRational": {
+      "allOf": [
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+        },
+        {
+          "properties": {
+            "numerator": {
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        }
+      ]
+    },
+    "NonnegativeRational": {
+      "allOf": [
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+        },
+        {
+          "properties": {
+            "numerator": {
+              "pattern": "^(?:0|[1-9][0-9]*)$"
+            }
+          }
+        }
+      ]
+    },
+    "ZeroRational": {
+      "const": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "DecodedPts": {
+      "type": "string",
+      "pattern": "^(?:0|(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)|-(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-7]|9223372036854775808))$(?![\\s\\S])"
+    },
+    "Binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "taskRevision",
+        "sourceIdentity",
+        "sourceBindingId",
+        "sourceMediaSha256",
+        "dependencyGeneration",
+        "semanticGenerationId",
+        "evidenceCatalogSha256",
+        "derivativeSha256",
+        "providerReceiptSha256",
+        "authorityEpoch"
+      ],
+      "properties": {
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+        },
+        "taskRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sourceIdentity": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+        },
+        "sourceBindingId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "sourceMediaSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "dependencyGeneration": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DependencyGeneration"
+        },
+        "semanticGenerationId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "evidenceCatalogSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "derivativeSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "providerReceiptSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "authorityEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "DisplayError": {
+      "type": "string",
+      "enum": [
+        "DISPLAY_SOURCE_UNAVAILABLE",
+        "DISPLAY_SOURCE_DRIFT",
+        "DISPLAY_STALE_BINDING",
+        "DISPLAY_REVOKED",
+        "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+        "DISPLAY_FRAME_TIME_AMBIGUOUS",
+        "DISPLAY_WINDOW_UNCOVERED",
+        "DISPLAY_BUDGET_EXHAUSTED",
+        "DISPLAY_DECODE_FAILED",
+        "DISPLAY_CLEANUP_FAILED",
+        "DISPLAY_RECOVERY_ABORTED",
+        "DISPLAY_STORAGE_QUOTA_EXCEEDED"
+      ]
+    },
+    "TimelineMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "streamIndex",
+        "origin",
+        "sectionOffset",
+        "sourceDuration",
+        "mappingReceiptSha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "affine-v1"
+        },
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "origin": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+        },
+        "sectionOffset": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ZeroRational"
+        },
+        "sourceDuration": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+        },
+        "mappingReceiptSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "Frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frameId",
+        "sourceEvidenceId",
+        "requestedTarget",
+        "streamIndex",
+        "decodedPts",
+        "decodeOrdinal",
+        "timeBase",
+        "timelineTime",
+        "pngSha256",
+        "pixelSha256",
+        "byteLength",
+        "widthPx",
+        "heightPx",
+        "pixelTransformId"
+      ],
+      "properties": {
+        "frameId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "sourceEvidenceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+            }
+          ]
+        },
+        "requestedTarget": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "decodedPts": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DecodedPts"
+        },
+        "decodeOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timeBase": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+        },
+        "timelineTime": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "pngSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "pixelSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8388608
+        },
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "heightPx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "pixelTransformId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PixelTransformId"
+        }
+      }
+    },
+    "Chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapterId",
+        "order",
+        "startMs",
+        "endMs",
+        "evidenceIds",
+        "frameId",
+        "seekTarget"
+      ],
+      "properties": {
+        "chapterId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+        },
+        "order": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/order"
+        },
+        "startMs": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/startMs"
+        },
+        "endMs": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/endMs"
+        },
+        "evidenceIds": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceIds"
+        },
+        "frameId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+        },
+        "seekTarget": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        }
+      }
+    },
+    "Counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceBorrowAttempts",
+        "decodeAttempts",
+        "decodedFrames",
+        "inputBytesRead",
+        "pngCount",
+        "pngBytes",
+        "elapsedMs",
+        "providerCalls",
+        "ocrCalls",
+        "vlmCalls",
+        "downloads",
+        "uploads"
+      ],
+      "properties": {
+        "sourceBorrowAttempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decodeAttempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "decodedFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32768
+        },
+        "inputBytesRead": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8589934592
+        },
+        "pngCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "pngBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100663296
+        },
+        "elapsedMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "providerCalls": {
+          "const": 0
+        },
+        "ocrCalls": {
+          "const": 0
+        },
+        "vlmCalls": {
+          "const": 0
+        },
+        "downloads": {
+          "const": 0
+        },
+        "uploads": {
+          "const": 0
+        }
+      },
+      "$comment": "Durable charged attempts/bytes include discarded and failed work; pngCount/pngBytes count staged output, not publication. elapsedMs is actual time including failed cleanup, never clamped. Successful operation additionally <=120000ms."
+    },
+    "OutlineId": {
+      "type": "string",
+      "pattern": "^outline_[a-f0-9]{32}$"
+    },
+    "NodeId": {
+      "type": "string",
+      "pattern": "^node_[a-f0-9]{16}$"
+    },
+    "SemanticChapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapterId",
+        "parentChapterId",
+        "depth",
+        "order",
+        "startMs",
+        "endMs",
+        "title",
+        "thesis",
+        "keyPoints",
+        "evidenceIds",
+        "representativeFrameEvidenceId",
+        "evidenceNote",
+        "relationToPrevious"
+      ],
+      "properties": {
+        "chapterId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+        },
+        "parentChapterId": {
+          "const": null
+        },
+        "depth": {
+          "const": 1
+        },
+        "order": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/order"
+        },
+        "startMs": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/startMs"
+        },
+        "endMs": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/endMs"
+        },
+        "title": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/title"
+        },
+        "thesis": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/thesis"
+        },
+        "keyPoints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/thesis"
+          }
+        },
+        "evidenceIds": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceIds"
+        },
+        "representativeFrameEvidenceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+            }
+          ]
+        },
+        "evidenceNote": {
+          "const": ""
+        },
+        "relationToPrevious": {
+          "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Chapter/properties/relationToPrevious"
+        }
+      }
+    },
+    "SemanticEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "taskId",
+        "kind",
+        "timestampStartMs",
+        "timestampEndMs",
+        "contentSha256",
+        "relativeArtifactRef",
+        "thumbnailAvailable",
+        "excerpt"
+      ],
+      "properties": {
+        "evidenceId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+        },
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+        },
+        "kind": {
+          "enum": [
+            "transcript",
+            "frame",
+            "ocr_block",
+            "vision_caption"
+          ]
+        },
+        "timestampStartMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "timestampEndMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "contentSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "relativeArtifactRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+        },
+        "thumbnailAvailable": {
+          "type": "boolean"
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 280
+        }
+      },
+      "$comment": "Existing authenticated relative artifact reference, not an absolute filesystem path or a new caller-controlled source. Privacy/normalization checks remain mandatory."
+    },
+    "SemanticMoment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "momentId",
+        "chapterId",
+        "timestampMs",
+        "kind",
+        "title",
+        "evidenceIds",
+        "frameEvidenceId"
+      ],
+      "properties": {
+        "momentId": {
+          "type": "string",
+          "pattern": "^moment_[a-f0-9]{16}$"
+        },
+        "chapterId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+        },
+        "timestampMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "kind": {
+          "enum": [
+            "chapter",
+            "key_point",
+            "frame"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "evidenceIds": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceIds"
+        },
+        "frameEvidenceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "frame"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "frameEvidenceId": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "frameEvidenceId": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SemanticNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeId",
+        "parentNodeId",
+        "depth",
+        "kind",
+        "label",
+        "chapterId",
+        "timestampMs",
+        "evidenceIds"
+      ],
+      "properties": {
+        "nodeId": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NodeId"
+        },
+        "parentNodeId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NodeId"
+            }
+          ]
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "kind": {
+          "enum": [
+            "root",
+            "chapter",
+            "key_point"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "chapterId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+            }
+          ]
+        },
+        "timestampMs": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400000
+            }
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "root"
+            },
+            "parentNodeId": {
+              "const": null
+            },
+            "depth": {
+              "const": 0
+            },
+            "chapterId": {
+              "const": null
+            },
+            "timestampMs": {
+              "const": null
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "evidenceIds": {
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "chapter"
+            },
+            "parentNodeId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NodeId"
+            },
+            "depth": {
+              "const": 1
+            },
+            "chapterId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+            },
+            "timestampMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400000
+            },
+            "label": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 80
+            },
+            "evidenceIds": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "key_point"
+            },
+            "parentNodeId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NodeId"
+            },
+            "depth": {
+              "const": 2
+            },
+            "chapterId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+            },
+            "timestampMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400000
+            },
+            "label": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 500
+            },
+            "evidenceIds": {
+              "minItems": 1,
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "SemanticProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "task",
+        "authorization",
+        "quality",
+        "grounded",
+        "evidenceCatalog",
+        "outline",
+        "timeline",
+        "mindmap"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "navia-semantic-projection/v1"
+        },
+        "task": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taskId",
+            "taskRevision",
+            "sourceIdentity",
+            "mediaDurationMs",
+            "outlineId"
+          ],
+          "properties": {
+            "taskId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "sourceIdentity": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+            },
+            "mediaDurationMs": {
+              "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Binding/properties/mediaDurationMs"
+            },
+            "outlineId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/OutlineId"
+            }
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "groundedTextCloudStatus",
+            "providerId",
+            "modelId",
+            "outboundDerivedTextSha256",
+            "rawMediaUploadCount"
+          ],
+          "properties": {
+            "groundedTextCloudStatus": {
+              "const": "granted"
+            },
+            "providerId": {
+              "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Receipt/properties/providerId"
+            },
+            "modelId": {
+              "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Receipt/properties/modelId"
+            },
+            "outboundDerivedTextSha256": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            },
+            "rawMediaUploadCount": {
+              "const": 0
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "humanQualityReviewRequired",
+            "warning",
+            "style",
+            "styleRisk",
+            "status",
+            "failureCodes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "grounded_model"
+            },
+            "humanQualityReviewRequired": {
+              "const": true
+            },
+            "warning": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              ]
+            },
+            "style": {
+              "const": null
+            },
+            "styleRisk": {
+              "const": null
+            },
+            "status": {
+              "enum": [
+                "complete",
+                "limited"
+              ]
+            },
+            "failureCodes": {
+              "type": "array",
+              "minItems": 0,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/V21FailureCode"
+              }
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                },
+                "failureCodes": {
+                  "maxItems": 0
+                },
+                "warning": {
+                  "const": null
+                }
+              }
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "limited"
+                },
+                "failureCodes": {
+                  "minItems": 1
+                },
+                "warning": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          ]
+        },
+        "grounded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "brief",
+            "claims",
+            "regions"
+          ],
+          "properties": {
+            "brief": {
+              "$ref": "#/$defs/V21Brief"
+            },
+            "claims": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/V21Claim"
+              }
+            },
+            "regions": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/V21Region"
+              }
+            }
+          }
+        },
+        "evidenceCatalog": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticEvidence"
+          }
+        },
+        "outline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outlineId",
+            "taskId",
+            "taskRevision",
+            "title",
+            "summary",
+            "chapters",
+            "contentSha256"
+          ],
+          "properties": {
+            "outlineId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/OutlineId"
+            },
+            "taskId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+            },
+            "taskRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "summary": {
+              "$ref": "https://navia.local/contracts/v3-media-grounded-comprehension/v2.1#/$defs/Brief/properties/text"
+            },
+            "chapters": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 12,
+              "items": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticChapter"
+              }
+            },
+            "contentSha256": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "projectionId",
+            "outlineId",
+            "chapterIds",
+            "moments",
+            "contentSha256"
+          ],
+          "properties": {
+            "projectionId": {
+              "type": "string",
+              "pattern": "^timeline_[a-f0-9]{32}$"
+            },
+            "outlineId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/OutlineId"
+            },
+            "chapterIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+              }
+            },
+            "moments": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 36,
+              "items": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticMoment"
+              }
+            },
+            "contentSha256": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            }
+          }
+        },
+        "mindmap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "projectionId",
+            "outlineId",
+            "nodes",
+            "contentSha256"
+          ],
+          "properties": {
+            "projectionId": {
+              "type": "string",
+              "pattern": "^mindmap_[a-f0-9]{32}$"
+            },
+            "outlineId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/OutlineId"
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 25,
+              "items": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticNode"
+              }
+            },
+            "contentSha256": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            }
+          }
+        }
+      },
+      "$comment": "Exact candidate projection of published V2.1 only; older/local previews remain v1. Keeps current service sections, preserves derivative chapter IDs, uses a new version because ID authority changes. Ratios stay in the unchanged original derivative."
+    },
+    "PixelTransformId": {
+      "const": "navia-rgb24-fit1280-png-v1",
+      "$comment": "Named policy profile from policy.json and design/gc-b6ae-d1-contract-freeze/01-security-and-integration.md section 4, not an opaque UUID. Candidate pending independent review."
+    }
+  }
+}

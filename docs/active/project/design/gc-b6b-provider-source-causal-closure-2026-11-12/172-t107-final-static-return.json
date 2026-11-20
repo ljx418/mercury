@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "navia-t107-test-corrected-static-return/v1",
+  "status": "STATIC_HELD_FOR_FRESH_QUALIFICATION_NOT_ACCEPTED",
+  "workerDone": "msg_1ce9a066fb1c",
+  "taskId": "task_ba974612ffb5",
+  "dispatchId": "ctx_da1bd2eaeea2",
+  "sourceCount": 26,
+  "sourceFiles": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "67bbc52d28ac9df423a4bd63ab59be4657ce73217ca4192089b59129a4be10ed"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "sha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "bca75f1b2ba87fd377bafdcf65766c7e59dbef25cdbaa5fdccb72395efe35e38"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "sha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "sha256": "eea284ac4141ee4197c40717499b0fe9dde753d6be141a2d9e0500b6aefa85ea"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "sha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "sha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f"
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "sha256": "c549e8fc8cfbdd64a7fb436249b3a6c46730dced615fe759b977ed4d3cdd470e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "sha256": "5fade2e151408d8a9605891c21682b31412aefa78bb8c4c8fd61ef68cb9a8653"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "sha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "f36f777193e6a830be341cb74ed9d2920b7de5c4c72ba392279d8f1c6921b3c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "80cf9461045221adbaf01fbd190c5dbcac500e41cdfdd06f4930bc0d213bfeae"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "0cac12f719c0b93f93f20332428c0619e3c4e380097ec141e12c288874b6fce4"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "sha256": "8e0bd11b74a4dd1ac1bbeb98b3b48dd3b726039ce1af0f4daedb05650db87c93"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "sha256": "87c001633fc5fd0f9f1a172d3726ce776dcf2edd50ae0d9c2ebab9a5ab1ce2c9"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "sha256": "8d3ccdd0b2c11991f59860f89ef26bc8673a25f642fb561611eecc5d800dccfc"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    }
+  ],
+  "writeCandidates": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "initialBeforeSha256": "d8990e113516da46319cd769d264f1b23ccf5a0e5fa3f1489473a067db4620ea",
+      "previousStaticSha256": "3ddeb144f75a85e43901e0dc875f7224244df322a82738d909848c2a98bf6ab0",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2",
+      "bytes": 121282
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "initialBeforeSha256": "c50d5c8e74a137ad4dd7f3a42a01dbf51930556fff2cb5485389f7160cfbed3e",
+      "previousStaticSha256": "69f1df0c0373cd49506482c6d2793414870ae2f6e7b24bab395354b93228ec13",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e",
+      "bytes": 25950
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "initialBeforeSha256": "6cee96b8f971a85e854f3c5737bf8cff1cd91bdb3a6a2bf539aaf7fc93dbe590",
+      "previousStaticSha256": "755c7af3060854927c84d05795ae8b73401a4ad539c27585ec9ddcf5f09becb5",
+      "sha256": "80cf9461045221adbaf01fbd190c5dbcac500e41cdfdd06f4930bc0d213bfeae",
+      "bytes": 335023
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "initialBeforeSha256": "2364fe5741a3750541371bd1d4b1668bb81230af60a36a8f9c90577159aba3d0",
+      "previousStaticSha256": "50f88a404019edbf4a944d0662549bfc6af94e0c3cd6969876ae935aa04d4d59",
+      "sha256": "0cac12f719c0b93f93f20332428c0619e3c4e380097ec141e12c288874b6fce4",
+      "bytes": 162512
+    }
+  ],
+  "threeActualWrites": [
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "beforeSha256": "18d7c009ef31eaeb076ddade1e5d48858fe03a30629a9e8ef1fb320eebfdc3f3",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e",
+      "bytes": 25950
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "beforeSha256": "5b8bc5d29f074ca9a422492528774fc2ebc0910d5b18f97d5fc5fe824745e0ea",
+      "sha256": "80cf9461045221adbaf01fbd190c5dbcac500e41cdfdd06f4930bc0d213bfeae",
+      "bytes": 335023
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "beforeSha256": "51dc2a159345a3c15c82f248604e777e7d6dbaefcaac5866d80de282d69a01e8",
+      "sha256": "7c6fa9767ec6a3f67e2a09d5cfe02626e3cde613302772df02ba9d5eefae44bc",
+      "bytes": 157817
+    }
+  ],
+  "protected": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "80cf9461045221adbaf01fbd190c5dbcac500e41cdfdd06f4930bc0d213bfeae"
+    }
+  ],
+  "Q0Nodeids": [
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_historical_ingress_expression_admits_an_unsupported_representation",
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_production_ingress_expression_selects_the_supported_representation",
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_production_ingress_expression_refuses_every_ineligible_representation",
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_supported_combined_container_fallback_stays_eligible",
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_production_expression_keeps_the_genuinely_unknown_audio_of_the_profile",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_premux_real_legacy_and_current_native_outcomes_match",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_premux_real_wrapper_failure_reaches_parent_without_publication",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_unsupported_declaration_is_refused_before_any_media_is_fetched",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_mixed_representations_serve_and_prove_the_supported_variant",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_cold_separate_audio_video_route_produces_the_source_document",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_authored_progressive_input_is_an_honest_negative_with_its_first_refusal",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_single_audio_video_container_reaches_the_durable_source",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_real_owner_route_binds_the_tuple_and_the_real_auth_refuses",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_explicit_audio_absence_is_never_relabelled_unknown",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_ambiguous_stream_count_is_refused_by_the_observer",
+    "tests/test_v3_b6b_source_producer_closure.py::test_spc_a_missing_or_malformed_transport_report_is_never_a_no_media_zero",
+    "tests/test_v3_b6ae_c_selected_download.py::test_the_production_expression_merges_the_selected_video_with_the_best_audio"
+  ],
+  "syntaxReported": "three standard-library AST parses exit0; no target imports/tests",
+  "originalIdleObserved": true,
+  "actualDynamicResults": false,
+  "previousNegativePreserved": "157-t107-q0-actual-negative.json",
+  "deviations": [
+    "Writer corrected false production-fallback impossibility; actual new no-audio branch retained, not dynamically tested",
+    "Controller actual review found mixed test contradicts initial cache absent->present by requiring four pre/post-first-visual unchanged flags; actual second-source isolation field remains unasserted",
+    "Independent phase delta exists but test still lacks actual arithmetic/row reconciliation and early refusals retain missing-default/truthy status checks;166 completes same existing D/E scope",
+    "No tests/import/native/live executed by writer; prior negatives and static deviations retained",
+    "165 cache-phase contradiction corrected by actual166 return; earlier static false completeness retained",
+    "Exact early-refusal frozen code remains dynamic-dependent; nonempty stable code shape and recorded refusal status required, never guessed",
+    "Delta served-byte expectation shares authored clip; only fresh Q0 can prove it",
+    "168/169 actual429 stop and automatic CLI retries retained;170 sameTask restoration, no replacement writer"
+  ],
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "liveAllowed": false,
+  "oneActualWrite": {
+    "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+    "beforeSha256": "7c6fa9767ec6a3f67e2a09d5cfe02626e3cde613302772df02ba9d5eefae44bc",
+    "sha256": "0cac12f719c0b93f93f20332428c0619e3c4e380097ec141e12c288874b6fce4",
+    "bytes": 162512
+  },
+  "actualOriginalIdle": true,
+  "backendResponseAfterRestorationProven": true,
+  "coordinatorStandardAst": {
+    "filesParsed": 3,
+    "collectorDefinitionCount": 1,
+    "collectorEnclosingFunction": "_drive_body_inner",
+    "collectorCalls": [
+      6686,
+      6694,
+      6837,
+      6909,
+      7122
+    ],
+    "noCollectorInCancelDriver": true,
+    "actualLoaderOracleAuthored": true,
+    "targetImports": false
+  },
+  "coordinatorScopeCheck": "Actual E1 isolation field and exact phase rows/counters now bound; actual refusal observations present and non2xx tied to recorded stage. Dynamic proof still required."
+}

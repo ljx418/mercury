@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "navia-offline-diagnostic-packet/v1",
+  "packetId": "GC-B6B-BINDING-DIAGNOSIS",
+  "scope": "tests-only owned-synthetic production acquisition-to-workspace diagnosis",
+  "releaseAcceptanceClaimed": false,
+  "productChangesAllowed": false,
+  "existingTestChangesAllowed": false,
+  "newFilesAllowed": [
+    "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+    "services/local-runtime/tests/binding_acquisition_fixture.py"
+  ],
+  "caseIds": ["BD01", "BD02", "BD03", "BD04", "BD05", "BD06"],
+  "caseAuthority": "00-packet.md#case-to-owner-obligations",
+  "physicalProofRequired": [
+    "real local synthetic video/audio generation and remux observation",
+    "real ffprobe and selected input/output matching",
+    "real extracted WAV/staged read/durable consumption for ASR control",
+    "actual task/store/source/semantic-head/workspace owners"
+  ],
+  "doubledBoundariesOnly": [
+    "external portal/download transport",
+    "authored subtitle HTTP content",
+    "ASR model availability delegate and factory/load/inference, consuming real staged WAV",
+    "vision-caption Provider final HTTP boundary",
+    "comprehension Provider final HTTP boundary",
+    "OCR recognition engine inside real LocalOcrAdapter"
+  ],
+  "forbiddenPositiveShortcuts": [
+    "preseeded source/audio/mapping receipts",
+    "manual cache proof binding",
+    "manually populated pending proofs",
+    "stubbed current_binding or workspace",
+    "silent subtitle-to-ASR route replacement",
+    "changed expected target binding to null"
+  ],
+  "commands": {
+    "interpreterResolver": "resolveRuntimePython({toolRoot: process.cwd(), environment: process.env})",
+    "interpreterModule": "scripts/stage_b_b5_3/lib/candidate_dependencies.mjs",
+    "interpreterRequirements": {"present": true, "executable": true, "requiredMissingCount": 0},
+    "cwd": "services/local-runtime",
+    "argv": ["-m", "pytest", "tests/test_v3_b6b_binding_acquisition_diagnosis.py", "-vv", "-ra"],
+    "outerDeadlineSeconds": 1200,
+    "timeoutDisposition": "BLOCKED, close owned process group and retain original observation",
+    "heavySuitesAllowed": false,
+    "originalExitRequired": true,
+    "localFixtureCorrectionAllowed": "only the two new files; preserve every original attempt; never edit production or weaken target",
+    "baselineTargetMayBeNonzero": true
+  },
+  "acceptanceInterpretation": {
+    "modelAvailabilityAndInferenceAccuracy": "not proven; explicit model-free external boundary substitutes",
+    "modelRootIsolation": "NAVIA_ASR_ROOT and NAVIA_BUNDLED_ASR_ROOT plus five mutable Runtime roots owned before import",
+    "toolRootIsolation": "NAVIA_MEDIA_TOOL_ROOT owned before constructor/recovery; only pinned already-installed executable bytes and fresh manifest materialized, no job state or install; real manager snapshot assembly",
+    "BD02": "must reach actual admitted binding as a genuine control, otherwise BLOCKED",
+    "BD03": "retain intended positive binding assertion and original red result; diagnostic completion is not product PASS",
+    "setupFailure": "BLOCKED, not provenance rejection coverage",
+    "firstRefusalUnknown": "report unknown; do not invent cause",
+    "historicalChild08Attribution": "not established by a synthetic reproduction alone",
+    "oldIndependentI1": "unchanged scoped acceptance, not reopened or promoted"
+  },
+  "forbiddenActions": {
+    "userSourceOrRetainedPrivateMaterial": true,
+    "cookieOrOsSecretStore": true,
+    "publicNetworkOrProvider": true,
+    "actualModelInference": true,
+    "browserOrVisibleCandidate": true,
+    "childAuthorizationCreationOrConsumption": true,
+    "reviewSentinelB7StageC": true,
+    "contractProtocolThresholdBudgetChange": true,
+    "commitPushResetCleanRevert": true
+  },
+  "handoff": {
+    "owner": "ClaudeCode",
+    "reviewOwner": "noncontributor",
+    "nextDecisionOwner": "Codex",
+    "newCandidateAuthorized": false,
+    "evidence": "case-to-owner and doubled-boundary map, actual case outcomes and original exits, safe branch facts, new-file hashes, unchanged product inputs, cleanup and privacy scan",
+    "privateLogs": "new owned repository-external root, no source-content output to public evidence"
+  }
+}

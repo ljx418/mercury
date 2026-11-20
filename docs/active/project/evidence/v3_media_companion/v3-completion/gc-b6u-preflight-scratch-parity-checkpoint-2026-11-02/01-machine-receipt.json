@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-gc-b6u-preflight-checkpoint/v1",
+  "coordinate": "V3 / V3-5.10 / Stage B / B-6",
+  "runId": "gc-b6b-20261102T085613Z",
+  "authorizationId": "authorization-stageb-20261102T085613Z",
+  "officialEntrypointInvocationCount": 1,
+  "prepare": {
+    "ok": true,
+    "candidateLockSha256": "f5e3840456c6e465e2d2d585adcdaa7e888d55dffd29a70452e5bfa8fb8f1b10",
+    "executionClosureSha256": "c558cca79e669b2f87b0d0d06064d1695d5e6ec4fdd44790150044ebcd0df180",
+    "candidateDependenciesSha256": "56062abad12e2c42369f89ca1c905e934dd4c295a2ee1f275d6a953b68309370"
+  },
+  "preflight": {
+    "passed": false,
+    "phase": "scratch-authority",
+    "failureCode": "B6_BROWSER_SCRATCH_MISSING",
+    "failedCheckIds": [
+      "chrome.browserScratchAuthority"
+    ],
+    "receiptSha256": "9e26282fd8e0d4b6508f304dc671be0d294a53f73be17abdbd02c7fd6242e828"
+  },
+  "authorization": {
+    "markerPresent": false,
+    "grantCount": 0,
+    "consumed": false,
+    "operatorInvocationSpent": true
+  },
+  "actions": {
+    "chromeLaunchCount": 0,
+    "visibleWindowCount": 0,
+    "runtimeMediaWorkCount": 0,
+    "providerCallCount": 0,
+    "downloadCount": 0,
+    "importCount": 0,
+    "mediaTaskCount": 0,
+    "cookieInjectionCount": 0,
+    "audioOutputCount": 0,
+    "tabCaptureCount": 0,
+    "focusEventCount": 0,
+    "realSourceCompletionCount": 0
+  },
+  "preflightBoundaries": {
+    "dependencyProbe": 0,
+    "metadataRequest": 0,
+    "cookieResolution": 0,
+    "runtimeSpawn": 0,
+    "fixtureWrite": 0,
+    "providerMetadataRead": 0,
+    "browserProcess": 0,
+    "authorizationAccess": 0
+  },
+  "machineGate": null,
+  "reviewPerformed": false,
+  "sentinelPerformed": false,
+  "publisher": {
+    "attemptCount": 1,
+    "exitCode": 1,
+    "code": "PUBLIC_EVIDENCE_PRECOMMIT_INVALID",
+    "filesWritten": 0
+  }
+}

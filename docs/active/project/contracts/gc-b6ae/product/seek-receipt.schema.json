@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/seek-receipt/v1",
+  "title": "GC-B6AE D1: seek-receipt",
+  "$comment": "Candidate adapter result, not a framePresented claim. Observed time may differ; exact target hashing and live page/task binding are semantic obligations. D1 must adjudicate the concrete receipt and target hash preimage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "binding",
+    "displayGenerationId",
+    "manifestSha256",
+    "chapterId",
+    "frameId",
+    "seekTarget",
+    "targetSha256",
+    "targetBound",
+    "commandAccepted",
+    "observedTimeAvailable",
+    "observedTime"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-display-seek-receipt/v1"
+    },
+    "binding": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+    },
+    "displayGenerationId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "manifestSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "chapterId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ChapterId"
+    },
+    "frameId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "seekTarget": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+    },
+    "targetSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "targetBound": {
+      "type": "boolean"
+    },
+    "commandAccepted": {
+      "type": "boolean"
+    },
+    "observedTimeAvailable": {
+      "type": "boolean"
+    },
+    "observedTime": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "targetBound": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "commandAccepted": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "commandAccepted": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observedTimeAvailable": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observedTimeAvailable": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observedTime": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "observedTime": {
+            "const": null
+          }
+        }
+      }
+    }
+  ]
+}

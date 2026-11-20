@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-order2-causal-observation-status/v1",
+  "runId": "gc-b6b-binding-observation-20261112T112526Z",
+  "source": {
+    "order": "2",
+    "bvid": "BV1QcYx6VEAj"
+  },
+  "coordinate": "V3 / V3-5.10 / Stage B / B-6",
+  "candidate": false,
+  "semanticReviewPerformed": false,
+  "stagePass": false,
+  "productReadinessPositive": false,
+  "controllerExitCode": 1,
+  "operatorExitCode": 1,
+  "sourceExitCode": 1,
+  "sourceDisposition": "failed",
+  "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+  "semanticState": "legacy_readonly",
+  "bindingBranch": "source_unqualified",
+  "qualifiedArtifactRetained": false,
+  "qualifiedBundleRetained": false,
+  "chapterDiagnosticRetained": false,
+  "upstreamHttpStatuses": null,
+  "exactInnerFailureCause": "unknown",
+  "attemptSpent": true,
+  "retried": false
+}

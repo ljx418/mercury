@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "caseId": "BD01",
+      "caseToOwner": [
+        "the owned root preparation owns every mutable root, the two ASR roots and the managed-tool root",
+        "the socket guard owns every outbound connection attempt of the application interpreter",
+        "the socket guard of the DOWNLOAD child interpreter owns every outbound connection attempt of the pinned tool",
+        "the OS-credential guard owns every native credential store access",
+        "the transport double owns the answer of an unknown transport input, which REFUSES"
+      ],
+      "decisiveFact": "the guards are proved by a representative forbidden call that is observed to be refused, in the application interpreter and in the download child interpreter",
+      "obligationCoverage": "COMPLETE",
+      "pytestResult": "PASS",
+      "title": "local isolation and the real fail-closed guards"
+    },
+    {
+      "caseId": "BD02",
+      "caseToOwner": [
+        "the acquisition coordinator owns the route selection",
+        "the pinned downloader, the real cache, the real FFmpeg merge and the real remux observer own the media proof",
+        "the transcript service and its durable consumption own the ASR fact",
+        "the acquisition proof owner owns the mapping receipt",
+        "the input authority owns the source consumption and the audio origin",
+        "the display service owns the binding and the workspace route"
+      ],
+      "decisiveFact": "the control reaches semanticState=current with a real generation and a real binding, and the real proof owner was observed to PRODUCE its receipt",
+      "obligationCoverage": "COMPLETE",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_media_asr",
+        "audioOriginPresent": true,
+        "boundaryProbes": {
+          "downloadCalls": 2,
+          "networkCallRefused": true,
+          "unknownUrlRefused": true
+        },
+        "controlWorkspaceBeforeMutations": {
+          "bindingPresent": true,
+          "semanticState": "current"
+        },
+        "fallbackReasonCodeCount": 1,
+        "guardProbes": {
+          "networkCallRefused": true,
+          "osCredentialCallRefused": true
+        },
+        "mappingReceiptPresent": true,
+        "otherSource": {
+          "acquisitionCreateStatus": 201,
+          "acquisitionExecuteStatus": 200,
+          "acquisitionResolveStatus": 201,
+          "bindingPresent": false,
+          "cacheEntryPresent": true,
+          "cacheProofForOwnTask": true,
+          "downloadCallsForOtherSource": 1,
+          "downloadCallsForOtherVisual": 0,
+          "materializeVisualStatus": 200,
+          "outlineStatus": 201,
+          "ownProofRecordDistinct": true,
+          "route": "credentialed_media_asr",
+          "semanticState": "before_publication",
+          "transcriptTerminal": true
+        },
+        "ownerOutcomeClasses": {
+          "current_binding": {
+            "absent": 1,
+            "present": 2
+          },
+          "mapping_receipt": {
+            "present": 15
+          },
+          "portal_consumption": {
+            "projected": 4,
+            "refused": 3
+          },
+          "proof_finalization": {
+            "produced": 2
+          },
+          "source_consumption": {
+            "absent": 1,
+            "present": 4
+          }
+        },
+        "provenanceMutations": {
+          "audioConsumptionCorrupted": true,
+          "audioConsumptionReceiptChanged": true,
+          "authorityEpochUnchanged": true,
+          "headUnchanged": true,
+          "refusals": {
+            "missingAcquisitionRefused": true,
+            "wrongAcquisitionRefused": true,
+            "wrongSourceRefused": true
+          },
+          "semanticArtifactBytesObserved": true,
+          "semanticArtifactBytesUnchanged": true,
+          "semanticDerivativeSha256Unchanged": true,
+          "semanticGenerationIdUnchanged": true,
+          "sourceReceiptBytesUnchanged": true,
+          "workspaceAfterAudioCorruption": {
+            "bindingPresent": false,
+            "semanticState": "legacy_readonly"
+          }
+        },
+        "sameAcquisitionCacheUse": {
+          "cacheContentUnchanged": true,
+          "cacheEntryGenerationUnchanged": true,
+          "cacheExpiryUnchanged": true,
+          "controlCacheUnchangedAfterOtherSource": true,
+          "downloadCallsAfterVisual": 1,
+          "downloadCallsBeforeVisual": 1,
+          "proofIdentityUnchanged": true,
+          "visualUseServedFromCache": true
+        },
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": true,
+        "taskState": "ready",
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": true,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "current"
+      },
+      "pytestResult": "PASS",
+      "title": "the genuine ASR control reaches an admitted binding"
+    },
+    {
+      "caseId": "BD03",
+      "caseToOwner": [
+        "the acquisition coordinator owns the primary subtitle route selection",
+        "the subtitle resolver and the transcript projection own the subtitle fact",
+        "the real visual materializer owns the visual evidence",
+        "the synthesis service owns the semantic publication",
+        "the display service owns the binding"
+      ],
+      "decisiveFact": "the primary route runs with no ASR fallback and the semantic generation is published, but the intended positive binding assertion fails and the ORIGINAL exit is kept",
+      "obligationCoverage": "COMPLETE_RED_TARGET",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_subtitle",
+        "audioOriginPresent": false,
+        "boundaryProbes": {
+          "downloadCalls": 2,
+          "networkCallRefused": true,
+          "unknownUrlRefused": true
+        },
+        "controlWorkspaceBeforeMutations": {
+          "bindingPresent": false,
+          "semanticState": "legacy_readonly"
+        },
+        "fallbackReasonCodeCount": 0,
+        "guardProbes": {
+          "networkCallRefused": true,
+          "osCredentialCallRefused": true
+        },
+        "mappingReceiptPresent": false,
+        "otherSource": {
+          "acquisitionCreateStatus": 201,
+          "acquisitionExecuteStatus": 200,
+          "acquisitionResolveStatus": 201,
+          "bindingPresent": false,
+          "cacheEntryPresent": false,
+          "cacheProofForOwnTask": null,
+          "downloadCallsForOtherSource": 0,
+          "downloadCallsForOtherVisual": 1,
+          "materializeVisualStatus": 200,
+          "outlineStatus": 201,
+          "ownProofRecordDistinct": false,
+          "route": "credentialed_subtitle",
+          "semanticState": "before_publication",
+          "transcriptTerminal": true
+        },
+        "ownerOutcomeClasses": {
+          "current_binding": {
+            "absent": 2
+          },
+          "mapping_receipt": {
+            "absent": 5
+          },
+          "proof_finalization": {
+            "refused": 2
+          },
+          "source_consumption": {
+            "absent": 4
+          }
+        },
+        "provenanceMutations": {
+          "audioConsumptionCorrupted": false,
+          "audioConsumptionReceiptChanged": false,
+          "authorityEpochUnchanged": true,
+          "headUnchanged": true,
+          "refusals": {},
+          "semanticArtifactBytesObserved": true,
+          "semanticArtifactBytesUnchanged": true,
+          "semanticDerivativeSha256Unchanged": true,
+          "semanticGenerationIdUnchanged": true,
+          "sourceReceiptBytesUnchanged": false,
+          "workspaceAfterAudioCorruption": {}
+        },
+        "sameAcquisitionCacheUse": {
+          "cacheContentUnchanged": false,
+          "cacheEntryGenerationUnchanged": false,
+          "cacheExpiryUnchanged": false,
+          "controlCacheUnchangedAfterOtherSource": true,
+          "downloadCallsAfterVisual": 1,
+          "downloadCallsBeforeVisual": 0,
+          "proofIdentityUnchanged": true,
+          "visualUseServedFromCache": false
+        },
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": false,
+        "taskState": "ready",
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": false,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "legacy_readonly"
+      },
+      "pytestResult": "FAIL_RED_TARGET",
+      "title": "the primary subtitle target reaches the intended admitted binding"
+    },
+    {
+      "caseId": "BD04",
+      "caseToOwner": [
+        "the acquisition proof finalizer owns the mapping proof and its fixed refusal code",
+        "the input authority owns the mapping receipt, the source consumption and the audio origin",
+        "the display service owns the binding"
+      ],
+      "decisiveFact": "the acquisition proof owner was OBSERVED to refuse with its fixed code; the branch is derived from the delegated observation and an absent result, an explicit refusal and an unknown error stay distinct",
+      "obligationCoverage": "COMPLETE",
+      "observed": {
+        "bindingChain": {
+          "audioOriginPresent": false,
+          "mappingReceiptPresent": false,
+          "semanticGenerationPresent": true,
+          "semanticHeadPresent": true,
+          "sourceConsumptionPresent": false
+        },
+        "ownerOutcomeClasses": {
+          "current_binding": {
+            "absent": 2
+          },
+          "mapping_receipt": {
+            "absent": 5
+          },
+          "proof_finalization": {
+            "refused": 2
+          },
+          "source_consumption": {
+            "absent": 4
+          }
+        }
+      },
+      "pytestResult": "PASS",
+      "title": "the first refusal is observed, never guessed"
+    },
+    {
+      "caseId": "BD05",
+      "caseToOwner": [
+        "the input authority owns the portal consumption projection and refuses a wrong acquisition, a missing acquisition and a wrong source",
+        "the transcript consumption store owns the durable audio consumption",
+        "the display service owns the binding and refuses it when the consumption is unreadable",
+        "the task store owns the semantic head and the immutable generation record",
+        "the comprehension service owns the immutable semantic artifact bytes"
+      ],
+      "decisiveFact": "on the reached control three independent refusals are observed, the corrupted actual audio consumption makes the real workspace refuse the binding, and the head, the authority epoch, the re-read artifact bytes and the raw source receipt bytes are unchanged",
+      "obligationCoverage": "COMPLETE",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_media_asr",
+        "audioOriginPresent": true,
+        "boundaryProbes": {
+          "downloadCalls": 2,
+          "networkCallRefused": true,
+          "unknownUrlRefused": true
+        },
+        "controlWorkspaceBeforeMutations": {
+          "bindingPresent": true,
+          "semanticState": "current"
+        },
+        "fallbackReasonCodeCount": 1,
+        "guardProbes": {
+          "networkCallRefused": true,
+          "osCredentialCallRefused": true
+        },
+        "mappingReceiptPresent": true,
+        "otherSource": {
+          "acquisitionCreateStatus": 201,
+          "acquisitionExecuteStatus": 200,
+          "acquisitionResolveStatus": 201,
+          "bindingPresent": false,
+          "cacheEntryPresent": true,
+          "cacheProofForOwnTask": true,
+          "downloadCallsForOtherSource": 1,
+          "downloadCallsForOtherVisual": 0,
+          "materializeVisualStatus": 200,
+          "outlineStatus": 201,
+          "ownProofRecordDistinct": true,
+          "route": "credentialed_media_asr",
+          "semanticState": "before_publication",
+          "transcriptTerminal": true
+        },
+        "ownerOutcomeClasses": {
+          "current_binding": {
+            "absent": 1,
+            "present": 2
+          },
+          "mapping_receipt": {
+            "present": 15
+          },
+          "portal_consumption": {
+            "projected": 4,
+            "refused": 3
+          },
+          "proof_finalization": {
+            "produced": 2
+          },
+          "source_consumption": {
+            "absent": 1,
+            "present": 4
+          }
+        },
+        "provenanceMutations": {
+          "audioConsumptionCorrupted": true,
+          "audioConsumptionReceiptChanged": true,
+          "authorityEpochUnchanged": true,
+          "headUnchanged": true,
+          "refusals": {
+            "missingAcquisitionRefused": true,
+            "wrongAcquisitionRefused": true,
+            "wrongSourceRefused": true
+          },
+          "semanticArtifactBytesObserved": true,
+          "semanticArtifactBytesUnchanged": true,
+          "semanticDerivativeSha256Unchanged": true,
+          "semanticGenerationIdUnchanged": true,
+          "sourceReceiptBytesUnchanged": true,
+          "workspaceAfterAudioCorruption": {
+            "bindingPresent": false,
+            "semanticState": "legacy_readonly"
+          }
+        },
+        "sameAcquisitionCacheUse": {
+          "cacheContentUnchanged": true,
+          "cacheEntryGenerationUnchanged": true,
+          "cacheExpiryUnchanged": true,
+          "controlCacheUnchangedAfterOtherSource": true,
+          "downloadCallsAfterVisual": 1,
+          "downloadCallsBeforeVisual": 1,
+          "proofIdentityUnchanged": true,
+          "visualUseServedFromCache": true
+        },
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": true,
+        "taskState": "ready",
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": true,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "current"
+      },
+      "pytestResult": "PASS",
+      "title": "the real provenance refusals cannot create a binding"
+    },
+    {
+      "caseId": "BD06",
+      "caseToOwner": [
+        "the media cache owns the cache entry, its generation, its content and its expiry",
+        "the pinned downloader owns the CALL that would fetch the media again",
+        "the acquisition coordinator owns the acquisition of the second source",
+        "the visual materializer owns the second source's own visual evidence"
+      ],
+      "decisiveFact": "the visual use of the SAME acquisition was served from the cache with NO new download call and an unchanged entry, expiry and proof identity; the different source ran through the real acquisition, cache and visual owners with its own entry, its own proof and its own successful visual materialization, and the first source's cache and proof stayed unchanged",
+      "obligationCoverage": "COMPLETE",
+      "observed": {
+        "acquisitionOutcome": "input_acquired",
+        "acquisitionRoute": "credentialed_media_asr",
+        "audioOriginPresent": true,
+        "boundaryProbes": {
+          "downloadCalls": 2,
+          "networkCallRefused": true,
+          "unknownUrlRefused": true
+        },
+        "controlWorkspaceBeforeMutations": {
+          "bindingPresent": true,
+          "semanticState": "current"
+        },
+        "fallbackReasonCodeCount": 1,
+        "guardProbes": {
+          "networkCallRefused": true,
+          "osCredentialCallRefused": true
+        },
+        "mappingReceiptPresent": true,
+        "otherSource": {
+          "acquisitionCreateStatus": 201,
+          "acquisitionExecuteStatus": 200,
+          "acquisitionResolveStatus": 201,
+          "bindingPresent": false,
+          "cacheEntryPresent": true,
+          "cacheProofForOwnTask": true,
+          "downloadCallsForOtherSource": 1,
+          "downloadCallsForOtherVisual": 0,
+          "materializeVisualStatus": 200,
+          "outlineStatus": 201,
+          "ownProofRecordDistinct": true,
+          "route": "credentialed_media_asr",
+          "semanticState": "before_publication",
+          "transcriptTerminal": true
+        },
+        "ownerOutcomeClasses": {
+          "current_binding": {
+            "absent": 1,
+            "present": 2
+          },
+          "mapping_receipt": {
+            "present": 15
+          },
+          "portal_consumption": {
+            "projected": 4,
+            "refused": 3
+          },
+          "proof_finalization": {
+            "produced": 2
+          },
+          "source_consumption": {
+            "absent": 1,
+            "present": 4
+          }
+        },
+        "provenanceMutations": {
+          "audioConsumptionCorrupted": true,
+          "audioConsumptionReceiptChanged": true,
+          "authorityEpochUnchanged": true,
+          "headUnchanged": true,
+          "refusals": {
+            "missingAcquisitionRefused": true,
+            "wrongAcquisitionRefused": true,
+            "wrongSourceRefused": true
+          },
+          "semanticArtifactBytesObserved": true,
+          "semanticArtifactBytesUnchanged": true,
+          "semanticDerivativeSha256Unchanged": true,
+          "semanticGenerationIdUnchanged": true,
+          "sourceReceiptBytesUnchanged": true,
+          "workspaceAfterAudioCorruption": {
+            "bindingPresent": false,
+            "semanticState": "legacy_readonly"
+          }
+        },
+        "sameAcquisitionCacheUse": {
+          "cacheContentUnchanged": true,
+          "cacheEntryGenerationUnchanged": true,
+          "cacheExpiryUnchanged": true,
+          "controlCacheUnchangedAfterOtherSource": true,
+          "downloadCallsAfterVisual": 1,
+          "downloadCallsBeforeVisual": 1,
+          "proofIdentityUnchanged": true,
+          "visualUseServedFromCache": true
+        },
+        "semanticGenerationPresent": true,
+        "semanticHeadPresent": true,
+        "semanticQualityStatus": "complete",
+        "sourceConsumptionPresent": true,
+        "taskState": "ready",
+        "transcriptTerminal": true,
+        "workspaceBindingPresent": true,
+        "workspaceDisplayState": "unavailable",
+        "workspaceSemanticState": "current"
+      },
+      "pytestResult": "PASS",
+      "title": "the same acquisition's cache use and the different task and source"
+    }
+  ],
+  "command": {
+    "argv": [
+      "-m",
+      "pytest",
+      "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+      "-vv",
+      "-ra"
+    ],
+    "cwd": "services/local-runtime",
+    "exitIsTheIntendedRedTarget": true,
+    "originalExitCode": 1,
+    "outerDeadlineSeconds": 1200,
+    "perCaseExitNote": "the six case outcomes are the outcomes of ONE pytest process; the only process exit code of this batch is the original exit of the batch, which is 1",
+    "perCaseOutcomesAreNotIndependentProcessExitCodes": true,
+    "timeoutObserved": false
+  },
+  "correctiveId": "GC-B6B-BINDING-DIAGNOSIS-CORRECTIVE-2026-11-08",
+  "packetId": "GC-B6B-BINDING-DIAGNOSIS",
+  "residualGaps": [
+    {
+      "closed": false,
+      "gap": "the historical deletion of the five early attempts of the ORIGINAL diagnosis batch remains irrecoverable and is not reconstructed",
+      "reconstructionAttempted": false
+    }
+  ],
+  "schemaVersion": "navia-gc-b6b-binding-diagnosis-corrective-results/v1",
+  "summary": {
+    "caseCount": 6,
+    "controlReachedBinding": true,
+    "firstMissingProof": "the acquisition mapping receipt of the primary subtitle route",
+    "firstMissingProofObserved": true,
+    "obligationCompleteCount": 6,
+    "pytestFailedCount": 1,
+    "pytestPassedCount": 5,
+    "redTargetCount": 1,
+    "residualGapCount": 1,
+    "targetReachedBinding": false
+  }
+}

@@ -594,6 +594,9 @@ function seekClosureHolds(bundle) {
     if (representative.kind !== "frame") return false;
     if (representative.taskId !== bundle?.source?.taskId) return false;
     if (!thumbnailIds.has(String(representative.evidenceId))) return false;
+    if (Number(representative.timestampStartMs) < Number(row.startMs)
+      || Number(representative.timestampStartMs) >= Number(row.endMs)) return false;
+    if (Number(row.seekTimeMs) !== Number(representative.timestampStartMs)) return false;
   }
   return true;
 }
@@ -837,6 +840,13 @@ export function validateReviewBundle(bundle) {
         }
         if (!thumbnailIds.has(representative.evidenceId)) {
           fail(REVIEW_BUNDLE_FAILURE.THUMBNAIL, `the seek chapter ${index + 1} representative has no captured PNG`);
+        }
+        if (Number(representative.timestampStartMs) < Number(row.startMs)
+          || Number(representative.timestampStartMs) >= Number(row.endMs)) {
+          fail(REVIEW_BUNDLE_FAILURE.SEEK, `the seek chapter ${index + 1} representative lies outside its window`);
+        }
+        if (Number(row.seekTimeMs) !== Number(representative.timestampStartMs)) {
+          fail(REVIEW_BUNDLE_FAILURE.SEEK, `the seek chapter ${index + 1} target differs from its representative frame`);
         }
       }
     });

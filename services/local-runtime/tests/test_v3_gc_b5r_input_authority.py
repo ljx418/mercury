@@ -19,6 +19,12 @@ from typing import Any
 
 import pytest
 
+from semantic_head_fixtures import (
+    assert_no_semantic_temporary_files,
+    published_semantic_paths,
+    semantic_publication_snapshot,
+)
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.synthesis import GroundedSynthesisReceipt
 from navia_runtime.modules.media_companion.input_authority import MediaInputAuthority
@@ -271,9 +277,8 @@ def build(
     }
 
 
-def published(private: Path) -> list[Path]:
-    root = private / "grounded-comprehension-v2.1"
-    return sorted(root.rglob("*.json")) if root.exists() else []
+def published(stack: dict[str, Any]) -> list[Path]:
+    return published_semantic_paths(stack["store"], stack["private"], TASK)
 
 
 # ---------------------------------------------------------------------------
@@ -377,7 +382,7 @@ def test_o03_a_cancelled_import_never_reaches_the_provider(tmp_path: Path) -> No
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == IMPORT_CANCELLED_CODE
     assert stack["provider"].calls == [], "the Provider must not be asked"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_a_mismatched_identity_never_reaches_the_provider(tmp_path: Path) -> None:
@@ -387,7 +392,7 @@ def test_o03_a_mismatched_identity_never_reaches_the_provider(tmp_path: Path) ->
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == SOURCE_MISMATCH_CODE
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_a_cross_run_asset_never_reaches_the_provider(tmp_path: Path) -> None:
@@ -398,7 +403,7 @@ def test_o03_a_cross_run_asset_never_reaches_the_provider(tmp_path: Path) -> Non
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == CROSS_RUN_REUSE_CODE
     assert len(stack["provider"].calls) == calls_before, "the Provider must not be asked"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_the_default_authority_refuses_a_local_input_it_cannot_verify(
@@ -415,7 +420,7 @@ def test_o03_the_default_authority_refuses_a_local_input_it_cannot_verify(
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3_MEDIA_DEPENDENCY_NOT_READY"
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_the_default_authority_refuses_a_foreign_asset(tmp_path: Path) -> None:
@@ -430,7 +435,7 @@ def test_o03_the_default_authority_refuses_a_foreign_asset(tmp_path: Path) -> No
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == SOURCE_MISMATCH_CODE
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_the_default_authority_refuses_a_cancelled_import(
@@ -447,7 +452,7 @@ def test_o03_the_default_authority_refuses_a_cancelled_import(
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == IMPORT_CANCELLED_CODE
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o03_the_current_generation_comes_from_the_injected_resolver(
@@ -479,7 +484,7 @@ def test_o03_the_current_generation_comes_from_the_injected_resolver(
         ),
     )
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    assert published(stack["private"])
+    assert published(stack)
 
     # A resolver that answers with ANOTHER generation makes the same asset a
     # cross-run reuse.
@@ -618,7 +623,7 @@ def test_o05_exactly_one_provider_is_asked_per_task(tmp_path: Path) -> None:
     assert len(stack["provider"].calls) == 1
     assert stack["provider"].repairs == []
     assert stack["factory_calls"]["count"] == 1, "the task may hold ONE Provider"
-    payload = json.loads(published(stack["private"])[0].read_text(encoding="utf-8"))
+    payload = json.loads(published(stack)[0].read_text(encoding="utf-8"))
     receipt = payload["receipt"]
     assert receipt["providerId"] == "minimax-cn-openai-vision"
     assert receipt["modelId"] == "MiniMax-M3"
@@ -643,7 +648,7 @@ def test_o05_a_task_without_a_provider_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(MediaTaskStoreError) as error:
         service.synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V352_SYNTHESIS_PROVIDER_MISSING"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o05_the_outbound_payload_carries_only_derived_text(tmp_path: Path) -> None:
@@ -658,7 +663,7 @@ def test_o05_the_outbound_payload_carries_only_derived_text(tmp_path: Path) -> N
             "evidenceId", "kind", "timestampStartMs", "timestampEndMs", "text",
         }
         assert not any("path" in key.lower() or "cookie" in key.lower() for key in item)
-    payload = json.loads(published(stack["private"])[0].read_text(encoding="utf-8"))
+    payload = json.loads(published(stack)[0].read_text(encoding="utf-8"))
     receipt = payload["receipt"]
     assert receipt["rawVideoUploadCount"] == 0
     assert receipt["rawAudioUploadCount"] == 0
@@ -677,7 +682,7 @@ def test_o06_the_published_payload_carries_no_raw_media_or_local_path(
     """O06 — the payload scan over the published derivative is clean."""
     stack = build(tmp_path)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files
     text = files[0].read_text(encoding="utf-8")
     for marker in (
@@ -719,7 +724,7 @@ def test_o07_a_short_brief_is_rejected_by_the_production_validator(
     with pytest.raises(MediaTaskStoreError) as error:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3510B_BRIEF_LENGTH_INVALID"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o07_a_raw_transcript_prefix_brief_is_rejected(tmp_path: Path) -> None:
@@ -734,7 +739,7 @@ def test_o07_a_raw_transcript_prefix_brief_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(MediaTaskStoreError) as error:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3510B_BRIEF_RAW_PREFIX"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o07_a_broken_chapter_timeline_is_rejected(tmp_path: Path) -> None:
@@ -750,7 +755,7 @@ def test_o07_a_broken_chapter_timeline_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(MediaTaskStoreError) as error:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3510B_CHAPTER_TIME_INVALID"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o07_an_unknown_evidence_id_is_rejected(tmp_path: Path) -> None:
@@ -770,7 +775,7 @@ def test_o07_an_unknown_evidence_id_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(MediaTaskStoreError) as error:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3510B_EVIDENCE_UNCLOSED"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o07_a_foreign_evidence_id_in_a_claim_is_rejected(tmp_path: Path) -> None:
@@ -786,7 +791,7 @@ def test_o07_a_foreign_evidence_id_in_a_claim_is_rejected(tmp_path: Path) -> Non
     with pytest.raises(MediaTaskStoreError) as error:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3510B_CLAIM_EVIDENCE_UNCLOSED"
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 # ---------------------------------------------------------------------------
@@ -800,10 +805,9 @@ def test_o08_a_successful_publication_is_atomic_and_leaves_no_temporary(
     """O08 — the V2.1 derivative is written atomically and nothing is left."""
     stack = build(tmp_path)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files, "the V2.1 derivative must exist"
-    root = stack["private"] / "grounded-comprehension-v2.1"
-    assert not list(root.rglob("*.tmp")), "no temporary file may survive"
+    assert_no_semantic_temporary_files(stack["private"], TASK)
     payload = json.loads(files[0].read_text(encoding="utf-8"))
     assert payload["schemaVersion"] == "v3-media-grounded-comprehension/v2.1"
     assert payload["binding"]["taskId"] == TASK
@@ -816,9 +820,10 @@ def test_o08_a_failed_publication_preserves_the_previous_bytes(tmp_path: Path) -
     """O08 — a failing synthesis leaves the published derivative untouched."""
     stack = build(tmp_path)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files
     before = files[0].read_bytes()
+    before_publication = semantic_publication_snapshot(stack["store"], stack["private"], TASK)
 
     stack["provider"].mutate = lambda candidate, _evidence: {
         **candidate,
@@ -828,8 +833,8 @@ def test_o08_a_failed_publication_preserves_the_previous_bytes(tmp_path: Path) -
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
 
     assert files[0].read_bytes() == before, "the published bytes must not move"
-    root = stack["private"] / "grounded-comprehension-v2.1"
-    assert not list(root.rglob("*.tmp")), "no temporary file may survive"
+    assert semantic_publication_snapshot(stack["store"], stack["private"], TASK) == before_publication
+    assert_no_semantic_temporary_files(stack["private"], TASK)
 
 
 def test_o08_the_v1_synthesis_bytes_are_never_renamed_or_deleted(tmp_path: Path) -> None:
@@ -862,7 +867,7 @@ def test_o09_a_cancelled_task_publishes_nothing_and_leaves_no_residue(
         stack["service"].synthesize(TASK, cancelled["revision"], True)
     assert error.value.code == "V351_TASK_NOT_READY"
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o09_a_cancelled_import_publishes_nothing(tmp_path: Path) -> None:
@@ -872,16 +877,17 @@ def test_o09_a_cancelled_import_publishes_nothing(tmp_path: Path) -> None:
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == IMPORT_CANCELLED_CODE
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_o09_a_restart_preserves_the_published_bytes(tmp_path: Path) -> None:
     """O09 — a fresh service over the same roots reads the same derivative."""
     stack = build(tmp_path)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files
     before = files[0].read_bytes()
+    before_publication = semantic_publication_snapshot(stack["store"], stack["private"], TASK)
 
     restarted = MediaComprehensionService(
         stack["store"],
@@ -892,8 +898,8 @@ def test_o09_a_restart_preserves_the_published_bytes(tmp_path: Path) -> None:
     projection = restarted.get(TASK, stack["task"]["revision"])
     assert projection["task"]["taskRevision"] == stack["task"]["revision"]
     assert files[0].read_bytes() == before
-    root = stack["private"] / "grounded-comprehension-v2.1"
-    assert not list(root.rglob("*.tmp"))
+    assert semantic_publication_snapshot(stack["store"], stack["private"], TASK) == before_publication
+    assert_no_semantic_temporary_files(stack["private"], TASK)
 
 
 def test_o09_a_restart_after_a_cancellation_publishes_nothing(tmp_path: Path) -> None:
@@ -909,4 +915,4 @@ def test_o09_a_restart_after_a_cancellation_publishes_nothing(tmp_path: Path) ->
         restarted.synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == IMPORT_CANCELLED_CODE
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []

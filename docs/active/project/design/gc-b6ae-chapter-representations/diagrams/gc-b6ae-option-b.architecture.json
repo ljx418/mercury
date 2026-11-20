@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Navia GC-B6AE：章节表示方案 B（设计提案，尚未实施）",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1280, 530]
+  },
+  "components": [
+    { "id": "semantic-result", "type": "backend", "label": "语义派生物与目录", "sublabel": "引用、章节与内容保持不变", "pos": [40, 80], "size": [230, 84] },
+    { "id": "semantic-head", "type": "database", "label": "不可变语义头", "sublabel": "task-store 绑定任务与修订", "pos": [360, 80], "size": [230, 84] },
+    { "id": "representation-operation", "type": "backend", "label": "产品章节表示操作", "sublabel": "独立操作，仅补缺失窗口", "pos": [680, 80], "size": [230, 84] },
+    { "id": "exact-cache-lease", "type": "security", "label": "已消费门户缓存租约", "sublabel": "精确字节身份；原 TTL 内借用", "pos": [1000, 80], "size": [230, 84] },
+    { "id": "local-frame-decode", "type": "backend", "label": "有界本地同帧解码", "sublabel": "同一解码帧产出 PTS 与 PNG", "pos": [1000, 350], "size": [230, 84] },
+    { "id": "source-release", "type": "security", "label": "关闭全部源句柄", "sublabel": "解码进程退出；确认释放", "pos": [680, 350], "size": [230, 84] },
+    { "id": "display-head", "type": "database", "label": "撤销校验与显示头提交", "sublabel": "CAS 绑定语义头与显示代次", "pos": [360, 350], "size": [230, 84] },
+    { "id": "bound-consumers", "type": "frontend", "label": "客户端与 B6 采集", "sublabel": "按代次读取；帧时间精确对齐", "pos": [40, 350], "size": [230, 84] }
+  ],
+  "connections": [
+    { "id": "seal-semantics", "from": "semantic-result", "to": "semantic-head", "label": "封存", "variant": "emphasis" },
+    { "id": "bind-operation", "from": "semantic-head", "to": "representation-operation", "label": "绑定", "variant": "emphasis" },
+    { "id": "borrow-exact-source", "from": "representation-operation", "to": "exact-cache-lease", "label": "只读借用", "variant": "security" },
+    { "id": "decode-under-lease", "from": "exact-cache-lease", "to": "local-frame-decode", "label": "有效期内解码", "variant": "security", "labelAt": [1115, 257] },
+    { "id": "close-before-commit", "from": "local-frame-decode", "to": "source-release", "label": "暂存后关闭", "variant": "emphasis" },
+    { "id": "commit-after-release", "from": "source-release", "to": "display-head", "label": "释放已证实", "variant": "security" },
+    { "id": "read-bound-generation", "from": "display-head", "to": "bound-consumers", "label": "代次绑定", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "门户缓存：不新增原始媒体留存", "items": ["仅借用本任务已消费的精确缓存对象；不复制、不重下载、不重新发现。", "不续期、不更新访问时间、不阻止淘汰；源缺失或过期则明确不可用。"] },
+    { "dot": "amber", "title": "本地表示：不追加云端工作", "items": ["只做有界 PTS + PNG 解码；不触发补充 OCR、云视觉或语义重试。", "撤销、删除与过期优先；清理未完成则禁止显示头提交。"] },
+    { "dot": "rose", "title": "本地导入：不延长视频生命周期", "items": ["保持原视频在 ASR 前删除的既有保证；仅使用已有准备帧。", "缺失窗口不得借门户缓存兜底；本图为方案 B 提案，仍须合同与独立设计审查。"] }
+  ]
+}

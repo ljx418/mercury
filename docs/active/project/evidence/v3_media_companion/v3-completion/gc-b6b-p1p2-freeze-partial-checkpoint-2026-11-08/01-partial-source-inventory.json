@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "navia-partial-delta/v1",
+  "implementationAccepted": false,
+  "changed": [
+    {
+      "path": "services/local-runtime/navia_runtime/app.py",
+      "beforeSha256": "defdda40045055fa426780a665c1d0904566a09f1107353fb12e6b8666c8a6a9",
+      "currentSha256": "017e3b481c992f7cc0c273352944fcb365faac17ea7ab3f697ded61b03d66de3"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py",
+      "beforeSha256": "9b1476b65e02abce88e0a522b31fc4c2258a6f306db7c7fb0d1cc9074d108335",
+      "currentSha256": "6c2f80e4f355919275de092e422c83b8daabb75e1698aeb8ea1c6b55af7ae498"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "beforeSha256": "dfd98f458ca3c0a9b6bc4d97cd80cbf4f363e98c87299865b4e6ad5e62ff24e4",
+      "currentSha256": "953a03a8a1e4abb59447c3df726f91c2c0bec44f4e8b057640ce5895bfe3750d"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/transcript_service.py",
+      "beforeSha256": "979f54b0e6a18d9ec375f431ab064eb8cb5d07238835c91f260bdc0e3286c143",
+      "currentSha256": "37c361a874ee86757168a361b7e425dd4ab760ff478fd3bc2b83bb0feb22fc06"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/bilibili_policy.py",
+      "beforeSha256": "6519041aa60cb12536a754451c719d35cd53db590524e086ec0260021ea97221",
+      "currentSha256": "32185e5ad993b516363a4d5e53c68c91862d3ee36365ca0676c9da9da5a99be5"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/credential_transport.py",
+      "beforeSha256": "e8083a38cb303bd555611f9169236f6292952acf3fc967a0131cb5dae02ef087",
+      "currentSha256": "da7d9a3258e407bc9bca97e90a9f14d8e337d019a247501b97cd440866123bdc"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/portal_settings.py",
+      "beforeSha256": "809800727fbf7be6263ab4ccbdec5ebeb5db0afd3e469f63ba2e503e72eef24c",
+      "currentSha256": "41e0e837e62c2fd871ab350ee56dfec6e1482ee171826b260b0021fe32c7692e"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "beforeSha256": "76368bad6d54e968a6276cd30ae5e2de5eee287365d7dd6a0f97cf000e4646eb",
+      "currentSha256": "cef298f9357ce0f97bf83d5cc25347473b9ad726ff2f2bdccfd9e7e02fe7ae81"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "beforeSha256": "8891a522cc5079be0d62f40fcd8e3549fcac3e5ecdbf53fa577f093061c722b6",
+      "currentSha256": "b5c7c1d7353514feef4237a5d0abc660be5e32843d9043fb8fdc6c1e327caf01"
+    },
+    {
+      "path": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "beforeSha256": "c0b1118585949471f2b89512421471783e2f5cb580b3c60c3c07c67a32c64f53",
+      "currentSha256": "6268732a7c19326b87506f3ce9076db70393ac7dab162c69d3904c4d913ca5cb"
+    },
+    {
+      "path": "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+      "beforeSha256": "b76ece8d7b41dfe783f3bea446a2f041e4cf3ee14116eba804bce2d47554bf08",
+      "currentSha256": "a5ab7557c92097d214f41c257d8781479f2ad270afb2432fb57e25546a03dbc8"
+    }
+  ],
+  "added": [
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/processing_handoff.py",
+      "sha256": "e236c91386f1ee53e65f4e5fe74be2695ad24dd71c03eb8059862dfdd3110b6d"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/source_proof.py",
+      "sha256": "a8741cc25d4f097ca1a1aedfcd798aa67cddb9ab3cc983059445062fc4af8ed7"
+    }
+  ],
+  "missingPlannedNew": [
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts",
+    "apps/chrome-extension/src/modules/media_companion/createPortalProcessingOwnerClient.ts",
+    "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+    "services/local-runtime/tests/test_v3_b6b_processing_handoff.py",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerComposition.test.ts",
+    "scripts/stage_b_b5_3/test/b6_source_proof_policy.node-test.mjs"
+  ]
+}

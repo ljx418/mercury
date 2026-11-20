@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "navia-v3-stage-b-authorization-public-receipt/v1",
+  "authorizationId": "authorization-stageb-20261102T085613Z",
+  "authorizedAtUtc": "2026-11-02T08:56:13Z",
+  "status": "issued_unconsumed",
+  "coordinate": "V3/V3-5.10/Stage-B/B-6",
+  "scope": {
+    "candidateRuns": 1,
+    "primarySources": 6,
+    "sourceAttemptsPerPrimary": 1,
+    "ownedMutedChrome": true,
+    "isolatedRuntime": true,
+    "download": true,
+    "senseVoice": true,
+    "keyframes": true,
+    "localOcr": true,
+    "visualProvider": true,
+    "comprehensionProvider": true,
+    "conditionalIndependentHostReview": 0,
+    "conditionalB7IndependentReview": 0,
+    "cleanupRequired": true
+  },
+  "prohibited": {
+    "candidateRetries": 0,
+    "reserveSources": 0,
+    "substitutions": 0,
+    "historyReuse": 0,
+    "scopeExpansion": 0,
+    "stageC": 0
+  },
+  "branchPolicy": {
+    "machineNegative": "stop_before_review",
+    "machinePositive": "stop_at_independent_host_review_gate"
+  },
+  "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+  "cookieInput": {
+    "explicitUserFile": true,
+    "pathReferenceSha256": "cefd70cbe7e00765dacd78e02d401b1947a8585ee58b51a5345d84ca4e8798ab",
+    "contentReadWhileRecording": false
+  },
+  "privateReceipt": {
+    "sha256": "b4e4ac8492930fe388aeeffd35c07c8f7a201bb65114cd7453a0be26988e49e2",
+    "mode": "0600",
+    "outsideRepository": true
+  },
+  "privateClaudePrompt": {
+    "sha256": "1f90d33597073de00a4ce3a59d694cfaae288ba24e3e75b1fb8796298c479ee7",
+    "mode": "0600",
+    "outsideRepository": true
+  },
+  "consumption": {
+    "candidateConsumed": false,
+    "runId": null,
+    "hostReviewConsumed": false,
+    "b7Consumed": false
+  },
+  "supersedes": {
+    "authorizationId": "authorization-stageb-20261101T152318Z",
+    "consumedByRun": "gc-b6b-20261101T125512Z",
+    "reusable": false
+  }
+}

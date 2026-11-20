@@ -38,6 +38,11 @@ def make_task_eligible(
     C3 is not a test hook: the three automatic routes must have failed, in the
     frozen order, on the very coordinator the Runtime uses. This registers the
     task there and exhausts them, so no case can bypass the gate.
+
+    A task id that is ALREADY bound is REUSED only when the SOURCE and the
+    required identity are the SAME.  A mismatch is a FIXTURE ERROR: it is
+    never an overwrite, a global clear, a reset, a new fake eligibility or a
+    production bypass.
     """
     from navia_runtime.modules.media_companion.acquisition.coordinator import (
         CAPTURE_FALLBACK_ROUTES,
@@ -46,12 +51,37 @@ def make_task_eligible(
     )
 
     coordinator = runtime_app.media_acquisition_coordinator
+    # The coordinator validates the identity against the request fields, so
+    # they are derived from the identity itself rather than hard-coded.
+    _portal, adapter_id, media_id, playback_unit_id, part_id = source_identity.split(":")
     try:
-        coordinator.get(task_id)
+        existing = coordinator.get(task_id)
     except MediaAcquisitionError:
-        # The coordinator validates the identity against the request fields, so
-        # they are derived from the identity itself rather than hard-coded.
-        _portal, adapter_id, media_id, playback_unit_id, part_id = source_identity.split(":")
+        existing = None
+    if existing is not None:
+        # The id is already bound.  Compare the SOURCE and the REQUIRED
+        # identity BEFORE the existing task is reused: a task of another
+        # source is a fixture error and never a reused authority.
+        expected_identity = {
+            "sourceIdentity": source_identity,
+            "adapterId": adapter_id,
+            "mediaId": media_id,
+            "playbackUnitId": playback_unit_id,
+            "partId": part_id,
+            "consentPolicyId": "bilibili-media-consent/v1",
+            "consentPolicyRevision": 2,
+        }
+        mismatched = {
+            field: {"existing": existing.get(field), "requested": value}
+            for field, value in expected_identity.items()
+            if existing.get(field) != value
+        }
+        if mismatched:
+            raise AssertionError(
+                "the task id is already bound to another source or identity: "
+                f"taskId={task_id} mismatch={mismatched}"
+            )
+    else:
         coordinator.create(
             MediaAcquisitionRequest(
                 task_id=task_id,
@@ -61,7 +91,9 @@ def make_task_eligible(
                 playback_unit_id=playback_unit_id,
                 part_id=part_id,
                 consent_policy_id="bilibili-media-consent/v1",
-                consent_policy_revision=1,
+                # The CURRENT approved revision.  An old revision is never
+                # accepted by the coordinator and it is never upgraded here.
+                consent_policy_revision=2,
             )
         )
     for route in CAPTURE_FALLBACK_ROUTES:

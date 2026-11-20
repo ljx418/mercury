@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "navia-readiness-design-review-progress/v1",
+  "status": "awaiting_two_actual_independent_design_decisions",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/R0 fresh sealed candidate readiness design",
+  "goalScope": "read_only_readiness_audit_and_executable_admission_design_not_application_or_live",
+  "baseCheckpoint": "119/120",
+  "artifacts": [
+    {"file": "122-next-candidate-readiness-findings.json", "sha256": "232e61857b88debda6d6d0db5d49fcb4a1d99cfc2221aa0ed71d727a8068f933"},
+    {"file": "123-fresh-six-readiness-and-admission.md", "sha256": "c2fbc6ac7976984d82219a1aa6ad9b434b234056b813a8af9ddee4b226dcc3d8"},
+    {"file": "124-recorder-reference-amendment-proposal.json", "sha256": "b49608044d05c9de89ce354f975939c69760f9db0a54d916f9d080851240e652"}
+  ],
+  "governanceChecks": [
+    {"command": "python3 -B scripts/verify_v3_execution_control.py", "exit": 0, "scope": "13 roadmap items; current Stage B/B-6"},
+    {"command": "python3 -B scripts/verify_v3_stage_packet.py", "exit": 0, "scope": "3 workpacks; offline_design_required"},
+    {"command": "python3 -B scripts/verify_v3_delivery_plan.py", "exit": 0, "scope": "23 stages; planning only, no product PASS"},
+    {"command": "python3 -B scripts/verify_gc_b6ae_contracts.py", "exit": 0, "scope": "frozen structure and supplied fixtures only; 230 cases,40 manifest files,26 schemas"},
+    {"command": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py", "exit": 0, "scope": "approved policy integrity only;9 payloads,2 schemas,16 shape fixtures; product behavior not proven"},
+    {"command": "git diff --check", "exit": 0, "scope": "tracked whitespace check, not untracked-file or behavior acceptance"}
+  ],
+  "orchestrationRecovery": {
+    "run": "run_1f5b4ac5eb05",
+    "initialSendRefusals": [
+      {"requestId": "e2a3704f-f59d-476e-b9ca-7e3de9158102", "code": "consumer_fenced"},
+      {"requestId": "57378127-daaf-4dd0-8e66-2c3b46f174ff", "code": "consumer_fenced"}
+    ],
+    "initialRunCurrent": null,
+    "officialRecovery": "run-use --id run_1f5b4ac5eb05 succeeded; original Run and assignments retained",
+    "requestShowDisclosure": "Two --id calls were CLI-invalid; corrected --request calls returned absent, which alone is NOT proof of no effects. Actual worker-list and task-list then showed only old settled tasks, no new review dispatch; only then send was issued.",
+    "newRunOrSubstituteWriterCreated": false,
+    "workers": [
+      {"role": "architecture", "followUpOf": "ctx_cc5250d418b8", "dispatchId": "ctx_bb0b99007d88", "taskId": "task_cc218de45a4a", "terminal": "term_472e59e7d8c1ece1ff2bb47d8e5d3858", "observedState": "ready", "observedStage": "input_accepted", "observedLiveness": "live", "decision": null},
+      {"role": "test", "followUpOf": "ctx_688fee34e8f6", "dispatchId": "ctx_dd79994c5b31", "taskId": "task_afad557c91d0", "terminal": "term_ad9bc7dc650d5e074568464998e7ffb4", "observedState": "ready", "observedStage": "input_accepted", "observedLiveness": "live", "decision": null}
+    ],
+    "dispatchDeliveryIsNotReviewAcceptance": true
+  },
+  "requirementAudit": [
+    {"requirement": "current accepted source and sealed-execution plan", "status": "audit_complete_actual_sealing_deferred", "evidence": ["122 source25/selected2141 drift0", "123 sections3/4/6 official future builder only"]},
+    {"requirement": "dependency and actual environment boundaries", "status": "read_only_audit_complete_future_effective_identity_deferred", "evidence": ["122 explicit path/binary/ASR/active tool facts", "123 section5 parent check and production dependency owner"]},
+    {"requirement": "frozen registry and active protocol", "status": "audited", "evidence": ["122 exact registry and protocol hashes", "123 section4 displayv2/precommitv3/no refreeze"]},
+    {"requirement": "authorization and no live before admission", "status": "respected_current_spent_authorization_not_reused", "evidence": ["122 authorization", "123 R0-R5 phases", "current control all action flags OFF"]},
+    {"requirement": "executable minimal reference migration and candidate workpack", "status": "written_pending_independent_acceptance", "evidence": ["123 full R0-R5 workpack", "124 TWO replacements proposal only"]},
+    {"requirement": "independent admission design", "status": "pending_actual_two_decisions", "evidence": ["ctx_bb0b99007d88 live", "ctx_dd79994c5b31 live"]},
+    {"requirement": "reuse accepted evidence without full suite reruns or optional gates", "status": "respected", "evidence": ["119/120 actual scoped proof reuse", "123 sections1/3", "only five governance checks executed"]},
+    {"requirement": "owned cleanup, privacy and retention plan", "status": "designed_pending_review", "evidence": ["123 section7 exact ownership and Nov18 cap/deletion receipts"]},
+    {"requirement": "new ClaudeCode429 immediate STOP", "status": "required_no_new_429_reported_at_capture", "evidence": ["123 section2", "current AGENTS/control", "review task instructions"]}
+  ],
+  "oldRecorderDesignInputStillUnchanged": true,
+  "referenceProposalApplied": false,
+  "candidateDataRootCreated": false,
+  "authorizationIssuedOrConsumed": false,
+  "cookieFileReadStatOrHashPerformed": false,
+  "providerDatabaseContentsRead": false,
+  "productOrPrivateCodeChanged": false,
+  "targetTestsOrImportsExecuted": false,
+  "preparePreflightOrOperatorExecuted": false,
+  "visibleOrProviderActionPerformed": false,
+  "b6StageBOrV3Pass": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

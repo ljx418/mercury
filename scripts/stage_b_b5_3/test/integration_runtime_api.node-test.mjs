@@ -25,6 +25,8 @@ import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { makeTempRoot } from "../lib/temp_roots.mjs";
+import { harnessFetch } from "../lib/http_client.mjs";
+import { buildOperatorPythonEnvironment } from "./_fixtures/operator_python_environment.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../../..");
@@ -42,11 +44,15 @@ function freePort() {
   });
 }
 
-async function waitForRuntime(port, timeoutMs = 30_000) {
+// This integration boots a cold interpreter from the mounted workspace. Its
+// test-only health window is deliberately larger than the product source
+// budget so host I/O load cannot turn all six API assertions into one hook
+// failure. Product and candidate budgets are unchanged.
+async function waitForRuntime(port, timeoutMs = 120_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/v1/health`);
+      const res = await harnessFetch(`http://127.0.0.1:${port}/v1/health`);
       if (res.ok) return;
     } catch { /* still starting */ }
     await new Promise((r) => setTimeout(r, 250));
@@ -64,6 +70,18 @@ fs.writeFileSync(dbPath, "");
 fs.chmodSync(dbPath, 0o600);
 const mediaTaskRoot = path.join(scratchDir, "media-tasks");
 fs.mkdirSync(mediaTaskRoot, { mode: 0o700, recursive: true });
+// GC-B6AE-C (F1): the FIVE OWNED roots of this Runtime.  The ASR task root,
+// the download cache root and the Provider database are bound EXPLICITLY:
+// the ambient environment of the machine may never decide where the
+// Runtime writes, and the default roots and the historical data are never
+// read and never written.
+const mediaAsrTaskRoot = path.join(scratchDir, "media-asr-tasks");
+fs.mkdirSync(mediaAsrTaskRoot, { mode: 0o700, recursive: true });
+const mediaDownloadCacheRoot = path.join(scratchDir, "media-downloads");
+fs.mkdirSync(mediaDownloadCacheRoot, { mode: 0o700, recursive: true });
+const visionProviderDbPath = path.join(scratchDir, "vision-provider.sqlite3");
+fs.writeFileSync(visionProviderDbPath, "");
+fs.chmodSync(visionProviderDbPath, 0o600);
 
 function authHeaders() {
   return {
@@ -76,24 +94,37 @@ function authHeaders() {
 test.before(async () => {
   const port = await freePort();
   runtimePortHolder.value = port;
+    const runtimeEnvironment = {
+      ...process.env,
+      PYTHONPATH: ".",
+      NAVIA_DB_PATH: dbPath,
+      NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
+      NAVIA_MEDIA_ASR_TASK_ROOT: mediaAsrTaskRoot,
+      NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT: mediaDownloadCacheRoot,
+      NAVIA_VISION_PROVIDER_DB_PATH: visionProviderDbPath,
+      NAVIA_WP_B_VISION_PROVIDER_DB: visionProviderDbPath,
+      NAVIA_LOCAL_FILES_EXTENSION_ID: TEST_EXTENSION_ID,
+      // The ONE environment owner: the verified guard root and the explicit
+      // Runtime import root, or nothing at all when no operator authority
+      // is bound.
+    };
+
   procHolder.value = spawn(runtimePython, [
     "-m", "uvicorn", "navia_runtime.app:app",
     "--host", "127.0.0.1", "--port", String(port),
     "--log-level", "warning",
   ], {
     cwd: runtimeRoot,
-    env: {
-      ...process.env,
-      PYTHONPATH: ".",
-      NAVIA_DB_PATH: dbPath,
-      NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
-      NAVIA_LOCAL_FILES_EXTENSION_ID: TEST_EXTENSION_ID,
-    },
+    env: buildOperatorPythonEnvironment({
+      // The FINAL authored child environment.
+      childEnvironment: runtimeEnvironment,
+      runtimeImportRoot: runtimeRoot
+    }),
     stdio: ["ignore", "pipe", "pipe"],
   });
   procHolder.value.stderr.on("data", () => { /* swallow */ });
-  await waitForRuntime(port, 30_000);
-  const sessionRes = await fetch(`http://127.0.0.1:${port}/v1/companion/sessions`, {
+  await waitForRuntime(port, 120_000);
+  const sessionRes = await harnessFetch(`http://127.0.0.1:${port}/v1/companion/sessions`, {
     method: "POST",
     headers: { origin: extensionOrigin },
   });
@@ -120,7 +151,7 @@ test.after(async () => {
 
 test("PH0-AR-7: POST /v1/media/outline-tasks creates a media_tasks row (M-3 atomic)", async () => {
   const sourceIdentity = "portal:bilibili:BV1P0H7ACED12345678901:1:1";
-  const res = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
+  const res = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ sourceIdentity }),
@@ -149,7 +180,7 @@ test("PH0-AR-7: outline creation reuses acquisition source authority task id", a
   execFileSync("sqlite3", [dbPath,
     `INSERT INTO media_source_authority(source_identity,task_id,adapter_id,consent_policy_id,consent_policy_revision,state,updated_at,owner_pid,owner_start) VALUES ('${sourceIdentity}','${authoritativeTaskId}','bilibili','bilibili-media-consent/v1',1,'active','2026-10-15T00:00:00Z',NULL,NULL)`,
   ]);
-  const res = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
+  const res = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
     method: "POST", headers: authHeaders(), body: JSON.stringify({ sourceIdentity }),
   });
   const responseText = await res.text();
@@ -164,7 +195,7 @@ test("PH0-AR-7: outline creation reuses acquisition source authority task id", a
 });
 
 test("PH0-AR-7: POST /v1/media/outline-tasks rejects malformed body", async () => {
-  const res = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
+  const res = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ wrong: "fields" }),
@@ -174,7 +205,7 @@ test("PH0-AR-7: POST /v1/media/outline-tasks rejects malformed body", async () =
 
 test("PH0-AR-7: GET /v1/media/outline-tasks/<id> returns the row", async () => {
   const sourceIdentity = "portal:bilibili:BV1G3T7ACED98765432101:1:1";
-  const createRes = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
+  const createRes = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ sourceIdentity }),
@@ -182,7 +213,7 @@ test("PH0-AR-7: GET /v1/media/outline-tasks/<id> returns the row", async () => {
   const created = await createRes.json();
   const taskId = created?.data?.task?.task_id || created?.data?.task?.taskId;
   assert.ok(taskId, `taskId missing: ${JSON.stringify(created).slice(0, 500)}`);
-  const getRes = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks/${taskId}`, {
+  const getRes = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks/${taskId}`, {
     headers: authHeaders(),
   });
   assert.equal(getRes.status, 200);
@@ -197,7 +228,7 @@ test("PH0-AR-7: GET /v1/media/outline-tasks/<id> returns the row", async () => {
 
 test("PH0-AR-11: synthesize with valid media_tasks row reaches the provider gate (M-3 closed)", async () => {
   const sourceIdentity = "portal:bilibili:BV1S5Y7ACED11122233344:1:1";
-  const createRes = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
+  const createRes = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/outline-tasks`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ sourceIdentity }),
@@ -206,7 +237,7 @@ test("PH0-AR-11: synthesize with valid media_tasks row reaches the provider gate
   const taskId = created?.data?.task?.task_id || created?.data?.task?.taskId;
   assert.ok(taskId, `taskId missing: ${JSON.stringify(created).slice(0, 500)}`);
 
-  const synthRes = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/tasks/${taskId}/comprehension/synthesize`, {
+  const synthRes = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/tasks/${taskId}/comprehension/synthesize`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ expectedRevision: 1, consent: true, style: "structured" }),
@@ -218,7 +249,7 @@ test("PH0-AR-11: synthesize with valid media_tasks row reaches the provider gate
 
 test("PH0-AR-11: synthesize with unknown task_id returns 404 (sanity)", async () => {
   const fakeTaskId = "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-  const synthRes = await fetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/tasks/${fakeTaskId}/comprehension/synthesize`, {
+  const synthRes = await harnessFetch(`http://127.0.0.1:${runtimePortHolder.value}/v1/media/tasks/${fakeTaskId}/comprehension/synthesize`, {
     method: "POST",
     headers: authHeaders(),
     body: JSON.stringify({ expectedRevision: 1, consent: true, style: "structured" }),

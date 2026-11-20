@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-v3-validation/v1",
+  "commands": [
+    {
+      "command": "npm test -- --run src/modules/media_companion/session/tests/taskSingleFlight.test.ts",
+      "result": "3 passed",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build:e2e",
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+      "result": "6/6 isolated real Runtime plus 982/982 concurrent; OFFLINE SUITE PASSED",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "result": "clean for the three implementation files",
+      "exitCode": 0
+    }
+  ]
+}

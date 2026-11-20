@@ -56,6 +56,7 @@ class MediaProductMaterializer:
         private_root: str | Path,
         *,
         lease_store: CredentialLeaseStore | None = None,
+        access_owner: Any | None = None,
         visual_sandbox: TaskArtifactSandbox | None = None,
         visual_downloader: Any = None,
         visual_downloader_resolver: Callable[[Any], Any] | None = None,
@@ -65,12 +66,17 @@ class MediaProductMaterializer:
         vision_consent: VisionConsentStore | None = None,
         vision_providers: VisionProviderStore | None = None,
         vision_adapters: VisionProviderAdapterRegistry | None = None,
+        audio_origin_resolver: Callable[[str], int | None] | None = None,
+        handoff_owner: Any | None = None,
     ) -> None:
         self._store = store
         self._transcript_projection = transcript_projection
         self._private_root = Path(private_root)
         self._generator = DeterministicExtractiveOutlineGenerator()
         self._lease_store = lease_store
+        # P2: the materializer selects an EXPLICIT credential authority and
+        # never receives or retains a naked credential list.
+        self._access_owner = access_owner
         self._visual_sandbox = visual_sandbox
         self._visual_downloader = visual_downloader
         # WP-A: the visual path resolves its downloader from the SAME per-task
@@ -88,7 +94,16 @@ class MediaProductMaterializer:
         self._imported_frame_root: Any = None
         self._vision_consent = vision_consent
         self._vision_providers = vision_providers
+        # GC-B6AE-C (R02): the PROVED audio to movie offset of the
+        # acquisition.  The transcript local seconds are translated with it
+        # before the catalog is published.  An unproved offset is ``None``
+        # and the legacy times are kept unchanged.
+        self._audio_origin_resolver = audio_origin_resolver
         self._vision_adapters = vision_adapters
+        # R6: the local processing owner.  Its stop is latched BEFORE any
+        # task lock is taken, so a busy lock never keeps the native work
+        # running.
+        self._handoff_owner = handoff_owner
         self._lock = RLock()
         self._task_locks: dict[str, RLock] = {}
 
@@ -101,6 +116,13 @@ class MediaProductMaterializer:
             return self._task_locks.setdefault(task_id, RLock())
 
     def cancel(self, task_id: str) -> str:
+        # R6: the NATIVE stop is latched FIRST.  Waiting for the task lock
+        # before the stop would let the local work keep running.
+        if self._handoff_owner is not None:
+            try:
+                self._handoff_owner.request_stop(task_id, "task_cancel")
+            except Exception:
+                pass
         state = self._store.begin_cancel_source_task(task_id)
         if state != "cancelling":
             return state
@@ -199,7 +221,7 @@ class MediaProductMaterializer:
         published = False
         try:
             self._require_active(task_id)
-            evidence = self._compact_segments(task_id, segments)
+            evidence = self._compact_segments(task_id, self._translated_segments(task_id, segments))
             self._persist_private_evidence(evidence)
             self._require_active(task_id)
             source_title = source_identity.split(":")[2] if len(source_identity.split(":")) >= 3 else "媒体任务"
@@ -286,10 +308,15 @@ class MediaProductMaterializer:
             raise MediaTaskStoreError("OUTLINE_EVIDENCE_REQUIRED", "A completed transcript is required.", status=409)
         # The local route NEVER resolves a credential: there is no lease to
         # resolve, and resolving one would put a portal credential in scope for a
-        # file the user handed over directly.
-        credentials: dict[str, Any] = (
-            {} if imported is not None
-            else self._lease_store.resolve_credentials(credential_lease_id, task_id)
+        # file the user handed over directly.  The portal route selects EXACTLY
+        # ONE credential authority and hands the DOWNLOADER an authority
+        # context, never a credential list.
+        # The credential authority is selected LAZILY: a complete local
+        # proof is reused BEFORE any credential is touched, so an expired
+        # lease never breaks a task whose media is already proved.
+        access: Any = (
+            None if imported is not None
+            else (lambda: self._select_access(task_id, credential_lease_id))
         )
         task = self._store.create(task_id, source_identity)
         if task["state"] in TERMINAL_STATES:
@@ -324,7 +351,6 @@ class MediaProductMaterializer:
                 self._vision_adapters,
             )
             ocr_adapter = LocalOcrAdapter(self._visual_sandbox)
-            evidence = self._compact_segments(task_id, segments)
             duration_ms = max(int(item["endMs"]) for item in segments)
             # WP-B: an explicit local import already produced its frames from
             # the user's own bytes. That receipt is the ONLY visual evidence for
@@ -341,13 +367,17 @@ class MediaProductMaterializer:
             elif hasattr(self._resolve_visual_downloader(task_id), "acquire_video"):
                 self._require_active(task_id)
                 media, downloaded_duration_ms = self._resolve_visual_downloader(task_id).acquire_video(
-                    task_id, identity, credentials
+                    task_id, identity, access
                 )
                 binding = VisionMediaBinding(
                     task_id, source_identity, media, media.sha256, downloaded_duration_ms
                 )
             else:
                 binding = None
+            # The full-part acquisition above publishes its proved mapping.
+            # Translate once, before catalog construction, never before that
+            # input/output and consumed-WAV binding has been established.
+            evidence = self._compact_segments(task_id, self._translated_segments(task_id, segments))
             for global_timestamp_ms in (
                 imported_timestamps if imported is not None
                 else self._distributed_frame_timestamps(duration_ms)
@@ -365,7 +395,7 @@ class MediaProductMaterializer:
                     media, clip_duration_ms = self._resolve_visual_downloader(task_id).acquire_video_section(
                         task_id,
                         identity,
-                        credentials,
+                        access,
                         start_seconds=start_seconds,
                         end_seconds=end_seconds,
                     )
@@ -453,7 +483,6 @@ class MediaProductMaterializer:
             code = str(getattr(error, "code", "VISUAL_EVIDENCE_UNAVAILABLE"))
             raise MediaTaskStoreError(code, "Visual evidence materialization failed.", status=502) from error
         finally:
-            credentials.clear()
             if consent_granted:
                 try:
                     self._vision_consent.revoke(task_id)
@@ -472,6 +501,52 @@ class MediaProductMaterializer:
                     "V3_MEDIA_CLEANUP_INCOMPLETE", "Visual materialization cleanup failed.", status=500
                 ) from error
 
+    #: The routes whose transcript times are the WAV-LOCAL times.
+    WAV_LOCAL_ROUTES = frozenset({
+        "credentialed_media_asr",
+        "explicit_local_media_asr",
+        "trusted_tab_capture_asr",
+    })
+
+    def _selected_route_is_wav_local(self, task_id: str) -> bool:
+        """True when the SELECTED input is a WAV-local ASR route.
+
+        The actual selected-input owner supplies the basis: the presence of
+        an audio proof alone never selects it.
+        """
+
+        try:
+            projection = self._transcript_projection.get(task_id)
+        except Exception:  # noqa: BLE001 - an unknown route keeps the legacy times
+            return False
+        route = projection.get("route") if isinstance(projection, dict) else None
+        return isinstance(route, str) and route in self.WAV_LOCAL_ROUTES
+
+    def _select_access(self, task_id: str, credential_lease_id: str | None) -> Any:
+        """Select EXACTLY ONE credential authority for the visual step.
+
+        An explicit short lease or the verified configured persistent session
+        generation is chosen BEFORE any retrieval.  An expiry or a
+        revocation is never caught to switch to another authority.
+        """
+
+        if self._access_owner is None:
+            raise MediaTaskStoreError(
+                "VISUAL_PIPELINE_UNAVAILABLE", "No credential access owner is composed.", status=503
+            )
+        try:
+            return self._access_owner.select(
+                task_id=task_id,
+                adapter_id="bilibili",
+                lease_id=credential_lease_id,
+            )
+        except Exception as exc:
+            code = getattr(exc, "code", "V3_MEDIA_LEASE_REQUIRED")
+            status = getattr(exc, "status", 403)
+            raise MediaTaskStoreError(
+                str(code), "The credential authority could not be selected.", status=int(status)
+            ) from exc
+
     @staticmethod
     def _distributed_frame_timestamps(duration_ms: int, *, limit: int = 8) -> tuple[int, ...]:
         if type(duration_ms) is not int or duration_ms <= 0 or type(limit) is not int or limit < 1 or limit > 8:
@@ -482,6 +557,38 @@ class MediaProductMaterializer:
         # Keep points away from unstable first/last frames while covering the
         # complete transcript duration deterministically.
         return tuple(round((index + 1) * (duration_ms - 1) / (count + 1)) for index in range(count))
+
+    def _translated_segments(self, task_id: str, segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Translate the transcript local seconds onto the movie timeline.
+
+        The transcript times are the local seconds of the extracted WAV.  The
+        PROVED audio to movie offset of the acquisition moves them onto the
+        movie timeline; a task without a proved offset keeps the legacy
+        times unchanged.
+        """
+
+        if self._audio_origin_resolver is None:
+            return segments
+        # The SUBTITLE times are ALREADY movie-time: they are never
+        # shifted.  Only the WAV-local times of a real ASR route receive the
+        # proved offset, exactly once, before the immutable catalog.
+        if not self._selected_route_is_wav_local(task_id):
+            return segments
+        try:
+            offset_ms = self._audio_origin_resolver(task_id)
+        except Exception:  # noqa: BLE001 - an unprovable offset keeps the legacy times
+            return segments
+        if type(offset_ms) is not int or offset_ms == 0:
+            return segments
+        translated: list[dict[str, Any]] = []
+        for segment in segments:
+            item = dict(segment)
+            for key in ("startMs", "endMs"):
+                value = item.get(key)
+                if type(value) is int:
+                    item[key] = value + offset_ms
+            translated.append(item)
+        return translated
 
     @staticmethod
     def _compact_segments(task_id: str, segments: list[dict[str, Any]]) -> list[dict[str, Any]]:

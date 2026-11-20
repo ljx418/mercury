@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/capture-receipt/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-capture-receipt/v2"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "captured",
+        "failed"
+      ]
+    },
+    "counts": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+    },
+    "digests": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+    },
+    "closure": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "status",
+    "counts",
+    "digests",
+    "closure"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "captured"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "closure": {
+            "type": "object",
+            "properties": {
+              "identityClosed": {
+                "const": true
+              },
+              "catalogClosed": {
+                "const": true
+              },
+              "thumbnailsClosed": {
+                "const": true
+              },
+              "seekClosed": {
+                "const": true
+              },
+              "semanticBytesClosed": {
+                "const": true
+              },
+              "displayManifestClosed": {
+                "const": true
+              },
+              "displayPixelsClosed": {
+                "const": true
+              },
+              "generationClosed": {
+                "const": true
+              },
+              "cleanupClosed": {
+                "const": true
+              }
+            },
+            "required": [
+              "identityClosed",
+              "catalogClosed",
+              "thumbnailsClosed",
+              "seekClosed",
+              "semanticBytesClosed",
+              "displayManifestClosed",
+              "displayPixelsClosed",
+              "generationClosed",
+              "cleanupClosed"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "closure": {
+            "not": {
+              "type": "object",
+              "properties": {
+                "identityClosed": {
+                  "const": true
+                },
+                "catalogClosed": {
+                  "const": true
+                },
+                "thumbnailsClosed": {
+                  "const": true
+                },
+                "seekClosed": {
+                  "const": true
+                },
+                "semanticBytesClosed": {
+                  "const": true
+                },
+                "displayManifestClosed": {
+                  "const": true
+                },
+                "displayPixelsClosed": {
+                  "const": true
+                },
+                "generationClosed": {
+                  "const": true
+                },
+                "cleanupClosed": {
+                  "const": true
+                }
+              },
+              "required": [
+                "identityClosed",
+                "catalogClosed",
+                "thumbnailsClosed",
+                "seekClosed",
+                "semanticBytesClosed",
+                "displayManifestClosed",
+                "displayPixelsClosed",
+                "generationClosed",
+                "cleanupClosed"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

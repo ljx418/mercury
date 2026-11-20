@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "navia-v3-codex-checkpoint/v1",
+  "coordinate": "V3/Stage-B/B-6/semantic-no-go-corrective",
+  "checkpoint": "GC-B6AC SEMANTIC NO-GO SEEK ALIGNMENT CORRECTIVE",
+  "reviewedRunId": "gc-b6b-20261103T173353Z",
+  "machineGatePositive": true,
+  "blindReviewPerformed": true,
+  "semanticGatePositive": false,
+  "reviewFailures": [
+    "B6_AXIS_BELOW_MINIMUM",
+    "B6_CRITICAL_ERROR",
+    "B6_SENTINEL_REVERSED"
+  ],
+  "deterministicRootCause": "a seek row could bind a PNG-backed frame outside its chapter while keeping seekTimeMs at the chapter start",
+  "contractChange": "none",
+  "externalActionsInCorrective": 0
+}

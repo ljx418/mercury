@@ -30,6 +30,14 @@ from typing import Any, Iterator
 
 import httpx
 
+_TESTS_ROOT = str(Path(__file__).resolve().parent)
+if _TESTS_ROOT not in sys.path:
+    # The shared fixture owner lives beside this harness; the path bootstrap
+    # must precede its import.
+    sys.path.insert(0, _TESTS_ROOT)
+
+import binding_acquisition_fixture as fixture  # noqa: E402
+
 CHILD = Path(__file__).with_name("wp0_r4_child.py")
 RUNTIME_ROOT = Path(__file__).resolve().parents[1]
 EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop"
@@ -48,11 +56,21 @@ def free_port() -> int:
 
 
 def wait_for_port(port: int, deadline: float) -> bool:
+    """Wait until the owned child really LISTENS on its port.
+
+    The known pending state is the REFUSAL of a connection that arrives
+    before the child reached its LISTEN.  It is pending and only the deadline
+    decides.  An OWNERSHIP refusal is not a pending state: it propagates.
+    """
+
     while time.monotonic() < deadline:
-        with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as probe:
-            probe.settimeout(0.25)
-            if probe.connect_ex(("127.0.0.1", port)) == 0:
+        try:
+            with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as probe:
+                probe.settimeout(0.25)
+                probe.connect(("127.0.0.1", port))
                 return True
+        except ConnectionRefusedError:
+            pass
         time.sleep(0.05)
     return False
 
@@ -134,13 +152,22 @@ class OwnedRuntime:
             return None
 
     def terminate_owned(self) -> int | None:
-        """Signal ONLY the PID this harness recorded, then reap it."""
+        """Signal ONLY the PID this harness recorded, then REAP it.
+
+        The EXACT child is always reaped: a SIGTERM that finds it already
+        exited still reaps it and never leaves a zombie behind.  A child that
+        cannot be reaped after the kill is a CLEANUP FAILURE and it is
+        observable.  No process name and no process group is ever killed.
+        """
+
         if self.process.poll() is not None:
-            return int(self.process.returncode)
+            # It already exited: the reap still happens here.
+            return int(self.process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS))
         try:
             os.kill(self.pid, signal.SIGTERM)
         except ProcessLookupError:
-            return int(self.process.returncode or -1)
+            # It exited between the poll and the signal: it is still reaped.
+            return int(self.process.wait(timeout=SHUTDOWN_TIMEOUT_SECONDS))
         code = self.poll_exit(SHUTDOWN_TIMEOUT_SECONDS)
         if code is None:
             try:
@@ -148,6 +175,10 @@ class OwnedRuntime:
             except ProcessLookupError:
                 pass
             code = self.poll_exit(SHUTDOWN_TIMEOUT_SECONDS)
+        if code is None:
+            raise RuntimeError(
+                f"the owned Runtime {self.pid} was not reaped after SIGKILL: the cleanup failed"
+            )
         return code
 
     def destroy_scratch(self) -> None:
@@ -189,23 +220,59 @@ def launch(
     for leaked in ("NAVIA_DB_PATH", "NAVIA_MEDIA_TASK_ROOT", "NAVIA_MEDIA_ASR_TASK_ROOT"):
         environment.pop(leaked, None)
 
-    process = subprocess.Popen(
-        [sys.executable, str(CHILD), str(spec_path)],
-        cwd=str(RUNTIME_ROOT),
-        env=environment,
-        # Log to files rather than pipes: an unread pipe can fill and block
-        # the child, and it also leaves the failure diagnosable after a kill.
-        stdout=(root / "child.stdout.log").open("wb"),
-        stderr=(root / "child.stderr.log").open("wb"),
-    )
-    runtime = OwnedRuntime(root, chosen, process)
-    _record_ownership(runtime)
-    if not runtime.wait_ready(time.monotonic() + STARTUP_TIMEOUT_SECONDS):
-        runtime.terminate_owned()
-        raise AssertionError(
-            f"owned Runtime did not accept connections on port {chosen}; "
-            f"stderr={runtime.stderr_tail()[:600]!r}"
+    # The parent owns the log handles from the FIRST successful open: a
+    # failure to open the second handle still closes the first one and the
+    # owned PID and the child logs are never lost.
+    stdout_handle = None
+    stderr_handle = None
+    try:
+        stdout_handle = (root / "child.stdout.log").open("wb")
+        stderr_handle = (root / "child.stderr.log").open("wb")
+        process = subprocess.Popen(
+            [sys.executable, str(CHILD), str(spec_path)],
+            cwd=str(RUNTIME_ROOT),
+            env=environment,
+            # Log to files rather than pipes: an unread pipe can fill and block
+            # the child, and it also leaves the failure diagnosable after a
+            # kill.
+            stdout=stdout_handle,
+            stderr=stderr_handle,
         )
+    except BaseException:
+        if stdout_handle is not None:
+            stdout_handle.close()
+        if stderr_handle is not None:
+            stderr_handle.close()
+        raise
+    runtime = OwnedRuntime(root, chosen, process)
+    try:
+        _record_ownership(runtime)
+        # The pending listener of THIS owned child is declared to the private
+        # operator before the readiness probe: the ordinary mode is a no-op.
+        fixture.declare_owned_validation_listener(process, ("127.0.0.1", chosen))
+        if not runtime.wait_ready(time.monotonic() + STARTUP_TIMEOUT_SECONDS):
+            raise AssertionError(
+                f"owned Runtime did not accept connections on port {chosen}; "
+                f"stderr={runtime.stderr_tail()[:600]!r}"
+            )
+    except BaseException as failure:
+        # The startup failed BEFORE the runtime was yielded: the EXACT owned
+        # child is terminated and REAPED here, so a startup exception never
+        # bypasses the cleanup.  A cleanup failure is observable and it is
+        # STRONGER than the startup failure, while the original startup cause
+        # is preserved as its cause.
+        try:
+            runtime.terminate_owned()
+        except BaseException as cleanup_failure:
+            raise AssertionError(
+                f"the owned Runtime cleanup failed after the startup failure: {cleanup_failure!r}"
+            ) from failure
+        raise
+    finally:
+        if stdout_handle is not None:
+            stdout_handle.close()
+        if stderr_handle is not None:
+            stderr_handle.close()
     return runtime
 
 
@@ -266,6 +333,13 @@ CAPTURE_BINDING = {
 
 
 def capture_seed(task_id: str = TASK_ID) -> dict[str, Any]:
+    """A FRESH capture seed for the CURRENT approved policy revision.
+
+    The seed is a NEW grant: it carries the current revision.  An existing
+    grant is never rewritten and never upgraded here; the deliberate
+    old-grant negatives keep their own old revision.
+    """
+
     return {
         "taskId": task_id,
         "sourceIdentity": SOURCE_IDENTITY,
@@ -274,7 +348,7 @@ def capture_seed(task_id: str = TASK_ID) -> dict[str, Any]:
         "playbackUnitId": "cid",
         "partId": "1",
         "consentPolicyId": "bilibili-media-consent/v1",
-        "consentPolicyRevision": 1,
+        "consentPolicyRevision": 2,
     }
 
 

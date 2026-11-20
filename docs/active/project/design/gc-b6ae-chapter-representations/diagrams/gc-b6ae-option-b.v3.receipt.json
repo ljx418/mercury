@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "revision": "v3",
+  "designStatus": "proposed_not_implemented",
+  "gate": "GC-B6AE DESIGN ONLY",
+  "authoritativeDocuments": [
+    "../00-architecture.md",
+    "../01-contracts.md"
+  ],
+  "supersedes": "gc-b6ae-option-b.v2.architecture.json; earlier revisions retained as historical drafts",
+  "primaryNodeCount": 8,
+  "language": "zh-CN",
+  "correctionRounds": 0,
+  "semanticScope": {
+    "primaryFlow": "Portal-only new display operation.",
+    "localImport": "Rejected with DISPLAY_SOURCE_UNAVAILABLE before source access or decoder-slot reservation. Existing v1 prepared-frame display and original-video deletion before ASR remain unchanged. No measured-PTS prepared-frame reuse in this edition.",
+    "localCard": "本版新表示操作不支持本地导入；既有 v1 准备帧展示保留",
+    "semanticAuthority": "Immutable semantic generations; mutable current reference updated by task-store transaction/CAS.",
+    "frameTiming": "Validate real frame timing for every chapter; may decode all windows. Legacy requested-time labels are not PTS proof.",
+    "rawLifetime": "Lease close releases handles only, not cached bytes. Original TTL remains unchanged; cache-owner deletion and eviction retain priority.",
+    "externalActions": "No re-download, rediscovery, supplemental OCR, cloud vision or semantic retry."
+  },
+  "deliveryExitCode": 0,
+  "delivery": {
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "architecture",
+    "input": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.v3.architecture.json",
+    "output": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.v3.html",
+    "specification": {
+      "sha256": "2002ae18123162c987d94c0af1d05faba836b0f526303ecf22ae18de45a0830c",
+      "bytes": 3684
+    },
+    "artifact": {
+      "sha256": "c0a39255e2abca485b59eea3a8d38f087495cda92c188cc8f1249607a44b7691",
+      "bytes": 807790
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "validationLimits": {
+    "browserEvidence": "not_run",
+    "visualReview": "not_performed",
+    "reason": "Current design-only execution gate and coordinator instruction excluded browser launch",
+    "notVerified": [
+      "Viewport containment and font rendering",
+      "Perceptual layout",
+      "Viewer interactions and exports",
+      "Product implementation and runtime behavior"
+    ]
+  },
+  "updateChecker": {
+    "priorInvocationReceipt": "gc-b6ae-option-b.v2.receipt.json",
+    "totalRunCountForDiagramHandoff": 1,
+    "rerunForV3": false,
+    "exitCode": 0,
+    "result": {
+      "status": "silent",
+      "reason": "check-failed"
+    },
+    "interpretation": "Prior actual checker result retained; update availability not established. No install or update."
+  },
+  "scope": "Only new v3 diagram JSON, HTML and receipt authored under this directory. Earlier artifacts and receipts, main documents, product source, execution-control and committed evidence unchanged."
+}

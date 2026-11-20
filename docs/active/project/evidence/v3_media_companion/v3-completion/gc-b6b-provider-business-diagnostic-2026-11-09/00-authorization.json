@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "navia-noncandidate-provider-diagnostic-authorization/v1",
+  "diagnosticId": "provider-business-diagnostic-20261109T085119Z",
+  "candidate": false,
+  "requestBudget": 1,
+  "retries": 0,
+  "scope": "Same locked Provider; neutral text; bounded in-memory business classification; no body retention, video, evidence, image or Cookie",
+  "standingUserAuthorization": "Existing standing diagnostic authorization remains active through V3 completion or cancellation; one fresh bounded operation, not an unbounded retry loop",
+  "materialTrigger": "child09 six current Provider authorization-denied results",
+  "sourceRunId": "gc-b6b-20261109T082042Z",
+  "candidateAutomaticallyAuthorized": false
+}

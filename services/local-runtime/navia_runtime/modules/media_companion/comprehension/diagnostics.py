@@ -18,6 +18,8 @@ schema or a public error envelope.
 
 from __future__ import annotations
 
+import math
+import re
 from typing import Any
 
 from .quality import (
@@ -27,6 +29,169 @@ from .quality import (
     chapter_balance_requirements,
     substantive_region_count,
 )
+
+# --- the PRIVATE Provider transport record --------------------------------
+
+#: The schema of the CURRENT private chapter stage.  It is the exact v2
+#: profile: the ten existing fields plus the required provider transport.
+STAGE_SCHEMA_VERSION = "v3-media-grounded-chapter-diagnostic/v2"
+
+#: The schema of the HISTORICAL private chapter stage.  Its bytes and its
+#: meaning remain and they are never upgraded implicitly.
+HISTORICAL_STAGE_SCHEMA_VERSION = "v3-media-grounded-chapter-diagnostic/v1"
+
+#: The schema of the CURRENT private chapter diagnostic set envelope.  Its
+#: raw keys are unchanged: schemaVersion, taskId and stages.
+DIAGNOSTIC_SET_SCHEMA_VERSION = "v3-media-grounded-chapter-diagnostic-set/v2"
+
+#: The schema of the HISTORICAL private chapter diagnostic set envelope.
+#: It contains ONLY the strict historical v1 stages.
+HISTORICAL_DIAGNOSTIC_SET_SCHEMA_VERSION = "v3-media-grounded-chapter-diagnostic-set/v1"
+
+#: The schema of the PRIVATE Provider transport record.  It is an INTERNAL
+#: record: it carries no response body, no header, no URL, no model, no
+#: Provider identity, no path, no token, no key value, no length and no
+#: digest.
+PROVIDER_TRANSPORT_SCHEMA_VERSION = "navia-private-provider-transport/v1"
+
+#: The EXACT key set of the private Provider transport record.
+PROVIDER_TRANSPORT_KEYS = ("schemaVersion", "attemptCountKnown", "attempts")
+
+#: The EXACT key set of ONE attempt record.
+PROVIDER_TRANSPORT_ATTEMPT_KEYS = ("upstreamHttpStatus", "errorFamily")
+
+#: The BOUNDED number of attempt records of ONE adapter instance.  It is
+#: the SAME unchanged request budget of the adapter and it is never a newly
+#: claimed global cap.
+PROVIDER_TRANSPORT_MAX_ATTEMPTS = 8
+
+#: The CLOSED families of an ACTUAL Provider HTTP attempt.
+TRANSPORT_ERROR_FAMILY_NONE = "none"
+TRANSPORT_ERROR_FAMILY_HTTP_ERROR = "http_error"
+TRANSPORT_ERROR_FAMILY_TIMEOUT = "timeout"
+TRANSPORT_ERROR_FAMILY_TRANSPORT_ERROR = "transport_error"
+TRANSPORT_ERROR_FAMILY_RESPONSE_INVALID = "response_invalid"
+TRANSPORT_ERROR_FAMILY_UNKNOWN = "unknown"
+
+TRANSPORT_ERROR_FAMILIES = (
+    TRANSPORT_ERROR_FAMILY_NONE,
+    TRANSPORT_ERROR_FAMILY_HTTP_ERROR,
+    TRANSPORT_ERROR_FAMILY_TIMEOUT,
+    TRANSPORT_ERROR_FAMILY_TRANSPORT_ERROR,
+    TRANSPORT_ERROR_FAMILY_RESPONSE_INVALID,
+    TRANSPORT_ERROR_FAMILY_UNKNOWN,
+)
+
+
+def validated_upstream_status(value: Any) -> int | None:
+    """The validated upstream HTTP status of an ACTUAL response.
+
+    Only an integer between 100 and 599 is a status: a boolean, a string
+    and every other value is no observed status.
+    """
+
+    if type(value) is not int or isinstance(value, bool):
+        return None
+    if 100 <= value <= 599:
+        return value
+    return None
+
+
+def build_provider_transport(
+    *, attempt_count_known: bool, attempts: list[Any] | None = None
+) -> dict[str, Any]:
+    """The EXACT private Provider transport record of ONE stage.
+
+    A KNOWN count carries the ordered ACTUAL attempt observations of the
+    adapter instance.  An UNKNOWN count carries an empty list: it means
+    uninstrumented and it is never a zero physical request count.
+
+    An attempt that is not EXACTLY validated never enters the record: a
+    BOOLEAN is not a status, an unknown family is not a family, a
+    successful family without an observed status is never an inferred
+    success and the list never exceeds the unchanged request budget of
+    the adapter.
+    """
+
+    known = type(attempt_count_known) is bool and attempt_count_known
+    records: list[dict[str, Any]] = []
+    if known:
+        for attempt in attempts or []:
+            if len(records) >= PROVIDER_TRANSPORT_MAX_ATTEMPTS:
+                break
+            if not isinstance(attempt, dict) or set(attempt) != set(PROVIDER_TRANSPORT_ATTEMPT_KEYS):
+                continue
+            status = attempt.get("upstreamHttpStatus")
+            family = attempt.get("errorFamily")
+            if status is not None and (
+                type(status) is not int or isinstance(status, bool) or not 100 <= status <= 599
+            ):
+                continue
+            if family not in TRANSPORT_ERROR_FAMILIES:
+                continue
+            # The COMBINATION rule: a successful family REQUIRES an
+            # observed status and it is never inferred from an absent one.
+            if family == TRANSPORT_ERROR_FAMILY_NONE and status is None:
+                continue
+            records.append({"upstreamHttpStatus": status, "errorFamily": family})
+    return {
+        "schemaVersion": PROVIDER_TRANSPORT_SCHEMA_VERSION,
+        "attemptCountKnown": known,
+        "attempts": records,
+    }
+
+
+def provider_transport_is_valid(
+    value: Any, *, expected_attempt_count: int | None = None
+) -> bool:
+    """TRUE for an EXACT, validated private Provider transport record.
+
+    The record is validated as a WHOLE: the exact key set, the exact
+    schema, the strict boolean, the bounded list, the exact attempt keys,
+    the validated status, the closed family and the combination rule.
+
+    When the actual outbound attempt count of the stage is known, a KNOWN
+    transport count MUST agree with it: the length of the attempt list is
+    the count and a disagreement is never a partial success.
+    """
+
+    if not isinstance(value, dict) or set(value) != set(PROVIDER_TRANSPORT_KEYS):
+        return False
+    if value["schemaVersion"] != PROVIDER_TRANSPORT_SCHEMA_VERSION:
+        return False
+    known = value["attemptCountKnown"]
+    if type(known) is not bool:
+        return False
+    attempts = value["attempts"]
+    if not isinstance(attempts, list):
+        return False
+    if len(attempts) > PROVIDER_TRANSPORT_MAX_ATTEMPTS:
+        return False
+    if not known and attempts:
+        # An UNKNOWN count carries an empty list: it is uninstrumented and
+        # it is never a zero physical request count.
+        return False
+    for attempt in attempts:
+        if not isinstance(attempt, dict) or set(attempt) != set(PROVIDER_TRANSPORT_ATTEMPT_KEYS):
+            return False
+        status = attempt["upstreamHttpStatus"]
+        if status is not None and (
+            type(status) is not int or isinstance(status, bool) or not 100 <= status <= 599
+        ):
+            return False
+        family = attempt["errorFamily"]
+        if family not in TRANSPORT_ERROR_FAMILIES:
+            return False
+        if family == TRANSPORT_ERROR_FAMILY_NONE and status is None:
+            return False
+    if known and expected_attempt_count is not None:
+        if type(expected_attempt_count) is not int or isinstance(expected_attempt_count, bool):
+            return False
+        if expected_attempt_count < 0:
+            return False
+        if len(attempts) != expected_attempt_count:
+            return False
+    return True
 
 #: The FROZEN candidate vocabulary. A key outside it is counted, not named.
 TOP_LEVEL_KEYS = frozenset({
@@ -61,8 +226,11 @@ TEXT_TYPES = frozenset({"absent", "null", "string", "not_a_string"})
 #: The frozen normalized text LENGTH buckets.
 TEXT_LENGTH_BUCKETS = frozenset({"unknown", "empty", "too_short", "in_range", "too_long"})
 
-#: The frozen evidence-id CONTAINER classes.
-EVIDENCE_IDS_CONTAINERS = frozenset({"absent", "null", "list", "not_a_list"})
+#: The frozen evidence-id CONTAINER classes.  The EMPTY list is its OWN
+#: class: it is never a plain list and it is never a missing array.
+EVIDENCE_IDS_CONTAINERS = frozenset({
+    "absent", "null", "list", "empty_list", "not_a_list",
+})
 
 #: The schema version of the frozen candidate contract block.
 CANDIDATE_CONTRACT_SCHEMA = "v3-media-candidate-contract/v1"
@@ -699,6 +867,7 @@ def build_stage_b_diagnostic(
     repair_attempt_count: int = 0,
     final_outcome: str = "fail_closed",
     provider_outbound_http_attempts: int | None = None,
+    provider_transport: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The complete redacted diagnostic of one validation stage.
 
@@ -706,9 +875,14 @@ def build_stage_b_diagnostic(
     Provider HTTP attempts the adapter made, counted at the request
     boundary. It is a COUNT only: no response text, no prompt, no evidence
     id, no path and no secret ever enters the diagnostic.
+
+    GC-B6B-PROVIDER-SOURCE-CAUSAL-CLOSURE: the stage is the CURRENT v2
+    profile.  It carries the exact existing ten fields PLUS the REQUIRED
+    `providerTransport`: the transport field is the ONLY placement of the
+    Provider transport facts and it is never an optional sidecar.
     """
     diagnostic: dict[str, Any] = {
-        "schemaVersion": "v3-media-grounded-chapter-diagnostic/v1",
+        "schemaVersion": STAGE_SCHEMA_VERSION,
         "stage": str(stage),
         "failureCode": str(failure_code) if failure_code else None,
         "candidateShape": candidate_shape_diagnostic(candidate),
@@ -731,18 +905,615 @@ def build_stage_b_diagnostic(
             and provider_outbound_http_attempts >= 0
             else None
         ),
+        "providerTransport": (
+            dict(provider_transport)
+            if provider_transport_is_valid(
+                provider_transport,
+                expected_attempt_count=(
+                    provider_outbound_http_attempts
+                    if isinstance(provider_outbound_http_attempts, int)
+                    and not isinstance(provider_outbound_http_attempts, bool)
+                    and provider_outbound_http_attempts >= 0
+                    else None
+                ),
+            )
+            else build_provider_transport(attempt_count_known=False)
+        ),
     }
     return diagnostic
 
 
-def candidate_contract_trustworthy(candidate: Any) -> bool:
+# ---------------------------------------------------------------------------
+# The ONE admission of a private chapter diagnostic SET.
+# ---------------------------------------------------------------------------
+
+#: The EXACT key set of the CURRENT private chapter stage.
+CHAPTER_STAGE_KEYS = (
+    "schemaVersion", "stage", "failureCode", "candidateShape",
+    "evidenceCapacity", "anchors", "chapterBalance", "quality", "repair",
+    "providerOutboundHttpAttempts", "providerTransport",
+)
+
+#: The EXACT key set of the private diagnostic SET envelope.
+CHAPTER_SET_KEYS = ("schemaVersion", "taskId", "stages")
+
+#: The CLOSED vocabulary of the stages this owner writes.  A stage outside
+#: it is never admitted: the owner never writes it and a foreign stage is
+#: never retained.
+CHAPTER_STAGES = frozenset({
+    "provider_attempt", "validator_initial", "provider_bounded_repair",
+    "validator_bounded_repair", "provider_conflict_resolution",
+    "initial_candidate", "bounded_repair", "conflict_resolution",
+    "shape_regeneration", "temporal_repair", "chapter_balance_repair",
+    "candidate_enforcement",
+})
+
+#: The CLOSED outcomes of ONE stage.
+STAGE_OUTCOMES = frozenset({"fail_closed", "recovering", "recovered"})
+
+#: The FROZEN V2.1 FailureCode enum of the product.  It is the owner's own
+#: vocabulary and it is never a prefix pattern.
+V21_FAILURE_CODES = frozenset({
+    "V3510B_CONSENT_REQUIRED",
+    "V3510B_TASK_REVISION_CONFLICT",
+    "V3510B_EVIDENCE_CATALOG_CHANGED",
+    "V3510B_EVIDENCE_UNCLOSED",
+    "V3510B_BRIEF_LENGTH_INVALID",
+    "V3510B_BRIEF_RAW_PREFIX",
+    "V3510B_BRIEF_COVERAGE_INSUFFICIENT",
+    "V3510B_CLAIM_EVIDENCE_UNCLOSED",
+    "V3510B_CLAIM_DUPLICATE",
+    "V3510B_CHAPTER_TIME_INVALID",
+    "V3510B_CHAPTER_COVERAGE_INSUFFICIENT",
+    "V3510B_CHAPTER_IMBALANCE",
+    "V3510B_ENDING_EVIDENCE_MISSING",
+    "V3510B_EVIDENCE_CONFLICT_UNRESOLVED",
+    "V3510B_PROVIDER_TIMEOUT",
+    "V3510B_PROVIDER_RESPONSE_INVALID",
+    "V3510B_SOURCE_BLOCKED",
+})
+
+#: The EXPLICIT private raw adapter codes.  They are the real producers of
+#: the adapter's own refusals and they are bound to those producers: no
+#: arbitrary prefix is ever admitted.
+PRIVATE_ADAPTER_FAILURE_CODES = frozenset({
+    "V352_ASK_EVIDENCE_UNCLOSED",
+    "V352_ASK_RESPONSE_INVALID",
+    "V352_ASK_VISUAL_EVIDENCE_INVALID",
+    "V352_SYNTHESIS_CREDENTIAL_REGION_MISMATCH",
+    "V352_SYNTHESIS_EVIDENCE_UNCLOSED",
+    "V352_SYNTHESIS_INPUT_INVALID",
+    "V352_SYNTHESIS_PROVIDER_UNAVAILABLE",
+    "V352_SYNTHESIS_RESPONSE_INVALID",
+    "V352_SYNTHESIS_STYLE_INVALID",
+    "V352_SYNTHESIS_TASK_UNSUPPORTED",
+    "V352_SYNTHESIS_TIMEOUT",
+    "V352_SYNTHESIS_TIME_INVALID",
+})
+
+#: The CLOSED vocabulary of a stage's failure code.
+FAILURE_CODES = V21_FAILURE_CODES | PRIVATE_ADAPTER_FAILURE_CODES
+
+#: The CLOSED type classes of a candidate.  The builder emits the type
+#: name of the value it really received and a JSON candidate can only be
+#: one of these.
+CANDIDATE_TYPES = frozenset({
+    "object", "dict", "list", "str", "int", "float", "bool", "NoneType",
+})
+
+#: The CLOSED classes of ONE nested key set.
+FIELD_CLASSES = frozenset({
+    "exact", "has_unknown_fields", "missing_fields", "not_an_object",
+})
+
+#: The CLOSED class of the conflict flag.
+CONFLICT_FLAG_TYPES = frozenset({"boolean", "absent", "not_a_boolean"})
+
+#: The CLOSED balance classes of the owner.
+BALANCE_VIOLATION_CLASSES = frozenset({
+    "chapter_start_concentration", "chapter_span_ratio",
+})
+
+#: The CLOSED reasons of the brief coverage and of the unresolved conflict.
+COVERAGE_REASONS = frozenset({
+    "candidate_not_preparable", "valid_claim_subset_exists",
+    "no_eligible_claims", "no_full_region_subset",
+    "length_rule_rejected_all", "not_evaluated",
+})
+CONFLICT_REASONS = frozenset({
+    "unresolved_conflict_disclosed", "no_conflict_disclosed",
+    "conflict_flag_absent_or_invalid",
+})
+
+#: The CLOSED region names and the CLOSED length buckets of the QUALITY
+#: coverage.  They are the quality owner's own vocabulary and they are
+#: never the diagnostic's own text buckets.
+COVERAGE_REGION_NAMES = frozenset({"opening", "middle", "ending"})
+COVERAGE_LENGTH_BUCKETS = frozenset({"under-20", "20-39", "40-80", "over-80"})
+
+#: The EXACT nested vocabulary of the OWNER's own builders.  A key outside
+#: it is never admitted: a private field, a raw value and a foreign
+#: structure can never enter a private record.
+_KEY_CLASS_KEYS = frozenset({
+    "present", "presentCount", "missingCount", "unknownCount",
+})
+_BRIEF_VALUE_DOMAIN_KEYS = frozenset({
+    "textType", "textLengthBucket", "evidenceIdsContainer",
+    "evidenceIdsItemCount", "evidenceIdsEmptyItemCount",
+    "evidenceIdsNonStringItemCount", "unknownEvidenceReferenceCount",
+})
+_COLLECTION_VALUE_DOMAIN_KEYS = frozenset({
+    "itemCount", "textInvalidItemCount", "evidenceIdsInvalidItemCount",
+    "unknownEvidenceReferenceCount", "textTypeClasses",
+    "textLengthBucketClasses", "evidenceIdsContainerClasses",
+})
+_CHAPTER_VALUE_DOMAIN_KEYS = frozenset({
+    "itemCount", "chapterNameInvalidItemCount",
+    "chapterStatementInvalidItemCount", "evidenceIdsInvalidItemCount",
+    "unknownEvidenceReferenceCount", "chapterNameLengthBucketClasses",
+    "chapterStatementLengthBucketClasses", "evidenceIdsContainerClasses",
+})
+_CANDIDATE_SHAPE_KEYS = frozenset({
+    "candidateType", "topLevel", "brief", "claims", "chapters",
+    "conflictFlagType", "shapeViolation",
+})
+_CLAIMS_SHAPE_KEYS = frozenset({"count", "itemShapeClasses"})
+_CHAPTERS_SHAPE_KEYS = frozenset({
+    "containerType", "count", "fieldSetClasses", "invalidChapterIndexes",
+    "invalidRelationCount",
+})
+_EVIDENCE_CAPACITY_KEYS = frozenset({
+    "evidenceCount", "distinctStartCount", "duplicateStartGroupCount",
+    "maximumDuplicateStartMultiplicity", "firstStartMs", "lastStartMs",
+    "hasTwoStrictlyIncreasingAnchors",
+})
+_ANCHOR_KEYS = frozenset({
+    "chapterAnchorCount", "duplicateAnchorCount", "nonIncreasingAnchorCount",
+    "unknownEvidenceReference", "firstChapterIncludesBoundaryEvidence",
+    "lastChapterIncludesBoundaryEvidence",
+})
+_CHAPTER_BALANCE_KEYS = frozenset({
+    "chapterCount", "startConcentration", "maximumChapterSpanRatio",
+    "substantiveRegionCount", "violationClass", "violationCode",
+})
+_QUALITY_KEYS = frozenset({"briefCoverage", "unresolvedConflict"})
+_COVERAGE_KEYS = frozenset({
+    "eligibleClaimCount", "testedCombinationCounts", "coveredRegionCount",
+    "requiredRegionCount", "substantiveRegions", "textLengthBuckets",
+    "maxCoveredRegionCount", "fullRegionSubsetCount",
+    "fullRegionSubsetCountAfterLengthFilter", "reason",
+})
+_COMBINATION_COUNT_KEYS = frozenset({"2", "3"})
+_CONFLICT_KEYS = frozenset({
+    "conflictDisclosed", "repairAttemptCount", "repairAttemptBound", "reason",
+})
+_REPAIR_KEYS = frozenset({"repairAttemptCount", "finalOutcome"})
+
+
+def _is_count(value: Any) -> bool:
+    """TRUE for a nonnegative integer count.  A boolean is never a count."""
+
+    return type(value) is int and not isinstance(value, bool) and value >= 0
+
+
+def _is_measure(value: Any) -> bool:
+    """TRUE for a FINITE number.  A boolean, a NaN and an infinity are not."""
+
+    if isinstance(value, bool):
+        return False
+    if type(value) is int:
+        return True
+    if type(value) is float:
+        return math.isfinite(value)
+    return False
+
+
+def _is_optional_measure(value: Any) -> bool:
+    """TRUE for a finite measurement or for the legitimate UNKNOWN (null)."""
+
+    return value is None or _is_measure(value)
+
+
+def _is_label(value: Any, allowed: frozenset[str]) -> bool:
+    """TRUE for a label of a CLOSED vocabulary.
+
+    The TYPE is checked BEFORE the membership: a list or an object is
+    never an unhashable member test and the admission never raises.
+    """
+
+    return isinstance(value, str) and value in allowed
+
+
+def _is_label_list(value: Any, allowed: frozenset[str] | None = None) -> bool:
+    """TRUE for a list of plain labels of a CLOSED vocabulary."""
+
+    if not isinstance(value, list):
+        return False
+    for item in value:
+        if not isinstance(item, str):
+            return False
+        if allowed is not None and item not in allowed:
+            return False
+    return True
+
+
+def _is_present_class(value: Any, present_allowed: frozenset[str] | None) -> bool:
+    """TRUE for the ABSENT key class or for the present label list.
+
+    The owner emits ``present: false`` for an absent key set and the
+    present key NAMES for a present one: both are legitimate facts.
+    """
+
+    if value is False:
+        return True
+    if present_allowed is None:
+        return _is_label_list(value)
+    return _is_label_list(value, present_allowed)
+
+
+def _key_class_is_admissible(
+    value: Any,
+    value_domain_keys: frozenset[str] | None = None,
+    present_allowed: frozenset[str] | None = None,
+) -> bool:
+    """TRUE for an EXACT key-class structure of the owner."""
+
+    if not isinstance(value, dict):
+        return False
+    keys = set(value)
+    if keys != set(_KEY_CLASS_KEYS) and not (
+        value_domain_keys is not None
+        and keys == set(_KEY_CLASS_KEYS) | {"valueDomain"}
+    ):
+        return False
+    if not _is_count(value["presentCount"]):
+        return False
+    if not _is_count(value["missingCount"]):
+        return False
+    if not _is_count(value["unknownCount"]):
+        return False
+    if not _is_present_class(value["present"], present_allowed):
+        return False
+    if "valueDomain" in value:
+        domain = value["valueDomain"]
+        if not isinstance(domain, dict) or set(domain) != set(value_domain_keys or ()):
+            return False
+    return True
+
+
+def _brief_value_domain_is_admissible(value: Any) -> bool:
+    """TRUE for the EXACT brief value-domain facts of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_BRIEF_VALUE_DOMAIN_KEYS):
+        return False
+    if not _is_label(value["textType"], TEXT_TYPES):
+        return False
+    if not _is_label(value["textLengthBucket"], TEXT_LENGTH_BUCKETS):
+        return False
+    if not _is_label(value["evidenceIdsContainer"], EVIDENCE_IDS_CONTAINERS):
+        return False
+    for key in (
+        "evidenceIdsItemCount", "evidenceIdsEmptyItemCount",
+        "evidenceIdsNonStringItemCount", "unknownEvidenceReferenceCount",
+    ):
+        if not _is_count(value[key]):
+            return False
+    return True
+
+
+def _collection_value_domain_is_admissible(value: Any) -> bool:
+    """TRUE for the EXACT collection value-domain facts of the owner."""
+
+    if not isinstance(value, dict):
+        return False
+    if set(value) != set(_COLLECTION_VALUE_DOMAIN_KEYS):
+        return False
+    for key in (
+        "itemCount", "textInvalidItemCount", "evidenceIdsInvalidItemCount",
+        "unknownEvidenceReferenceCount",
+    ):
+        if not _is_count(value[key]):
+            return False
+    if not _is_label_list(value["textTypeClasses"], TEXT_TYPES):
+        return False
+    if not _is_label_list(value["textLengthBucketClasses"], TEXT_LENGTH_BUCKETS):
+        return False
+    if not _is_label_list(value["evidenceIdsContainerClasses"], EVIDENCE_IDS_CONTAINERS):
+        return False
+    return True
+
+
+def _chapter_value_domain_is_admissible(value: Any) -> bool:
+    """TRUE for the EXACT chapter value-domain facts of the owner."""
+
+    if not isinstance(value, dict):
+        return False
+    if set(value) != set(_CHAPTER_VALUE_DOMAIN_KEYS):
+        return False
+    for key in (
+        "itemCount", "chapterNameInvalidItemCount",
+        "chapterStatementInvalidItemCount", "evidenceIdsInvalidItemCount",
+        "unknownEvidenceReferenceCount",
+    ):
+        if not _is_count(value[key]):
+            return False
+    if not _is_label_list(value["chapterNameLengthBucketClasses"], TEXT_LENGTH_BUCKETS):
+        return False
+    if not _is_label_list(value["chapterStatementLengthBucketClasses"], TEXT_LENGTH_BUCKETS):
+        return False
+    if not _is_label_list(value["evidenceIdsContainerClasses"], EVIDENCE_IDS_CONTAINERS):
+        return False
+    return True
+
+
+def _candidate_shape_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT candidate-shape structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_CANDIDATE_SHAPE_KEYS):
+        return False
+    if not _is_label(value["candidateType"], CANDIDATE_TYPES):
+        return False
+    if not _is_label(value["conflictFlagType"], CONFLICT_FLAG_TYPES):
+        return False
+    if not _is_label(value["shapeViolation"], SHAPE_VIOLATIONS):
+        return False
+    if not _key_class_is_admissible(value["topLevel"], present_allowed=TOP_LEVEL_KEYS):
+        return False
+    brief = value["brief"]
+    if not _key_class_is_admissible(
+        brief, _BRIEF_VALUE_DOMAIN_KEYS, present_allowed=BRIEF_KEYS,
+    ):
+        return False
+    if "valueDomain" in brief and not _brief_value_domain_is_admissible(
+        brief["valueDomain"]
+    ):
+        return False
+    claims = value["claims"]
+    if not isinstance(claims, dict):
+        return False
+    claims_keys = set(claims)
+    if claims_keys != set(_CLAIMS_SHAPE_KEYS) and claims_keys != (
+        set(_CLAIMS_SHAPE_KEYS) | {"valueDomain"}
+    ):
+        return False
+    if not _is_count(claims["count"]):
+        return False
+    if not _is_label_list(claims["itemShapeClasses"], FIELD_CLASSES):
+        return False
+    if "valueDomain" in claims and not _collection_value_domain_is_admissible(
+        claims["valueDomain"]
+    ):
+        return False
+    chapters = value["chapters"]
+    if not isinstance(chapters, dict):
+        return False
+    chapters_keys = set(chapters)
+    if chapters_keys != set(_CHAPTERS_SHAPE_KEYS) and chapters_keys != (
+        set(_CHAPTERS_SHAPE_KEYS) | {"valueDomain"}
+    ):
+        return False
+    if not _is_label(chapters["containerType"], CONTAINER_TYPES):
+        return False
+    if not _is_count(chapters["count"]):
+        return False
+    if not _is_label_list(chapters["fieldSetClasses"], FIELD_CLASSES):
+        return False
+    if not _is_count(chapters["invalidRelationCount"]):
+        return False
+    indexes = chapters["invalidChapterIndexes"]
+    if not isinstance(indexes, list):
+        return False
+    if not all(type(item) is int and not isinstance(item, bool) and item >= 0 for item in indexes):
+        return False
+    if "valueDomain" in chapters and not _chapter_value_domain_is_admissible(
+        chapters["valueDomain"]
+    ):
+        return False
+    return True
+
+
+def _evidence_capacity_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT evidence-capacity structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_EVIDENCE_CAPACITY_KEYS):
+        return False
+    for key in (
+        "evidenceCount", "distinctStartCount", "duplicateStartGroupCount",
+        "maximumDuplicateStartMultiplicity",
+    ):
+        if not _is_count(value[key]):
+            return False
+    # The evidence timestamps are the LEGITIMATE UNKNOWN facts of an empty
+    # catalog: they stay null and they are never coerced into a zero.
+    for key in ("firstStartMs", "lastStartMs"):
+        if not _is_optional_measure(value[key]):
+            return False
+    if not isinstance(value["hasTwoStrictlyIncreasingAnchors"], bool):
+        return False
+    return True
+
+
+def _anchors_are_admissible(value: Any) -> bool:
+    """TRUE for an EXACT anchor structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_ANCHOR_KEYS):
+        return False
+    for key in (
+        "chapterAnchorCount", "duplicateAnchorCount", "nonIncreasingAnchorCount",
+    ):
+        if not _is_count(value[key]):
+            return False
+    for key in (
+        "unknownEvidenceReference", "firstChapterIncludesBoundaryEvidence",
+        "lastChapterIncludesBoundaryEvidence",
+    ):
+        if not isinstance(value[key], bool):
+            return False
+    return True
+
+
+def _chapter_balance_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT chapter-balance structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_CHAPTER_BALANCE_KEYS):
+        return False
+    if not _is_count(value["chapterCount"]):
+        return False
+    if not _is_count(value["substantiveRegionCount"]):
+        return False
+    if not _is_measure(value["startConcentration"]):
+        return False
+    if not _is_measure(value["maximumChapterSpanRatio"]):
+        return False
+    violation_class = value["violationClass"]
+    if violation_class is not None and not _is_label(
+        violation_class, BALANCE_VIOLATION_CLASSES
+    ):
+        return False
+    violation_code = value["violationCode"]
+    if violation_code is not None and not _is_label(violation_code, FAILURE_CODES):
+        return False
+    return True
+
+
+def _quality_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT quality structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_QUALITY_KEYS):
+        return False
+    coverage = value["briefCoverage"]
+    if not isinstance(coverage, dict) or set(coverage) != set(_COVERAGE_KEYS):
+        return False
+    for key in (
+        "eligibleClaimCount", "coveredRegionCount", "requiredRegionCount",
+        "maxCoveredRegionCount", "fullRegionSubsetCount",
+        "fullRegionSubsetCountAfterLengthFilter",
+    ):
+        if not _is_count(coverage[key]):
+            return False
+    if not _is_label(coverage["reason"], COVERAGE_REASONS):
+        return False
+    combinations = coverage["testedCombinationCounts"]
+    if not isinstance(combinations, dict) or set(combinations) != set(_COMBINATION_COUNT_KEYS):
+        return False
+    for item in combinations.values():
+        if not _is_count(item):
+            return False
+    if not _is_label_list(coverage["substantiveRegions"], COVERAGE_REGION_NAMES):
+        return False
+    if not _is_label_list(coverage["textLengthBuckets"], COVERAGE_LENGTH_BUCKETS):
+        return False
+    conflict = value["unresolvedConflict"]
+    if not isinstance(conflict, dict) or set(conflict) != set(_CONFLICT_KEYS):
+        return False
+    if conflict["conflictDisclosed"] is not None and not isinstance(
+        conflict["conflictDisclosed"], bool
+    ):
+        return False
+    if not _is_count(conflict["repairAttemptCount"]):
+        return False
+    if not _is_count(conflict["repairAttemptBound"]):
+        return False
+    if not _is_label(conflict["reason"], CONFLICT_REASONS):
+        return False
+    return True
+
+
+def _repair_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT repair structure of the owner."""
+
+    if not isinstance(value, dict) or set(value) != set(_REPAIR_KEYS):
+        return False
+    if not _is_count(value["repairAttemptCount"]):
+        return False
+    if not _is_label(value["finalOutcome"], STAGE_OUTCOMES):
+        return False
+    return True
+
+
+def chapter_diagnostic_stage_is_admissible(stage: Any) -> bool:
+    """TRUE for an EXACT, validated private chapter stage.
+
+    The stage is validated as a WHOLE: the exact key set, the exact
+    version, the closed stage vocabulary, the closed failure code, the
+    nested privacy vocabulary AND the closed value domains of the owner's
+    own builders, the types, the transport record and the count
+    agreement.
+
+    The admission is TOTAL: a malformed, an unhashable or a poisoned
+    value returns FALSE and it never raises, so it can never mask the
+    original service failure nor lose the newly collected terminal facts.
+    """
+
+    try:
+        if not isinstance(stage, dict) or set(stage) != set(CHAPTER_STAGE_KEYS):
+            return False
+        if stage["schemaVersion"] != STAGE_SCHEMA_VERSION:
+            return False
+        if not _is_label(stage["stage"], CHAPTER_STAGES):
+            return False
+        failure = stage["failureCode"]
+        if failure is not None and not _is_label(failure, FAILURE_CODES):
+            return False
+        if not _candidate_shape_is_admissible(stage["candidateShape"]):
+            return False
+        if not _evidence_capacity_is_admissible(stage["evidenceCapacity"]):
+            return False
+        if not _anchors_are_admissible(stage["anchors"]):
+            return False
+        if not _chapter_balance_is_admissible(stage["chapterBalance"]):
+            return False
+        if not _quality_is_admissible(stage["quality"]):
+            return False
+        if not _repair_is_admissible(stage["repair"]):
+            return False
+        count = stage["providerOutboundHttpAttempts"]
+        if count is not None and not _is_count(count):
+            return False
+        return provider_transport_is_valid(
+            stage["providerTransport"], expected_attempt_count=count,
+        )
+    except Exception:  # noqa: BLE001 - the admission is TOTAL, never raising
+        return False
+
+
+def chapter_diagnostic_set_is_admissible(value: Any) -> bool:
+    """TRUE for an EXACT, validated private chapter diagnostic SET.
+
+    The envelope is EXACT, the version is the CURRENT one and EVERY
+    stage is admissible.  A malformed, a mixed or a historical set is
+    refused WHOLESALE: it is never repaired, never partially retained
+    and never merged into another record.
+    """
+
+    try:
+        if not isinstance(value, dict) or set(value) != set(CHAPTER_SET_KEYS):
+            return False
+        if value["schemaVersion"] != DIAGNOSTIC_SET_SCHEMA_VERSION:
+            return False
+        task_id = value["taskId"]
+        if not isinstance(task_id, str) or not task_id:
+            return False
+        stages = value["stages"]
+        if not isinstance(stages, list) or not stages:
+            return False
+        for stage in stages:
+            if not chapter_diagnostic_stage_is_admissible(stage):
+                return False
+        return True
+    except Exception:  # noqa: BLE001 - the admission is TOTAL, never raising
+        return False
+def candidate_contract_trustworthy(
+    candidate: Any,
+    evidence: list[dict[str, Any]] | None = None,
+) -> bool:
     """TRUE when the STRUCTURE of a candidate may be handed back to the Provider.
 
-    The trust is about the STRUCTURE only: the exact frozen key vocabulary
-    and the safe container types. A value-domain defect (a too long text, an
-    unknown evidence reference) does NOT break the trust: the candidate is
-    the Provider's own authorized derivative and it is the best semantic
-    context a repair can carry.
+    The trust always requires the exact frozen key vocabulary and safe
+    container types. When the current evidence catalog is supplied, every
+    evidence reference must also belong to that catalog. An unknown reference
+    is Provider output, but it is not authorized context and must not be fed
+    back into a repair request where it can become self-reinforcing.
 
     A candidate with an UNKNOWN key or an invalid container type is NOT
     trusted: it may hold arbitrary Provider text, so the caller must fall
@@ -781,6 +1552,21 @@ def candidate_contract_trustworthy(candidate: Any) -> bool:
             return False
     if not isinstance(candidate.get("unresolvedEvidenceConflict"), bool):
         return False
+    if evidence is not None:
+        known_ids = {
+            item.get("evidenceId")
+            for item in evidence
+            if isinstance(item, dict) and isinstance(item.get("evidenceId"), str)
+        }
+        arrays = [brief.get("evidenceIds")]
+        arrays.extend(claim.get("evidenceIds") for claim in claims)
+        arrays.extend(chapter.get("evidenceIds") for chapter in chapters)
+        if any(
+            not values
+            or any(not value or value not in known_ids for value in values)
+            for values in arrays
+        ):
+            return False
     return True
 
 

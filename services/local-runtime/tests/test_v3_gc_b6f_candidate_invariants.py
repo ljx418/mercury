@@ -18,6 +18,11 @@ from typing import Any
 import httpx
 import pytest
 
+from semantic_head_fixtures import (
+    semantic_head_path,
+    semantic_publication_snapshot,
+)
+
 from navia_runtime.modules.media_companion.comprehension.diagnostics import (
     CANDIDATE_CONTRACT_SCHEMA,
     candidate_contract_requirements,
@@ -159,6 +164,7 @@ GENERATION_TASKS = [
     "repair_grounded_comprehension_v2_temporal_contract",
     "regenerate_grounded_comprehension_v2_chapter_balance",
     "repair_rejected_grounded_comprehension_v2",
+    "resolve_grounded_comprehension_v2_evidence_conflict",
 ]
 
 
@@ -184,6 +190,7 @@ GENERATION_TASKS = [
     "repair_grounded_comprehension_v2_temporal_contract",
     "regenerate_grounded_comprehension_v2_chapter_balance",
     "repair_rejected_grounded_comprehension_v2",
+    "resolve_grounded_comprehension_v2_evidence_conflict",
 ]
 
 
@@ -234,6 +241,19 @@ def _collect_payloads(evidence: list[dict[str, Any]]) -> list[dict[str, Any]]:
         evidence=evidence,
         candidate=valid_candidate(evidence),
         failure_code="V3510B_BRIEF_COVERAGE_INSUFFICIENT",
+        style="structured",
+    )
+    payloads.extend(requests)
+
+    # 5. the conflict-resolution route is another candidate-producing task
+    #    and therefore carries the SAME complete invariant block.
+    conflicted = valid_candidate(evidence)
+    conflicted["unresolvedEvidenceConflict"] = True
+    provider, requests = fake_provider([valid_candidate(evidence)])
+    provider.resolve_conflict_v2(
+        title="离线标题",
+        evidence=evidence,
+        candidate=conflicted,
         style="structured",
     )
     payloads.extend(requests)
@@ -739,6 +759,39 @@ def test_b6f5_the_trust_decision_is_structural_only() -> None:
     assert candidate_contract_trustworthy(value) is False
 
 
+def test_b6f5_unknown_references_are_not_trusted_within_the_active_catalog() -> None:
+    evidence = catalog()
+    value = valid_candidate(evidence)
+    value["brief"]["evidenceIds"] = ["mtr_99999999999999999999999999999999"]
+    # Structural inspection remains available to diagnostics that have no
+    # catalog, but a repair request with the active catalog must reject the
+    # foreign reference as untrusted context.
+    assert candidate_contract_trustworthy(value) is True
+    assert candidate_contract_trustworthy(value, evidence) is False
+
+
+def test_b6f5_unknown_reference_regeneration_uses_the_trusted_partial_context() -> None:
+    evidence = catalog()
+    malformed = valid_candidate(evidence)
+    foreign = "mtr_99999999999999999999999999999999"
+    malformed["chapters"][1]["evidenceIds"] = [foreign]
+    provider, requests = fake_provider([malformed, valid_candidate(evidence)])
+
+    value, receipt = provider.synthesize_v2(
+        title="离线标题", evidence=evidence, style="structured",
+    )
+
+    assert value == valid_candidate(evidence)
+    assert receipt.request_count >= 2
+    repairs = [
+        payload for payload in requests
+        if payload.get("task") == "regenerate_grounded_comprehension_v2_shape"
+    ]
+    assert len(repairs) == 1
+    assert repairs[0]["groundedContext"] != malformed
+    assert foreign not in json.dumps(repairs[0]["groundedContext"], ensure_ascii=False)
+
+
 # ---------------------------------------------------------------------------
 # B6F-6 — the service level: a terminal sequence publishes NOTHING.
 # ---------------------------------------------------------------------------
@@ -809,9 +862,10 @@ def test_b6f4_the_terminal_sequence_publishes_nothing_and_keeps_the_product(tmp_
     provider, _ = fake_provider([good])
     store, private, task, service = _service(tmp_path, provider)
     service.synthesize(SERVICE_TASK, task["revision"], True, "structured")
-    published = private / "grounded-comprehension-v2.1" / SERVICE_TASK
-    before = {path.name: path.read_bytes() for path in published.rglob("*") if path.is_file()}
-    assert before, "the first publish must have produced a durable product"
+    published = semantic_head_path(store, private, SERVICE_TASK)
+    before = semantic_publication_snapshot(store, private, SERVICE_TASK)
+    assert before["files"], "the first publish must have produced a durable product"
+    assert published.read_bytes(), "the semantic head must resolve to the durable product"
 
     # 2. the SECOND attempt never converges: the brief stays out of its
     #    frozen value domain, so the sequence fails closed inside the bound.
@@ -827,7 +881,7 @@ def test_b6f4_the_terminal_sequence_publishes_nothing_and_keeps_the_product(tmp_
     assert error.value.code == "V3510B_PROVIDER_RESPONSE_INVALID"
     assert len(requests) <= MAX_REQUESTS
     # 3. the previous durable product is byte-identical.
-    after = {path.name: path.read_bytes() for path in published.rglob("*") if path.is_file()}
+    after = semantic_publication_snapshot(store, private, SERVICE_TASK)
     assert after == before, "the previous durable product must be unchanged"
     # The INTERNAL diagnostic of the final refusal exists.
     diagnostic = private / "diagnostics" / SERVICE_TASK / "stage-b-diagnostic.json"

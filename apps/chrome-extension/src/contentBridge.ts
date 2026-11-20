@@ -1,4 +1,6 @@
 import { extractPageContext, type ExtractedPageContext } from "./pageContext";
+import { collectBilibiliPageState } from "./modules/media_companion/adapters/bilibili/bilibiliPageState";
+import { parseBilibiliVideoUrl } from "./modules/media_companion/adapters/bilibili/bilibiliUrl";
 import {
   collectMediaPageContext,
   readMediaPlayback,
@@ -572,6 +574,7 @@ export function createPageContextMessageHandler(documentRef: Document, href: str
         const currentHref = currentDocumentHref(documentRef, href);
         const adapter = resolveMediaPortalAdapter(currentHref);
         if (!adapter) throw new Error("V3_MEDIA_PORTAL_UNSUPPORTED: No registered media portal adapter matched the page.");
+        requireExpectedMediaSource(documentRef, currentHref, message);
         sendResponse({
           ok: true,
           adapterId: adapter.adapterId,
@@ -590,6 +593,7 @@ export function createPageContextMessageHandler(documentRef: Document, href: str
         const currentHref = currentDocumentHref(documentRef, href);
         const adapter = resolveMediaPortalAdapter(currentHref);
         if (!adapter) throw new Error("V3_MEDIA_PORTAL_UNSUPPORTED: No registered media portal adapter matched the page.");
+        requireExpectedMediaSource(documentRef, currentHref, message);
         sendResponse({
           ok: true,
           adapterId: adapter.adapterId,
@@ -603,6 +607,24 @@ export function createPageContextMessageHandler(documentRef: Document, href: str
 
     return false;
   };
+}
+
+function requireExpectedMediaSource(documentRef: Document, href: string, message: object): void {
+  if (!Object.prototype.hasOwnProperty.call(message, "expectedSourceIdentity")) return;
+  const expected = (message as { expectedSourceIdentity?: unknown }).expectedSourceIdentity;
+  const match = typeof expected === "string"
+    ? /^portal:bilibili:([^:]+):([^:]+):(?:p)?([1-9][0-9]*)$/.exec(expected) : null;
+  if (!match) throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: Expected media source is invalid.");
+  const location = parseBilibiliVideoUrl(href);
+  if (!location || location.bvid !== match[1] || location.partIndex !== Number(match[3])) {
+    throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: The active portal page changed.");
+  }
+  // The same synchronous collector backs the supported portal adapter. No
+  // await may separate these current page facts from the seek/playback read.
+  const current = collectBilibiliPageState(documentRef, href);
+  if (current.bvid !== match[1] || current.cid !== match[2] || current.part.index !== Number(match[3])) {
+    throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: The active media source changed.");
+  }
 }
 
 function currentDocumentHref(documentRef: Document, fallback: string): string {

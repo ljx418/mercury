@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "v3-5.10-b6lr6-scan/v1",
+  "batch": "GC-B6L-R6 OFFLINE CORRECTIVE",
+  "scannedAtUtc": "2026-11-01T04:57:29.567Z",
+  "scope": {
+    "evidenceFileCount": 7,
+    "changedFileCount": 5,
+    "note": "The EVIDENCE files are the payload of this package: a hit in them is a defect of this batch. The CHANGED files are the acceptance harness: a path shape there is the frozen vocabulary (the secret detector's own pattern literals, a schema version, a route class) or a SYNTHETIC refusal input, never a private path. This scan output itself is excluded from the evidence scan, and a final pass over every payload file, this output and the manifest is recorded in finalVerification."
+  },
+  "scanner": {
+    "secretPatterns": "scripts/stage_b_b5_3/lib/contracts.mjs :: SECRET_PATTERNS (the literals are not reproduced because reproducing them would make this file a hit of its own)",
+    "pathDetector": "scripts/stage_b_b5_3/lib/privacy.mjs :: detectAbsolutePaths (POSIX one-segment and multi-segment, Windows backslash and forward-slash drive, UNC backslash and forward-slash), with the narrow structured public-route allowlist",
+    "rawMediaPatterns": [
+      "media_file_extension",
+      "base64_payload_512_or_longer",
+      "zip_magic"
+    ]
+  },
+  "perEvidenceFile": [
+    {
+      "file": "00-status-and-scope.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "01-implementation-map.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "02-commands-and-exits.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "03-mutation-receipts.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "04-real-host-canary-receipt.json",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "06-risks-and-next-decision.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "07-zero-action-and-cleanup-audit.md",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    }
+  ],
+  "perChangedFile": [
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/windowsPath.mjs",
+      "secretHits": 0,
+      "absolutePathHitCount": 5,
+      "absolutePathShapes": [
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>"
+      ],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/browser_scratch.mjs",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr6_bridge_child.mjs",
+      "secretHits": 0,
+      "absolutePathHitCount": 0,
+      "absolutePathShapes": [],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr6_wsl_acl_bridge.node-test.mjs",
+      "secretHits": 0,
+      "absolutePathHitCount": 12,
+      "absolutePathShapes": [
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>"
+      ],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "secretHits": 0,
+      "absolutePathHitCount": 22,
+      "absolutePathShapes": [
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>",
+        "<redacted-path-shape>"
+      ],
+      "base64PayloadHits": 0,
+      "zipMagic": false,
+      "rawMediaExtension": false
+    }
+  ],
+  "totals": {
+    "evidenceSecretHits": 0,
+    "evidenceAbsolutePathHits": 0,
+    "evidenceRawMediaPayloadHits": 0,
+    "changedSecretHits": 0,
+    "changedAbsolutePathHits": 39,
+    "changedRawMediaPayloadHits": 0
+  },
+  "changedHitReasons": [
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/windowsPath.mjs",
+      "reason": "The WSL path SHAPE of the adapter contract and the drive-path grammar: a rule, never a private path."
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/browser_scratch.mjs",
+      "reason": "The WSL-mounted path SHAPE of the scratch contract and the synthetic mount root of the cases: a rule and a test shape, never a private path."
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr6_bridge_child.mjs",
+      "reason": "No path shape: the fixture observes an environment and drives the production helpers."
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr6_wsl_acl_bridge.node-test.mjs",
+      "reason": "The SYNTHETIC drive paths and the relative harness paths of the cases: they are the inputs that MUST be refused, and the projection may never carry them."
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "reason": "The SYNTHETIC drive paths and the relative harness paths of the cases: they are the inputs that MUST be refused, and the projection may never carry them."
+    }
+  ],
+  "finalVerification": {
+    "status": "passed",
+    "evidencePayloadsScanned": 7,
+    "note": "The evidence payloads carry zero secret hits, zero absolute-path hits and zero raw-media payload hits. The path shapes in the CHANGED files are the frozen vocabulary, the synthetic refusal inputs and the secret detector's own pattern prefixes: they are itemised per file in changedHitReasons. A final pass over every payload file, this output and the manifest is recorded in the package manifest."
+  }
+}

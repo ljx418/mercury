@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-orca-role-launch/v1",
+  "runId": "run_1f5b4ac5eb05",
+  "workspaceId": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+  "workspaceIdentity": "wt2:local:81c74e40-d44a-43ec-829b-b1457edfcc83",
+  "primary": {
+    "terminal": "term_b1032308-8d9a-4365-a926-0e25ed107b24",
+    "incarnation": "22307530-983a-4576-91cc-4bab8aacee4c",
+    "logicalSessionId": "80656c7b-bc24-489d-b14c-dc7ccf3c6556",
+    "launchOperation": "1794540125714-e0009060ab514e8997d0c0e2636f8aaf",
+    "resumeRequest": "e916a1df-10a0-4878-b027-a8b3d676e289",
+    "resumedPreviousReturnObserved": true,
+    "actualTuiIdle": true,
+    "managedTaskStartError": "agent_unconfigured",
+    "failedMutationRequest": "d12403ce-d892-4be9-a3d4-8c3460ed2b8f",
+    "managedTaskDelivered": false,
+    "retryPerformed": false,
+    "newBackendAnswerObserved": false
+  },
+  "workers": [
+    {
+      "role": "qualification_plan",
+      "taskId": "task_d00b4d27bbf1",
+      "dispatchId": "ctx_b608c29dc474",
+      "terminal": "term_60789220-ce5e-4200-9220-a41beb7c5b4e",
+      "state": "ready_not_completed"
+    },
+    {
+      "role": "independent_architecture",
+      "taskId": "task_41ef4c231748",
+      "dispatchId": "ctx_431246010bbd",
+      "terminal": "term_0c4e10ae-020a-49a6-adc6-dd2fab4e92e3",
+      "state": "ready_not_completed"
+    },
+    {
+      "role": "independent_tests",
+      "taskId": "task_2fc3d4e45761",
+      "dispatchId": "ctx_6f5a12dd549f",
+      "terminal": "term_ba822b9d-da99-487c-b8dd-4f6e80c1214f",
+      "state": "ready_not_completed"
+    }
+  ],
+  "workerScope": "read_only_design",
+  "sourceWritesAllowed": false,
+  "testsActivated": false,
+  "liveActivated": false,
+  "stageCPassed": false,
+  "next": "Orca worker_done events; consolidate qualification admission before serial tests",
+  "stopAllNewDispatchOnClaude429": true
+}

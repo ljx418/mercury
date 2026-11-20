@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-v3-gc-b6b-closeout/v1",
+  "runId": "gc-b6b-20261102T165747Z",
+  "publicScan": {
+    "secretHits": 0,
+    "absolutePathHits": 0,
+    "rawMediaPayloadHits": 0
+  },
+  "cleanup": {
+    "ownedProcessLeaks": 0,
+    "ownedProcessesAliveAtCloseout": 0,
+    "runtimePortListening": false,
+    "browserScratchBatchRemoved": true,
+    "sealedSnapshotRemoved": true
+  },
+  "retention": {
+    "diagnosisOnlyRecords": 3,
+    "eligibleAsFutureCandidate": false,
+    "eligibleAsReviewInput": false,
+    "deletionReceiptRequired": true,
+    "deadlineUtc": "2026-12-03T00:00:00Z"
+  }
+}

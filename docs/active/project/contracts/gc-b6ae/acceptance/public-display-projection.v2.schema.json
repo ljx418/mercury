@@ -1,0 +1,2080 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/acceptance/public-display-projection/v2",
+  "$comment": "Normative only under approved package freeze.json; schema validity is not product acceptance.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v3-5.10-b6-public-display-projection/v2"
+    },
+    "runId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/RunId"
+    },
+    "registrySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/RegistrySha256"
+    },
+    "machineGatePositive": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "1"
+                },
+                "bvid": {
+                  "const": "BV11t8w6oEtP"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "2"
+                },
+                "bvid": {
+                  "const": "BV1QcYx6VEAj"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "3"
+                },
+                "bvid": {
+                  "const": "BV1v58B6GEan"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "4"
+                },
+                "bvid": {
+                  "const": "BV1M5tJ6kEvw"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "5"
+                },
+                "bvid": {
+                  "const": "BV1HTbi6LERi"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Order"
+                },
+                "bvid": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Bvid"
+                },
+                "attempted": {
+                  "type": "boolean"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "limited",
+                    "blocked",
+                    "failed",
+                    "not_attempted"
+                  ]
+                },
+                "displayState": {
+                  "type": "string",
+                  "enum": [
+                    "not_attempted",
+                    "not_requested",
+                    "unavailable",
+                    "failed",
+                    "cancelled",
+                    "captured"
+                  ]
+                },
+                "failureCode": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DisplayError"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "cleanupState": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "complete",
+                    "incomplete",
+                    "unknown"
+                  ]
+                },
+                "counts": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "digests": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "closure": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Closure"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayActions": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "bvid",
+                "attempted",
+                "disposition",
+                "displayState",
+                "failureCode",
+                "cleanupState",
+                "counts",
+                "digests",
+                "closure",
+                "displayActions"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "attempted": {
+                        "const": false
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "disposition": {
+                        "const": "not_attempted"
+                      },
+                      "displayState": {
+                        "const": "not_attempted"
+                      },
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "not_started"
+                      },
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      },
+                      "displayActions": {
+                        "const": {
+                          "displayOperation": 0,
+                          "decodeAttempt": 0,
+                          "pngPublished": 0
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "disposition": {
+                        "type": "string",
+                        "enum": [
+                          "complete",
+                          "limited",
+                          "blocked",
+                          "failed"
+                        ]
+                      },
+                      "displayState": {
+                        "type": "string",
+                        "enum": [
+                          "not_requested",
+                          "unavailable",
+                          "failed",
+                          "cancelled",
+                          "captured"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "failureCode": {
+                        "type": "null"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      },
+                      "counts": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Counts"
+                      },
+                      "digests": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/Digests"
+                      },
+                      "closure": {
+                        "type": "object",
+                        "properties": {
+                          "identityClosed": {
+                            "const": true
+                          },
+                          "catalogClosed": {
+                            "const": true
+                          },
+                          "thumbnailsClosed": {
+                            "const": true
+                          },
+                          "seekClosed": {
+                            "const": true
+                          },
+                          "semanticBytesClosed": {
+                            "const": true
+                          },
+                          "displayManifestClosed": {
+                            "const": true
+                          },
+                          "displayPixelsClosed": {
+                            "const": true
+                          },
+                          "generationClosed": {
+                            "const": true
+                          },
+                          "cleanupClosed": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "identityClosed",
+                          "catalogClosed",
+                          "thumbnailsClosed",
+                          "seekClosed",
+                          "semanticBytesClosed",
+                          "displayManifestClosed",
+                          "displayPixelsClosed",
+                          "generationClosed",
+                          "cleanupClosed"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "displayActions": {
+                        "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "counts": {
+                        "type": "null"
+                      },
+                      "digests": {
+                        "type": "null"
+                      },
+                      "closure": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "complete"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "displayState": {
+                        "const": "captured"
+                      },
+                      "cleanupState": {
+                        "const": "complete"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "properties": {
+                "order": {
+                  "const": "6"
+                },
+                "bvid": {
+                  "const": "BV1qM9fB8Eb2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "const": 6
+        },
+        "attempted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "complete": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "limited": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "notAttempted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "captured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "thumbnails": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "chapters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 72
+        },
+        "displayFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 72
+        },
+        "closure": {
+          "type": "object",
+          "properties": {
+            "identityClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "catalogClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "thumbnailsClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "seekClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "semanticBytesClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "displayManifestClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "displayPixelsClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "generationClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "cleanupClosed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "required": [
+            "identityClosed",
+            "catalogClosed",
+            "thumbnailsClosed",
+            "seekClosed",
+            "semanticBytesClosed",
+            "displayManifestClosed",
+            "displayPixelsClosed",
+            "generationClosed",
+            "cleanupClosed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "total",
+        "attempted",
+        "complete",
+        "limited",
+        "blocked",
+        "failed",
+        "notAttempted",
+        "captured",
+        "evidence",
+        "thumbnails",
+        "chapters",
+        "displayFrames",
+        "closure"
+      ],
+      "additionalProperties": false
+    },
+    "ledger": {
+      "type": "object",
+      "properties": {
+        "integrityOk": {
+          "type": "boolean"
+        },
+        "candidateTotals": {
+          "oneOf": [
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stageTotals": {
+          "oneOf": [
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legacyDisplayCoverage": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "unknown_before_v3"
+          ]
+        }
+      },
+      "required": [
+        "integrityOk",
+        "candidateTotals",
+        "stageTotals",
+        "legacyDisplayCoverage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "legacyDisplayCoverage": {
+                "const": "unknown_before_v3"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stageTotals": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "stageTotals": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "integrityOk": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidateTotals": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "candidateTotals": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "runId",
+    "registrySha256",
+    "machineGatePositive",
+    "sources",
+    "summary",
+    "ledger"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "machineGatePositive": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "items": {
+              "properties": {
+                "disposition": {
+                  "const": "complete"
+                }
+              }
+            }
+          },
+          "ledger": {
+            "properties": {
+              "integrityOk": {
+                "const": true
+              },
+              "candidateTotals": {
+                "$ref": "https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2#/$defs/DisplayCounts"
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "attempted": {
+                "const": 6
+              },
+              "complete": {
+                "const": 6
+              },
+              "limited": {
+                "const": 0
+              },
+              "blocked": {
+                "const": 0
+              },
+              "failed": {
+                "const": 0
+              },
+              "notAttempted": {
+                "const": 0
+              },
+              "captured": {
+                "const": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

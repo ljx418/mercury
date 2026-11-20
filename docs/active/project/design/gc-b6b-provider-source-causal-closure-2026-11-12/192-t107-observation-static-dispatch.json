@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "navia-t107-observation-static-dispatch/v1",
+  "taskId": "task_03c8972a7601",
+  "dispatchId": "ctx_474b7c3dc709",
+  "logicalSession": "80656c7b-bc24-489d-b14c-dc7ccf3c6556",
+  "terminal": "term_77f700be-ea61-4c24-8c72-f82ec95db585",
+  "incarnation": "147d07d4-2623-4f5f-8549-1b5dba7edf59",
+  "automaticInjectionUsed": false,
+  "officialInitialPreambleDeliveredOnce": true,
+  "initialRequest": "ec222d94-ffde-40f5-bcf9-8a8ba668c518",
+  "inputAccepted": true,
+  "targetStartProven": false,
+  "backendSuccessProven": false,
+  "completionObserved": false,
+  "sourceScope": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/191-t107-observation-static-before.json",
+  "prompt": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/190-claudecode-t107-observation-static-implementation.md",
+  "allFiveValidatorsExit": 0,
+  "priorPlanningMismatchCorrectedBeforeDispatch": true,
+  "planningMismatches": [
+    "productImplementationAllowed disagreed with implementation gate",
+    "planOnly still true while static implementation admitted"
+  ],
+  "checkerEdits": false,
+  "noTestOrLiveActivation": true
+}

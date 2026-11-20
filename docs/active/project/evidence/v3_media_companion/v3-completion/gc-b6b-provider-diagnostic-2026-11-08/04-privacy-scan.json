@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "navia-offline-evidence-scan/v1",
+  "scope": "Only this non-candidate diagnostic authorization, safe result, retention projection and checkpoint",
+  "payloadFilesIncludingScanReceipt": 5,
+  "secretPatternOwner": "scripts/stage_b_b5_3/lib/contracts.mjs: SECRET_PATTERNS",
+  "absolutePathOwner": "scripts/stage_b_b5_3/lib/privacy.mjs: detectAbsolutePaths",
+  "secretHits": 0,
+  "absolutePathHits": 0,
+  "rawMediaPayloadHits": 0,
+  "providerResponseBodyIncluded": false,
+  "providerResponseHeadersIncluded": false,
+  "providerIdentityOrModelOrUrlIncluded": false,
+  "manifestAndScanReceiptRescanRequired": true,
+  "manifestIsAsymmetricSignature": false
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "navia-process-maintenance-validation/v1",
+  "date": "2026-11-20",
+  "finalValidators": [
+    {
+      "command": "python3 -B scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review"
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "output": "V3 stage packet OK: 3 workpacks, status=blocked_until_explicit_authorization"
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exitCode": 0,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS"
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}"
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exitCode": 0,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}"
+    }
+  ],
+  "earlierFailuresRetained": [
+    {
+      "command": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 1,
+      "cause": "maintenance pointer altered frozen reference03-development-plan",
+      "resolution": "reverted exact own new addition; original expected hash restored; no refreeze"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 2,
+      "cause": "new EOF blank line",
+      "resolution": "corrected"
+    },
+    {
+      "command": "ignored-manifest dependency staging preparation",
+      "exitCode": 1,
+      "cause": "initial exact-string lookup did not handle manifest ./ prefix",
+      "resolution": "structured parse and normalized relative path; all13 safe logs hash-matched before staging; no original payload edited"
+    }
+  ],
+  "independentReview": {
+    "agentId": "01a1f6c9-e4c4-7d40-8ada-80a0a2b1cf2f",
+    "initialFinding": "medium current authority/blocker/nextAction stale",
+    "disposition": "corrected; actual narrow follow-up confirmed closure",
+    "scope": "read-only new process/plan/control routing and22 local links; NOT product acceptance"
+  },
+  "manifestsVerified": {
+    "history": 3,
+    "deliveryPlan": 11,
+    "stagePacket": 9
+  },
+  "publicationScan": {
+    "pendingFilesScannedBeforeAudit": 1632,
+    "credentialAssignmentUnresolved": 0,
+    "highConfidenceTokenMatches": 5,
+    "allFiveSyntheticPrivacyTestFixtures": true,
+    "privateKeyGitHubJwtMatches": 0,
+    "rawMediaDbCredentialFileCandidates": 0,
+    "universalSecretFreeProof": false
+  },
+  "productFullSuitesRerun": false,
+  "productSourceChangedByMaintenance": false,
+  "visibleActions": 0,
+  "P2Complete": false,
+  "finalWholeCheckpointDiffCheck": {
+    "exitCode": 2,
+    "reason": "pre-existing historical payload/patch whitespace and two older fixture/test EOF blanks; preserved original bytes",
+    "maintenanceScopedExitCode": 0
+  }
+}

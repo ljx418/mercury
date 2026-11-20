@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "navia-v3-stage-packet/v1",
+  "status": "blocked_until_explicit_authorization",
+  "coordinate": {
+    "version": "V3",
+    "program": "V3-5.10 Media Experience Repair",
+    "stage": "Stage B",
+    "workpack": "B-6 semantic review and B-7 exit",
+    "checkpoint": "P2 paused313 / maintenance plan2026-11-20",
+    "state": "blocked_until_explicit_authorization"
+  },
+  "authority": {
+    "executionControl": "docs/active/project/design/v3-execution-control.json",
+    "prd": "docs/active/project/01-prd.md",
+    "stageGate": "docs/active/project/stage-gates/v3-media-companion.md",
+    "workflow": "docs/active/project/design/development-workflow.spec.md",
+    "rebaseline": "docs/active/project/design/v3-post-wp-b-completion-rebaseline.md",
+    "checkpoint": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/309-p2-r3-r4-single-candidate-admission.md"
+  },
+  "denominator": [
+    {
+      "order": 1,
+      "bvid": "BV11t8w6oEtP"
+    },
+    {
+      "order": 2,
+      "bvid": "BV1QcYx6VEAj"
+    },
+    {
+      "order": 3,
+      "bvid": "BV1v58B6GEan"
+    },
+    {
+      "order": 4,
+      "bvid": "BV1M5tJ6kEvw"
+    },
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi"
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2"
+    }
+  ],
+  "workpacks": [
+    {
+      "id": "GC-B6B",
+      "owner": "Codex verification operator",
+      "authorizationClass": "visible_private_external",
+      "requiresExplicitUserAuthorization": true,
+      "entry": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "exit": [
+        "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+        "GC-B6B MACHINE POSITIVE AWAITING INDEPENDENT HOST REVIEW"
+      ],
+      "oracle": "six fresh registry-bound machine rows, artifact and bundle integrity, exact action ledger, zero forbidden uploads and zero owned leaks"
+    },
+    {
+      "id": "B6-HOST-REVIEW",
+      "owner": "independent_host_evaluator",
+      "authorizationClass": "independent_review",
+      "entry": "machine-positive blind projections plus frozen precommit, rubric and prompt",
+      "exit": [
+        "B6 SEMANTIC REVIEW POSITIVE AWAITING B7",
+        "B6 SEMANTIC REVIEW NO-GO"
+      ],
+      "oracle": "six exact review rows with four axes at least four, no critical error, and stable order-3 two-session sentinel"
+    },
+    {
+      "id": "B7",
+      "owner": "independent_codex_reviewer",
+      "authorizationClass": "independent_review",
+      "entry": "positive B6 machine and semantic package",
+      "exit": [
+        "STAGE B TECHNICAL PASS AWAITING STAGE C PACKET",
+        "B7 NO-GO"
+      ],
+      "oracle": "independent denominator, route, bytes, upload, review, sentinel and cleanup recomputation with Fatal=0 and Major=0"
+    }
+  ],
+  "forbiddenEntrypoints": [
+    "scripts/stage_b_b5_3/sequencer.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs"
+  ],
+  "contractPolicy": "explicit_versioned_product_and_acceptance_changes",
+  "externalActionBudget": {
+    "candidateRuns": 1,
+    "primarySources": 6,
+    "retries": 0,
+    "reserveSources": 0,
+    "substitutions": 0,
+    "historyReuse": 0,
+    "chromeOwnership": "owned_muted_only",
+    "providerPolicy": "one_locked_provider_per_task"
+  },
+  "branchPolicy": {
+    "machineNegative": {
+      "reviewAllowed": false,
+      "requiredExit": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION"
+    },
+    "machinePositive": {
+      "reviewAllowed": true,
+      "reviewOwner": "independent_host_evaluator",
+      "sentinelOrder": 3,
+      "sentinelSessions": 2
+    }
+  },
+  "commands": {
+    "executionControl": "python3 scripts/verify_v3_execution_control.py",
+    "packet": "python3 scripts/verify_v3_stage_packet.py",
+    "offline": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+    "preflight": "internal production preflight owned by scripts/stage_b_b5_3/prepare_candidate.mjs",
+    "candidate": "node scripts/stage_b_b5_3/prepare_candidate.mjs --run-id=$RUN_ID --display-mode=v2 --private-root=$PRIVATE_ROOT --evidence-root=$EVIDENCE_ROOT --stage-root=$STAGE_ROOT",
+    "publisher": "node scripts/stage_b_b5_3/publish_public_evidence.mjs --run-id=$RUN_ID --evidence-root=$EVIDENCE_ROOT --private-root=$NAVIA_B6_PRIVATE_ROOT --output-root=$PUBLIC_ROOT --stage-root=$STAGE_ROOT"
+  },
+  "expectedEvidence": [
+    "candidate lock and review precommit",
+    "six explicit machine rows",
+    "sequencer summary and action ledger",
+    "artifact and bundle integrity receipts",
+    "privacy and cleanup scan",
+    "private retention ledger",
+    "deterministic public package and final manifest",
+    "review rows and sentinel only after machine-positive"
+  ],
+  "hardStops": [
+    "authority_or_source_drift",
+    "fatal_or_major",
+    "public_contract_or_security_change",
+    "cleanup_or_owned_process_failure",
+    "machine_negative_before_review",
+    "independent_review_boundary",
+    "stage_boundary"
+  ],
+  "consumedCandidateRuns": [
+    {
+      "runId": "gc-b6b-20261101T075054Z",
+      "authorizationId": "authorization-stageb-20261101T042445Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261101T075054Z/"
+    },
+    {
+      "runId": "gc-b6b-20261101T095027Z",
+      "authorizationId": "authorization-stageb-20261101T094853Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 0 complete / 0 limited / 2 blocked / 4 failed / 0 not attempted",
+      "stopReason": "GC-B6N MACHINE NEGATIVE NO-GO AWAITING CODEX CHECKPOINT",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261101T095027Z/"
+    },
+    {
+      "runId": "gc-b6b-20261101T125140Z",
+      "authorizationId": "authorization-stageb-20261101T125140Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 0 complete / 0 limited / 2 blocked / 1 failed / 3 not attempted",
+      "stopReason": "GC-B6P MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6p-fresh-sealed-gc-b6b-20261101T125140Z/"
+    },
+    {
+      "runId": "gc-b6b-20261101T125512Z",
+      "authorizationId": "authorization-stageb-20261101T152318Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 0 complete / 0 limited / 2 blocked / 0 failed / 4 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261101T125512Z/"
+    },
+    {
+      "runId": "gc-b6b-20261102T152555Z",
+      "authorizationId": "authorization-stageb-20261102T152555Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 1 complete / 3 limited / 1 blocked / 1 failed / 0 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": false,
+      "publicPublisherFailureCode": "PUBLIC_EVIDENCE_CANDIDATE_LOCK_INVALID",
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6v-postrun-integrity-corrective-2026-11-03/"
+    },
+    {
+      "runId": "gc-b6b-20261102T165747Z",
+      "authorizationId": "authorization-stageb-20261102T165747Z",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 2 complete / 1 limited / 2 blocked / 0 failed / 1 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261102T165747Z/"
+    },
+    {
+      "runId": "gc-b6b-20261103T023921Z",
+      "authorizationId": "authorization-stageb-20261103T023921Z-01",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 5 complete / 1 limited / 0 blocked / 0 failed / 0 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T023921Z/"
+    },
+    {
+      "runId": "gc-b6b-20261103T151015Z",
+      "authorizationId": "authorization-stageb-20261103T151015Z-02",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 4 complete / 0 limited / 0 blocked / 2 failed / 0 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T151015Z/"
+    },
+    {
+      "runId": "gc-b6b-20261103T160552Z",
+      "authorizationId": "authorization-stageb-20261103T160552Z-03",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 4 complete / 1 limited / 1 blocked / 0 failed / 0 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T160552Z/"
+    },
+    {
+      "runId": "gc-b6b-20261103T165058Z",
+      "authorizationId": "authorization-stageb-20261103T165058Z-04",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "negative: 5 complete / 0 limited / 0 blocked / 1 failed / 0 not attempted",
+      "stopReason": "GC-B6B MACHINE NEGATIVE AWAITING CODEX DECISION",
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T165058Z/"
+    },
+    {
+      "runId": "gc-b6b-20261103T173353Z",
+      "authorizationId": "authorization-stageb-20261103T173353Z-05",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs",
+      "machineGate": "positive: 6 complete / 0 limited / 0 blocked / 0 failed / 0 not attempted; semantic review NO-GO",
+      "stopReason": "B6 SEMANTIC REVIEW NO-GO",
+      "publicMachineEvidencePublished": true,
+      "reviewPerformed": true,
+      "sentinelPerformed": true,
+      "reviewFailures": [
+        "B6_AXIS_BELOW_MINIMUM",
+        "B6_CRITICAL_ERROR",
+        "B6_SENTINEL_REVERSED"
+      ],
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T173353Z/"
+    },
+    {
+      "id": "GC-B6B-FRESH-SEALED-SIX-SOURCE",
+      "kind": "visible_private_external_acceptance",
+      "runId": "gc-b6b-20261103T190349Z",
+      "authorizationId": "authorization-stageb-20261103T190349Z-06",
+      "authorizationConsumed": true,
+      "machineGate": "negative: 0 complete / 0 limited / 0 blocked / 6 failed",
+      "machineGatePositive": false,
+      "reviewPerformed": false,
+      "sentinelPerformed": false,
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261103T190349Z/",
+      "stopReason": "GC-B6B MACHINE NEGATIVE / GC-B6AD OFFLINE DIAGNOSIS",
+      "entrypoint": "scripts/stage_b_b5_3/prepare_candidate.mjs"
+    },
+    {
+      "id": "GC-B6B-FRESH-SEALED-SIX-SOURCE",
+      "kind": "visible_private_external_acceptance",
+      "runId": "gc-b6b-20261108T075653Z",
+      "authorizationId": "authorization-stageb-20261108T075653Z-08",
+      "authorizationConsumed": true,
+      "machineGate": "negative",
+      "machineGatePositive": false,
+      "reviewPerformed": false,
+      "sentinelPerformed": false,
+      "publicMachineEvidencePublished": true,
+      "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261108T075653Z/",
+      "stopReason": "GC-B6B MACHINE NEGATIVE / V2 DISPLAY BINDING DIAGNOSIS REQUIRED",
+      "sourceFailureCode": "B6_RUNNER_UNEXPECTED_FAILURE"
+    }
+  ],
+  "currentBlocker": "Separate R3 actual authority/immediate-parent admission required, not source correction or repeated R1/R2.",
+  "activeImplementation": null,
+  "freshAuthorizationDataIssuance": {
+    "enabled": false,
+    "completed": true,
+    "attempt": "fresh-six-candidate-20261111T194403Z-authorization-issuance",
+    "onlyFile": "/home/administrator/navia-private/b6b-20261111T194403Z/authorization.json",
+    "invocationOrGrant": false,
+    "externalActions": false
+  },
+  "freshCandidateDataPreparation": {
+    "enabled": false,
+    "completed": true,
+    "attempt": "fresh-six-candidate-20261111T194403Z-data",
+    "root": "/home/administrator/navia-private/b6b-20261111T194403Z",
+    "onlyFiles": [
+      "input-inventory.json",
+      "scope.json",
+      "readiness-data.json"
+    ],
+    "invocationOrGrantIssued": false,
+    "externalActions": false
+  },
+  "privateRecorderReturn": {
+    "document": "docs/active/project/design/gc-b6b-fresh-six-recorder-static-return-2026-11-12.md",
+    "state": "held_awaiting_independent_static_review",
+    "testsExecuted": false,
+    "externalActions": false
+  },
+  "previousSourceReadinessImplementation": {
+    "id": "GC-B6B-SOURCE-READINESS-REPAIR",
+    "owner": "ClaudeCode",
+    "packet": "docs/active/project/design/gc-b6b-single-container-owner-activation-2026-11-11.md",
+    "prompt": "docs/active/project/design/gc-b6b-single-container-owner-activation-2026-11-11.md",
+    "freeze": "01a1c9ce-ff5a-71a3-bd46-258bbcf01038 + 01a1c9ce-ff83-79d2-8492-df6d077e9756",
+    "fileScopeOwner": "execution-control.nextClaudeCodeGate.allowedFiles",
+    "allowedFiles": 11,
+    "allowedPrivateFiles": 0,
+    "state": "same_batch_S1_private_owner_extension_enabled_static_only",
+    "externalActions": false,
+    "stopAt": "consolidated_source_delta_and_guarded_verification_before_independent_I1"
+  },
+  "implementationAllowed": false,
+  "privateToolImplementationAllowed": false,
+  "visibleActionAllowed": false,
+  "designProposal": {
+    "id": "GC-B6AE-D1",
+    "entrypoint": "docs/active/project/design/gc-b6ae-d1-contract-freeze/03-claudecode-prompt.md",
+    "contractChangeProposed": true,
+    "contractChangeApproved": true
+  },
+  "contractManifestSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+  "localSyntheticTestsAllowed": false,
+  "privateVerification": {
+    "attempt": "fresh-recorder-qualification02",
+    "mode": "off",
+    "deadlineSeconds": 900,
+    "completePrivateFileOnly": true,
+    "sourceWritesAllowed": false,
+    "externalActions": false,
+    "terminal": true,
+    "passed": 95,
+    "originalExitCode": 0,
+    "wrapperExitCode": 0
+  },
+  "completedPrivateVerification01": {
+    "attempt": "fresh-recorder-qualification01",
+    "mode": "off",
+    "deadlineSeconds": 900,
+    "completePrivateFileOnly": true,
+    "sourceWritesAllowed": false,
+    "externalActions": false,
+    "terminal": true,
+    "actualPassed": 78,
+    "originalExitCode": 0,
+    "wrapperExitCode": 0
+  },
+  "privateQualificationDataCloseout": {
+    "enabled": false,
+    "completed": true,
+    "attempt": "fresh-recorder-qualification02-owned-closeout",
+    "scope": "exact_terminal_owned_tree_only",
+    "archiveCompared": true,
+    "originalOwnedRootRemoved": true
+  },
+  "activeCandidate": {
+    "runId": "gc-b6b-20261109T130305Z",
+    "authorizationId": "authorization-stageb-20261109T130305Z-10",
+    "displayMode": "v2",
+    "operatorPrompt": "docs/active/project/design/gc-b6b-child10-readiness.md",
+    "operatorInvocationBudget": 1,
+    "operatorInvocationSpent": true,
+    "authorizationConsumed": true,
+    "reviewPerformed": false,
+    "terminal": true,
+    "readinessReview": "01a1c068-977f-7000-9733-98f1c1f9f861",
+    "machineGatePositive": false,
+    "officialOriginalExit": 1,
+    "publisherOriginalExit": 0,
+    "actualResultReview": "01a1c081-b8d5-7ff0-9a45-fbcb91f840fd"
+  },
+  "lastCompletedOfflineBatch": {
+    "id": "GC-B6B-SOURCE-READINESS-REPAIR-I1",
+    "kind": "independent_offline_product_implementation_review",
+    "evidence": "docs/active/project/design/gc-b6b-source-readiness-i1-decision-2026-11-12.md",
+    "result": "Independent ACCEPT ALL S1-S8/static18; Runtime03 2373pass4skip63warnings and WHOLE StageB01 isolated6/main1499 actual0/0, exact cleanup, retained DATA violation. Not B6/StageB/C/V3 PASS.",
+    "reviewSubmissions": [
+      "01a1cbaf-21f1-7141-a102-87cc47eb528f",
+      "01a1cbaf-221f-7403-b815-39df97ef3df1"
+    ],
+    "acceptedAtUtc": "2026-11-11T17:52:31Z"
+  },
+  "previousCompletedOfflineBatchBeforeSourceReadiness": {
+    "id": "GC-B6B-P1P2",
+    "kind": "independent_offline_product_implementation_review",
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-p1p2-offline-closure-2026-11-09/",
+    "result": "P1/P2 offline implementation independently PASS; StageB32 isolated6/main1487 and Runtime33 2301pass/3skip original0; not fresh B6 or StageB/C/V3 PASS",
+    "acceptanceScope": "approved_P1P2_offline_implementation_only",
+    "reviewSubmission": "01a1bf56-ad7c-74c1-9b6b-cc2c45a8bd5f",
+    "acceptedAtUtc": "2026-11-09T08:14:16.371Z",
+    "fullStageB": "6 isolated +1487 main original0",
+    "fullRuntime": "2301passed3skipped original0"
+  },
+  "candidateHistory": [
+    {
+      "runId": "gc-b6b-20261106T012944Z",
+      "authorizationId": "authorization-stageb-20261106T012944Z-07",
+      "displayMode": "v2",
+      "operatorPrompt": "docs/active/project/design/gc-b6ae-c-post-i1-codex-verification.md",
+      "operatorInvocationBudget": 1,
+      "operatorInvocationSpent": true,
+      "reviewPerformed": false,
+      "authorizationConsumed": true,
+      "machineGatePositive": false,
+      "terminal": true,
+      "sourceFailureCode": "V3510B_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "runId": "gc-b6b-20261108T075653Z",
+      "authorizationId": "authorization-stageb-20261108T075653Z-08",
+      "displayMode": "v2",
+      "operatorPrompt": "docs/active/project/design/gc-b6b-child08-readiness-and-operator.md",
+      "operatorInvocationBudget": 1,
+      "operatorInvocationSpent": true,
+      "reviewPerformed": false,
+      "authorizationConsumed": true,
+      "machineGatePositive": false,
+      "terminal": true,
+      "sourceFailureCode": "B6_RUNNER_UNEXPECTED_FAILURE"
+    },
+    {
+      "runId": "gc-b6b-20261109T082042Z",
+      "authorizationId": "authorization-stageb-20261109T082042Z-09",
+      "displayMode": "v2",
+      "operatorPrompt": "docs/active/project/design/gc-b6b-post-p1p2-candidate-readiness.md",
+      "operatorInvocationBudget": 1,
+      "operatorInvocationSpent": true,
+      "authorizationConsumed": true,
+      "reviewPerformed": false,
+      "terminal": true,
+      "readinessReview": "01a1bf69-33e1-7ea0-9b3b-d0097792cb9b",
+      "machineGatePositive": false,
+      "officialOriginalExit": 1,
+      "publisherOriginalExit": 0,
+      "sourceFailureCode": "V3510B_PROVIDER_AUTHORIZATION_DENIED"
+    }
+  ],
+  "inFlightAuthorizedOperation": {
+    "runId": "gc-b6b-20261109T130305Z",
+    "operatorInvocationSpent": true,
+    "newInvocationsAllowed": false,
+    "mayContinueExistingProcess": false,
+    "processHandle": "exec-session-13796",
+    "terminal": true,
+    "state": "terminal_machine_negative",
+    "authorizationConsumed": true
+  },
+  "productSourceChangesAllowed": false,
+  "completedOfflineDiagnostic": {
+    "id": "GC-B6B-BINDING-DIAGNOSIS",
+    "owner": "ClaudeCode",
+    "entrypoint": "docs/active/project/design/gc-b6b-binding-diagnosis/01-claudecode-prompt.md",
+    "allowedNewFiles": [
+      "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+      "services/local-runtime/tests/binding_acquisition_fixture.py"
+    ],
+    "productSourceChangesAllowed": false,
+    "originalNonzeroExitMayBeDiagnosis": true,
+    "status": "accepted_with_recording_gaps",
+    "review": "docs/active/project/design/gc-b6b-binding-diagnosis-corrective-review.md"
+  },
+  "policyApproval": {
+    "path": "docs/active/project/design/gc-b6b-subtitle-proof-recovery/01-policy-decision.md",
+    "sha256": "7b5151c2c68be885a62d58bbe3881cb34bb0ea63e687957b19ded128464ba2d9",
+    "approvedAt": "2026-11-08",
+    "implementationOnlyAfterIndependentFreeze": true,
+    "externalActionAllowed": false
+  },
+  "successorPolicyRoot": "docs/active/project/contracts/gc-b6b-source-proof",
+  "successorPolicyManifestSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+  "implementationPacket": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/00-packet.md",
+  "implementationPacketManifestSha256": "eade76210fbde9e8853c1cca912d9ee877e8f3661a4468455c04b9d651830620",
+  "partialImplementationCheckpoint": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-p1p2-freeze-partial-checkpoint-2026-11-08/00-checkpoint.md",
+  "deliveryExecutionRoute": "docs/active/project/design/v3-delivery-plan-2026-11-05/07-stage-c-fast-path.md",
+  "validationOperationsDocument": "docs/active/project/design/gc-b6b-p1p2-validation-operations.md",
+  "testFixtureChangesAllowed": false,
+  "fixtureCorrectionTask": "docs/active/project/design/gc-b6b-p1p2-owned-prerequisite-correction.md",
+  "fixtureCorrectionTaskSha256": "759804daafdaad3f857fecb72f6ecd137802ac8c41299d497523fc6213108533",
+  "allowedTestFixtureFiles": [
+    "services/local-runtime/tests/binding_acquisition_fixture.py",
+    "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+  ],
+  "fixtureCorrectionOwner": "ClaudeCode",
+  "nextReadinessTask": "docs/active/project/design/gc-b6b-semantic-binding-diagnosis-final-delta.md",
+  "completedCandidateCheckpoint": "docs/active/project/design/gc-b6b-child10-semantic-binding-checkpoint.md",
+  "diagnosticResult": {
+    "id": "provider-business-diagnostic-20261109T085119Z",
+    "httpStatus": 401,
+    "requestAttempts": 1,
+    "businessQualified": false,
+    "spent": true,
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-provider-business-diagnostic-2026-11-09/"
+  },
+  "providerCredentialCorrection": {
+    "currentVerification": "execution-control.latestCredentialVerification",
+    "operationId": "provider-key-verification-20261111T071249Z",
+    "storageKind": "windows_credential_vault",
+    "readbackVerifiedInMemory": true,
+    "providerEndpointModelSelectionUnchanged": true,
+    "capabilityStatus": "ok",
+    "productCapabilityPassed": true,
+    "httpStatus": 200,
+    "requestAttempts": 1,
+    "operationSpent": true,
+    "connectionClosed": true,
+    "keyValueLengthDigestRecorded": false,
+    "scope": "one_standard_neutral_product_capability_request_not_all_endpoints_or_user_media_quality"
+  },
+  "previousProviderCredentialCorrectionBeforeLatestVerification": {
+    "updatedAtUtc": "2026-11-09T10:07:10.383Z",
+    "userConfirmedPriorKeyInvalid": true,
+    "savedThrough": "VisionProviderStore.upsert",
+    "storageKind": "windows_credential_vault",
+    "readbackVerifiedInMemory": true,
+    "providerEndpointModelSelectionUnchanged": true,
+    "capabilityStatus": "untested",
+    "networkRequests": 0,
+    "keyValueLengthDigestRecorded": false,
+    "sourceFileModified": false,
+    "businessQualified": false
+  },
+  "implementationPacketSha256": "334edb742059726d7a1e780f2bf285fa133086f35d10be20f717c19b0a28bde5",
+  "terminalCloseout": {
+    "enabled": false,
+    "attempt": "fresh-six-20261111T194403Z-local-publication02",
+    "root": "/home/administrator/navia-private/b6b-20261111T194403Z",
+    "publicOutput": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-fresh-sealed-gc-b6b-20261111T194403Z",
+    "sourceOrExternalActionAllowed": false,
+    "localPublicationAttempt": 2,
+    "completed": true
+  },
+  "syntheticExecutionActivated": false,
+  "dataPreparationAllowed": false,
+  "privateDataPreparation": {
+    "root": "/home/administrator/navia-private/b6-causal-verification-20261112-codex28",
+    "sourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/28-codex-static-inputs.json",
+    "scope": "Archival DATA only; no output/private code/tests"
+  },
+  "qualifiedVerification": {
+    "owner": "Codex main qualification controller",
+    "commandsEnabled": false,
+    "attempt": "t107-v6-readiness-01",
+    "inputManifest": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z/inputs-t107-v6-readiness-01.json",
+    "outputRoot": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z/t107-v6-readiness-01",
+    "argv": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+    ],
+    "mode": "readiness",
+    "deadlineSeconds": 1200,
+    "fullGate": false,
+    "realS5Required": true,
+    "terminal": true,
+    "actualOriginalExit": 0,
+    "actualWrapperExit": 0,
+    "actualS5Cases": 3
+  },
+  "activeScope": "306 goal checkpoint only; all source/test/DATA/native/live OFF",
+  "updatedAt": "2026-11-13T01:14:58.205Z",
+  "batchContractDelta": "N2 private producer-v6/failure-v2 only; existing frozen public D1/SourceProof unchanged",
+  "staticOnly": true,
+  "previewTakeoverReference": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/238-shortest-route-to-human-preview.md",
+  "previousBlockerBeforeP1TechnicalI1": "233 common census-only proposal, source226 held, no test.",
+  "p1TechnicalI1": {
+    "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/280-concentrated-i1-actual-decisions.json",
+    "acceptedScope": "technical_only",
+    "methodCustodyClosed": false,
+    "freshCandidateReady": false,
+    "enumeratedCustodyClosed": true,
+    "methodComplianceAccepted": false
+  },
+  "freshReadinessAccepted": {
+    "decision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/305-fresh-r2-actual-input-decisions.json",
+    "root": "/home/administrator/navia-private/b6b-20261115T133115Z",
+    "scope": "input_bytes_and_launcher_plan_only",
+    "R3Allowed": false
+  },
+  "semanticReviewAllowed": false
+}

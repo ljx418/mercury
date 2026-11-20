@@ -26,6 +26,7 @@
 // never an image byte, never a file name and never a private path.
 
 import fs from "node:fs";
+import { harnessFetch } from "./http_client.mjs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -159,6 +160,23 @@ export function resolvePrivateFile(privateRoot, relativeRef) {
   return lexical;
 }
 
+export function readRuntimeDerivedText(privateEvidenceRoot, relativeRef, maxBytes = Infinity) {
+  const target = resolvePrivateFile(privateEvidenceRoot, relativeRef);
+  if (!target) return null;
+  try {
+    const descriptor = fs.openSync(target, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+    try {
+      const facts = fs.fstatSync(descriptor);
+      if (!facts.isFile() || facts.size > maxBytes) return null;
+      return JSON.parse(fs.readFileSync(descriptor, "utf8"));
+    } finally {
+      fs.closeSync(descriptor);
+    }
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The CONTAINED capture root.
  *
@@ -218,6 +236,127 @@ export function resolveCaptureRoot(privateRootDirectory, { repoRoot = REPO_ROOT 
  *
  * @returns {{ok: boolean, seekMap: object|null, code: string|null, detail: string|null}}
  */
+/**
+ * The EXACT key set of the capture diagnostic.
+ *
+ * The diagnostic reports COUNTS and allowlisted ENUMS only: never an
+ * evidence id, a chapter id, a title, a path, a URL or a response body.
+ */
+export const CAPTURE_DIAGNOSTIC_KEYS = Object.freeze([
+  "catalogRecordCount",
+  "frameRecordCount",
+  "thumbnailDeclaredCount",
+  "thumbnailFetchSuccessCount",
+  "thumbnailFetchFailureCount",
+  "validPngCount",
+  "chapterCount",
+  "unrepresentedChapterCount",
+  "unrepresentedChapterClass",
+]);
+
+/** The allowlisted classes of the unrepresented chapters. */
+export const CAPTURE_DIAGNOSTIC_CLASS = Object.freeze([
+  "none",
+  "no_catalog_records",
+  "no_frame_records",
+  "no_thumbnail_declarations",
+  "no_valid_png",
+  "no_representative",
+]);
+
+/**
+ * The EXACT validation of a capture diagnostic.
+ */
+export function validateCaptureDiagnostic(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return { ok: false, codes: ["the capture diagnostic is absent or malformed"] };
+  }
+  const codes = [];
+  const actual = Object.keys(value).sort();
+  const expected = [...CAPTURE_DIAGNOSTIC_KEYS].sort();
+  if (actual.length !== expected.length || !actual.every((key, index) => key === expected[index])) {
+    return { ok: false, codes: ["the capture diagnostic does not carry the exact key set"] };
+  }
+  for (const key of [
+    "catalogRecordCount",
+    "frameRecordCount",
+    "thumbnailDeclaredCount",
+    "thumbnailFetchSuccessCount",
+    "thumbnailFetchFailureCount",
+    "validPngCount",
+    "chapterCount",
+    "unrepresentedChapterCount",
+  ]) {
+    if (!Number.isInteger(value[key]) || value[key] < 0) {
+      codes.push(`the capture diagnostic carries an invalid ${key}`);
+    }
+  }
+  if (!CAPTURE_DIAGNOSTIC_CLASS.includes(value.unrepresentedChapterClass)) {
+    codes.push("the capture diagnostic carries an unknown unrepresented chapter class");
+  }
+  return { ok: codes.length === 0, codes };
+}
+
+/**
+ * The capture diagnostic of ONE source.
+ *
+ * It is derived WHILE the workspace, the evidence catalog and the
+ * authenticated thumbnails are read, and it distinguishes:
+ *
+ *   * an absent workspace catalog;
+ *   * the number of catalog records and the number of frame records;
+ *   * the number of declared thumbnails and the number of fetched and valid
+ *     PNG thumbnails;
+ *   * the number of derivative chapters and the number of chapters without
+ *     a PNG-backed representative, with ONE allowlisted class.
+ */
+export function buildCaptureDiagnostic({
+  catalog = null,
+  evidence = [],
+  thumbnails = [],
+  thumbnailFetchFailures = [],
+  derivative = null,
+} = {}) {
+  const records = Array.isArray(catalog) ? catalog : [];
+  const evidenceRecords = Array.isArray(evidence) ? evidence : [];
+  const thumbnailRecords = Array.isArray(thumbnails) ? thumbnails : [];
+  const failures = Array.isArray(thumbnailFetchFailures) ? thumbnailFetchFailures : [];
+  const chapters = Array.isArray(derivative?.chapters) ? derivative.chapters : [];
+  const frameRecords = evidenceRecords.filter((item) => item?.kind === "frame");
+  const declared = evidenceRecords.filter((item) => item?.thumbnailAvailable === true);
+  const pngIds = new Set(thumbnailRecords.map((item) => String(item.evidenceId)));
+  // A chapter is REPRESENTED only by a PNG-backed frame INSIDE its own
+  // window. A nearby frame from another chapter is not evidence that the
+  // screenshot and seek target show this chapter's content.
+  const represented = chapters.filter((chapter) => {
+    return frameRecords.some((record) => (
+      pngIds.has(String(record.evidenceId))
+      && Number(record.timestampStartMs) >= Number(chapter.startMs)
+      && Number(record.timestampStartMs) < Number(chapter.endMs)
+    ));
+  });
+  const unrepresented = chapters.length - represented.length;
+  let unrepresentedClass = "none";
+  if (unrepresented > 0) {
+    if (records.length === 0) unrepresentedClass = "no_catalog_records";
+    else if (frameRecords.length === 0) unrepresentedClass = "no_frame_records";
+    else if (declared.length === 0) unrepresentedClass = "no_thumbnail_declarations";
+    else if (thumbnailRecords.length === 0) unrepresentedClass = "no_valid_png";
+    else unrepresentedClass = "no_representative";
+  }
+  return {
+    catalogRecordCount: records.length,
+    frameRecordCount: frameRecords.length,
+    thumbnailDeclaredCount: declared.length,
+    thumbnailFetchSuccessCount: thumbnailRecords.length,
+    thumbnailFetchFailureCount: failures.length,
+    validPngCount: thumbnailRecords.length,
+    chapterCount: chapters.length,
+    unrepresentedChapterCount: unrepresented,
+    unrepresentedChapterClass: unrepresentedClass,
+  };
+}
+
 export function buildSeekMap({ derivative, evidence, thumbnails, mediaDurationMs }) {
   const records = evidence ?? [];
   const byId = new Map(records.map((item) => [String(item.evidenceId), item]));
@@ -239,29 +378,29 @@ export function buildSeekMap({ derivative, evidence, thumbnails, mediaDurationMs
     });
     let representative = inside ?? null;
     if (!representative) {
-      // The NEAREST captured frame: the intersecting one, or the closest one
-      // to the chapter start. The order is deterministic.
-      const distance = (record) => {
-        const start = Number(record.timestampStartMs);
-        const end = Number(record.timestampEndMs);
-        if (start < Number(chapter.endMs) && end > Number(chapter.startMs)) return 0;
-        if (start >= Number(chapter.endMs)) return start - Number(chapter.endMs);
-        return Number(chapter.startMs) - end;
-      };
-      const nearest = [...frames].sort((left, right) => (
-        distance(left) - distance(right)
-        || String(left.evidenceId).localeCompare(String(right.evidenceId))
-      ))[0];
-      representative = nearest ? String(nearest.evidenceId) : null;
+      const midpoint = Number(chapter.startMs)
+        + Math.floor((Number(chapter.endMs) - Number(chapter.startMs)) / 2);
+      const nearestInside = frames
+        .filter((record) => (
+          Number(record.timestampStartMs) >= Number(chapter.startMs)
+          && Number(record.timestampStartMs) < Number(chapter.endMs)
+        ))
+        .sort((left, right) => (
+          Math.abs(Number(left.timestampStartMs) - midpoint)
+          - Math.abs(Number(right.timestampStartMs) - midpoint)
+          || String(left.evidenceId).localeCompare(String(right.evidenceId))
+        ))[0];
+      representative = nearestInside ? String(nearestInside.evidenceId) : null;
     }
     if (!representative) {
       return {
         ok: false,
         seekMap: null,
         code: CAPTURE_FAILURE.SEEK,
-        detail: `the chapter ${String(chapter.chapterId)} has no PNG-backed frame of the task`,
+        detail: `the chapter ${String(chapter.chapterId)} has no PNG-backed frame inside its window`,
       };
     }
+    const representativeRecord = byId.get(representative);
     chapters.push({
       chapterId: chapter.chapterId ?? null,
       order: chapter.order ?? null,
@@ -269,8 +408,8 @@ export function buildSeekMap({ derivative, evidence, thumbnails, mediaDurationMs
       endMs: chapter.endMs ?? null,
       evidenceIds: cited,
       representativeFrameEvidenceId: representative,
-      // The executable seek time lies INSIDE [startMs, endMs).
-      seekTimeMs: Number(chapter.startMs),
+      // The executable seek target and the screenshot are the SAME instant.
+      seekTimeMs: Number(representativeRecord.timestampStartMs),
     });
   }
   return {
@@ -349,11 +488,13 @@ export async function captureReviewBundle({
   privateRootDirectory,
   interruptAt = null,
 }) {
-  const fail = (code, detail, diagnosticCodes = [code]) => ({
+  const fail = (code, detail, diagnosticCodes = [code], diagnostic = null) => ({
     ok: false,
     code,
     detail,
     diagnosticCodes: [...new Set(diagnosticCodes.filter((value) => typeof value === "string" && value))].sort(),
+    // GC-B6M: the privacy-safe capture diagnostic of the failure.
+    diagnostic,
     bundle: null,
     receipt: null,
   });
@@ -369,10 +510,34 @@ export async function captureReviewBundle({
   const workspaceTask = workspace?.task ?? null;
   const catalog = Array.isArray(workspace?.evidenceCatalog) ? workspace.evidenceCatalog : null;
   if (!workspaceTask || !catalog) {
-    return fail(CAPTURE_FAILURE.WORKSPACE, "the workspace projection has no task facts or no evidence catalog");
+    // GC-B6M: the counts that were read are preserved. Nothing is invented:
+    // the catalog was never read.
+    return fail(
+      CAPTURE_FAILURE.WORKSPACE,
+      "the workspace projection has no task facts or no evidence catalog",
+      [CAPTURE_FAILURE.WORKSPACE],
+      buildCaptureDiagnostic({
+        catalog: catalog ?? [],
+        evidence: [],
+        thumbnails: [],
+        thumbnailFetchFailures: [],
+        derivative: null,
+      }),
+    );
   }
   if (workspaceTask.taskId !== source.taskId || workspaceTask.sourceIdentity !== source.sourceIdentity) {
-    return fail(CAPTURE_FAILURE.WORKSPACE, "the workspace projection describes another task");
+    return fail(
+      CAPTURE_FAILURE.WORKSPACE,
+      "the workspace projection describes another task",
+      [CAPTURE_FAILURE.WORKSPACE],
+      buildCaptureDiagnostic({
+        catalog,
+        evidence: [],
+        thumbnails: [],
+        thumbnailFetchFailures: [],
+        derivative: null,
+      }),
+    );
   }
 
   // 2. The derived text: read EXACTLY by the relative ref the workspace
@@ -381,11 +546,34 @@ export async function captureReviewBundle({
   for (const item of catalog) {
     const metadata = await readDerivedText(item.relativeArtifactRef);
     if (!metadata || typeof metadata.text !== "string" || !metadata.text) {
-      return fail(CAPTURE_FAILURE.EVIDENCE, `the derived text of ${String(item.evidenceId)} is unavailable`);
+      // GC-B6M: the counts that were read are preserved.
+      return fail(
+        CAPTURE_FAILURE.EVIDENCE,
+        `the derived text of ${String(item.evidenceId)} is unavailable`,
+        [CAPTURE_FAILURE.EVIDENCE],
+        buildCaptureDiagnostic({
+          catalog,
+          evidence,
+          thumbnails: [],
+          thumbnailFetchFailures: [],
+          derivative: null,
+        }),
+      );
     }
     const textHash = sha256Hex(Buffer.from(normalizeEvidenceText(metadata.text), "utf8"));
     if (textHash !== item.contentSha256) {
-      return fail(CAPTURE_FAILURE.EVIDENCE, `the derived text of ${String(item.evidenceId)} does not match its digest`);
+      return fail(
+        CAPTURE_FAILURE.EVIDENCE,
+        `the derived text of ${String(item.evidenceId)} does not match its digest`,
+        [CAPTURE_FAILURE.EVIDENCE],
+        buildCaptureDiagnostic({
+          catalog,
+          evidence,
+          thumbnails: [],
+          thumbnailFetchFailures: [],
+          derivative: null,
+        }),
+      );
     }
     evidence.push({
       evidenceId: item.evidenceId,
@@ -400,12 +588,29 @@ export async function captureReviewBundle({
   }
 
   // 3. The thumbnails: ONLY through the authenticated product route.
+  //
+  // GC-B6M: the failures are COUNTED so the diagnostic can distinguish a
+  // missing declaration from a failed fetch. The refusal itself is
+  // unchanged: a non-PNG thumbnail still fails the capture.
   const thumbnails = [];
+  const thumbnailFailures = [];
   for (const item of evidence) {
     if (!item.thumbnailAvailable) continue;
     const bytes = await fetchThumbnail(item.evidenceId);
     if (!isStrictPng(bytes)) {
-      return fail(CAPTURE_FAILURE.THUMBNAIL, `the thumbnail of ${String(item.evidenceId)} is not a PNG`);
+      thumbnailFailures.push(String(item.evidenceId));
+      return fail(
+        CAPTURE_FAILURE.THUMBNAIL,
+        `the thumbnail of ${String(item.evidenceId)} is not a PNG`,
+        [CAPTURE_FAILURE.THUMBNAIL],
+        buildCaptureDiagnostic({
+          catalog,
+          evidence,
+          thumbnails,
+          thumbnailFetchFailures: thumbnailFailures,
+          derivative: null,
+        }),
+      );
     }
     thumbnails.push({ evidenceId: item.evidenceId, sha256: sha256Hex(bytes), bytes });
   }
@@ -424,7 +629,21 @@ export async function captureReviewBundle({
     mediaDurationMs: workspaceTask.mediaDurationMs ?? derivative?.binding?.mediaDurationMs ?? null,
   });
   if (!seek.ok) {
-    return fail(seek.code, seek.detail);
+    // GC-B6M: the seek refusal stays fail-closed and it now carries the
+    // privacy-safe diagnostic that identifies WHY the chapter has no
+    // PNG-backed representative.
+    return fail(
+      seek.code,
+      seek.detail,
+      [seek.code],
+      buildCaptureDiagnostic({
+        catalog,
+        evidence,
+        thumbnails,
+        thumbnailFetchFailures: thumbnailFailures,
+        derivative,
+      }),
+    );
   }
   const seekMap = seek.seekMap;
 
@@ -463,6 +682,13 @@ export async function captureReviewBundle({
       CAPTURE_FAILURE.VALIDATION,
       verdict.failures.map((failure) => `${failure.code}: ${failure.detail}`).join("; ").slice(0, 400),
       verdict.failures.map((failure) => failure.code),
+      buildCaptureDiagnostic({
+        catalog,
+        evidence,
+        thumbnails,
+        thumbnailFetchFailures: thumbnailFailures,
+        derivative,
+      }),
     );
   }
 
@@ -563,6 +789,15 @@ export async function captureReviewBundle({
     code: null,
     detail: null,
     diagnosticCodes: [],
+    // GC-B6M: the privacy-safe capture diagnostic of the SUCCESSFUL
+    // capture. It carries counts and one enum only.
+    diagnostic: buildCaptureDiagnostic({
+      catalog,
+      evidence,
+      thumbnails,
+      thumbnailFetchFailures: thumbnailFailures,
+      derivative,
+    }),
     bundle: reread,
     receipt: reread.captureReceipt,
   };
@@ -596,7 +831,7 @@ export async function captureFromRuntime({
   });
   let workspace = null;
   try {
-    const response = await fetch(
+    const response = await harnessFetch(
       `http://127.0.0.1:${runtimePort}/v1/media/tasks/${taskId}/comprehension`,
       { headers: companionHeaders },
     );
@@ -612,17 +847,11 @@ export async function captureFromRuntime({
     return fail(CAPTURE_FAILURE.WORKSPACE, "the workspace route returned no projection");
   }
   const readDerivedText = async (relativeRef) => {
-    const target = resolvePrivateFile(privateEvidenceRoot, relativeRef);
-    if (!target) return null;
-    try {
-      return JSON.parse(fs.readFileSync(target, "utf8"));
-    } catch {
-      return null;
-    }
+    return readRuntimeDerivedText(privateEvidenceRoot, relativeRef);
   };
   const fetchThumbnail = async (evidenceId) => {
     try {
-      const response = await fetch(
+      const response = await harnessFetch(
         `http://127.0.0.1:${runtimePort}/v1/media/tasks/${taskId}/evidence/${evidenceId}/thumbnail`,
         { headers: companionHeaders },
       );

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "navia-fresh-readiness-actual-data-receipt/v1",
+  "atUtc": "2026-11-15T13:38:36.921Z",
+  "authority": "USER current R1-R2 goal /300",
+  "root": "/home/administrator/navia-private/b6b-20261115T133115Z",
+  "sourceFiles": 26,
+  "typedLeaves": 2141,
+  "pathKindEntries": 2291,
+  "regularFiles": 2139,
+  "symlinks": 2,
+  "ownerPinsUnchanged": 15,
+  "privateCodePinsUnchanged": 2,
+  "initialFiles": [
+    {
+      "name": "input-inventory.json",
+      "bytes": 369957,
+      "sha256": "f51821ddd905fb1a1f7baa852caf769a33886966a1b7b818fb83695ea585eac3",
+      "mode": 384
+    },
+    {
+      "name": "readiness-data.json",
+      "bytes": 8400,
+      "sha256": "9f7fa219de6ed6146be29f11aa83a6a849f782b2c6227602805eef0ae134ce08",
+      "mode": 384
+    },
+    {
+      "name": "scope.json",
+      "bytes": 2403,
+      "sha256": "305ac4bd45635a43ea8c79aa6d5fc24f9ba469cb0f30eff155d25b03032e4331",
+      "mode": 384
+    }
+  ],
+  "activeDesignAfterSha256": "e27df0e7db411a60bd4beb0d93a640cd32b4376d0ab8be9dc6bba67de51fcda9",
+  "canonicalHypotheticalSha256": "891dbe7202121a84fa46661a473b73411f74ea918410f3cbe00602542aec44fe",
+  "archiveBeforeSha256": "15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e",
+  "parentNaviaNames": [],
+  "nonemptyPreloadNames": [],
+  "labelsReservedOnly": true,
+  "authorizationIssued": false,
+  "claimCreated": false,
+  "targetExecuted": false,
+  "cookieReadStatHash": false,
+  "providerDbReadStat": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "referenceMigration": {
+    "target": "docs/active/project/design/gc-b6b-fresh-six-recorder-inputs-2026-11-12.json",
+    "oldArchive": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/301-recorder-input-before-reference.json",
+    "beforeSha256": "15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e",
+    "afterSha256": "e27df0e7db411a60bd4beb0d93a640cd32b4376d0ab8be9dc6bba67de51fcda9",
+    "canonical297Sha256": "891dbe7202121a84fa46661a473b73411f74ea918410f3cbe00602542aec44fe",
+    "onlyParsedPointer": "/sourceReadinessI1",
+    "allOtherLiteralBytesUnchanged": true,
+    "qualificationTailLiteralBytesUnchanged": true,
+    "formattingGuardAbortedBeforeAnyActiveEdit": true,
+    "canonicalHashIsNotPhysicalHash": true
+  },
+  "authorityObjectPinsUnchanged": {
+    "currentAuthorization": "2eb182f6456574e9b9bf46a983647f19ea09f02adb8543a441d577d0455fcd47",
+    "freshRecorderDispatch": "b0c3974483120cab87d24bbeaf3045d9fb535444804ff05691c89db02cc2d4d4"
+  },
+  "readinessPlanNotActualParentAdmission": true,
+  "productTestsOrRecorderExecuted": false,
+  "semanticReviewPerformed": false,
+  "b6StageBOrV3Pass": false,
+  "next": "Concentrated R2 actual-input reviews; no R3 issuance/live permission"
+}

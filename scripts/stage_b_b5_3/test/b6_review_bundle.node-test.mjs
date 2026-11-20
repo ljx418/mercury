@@ -449,3 +449,44 @@ test("B6 evidence: the catalog hash is the FROZEN algorithm", () => {
   assert.equal(bundle.source.registrySha256, ACTIVE_REGISTRY_SHA256);
   assert.equal(bundle.thumbnails[0].bytes.equals(PNG_BYTES), true);
 });
+
+// ============================================================================
+// Group 3 — GC-B6AD: the INDEPENDENT display oracle stays strict.
+// ============================================================================
+
+test("B6 display: a representative OUTSIDE its chapter window is refused", () => {
+  const bundle = buildBundleFixture({
+    mutate: (value) => {
+      // The FIRST row keeps a seek time inside its own window, but binds a
+      // representative frame that lies outside that window.
+      value.seekMap.chapters[0].representativeFrameEvidenceId = value.evidence[4].evidenceId;
+      value.seekMap.chapters[0].seekTimeMs = value.evidence[1].timestampStartMs;
+    },
+  });
+  const verdict = validateReviewBundle(bundle);
+  assert.equal(verdict.ok, false);
+  assert.ok(
+    verdict.failures.some((failure) => (
+      failure.code === REVIEW_BUNDLE_FAILURE.SEEK
+      && String(failure.detail).includes("outside its window")
+    )),
+    `expected the out-of-window representative refusal, got ${JSON.stringify(verdict.failures)}`,
+  );
+});
+
+test("B6 display: a seek target that differs from its representative is refused", () => {
+  const bundle = buildBundleFixture({
+    mutate: (value) => {
+      value.seekMap.chapters[0].seekTimeMs += 1;
+    },
+  });
+  const verdict = validateReviewBundle(bundle);
+  assert.equal(verdict.ok, false);
+  assert.ok(
+    verdict.failures.some((failure) => (
+      failure.code === REVIEW_BUNDLE_FAILURE.SEEK
+      && String(failure.detail).includes("differs from its representative frame")
+    )),
+    `expected the seek/representative refusal, got ${JSON.stringify(verdict.failures)}`,
+  );
+});

@@ -33,6 +33,8 @@ import { ACTIVE_REGISTRY_SHA256 } from "../lib/registry.mjs";
 import { makeTempRoot } from "../lib/temp_roots.mjs";
 import { buildBundleFixture, PNG_BYTES } from "./_fixtures/b6_bundle_fixture.mjs";
 import { buildV21Artifact, frozenReceipt } from "./_fixtures/contract_shaped_stub.mjs";
+import { harnessFetch } from "../lib/http_client.mjs";
+import { buildOperatorPythonEnvironment } from "./_fixtures/operator_python_environment.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../../..");
@@ -171,7 +173,7 @@ async function waitForRuntime(port, timeoutMs = 30_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/v1/health`);
+      const res = await harnessFetch(`http://127.0.0.1:${port}/v1/health`);
       if (res.ok) return;
     } catch { /* still starting */ }
     await new Promise((r) => setTimeout(r, 250));
@@ -187,20 +189,43 @@ test("B6 composition: the capture runs against the REAL workspace and thumbnail 
   fs.chmodSync(dbPath, 0o600);
   const mediaTaskRoot = path.join(scratch, "media-tasks");
   fs.mkdirSync(mediaTaskRoot, { mode: 0o700, recursive: true });
+  // GC-B6AE-C (F1): the FIVE OWNED roots of this Runtime and of its
+  // seeder.  The ASR task root, the download cache root and the Provider
+  // database are bound EXPLICITLY: the ambient environment of the machine
+  // may never decide where the Runtime writes, and the default roots and
+  // the historical data are never read and never written.
+  const mediaAsrTaskRoot = path.join(scratch, "media-asr-tasks");
+  fs.mkdirSync(mediaAsrTaskRoot, { mode: 0o700, recursive: true });
+  const mediaDownloadCacheRoot = path.join(scratch, "media-downloads");
+  fs.mkdirSync(mediaDownloadCacheRoot, { mode: 0o700, recursive: true });
+  const visionProviderDbPath = path.join(scratch, "vision-provider.sqlite3");
+  fs.writeFileSync(visionProviderDbPath, "");
+  fs.chmodSync(visionProviderDbPath, 0o600);
 
+  // The FINAL authored child environment.  It is passed to the ONE
+  // environment owner, which either preserves it exactly or replaces only
+  // the PYTHONPATH with the verified guard root and the Runtime import root.
+  const childEnvironment = {
+    ...process.env,
+    PYTHONPATH: ".",
+    NAVIA_DB_PATH: dbPath,
+    NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
+    NAVIA_MEDIA_ASR_TASK_ROOT: mediaAsrTaskRoot,
+    NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT: mediaDownloadCacheRoot,
+    NAVIA_VISION_PROVIDER_DB_PATH: visionProviderDbPath,
+    NAVIA_WP_B_VISION_PROVIDER_DB: visionProviderDbPath,
+    NAVIA_LOCAL_FILES_EXTENSION_ID: TEST_EXTENSION_ID,
+  };
   const runtime = spawn(runtimePython, [
     "-m", "uvicorn", "navia_runtime.app:app",
     "--host", "127.0.0.1", "--port", String(port),
     "--log-level", "warning",
   ], {
     cwd: runtimeRoot,
-    env: {
-      ...process.env,
-      PYTHONPATH: ".",
-      NAVIA_DB_PATH: dbPath,
-      NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
-      NAVIA_LOCAL_FILES_EXTENSION_ID: TEST_EXTENSION_ID,
-    },
+    env: buildOperatorPythonEnvironment({
+      childEnvironment,
+      runtimeImportRoot: runtimeRoot
+    }),
     stdio: ["ignore", "pipe", "pipe"],
   });
   runtime.stderr.on("data", () => { /* swallow */ });
@@ -211,16 +236,23 @@ test("B6 composition: the capture runs against the REAL workspace and thumbnail 
     const seeded = JSON.parse(execFileSync(runtimePython, [seeder], {
       cwd: repoRoot,
       encoding: "utf8",
-      env: {
-        ...process.env,
-        NAVIA_DB_PATH: dbPath,
-        NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
-      },
+      env: buildOperatorPythonEnvironment({
+        childEnvironment: {
+          ...process.env,
+          NAVIA_DB_PATH: dbPath,
+          NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
+          NAVIA_MEDIA_ASR_TASK_ROOT: mediaAsrTaskRoot,
+          NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT: mediaDownloadCacheRoot,
+          NAVIA_VISION_PROVIDER_DB_PATH: visionProviderDbPath,
+          NAVIA_WP_B_VISION_PROVIDER_DB: visionProviderDbPath,
+        },
+        runtimeImportRoot: runtimeRoot
+      }),
     }).trim().split("\n").pop());
     const taskId = seeded.taskId;
 
     // The companion session: the AUTHENTICATION the product requires.
-    const sessionRes = await fetch(`http://127.0.0.1:${port}/v1/companion/sessions`, {
+    const sessionRes = await harnessFetch(`http://127.0.0.1:${port}/v1/companion/sessions`, {
       method: "POST",
       headers: { origin: `chrome-extension://${TEST_EXTENSION_ID}` },
     });
@@ -236,7 +268,7 @@ test("B6 composition: the capture runs against the REAL workspace and thumbnail 
     const fetchWithRetry = async (url, init) => {
       let last = null;
       for (let attempt = 0; attempt < 5; attempt += 1) {
-        last = await fetch(url, init);
+        last = await harnessFetch(url, init);
         if (last.status < 500) return last;
         await new Promise((r) => setTimeout(r, 400));
       }
@@ -255,7 +287,7 @@ test("B6 composition: the capture runs against the REAL workspace and thumbnail 
 
     // 2. The AUTHENTICATED thumbnail route.
     const thumbnailEvidenceId = seeded.thumbnailEvidenceId;
-    const thumbnailRes = await fetch(
+    const thumbnailRes = await harnessFetch(
       `http://127.0.0.1:${port}/v1/media/tasks/${taskId}/evidence/${thumbnailEvidenceId}/thumbnail`,
       { headers: authHeaders },
     );
@@ -275,7 +307,7 @@ test("B6 composition: the capture runs against the REAL workspace and thumbnail 
       return JSON.parse(fs.readFileSync(target, "utf8"));
     };
     const fetchThumbnail = async (evidenceId) => {
-      const res = await fetch(
+      const res = await harnessFetch(
         `http://127.0.0.1:${port}/v1/media/tasks/${taskId}/evidence/${evidenceId}/thumbnail`,
         { headers: authHeaders },
       );

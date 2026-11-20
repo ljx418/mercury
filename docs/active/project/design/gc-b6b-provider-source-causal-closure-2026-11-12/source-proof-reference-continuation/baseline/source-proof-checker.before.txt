@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Check P1/P2 package integrity and shape fixtures, not product behavior."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
+
+from verify_gc_b6ae_contracts import digest, load, require, schema_nodes, verify_manifest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "docs/active/project/contracts/gc-b6b-source-proof"
+D1_MANIFEST = "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc"
+SCHEMAS = ("local-processing-handoff.schema.json", "processing-owner-message.schema.json")
+READONLY_REFERENCES = {
+    "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-b6b-subtitle-proof-recovery/00-architecture.md",
+    "docs/active/project/design/gc-b6b-subtitle-proof-recovery/01-policy-decision.md",
+    "docs/active/project/design/gc-b6b-subtitle-proof-recovery/03-implementation-packet.json",
+    "docs/active/project/design/gc-b6b-subtitle-proof-recovery/04-claudecode-prompt.md",
+    "scripts/verify_gc_b6b_source_proof_policy.py",
+    "scripts/test_verify_gc_b6b_source_proof_policy.py",
+}
+SAFETY_RULES = {
+    ("schemaVersion",): "navia-media-source-proof-policy/v1",
+    ("policyId",): "navia-media-source-proof/v1",
+    ("activation",): "approved_freeze_and_explicit_composition",
+    ("consentPolicyId",): "bilibili-media-consent/v1",
+    ("consentPolicyRevision",): 2,
+    ("compatibility", "oldD1Unchanged"): True,
+    ("compatibility", "oldGrantAutoUpgrade"): False,
+    ("compatibility", "newWorkRequiresRevision"): 2,
+    ("compatibility", "historicalBackfillAllowed"): False,
+    ("compatibility", "newCloudPermission"): False,
+    ("inputSelection", "firstSuccessfulRouteAuthoritative"): True,
+    ("inputSelection", "auxiliaryTextPublished"): False,
+    ("inputSelection", "subtitleTimeBasis"): "movie_time_unchanged",
+    ("auxiliaryAsr", "maximumAttemptsPerAcquisition"): 1,
+    ("auxiliaryAsr", "existingActualAsrConsumptionMeaningPreserved"): True,
+    ("auxiliaryAsr", "nativeMaximumSeconds"): 14400,
+    ("auxiliaryAsr", "waitingConsumesNativeBudget"): True,
+    ("handoff", "inputKind"): "verified_portal_full_video",
+    ("handoff", "beforeCommitRequiresCredentialAuthorityValid"): True,
+    ("handoff", "cookiefileAndTemporaryCopiesReleased"): True,
+    ("handoff", "naturalExpiryBeforeCommit"): "abort_and_cleanup",
+    ("handoff", "naturalExpiryAfterCommit"): "credential_closed_local_processing_may_continue",
+    ("handoff", "newCredentialAccessByLocalHandle"): False,
+    ("handoff", "credentialAuthoritySwitchAllowed"): False,
+    ("handoff", "leaseRenewalAllowed"): False,
+    ("handoff", "rawLifetimeExtensionAllowed"): False,
+    ("handoff", "automaticProcessingResumeAfterRestart"): False,
+    ("handoff", "metadataIsAuthorization"): False,
+    ("revocation", "revocationTokenDigestPersistenceAllowed"): False,
+    ("revocation", "unusedLeaseReleaseCancelsOtherTask"): False,
+    ("revocation", "localPollReadsCredentials"): False,
+    ("hardLimits", "primarySources"): 6,
+    ("hardLimits", "candidateRetries"): 0,
+    ("hardLimits", "reserveSources"): 0,
+    ("hardLimits", "providerRequestsPerAdapter"): 8,
+    ("hardLimits", "newRawVideoCopies"): 0,
+    ("hardLimits", "cleanupFailureMaySucceed"): False,
+}
+
+
+def validate_policy(policy: dict) -> None:
+    for keys, expected in SAFETY_RULES.items():
+        actual = policy
+        for key in keys:
+            require(isinstance(actual, dict) and key in actual, f"missing policy rule {'.'.join(keys)}")
+            actual = actual[key]
+        require(type(actual) is type(expected) and actual == expected, f"policy rule drift {'.'.join(keys)}")
+    require(policy.get("amendments") == ["P1_auxiliary_local_asr", "P2_verified_local_input_handoff"], "amendment scope drift")
+    require(policy.get("consentScopeIds") == [
+        "bilibili_session_access", "temporary_media_download", "audio_local_processing",
+        "frame_local_processing", "selected_frame_cloud_vision",
+    ], "consent scopes drift")
+    require(policy["auxiliaryAsr"].get("cleanupBeforeConsumptionPublication") == ["provider", "staging", "input_wav"],
+            "cleanup publication order drift")
+
+
+def verify_shapes(directory: Path) -> int:
+    schemas = {name: load(directory / name) for name in SCHEMAS}
+    checker = FormatChecker()
+
+    @checker.checks("navia-utc-millisecond", raises=(ValueError, TypeError))
+    def canonical_utc(value):
+        if not isinstance(value, str):
+            return True
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z", value) is None:
+            return False
+        parsed = datetime.fromisoformat(value.removesuffix("Z") + "+00:00")
+        return parsed.isoformat(timespec="milliseconds").replace("+00:00", "Z") == value
+
+    annotations = {"$schema", "$id", "$defs", "$anchor", "$dynamicAnchor", "$comment", "title", "description",
+                   "default", "examples", "deprecated", "readOnly", "writeOnly", "then", "else"}
+    for schema in schemas.values():
+        require(schema.get("$schema") == "https://json-schema.org/draft/2020-12/schema", "schema dialect")
+        require(isinstance(schema.get("$id"), str), "schema identity")
+        Draft202012Validator.check_schema(schema)
+        for node in schema_nodes(schema):
+            require(not (set(node) - set(Draft202012Validator.VALIDATORS) - annotations), "unsupported schema keyword")
+            if "format" in node:
+                require(node["format"] in checker.checkers, "unsupported format assertion")
+    registry = Registry().with_resources((schema["$id"], Resource.from_contents(schema)) for schema in schemas.values())
+    validators = {name: Draft202012Validator(schema, registry=registry, format_checker=checker)
+                  for name, schema in schemas.items()}
+    fixtures = load(directory / "shape-fixtures.json")
+    require(isinstance(fixtures, list) and fixtures, "empty shape fixtures")
+    ids, coverage = set(), set()
+    for row in fixtures:
+        require(isinstance(row, dict) and set(row) == {"caseId", "schema", "valid", "instance"}, "fixture shape")
+        require(isinstance(row["caseId"], str) and row["caseId"] and row["caseId"] not in ids, "fixture identity")
+        require(row["schema"] in validators and type(row["valid"]) is bool, "fixture schema/result")
+        ids.add(row["caseId"])
+        coverage.add((row["schema"], row["valid"]))
+        require(validators[row["schema"]].is_valid(row["instance"]) is row["valid"], f"fixture mismatch {row['caseId']}")
+    require(coverage == {(name, expected) for name in SCHEMAS for expected in (False, True)}, "missing positive/negative schema coverage")
+    return len(fixtures)
+
+
+def verify(directory: Path = PACKAGE, *, draft: bool = False) -> dict:
+    validate_policy(load(directory / "policy.json"))
+    cases = verify_shapes(directory)
+    require(digest(ROOT / "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256") == D1_MANIFEST,
+            "D1 manifest identity drift")
+    verify_manifest(ROOT / "docs/active/project/contracts/gc-b6ae")
+    if draft:
+        return {"status": "draft_shape_checks_only", "schemas": len(SCHEMAS), "shapeFixtures": cases, "implementationAllowed": False}
+    payloads = verify_manifest(directory)
+    freeze = load(directory / "freeze.json")
+    review = load(directory / "independent-review.json")
+    require(freeze.get("status") == "approved" and freeze.get("userDecisions") == ["P1", "P2"], "unapproved policy")
+    require(freeze.get("contractChange") == "explicit_versioned_product_security_policy", "contract delta not acknowledged")
+    require(review.get("independent") is True and review.get("result") == "bounded_pass", "independent review missing")
+    require(freeze.get("reviewSha256") == digest(directory / "independent-review.json"), "review record drift")
+    require(review.get("inputManifestSha256") == digest(directory / "review-inputs.json"), "review input drift")
+    inputs = load(directory / "review-inputs.json")
+    require(set(inputs) == {"packageFiles", "references"}, "review manifest shape")
+    excluded = {"freeze.json", "independent-review.json", "review-inputs.json", "PAYLOAD_MANIFEST.sha256"}
+    expected = [{"path": p.relative_to(directory).as_posix(), "sha256": digest(p)}
+                for p in sorted(directory.rglob("*")) if p.is_file() and p.relative_to(directory).as_posix() not in excluded]
+    require(inputs["packageFiles"] == expected and expected, "incomplete reviewed package set")
+    for row in inputs["packageFiles"]:
+        require(isinstance(row, dict) and set(row) == {"path", "sha256"}, "review input shape")
+        name = row["path"]
+        require(isinstance(name, str) and not Path(name).is_absolute() and ".." not in Path(name).parts, "escaping reviewed input")
+        require(digest(directory / name) == row["sha256"], "reviewed package drift")
+    references = inputs["references"]
+    require(isinstance(references, list) and all(isinstance(row, dict) and set(row) == {"path", "sha256"} for row in references),
+            "readonly reference shape")
+    require(len(references) == len(READONLY_REFERENCES) and {row["path"] for row in references} == READONLY_REFERENCES,
+            "incomplete readonly reference set")
+    for row in references:
+        name = row["path"]
+        require(isinstance(name, str) and not Path(name).is_absolute() and ".." not in Path(name).parts, "escaping reviewed reference")
+        require(not (ROOT / name).is_symlink(), "symlink readonly reference")
+        require(digest(ROOT / name) == row["sha256"], "readonly reviewed reference drift")
+    packet_path = ROOT / "docs/active/project/design/gc-b6b-subtitle-proof-recovery/03-implementation-packet.json"
+    packet = load(packet_path)
+    source_set = packet["existingProductionFilesAllowed"] + packet["existingTestsAllowed"]
+    require(len(source_set) == len(set(source_set)), "duplicate allowed source path")
+    baseline = load(directory / "baseline-source-inputs.json")
+    require(set(baseline.get("files", {})) == set(source_set), "baseline source set mismatch")
+    require(all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in baseline["files"].values()),
+            "invalid baseline digest")
+    # Source values intentionally describe the reviewed pre-implementation
+    # baseline; authorized production changes must not require refreezing it.
+    return {"status": "approved_policy_integrity_only", "schemas": len(SCHEMAS), "shapeFixtures": cases, "payloads": payloads,
+            "productBehaviorProven": False}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--draft", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(verify(draft=args.draft), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

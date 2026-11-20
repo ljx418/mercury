@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "navia-causal-bounded-correction-inputs/v1",
+  "gateId": "GC-B6B-PROVIDER-SOURCE-CAUSAL-CLOSURE",
+  "scope": "same-batch response/reader correction before Stage C",
+  "authority": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/27-codex-temporary-takeover.md",
+  "authoritySha256": "2ddcf29f61db838952fd4d7d9bb487225f0d4b8da264361582227ce130743c80",
+  "design": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/36-consolidated-response-reader-correction.md",
+  "designSha256": "338f233338ff49779b4e43e0d507c65bc7e655187196f797121dcf1341746277",
+  "baseSourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/32-codex-profile-static-inputs.json",
+  "baseSourceSnapshotSha256": "bbe8e9392b1a8c2ace9ed7f43f1794008903ea1a111c3c66371b9eee5cac1208",
+  "productFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "beforeSha256": "4d01339fcc94415f08f705b416a040dd4ed63600ae72a4a20a2ea1b0ec4a5bc4"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "beforeSha256": "4c5abd7af4988960b1c06840ceb739a48fc38d7e13e593c3ca97218ff3d97401"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "beforeSha256": "99f6ea882f882caf58228a585c3a32d48ca5a07c733068d851ecb4eba4a035f1"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "beforeSha256": "8bb1d743600046ffa408a33ea0aaf857de0254f45a1a6d2a0d367b509c54c71b"
+    }
+  ],
+  "governanceFiles": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "beforeSha256": "cd650aec085aa9c31fc16276ce153c4abe3d4bc920e88285d3765444eb3e9319"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "beforeSha256": "59354f1aa6c640b1e6b9bedeb5a17b39265b2749788044621e995e0da3a600f2"
+    }
+  ],
+  "publicContractChanged": false,
+  "qualifiedHelpersChanged": false
+}
+

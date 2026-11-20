@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-product-provider-capability-authorization/v1",
+  "operationId": "provider-capability-qualification-20261109T125850Z",
+  "candidate": false,
+  "purpose": "User supplied a newly replaced key and explicitly requested one fresh verification",
+  "standingAuthorization": "Existing V3 Stage B/C development-validation scope; same locked vision Provider, no scope expansion to user media",
+  "requestBudget": 1,
+  "retries": 0,
+  "generatedNeutralImageAllowed": true,
+  "userMediaAllowed": false,
+  "cookieAllowed": false,
+  "providerModelEndpointChangeAllowed": false,
+  "productCapabilityStatusUpdate": "only from the actual successful result of VisionProviderAdapterRegistry.test through VisionProviderStore.update_test_status",
+  "rawResponseRetentionAllowed": false,
+  "publicObservationTextAllowed": false,
+  "candidateGrantConsumptionAllowed": false,
+  "automaticCandidateAllowed": false,
+  "explicitUserAuthorization": "我重新搞了个key 重新进行验证"
+}

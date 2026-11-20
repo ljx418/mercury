@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "v3-5.10-b6b-fresh-action-ledger/v1",
+  "batch": "GC-B6B FRESH SEALED SIX-SOURCE CANDIDATE",
+  "runId": "gc-b6b-20261026T125627Z",
+  "stageRootReference": "the owned stage root of this run (never published as a path)",
+  "authorization": {
+    "consumed": true,
+    "reason": null,
+    "authorizationDigest": "0efd9588e3a35aa5fa9ce2ed7a06e5ec22fa050dad06cc7f2ca1d8a960a1e632",
+    "grantCount": 6
+  },
+  "candidateTotals": {
+    "sourceAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "runtimeSynthesize": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "mediaTask": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0
+  },
+  "stageTotals": {
+    "sourceAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "runtimeSynthesize": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "mediaTask": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0
+  },
+  "ledgerIntegrityOk": true,
+  "malformedLines": 0,
+  "eventCount": 6,
+  "candidateRunIds": [
+    "gc-b6b-20261026T125627Z"
+  ],
+  "processAudit": {
+    "leakedBefore": 0,
+    "leakedAfter": 0,
+    "ok": true,
+    "leakedPids": [],
+    "sightings": [],
+    "stillAliveAtCloseout": 0,
+    "killedOwnedPids": [],
+    "note": "The LATCHED sightings of the owned descendants that survived their source runner. A sighting is never cleared by a later exit."
+  },
+  "stopReason": "BVID 2/BV1QcYx6VEAj: chrome_launch.log present but --mute-audio not asserted",
+  "stopped": true,
+  "dependencyCheck": {
+    "ok": true,
+    "codes": []
+  },
+  "executionClosure": {
+    "present": true,
+    "ok": true,
+    "codes": [],
+    "fileCount": 501,
+    "driftedCount": 0,
+    "missingCount": 0,
+    "extraCount": 0
+  }
+}

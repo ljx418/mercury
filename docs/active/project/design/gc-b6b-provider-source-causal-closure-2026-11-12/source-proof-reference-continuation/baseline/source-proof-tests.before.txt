@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from copy import deepcopy
+import json
+import shutil
+
+import pytest
+
+from verify_gc_b6b_source_proof_policy import PACKAGE, load, validate_policy, verify, verify_shapes
+
+
+def test_draft_is_not_implementation_or_behavior_approval():
+    result = verify(draft=True)
+    assert result["status"] == "draft_shape_checks_only"
+    assert result["implementationAllowed"] is False
+    assert result["schemas"] == 2
+    assert result["shapeFixtures"] > 0
+
+
+@pytest.mark.parametrize("group,key,value", [
+    ("compatibility", "oldGrantAutoUpgrade", True),
+    ("compatibility", "newWorkRequiresRevision", 1),
+    ("auxiliaryAsr", "maximumAttemptsPerAcquisition", 2),
+    ("auxiliaryAsr", "nativeMaximumSeconds", 14401),
+    ("handoff", "leaseRenewalAllowed", True),
+    ("handoff", "metadataIsAuthorization", True),
+    ("handoff", "beforeCommitRequiresCredentialAuthorityValid", False),
+    ("revocation", "revocationTokenDigestPersistenceAllowed", True),
+    ("hardLimits", "providerRequestsPerAdapter", 9),
+    ("hardLimits", "candidateRetries", 1),
+    ("hardLimits", "cleanupFailureMaySucceed", 0),
+])
+def test_selected_safety_rule_drift_is_rejected(group, key, value):
+    policy = deepcopy(load(PACKAGE / "policy.json"))
+    policy[group][key] = value
+    with pytest.raises(ValueError):
+        validate_policy(policy)
+
+
+def test_shapes_cover_both_schemas_positive_and_negative():
+    assert verify_shapes(PACKAGE) == len(load(PACKAGE / "shape-fixtures.json"))
+
+
+@pytest.mark.parametrize("mutation", ["unknown_format", "unknown_keyword", "missing_negative_coverage"])
+def test_schema_assertions_do_not_silently_skip(tmp_path, mutation):
+    root = tmp_path / "policy"
+    shutil.copytree(PACKAGE, root)
+    path = root / "local-processing-handoff.schema.json"
+    schema = load(path)
+    if mutation == "unknown_format":
+        schema["$defs"]["utc"]["format"] = "unsupported-private-time"
+        path.write_text(json.dumps(schema), encoding="utf-8")
+    elif mutation == "unknown_keyword":
+        schema["$defs"]["utc"]["unsupportedAssertion"] = True
+        path.write_text(json.dumps(schema), encoding="utf-8")
+    else:
+        fixtures = [row for row in load(root / "shape-fixtures.json") if row["valid"]]
+        (root / "shape-fixtures.json").write_text(json.dumps(fixtures), encoding="utf-8")
+    with pytest.raises(ValueError):
+        verify_shapes(root)

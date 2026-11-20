@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+  "kind": "machine-results",
+  "runId": "gc-b6b-20261103T190349Z",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "machineGate": {
+    "positive": false,
+    "counts": {
+      "complete": 0,
+      "limited": 0,
+      "blocked": 0,
+      "failed": 6,
+      "notAttempted": 0,
+      "total": 6
+    }
+  },
+  "sources": [
+    {
+      "order": "1",
+      "bvid": "BV11t8w6oEtP",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "ready",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 22,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "2",
+      "bvid": "BV1QcYx6VEAj",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "ready",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 21,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "under-1m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "3",
+      "bvid": "BV1v58B6GEan",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "establishing",
+        "contextState": "absent",
+        "acquisitionState": "idle",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 41,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "4",
+      "bvid": "BV1M5tJ6kEvw",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "ready",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 22,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "1m-5m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "5",
+      "bvid": "BV1HTbi6LERi",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "ready",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 12,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "under-1m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    },
+    {
+      "order": "6",
+      "bvid": "BV1qM9fB8Eb2",
+      "attempted": true,
+      "disposition": "failed",
+      "failureCode": "V3510B_PROVIDER_RESPONSE_INVALID",
+      "providerOutboundHttpAttempts": 8,
+      "publishedRequestCount": null,
+      "derivativeSha256": null,
+      "reviewCaptureStatus": null,
+      "reviewCaptureFailureCodes": [],
+      "uploadCounters": {
+        "rawVideoUploadCount": 0,
+        "rawAudioUploadCount": 0,
+        "frameByteUploadCount": 0,
+        "cookieUploadCount": 0,
+        "apiKeyDisclosureCount": 0,
+        "localPathUploadCount": 0
+      },
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "muteAudioVerified": true,
+      "quality": null,
+      "stageADiagnostic": {
+        "code": null,
+        "phase": null,
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "idle",
+        "contextState": "collected",
+        "acquisitionState": "transcribing",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "pending",
+        "mediaTaskPollCount": 21,
+        "mediaTaskRowCount": 1,
+        "mediaTaskStateClass": "other",
+        "elapsedBucket": "under-1m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "captureDiagnostic": null,
+      "executionClosure": {
+        "stage": "post-source",
+        "present": true,
+        "ok": true,
+        "codes": [],
+        "fileCount": 520,
+        "driftedCount": 0,
+        "missingCount": 0,
+        "extraCount": 0,
+        "contractInputs": [
+          {
+            "key": "extensionLock",
+            "sha256": "d174fa92a79269474de31619291811610d77da54207fb7a6a1bebaeea186ae1b",
+            "byteCount": 167381
+          },
+          {
+            "key": "extensionPackage",
+            "sha256": "27a89b82883f388d3b3a7cb0e64213f9aa68a231f54cf9cf848afe42d03ec020",
+            "byteCount": 8925
+          },
+          {
+            "key": "extensionToolkit",
+            "sha256": "1a5367dd49a1d6c69456d0cd8b1399baadff0b463a4b94046f425672024384f0",
+            "byteCount": 46707
+          },
+          {
+            "key": "extensionTsConfig",
+            "sha256": "20cce854fd1eee8f27e71bd1ad55767d0ae97eb437d96362a16b369631d39443",
+            "byteCount": 111
+          },
+          {
+            "key": "extensionWxtConfig",
+            "sha256": "d847c8e4bd326b4f1ab70308e71ec458431add8e0da416304e44bcfa89ba1b0e",
+            "byteCount": 1562
+          },
+          {
+            "key": "registry",
+            "sha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+            "byteCount": 1558
+          },
+          {
+            "key": "runtimePackage",
+            "sha256": "66d740e850bede72a51eb1716edcf7e30a94a9b3bb11a2ebef57b140c85da6ad",
+            "byteCount": 62
+          },
+          {
+            "key": "v21GroundedComprehensionSchema",
+            "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+            "byteCount": 8222
+          }
+        ]
+      }
+    }
+  ]
+}

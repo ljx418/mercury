@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-v3-b6ac-privacy-cleanup/v1",
+  "externalActions": {
+    "chrome": 0,
+    "visibleWindow": 0,
+    "runtimeMediaTask": 0,
+    "cookieReadOrInjection": 0,
+    "providerCall": 0,
+    "download": 0,
+    "realBvid": 0,
+    "blindReview": 0,
+    "sentinel": 0,
+    "authorizationConsumption": 0
+  },
+  "publicEvidence": {
+    "secretHits": 0,
+    "absolutePathHits": 0,
+    "rawMediaPayloadHits": 0,
+    "manifestVerified": true
+  },
+  "ownedResidualProcesses": 0,
+  "operatorAudit": {
+    "unsupportedHelpInvocationOccurred": true,
+    "stoppedDuringExecutionClosureSnapshot": true,
+    "preflightEntered": false,
+    "scratchCreated": false,
+    "authorizationReadOrConsumed": false,
+    "cookieRead": false,
+    "externalAction": false,
+    "exactOwnedTemporaryRootRemoved": true
+  },
+  "historicalEvidenceEdited": false
+}

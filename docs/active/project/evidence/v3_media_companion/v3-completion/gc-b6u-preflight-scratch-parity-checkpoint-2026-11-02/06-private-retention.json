@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "navia-gc-b6u-private-retention/v1",
+  "runId": "gc-b6b-20261102T085613Z",
+  "transientCleanup": {
+    "sealedSnapshotRemoved": true,
+    "sealedSnapshotFilesRemoved": 518,
+    "sealedSnapshotBytesRemoved": 9211940,
+    "sealedSnapshotAbsenceProved": true,
+    "browserScratchBatchClosed": true,
+    "ownedProcessCount": 0,
+    "port17861Listening": false
+  },
+  "retentionRecords": [
+    {
+      "schemaVersion": "v3-5.10-b6-retention-public/v1",
+      "runId": "gc-b6b-20261102T085613Z",
+      "artifactKind": "authorization-receipt",
+      "diagnosisOnly": true,
+      "eligibleAsCandidateRow": false,
+      "eligibleAsBlindReviewInput": false,
+      "eligibleAsSentinel": false,
+      "eligibleAsFutureMachineGateEvidence": false,
+      "impliesB7Authorization": false,
+      "owner": "navia-v3-stage-b-closeout-coordinator",
+      "deadlineUtc": "2026-12-15T00:00:00Z",
+      "deletionReceiptRequired": true,
+      "deletionReceiptState": "required-not-received",
+      "rootReference": "f3a9d6178a8c0722f50e61328102ccf64c7810d54db60e16f2c3c20e84b8d53f",
+      "digestCount": 1,
+      "digests": [
+        "b4e4ac8492930fe388aeeffd35c07c8f7a201bb65114cd7453a0be26988e49e2"
+      ]
+    },
+    {
+      "schemaVersion": "v3-5.10-b6-retention-public/v1",
+      "runId": "gc-b6b-20261102T085613Z",
+      "artifactKind": "machine-evidence-root",
+      "diagnosisOnly": true,
+      "eligibleAsCandidateRow": false,
+      "eligibleAsBlindReviewInput": false,
+      "eligibleAsSentinel": false,
+      "eligibleAsFutureMachineGateEvidence": false,
+      "impliesB7Authorization": false,
+      "owner": "navia-v3-stage-b-closeout-coordinator",
+      "deadlineUtc": "2026-12-15T00:00:00Z",
+      "deletionReceiptRequired": true,
+      "deletionReceiptState": "required-not-received",
+      "rootReference": "0f6c20673f3683614bfd77ddb79c417d563d1d6bad66369f9c442a912964a8c8",
+      "digestCount": 1,
+      "digests": [
+        "f5e3840456c6e465e2d2d585adcdaa7e888d55dffd29a70452e5bfa8fb8f1b10"
+      ]
+    },
+    {
+      "schemaVersion": "v3-5.10-b6-retention-public/v1",
+      "runId": "gc-b6b-20261102T085613Z",
+      "artifactKind": "candidate-stage-root",
+      "diagnosisOnly": true,
+      "eligibleAsCandidateRow": false,
+      "eligibleAsBlindReviewInput": false,
+      "eligibleAsSentinel": false,
+      "eligibleAsFutureMachineGateEvidence": false,
+      "impliesB7Authorization": false,
+      "owner": "navia-v3-stage-b-closeout-coordinator",
+      "deadlineUtc": "2026-12-15T00:00:00Z",
+      "deletionReceiptRequired": true,
+      "deletionReceiptState": "required-not-received",
+      "rootReference": "0a181564382462f1421cfee0356182d8234ab1ff8a1d755875949034d2cbaf55",
+      "digestCount": 0,
+      "digests": []
+    },
+    {
+      "schemaVersion": "v3-5.10-b6-retention-public/v1",
+      "runId": "gc-b6b-20261102T085613Z",
+      "artifactKind": "private-closure-metadata-root",
+      "diagnosisOnly": true,
+      "eligibleAsCandidateRow": false,
+      "eligibleAsBlindReviewInput": false,
+      "eligibleAsSentinel": false,
+      "eligibleAsFutureMachineGateEvidence": false,
+      "impliesB7Authorization": false,
+      "owner": "navia-v3-stage-b-closeout-coordinator",
+      "deadlineUtc": "2026-12-15T00:00:00Z",
+      "deletionReceiptRequired": true,
+      "deletionReceiptState": "required-not-received",
+      "rootReference": "6878bb3c26394a2a4f6fc96c8f97a2e2bdec316d1403637d762783f9fb3fecda",
+      "digestCount": 3,
+      "digests": [
+        "56062abad12e2c42369f89ca1c905e934dd4c295a2ee1f275d6a953b68309370",
+        "9e26282fd8e0d4b6508f304dc671be0d294a53f73be17abdbd02c7fd6242e828",
+        "c558cca79e669b2f87b0d0d06064d1695d5e6ec4fdd44790150044ebcd0df180"
+      ]
+    }
+  ],
+  "notes": {
+    "privateLedgerRetained": true,
+    "machineGate": null,
+    "sourceRows": 0,
+    "reviewRows": 0,
+    "sentinelReceipts": 0,
+    "projectionOwner": "scripts/stage_b_b5_3/lib/retention_ledger.mjs"
+  }
+}

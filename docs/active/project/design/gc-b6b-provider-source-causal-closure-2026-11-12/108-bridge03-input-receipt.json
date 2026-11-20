@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-bridge03-qualification-inputs/v1",
+  "status": "prepared_under_both107_READY_not_executed",
+  "prepared": true,
+  "root": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-bridge03",
+  "files": [
+    "authority-before-baseline.json",
+    "inputs-n2-qual-powershell-boundary-01.json",
+    "inputs-n2-qual-whole-stageb-02.json",
+    "selected-source-inventory.json",
+    "source-entry-set.json"
+  ],
+  "inputs": [
+    {
+      "attemptId": "n2-qual-powershell-boundary-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-bridge03/inputs-n2-qual-powershell-boundary-01.json",
+      "inputManifestSha256": "790398aa29864f6a3f25ca3cd64b6e5dafdeb92274f768ed1b8bb755821e4cb2",
+      "mode": "off",
+      "deadlineSeconds": 300,
+      "step": "Q5B",
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^R6\\.4:",
+        "scripts/stage_b_b5_3/test/b6lr6_wsl_acl_bridge.node-test.mjs"
+      ]
+    },
+    {
+      "attemptId": "n2-qual-whole-stageb-02",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-bridge03/inputs-n2-qual-whole-stageb-02.json",
+      "inputManifestSha256": "266c87e626c6f7b19369a01e7cf5af0c3ab8075d15dd8cc729fdb32c52a1ac2e",
+      "mode": "readiness",
+      "deadlineSeconds": 7200,
+      "step": "P5",
+      "argv": [
+        "node",
+        "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+      ]
+    }
+  ],
+  "authorityBeforeBaselineSha256": "3f7d73f7dd5d018864f94915437aa436c186a82ab4c8a34f534f178aec5ae4e2",
+  "sourceEntrySetSha256": "12d28ff258e897cef896be23f9da1f8cffd4e711c4c98bed8a93df01e295b792",
+  "inventorySha256": "d839a96dc698f3bfcbfac7e41cd0b0709af0949b74684c4ebbf5b93e96a5508f",
+  "sourceFiles": 23,
+  "selectedLeaves": 2141,
+  "pathKindEntries": 2291,
+  "qualifiedTools": 7,
+  "PSsha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+  "PSbytes": 454656,
+  "PATH": "/usr/bin:/bin:/mnt/c/Windows/System32/WindowsPowerShell/v1.0",
+  "requiredNegativeTargetAbsent": true,
+  "claimsCreated": 0,
+  "targetInvocations": 0,
+  "priorNegativePreserved": true,
+  "sourceOrToolEdits": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "design": "107-p5-powershell-environment-correction.md",
+  "architectureReview": "msg_7a5395bf3caf",
+  "testReviews": [
+    "msg_5c547babef70",
+    "msg_375cb9e7b83d"
+  ],
+  "metadataObligationsEncoded": [
+    "B1_current_scope23_governance4",
+    "B2_fresh_authority_before_and_immutable_validator_pins",
+    "B3_required_PS_and_ffmpeg_pins_exact_reviewed_PATH",
+    "B4_real_PS_nonexistent_target_negative_disclosed_and_must_be_absent"
+  ],
+  "Q5BSelectionExpressionValidated": true,
+  "Q5BExpectedNamedSubtest": "R6.4: the REAL-HOST canary applies and re-reads the production ACL",
+  "Q5BNotWholeSuite": true,
+  "sourceChangesAllowed": false,
+  "liveCandidateAllowed": false
+}

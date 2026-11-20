@@ -14,7 +14,7 @@ export const BILIBILI_CONSENT_SCOPE_ITEMS: readonly MediaConsentScopeItem[] = Ob
   {
     scopeId: "audio_local_processing",
     label: "音频本地处理",
-    description: "后续语音识别优先在本机完成。"
+    description: "后续语音识别优先在本机完成；字幕路线在生成画面证据时，可能在本机额外执行一次仅用于来源校验的本地识别，其文本不会展示、不会保存，也不会替换字幕。"
   },
   {
     scopeId: "frame_local_processing",

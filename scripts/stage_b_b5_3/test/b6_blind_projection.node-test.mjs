@@ -93,11 +93,11 @@ test("B6 blind 7/8: the projection KEEPS the semantic content the reviewer needs
   assert.equal(view.content.brief.text.length > 0, true);
   assert.equal(view.content.claims.length, 2);
   assert.equal(view.content.chapters.length, 2);
-  assert.equal(view.evidence.length, 4);
+  assert.equal(view.evidence.length, 5);
   assert.equal(view.evidence[0].text.length > 0, true);
   assert.equal(view.seekMap.chapters.length, 2);
   assert.equal(view.source.bvid.length, 12);
-  assert.equal(view.thumbnails.length, 1);
+  assert.equal(view.thumbnails.length, 2);
   assert.equal(Buffer.isBuffer(view.thumbnails[0].bytes), true);
 });
 

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6ae/product/workspace/v2",
+  "title": "GC-B6AE D1: workspace",
+  "$comment": "Normative only under approved package freeze.json. See semantic-obligations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "semanticState",
+    "binding",
+    "semanticProjection",
+    "display"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-media-workspace/v2"
+    },
+    "semanticState": {
+      "enum": [
+        "before_publication",
+        "legacy_readonly",
+        "current"
+      ]
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+        }
+      ]
+    },
+    "semanticProjection": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticProjection"
+        }
+      ]
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "operationId",
+        "generationId",
+        "manifestSha256"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "committed",
+            "unavailable",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "operationId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            }
+          ]
+        },
+        "generationId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            }
+          ]
+        },
+        "manifestSha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "state": {
+              "const": "not_requested"
+            },
+            "operationId": {
+              "const": null
+            },
+            "generationId": {
+              "const": null
+            },
+            "manifestSha256": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "pending"
+            },
+            "operationId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            },
+            "generationId": {
+              "const": null
+            },
+            "manifestSha256": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "committed"
+            },
+            "operationId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            },
+            "generationId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            },
+            "manifestSha256": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            },
+            "operationId": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+                }
+              ]
+            },
+            "generationId": {
+              "const": null
+            },
+            "manifestSha256": {
+              "const": null
+            }
+          }
+        },
+        {
+          "properties": {
+            "state": {
+              "enum": [
+                "failed",
+                "cancelled"
+              ]
+            },
+            "operationId": {
+              "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+            },
+            "generationId": {
+              "const": null
+            },
+            "manifestSha256": {
+              "const": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "semanticState": {
+          "enum": [
+            "before_publication",
+            "legacy_readonly"
+          ]
+        },
+        "binding": {
+          "const": null
+        },
+        "semanticProjection": {
+          "const": null
+        },
+        "display": {
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            },
+            "operationId": {
+              "const": null
+            },
+            "generationId": {
+              "const": null
+            },
+            "manifestSha256": {
+              "const": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "semanticState": {
+          "const": "current"
+        },
+        "binding": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Binding"
+        },
+        "semanticProjection": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SemanticProjection"
+        }
+      }
+    }
+  ]
+}

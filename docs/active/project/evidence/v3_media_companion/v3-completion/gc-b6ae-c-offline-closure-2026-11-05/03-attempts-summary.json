@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "navia-gc-b6ae-c-attempts-summary/v1",
+  "batchId": "GC-B6AE-C",
+  "owner": "ClaudeCode",
+  "updatedAt": "2026-11-05",
+  "privacy": {
+    "rule": "the raw stdout, the raw stderr and the raw exit receipts stay in the PRIVATE attempt root OUTSIDE the repository: they may carry absolute paths",
+    "publicBytes": "none: this file carries the exit codes, the byte counts and the digests only",
+    "migrationRule": "a log that was written into the public evidence tree is counted and summarised first, then its BYTES are migrated to the private root and verified byte for byte before the public copy is removed"
+  },
+  "finalAttemptRoots": [
+    "finalgates-20261105T101938Z"
+  ],
+  "attempts": [
+    {
+      "attempt": "doc-contracts",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 224,
+      "logSha256": "c4a477bc5f744388bb69c18ef1ccb70e8a9650c166551e8a879646a0f6a9d67c"
+    },
+    {
+      "attempt": "doc-delivery-plan",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 70,
+      "logSha256": "a1577f72e2df9c19ea02cf4e949fc54c5e4df1a82248ae063324cb297c0f9bc3"
+    },
+    {
+      "attempt": "doc-execution-control",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 79,
+      "logSha256": "0598add7abce11613c27c0b12a64224adca0080ef661bd3eb43b43250b1cf088"
+    },
+    {
+      "attempt": "doc-stage-packet",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 83,
+      "logSha256": "2468354d053c7ed5b0ce65e3e3a513d5bc8da0450886784fc96571bf3df0a91e"
+    },
+    {
+      "attempt": "harness-closure",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 6542,
+      "logSha256": "0919bdb4dcdae18e40d5af7b8a4d9a6efc4311ce96766df09566434313a3efaa"
+    },
+    {
+      "attempt": "harness-p5",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 914,
+      "logSha256": "70daa7bc71553c5c8065ae8e5bc486634f5782521307533b96491c66f21d44ef"
+    },
+    {
+      "attempt": "harness-six-source",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 318,
+      "logSha256": "a46b7d190e5a248857635d8b4fd0a7627e7efd5edbc26316e4692c6112082c70"
+    },
+    {
+      "attempt": "harness-vertical-slice",
+      "exitCode": 0,
+      "signal": null,
+      "logByteLength": 324,
+      "logSha256": "4a24026d0951d2e2385fb08888ba468bbaa80cc0932c152d5b4f13805bfa3e60"
+    }
+  ],
+  "supersededAttemptRoots": {
+    "count": 35,
+    "names": [
+      "2026-11-05T164800Z-slice-01",
+      "20261105T085253Z-1851905",
+      "20261105T095722Z-678062",
+      "docgates-2026-11-05T095942Z",
+      "focused-2026-11-05T090311Z",
+      "focused2-2026-11-05T091119Z",
+      "focused3-2026-11-05T094420Z",
+      "focused4-2026-11-05T095306Z",
+      "isolation-2026-11-05T091433Z",
+      "outer-2026-11-05T085253Z",
+      "p5-2026-11-05T101202Z",
+      "p5b-2026-11-05T101442Z",
+      "p5c-2026-11-05T101514Z",
+      "p5d-2026-11-05T101552Z",
+      "p5diag-2026-11-05T101107Z",
+      "p5e-2026-11-05T101610:16:36Z",
+      "p5f-2026-11-05T101810:18:15Z",
+      "p5g-2026-11-05T101810:18:45Z",
+      "p5h-2026-11-05T101910:19:05Z",
+      "rtfocused-2026-11-05T095954Z",
+      "six-2026-11-05T091939Z",
+      "six10-2026-11-05T094202Z",
+      "six11-2026-11-05T095721Z",
+      "six2-2026-11-05T092009Z",
+      "six3-2026-11-05T092043Z",
+      "six4-2026-11-05T092107Z",
+      "six5-2026-11-05T092519Z",
+      "six6-2026-11-05T092810Z",
+      "six7-2026-11-05T093249Z",
+      "six8-2026-11-05T093742Z",
+      "six9-2026-11-05T094011Z",
+      "slice2-2026-11-05T091647Z",
+      "transport2-2026-11-05T101710:17:07Z",
+      "transport3-2026-11-05T101710:17:40Z",
+      "v1-2026-11-05T094720Z"
+    ],
+    "handling": "the bytes are retained in the private root; they are the earlier attempts of this batch and they are NOT deleted to manufacture a green result"
+  }
+}

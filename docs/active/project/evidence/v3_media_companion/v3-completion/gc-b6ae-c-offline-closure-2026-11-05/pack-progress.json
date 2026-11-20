@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "navia-gc-b6ae-c-pack-progress/v1",
+  "batchId": "GC-B6AE-C",
+  "owner": "ClaudeCode",
+  "updatedAt": "2026-11-05",
+  "authority": {
+    "packet": "docs/active/project/design/gc-b6ae-i1-closure/00-packet.md",
+    "manifest": "docs/active/project/design/gc-b6ae-i1-closure/PAYLOAD_MANIFEST.sha256",
+    "manifestSha256": "763e4a0f89e907fcef3a8cbe4916aab00691faabe7d3eb3dfe720df3d9845f24",
+    "contractManifestSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc"
+  },
+  "currentPack": "F4",
+  "packs": [
+    {
+      "pack": "F1",
+      "title": "durable lifetime",
+      "state": "implementation_done_tests_green",
+      "findings": [
+        "I1-R03",
+        "I1-R04",
+        "I1-R05",
+        "I1-R06"
+      ],
+      "productionOwners": [
+        "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/isolation.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+        "services/local-runtime/navia_runtime/app.py"
+      ],
+      "changes": [
+        "task store: durable fence facts on the operation slot (cache generation, source expiry, consent revision, dependency generation, source media digest, authority epoch, source binding id, storage reservation, staging path, cancel request)",
+        "task store: commit re-verifies the whole fence inside the commit transaction and refuses a commit whose cleanup is not verified",
+        "task store: reader leases are bound to the published generation and the epoch, are revoked as a generation, and keep a closed marker so a deletion waits for the real release",
+        "task store: additive schema version 4 and a refusal to write through a newer store format",
+        "task store: cancel latches a request durably and only becomes terminal after the worker is really gone",
+        "task store: startup recovery is cleanup only and never restores a consumed slot",
+        "storage accountant: the reservation and the admission are one atomic step, the settle charges the physical size, an over-settlement is charged in full, and a release needs a verified deletion",
+        "media cache: the revocation of a cache entry generation is durable and a replaced entry with the same content is a different generation",
+        "display service: the decode reads the verified lease descriptor instead of re-opening the source by path",
+        "display service: one monotonic operation deadline with the reserved cleanup window, a verified cleanup before the publication, and a latched cleanup failure",
+        "display service: the source fence is observed again immediately before the commit",
+        "display service: the generation is deleted only behind the reader barrier",
+        "comprehension service: the published semantic bytes are charged against the same persistent quota",
+        "app: the display operations are recovered on startup",
+        "the two OLD Node entrypoints that spawn the real Runtime (integration_runtime_api.node-test.mjs and b6_thumbnail_seek.node-test.mjs) and the visible canary now bind the FIVE owned roots (database, media task, ASR task, download cache and an EMPTY Provider database) inside their own temporary root: the ambient environment of the machine can no longer decide where they write"
+      ],
+      "commands": [
+        {
+          "id": "runtime-capability",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_p1_capability.py tests/test_v3_b6ae_p1_isolation.py -q",
+          "exit": 0,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "note": "the real local decoder and isolation capability gate, measured"
+        },
+        {
+          "id": "f1-focused",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_c_lifecycle.py -q",
+          "exit": 0,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0,
+          "note": "twenty one in process cases plus three INDEPENDENT PROCESS cases with a deterministic barrier"
+        },
+        {
+          "id": "f1-isolation",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_c_test_isolation.py -q",
+          "exit": 0,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f1-regression",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_p1_capability.py tests/test_v3_b6ae_p1_decoder.py tests/test_v3_b6ae_p1_decoder_edges.py tests/test_v3_b6ae_p1_isolation.py tests/test_v3_b6ae_p2_display_operation.py tests/test_v3_b6ae_p2_contracts.py tests/test_v3_b6ae_p4_display_api.py tests/test_v3_b6ae_p4_seek_target.py tests/test_v3_b6ae_c_lifecycle.py -q",
+          "exit": 0,
+          "passed": 91,
+          "failed": 0,
+          "skipped": 0,
+          "note": "the earlier count, before the three cross process cases were added"
+        },
+        {
+          "id": "old-node-isolation",
+          "relativeCommand": "node --test test/integration_runtime_api.node-test.mjs test/b6_thumbnail_seek.node-test.mjs",
+          "exit": 0,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0,
+          "note": "six and eleven cases; the ambient roots are overridden and the default trees are untouched"
+        }
+      ],
+      "crossProcessProof": [
+        "two INDEPENDENT processes race for the last capacity with a multiprocessing barrier: exactly one is admitted, the other is refused with DISPLAY_STORAGE_QUOTA_EXCEEDED and 507 and consumes NO operation slot",
+        "a cache revocation performed in ANOTHER process is observed through the durable revocation record",
+        "a reader lease held in ONE process blocks the deletion performed in ANOTHER process; the deletion is acknowledged only after the reader really closed"
+      ],
+      "openObligations": [],
+      "knownLimits": [
+        "the cross process cases use a fork start method on the local host; they prove the shared durable facts and the advisory locks, not a Windows host",
+        "the focused suites are the implementer's own evidence; the independent I1 verdict is still required"
+      ],
+      "testRootIsolation": {
+        "owner": "services/local-runtime/tests/conftest.py",
+        "boundVariables": [
+          "NAVIA_DB_PATH",
+          "NAVIA_MEDIA_TASK_ROOT",
+          "NAVIA_MEDIA_ASR_TASK_ROOT",
+          "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT",
+          "NAVIA_VISION_PROVIDER_DB_PATH"
+        ],
+        "binding": "unconditional, inside one owned pytest root",
+        "regression": "tests/test_v3_b6ae_c_test_isolation.py proves that an isolated pytest run with decoy ambient roots still uses the owned roots, and that the decoys stay empty"
+      }
+    },
+    {
+      "pack": "F2",
+      "title": "provenance, time, budget and the actual pixel transform",
+      "state": "implementation_done_tests_green",
+      "findings": [
+        "I1-R01",
+        "I1-R02",
+        "I1-R07",
+        "I1-R08"
+      ],
+      "productionOwners": [
+        "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/pixels.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/capability.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/isolation.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py"
+      ],
+      "changes": [
+        "the mapping digests use the frozen domain, the exact labels and one NUL byte",
+        "the container duration is converted from the FFmpeg microsecond base and the stream origin from the stream ticks",
+        "the affine remux proof compares the canonical MOVIE times, the durations and the movie duration, not only the raw timestamps",
+        "the audio origin is observed in the same demux pass as the video",
+        "the acquisition observations are REQUIRED: a missing observation writes no receipt and never a placeholder identity",
+        "the acquisition record id is minted once by the acquisition owner and bound to the consumption receipt and the ASR reference",
+        "the transcript local seconds are translated with the PROVED audio to movie offset before the catalog is published",
+        "the worker applies the sealed pixel transform: rotation, display aspect ratio, the 1280 bound and the never upscale rule",
+        "the worker refuses a stream whose colour facts are missing, contradictory or HDR",
+        "the library identity covers the imaging and the numeric library CONTENT",
+        "the per chapter frame budget counts the preroll and the discarded frames and the chapter deadline is checked on every frame",
+        "the operation deadline is a real failure and the measured counters of a failed attempt are durable",
+        "the source size limit and the read budget are two independent limits and the tool root has one decoder slot"
+      ],
+      "commands": [
+        {
+          "id": "f2-provenance",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_c_provenance.py -q",
+          "exit": 0,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f2-budgets",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_c_budgets.py -q",
+          "exit": 0,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f1-f2-regression",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_p1_capability.py tests/test_v3_b6ae_p1_decoder.py tests/test_v3_b6ae_p1_decoder_edges.py tests/test_v3_b6ae_p1_isolation.py tests/test_v3_b6ae_p2_display_operation.py tests/test_v3_b6ae_p2_contracts.py tests/test_v3_b6ae_p4_display_api.py tests/test_v3_b6ae_p4_seek_target.py tests/test_v3_b6ae_c_lifecycle.py tests/test_v3_b6ae_c_provenance.py tests/test_v3_b6ae_c_budgets.py tests/test_v3_b6ae_c_test_isolation.py -q",
+          "exit": 1,
+          "passed": 138,
+          "failed": 1,
+          "skipped": 0,
+          "note": "run BEFORE the load_source_consumption fix: the receipt reader also matched the mapping receipt file, so one acquisition receipt case failed",
+          "supersededBy": "f1-f2-targeted-after-fix"
+        },
+        {
+          "id": "f1-f2-targeted-after-fix",
+          "relativeCommand": "cd services/local-runtime && .venv/bin/python -m pytest tests/test_v3_b6ae_p2_display_operation.py tests/test_v3_b6ae_c_provenance.py -q",
+          "exit": 0,
+          "passed": 44,
+          "failed": 0,
+          "skipped": 0,
+          "note": "the TARGETED re-run after the fix; the twelve file merged regression has NOT been re-run after the fix and is owed at the batch end"
+        }
+      ],
+      "openObligations": [
+        "the twelve file merged regression is owed once after the receipt reader fix; it is NOT re-run yet"
+      ],
+      "knownLimits": [
+        "the yt-dlp representation capture and the downloader observations are implemented but only exercisable with a live authorized download; the offline proof uses the authored observations",
+        "the frozen contract refuses a stream without verified colour metadata; the six source portal streams still need that fact verified at candidate time"
+      ]
+    },
+    {
+      "pack": "F3",
+      "title": "the normal product path and the real local player",
+      "state": "implementation_done_tests_green",
+      "findings": [
+        "I1-H06",
+        "I1-H07"
+      ],
+      "commands": [
+        {
+          "id": "f3-extension-focused",
+          "relativeCommand": "cd apps/chrome-extension && npx vitest run src/modules/media_companion/product/MediaDisplayGeneration.test.tsx src/modules/media_companion/product/mediaDisplayTarget.test.ts src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+          "exit": 0,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "note": "five display generation cases, six exact seek cases and the target owner cases"
+        },
+        {
+          "id": "f3-local-player",
+          "relativeCommand": "cd apps/chrome-extension && node e2e/v3-b6ae-local-player.mjs",
+          "exit": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "note": "the real local player presented the target frame and its authored pixels; the owned root was removed"
+        }
+      ],
+      "openObligations": [],
+      "nextStep": "implement the operation poll, the task fence and the display seek action",
+      "productionOwners": [
+        "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+        "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts",
+        "apps/chrome-extension/src/modules/media_companion/product/mediaDisplayTarget.ts",
+        "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+        "apps/chrome-extension/e2e/v3-b6ae-local-player.mjs"
+      ],
+      "changes": [
+        "the normal UI polls the display operation and refreshes the committed generation",
+        "a task change cancels the OWNED uncommitted display operation and fences the late responses",
+        "the display frame carries the exact seek action of its chapter",
+        "the sent DOUBLE decides the window: a rational that rounds out of its chapter is refused",
+        "a refused command is never reported as accepted and a missing observation keeps the three facts apart",
+        "the target digest is computed by the production owner from the real identity",
+        "a local synthetic video is served over loopback, played by an OWNED muted headless browser and its PRESENTED frame is read back with requestVideoFrameCallback and a canvas readback"
+      ],
+      "knownLimits": [
+        "the local player proves the PRESENTED frame of a local synthetic clip; it is not a portal acceptance and it carries no Provider or user browser action",
+        "the MediaJumpbackController.test.ts path was edited before the execution-control scope addendum named it; the addendum cbfdcd1e40f0a262204cd92ab02eb5f0a3d871cfef0313d0a6454426f71fa059 names it explicitly and it was NOT rolled back"
+      ]
+    },
+    {
+      "pack": "F4",
+      "title": "the complete v2 acceptance family",
+      "state": "implementation_done_focused_tests_green_pending_final_gates",
+      "findings": [
+        "I1-H01",
+        "I1-H02",
+        "I1-H03",
+        "I1-H04",
+        "I1-H05"
+      ],
+      "commands": [
+        {
+          "id": "f4-versions",
+          "relativeCommand": "cd scripts/stage_b_b5_3 && node --test test/b6ae_c_versions.node-test.mjs",
+          "exit": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f4-transport",
+          "relativeCommand": "cd scripts/stage_b_b5_3 && node --test test/b6ae_c_transport.node-test.mjs",
+          "exit": 0,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f4-closure",
+          "relativeCommand": "cd scripts/stage_b_b5_3 && node --test test/b6ae_c_closure.node-test.mjs",
+          "exit": 0,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "id": "f4-display-family",
+          "relativeCommand": "cd scripts/stage_b_b5_3 && node --test test/b6ae_display_v2.node-test.mjs test/b6ae_display_capture.node-test.mjs",
+          "exit": 0,
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0,
+          "note": "the two EXISTING display suites were adapted to the complete v2 bundle and to the frozen public projection"
+        },
+        {
+          "id": "f4-focused-all",
+          "relativeCommand": "cd scripts/stage_b_b5_3 && node --test test/b6ae_c_versions.node-test.mjs test/b6ae_c_transport.node-test.mjs test/b6ae_c_closure.node-test.mjs test/b6ae_display_v2.node-test.mjs test/b6ae_display_capture.node-test.mjs",
+          "exit": 0,
+          "passed": 55,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "openObligations": [
+        "the ELEVEN PARTIAL duties of the 75 duty map are open: the map names the exact missing negative case or the exact missing scope of each one",
+        "the complete six source positive proof uses the SYNTHETIC Provider double of the harness: the machine rows and the ledger carry the LOCKED Provider selection that the frozen aggregate requires, no Provider was called and no network was touched",
+        "the real runner path AFTER a Provider synthesis is not runnable in this batch: no Provider, no Cookie and no authorization are permitted",
+        "the local import of an original video is not implemented: the frozen first edition decision rejects the local imports and the admission of a local source is unavailable"
+      ],
+      "nextStep": "wire the v2 family into the official preparation, sequencer and runner",
+      "productionOwners": [
+        "scripts/stage_b_b5_3/lib/action_ledger.mjs",
+        "scripts/stage_b_b5_3/lib/b6_aggregate_v2.mjs",
+        "scripts/stage_b_b5_3/lib/b6_authority_v2.mjs",
+        "scripts/stage_b_b5_3/lib/blind_projection_v2.mjs",
+        "scripts/stage_b_b5_3/lib/candidate_prepare.mjs",
+        "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "scripts/stage_b_b5_3/lib/display_v2.mjs",
+        "scripts/stage_b_b5_3/lib/http_client.mjs",
+        "scripts/stage_b_b5_3/lib/png_reader.mjs",
+        "scripts/stage_b_b5_3/lib/public_evidence.mjs",
+        "scripts/stage_b_b5_3/lib/python/schema_validate.py",
+        "scripts/stage_b_b5_3/lib/review_capture.mjs",
+        "scripts/stage_b_b5_3/lib/review_protocol_v2.mjs",
+        "scripts/stage_b_b5_3/lib/schema_validator.mjs",
+        "scripts/stage_b_b5_3/lib/strict_json.mjs",
+        "scripts/stage_b_b5_3/prepare_candidate.mjs",
+        "scripts/stage_b_b5_3/publish_public_evidence.mjs",
+        "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "scripts/stage_b_b5_3/sequencer.mjs"
+      ],
+      "changes": [
+        "a failed display attempt is still accounted: the projection runs after the attempt, not only after a successful capture",
+        "every product request is BOUNDED: it is aborted when its deadline passes and its body is read with a byte cap",
+        "the PNG decoder is bounded and refuses a decompression bomb, a duplicate header and a payload in the end chunk",
+        "the acceptance family is SEALED in the candidate lock and dispatched in the argument vector: an ambient switch can never select it",
+        "the blind projection is produced from the RE-READ bundle by the production owner and is validated for the Provider identity, a secret and an absolute path before it is written outside the bundle",
+        "the blind projection of the v2 family carries the content and the images and never the Provider identity",
+        "the bounded transport asks for a closed connection on EVERY request: the idle pooled socket of the server can no longer carry a request after a long operation, and no request is ever replayed",
+        "the bounded transport cleans its deadline timer and its body in ONE finally that covers every branch, so a failed request leaves no live handle and the child process exits on its own",
+        "the bounded transport measures the EXACT canonical envelope it writes; the old fixed overhead was an estimate and not a measurement",
+        "the capture returns the COMPLETE bundle document and its exact canonical bytes, so the P5 resource proof measures the bytes that were really written",
+        "the capture writes the COMPLETE v2 bundle: the seven fixed payloads, the display images, the capture manifest, the review binding, the capture receipt and the outer inventory",
+        "the digests follow the frozen DAG: H(capture-manifest/v2), H(review-binding/v2), H(seek-map/v2) and H(review-bundle/v2)",
+        "the display events come from the DURABLE JOURNAL of the operation: the product appends the accepted slot, the charged attempts and the publication to a private, fsynced, per operation journal with a positive monotonic sequence",
+        "the display ledger events are projected once from the durable facts and the v3 records are exact",
+        "the ledger projection reads that journal and REFUSES a gap: the sequence is never generated by the acceptance side",
+        "the nine closure predicates are RECOMPUTED from the written bytes; none of them is asserted",
+        "the prepared interpreter and the sealed contract root are EXPLICIT: the PATH is never searched, no dependency is installed and no schema is retrieved over the network",
+        "the projection failure code is the product display error or null; the Stage B terminal code never enters the display projection",
+        "the public projection carries the six explicit rows with the NULL and the ZERO kept apart",
+        "the publisher refuses a display bundle that names another identity and refuses a bundle that exists and cannot be re-read; an absent bundle stays the honest fact of a source that produced no capture",
+        "the raw source tokens are refused before the validator can discard the evidence",
+        "the strict source reader and the frozen schema validation are wired into the REAL chain: the capture re-reads its written documents and validates them against the sealed schemas with the prepared Python child, and the publisher validates the public projection the same way",
+        "the transport failure carries a PRIVATE whitelist structural diagnosis (the route class, the method, the source order, the phase, the elapsed and the remaining time, the observed status and bytes and the allowed exception name and cause code); every unknown string is discarded and no message, URL, header, body, path or credential ever enters it",
+        "the transport owns the stdin, bounds the stderr, reaps a killed child and settles once",
+        "the v2 acceptance mode reads the derivative through the AUTHENTICATED generation bytes route instead of scanning a directory for the first file",
+        "the v2 bundle verification reads the DISPLAY bundle of the v2 family and the v1 reader is never called on a v2 document",
+        "the v2 candidate authority and the version specific aggregate adapter exist; the v1 validator is never used on a v2 authority",
+        "the v2 display work is entered ONLY when the sealed candidate lock declares the v2 mode: the v1 candidate keeps its original path, its original package shape and its original run id form, and an unknown or a mixed mode is refused instead of being downgraded to v1",
+        "the v2 machine gate of the public display projection is the RECOMPUTED gate of this run (the machine rows, the durable ledger and the closed display captures); the candidate summary never decides it",
+        "the v2 precommit is its OWN document (the sealed v2 rubric and prompt of the acceptance package); the v1 precommit is never relabelled as a v2 one and the v1 validator is never called on a v2 document"
+      ],
+      "knownLimits": [
+        "the six source proof drives the REAL Runtime, the REAL routes, the REAL capture and the REAL publisher, but its Provider identity is the local deterministic double of the fixture: it proves the ACCEPTANCE wiring and not a Provider quality result",
+        "the stale pooled connection of the very first vertical slice attempt was observed but its cause was NOT proved: the connection management now removes the stale socket, and the note docs/active/project/design/gc-b6ae-c-http-diagnostic-note.md records the open diagnosis",
+        "the focused suites are the implementer's own evidence; the independent I1 verdict is still required"
+      ]
+    }
+  ],
+  "notClaimed": [
+    "no product PASS, no B6 PASS, no Stage B PASS and no independent review are claimed by this file",
+    "the focused suites are the implementer's own evidence; the independent I1 verdict is still required",
+    "no candidate, Cookie, Provider, public network, real BVID or user browser action was performed",
+    "the historical v1 review rows, the v1 bundles and the v1 authority are unchanged; the v2 family is a separate, explicitly dispatched set of producers",
+    "the six source positive proof is a WIRING proof with a synthetic Provider double: it is not a candidate run, not a semantic review and not an acceptance of the batch",
+    "the eleven PARTIAL duties of the 75 duty map are OPEN: they are named one by one in 02-obligation-map.json"
+  ],
+  "isolationNote": {
+    "issue": "one early probe imported the runtime application without binding the owned environment roots",
+    "affectedDefaultRoot": "the repository local runtime database",
+    "observedEffect": "an additive schema migration was applied: the schema version table gained one row and two display tables gained additive columns; no row of any display table was written or deleted",
+    "remediation": "every later probe and every loopback runtime binds owned temporary roots for the database, the media task root, the media asr task root and the download cache root",
+    "noDeletion": "no default root was swept, reverted or deleted"
+  },
+  "falseGreenCorrection": {
+    "observed": "the F4 focused suite of this batch was NOT green before the last corrections: the versions test built its authority without the positive machine gate, the closure test missed the source binding id and used the bare journal rows, and the two OLD publisher tests failed the v2 projection because the v1 candidate was measured against the v2 schema",
+    "correction": "the fixtures were corrected to their real shapes, the v1 and the v2 families were dispatched explicitly and every case was re-run; the corrected suite is green and the earlier failures are retained in the private attempt root",
+    "rule": "a status in this batch is NEVER taken from a test count and never from an earlier summary"
+  }
+}

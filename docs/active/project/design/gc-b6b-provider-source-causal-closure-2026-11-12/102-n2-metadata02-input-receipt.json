@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "navia-n2-qualification-data/v2",
+  "status": "D_A_D_B_fixed_same_pass_before_first_claim",
+  "root": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02",
+  "predecessor": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/100-n2-qualification-data-receipt.json",
+  "predecessorSha256": "32f4e599c2b38c33ae32b02bb5f8c6209db9234e1ff2f2e276b0bc2b29e226f5",
+  "correction": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/101-n2-admission-metadata-correction.md",
+  "correctionSha256": "7517a976977203fa4f92a3021e5527de353740f8611d4d5b6dbbf645f011253a",
+  "conditionalArchitectureAcceptance": "msg_63f0db809352",
+  "testAcceptanceBeforeMetadataOnlyRevision": "msg_cebd3be14e80",
+  "coordinatorCheckedBothExactRemedies": true,
+  "originalInputsPreserved": true,
+  "sourceInventoryBytesUnchanged": true,
+  "sourceEntrySetBytesUnchanged": true,
+  "argvAndEnvironmentsUnchanged": true,
+  "sourceFiles": 23,
+  "governanceFiles": 4,
+  "qualifiedTools": 7,
+  "authorityBeforeBaselinePath": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/authority-before-baseline.json",
+  "authorityBeforeBaselineSha256": "68dcc9973b7d641a92543a131618ebb73e5f3b29355453e392ba5502f7642c05",
+  "inputFiles": [
+    {
+      "attemptId": "n2-qual-focused-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-focused-01.json",
+      "inputManifestSha256": "65fb373bdb7acf290797e4c444d0d828a2012a177e5ecb2cfdf677429ccbe334",
+      "mode": "off",
+      "seconds": 900,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-affected-python-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-affected-python-01.json",
+      "inputManifestSha256": "93c86f9628678b0749dbd0268e8f2a21ea41dcbd1903d5bf690ce4179e050364",
+      "mode": "off",
+      "seconds": 3600,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-affected-node-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-affected-node-01.json",
+      "inputManifestSha256": "a62d7c60201c146b2e4dc533f7b27efb3b80862a60c5e573678567cd0674a20f",
+      "mode": "off",
+      "seconds": 600,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-readiness-node-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-readiness-node-01.json",
+      "inputManifestSha256": "a61aca876805680860445664195bbea94c9e893e0649a926198768471ddee385",
+      "mode": "readiness",
+      "seconds": 1200,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-full-runtime-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-full-runtime-01.json",
+      "inputManifestSha256": "8b468d9e5cce87c044293d4dd1fde354f2516e5cca825bc10e3306b3e27452ec",
+      "mode": "off",
+      "seconds": 7200,
+      "claimsCreated": false
+    },
+    {
+      "attemptId": "n2-qual-whole-stageb-01",
+      "inputManifest": "/home/administrator/navia-private/b6-n2-qualification-20261113T032842Z-metadata02/inputs-n2-qual-whole-stageb-01.json",
+      "inputManifestSha256": "4f630b96027ef6c3cd29cd20a60a10be1826f93cb9bacbc33f6fb5721852634c",
+      "mode": "readiness",
+      "seconds": 7200,
+      "claimsCreated": false
+    }
+  ],
+  "claims": 0,
+  "targetInvocations": 0,
+  "testsActivated": false,
+  "liveActivated": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

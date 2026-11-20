@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "navia-premux-governance-static-return/v1",
+  "status": "static_return_not_qualification",
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "f36f777193e6a830be341cb74ed9d2920b7de5c4c72ba392279d8f1c6921b3c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "3aa616efccad72f11dfda7fbc3f4a1e5bc8a0ec1f58fa4f72c7870bdb3f5d9bc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "d5d38779ccf41f7332ada85e12868968fd5de242998ca5d270315a6283117574"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "1e73478f7d73855fc76f955d227459e4a84792b32f73ebf4dd73bdb7f58df054"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "e50c6cfe81c00f5e00ceddabca299d284d2ba98c8be85cd24faa9e1cccd88f10"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "0abf7eedea5ac4ce2d1c4d31f5b3d7af484abb17071bcbfcdd30684f858a8959"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "27da166ff907d85b1fe5643b63a8aea8fe85540ddea11023b6db05da9815e1cc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "d4dfad332d54127cc874e70b28e79d092d13136221cab234badddb15ae7f3968"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "f9d0920d76071b79f3a7f4533a5b96d06c7898a6ac67040989f092824744da50"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "sha256": "8e0bd11b74a4dd1ac1bbeb98b3b48dd3b726039ce1af0f4daedb05650db87c93"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "a4e381c05a31bb173ff995c9d5d153024bf9e47e277ff4a30c5ac66cecee81bc"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "sha256": "392fa0521389274d008eb7abeb08cb7f5d562f11e1166e5062ce727d8f78f635"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "sha256": "eea284ac4141ee4197c40717499b0fe9dde753d6be141a2d9e0500b6aefa85ea"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "sha256": "4972d788b9e1b881ca65c9c2fdc3535cc24a771b47327d26d76a781a634d3463"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "sha256": "f6a695b33027d89067e1b483c70906457c348a0541cd1f291254962117a19983"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "sha256": "860270cf883c34a6faa68a21cdc4b0fe75778908980cfa2a50a68cdf9b31cf1f"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "sha256": "f66686cf5ba94db811ec0622c10a66affd8bfcc3d93f9de41fbff31ab0d9dc88"
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "sha256": "809071aa331eda6a122a231a2a85f364abe92bae10075edc0007476b84637b12"
+    }
+  ],
+  "governanceDelta": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "beforeSha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6",
+      "sha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "beforeSha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b",
+      "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "1c0b098fdfcd850b2942f969742a375e0977b607d2e1a0268e5b21d3f7a74908",
+      "sha256": "f66686cf5ba94db811ec0622c10a66affd8bfcc3d93f9de41fbff31ab0d9dc88"
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "664dd5cc15c1fb0b60aaa3bc72bd75f310659d34addb7e00ae24f140b4749967",
+      "sha256": "809071aa331eda6a122a231a2a85f364abe92bae10075edc0007476b84637b12"
+    }
+  ],
+  "selectedPaths": 2140,
+  "selectedDelta": [
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/freeze.json",
+      "beforeSha256": "7d250f0b129ec787a4750a361a3d2d06188476ba897562f82e190238bf964635",
+      "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/independent-review.json",
+      "beforeSha256": "b8166384adacec52757340aef4ecd5ca0a730c8215358dd1f9fe44e155451bfb",
+      "sha256": "9dc954350938d7f82e495d26e17eb491dbb805ced485a08155e8f0952e3f084a"
+    }
+  ],
+  "selectedCoverageClarification": "Actual typed2140 contains D1 freeze/review but not four separately pinned governance sources or manifest; selected delta is2, source21 pins independently cover all4 governance changes. Initial expected7 assertion failed before any record or review dispatch; membership reconciled, not external drift.",
+  "productScopeUnchanged": 9,
+  "privateHelpersUnchanged": true,
+  "newDataFiles": 14,
+  "activeD1ManifestSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+  "sourceProofManifestSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+  "continuationRecord": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/premux-reference-continuation/amendment.json",
+  "continuationRecordSha256": "37a27cdffb711c65a256fe9216718e1fc5288439b56b79b44724223bf05af95b",
+  "reviewStatus": "proposed_not_independent",
+  "authoritySlotPromoted": false,
+  "testsExecuted": false,
+  "productImplementationActivated": false,
+  "live": false
+}

@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import stat
 from pathlib import Path
 
 import pytest
@@ -178,6 +179,62 @@ def test_every_corruption_class_fails_closed(tmp_path: Path, kind: str) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _assert_no_unpublished_evidence(private_root: Path) -> None:
+    if not os.path.lexists(private_root):
+        return
+    root_facts = private_root.lstat()
+    assert stat.S_ISDIR(root_facts.st_mode) and root_facts.st_uid == os.getuid()
+    assert stat.S_IMODE(root_facts.st_mode) == 0o700
+    controls = {
+        "display-admission-intents": (stat.S_ISDIR, 0o700),
+        "display-admission-intents/lock": (stat.S_ISREG, 0o600),
+        "semantic-publication.lock": (stat.S_ISREG, 0o600),
+    }
+    for entry in private_root.rglob("*"):
+        name = entry.relative_to(private_root).as_posix()
+        assert name in controls, f"unpublished evidence survived: {name}"
+        expected_type, expected_mode = controls[name]
+        facts = entry.lstat()
+        assert expected_type(facts.st_mode) and facts.st_uid == os.getuid()
+        assert stat.S_IMODE(facts.st_mode) == expected_mode
+        if stat.S_ISREG(facts.st_mode):
+            assert facts.st_size == 0 and facts.st_nlink == 1
+
+
+@pytest.mark.parametrize("mutation", ["none", "unknown", "intent", "nonempty", "symlink", "type", "mode"])
+def test_private_control_allowlist_never_hides_unpublished_payload(tmp_path, mutation):
+    private = tmp_path / "product-evidence"
+    private.mkdir(mode=0o700)
+    _assert_no_unpublished_evidence(private)
+    intents = private / "display-admission-intents"
+    intents.mkdir(mode=0o700)
+    control = private / "semantic-publication.lock"
+    control.write_bytes(b"")
+    control.chmod(0o600)
+    intent_lock = intents / "lock"
+    intent_lock.write_bytes(b"")
+    intent_lock.chmod(0o600)
+    _assert_no_unpublished_evidence(private)
+    if mutation == "none":
+        return
+    if mutation == "unknown":
+        (private / "unpublished.json").write_bytes(b"{}")
+    elif mutation == "intent":
+        (intents / "pending.json").write_bytes(b"{}")
+    elif mutation == "nonempty":
+        control.write_bytes(b"payload")
+    elif mutation == "symlink":
+        control.unlink()
+        control.symlink_to(intent_lock)
+    elif mutation == "type":
+        control.unlink()
+        control.mkdir(mode=0o700)
+    elif mutation == "mode":
+        control.chmod(0o644)
+    with pytest.raises(AssertionError):
+        _assert_no_unpublished_evidence(private)
+
+
 def test_existing_recover_zeroes_all_four_residuals_and_fresh_begin_keeps_one_sink(
     tmp_path: Path,
 ) -> None:
@@ -209,7 +266,16 @@ def test_existing_recover_zeroes_all_four_residuals_and_fresh_begin_keeps_one_si
         staging_root = root / "media-asr-tasks" / harness.TASK_ID
         assert not staging_root.exists(), "ASR staging survived composite cleanup"
         assert not task_root.exists(), "acquisition artifacts survived composite cleanup"
-        assert list((root / "media-tasks" / "product-evidence").rglob("*")) == []
+        # D1 control locks are not media payload and must not be unlinked
+        # while another Runtime could still hold their synchronization inode.
+        _assert_no_unpublished_evidence(root / "media-tasks" / "product-evidence")
+        with sqlite3.connect((root / "navia.sqlite3").as_uri() + "?mode=ro", uri=True) as database:
+            for table in ("media_display_operations", "media_display_objects", "media_semantic_objects"):
+                assert database.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0
+        from navia_runtime.modules.media_companion.display_representation.storage import DisplayStorageAccountant
+        accountant = DisplayStorageAccountant(root / "media-tasks")
+        assert accountant.usage()["toolRootBytes"] == 0
+        assert accountant.task_usage(harness.TASK_ID) == 0
 
         # A repeat recover is idempotent, not a second cleanup owner.
         with restarted.client(token=token) as client:

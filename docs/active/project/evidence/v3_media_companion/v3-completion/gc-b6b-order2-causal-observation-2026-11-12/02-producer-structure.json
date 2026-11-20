@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "navia-media-source-producer-diagnostic/v4",
+  "stages": {
+    "pending_proof": {
+      "outcome": "refused",
+      "refusal": "pending_proof_observation_absent"
+    },
+    "mapping_finalization": {
+      "outcome": "unreached",
+      "refusal": "none"
+    },
+    "callback_dispatch": {
+      "outcome": "refused",
+      "refusal": "callback_no_cache_provenance"
+    },
+    "qualification": {
+      "outcome": "unreached",
+      "refusal": "none"
+    },
+    "write_completion": {
+      "outcome": "unreached",
+      "refusal": "none"
+    }
+  },
+  "observation": {
+    "descriptorState": "ready",
+    "lastObservationPhase": "transport_read",
+    "exceptionFamily": "value",
+    "causeClass": "untagged",
+    "enteredCount": 1,
+    "completedCount": 0
+  },
+  "binding": {
+    "taskIdMatched": true,
+    "sourceIdentityMatched": true,
+    "acquisitionMatched": true
+  }
+}

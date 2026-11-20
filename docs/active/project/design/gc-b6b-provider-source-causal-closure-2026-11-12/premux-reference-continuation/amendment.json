@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "navia-source-proof-reference-continuation/v2",
+  "amendmentId": "gc-b6b-premux-governance-continuation-20261112",
+  "scope": "governance_reference_continuity_only",
+  "sourceProofManifestSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+  "historicalD1ManifestSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+  "currentD1ManifestSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+  "blobs": [
+    {
+      "name": "d1-freeze.before.txt",
+      "sha256": "73110975181a220c140d472672ded282aa641c108d7447016335696e80ac2947"
+    },
+    {
+      "name": "d1-manifest.before.txt",
+      "sha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc"
+    },
+    {
+      "name": "d1-review.before.txt",
+      "sha256": "4e3301eb9c2b20d76a1eba62499632d6f26cd91c21bc4761421a0902601ddd68"
+    },
+    {
+      "name": "execution-checker.before.txt",
+      "sha256": "cd650aec085aa9c31fc16276ce153c4abe3d4bc920e88285d3765444eb3e9319"
+    },
+    {
+      "name": "execution-tests.before.txt",
+      "sha256": "59354f1aa6c640b1e6b9bedeb5a17b39265b2749788044621e995e0da3a600f2"
+    },
+    {
+      "name": "source-proof-checker.before.txt",
+      "sha256": "701684924c3c2d0a5bed31d93b486d2bb974add7328a7626aec76c2e2d97273e"
+    },
+    {
+      "name": "source-proof-tests.before.txt",
+      "sha256": "48143438f16ee5ae931c608ff30b1f086db192200f655a9c0754d6582efe0ecf"
+    }
+  ],
+  "continuations": [
+    {
+      "path": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "beforeSha256": "11a3ddc6e273b493819c750598f43e08c59c988a76ae7021b16b94283891c5bc",
+      "afterSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "path": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "48143438f16ee5ae931c608ff30b1f086db192200f655a9c0754d6582efe0ecf",
+      "afterSha256": "c549e8fc8cfbdd64a7fb436249b3a6c46730dced615fe759b977ed4d3cdd470e"
+    },
+    {
+      "path": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "beforeSha256": "701684924c3c2d0a5bed31d93b486d2bb974add7328a7626aec76c2e2d97273e",
+      "afterSha256": "5fade2e151408d8a9605891c21682b31412aefa78bb8c4c8fd61ef68cb9a8653"
+    }
+  ],
+  "d1AmendmentSha256": "debd54ef62bab3f0398fc6126bd20d9d9fe33e491aa4b47006f424347616b065",
+  "precedingContinuation": {
+    "recordPath": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/source-proof-reference-continuation/amendment.json",
+    "recordSha256": "84c2b248c2fa97c6c08abd6f6d9cf18b193a8086b6494c04d41a61b52deb2c7a",
+    "reviewPath": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/source-proof-reference-continuation/review.json",
+    "reviewSha256": "39e1d881f43c0ad5c68ae187b8128e743756ec97ffc4249d2ff2aedd289e9021"
+  },
+  "precedingD1": {
+    "manifestSha256": "02dde15262fbc74e98516c161b2c34fd79fc5c74b9f68327e60ec8c32c991376",
+    "files": [
+      {
+        "name": "execution-checker.before.txt",
+        "sha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6"
+      },
+      {
+        "name": "execution-tests.before.txt",
+        "sha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b"
+      },
+      {
+        "name": "freeze.before.txt",
+        "sha256": "7d250f0b129ec787a4750a361a3d2d06188476ba897562f82e190238bf964635"
+      },
+      {
+        "name": "manifest.before.txt",
+        "sha256": "02dde15262fbc74e98516c161b2c34fd79fc5c74b9f68327e60ec8c32c991376"
+      },
+      {
+        "name": "review.before.txt",
+        "sha256": "b8166384adacec52757340aef4ecd5ca0a730c8215358dd1f9fe44e155451bfb"
+      }
+    ],
+    "referenceChanges": [
+      {
+        "path": "scripts/test_verify_v3_execution_control.py",
+        "beforeSha256": "ee19a8168a3df68322952193dc59906e863074be042c016b26e2c98372121f7b",
+        "afterSha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+      },
+      {
+        "path": "scripts/verify_v3_execution_control.py",
+        "beforeSha256": "ea10a47f812a9ed7d793db4faa9fdeaa2cdd4b031fb88015c452dff0a8cd1cb6",
+        "afterSha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+      }
+    ]
+  },
+  "implementationScopeSha256": "83669d51f7a07f7bc729999b14373f2f40829a1d37190104e721580e4813170b"
+}

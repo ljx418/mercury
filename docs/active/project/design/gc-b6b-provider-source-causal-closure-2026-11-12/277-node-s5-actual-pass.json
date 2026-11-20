@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "navia-p1-qualified-result/v1",
+  "recordedAtUtc": "2026-11-15T08:04:09.639Z",
+  "attemptId": "t107-v6-readiness-01",
+  "sourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/261-child-status-corrected-held.json",
+  "sourceSnapshotSha256": "e2ba2f3c33c6c205aa6ce80e5cdbbe0718cf36c2970f0565af2f377a8f3e4756",
+  "independentAcceptance": false,
+  "mainActualVerification": true,
+  "result": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 433226.770896,
+    "originalExitCode": 0,
+    "wrapperExitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "completeAffectedNodeFile": true,
+    "actualS5Cases": 3,
+    "s5Names": [
+      "S5: the real readiness composition runs through the EXPLICIT pinned carrier",
+      "S5: the CONTROLLED STOP closes the SAME task, event and owners",
+      "S5: the early child exit settles the birth waiter without a stop request"
+    ]
+  },
+  "evidence": {
+    "root": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z",
+    "logSha256": "b5175b1180b78a904c1d17fe16a11410cf4a028c237143500b68e604d7149e65",
+    "exitSha256": "96b9189a554b208dd1a56126abd91d75f22ff8e4bf5e9568ceb04d0e5d3b9c30",
+    "cleanupSha256": "4cc984f104539baa70475b879413606a4e0e0375ee71347304772e70dc085412",
+    "custodySha256": "c7b78dd57c5ab4345034be7fa08a4b4a0bb824af318bc62435364cc1ebbe6600",
+    "claimSha256": "f6f9c0532146e06ea674ff38d7884c99a00ce95f9af589040e124f01c985a4dd"
+  },
+  "custody": {
+    "schemaVersion": "navia-causal-witness-cleanup/v1",
+    "atUtc": "2026-11-15T08:02:41.953Z",
+    "attemptId": "t107-v6-readiness-01",
+    "entries": 53,
+    "regularFiles": 16,
+    "symlinks": 0,
+    "fifoNodes": 0,
+    "fifoStreamsCaptured": false,
+    "rawFilesUnchanged": 16,
+    "groupsClosed": 8,
+    "originalPidsAbsent": true,
+    "originalOwnedAbsent": true,
+    "sourceFilesStable": 26,
+    "selectedPathsStable": 2141,
+    "sourceEntrySetStable": 2291,
+    "qualifiedToolsStable": 7,
+    "pytestModulePinsStable": 2,
+    "executablePinsStable": 2,
+    "actualOriginalExit": 0,
+    "actualWrapperExit": 0,
+    "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "wrapperRawDefaultDeadlineUtc": "2026-11-22T07:54:00.714Z",
+    "deletionReceiptRequired": true,
+    "candidateReuse": false,
+    "archiveRoot": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z/t107-v6-readiness-01-archive",
+    "custodySha256": "c7b78dd57c5ab4345034be7fa08a4b4a0bb824af318bc62435364cc1ebbe6600",
+    "scope": "Exact EIGHT owned groups/raw16/this attempt owned root only, not all host or historical mirrors"
+  },
+  "readiness": {
+    "before": {
+      "browser": {
+        "bytes": 276917464,
+        "executable": true,
+        "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f"
+      },
+      "browserLaunched": false,
+      "catalogSha256": "732eda1d65e41231588f631ebdab780e17247beabe6346029628866dac59c306",
+      "inferencePerformed": false,
+      "members": [
+        {
+          "name": "llama-funasr-sensevoice",
+          "owned": {
+            "bytes": 2442392,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+          },
+          "source": {
+            "bytes": 2442392,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+          }
+        },
+        {
+          "name": "sensevoice-small-q8.gguf",
+          "owned": {
+            "bytes": 254208320,
+            "executable": false,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+          },
+          "source": {
+            "bytes": 254208320,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+          }
+        },
+        {
+          "name": "fsmn-vad.gguf",
+          "owned": {
+            "bytes": 1720512,
+            "executable": false,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+          },
+          "source": {
+            "bytes": 1720512,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+          }
+        }
+      ],
+      "modelId": "funasr-sensevoice-small-q8",
+      "schemaVersion": "private-stageb-assets/v1",
+      "selectionSha256": "5ffd4fabb75b9ad3e5938cb5b56b83b6e2af0d0e8067ff46021a0e85b74de42a"
+    },
+    "identitiesUnchanged": true,
+    "assetRootRemoved": true,
+    "startupProbe": {
+      "noApp": true,
+      "sameDotPythonPath": true,
+      "actualNamedSpawnOwner": true,
+      "originalProbeExit": 0,
+      "ownerCode": "B6_PREFLIGHT_RUNTIME_EXITED",
+      "credential": {
+        "explicitDoublesPreserved": true,
+        "nativeDelegatesUnentered": true
+      },
+      "listenerRegistration": {
+        "deadChildRefused": true,
+        "invalidIdentityRefusals": 5,
+        "missingMarkerRefused": true,
+        "pendingSocketNotDelegated": true,
+        "sameCapturedIdentityPromoted": true
+      },
+      "roots": {
+        "guardActive": true,
+        "insideOwnedArea": {
+          "HOME": true,
+          "NAVIA_ASR_ROOT": true,
+          "NAVIA_ASR_TASK_ROOT": true,
+          "NAVIA_BUNDLED_ASR_ROOT": true,
+          "NAVIA_DB_PATH": true,
+          "NAVIA_MEDIA_ASR_TASK_ROOT": true,
+          "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT": true,
+          "NAVIA_MEDIA_TASK_ROOT": true,
+          "NAVIA_MEDIA_TOOL_ROOT": true,
+          "NAVIA_VALIDATION_NETWORK_ROOT": true,
+          "NAVIA_VISION_PROVIDER_DB_PATH": true,
+          "TMPDIR": true,
+          "XDG_CACHE_HOME": true,
+          "XDG_CONFIG_HOME": true,
+          "XDG_DATA_HOME": true
+        }
+      },
+      "socket": {
+        "actualOwnedLoopback": true,
+        "closedListenerRejected": true,
+        "inertAllowedDelegation": true,
+        "inertRefusal": true
+      }
+    },
+    "after": {
+      "browser": {
+        "bytes": 276917464,
+        "executable": true,
+        "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f"
+      },
+      "browserLaunched": false,
+      "catalogSha256": "732eda1d65e41231588f631ebdab780e17247beabe6346029628866dac59c306",
+      "inferencePerformed": false,
+      "members": [
+        {
+          "name": "llama-funasr-sensevoice",
+          "owned": {
+            "bytes": 2442392,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+          },
+          "source": {
+            "bytes": 2442392,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+          }
+        },
+        {
+          "name": "sensevoice-small-q8.gguf",
+          "owned": {
+            "bytes": 254208320,
+            "executable": false,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+          },
+          "source": {
+            "bytes": 254208320,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+          }
+        },
+        {
+          "name": "fsmn-vad.gguf",
+          "owned": {
+            "bytes": 1720512,
+            "executable": false,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+          },
+          "source": {
+            "bytes": 1720512,
+            "executable": true,
+            "linkCount": 1,
+            "regular": true,
+            "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+          }
+        }
+      ],
+      "modelId": "funasr-sensevoice-small-q8",
+      "schemaVersion": "private-stageb-assets/v1",
+      "selectionSha256": "5ffd4fabb75b9ad3e5938cb5b56b83b6e2af0d0e8067ff46021a0e85b74de42a"
+    }
+  },
+  "disclosures": [
+    "274 incorrectly specified Runtime raw8;276 explicitly corrects to actual16 raw and8groups before custody; all16 preserved",
+    "Interim six-preparation/raw14 progress incomplete; final seventh preparation is after-assets identity verification",
+    "Historical203 extracted execution and post-done memory writes /208 direct rewrite remain NONCOMPLIANT; not fresh test inputs",
+    "23 named tmp residues stat-observed present; exact ownership not verified; another18 names unknown; no cleanup claimed",
+    "Historical dispatch203 bounded transcript retrieval failed session_not_reported; no alternative session/credential route tried",
+    "Old Runtime negative cause remains UNKNOWN"
+  ],
+  "productAcceptance": false,
+  "b6Pass": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "next": "Concentrated noncontributor architecture/test I1 actual-delta and evidence review"
+}

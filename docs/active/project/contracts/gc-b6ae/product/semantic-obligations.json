@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "navia-gc-b6ae-product-semantic-obligations/v1",
+  "status": "normative_only_under_approved_package_freeze",
+  "adjudication": "../ADJUDICATION.md",
+  "authoringAuthority": {
+    "implementationAllowed": false,
+    "freezeClaim": false,
+    "scope": "Product contract authoring only; main session owns adjudication and shared validator; acceptance subtree has another owner."
+  },
+  "schemaValidationScope": "Draft 2020-12 validates parsed instance shape, lexical domains, expressible constants/ranges and state/null combinations only. A valid:true fixture is not a product-valid receipt, cryptographic proof, PNG, permission, publication or B6 pass.",
+  "canonicalization": {
+    "newObjects": "UTF-8 Python json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False). New numeric fields are safe integers; rational components are canonical decimal strings. Reject duplicate JSON keys and non-finite numbers before schema validation.",
+    "originalDerivative": "Hash the exact published V2.1 bytes, never a reserialization. Keep the frozen schema and quality/Provider semantic validators unchanged; quality ratios in the original derivative remain numbers, not integer coercions.",
+    "catalog": "Preserve the current comprehension/service.py canonical_hash of the ordered list of exact evidenceId/contentSha256/timestampStartMs/timestampEndMs projections, sorted by timestampStartMs,timestampEndMs,evidenceId. Do not replace it with a hash of the display manifest or the richer workspace catalog.",
+    "providerReceipt": "Canonical hash of the complete unchanged derivative receipt object, including optional provider metadata when present. Main session proposes approving this rule; independent review and formal freeze are still pending.",
+    "manifest": "Hash canonical manifest bytes. generationId is not in the manifest. Hash PNG bytes separately from normalized RGB24 pixel bytes.",
+    "request": "Hash the canonical complete request body with only idempotencyKey removed.",
+    "seekTarget": "TargetSha256 preimage proposed for approval: UTF-8 'navia-display-seek-target/v1\\n' followed by canonical bytes of exactly {binding,displayGenerationId,manifestSha256,chapterId,frameId,seekTarget}. Exclude observed time and booleans. Acceptance targetChecks project chapterId/frameId/targetSha256/targetBound/commandAccepted/observedTimeAvailable/observedTime from this product receipt; generation/manifest/target and binding resolve from the enclosing exact authorities. Pending acceptance-author coordination and independent review."
+  },
+  "existingAuthority": [
+    {
+      "path": "docs/active/project/contracts/v3_media_grounded_comprehension_v2_1.schema.json",
+      "sha256": "33b363eef77ee859ceef684eb9404051a5491887a25da85923cca369f4ec8135",
+      "use": "V21-prefixed helpers directly reference the unchanged original V2.1 schema. Original TaskId, EvidenceId, ChapterId, SourceIdentity, chapter.order and content/quality domains retain the original authority rather than copied subsets."
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_workspace_comprehension_v1.schema.json",
+      "sha256": "7e7b91ece12c854f26408747f63f38c166073e96b351c175e860fbc7187af117",
+      "use": "Historical acceptance schema stays unchanged; not incorrectly reused as current API projection."
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_outline_taskstore_v2.schema.json",
+      "sha256": "e328e12e3cd1e70a0241cd40ebd5c98e934ab3f8a443c876a5906681c4532b4e",
+      "use": "Existing evidence record fields and relativeArtifactRef grammar."
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_acquisition_contracts.schema.json",
+      "sha256": "7657d9a2b6b5b02b2b794b27252583413e02c7949380481c40df48caa392516e",
+      "use": "Existing mar_ acquisition record identity and positive consent revision."
+    },
+    {
+      "path": "docs/active/project/contracts/v3_media_dependency_status_v1.schema.json",
+      "sha256": "8bfba9f89f5973c103fc508a16aed9fcef92386c60b949d4e91463b6bcb4d57f",
+      "use": "Existing depgen_ plus 64 lowercase hex generation, not UUID or integer."
+    }
+  ],
+  "sourceInspection": [
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py:get/_synthesized_chapters/_timeline/_mindmap",
+    "apps/chrome-extension/src/runtimeClient.ts:MediaComprehensionProjection/MediaComprehensionChapter/MediaComprehensionEvidence",
+    "services/local-runtime/navia_runtime/modules/media_companion/dependencies/contracts.py:compute_generation/is_valid_generation",
+    "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py:SOURCE_IDENTITY_RE/utc_now/cache metadata",
+    "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter.ts:adapterId"
+  ],
+  "obligations": [
+    {
+      "id": "JSON-01",
+      "owner": "API/parser",
+      "rule": "Reject duplicate keys, NaN/Infinity and noncanonical transport encodings before parsing discards evidence. JSON Schema alone cannot detect duplicate raw object keys. Use a local registry; never resolve schema IDs over the network."
+    },
+    {
+      "id": "RATIONAL-01",
+      "owner": "rational owner",
+      "rule": "Require gcd(abs(numerator),denominator)=1. Schema enforces signed canonical spelling, positive denominator, magnitude <=2^128-1 and canonical zero 0/1; exact coprimality requires integer arithmetic. All comparisons/products use Python Fraction or JS BigInt, not float."
+    },
+    {
+      "id": "BINDING-01",
+      "owner": "task store/publication fence",
+      "rule": "Compare every Binding field to the current authoritative task/revision/source consumption/dependency/semantic head/catalog/original derivative/receipt/authority epoch. No truthy or missing-field shortcut. Full source adapter/media/playback-unit/part identity is required; shape-valid substituted IDs remain invalid. Live authority is not proven by schema."
+    },
+    {
+      "id": "SOURCE-01",
+      "owner": "acquisition/input authority/cache lease",
+      "rule": "SourceConsumptionReceipt must come from actual initial raw-input consumption, not API caller assertions or later BVID inference. Match acquisition record, complete source identity, raw SHA/size, cache generation, dependency and consent. Mapping must already have been observed before base publication. No receipt backfill from old tasks."
+    },
+    {
+      "id": "SOURCE-02",
+      "owner": "cache lease",
+      "rule": "Require original createdAtUtc and expiresAtUtc with strict canonical millisecond UTC parsing and valid calendar; created < expires, unexpired at borrowing and publication. Keep original TTL/accessedAt. Validate one same regular fd before/after against digest/size/generation; refuse links/reparse/replaced entries. No raw copies/hardlinks/redownloads. Local imports refuse before source open/decode reservation; old v1 early deletion remains unchanged."
+    },
+    {
+      "id": "MAPPING-01",
+      "owner": "acquisition/timeline_provenance",
+      "rule": "bilibili-full-part-presentation/v1 only supports the verified bilibili complete single-part movie presentation timeline. Reject unknown adapter modes, sections, non-affine edits, sample insertion/removal/reencode/speed changes/discontinuities or missing initial observations. Duration equality alone proves nothing."
+    },
+    {
+      "id": "MAPPING-02",
+      "owner": "acquisition/timeline_provenance",
+      "rule": "Recompute page/selected representation/input track/output raw/sample sequence hashes from bounded original acquisition observations. Prove sample payload/order preservation and the constant affine PTS mapping; require inputPresentationSequenceSha256 == outputPresentationSequenceSha256 over the same canonical movie timeline. Bind receipt streamIndex/outputTimeBase/outputOrigin/movieDuration to timelineMapping and Frame, mappingReceiptSha256 to exact canonical receipt, and outputVideoSha256 to consumed sourceMediaSha256."
+    },
+    {
+      "id": "MAPPING-03",
+      "owner": "product materializer",
+      "rule": "Schema enforces all-null or all-present audio fields. Transcript evidence additionally requires all audio fields and a proved audio-to-movie offset, bound to the actual extracted WAV. Apply the observed transform before catalog publication; never repair timestamps in an existing derivative. Audio absence cannot be inferred solely from null values."
+    },
+    {
+      "id": "TIME-01",
+      "owner": "decoder/planner",
+      "rule": "Require timelineTime = decodedPts*timeBase - origin + sectionOffset; selected stream and timeBase match mapping receipt. requestedTarget=(startMs+endMs)/2000 seconds. sourceDuration must be consistent with the mapping and supported source, without rewriting semantic mediaDurationMs."
+    },
+    {
+      "id": "TIME-02",
+      "owner": "decoder/planner",
+      "rule": "For timelineTime U/V, require startMs*V <= 1000*U < endMs*V, including the final chapter. Require startMs < endMs. Seek target equals selected frame timelineTime exactly, not requested midpoint or rounded milliseconds."
+    },
+    {
+      "id": "TIME-03",
+      "owner": "decoder/planner",
+      "rule": "Scan from the preceding keyframe through window end/stream end within budget; choose nearest real in-window PTS to midpoint, ties earlier PTS. Same PTS/different pixels is ambiguous and fails; same PTS/same pixels chooses minimum ordinal. No missing-PTS/fps inference, invented final-frame duration or partial nearest claim."
+    },
+    {
+      "id": "FRAME-01",
+      "owner": "decoder/PNG writer and independent reader",
+      "rule": "PTS and RGB24 pixels must derive from the same decoded frame object. pixelTransformId is exactly navia-rgb24-fit1280-png-v1, the named policy.json profile specified in design/gc-b6ae-d1-contract-freeze/01-security-and-integration.md section 4: verified 0/90/180/270 rotation, display-aspect-preserving area downscale without upscaling, longest edge <=1280, tightly packed RGB24 rows; verified BT.601/709/2020 SDR matrix/range, missing/conflicting color metadata and HDR rejected. Seal PNG/color/scaler implementation identities. Fully bounded-decode PNG, check structure/CRC/chunks, dimensions, byteLength, pngSha256 and RGB24 pixelSha256. No enhancement, generated image, OCR/VLM or arbitrary codec/network input."
+    },
+    {
+      "id": "MANIFEST-01",
+      "owner": "generation publisher/reader",
+      "rule": "Manifest arrays each have 2..12 entries by schema; semantically both lengths equal actual derivative chapter count. Unique chapterId/order/frameId and bijective chapter-frame references; frames follow chapter order with exactly one distinct frame per chapter, no cross-chapter sharing. Orders are contiguous 0..N-1 and chapterId/order/startMs/endMs/evidenceIds match derivative exactly, including evidence array order. No semantic frame-citation requirement is introduced."
+    },
+    {
+      "id": "MANIFEST-02",
+      "owner": "generation publisher/reader",
+      "rule": "A non-null sourceEvidenceId must resolve to an existing frame in the unchanged catalog with proven same source/time/pixel provenance. Null is valid and display frame IDs never become semantic evidence IDs. Manifest cannot append to or rehash the original catalog."
+    },
+    {
+      "id": "PROJECTION-01",
+      "owner": "comprehension service",
+      "rule": "Projection is V2.1-only and keeps current service sections. task binding agrees with envelope; grounded brief/claims/regions and quality status/failureCodes are unchanged derivative values. Authorization provider/model/outbound SHA are from the unchanged receipt; no new cloud consent is implied. Current requires eligible published complete/limited; rejected and provenance-free products cannot enter current."
+    },
+    {
+      "id": "PROJECTION-02",
+      "owner": "comprehension service",
+      "rule": "Outline summary equals brief.text; chapters preserve derivative IDs/order/title/thesis/window/evidenceIds/relation exactly, keyPoints=[thesis], parent null, depth 1, empty evidenceNote. Representative frame remains the existing semantic citation choice, not a new display frame. Do not transplant freshly generated workspace chapter IDs into the derivative."
+    },
+    {
+      "id": "PROJECTION-03",
+      "owner": "comprehension service",
+      "rule": "Evidence catalog is the exact existing ordered content projection with all task IDs bound; no display rows added. Timeline.chapterIds equals outline chapter IDs in order, all moments/nodes reference existing chapters/evidence and existing canonical projection rules. Exactly one mindmap root, acyclic parent tree and matching depth. Hash outline/timeline/mindmap canonically without their own contentSha256 fields. These cross-object checks are not uniqueItems checks."
+    },
+    {
+      "id": "OPERATION-01",
+      "owner": "task store",
+      "rule": "Enforce UNIQUE(taskId,semanticGenerationId,policyId) and idempotency key/body binding durably; same key/different body conflicts. Failed/cancelled/stale attempts consume the slot permanently. No retry or budget reset on key change/restart; recovery cleans only."
+    },
+    {
+      "id": "OPERATION-02",
+      "owner": "task store/worker cleanup",
+      "rule": "Allowed progression reserved -> decoding -> staged -> cleaning -> committed or aborting -> failed/cancelled/stale. Schema validates snapshots, not transition history. Publish only after real worker/process-group/fd cleanup, fsync/install and a shared revocation/dependency/source/task/consent/head CAS fence. No staged artifact visibility. Cleanup failure remains historical failure even after later cleanup succeeds; never turn it into committed."
+    },
+    {
+      "id": "OPERATION-03",
+      "owner": "workspace adapter",
+      "rule": "Current workspace display state is derived from its exact operation: active -> pending, committed -> committed, cancelled -> cancelled, stale -> unavailable; admission source unavailability can be unavailable with null operationId, accepted source-unavailable may retain operationId. Other accepted failures -> failed. Historical/legacy workspace has no new binding/projection/display refs. GET has no generation side effect."
+    },
+    {
+      "id": "COUNTERS-01",
+      "owner": "durable operation ledger/worker",
+      "rule": "Counters reflect all reserved/charged work, including failed/preroll/discarded frames and hashing reads; no clamping. This candidate counts at most one source borrow and twelve chapter decode attempts, with per-chapter 4096 and total 32768 decoded frames, read cap 8GiB, 12 PNG and 96MiB PNG bytes. Pair counts/byte sums with durable per-chapter ledger and actual staged files. On commit pngCount equals manifest length and pngBytes equals sum(frame.byteLength); sourceBorrowAttempts=1 and decodeAttempts equals chapter count. Schema cannot prove measurement or per-chapter caps."
+    },
+    {
+      "id": "COUNTERS-02",
+      "owner": "watchdog/worker",
+      "rule": "120s total with final 5s cleanup-only, 10s probe, 30s/chapter decode; memory 1GiB, source <=2GiB, input max7680x4320, output max1280 each axis/8MiB each PNG, staging96MiB and metadata16MiB. OS-enforced isolation must fail closed. elapsedMs records honest actual elapsed; schema permits failure cleanup overruns, but committed <=120000. Observer has separate 2GiB input/65536 video samples/4GiB reads/10s/16MiB metadata budget, not a hidden display retry."
+    },
+    {
+      "id": "STORAGE-01",
+      "owner": "storage/task store",
+      "rule": "Durable cross-Runtime quota: tool root1GiB/task256MiB. Count semantic objects, PNG/manifests, staging, orphan and undeleted retired files; semantic reserve16MiB, display reserve112MiB. Retire old heads, authenticated reader lease<=30s, release charge only after verified deletion. 503/507 before acceptance do not spend task slot or queue indefinitely."
+    },
+    {
+      "id": "SEEK-01",
+      "owner": "product seek adapter",
+      "rule": "Bind target hash, source/part/page/task/epoch, display generation/manifest/chapter/frame and exact Rational target before issuing a player command. Convert to double only at final player boundary; reject if rounding exits the chapter. targetBound and commandAccepted are facts, not framePresented. observedTime is optional measured time, never substituted for the target or a claim of matching pixels."
+    },
+    {
+      "id": "SECURITY-01",
+      "owner": "API/visibility/reader lease",
+      "rule": "Reuse session/Origin/current task authorization on every route and read. Private no-store; PNG nosniff, PNG SHA ETag, derivative raw-byte SHA ETag. Public errors enum plus fixed approved copy only. Binding/source raw SHA/receipts are authenticated product or private bundle data, not public acceptance output. Semantic text may contain source content; exact schema is not a secret/path/content privacy scanner."
+    },
+    {
+      "id": "LEGACY-01",
+      "owner": "product/acceptance integration",
+      "rule": "Retain old schema/protocol bytes and explicit version dispatch. Keep seed/VLM/comprehension budgets, eight comprehension request cap, thresholds, chapter denominator2..12, six primary sources, reserve disabled, four axes>=4, critical=0 and order-3 two-session sentinel unchanged. Frozen derivative Receipt.requestCount schema maximum64 is not permission to exceed runtime's frozen cap8. Limited plus successful display remains limited. Machine closure is not semantic relevance or B7 player quality."
+    }
+  ],
+  "schemaValidButSemanticallyInvalidExamples": [
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/rational/v1",
+      "instance": {
+        "numerator": "2",
+        "denominator": "4"
+      },
+      "violates": "RATIONAL-01",
+      "reason": "Canonical decimal spelling is valid but gcd is not 1."
+    },
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/chapter/v1",
+      "mutation": "Set endMs equal to startMs in a valid chapter.",
+      "violates": "TIME-02",
+      "reason": "Cross-field ordering is not expressible with standard numeric keywords."
+    },
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/binding/v1",
+      "mutation": "Replace any identity with a different well-formed identity.",
+      "violates": "BINDING-01",
+      "reason": "Authority equality is external, not a regex property."
+    },
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/manifest/v1",
+      "mutation": "Give two differently shaped frames the same frameId.",
+      "violates": "MANIFEST-01",
+      "reason": "uniqueItems compares whole values, not uniqueness of one property."
+    },
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/manifest/v1",
+      "mutation": "Retain two chapters but provide three individually valid distinct frames.",
+      "violates": "MANIFEST-01",
+      "reason": "Length equality and derivative chapter count are cross-binding checks."
+    },
+    {
+      "schema": "https://navia.local/contracts/gc-b6ae/product/seek-receipt/v1",
+      "mutation": "Change seekTarget to a different positive rational, leaving otherwise well-formed hashes.",
+      "violates": "SEEK-01",
+      "reason": "Schema does not recompute target hash or compare frame timelineTime."
+    }
+  ],
+  "authoringDecisionsResolvedByADJUDICATION": [
+    {
+      "id": "P01",
+      "topic": "Projection version and scope",
+      "proposal": "navia-semantic-projection/v1 is an exact new V2.1-only projection; not silently relabelled existing projection/v2. Current service fields preserved, derivative IDs authoritative, legacy retained via v1.",
+      "gap": "Main proposes approving the existing candidate rule. Independent review and formal D1 approval remain pending; this author does not activate PRD/API contracts."
+    },
+    {
+      "id": "P02",
+      "topic": "Operation and workspace snapshots",
+      "proposal": "Clean cancellation has failureCode null; stale uses STALE_BINDING/SOURCE_DRIFT/REVOKED; any incomplete cleanup is failed/CLEANUP_FAILED, later cleanup may complete but cannot restore success. unavailable may retain an accepted operationId.",
+      "gap": "Main proposes approving these snapshot/error rules. Transition, cleanup and fence behavior still require implementation proof; this author does not declare freeze."
+    },
+    {
+      "id": "P03",
+      "topic": "Opaque identities and counters",
+      "proposal": "New opaque IDs including idempotencyKey/cacheEntryGeneration/generation IDs use canonical lowercase non-nil UUID. pixelTransformId is the named constant navia-rgb24-fit1280-png-v1; policyId is chapter-display-local-v1. Existing mar_/depgen_/media_task_/chapter_/mev_/mtr_ stay unchanged. Decode attempts mean chapter attempts; PNG counters mean all staging, not only publication; elapsedMs is actual.",
+      "gap": "Main proposes approving these counter units. Cache generation authority and durable reservation/measurement remain implementation obligations, not schema proof."
+    },
+    {
+      "id": "P04",
+      "topic": "Mapping policy and digest preimages",
+      "proposal": "Receipt fields and bounds follow 01-contracts, with canonical provider receipt hash and domain-separated seek target hash proposed above. remuxIdentitySha256 is always present, including identity transform as tool-closure identity.",
+      "gap": "Main proposes approving whole-object provider receipt canonical hashing and the seek target domain/preimage above. Acquisition page/representation/track/presentation/sample-payload digest preimages remain to be specified by the main session. Acceptance coordination and independent review remain pending; do not invent or freeze missing encoders."
+    },
+    {
+      "id": "P05",
+      "topic": "Pixel transform and decoder profile",
+      "proposal": "pixelTransformId is the exact named profile navia-rgb24-fit1280-png-v1, matching policy.json and main security document section 4; no arbitrary or UUID-selected transform.",
+      "gap": "Main has authored the pixel policy. Its implementation identities and actual pixel/color/rotation/aspect behavior require P1 proof; the author does not claim independent approval or a freeze."
+    },
+    {
+      "id": "P06",
+      "topic": "Resources, retention and implementation permission",
+      "proposal": "Design budgets and no new raw retention/cloud actions retained; hard-counter ceilings plus honest elapsed reporting. Semantic text/catalog arrays retain existing content domains, with 16MiB serialization budget checked outside schema.",
+      "gap": "Main has authored policy, resource and isolation gates in policy.json and 01-security-and-integration.md. Unknown or unsupported OS enforcement remains a hard P1 blocker; no capability, runtime behavior or implementation permission is claimed by these schemas."
+    },
+    {
+      "id": "P07",
+      "topic": "Acceptance integration",
+      "proposal": "Stable public defs and IDs are available for sibling refs; no acceptance file changed.",
+      "gap": "Acceptance owner/main must agree seek receipt fields/hash preimage, successor protocol/capture binding, and full shared-validator cases before any freeze. This subtree never signs its own approval."
+    }
+  ],
+  "coordination": {
+    "acceptanceAgentId": "01a1a528-c545-7212-951f-31a89b41540f",
+    "requestedChannel": "send_input",
+    "deliveryStatus": "not_sent_tool_unavailable_in_this_session",
+    "message": "Product pixelTransformId is now constant navia-rgb24-fit1280-png-v1 (not UUID); other generation UUIDs unchanged. ProviderReceipt SHA hashes the entire unchanged receipt canonical object. seek target digest uses UTF-8 navia-display-seek-target/v1 followed by LF, then canonical exact {binding,displayGenerationId,manifestSha256,chapterId,frameId,seekTarget}. Acceptance targetChecks are the seven-field projection described in canonicalization.seekTarget. Main proposes approval; independent review/freeze pending. Product now references the original V2.1 schema through the local offline registry, not copied V21 subsets."
+  }
+}

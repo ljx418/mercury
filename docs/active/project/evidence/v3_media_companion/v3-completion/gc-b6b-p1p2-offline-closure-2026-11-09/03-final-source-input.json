@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "navia-p1p2-final-source-input/v1",
+  "supportInputSha256": "8354b7a0413a21ac5365a9497e117ddca742b4db7d6af8817cbab30ebfc20d29",
+  "supportCount": 85,
+  "broaderInputSha256": "ef3737f63db2df5703b4fb61278fee0762e26e7c49d9350343ce6fc17e37794e",
+  "broaderCount": 1986,
+  "sourceCopyMade": false,
+  "supportFiles": {
+    "apps/chrome-extension/entrypoints/background/index.ts": {
+      "sha256": "d38ff21791c1277aecc02b9da9360fc09b9be96f192fac8791b14bc3a88b3491",
+      "bytes": 36291
+    },
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": {
+      "sha256": "68008be760c24774991c69847a683b144bfbf0cd7a454e934eee624550d1c367",
+      "bytes": 169789
+    },
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": {
+      "sha256": "e192ed8d1d55b22cb8298674a38a2c0ddaa361bfab7da3ee8f305868236fb5dd",
+      "bytes": 12613
+    },
+    "apps/chrome-extension/src/modules/media_companion/acquisition/MediaAcquisitionClient.ts": {
+      "sha256": "f51c6a5ef542f4a10a2a37a85c9ab75d1b21a7e232d80dd2c43d79c53ddccfc6",
+      "bytes": 12336
+    },
+    "apps/chrome-extension/src/modules/media_companion/createPortalProcessingOwnerClient.ts": {
+      "sha256": "305704146b70d4368c0c4071db075285f07dce332881f3a5fe2e0e5de64f729c",
+      "bytes": 1647
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/MediaConsentPolicyStore.ts": {
+      "sha256": "28e0c58024ab88ababbde25dce74df4dba11079ed52f395d08147b34a350eb41",
+      "bytes": 4637
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/StageAOrchestrator.ts": {
+      "sha256": "cb28d5398739a7c1b36e4130bb34efc6521a2cfda1982d087d0c1a4a06d15e7d",
+      "bytes": 28219
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/bilibili/bilibiliConsentCopy.ts": {
+      "sha256": "1a661c8c207cff1e1960d329292e8f78c3c223bde29d6bf02b1e64be88ddef5f",
+      "bytes": 1171
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/bilibili/bilibiliCookiePolicy.ts": {
+      "sha256": "284ce225fbaf804391728b54dc677fba5f5fd40fbcb5a1965f63a4ebb6bd8fb8",
+      "bytes": 1590
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/credential/bilibili/BilibiliCredentialEnvelopeBroker.ts": {
+      "sha256": "0269c3e8f980dc5a99b4ec70325a2037dbe1d4050e3f1d95df33147bc98e9435",
+      "bytes": 11855
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/BilibiliCredentialEnvelopeBroker.test.ts": {
+      "sha256": "7066ea68df93de2780a943bfc7f4050aca5c97147f7d3cd0328a6de2bd508fd5",
+      "bytes": 12797
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/PortalCredentialChannelClient.test.ts": {
+      "sha256": "87a795197430a3064d01f0da28973afdaad804a8637cdea62e69effeacb50cbf",
+      "bytes": 2242
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/PortalCredentialMessageRouter.test.ts": {
+      "sha256": "c5d6565b7aa012d010c82bde8d8218d3ddf7a38fc987abc44dc7ae998393828f",
+      "bytes": 6131
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/validateCredentialTransportContracts.test.ts": {
+      "sha256": "96ba9783916ca98cfb36c49f77d1eaba73255dcd299e2db499b116c9dbf83a71",
+      "bytes": 8826
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/BilibiliPortalSessionAdapter.test.ts": {
+      "sha256": "d30cdda25806b13b48aa5fc7354901e2bf3e654ba2bb4f96fbfaf4cf6c3ee269",
+      "bytes": 3958
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/MediaConsentPolicyStore.test.ts": {
+      "sha256": "cc365eb2af950629f7bb41ee90e64fd3c85e37a250ee295ee1981fadff30e096",
+      "bytes": 3630
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/PortalPermissionClient.test.ts": {
+      "sha256": "a4ba83b47094d50152217c8fb411c50c9b0d43af01f4670d0b9bd9d0b9eb8bd7",
+      "bytes": 3375
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/PortalSessionBroker.test.ts": {
+      "sha256": "1e3535a9712a313761a2d961a50828b850f5b3f5c19fc54b2ab57c78dc85b9cf",
+      "bytes": 5459
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/PortalSessionMessageRouter.test.ts": {
+      "sha256": "ea1b758bd3e20b0c590ed76d73edce9e4a64ad83dded9a79d257dd3c895c0bb2",
+      "bytes": 4929
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/PortalSessionRegistry.test.ts": {
+      "sha256": "516c5590e0ed22fdb09c2226ef0b36e24d4f7acbc0684bb27cfdf10ec13eadcf",
+      "bytes": 1573
+    },
+    "apps/chrome-extension/src/modules/media_companion/session/tests/validateMediaSessionContracts.test.ts": {
+      "sha256": "1569d803975a4259e401aac9728d22c840b33c7f616cef47e46614d28574a167",
+      "bytes": 3250
+    },
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaAcquisitionClient.test.ts": {
+      "sha256": "d4d51d7a9a225ad871c3e1aacd7a821f0bc06eb9e39aa4f59df8f0b7fdac5828",
+      "bytes": 7077
+    },
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaCompanionStageAComposition.test.tsx": {
+      "sha256": "479fc61a68f03a3899c14fcada7b96e37716f151c42b9763971182f5f857e739",
+      "bytes": 35567
+    },
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaCredentialLeaseCard.test.tsx": {
+      "sha256": "cd1b66499443b24dac9110bebc833e606776d2278ce59a065ca9ddf551069469",
+      "bytes": 3076
+    },
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerComposition.test.ts": {
+      "sha256": "bb9640cb1c3ac8da5f75672c9291a8d05d2fdb04d67d61584e964147668576c5",
+      "bytes": 14347
+    },
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": {
+      "sha256": "31c85c20f9b3c4a4b47f246e4b48b621adae53e11118e2b7ab0392d35da59fb1",
+      "bytes": 35848
+    },
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": {
+      "sha256": "75fb85e18bd4b6739833e0566e0ad4409d799f5c6a9903ce8154e3f5fe3d356c",
+      "bytes": 51429
+    },
+    "scripts/stage_b_b5_3/test/_fixtures/b6j_dependency_fixture.mjs": {
+      "sha256": "0c6de1113c07f710e92650f783335f574a773d4e7c6844a17091abd80f888127",
+      "bytes": 5585
+    },
+    "scripts/stage_b_b5_3/test/_fixtures/b6lr4_preflight_harness.mjs": {
+      "sha256": "bee220ecbde98475e9a29491fe61f3b0e74153c5133a5e7013ff0b36fd86b6c7",
+      "bytes": 7724
+    },
+    "scripts/stage_b_b5_3/test/_fixtures/operator_python_environment.mjs": {
+      "sha256": "46d05284794ed37098335aaa98c3770a4a6cca5c88408314507e8cc5dbd4bbfc",
+      "bytes": 8253
+    },
+    "scripts/stage_b_b5_3/test/_fixtures/sealed_v2_handoff.mjs": {
+      "sha256": "1e2275d52cde68cc0e0aa8b979934340c18cf08110f08d0b3bff8cf7fa7b5ed3",
+      "bytes": 12430
+    },
+    "scripts/stage_b_b5_3/test/_fixtures/six_source_composition.mjs": {
+      "sha256": "a7dd23b65c9a0297f1cb22ed23535470f9667a2c4b6b81f91e90020d9f73db0a",
+      "bytes": 37852
+    },
+    "scripts/stage_b_b5_3/test/b6_source_proof_policy.node-test.mjs": {
+      "sha256": "1cca9ca0244aa86d4efe9d8a8db9718ca207f6cfe680b30e5fa37e705771bcf2",
+      "bytes": 7846
+    },
+    "scripts/stage_b_b5_3/test/b6_thumbnail_seek.node-test.mjs": {
+      "sha256": "928a24775d639e65faa19a0af32dd227cc195ce368b0c159c6611834d177e560",
+      "bytes": 18117
+    },
+    "scripts/stage_b_b5_3/test/b6ae_c_t01_composition.node-test.mjs": {
+      "sha256": "32ebe6c855fc5e78f5ae32bedfb18d7e5490062136d9c615a01e09c965764b77",
+      "bytes": 17077
+    },
+    "scripts/stage_b_b5_3/test/b6ae_c_t23_runner.node-test.mjs": {
+      "sha256": "f167b78afd2c9cee59b350f72b1c077ba77141d003a12724142a474761fe31ef",
+      "bytes": 20718
+    },
+    "scripts/stage_b_b5_3/test/b6ae_c_vertical_slice.node-test.mjs": {
+      "sha256": "bb2f66505b66a5a7f6f33db498a5c94d2f338d177b9727caff992fa12d511929",
+      "bytes": 47517
+    },
+    "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs": {
+      "sha256": "f5e2766268c08293628b19a123278114fe77937073ba7c4c109fac662dac0b7d",
+      "bytes": 17204
+    },
+    "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs": {
+      "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1",
+      "bytes": 44358
+    },
+    "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs": {
+      "sha256": "d6fc580df8774fbcb210ffce00991d2b821085dd339559cb1723d9cd3c5dfe38",
+      "bytes": 51017
+    },
+    "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs": {
+      "sha256": "f2119088c94ad1da95db65624e048ea6859dd9728613c100e29c4809d64c53f4",
+      "bytes": 15562
+    },
+    "scripts/stage_b_b5_3/test/b6lr7_sealed_preflight_runtime.node-test.mjs": {
+      "sha256": "f301a5e2ac50af94a665c9e2b2deea053a4e6dc057f6ad6bc92c2378cf430ddc",
+      "bytes": 20684
+    },
+    "scripts/stage_b_b5_3/test/b6lr8_runtime_environment.node-test.mjs": {
+      "sha256": "7cf5a4976938bb77f63021bbd4333abdff001d8c511501185eb4faf1b65adb59",
+      "bytes": 18366
+    },
+    "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs": {
+      "sha256": "80271536f61b5b930af2013a135e96b178343f3b9e670d34d2d9dca8d637e894",
+      "bytes": 51161
+    },
+    "scripts/stage_b_b5_3/test/integration_runtime_api.node-test.mjs": {
+      "sha256": "166e797070a7931405421ce875c8e7f888413ee0b2914145aecc28ffff8f7ed4",
+      "bytes": 12135
+    },
+    "scripts/stage_b_b5_3/test/operator_python_environment.node-test.mjs": {
+      "sha256": "7f52d8ed1e8965fb327310e1272594746936c7fcaa9a009d4bfde06ead22efb8",
+      "bytes": 15926
+    },
+    "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs": {
+      "sha256": "190b6cebc17f5507225c479c86b8f967bf9b7578e96d7fb5016da97280fd2426",
+      "bytes": 8770
+    },
+    "services/local-runtime/navia_runtime/app.py": {
+      "sha256": "a934da289258fab084200bb8573d010c8db2f2b7102ef4cf86199b1cc2f4aa32",
+      "bytes": 192834
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/bilibili/acquirer.py": {
+      "sha256": "597ecc2dadc348930f22a5a93a7e2ad9a7366fb17251aaf4750af0eca8f4c4db",
+      "bytes": 10948
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py": {
+      "sha256": "1d241a31dc34cd3d1ce3ec3e925bd3bd5381ef9320f9a789e9807ffd9fb14eb3",
+      "bytes": 56648
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": {
+      "sha256": "ca77b8d0dc54d690277a05ffb5ab39d9c3c83646c5af64a831abd200b45c9df6",
+      "bytes": 78132
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/source_proof.py": {
+      "sha256": "37a3d0c45801d32ada3c074c19acc1b1f9883cf660b7c6e9c2b2d1f439784237",
+      "bytes": 6594
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/transcript_service.py": {
+      "sha256": "9365c40ea8c13e27924621ea076aeac90e13d3b8aea5eb2a1d28e19dcb6179bb",
+      "bytes": 38921
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/bilibili_policy.py": {
+      "sha256": "32185e5ad993b516363a4d5e53c68c91862d3ee36365ca0676c9da9da5a99be5",
+      "bytes": 13442
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/credential_transport.py": {
+      "sha256": "bd8cd3dc3276ff6443dfba918a5ae668e00c0077327813eb6fcfdeaa364547aa",
+      "bytes": 40609
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/portal_settings.py": {
+      "sha256": "d184b0e6bfda11885a95f40828fcfbf5c0bad49ea8fddf627a5176f7a8cad78e",
+      "bytes": 17492
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/processing_handoff.py": {
+      "sha256": "219b240cc239ffcd44be4890ce8d85ebaccd938cbec01e967a6b2b8421e0a6f1",
+      "bytes": 26311
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py": {
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "bytes": 42351
+    },
+    "services/local-runtime/navia_runtime/modules/media_companion/task_store.py": {
+      "sha256": "a782056f443073c208f333e7858535802f1a77f3b173737b54691add99fe99a1",
+      "bytes": 120646
+    },
+    "services/local-runtime/tests/binding_acquisition_fixture.py": {
+      "sha256": "bfe072293561514d3ab4171392c965e0156baff7b308d529fd0a519b3268b03e",
+      "bytes": 178134
+    },
+    "services/local-runtime/tests/conftest.py": {
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "bytes": 2933
+    },
+    "services/local-runtime/tests/display_fixtures.py": {
+      "sha256": "a0808dae5aa65d141ec5ea419ec59cc9b2fb02e8080ea20a2828ff92d02e2684",
+      "bytes": 28025
+    },
+    "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py": {
+      "sha256": "b86ff79ad96e4ed722f665b3dd008c39e5d4e4d2c193305cfa6a6dc47752b1e0",
+      "bytes": 19786
+    },
+    "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py": {
+      "sha256": "beca5ada52b61fc11fcd7d0cb28b3ab9537ef85c7b8acc5f411342dc43f7ef9f",
+      "bytes": 38465
+    },
+    "services/local-runtime/tests/test_v3_b6ae_c_provenance.py": {
+      "sha256": "d2a7044293ba3f6e8cca8f96dae5f78d52d3268210b1f0ec2edc3e2fefe8d5a9",
+      "bytes": 46060
+    },
+    "services/local-runtime/tests/test_v3_b6b_binding_acquisition_diagnosis.py": {
+      "sha256": "e2850dffd548111a29ef8c2881c6a0285e7e6e1c4caa05c1f09c1505286a1914",
+      "bytes": 26324
+    },
+    "services/local-runtime/tests/test_v3_b6b_processing_handoff.py": {
+      "sha256": "19c13ec3eb8461f964f996a3401c8689340b46e29365b7797987c06227987b2b",
+      "bytes": 52962
+    },
+    "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py": {
+      "sha256": "d1dcc2d15ad0d8203f99639530de3b876e2139318396b40604eb8ed2caf8be7d",
+      "bytes": 69956
+    },
+    "services/local-runtime/tests/test_v3_gc_b5r_corrective_authority.py": {
+      "sha256": "8ffeb185ab8124a3a51dd515ac2a86b23f6425a3ef6b0b4b90583af5cfa573d5",
+      "bytes": 27503
+    },
+    "services/local-runtime/tests/test_v3_gc_b5r_input_authority.py": {
+      "sha256": "a792c37e9e9b6571f39240fa8419a54c2d118985c3116f5cf8fbb8bda32bd35c",
+      "bytes": 37236
+    },
+    "services/local-runtime/tests/test_v3_media_acquisition_core.py": {
+      "sha256": "589e4b15b32b7dc22b921137ebbc0e3e8701fc8dc1acb09965d08a602b2d76ac",
+      "bytes": 73282
+    },
+    "services/local-runtime/tests/test_v3_media_capture_runtime.py": {
+      "sha256": "e1d702d8d1647131d0024c74f7833e1ec73d1b7e0533882c000a54737010432a",
+      "bytes": 10652
+    },
+    "services/local-runtime/tests/test_v3_media_credential_channel.py": {
+      "sha256": "27973e5a4a2e3dff1a51f0d2d51bde0bfc3ee323262cba065b75ec3bb35d85be",
+      "bytes": 18230
+    },
+    "services/local-runtime/tests/test_v3_media_local_import_barrier.py": {
+      "sha256": "f28068b8f07b7e1ede7b2a47441c4009aa4c4533e3a397a1ce8793e818559849",
+      "bytes": 17539
+    },
+    "services/local-runtime/tests/test_v3_media_local_import_restart.py": {
+      "sha256": "1ba76156b2f2a0cd781a95cdc7ed202963e9353b9617b13a01a7b20d740127c6",
+      "bytes": 11296
+    },
+    "services/local-runtime/tests/test_v3_media_product_materializer.py": {
+      "sha256": "bb5d4a96073135812e30d5f7f7adfd717ebe2f452765b1fda68bfb5890e5fe4d",
+      "bytes": 17189
+    },
+    "services/local-runtime/tests/test_v3_media_transcript_projection.py": {
+      "sha256": "926388cf0c35aa417fbc7ca6276c5d5f94264b963989fd74fd7fc201f587bc8a",
+      "bytes": 5811
+    },
+    "services/local-runtime/tests/test_v3_yt_dlp_downloader.py": {
+      "sha256": "690b50734a3a99016381416d0176498f3f1f62e728537f92147cb88aed4f5b2a",
+      "bytes": 13839
+    },
+    "services/local-runtime/tests/test_wp_b_ac2_lifecycle.py": {
+      "sha256": "5913914baefb2ba9ad34bdb918712d6ee6a10e6dd490b37d766b6793a32b947e",
+      "bytes": 22779
+    },
+    "services/local-runtime/tests/test_wp_b_c3_eligibility.py": {
+      "sha256": "b759f781f414b541373bafdf95c1ef348b3bc2d4ac48db023618c52fc31fbc1e",
+      "bytes": 6821
+    },
+    "services/local-runtime/tests/test_wp_b_c4_orchestrator.py": {
+      "sha256": "192bc6116af58894736d2e138f511b8756e0591816d43aa2375ccd21d8a49528",
+      "bytes": 17046
+    },
+    "services/local-runtime/tests/test_wp_b_fc4_fixed_cases.py": {
+      "sha256": "d4af1699d71397e94f78d086e9ab8c4ccd315a26b6e87a64bb05e30cbd62702b",
+      "bytes": 26364
+    },
+    "services/local-runtime/tests/wp0_r4_harness.py": {
+      "sha256": "9edabb9580aee1ac7b0c2d93d880a2272471cf84b947416dcc83f1ea51c82dd1",
+      "bytes": 14783
+    },
+    "services/local-runtime/tests/wp_b_ac1_stack.py": {
+      "sha256": "ef8f147d4fb669a3a49799397791429b2652f9c2934a38cd3d5f3554fc691266",
+      "bytes": 10985
+    },
+    "services/local-runtime/tests/wp_b_local_import_harness.py": {
+      "sha256": "aff575d4b354568223aca77b155e5eeba4e54d251b8fc3580b09da3d35840c90",
+      "bytes": 7732
+    }
+  },
+  "fullStageBSourceDrift": [],
+  "fullRuntimeSourceDrift": [],
+  "privateToolDrift": [],
+  "tailContractChange": "none_beyond_approved_versioned_P1_P2_policy"
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-p1p2-closeout/v1",
+  "stageB": {
+    "ownedGroups": 8,
+    "freshMembers": 0,
+    "assetCopiesRemoved": true,
+    "retainedAttemptFiles": 140,
+    "attemptFileBytesUnchanged": true,
+    "fixtureRootsRemoved": 5,
+    "tmpEntries": 0,
+    "cleanupReceiptSha256": "876c16d613d33774e09dc4bb00d881673e053e31c6d7533dd18d0f85af24e055"
+  },
+  "runtime": {
+    "ownedGroups": 5,
+    "freshMembers": 0,
+    "removedPytestTree": true,
+    "removedSyntheticFixtureBytes": 8015752843,
+    "tmpEntries": 0,
+    "cleanupInventoryKind": "lstat_metadata_not_deleted_content_hash_proof",
+    "cleanupReceiptSha256": "82be9c8eeecbbf2d95dfa2dec35de6e75635bf2620c3c956019aa125958248c4"
+  },
+  "retention": {
+    "owner": "Codex_current_offline_operator",
+    "deleteNoLaterThanUtc": "2026-11-15T16:30:48.865Z",
+    "deletionReceiptRequired": true,
+    "childDefaultDoesNotExtendParent": true,
+    "rawAttemptLogsAndReceiptsRetained": true
+  },
+  "scope": {
+    "ownedSyntheticLocalValidation": true,
+    "realUserChrome": false,
+    "realCookie": false,
+    "realProvider": false,
+    "publicMedia": false,
+    "freshCandidate": false,
+    "realAuthorizationCreated": false,
+    "realAuthorizationConsumed": false,
+    "semanticReview": false,
+    "sentinel": false
+  },
+  "historicalDefaultDatabaseSideEffects": "UNKNOWN",
+  "historicalLifetimeSetupCostCause": "UNKNOWN",
+  "oldAttemptsDeleted": false,
+  "sourceOrToolChangedDuringFullGates": false
+}

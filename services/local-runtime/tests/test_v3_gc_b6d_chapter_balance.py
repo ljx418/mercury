@@ -20,6 +20,11 @@ from typing import Any
 import httpx
 import pytest
 
+from semantic_head_fixtures import (
+    semantic_head_path,
+    semantic_publication_snapshot,
+)
+
 from navia_runtime.modules.media_companion.comprehension.diagnostics import (
     build_stage_b_diagnostic,
 )
@@ -742,8 +747,8 @@ def test_b6d6_a_recovered_candidate_publishes_through_the_service(tmp_path) -> N
     store, private, task, service = _service(tmp_path, provider)
     result = service.synthesize(SERVICE_TASK, task["revision"], True, "structured")
     assert result["task"]["taskId"] == SERVICE_TASK
-    published = private / "grounded-comprehension-v2.1" / SERVICE_TASK
-    assert published.exists(), "the recovered candidate must be published"
+    published = semantic_head_path(store, private, SERVICE_TASK)
+    assert published.is_file(), "the recovered candidate must be published"
     assert provider.provider_outbound_http_attempts <= MAX_REQUESTS
 
 
@@ -767,9 +772,10 @@ def test_b6d6_a_terminal_imbalance_leaves_the_previous_product_unchanged(tmp_pat
     provider, _ = fake_provider([balanced])
     store, private, task, service = _service(tmp_path, provider)
     service.synthesize(SERVICE_TASK, task["revision"], True, "structured")
-    published = private / "grounded-comprehension-v2.1" / SERVICE_TASK
-    before = {path.name: path.read_bytes() for path in published.rglob("*") if path.is_file()}
-    assert before, "the first publish must have produced a durable product"
+    published = semantic_head_path(store, private, SERVICE_TASK)
+    before = semantic_publication_snapshot(store, private, SERVICE_TASK)
+    assert before["files"], "the first publish must have produced a durable product"
+    assert published.read_bytes(), "the semantic head must resolve to the durable product"
 
     # The SECOND attempt is a persistent imbalance: it must publish NOTHING.
     provider, _ = fake_provider([clustered] * 12)
@@ -777,7 +783,7 @@ def test_b6d6_a_terminal_imbalance_leaves_the_previous_product_unchanged(tmp_pat
     with pytest.raises(MediaTaskStoreError) as error:
         service.synthesize(SERVICE_TASK, task["revision"], True, "structured")
     assert error.value.code == "V3510B_CHAPTER_IMBALANCE"
-    after = {path.name: path.read_bytes() for path in published.rglob("*") if path.is_file()}
+    after = semantic_publication_snapshot(store, private, SERVICE_TASK)
     assert after == before, "the previous durable product must be unchanged"
     # The INTERNAL diagnostic of the final refusal is retrievable.
     diagnostic = private / "diagnostics" / SERVICE_TASK / "stage-b-diagnostic.json"

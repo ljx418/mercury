@@ -1,0 +1,417 @@
+{
+  "schemaVersion": "navia-t107-census-actual-negative/v1",
+  "status": "ACTUAL_NEGATIVE_CENSUS_TRUNCATED_CUSTODY_CLOSED",
+  "sourceSnapshot": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/249-census-invocation-corrected-held.json",
+  "inputManifest": "/home/administrator/navia-private/b6-t107-census-qualification-20261115T054306Z/inputs-t107-census-observer-01.json",
+  "inputSha256": "179bbde4a9a2e292d3852e8aa6d34a71cc7274dcd0e0c0a1a1ffbd05a139280a",
+  "actualResult": {
+    "total": 27,
+    "passed": 24,
+    "failed": 3,
+    "skipped": 0,
+    "warnings": 0,
+    "seconds": 102.65,
+    "originalExit": 1,
+    "wrapperExit": 1,
+    "signal": null,
+    "timedOut": false
+  },
+  "namedResults": [
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_bounded_observation_schema_is_exact_and_closed",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_sites_are_the_exact_statements_of_the_held_production",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_resolver_refuses_a_missing_or_duplicated_site",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_records_the_real_transitions_of_one_invocation",
+      "outcome": "FAILED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_never_completes_an_operation_that_did_not_run",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_reports_the_actual_failure_of_an_entered_operation",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_distinguishes_a_parsed_document_from_a_schema_refusal",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_selects_the_outer_owner_error_and_ignores_a_recovered_inner_catch",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_preserves_the_product_result_and_the_raised_exception",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_binds_the_first_actual_invocation_thread",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_refuses_an_overlapping_second_target_call",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_keeps_a_successful_null_parse_and_the_later_refusal",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_keeps_a_successful_list_parse_and_the_later_refusal",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_reports_an_entered_fstat_failure",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_reports_an_entered_pread_failure",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_binds_one_target_and_invalidates_a_second_call",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_work_is_bounded_and_an_overflow_disables_it",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_survives_a_hook_failure_and_delegates_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_refuses_a_prior_trace_and_never_disables_it",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_cleanup_is_independent_and_absorbs_a_failure",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_observation_of_the_real_cache_refusal_route_is_exact",
+      "outcome": "FAILED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_real_cache_owner_refuses_a_foreign_task_and_generation",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_bounded_observation_of_the_genuine_native_dash_positive_is_exact",
+      "outcome": "FAILED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_native_transport_dash_genuine_positive_and_actual_requests",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_dishonest_exact_t107_refusal_is_exact",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_premux_real_wrapper_failure_reaches_parent_without_publication",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_default_route_keeps_its_stop_cleanup_without_an_observation",
+      "outcome": "PASSED"
+    }
+  ],
+  "rawLogSha256": "447fa3f30478e0ebad6ef6b8db42f60659920673e8230245bdcf4c82d33954e2",
+  "rawExitSha256": "e03dda753f24b0815272508034b118ec50288953fa921f262de5d09d1431a10b",
+  "cases": [
+    {
+      "name": "cache-refusal",
+      "payloadSha256": "6cfaccada41e81a61cb3d95540db43c1cacba760ab4b5e0cada10de586b469c4",
+      "observer": {
+        "disableReason": "event_limit",
+        "eventLimit": 65536,
+        "events": 65537,
+        "mismatch": false,
+        "phase": "bound",
+        "sampleLimit": 4096,
+        "samples": 17,
+        "state": "unknown"
+      },
+      "census": {
+        "categories": {
+          "bound_frame": 193,
+          "foreign_call": 1048384,
+          "other": 0
+        },
+        "claimReleased": true,
+        "enabled": true,
+        "entryPhases": {
+          "after_return_event": 0,
+          "before_binding": 1,
+          "bound": 1048576,
+          "return_event": 0
+        },
+        "events": 1048577,
+        "exposure": "none",
+        "failure": "census_limit",
+        "hookDetached": true,
+        "hookRestored": true,
+        "lastSite": "budget_encode",
+        "limit": 1048576,
+        "state": "truncated",
+        "targetReturnEventSeen": false,
+        "wrapperRestored": true
+      },
+      "invocation": {
+        "bound": true,
+        "count": 1
+      },
+      "cleanup": {
+        "restored": true,
+        "state": "restored",
+        "trace": {
+          "restored": true,
+          "state": "restored"
+        },
+        "wrapper": {
+          "restored": true,
+          "state": "restored"
+        }
+      },
+      "sourceDocumentCount": 2,
+      "cacheRefusals": {
+        "foreignGenerationRefused": true,
+        "foreignTaskRefused": true,
+        "ownProvenancePresent": true
+      },
+      "stages": {
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "reached",
+          "refusal": "none"
+        }
+      }
+    },
+    {
+      "name": "native-observed-dash",
+      "payloadSha256": "892e21e814ce7b5669070badd9c3b424635558a888a412f76add6d91c733c479",
+      "observer": {
+        "disableReason": "event_limit",
+        "eventLimit": 65536,
+        "events": 65537,
+        "mismatch": false,
+        "phase": "bound",
+        "sampleLimit": 4096,
+        "samples": 17,
+        "state": "unknown"
+      },
+      "census": {
+        "categories": {
+          "bound_frame": 193,
+          "foreign_call": 1048384,
+          "other": 0
+        },
+        "claimReleased": true,
+        "enabled": true,
+        "entryPhases": {
+          "after_return_event": 0,
+          "before_binding": 1,
+          "bound": 1048576,
+          "return_event": 0
+        },
+        "events": 1048577,
+        "exposure": "none",
+        "failure": "census_limit",
+        "hookDetached": true,
+        "hookRestored": true,
+        "lastSite": "budget_encode",
+        "limit": 1048576,
+        "state": "truncated",
+        "targetReturnEventSeen": false,
+        "wrapperRestored": true
+      },
+      "invocation": {
+        "bound": true,
+        "count": 1
+      },
+      "cleanup": {
+        "restored": true,
+        "state": "restored",
+        "trace": {
+          "restored": true,
+          "state": "restored"
+        },
+        "wrapper": {
+          "restored": true,
+          "state": "restored"
+        }
+      },
+      "sourceDocumentCount": 2,
+      "cacheRefusals": null,
+      "stages": {
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "reached",
+          "refusal": "none"
+        }
+      }
+    },
+    {
+      "name": "native-observed-dishonest",
+      "payloadSha256": "b8dfd609f9c899fff742006f765e0b9c12b806c1aa7024a957a25a981542b83b",
+      "observer": {
+        "disableReason": "none",
+        "eventLimit": 65536,
+        "events": 5167,
+        "mismatch": false,
+        "phase": "after_return_event",
+        "sampleLimit": 4096,
+        "samples": 15,
+        "state": "observed"
+      },
+      "census": {
+        "categories": {
+          "bound_frame": 218,
+          "foreign_call": 4949,
+          "other": 0
+        },
+        "claimReleased": true,
+        "enabled": true,
+        "entryPhases": {
+          "after_return_event": 1,
+          "before_binding": 1,
+          "bound": 5164,
+          "return_event": 1
+        },
+        "events": 5167,
+        "exposure": "none",
+        "failure": "none",
+        "hookDetached": true,
+        "hookRestored": true,
+        "lastSite": "observation_refused",
+        "limit": 1048576,
+        "state": "complete",
+        "targetReturnEventSeen": true,
+        "wrapperRestored": true
+      },
+      "invocation": {
+        "bound": true,
+        "count": 1
+      },
+      "cleanup": {
+        "restored": true,
+        "state": "restored",
+        "trace": {
+          "restored": true,
+          "state": "restored"
+        },
+        "wrapper": {
+          "restored": true,
+          "state": "restored"
+        }
+      },
+      "sourceDocumentCount": 0,
+      "cacheRefusals": null,
+      "stages": {
+        "callback_dispatch": {
+          "outcome": "refused",
+          "refusal": "callback_no_cache_provenance"
+        },
+        "mapping_finalization": {
+          "outcome": "unreached",
+          "refusal": "none"
+        },
+        "pending_proof": {
+          "outcome": "refused",
+          "refusal": "pending_proof_observation_absent"
+        },
+        "qualification": {
+          "outcome": "unreached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "unreached",
+          "refusal": "none"
+        }
+      }
+    }
+  ],
+  "fullCensusWorkKnown": false,
+  "experimentSpent": true,
+  "automaticRetryAllowed": false,
+  "automaticCapIncreaseAllowed": false,
+  "afterAuthorityMatchedBeforeClose": true,
+  "cleanup": {
+    "cleanup": {
+      "schemaVersion": "navia-causal-witness-cleanup/v1",
+      "atUtc": "2026-11-15T05:49:27.257Z",
+      "attemptId": "t107-census-observer-01",
+      "entries": 124,
+      "regularFiles": 25,
+      "symlinks": 13,
+      "fifoNodes": 0,
+      "fifoStreamsCaptured": false,
+      "rawFilesUnchanged": 8,
+      "groupsClosed": 4,
+      "originalPidsAbsent": true,
+      "originalOwnedAbsent": true,
+      "sourceFilesStable": 26,
+      "selectedPathsStable": 2141,
+      "sourceEntrySetStable": 2291,
+      "qualifiedToolsStable": 7,
+      "pytestModulePinsStable": 2,
+      "executablePinsStable": 2,
+      "actualOriginalExit": 1,
+      "actualWrapperExit": 1,
+      "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+      "wrapperRawDefaultDeadlineUtc": "2026-11-22T05:46:01.593Z",
+      "deletionReceiptRequired": true,
+      "candidateReuse": false,
+      "archiveRoot": "/home/administrator/navia-private/b6-t107-census-qualification-20261115T054306Z/t107-census-observer-01-archive",
+      "custodySha256": "f38468e1c6b5e07b35b2d8da967745a8eb053e4cfd6f5a3beaf4058bd7dbd0e5",
+      "scope": "Exact FOUR owned groups/raw8/this attempt owned root only, not all host or historical mirrors"
+    },
+    "cleanupSha256": "eff22a50d520f615efb4309f43a19d3082379fb26b64df4fc124a28c497ac9ff",
+    "claimSha256": "6d2700498ac780a08c318d2b5dda9f36aa57c03ef09f2dc2f48443acb32c0064"
+  },
+  "scopeDecision": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/255-stop-census-experiment-diagnostic-scope-decision.md",
+  "oldRuntimeProductCause": "UNKNOWN",
+  "measurementIsNotProductAcceptance": true,
+  "sourceAcceptance": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

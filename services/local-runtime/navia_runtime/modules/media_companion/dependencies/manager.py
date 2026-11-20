@@ -635,6 +635,12 @@ class MediaDependencyManager:
         with self._lock:
             return self._leases.get(task_id)
 
+    @contextlib.contextmanager
+    def guard_task_snapshot(self, task_id: str):
+        """Serialize a local display commit with lease release/replacement."""
+        with self._lock:
+            yield self._leases.get(task_id)
+
     # -- default primitives --------------------------------------------------
 
     def _default_run(self, command: list[str], *, timeout: float) -> subprocess.CompletedProcess[str]:

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-t107-new429-stop/v1",
+  "taskId": "task_9089a2b173d5",
+  "dispatchId": "ctx_e2195633f757",
+  "escalation": "msg_stop_69dc28fbce4119160b5faa9b",
+  "terminal": "term_b44fef7e-7afd-4459-8d19-a551ef822607",
+  "actualError": "HTTP429 Token Plan2056",
+  "workerDone": false,
+  "implementationCompleted": false,
+  "source26BeforeMatched": true,
+  "writeCandidates2BeforeMatched": true,
+  "protected8BeforeMatched": true,
+  "assignmentStop": {
+    "state": "stopped",
+    "processAction": "none",
+    "requestId": "3fdc7896-7d32-4a6a-8c9e-929773bf9909",
+    "terminalProcessClosed": false
+  },
+  "idleObservation": {
+    "requestId": "1e80d93d-6f4c-4ecb-9eb7-a7a66836b044",
+    "tuiIdle": true,
+    "terminalStatus": "running",
+    "exitCode": null
+  },
+  "cliInternalRetryHistory": "Escalation displays attempts through10/10; controller did not retry or resend.",
+  "userRestorationRequired": true,
+  "allNewDispatchSourceTestNativeDataLiveDisabled": true,
+  "design233RemainsFrozen": true,
+  "primaryAcceptanceChanged": false,
+  "retentionCapUtc": "2026-11-18T08:09:59.689Z"
+}

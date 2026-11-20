@@ -133,7 +133,9 @@ export const PUBLICATION_IDENTITY_FIELDS = Object.freeze([
 
 const SHA256_HEX = /^[0-9a-f]{64}$/;
 const RESERVE_BVIDS = new Set(RESERVE_SOURCES.map((entry) => entry.bvid));
-const VALID_DISPOSITIONS = new Set(["complete", "limited", "blocked", "failed"]);
+// GC-B6Q: a NOT-ATTEMPTED row is an explicit, frozen disposition: the
+// source never ran, so it never produced a row artifact.
+const VALID_DISPOSITIONS = new Set(["complete", "limited", "blocked", "failed", "not_attempted"]);
 
 /**
  * The defects of a frozen V2.1 receipt.
@@ -201,7 +203,9 @@ export function evaluateAggregate({
       fail(AGGREGATE_FAILURE.LEDGER_INTEGRITY, "the stage action ledger is not intact"),
     );
   }
-  const counts = { complete: 0, limited: 0, blocked: 0, failed: 0, total: rows.length };
+  const counts = {
+    complete: 0, limited: 0, blocked: 0, failed: 0, notAttempted: 0, total: rows.length,
+  };
   const attemptedFactsByRow = [];
   const seenTaskIds = new Set();
   const seenNamespaces = new Set();
@@ -230,6 +234,8 @@ export function evaluateAggregate({
       failures.push(
         fail(AGGREGATE_FAILURE.DISPOSITION_INVALID, `${label} has disposition "${disposition}"`),
       );
+    } else if (disposition === "not_attempted") {
+      counts.notAttempted += 1;
     } else {
       counts[disposition] += 1;
       if (disposition === "failed") {
@@ -241,10 +247,20 @@ export function evaluateAggregate({
     }
 
     // 3. The required evidence must be present.
-    const evidence = row.evidence || {};
-    for (const name of REQUIRED_SOURCE_EVIDENCE) {
-      if (!evidence[name]) {
-        failures.push(fail(AGGREGATE_FAILURE.MISSING_EVIDENCE, `${label} lacks ${name}`));
+    //
+    // GC-B6Q: a row that was NOT ATTEMPTED never creates the per-source
+    // evidence, so the check is meaningless for it: the INCOMPLETE attempt
+    // set is the failure, and the diagnostic noise is removed. A row with an
+    // UNKNOWN attempt state is judged as ATTEMPTED: it keeps the check and
+    // therefore keeps the failure. Missing evidence on an ATTEMPTED row
+    // remains fatal.
+    const rowAttempted = row.attempted !== false && disposition !== "not_attempted";
+    if (rowAttempted) {
+      const evidence = row.evidence || {};
+      for (const name of REQUIRED_SOURCE_EVIDENCE) {
+        if (!evidence[name]) {
+          failures.push(fail(AGGREGATE_FAILURE.MISSING_EVIDENCE, `${label} lacks ${name}`));
+        }
       }
     }
 
@@ -264,7 +280,12 @@ export function evaluateAggregate({
       ? provider.selectedEndpointClass
       : (receipt ? (receipt.selectedEndpointClass ?? receipt.endpointClass) : undefined);
     if (!receipt) {
-      failures.push(fail(AGGREGATE_FAILURE.MISSING_EVIDENCE, `${label} has no machine receipt`));
+      // GC-B6Q: a row that was NOT ATTEMPTED never produced a machine
+      // receipt. The absence is not a missing evidence: the incomplete
+      // attempt set is the failure.
+      if (rowAttempted) {
+        failures.push(fail(AGGREGATE_FAILURE.MISSING_EVIDENCE, `${label} has no machine receipt`));
+      }
     } else {
       // Every attempted row, including a pre-synthesis blocked row, is bound
       // to the current run, registry and source authority. Complete rows add

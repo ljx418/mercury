@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "navia-v3-codex-checkpoint/v1",
+  "checkpoint": "GC-B6AA",
+  "coordinate": "V3/V3-5.10/Stage B/B-6",
+  "status": "offline_corrective_pass",
+  "contractChange": "none",
+  "visibleActions": 0,
+  "machineRun": "gc-b6b-20261103T165058Z",
+  "machineRunResult": "negative: 5 complete / 0 limited / 0 blocked / 1 failed",
+  "reviewPerformed": false,
+  "summary": "The sidepanel now has one task-bound materialization flight, so duplicate React effects cannot create duplicate leases, visual requests or degraded fallbacks for the same task."
+}

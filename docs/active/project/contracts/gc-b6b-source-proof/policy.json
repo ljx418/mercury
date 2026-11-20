@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "navia-media-source-proof-policy/v1",
+  "policyId": "navia-media-source-proof/v1",
+  "activation": "approved_freeze_and_explicit_composition",
+  "consentPolicyId": "bilibili-media-consent/v1",
+  "consentPolicyRevision": 2,
+  "amendments": ["P1_auxiliary_local_asr", "P2_verified_local_input_handoff"],
+  "compatibility": {
+    "oldPolicyBytesUnchanged": true,
+    "oldD1Unchanged": true,
+    "legacyReadUnchanged": true,
+    "oldGrantAutoUpgrade": false,
+    "newWorkRequiresRevision": 2,
+    "historicalBackfillAllowed": false,
+    "publicDtoShapeChanged": false,
+    "expiredLeaseRevokeBehaviorAmended": true,
+    "newCloudPermission": false
+  },
+  "inputSelection": {
+    "firstSuccessfulRouteAuthoritative": true,
+    "parallelRouteRaceAllowed": false,
+    "auxiliaryTextPublished": false,
+    "auxiliaryCountsAsPrimaryAsr": false,
+    "subtitleTimeBasis": "movie_time_unchanged",
+    "primaryAsrTimeBasis": "proved_wav_to_movie_once"
+  },
+  "auxiliaryAsr": {
+    "maximumAttemptsPerAcquisition": 1,
+    "freshObservationsRequiredForNewProof": true,
+    "existingActualAsrConsumptionMeaningPreserved": true,
+    "fullTranscribeAndValidationRequired": true,
+    "singleNativeExecutionLane": true,
+    "taskReservationBeforeStaging": true,
+    "publicTranscriptTaskCreated": false,
+    "modelInstallationAllowed": false,
+    "modelSubstitutionAllowed": false,
+    "nativeMaximumSeconds": 14400,
+    "nativeMinimumFormulaSeconds": 600,
+    "durationMultiplier": 3,
+    "waitingConsumesNativeBudget": true,
+    "cleanupBeforeConsumptionPublication": ["provider", "staging", "input_wav"]
+  },
+  "handoff": {
+    "inputKind": "verified_portal_full_video",
+    "beforeCommitRequiresCredentialAuthorityValid": true,
+    "credentialDependentAcquisitionComplete": true,
+    "cookiefileAndTemporaryCopiesReleased": true,
+    "verifiedLocalBytesAndIdentityRequired": true,
+    "naturalExpiryBeforeCommit": "abort_and_cleanup",
+    "naturalExpiryAfterCommit": "credential_closed_local_processing_may_continue",
+    "newCredentialAccessByLocalHandle": false,
+    "credentialAuthoritySwitchAllowed": false,
+    "leaseRenewalAllowed": false,
+    "rawLifetimeExtensionAllowed": false,
+    "automaticProcessingResumeAfterRestart": false,
+    "metadataIsAuthorization": false
+  },
+  "revocation": {
+    "stopMonotonicallyLatched": true,
+    "afterExpiry": "original_token_only_for_consumed_handoff",
+    "revocationTokenDigestPersistenceAllowed": false,
+    "unusedLeaseReleaseCancelsOtherTask": false,
+    "persistentAuthorityHasNonSecretGeneration": true,
+    "localPollReadsCredentials": false,
+    "sourceAuthorityAndPublicationFencesRequired": true,
+    "stopEvents": ["task_cancel", "consent_revoke", "permission_revoke", "page_close", "source_navigation", "credential_revoke", "persistent_disable", "persistent_delete", "persistent_replace", "source_expiry", "resource_deadline", "runtime_shutdown"]
+  },
+  "hardLimits": {
+    "primarySources": 6,
+    "candidateRetries": 0,
+    "reserveSources": 0,
+    "providerRequestsPerAdapter": 8,
+    "newRawVideoCopies": 0,
+    "cleanupFailureMaySucceed": false
+  },
+  "consentScopeIds": ["bilibili_session_access", "temporary_media_download", "audio_local_processing", "frame_local_processing", "selected_frame_cloud_vision"]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "designStatus": "proposed_not_implemented",
+  "gate": "GC-B6AE DESIGN ONLY",
+  "selectedArchitecture": "B",
+  "primaryNodeCount": 8,
+  "language": "zh-CN",
+  "correctionRounds": 1,
+  "correction": "Moved only decode-under-lease label after overlap diagnostic; final specification frozen after validation.",
+  "deliveryExitCode": 0,
+  "delivery": {
+    "schemaVersion": 1,
+    "ok": true,
+    "command": "deliver",
+    "type": "architecture",
+    "input": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.architecture.json",
+    "output": "/mnt/c/workspace/navia/docs/active/project/design/gc-b6ae-chapter-representations/diagrams/gc-b6ae-option-b.html",
+    "specification": {
+      "sha256": "46092c89ec891d14a88cffd003ad9703eacab4a78c902626a5c8bc6795ec493e",
+      "bytes": 3546
+    },
+    "artifact": {
+      "sha256": "4cecf8e85d96acb167ce71ddb269cc37fb246cb53857aa4d50696ee21cf294ba",
+      "bytes": 807560
+    },
+    "validation": {
+      "checksPassed": 9,
+      "checkCount": 9,
+      "compositionProfile": "showcase",
+      "compositionStatus": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "validationLimits": {
+    "deterministicArtifactChecks": "passed: 9/9 showcase, 0 errors, 0 warnings",
+    "browserEvidence": "not_run",
+    "visualReview": "not_performed",
+    "reason": "Current design-only execution gate and coordinator instruction excluded browser launch",
+    "notVerified": [
+      "Desktop/mobile viewport containment",
+      "Actual Chinese font rendering and perceptual layout",
+      "Viewer interactions and exports",
+      "Runtime implementation or media-lifetime guarantees"
+    ],
+    "updateChecker": {
+      "command": "node /home/administrator/.agents/skills/archify/scripts/check-update.mjs",
+      "runCount": 1,
+      "exitCode": 0,
+      "result": { "status": "silent", "reason": "check-failed" },
+      "interpretation": "Checker ran once; update availability was not established. No install or update performed."
+    }
+  },
+  "sourceTrace": [
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "line": 138,
+      "role": "Existing cache lookup may produce media; target borrow must not call this producer API."
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "line": 415,
+      "role": "Existing visual sandbox cleanup remains; target does not retain raw sandbox video."
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "line": 670,
+      "role": "Existing semantic publication; option B keeps semantic derivative and catalog unchanged."
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "line": 415,
+      "role": "Existing terminal commit owner; immutable semantic/display heads are proposed, not implemented here."
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/vision/frame_extractor.py",
+      "line": 135,
+      "role": "Existing extractor returns requested timestamp; same-frame PTS plus PNG is a proposed requirement."
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/local_import/orchestrator.py",
+      "line": 236,
+      "role": "Original video deletion before ASR must remain unchanged for local imports."
+    }
+  ],
+  "safetyBoundaries": [
+    "No new raw retention",
+    "No re-download or rediscovery",
+    "No supplemental cloud, OCR or semantic retry",
+    "No local-import lifetime extension",
+    "Source handles closed before revocation/CAS display-head commit",
+    "Generation-bound client and B6 reads"
+  ],
+  "semanticClarification": "Lease close releases all source handles; it does not delete cached raw bytes or extend their original TTL. Cache-owner deletion, expiry and eviction remain authoritative.",
+  "revisionStatus": "Historical v1 draft; semantic label corrections are authored in a separate v2 candidate. Frozen v1 JSON and HTML remain unchanged.",
+  "scope": "Only diagram JSON, rendered standalone HTML and this receipt authored under the requested diagrams directory; no product source or execution-control edits."
+}

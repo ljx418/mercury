@@ -1,0 +1,327 @@
+[
+  {
+    "caseId": "H-valid",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": true,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-missing-binding",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-extra-secret-field",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true,
+      "cookie": "synthetic-not-a-real-value"
+    }
+  },
+  {
+    "caseId": "H-not-released",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": false,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-old-revision",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 1,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-impossible-date",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-02-30T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-foreign-adapter",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:other:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-fractional-bytes",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "verified_portal_full_video",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1.5,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "H-subtitle-not-video",
+    "schema": "local-processing-handoff.schema.json",
+    "valid": false,
+    "instance": {
+      "schemaVersion": "navia-task-local-processing-handoff/private-v1",
+      "policyId": "navia-media-source-proof/v1",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "acquisitionRecordId": "mar_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dependencyGeneration": "shape-dependency-generation",
+      "consentPolicyRevision": 2,
+      "authorityEpoch": 0,
+      "credentialMode": "task_lease",
+      "credentialBindingSha256": "a6730a9748a52f19c1149321aa98bdfabe29079f094b7c23eb94910c8ec21b4c",
+      "runtimeOwnerEpoch": "ab15257e93cc7f5d4f45ec7713fb294a",
+      "inputKind": "subtitle_json",
+      "inputSha256": "71c1776b0d36bb8785c455227c542f4ecda426270c48d23b7cdd273c88c982c9",
+      "byteLength": 1024,
+      "cacheEntryGeneration": "shape-cache-generation",
+      "originalSourceCreatedAtUtc": "2026-11-08T00:00:00.000Z",
+      "originalSourceExpiresAtUtc": "2026-11-15T00:00:00.000Z",
+      "handedOffAtUtc": "2026-11-08T00:00:30.000Z",
+      "credentialMaterialReleased": true,
+      "verifiedLocalInput": true
+    }
+  },
+  {
+    "caseId": "N-register",
+    "schema": "processing-owner-message.schema.json",
+    "valid": true,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "register",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "tabId": 42
+    }
+  },
+  {
+    "caseId": "N-complete",
+    "schema": "processing-owner-message.schema.json",
+    "valid": true,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "complete",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "caseId": "N-missing-tab",
+    "schema": "processing-owner-message.schema.json",
+    "valid": false,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "register",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1"
+    }
+  },
+  {
+    "caseId": "N-invalid-tab",
+    "schema": "processing-owner-message.schema.json",
+    "valid": false,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "register",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "tabId": -1
+    }
+  },
+  {
+    "caseId": "N-unknown-command",
+    "schema": "processing-owner-message.schema.json",
+    "valid": false,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "cancel_all",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "tabId": 42
+    }
+  },
+  {
+    "caseId": "N-extra-field",
+    "schema": "processing-owner-message.schema.json",
+    "valid": false,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "register",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:bilibili:BV11binding:41828944992:p1",
+      "tabId": 42,
+      "credential": "synthetic-not-real"
+    }
+  },
+  {
+    "caseId": "N-foreign-source",
+    "schema": "processing-owner-message.schema.json",
+    "valid": false,
+    "instance": {
+      "type": "navia.mediaProcessingOwner/v1",
+      "command": "register",
+      "taskId": "media_task_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceIdentity": "portal:other:BV11binding:41828944992:p1",
+      "tabId": 42
+    }
+  }
+]

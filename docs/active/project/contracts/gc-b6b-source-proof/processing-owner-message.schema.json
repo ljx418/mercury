@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-b6b-source-proof/processing-owner-message/v1",
+  "title": "Trusted extension-to-Background lifetime registration",
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "command", "taskId", "sourceIdentity", "tabId"],
+      "properties": {
+        "type": {"const": "navia.mediaProcessingOwner/v1"},
+        "command": {"const": "register"},
+        "taskId": {"type": "string", "pattern": "^media_task_[0-9a-f]{32}$"},
+        "sourceIdentity": {"type": "string", "maxLength": 768, "pattern": "^portal:bilibili:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$"},
+        "tabId": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "command", "taskId"],
+      "properties": {
+        "type": {"const": "navia.mediaProcessingOwner/v1"},
+        "command": {"const": "complete"},
+        "taskId": {"type": "string", "pattern": "^media_task_[0-9a-f]{32}$"}
+      }
+    }
+  ]
+}

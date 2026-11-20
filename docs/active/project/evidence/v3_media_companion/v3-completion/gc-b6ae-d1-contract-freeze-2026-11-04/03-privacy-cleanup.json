@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "navia-design-evidence-scan/v1",
+  "scope": "new public D1 evidence payloads only; contract fixtures/design source are not public product evidence",
+  "files": [
+    {
+      "file": "00-decision.md",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "01-verification.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "02-reviewed-inventory.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    },
+    {
+      "file": "04-handoff.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawMediaPayloadHits": 0
+    }
+  ],
+  "totals": {
+    "secretHits": 0,
+    "absolutePathHits": 0,
+    "rawMediaPayloadHits": 0
+  },
+  "cleanup": {
+    "ownedProductProcessesCreated": 0,
+    "ownedMediaRootsCreated": 0,
+    "workflowTestTemporaryFiles": "pytest-managed; not a zero-residue filesystem audit",
+    "retainedArtifacts": "contracts, design and public evidence",
+    "implementationTerminal": "user-owned existing ClaudeCode session deliberately remains active for authorized offline work"
+  }
+}

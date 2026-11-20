@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-bounded-obligation-navigation/v1",
+  "status": "navigation_only_not_acceptance",
+  "addsObligations": false,
+  "authorities": ["05-consolidated-static-correction.md", "06-stable-producer-binding-proposal.md", "07-stable-binding-activation.md"],
+  "rows": [
+    {"id": "R1-STABLE-OWNER", "requirement": "Actual producer tuple and independently authenticated existing GET bind task/acquisition/source even when source document is absent", "authority": "06 Actual Owner Wiring and proof1/2", "notEvidence": "Tuple returned only by a consumer-test proxy or expected values copied from the diagnostic"},
+    {"id": "R1-REAL-AUTH", "requirement": "Real existing GET accepts the real issued session/exact origin; missing or invalid authentication and foreign origin are rejected", "authority": "06 Authentication clarification", "notEvidence": "A proxy that implements its own authentication or static route text"},
+    {"id": "R1-REVISION-DOMAIN", "requirement": "Actual outline revision advances without invalidating stable producer binding; outer frozen revision/generation checks remain intact", "authority": "06 proof3 and07", "notEvidence": "Deleting a fixture field, changing the seeded revision to fit a bad record, or claiming acquisition identity proves the latest invocation"},
+    {"id": "R1-CONSUMER-REFUSALS", "requirement": "Real runner rejects unavailable/foreign identities, v1, extra/missing v2 keys and contradictory stage facts", "authority": "05 R1 and06 proof4/5", "notEvidence": "Nullable expected fields disabling comparisons or a sanitizer tested without the production consumer"},
+    {"id": "R1-INVOCATION-CACHE", "requirement": "Owner bind is once-only; unknown owner cannot be backfilled from a callback; cache facts and original proof bytes stay correctly scoped without cross-execution stage merging", "authority": "05 R1 and06 Actual Owner Wiring", "notEvidence": "An unbound replacement trace, reused cold facts represented as a new execution, or altered cache proof bytes"},
+    {"id": "R2-NONINTERFERENCE", "requirement": "Malformed/absent context and diagnostic persistence failure preserve legacy return/exception at the actual reached boundary", "authority": "05 R2", "notEvidence": "Constructor tool-hash rejection or callback-not-configured before malformed context is read"},
+    {"id": "R3-PARTIAL-WRITES", "requirement": "Fault each actual source/mapping write separately; second-write failure preserves the real first artifact and original exception", "authority": "05 R3 and07", "notEvidence": "A planted path when mapping_receipt is absent and the second-write branch never runs"},
+    {"id": "R4-OWNED-WRITER", "requirement": "Cold owner creation succeeds; installed linked ancestors, noncanonical task/path escape and persistence faults do not alter outside bytes or business results", "authority": "05 R4", "notEvidence": "Precreating the cold task directory or checking only the temporary leaf for links"},
+    {"id": "R5-CAUSAL-PROGRESSIVE", "requirement": "Genuine progressive transport/metadata and the actual first reached refusal or supported result are observed together; unrelated earlier failure cannot satisfy the oracle", "authority": "05 R5,03 and07", "notEvidence": "Absent artifact alone, an assumed acquisition failure despite success, invented codec data or ASR/DASH substitution"}
+  ],
+  "delivery": {
+    "perRowActualCaseAndOwnerMapRequired": true,
+    "implementationStatementIsNotIndependentAcceptance": true,
+    "preserveAllNegativeAttempts": true,
+    "fullF1F2F3Required": true,
+    "staticClosureBeforeF4F5Required": true,
+    "serialFullF4F5ThenIndependentI1Required": true,
+    "T2PositiveOpenUntilSeparatelyProvenAndAccepted": true
+  }
+}

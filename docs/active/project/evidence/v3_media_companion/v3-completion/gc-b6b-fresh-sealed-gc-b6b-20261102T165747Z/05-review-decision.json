@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "v3-5.10-b6-public-evidence/v3",
+  "kind": "review-decision",
+  "runId": "gc-b6b-20261102T165747Z",
+  "machineGatePositive": false,
+  "counts": {
+    "complete": 2,
+    "limited": 1,
+    "blocked": 2,
+    "failed": 0,
+    "notAttempted": 1,
+    "total": 6
+  },
+  "reviewAuthorized": false,
+  "blindReviewPerformed": false,
+  "reviewRows": 0,
+  "sentinelReceipts": 0,
+  "aggregateFailures": [
+    "AGG_LIMITED_SOURCE",
+    "AGG_LEDGER_ACCOUNTING",
+    "AGG_AUDIT_FAILED",
+    "AGG_TOO_MANY_BLOCKED",
+    "AGG_LIMITED_SOURCE",
+    "AGG_FAILED_SOURCE"
+  ],
+  "reviewFailures": [],
+  "summary": "The machine gate is negative (2 complete, 1 limited, 2 blocked, 0 failed of 6); no blind review is performed."
+}

@@ -1313,6 +1313,184 @@ export async function downloadMediaEvidenceThumbnail(taskId: string, evidenceId:
   return response.blob();
 }
 
+// ----------------------------------------------------------------------
+// GC-B6AE: the versioned chapter display representation client
+// ----------------------------------------------------------------------
+//
+// The display generation is a NEW immutable object.  It never replaces the
+// existing semantic citation thumbnails and its frame id never becomes a
+// semantic evidence id.
+
+export type MediaDisplayRational = { numerator: string; denominator: string };
+
+export type MediaDisplayBinding = {
+  taskId: string;
+  taskRevision: number;
+  sourceIdentity: string;
+  sourceBindingId: string;
+  sourceMediaSha256: string;
+  dependencyGeneration: string;
+  semanticGenerationId: string;
+  evidenceCatalogSha256: string;
+  derivativeSha256: string;
+  providerReceiptSha256: string;
+  authorityEpoch: number;
+};
+
+export type MediaDisplayChapter = {
+  chapterId: string;
+  order: number;
+  startMs: number;
+  endMs: number;
+  evidenceIds: string[];
+  frameId: string;
+  seekTarget: MediaDisplayRational;
+};
+
+export type MediaDisplayFrame = {
+  frameId: string;
+  sourceEvidenceId: string | null;
+  requestedTarget: MediaDisplayRational;
+  streamIndex: number;
+  decodedPts: string;
+  decodeOrdinal: number;
+  timeBase: MediaDisplayRational;
+  timelineTime: MediaDisplayRational;
+  pngSha256: string;
+  pixelSha256: string;
+  byteLength: number;
+  widthPx: number;
+  heightPx: number;
+  pixelTransformId: string;
+};
+
+export type MediaDisplayManifest = {
+  schemaVersion: "navia-display-manifest/v1";
+  binding: MediaDisplayBinding;
+  policyId: "chapter-display-local-v1";
+  decoderIdentitySha256: string;
+  timelineMapping: {
+    kind: "affine-v1";
+    streamIndex: number;
+    origin: MediaDisplayRational;
+    sectionOffset: MediaDisplayRational;
+    sourceDuration: MediaDisplayRational;
+    mappingReceiptSha256: string;
+  };
+  chapters: MediaDisplayChapter[];
+  frames: MediaDisplayFrame[];
+};
+
+export type MediaDisplayOperation = {
+  schemaVersion: "navia-display-operation/v1";
+  operationId: string;
+  requestSha256: string;
+  binding: MediaDisplayBinding;
+  policyId: "chapter-display-local-v1";
+  state: "reserved" | "decoding" | "staged" | "cleaning" | "aborting" | "committed" | "failed" | "cancelled" | "stale";
+  failureCode: string | null;
+  displayGenerationId: string | null;
+  manifestSha256: string | null;
+  cleanupState: "pending" | "complete" | "incomplete";
+  counters: {
+    sourceBorrowAttempts: number;
+    decodeAttempts: number;
+    decodedFrames: number;
+    inputBytesRead: number;
+    pngCount: number;
+    pngBytes: number;
+    elapsedMs: number;
+    providerCalls: number;
+    ocrCalls: number;
+    vlmCalls: number;
+    downloads: number;
+    uploads: number;
+  };
+};
+
+export type MediaDisplayWorkspace = {
+  schemaVersion: "navia-media-workspace/v2";
+  semanticState: "before_publication" | "legacy_readonly" | "current";
+  binding: MediaDisplayBinding | null;
+  semanticProjection: unknown | null;
+  display: {
+    state: "not_requested" | "pending" | "committed" | "unavailable" | "failed" | "cancelled";
+    operationId: string | null;
+    generationId: string | null;
+    manifestSha256: string | null;
+  };
+};
+
+export function getMediaDisplayWorkspace(taskId: string) {
+  return privilegedMediaJson<{ workspace: MediaDisplayWorkspace }>(
+    `/v2/media/tasks/${encodeURIComponent(taskId)}/workspace`,
+    "GET"
+  ).then((value) => value.workspace);
+}
+
+export function requestMediaDisplayRepresentation(
+  taskId: string,
+  expected: MediaDisplayBinding,
+  idempotencyKey: string
+) {
+  return privilegedMediaJson<{ operation: MediaDisplayOperation }>(
+    `/v2/media/tasks/${encodeURIComponent(taskId)}/display-representations`,
+    "POST",
+    {
+      schemaVersion: "navia-display-request/v1",
+      idempotencyKey,
+      expected,
+      expectedDisplayGenerationId: null,
+      policyId: "chapter-display-local-v1"
+    }
+  ).then((value) => value.operation);
+}
+
+export function getMediaDisplayOperation(taskId: string, operationId: string) {
+  return privilegedMediaJson<{ operation: MediaDisplayOperation }>(
+    `/v2/media/tasks/${encodeURIComponent(taskId)}/display-operations/${encodeURIComponent(operationId)}`,
+    "GET"
+  ).then((value) => value.operation);
+}
+
+export function cancelMediaDisplayOperation(taskId: string, operationId: string) {
+  return privilegedMediaJson<{ operation: MediaDisplayOperation }>(
+    `/v2/media/tasks/${encodeURIComponent(taskId)}/display-operations/${encodeURIComponent(operationId)}`,
+    "DELETE"
+  ).then((value) => value.operation);
+}
+
+export function getMediaDisplayGeneration(taskId: string, generationId: string) {
+  return privilegedMediaJson<{ manifest: MediaDisplayManifest }>(
+    `/v2/media/tasks/${encodeURIComponent(taskId)}/display-generations/${encodeURIComponent(generationId)}`,
+    "GET"
+  ).then((value) => value.manifest);
+}
+
+export async function downloadMediaDisplayFrame(taskId: string, generationId: string, frameId: string): Promise<Blob> {
+  if (!localRuntimeSession.token) {
+    throw new RuntimeRequestError({ kind: "authentication", message: "请先连接本机 Runtime。", code: "V3_MEDIA_RUNTIME_AUTH_REQUIRED" });
+  }
+  const response = await fetch(
+    `${RUNTIME_URL}/v2/media/tasks/${encodeURIComponent(taskId)}/display-generations/${encodeURIComponent(generationId)}/frames/${encodeURIComponent(frameId)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localRuntimeSession.token}`,
+        "X-Request-ID": `req_${crypto.randomUUID().replace(/-/g, "")}`
+      },
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "error",
+      referrerPolicy: "no-referrer"
+    }
+  );
+  if (!response.ok) {
+    const value = await response.json() as ApiResponse<unknown>;
+    throw new RuntimeRequestError({ kind: "api", message: value.error?.message ?? "章节截图读取失败。", code: value.error?.code });
+  }
+  return response.blob();
+}
+
 export function materializeMediaOutlineTask(taskId: string) {
   return privilegedMediaJson<{ task: MediaOutlineTask }>(
     `/v1/media/outline-tasks/${encodeURIComponent(taskId)}/materialize`,

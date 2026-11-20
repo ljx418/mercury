@@ -4,6 +4,15 @@ import {
   MEDIA_SEEK_MESSAGE_TYPE,
 } from "../../../contentBridge";
 import type { MediaBridgeResponse, MediaPageContext, MediaPlaybackSnapshot } from "../contracts";
+import { getMediaDisplayWorkspace, type MediaDisplayWorkspace } from "../../../runtimeClient";
+import {
+  displaySeekTargetSha256,
+  displaySeekTargetPreimage,
+  rationalToSeconds,
+  targetInsideChapterAsSent,
+  type MediaDisplayRational,
+  type MediaDisplaySeekIdentity,
+} from "./mediaDisplayTarget";
 
 export type MediaJumpbackOrigin =
   | "outline" | "timeline" | "mindmap" | "ask_citation" | "evidence_drawer"
@@ -20,7 +29,22 @@ export type MediaSeekReceipt = {
   failureCode: string | null;
 };
 
+export type MediaDisplaySeekReceipt = {
+  origin: MediaJumpbackOrigin;
+  targetSha256: string | null;
+  targetBound: boolean;
+  commandAccepted: boolean;
+  observedTimeAvailable: boolean;
+  observedMs: number | null;
+  failureCode: string | null;
+  observedAt: string;
+};
+
+export type MediaDisplayWorkspaceReader = (taskId: string) => Promise<MediaDisplayWorkspace | null>;
+
 export class MediaJumpbackController {
+  constructor(private readonly readWorkspace?: MediaDisplayWorkspaceReader) {}
+
   async read(sourceIdentity: string): Promise<MediaPlaybackSnapshot | null> {
     const binding = parseSourceIdentity(sourceIdentity);
     const match = await this.boundPortalTab(binding);
@@ -57,6 +81,120 @@ export class MediaJumpbackController {
     }
   }
 
+  /**
+   * Seek to an exact display target.
+   *
+   * The rational target is converted to a double only here, at the final
+   * player boundary, and BOTH the exact rational and the double that is
+   * actually sent must still belong to its chapter window.  The receipt
+   * reports the three facts separately: the target was bound, the command
+   * was accepted and an observed time was available.  A command that was
+   * accepted is never reported as a frame that was presented.
+   */
+  async seekToDisplayTarget(
+    sourceIdentity: string,
+    target: MediaDisplayRational,
+    chapter: { startMs: number; endMs: number },
+    origin: MediaJumpbackOrigin,
+    identity?: MediaDisplaySeekIdentity
+  ): Promise<MediaDisplaySeekReceipt> {
+    if (!identity || identity.binding.sourceIdentity !== sourceIdentity
+      || !Number.isSafeInteger(identity.binding.authorityEpoch) || identity.binding.authorityEpoch < 0) {
+      return displayBlocked(origin, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE");
+    }
+    const preimage = displaySeekTargetPreimage({ ...identity, seekTarget: target });
+    const identityUnchanged = () => preimage === displaySeekTargetPreimage({ ...identity, seekTarget: target });
+    const taskId = identity.binding.taskId;
+    const currentWorkspaceMatches = async () => {
+      try {
+        const workspace = await (this.readWorkspace ?? getMediaDisplayWorkspace)(taskId);
+        if (!identityUnchanged() || workspace?.schemaVersion !== "navia-media-workspace/v2"
+          || workspace.semanticState !== "current" || !workspace.binding
+          || workspace.display?.state !== "committed"
+          || !workspace.display.generationId || !workspace.display.manifestSha256) return false;
+        return preimage === displaySeekTargetPreimage({
+          ...identity,
+          binding: workspace.binding,
+          displayGenerationId: workspace.display.generationId,
+          manifestSha256: workspace.display.manifestSha256,
+          seekTarget: target,
+        });
+      } catch {
+        return false;
+      }
+    };
+    const binding = parseSourceIdentity(sourceIdentity);
+    const match = await this.boundPortalTab(binding);
+    if (!match || !identityUnchanged()) return displayBlocked(origin, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE");
+    const { tab } = match;
+    let converted: { seconds: number; roundedMs: number };
+    try {
+      converted = rationalToSeconds(target);
+    } catch {
+      return displayBlocked(origin, "V3_MEDIA_DISPLAY_TARGET_INVALID");
+    }
+    // The SENT double decides the effect: a rational that is inside the
+    // window but rounds out of it is refused.
+    if (!targetInsideChapterAsSent(target, chapter)) {
+      return displayBlocked(origin, "V3_MEDIA_DISPLAY_TARGET_OUT_OF_WINDOW");
+    }
+    let targetSha256: string | null = null;
+    try {
+      targetSha256 = await displaySeekTargetSha256({ ...identity, seekTarget: target });
+    } catch {
+      return displayBlocked(origin, "V3_MEDIA_DISPLAY_TARGET_INVALID");
+    }
+    // The UI identity is a detached snapshot. Re-read the authenticated head
+    // after portal/hash awaits; comparing the snapshot to itself is not a fence.
+    if (!await currentWorkspaceMatches()) return displayBlocked(origin, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE");
+    try {
+      await this.message<MediaPlaybackSnapshot>(tab.id!, {
+        type: MEDIA_SEEK_MESSAGE_TYPE, seconds: converted.seconds, expectedSourceIdentity: sourceIdentity,
+      });
+    } catch (error) {
+      // The COMMAND itself failed: it was never accepted.
+      const receipt = displayBlocked(origin, failureCode(error));
+      receipt.targetSha256 = targetSha256;
+      return receipt;
+    }
+    let playback: MediaPlaybackSnapshot | null = null;
+    let observationError: unknown;
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      playback = await this.message<MediaPlaybackSnapshot>(tab.id!, {
+        type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: sourceIdentity,
+      });
+    } catch (error) {
+      observationError = error;
+    }
+    if (!await currentWorkspaceMatches()) {
+      return {
+        ...displayBlocked(origin, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE"),
+        targetSha256,
+        commandAccepted: true,
+      };
+    }
+    if (!playback) {
+      // The command WAS accepted, but a current binding does not manufacture
+      // an observation when the playback read failed.
+      const receipt = displayBlocked(origin, failureCode(observationError));
+      receipt.targetSha256 = targetSha256;
+      receipt.targetBound = failureCode(observationError) !== "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE";
+      receipt.commandAccepted = true;
+      return receipt;
+    }
+    return {
+      origin,
+      targetSha256,
+      targetBound: true,
+      commandAccepted: true,
+      observedTimeAvailable: true,
+      observedMs: Math.round(playback.currentTimeSeconds * 1000),
+      failureCode: null,
+      observedAt: playback.observedAt
+    };
+  }
+
   private async boundPortalTab(binding: { mediaId: string; playbackUnitId: string; partIndex: number }): Promise<{ tab: chrome.tabs.Tab; context: MediaPageContext } | null> {
     const tabs = await chrome.tabs.query({ currentWindow: true });
     for (const tab of tabs) {
@@ -90,6 +228,19 @@ function blocked(origin: MediaJumpbackOrigin, requestedMs: number, code: string,
   return {
     origin, requestedMs, observedMs: 0, deltaMs: Math.max(0, requestedMs), outcome: "blocked",
     pageIdentityMatched: matched, observedAt: new Date().toISOString(), failureCode: code,
+  };
+}
+
+function displayBlocked(origin: MediaJumpbackOrigin, code: string): MediaDisplaySeekReceipt {
+  return {
+    origin,
+    targetSha256: null,
+    targetBound: false,
+    commandAccepted: false,
+    observedTimeAvailable: false,
+    observedMs: null,
+    failureCode: code,
+    observedAt: new Date().toISOString()
   };
 }
 

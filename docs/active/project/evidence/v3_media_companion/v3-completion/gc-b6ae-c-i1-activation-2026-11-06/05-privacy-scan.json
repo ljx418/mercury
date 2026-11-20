@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "navia-offline-evidence-scan/v1",
+  "scope": "I1 activation, issuance/consumption, checkpoint and operator retention projection only",
+  "payloadFilesBeforeScanReceipt": 5,
+  "payloadFilesIncludingScanReceipt": 6,
+  "secretPatternOwner": "scripts/stage_b_b5_3/lib/contracts.mjs: SECRET_PATTERNS",
+  "absolutePathOwner": "scripts/stage_b_b5_3/lib/privacy.mjs: detectAbsolutePaths",
+  "secretHits": 0,
+  "absolutePathHits": 0,
+  "rawMediaPayloadHits": 0,
+  "rawPayloadCheck": "512 consecutive base64-alphabet bytes or ZIP local-file signature; content review excludes user media and private logs",
+  "finalManifestAndScanReceiptRescanRequired": true,
+  "historicalDraftDirectoryCovered": false,
+  "manifestIsAsymmetricSignature": false
+}

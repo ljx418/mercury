@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "navia-r1-actual-data-receipt/v1",
+  "status": "R1_complete_R2_actual_input_review_required",
+  "coordinate": "V3/V3-5.10/Stage B/B-6/R1 complete, R2 pending",
+  "authority": "USER active R1-R2 goal /129 based on126 dual READY_DESIGN",
+  "referenceMigration": {
+    "activePath": "docs/active/project/design/gc-b6b-fresh-six-recorder-inputs-2026-11-12.json",
+    "beforeArchive": "130-recorder-input-before-r1.json",
+    "beforeSha256": "9b286091f78d3836a0f6219e6ad0e005210dea64061b391da24ed3ef28970b3c",
+    "afterSha256": "15eb72ebe0bc5ecd41c200761b63b4fe94f1aec4e9121c49be438d62d5adcd2e",
+    "onlyPointers": ["/sourceReadinessI1", "/ownerPins/scripts~1stage_b_b5_3~1lib~1execution_closure.mjs"],
+    "topFieldsChanged": ["sourceReadinessI1", "ownerPins"],
+    "ownerPins": 15,
+    "otherOwnerPinsUnchanged": 14,
+    "qualificationAndFollowingTailLiteralBytesUnchanged": true,
+    "proposal124Unchanged": true,
+    "oldHistoryInventoriesAndEvidenceUnchanged": true
+  },
+  "privateData": {
+    "operationRoot": "/home/administrator/navia-private/b6b-20261114T025715Z",
+    "rootMode": "0700",
+    "exclusiveCreation": true,
+    "ownedByCurrentUid": true,
+    "initialFiles": [
+      {"name": "input-inventory.json", "bytes": 369957, "sha256": "f1bf3722d41dd5d9ca5819eef2018405850073a0f3e27ed49210025b92040453", "mode": "0600"},
+      {"name": "readiness-data.json", "bytes": 8080, "sha256": "223c92a54bfd33580fbcca9be14e60253ccced3b8c3eec2085f3d8b769f9421f", "mode": "0600"},
+      {"name": "scope.json", "bytes": 2403, "sha256": "d22ce291cf309464a5ea2045ca7f632500da83225f4f5ebe3edcb8d18ed50b6f", "mode": "0600"}
+    ],
+    "scopeKeys": 16,
+    "sourceInventoryHashBindsFreshInputFileNotUpstreamInventory": true,
+    "sourceFiles": 25,
+    "selectedEntries": 2141,
+    "regularFiles": 2139,
+    "symlinks": 2,
+    "currentSourceDrift": 0,
+    "reservedOperationId": "fresh-six-candidate-20261114T025715Z",
+    "reservedRunId": "gc-b6b-20261114T025715Z",
+    "reservedAuthorizationId": "authorization-gc-b6b-20261114T025715Z",
+    "reservedLabelsAreNotIssuedAuthorization": true,
+    "wallSeconds": 14400,
+    "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "deletionReceiptRequired": true,
+    "dataMaterializationMethod": "Standard Node fs/path/crypto/assert in one controller command; structured inventory-derived JSON, exclusive0600 writes/fsync/readback, no helper script/source file created",
+    "referenceEditMethod": "apply_patch minimal two-reference change after exact archived byte hash verified"
+  },
+  "launcherAndEnvironment": {
+    "pythonExecutable": "/usr/bin/python3.12",
+    "pythonSha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "nodeExecutable": "/usr/bin/node",
+    "nodeSha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d",
+    "requiredEnvironmentBindings": 10,
+    "optionalEnvironmentBindings": ["PLAYWRIGHT_BROWSERS_PATH"],
+    "totalEnvironmentBindings": 11,
+    "PATH": "/usr/bin:/bin:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0",
+    "pathIsExplicitFutureLauncherBindingNotSilentEnvironmentFilter": true,
+    "powerShellBinarySha256": "0ff6f2c94bc7e2833a5f7e16de1622e5dba70396f31c7d5f56381870317e8c46",
+    "actualR3PreInterpreterAdmissionNotPerformed": true,
+    "futureControllerMustRecheckActualParent": true,
+    "browserInferenceOrProviderCapabilityProven": false,
+    "downstreamEnvironmentObservation": "not_instrumented"
+  },
+  "unchangedPrivateCodePins": {
+    "run_once.py": "472b6158f016f18326244a33602ac7bd5d3efe4c68d2b4a7c23cf715bdc883f0",
+    "recorder_test.py": "bf1b1b69729630fed3c3d18745edd30f801b21f2db528ca74efe9cbb94bb8840"
+  },
+  "retainedControlObjectPins": {
+    "currentAuthorization": "b67755600879a133cd53cd4849ecaabac397916184d888a18ef930bba386a341",
+    "historicalFreshRecorderDispatch": "85c3a1d9b957a63fa631c9e9632989a5eb7cda170bad11e381be786f03266524",
+    "method": "sha256_UTF8_JS_JSON.stringify_object_in_existing_order",
+    "currentAuthorizationRemainsConsumed": true,
+    "historicalDispatchRemainsTerminalSpentNoAdditionalLaunch": true
+  },
+  "planningValidation": {
+    "executionControl": 0,
+    "stagePacket": 0,
+    "deliveryPlan": 0,
+    "frozenContracts": 0,
+    "sourceProofPolicy": 0,
+    "scope": "Existing planning/structure/policy checks only, not product tests or new qualification",
+    "metadataCorrectionDisclosure": "Initial minimal control patch matched the inactive historical producer dataPreparationAllowed field instead of current gate. Immediate structured readback caught it; that historical field was restored false and the current gate explicitly set true before archive/reference/DATA action. Execution-control revalidated0; no action occurred under the mistaken field."
+  },
+  "actions": {
+    "productOrPrivateCodeChanged": false,
+    "targetImportsOrTestsExecuted": false,
+    "fullSuiteRerun": false,
+    "cookieFileReadStatOrHashPerformed": false,
+    "providerDatabaseContentsRead": false,
+    "keyOrVaultRead": false,
+    "authorizationIssuedOrConsumed": false,
+    "invocationClaimOrGrantCreated": false,
+    "preparePreflightOrRecorderExecuted": false,
+    "browserRuntimeProviderNetworkLiveActionPerformed": false,
+    "semanticReviewPerformed": false,
+    "gitCommitPushResetCleanCheckoutRevert": false
+  },
+  "b6StageBOrV3Pass": false,
+  "next": "Close DATA writes; two independent R2 actual-input/launcher readiness decisions on actual bytes; no R3/R4 permission"
+}

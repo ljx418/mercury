@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "navia-p1-concentrated-independent-i1/v1",
+  "recordedAtUtc": "2026-11-15T08:12:07.758Z",
+  "packet": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/278-concentrated-p1-independent-i1.md",
+  "sourceHeld": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/261-child-status-corrected-held.json",
+  "architecture": {
+    "taskId": "task_e07a1c278c77",
+    "dispatchId": "ctx_cb237842d20c",
+    "workerDone": "msg_f97d3e2c99b1",
+    "decision": "ACCEPT_P1_SCOPED",
+    "currentSourceFatal": 0,
+    "currentSourceMajor": 0,
+    "scope": "Held source26/protected8 architecture and actual scoped27/complete Runtime/Node-S5 proof; no source correction or heavy rerun required"
+  },
+  "testAndEvidence": {
+    "taskId": "task_8d34c2708632",
+    "dispatchId": "ctx_d93047f164b9",
+    "workerDone": "msg_bd2376f20f2b",
+    "decision": "ACCEPT_P1_SCOPED",
+    "currentSourceFatal": 0,
+    "currentSourceMajor": 0,
+    "documentaryMinor": "274 raw8 error explicitly corrected276; actual16 preserved",
+    "scope": "Actual source26/protected8, three fresh input/claim/run bindings and raw/archive evidence; not global filesystem cleanliness"
+  },
+  "acceptedScope": "P1 technical current-source/result only",
+  "methodComplianceAccepted": false,
+  "methodCustodyClosed": false,
+  "freshCandidateReady": false,
+  "liveAdmission": false,
+  "b6Pass": false,
+  "stageBPass": false,
+  "stageCPass": false,
+  "v3Pass": false,
+  "openCustody": {
+    "severity": "Major for method closure and later fresh-candidate readiness, not current-source technical acceptance",
+    "knownLiteralPaths": 23,
+    "additionalExactNamesUnknown": 18,
+    "ownershipUnverified": true,
+    "officialHistoricalTranscript": "bounded read failed session_not_reported; no bypass",
+    "requiredNext": "Bounded official provenance/attributable ownership disposition; exact names or documented unavailable provenance; observed vs UNKNOWN original child exits and memory actions; then exact proven-owned custody/deletion only",
+    "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "broadSearchOrDeletionAllowed": false
+  },
+  "preservedLimits": [
+    "Historical Runtime03 negative; exact old inner cause UNKNOWN",
+    "All earlier negatives remain negative",
+    "4 Runtime skips/63warnings including refused endpoint attempt",
+    "203/208 NONCOMPLIANT; no mirror credit or memory rollback",
+    "Nov22 raw defaults do not extend Nov18 cap/deletion receipts"
+  ],
+  "nextActualBoundary": "STOP before fresh candidate actual admission; no new heavy tests required solely to restate these results",
+  "sourceHeldSha256": "e2ba2f3c33c6c205aa6ce80e5cdbbe0718cf36c2970f0565af2f377a8f3e4756"
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "navia-p1p2-offline-closure/v1",
+  "decision": "passed_offline_scope_only",
+  "stageB": {
+    "id": "product-stageb-full-32",
+    "cwd": ".",
+    "argv": [
+      "node",
+      "scripts/stage_b_b5_3/test/run_offline_suite.mjs"
+    ],
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "receiptSha256": "68c1a8e373ad5edc04e8a5c1c645a6280858299e55147013921f3cb44c925a6e",
+    "logSha256": "d53573ed9f0a2cc78bc7ced95076435080d517f2f3f025e14b69e1216b94af10",
+    "isolatedPassed": 6,
+    "mainPassed": 1487,
+    "mainFailed": 0,
+    "skipped": 0,
+    "mainDurationSeconds": 3925.907314065
+  },
+  "runtime": {
+    "id": "product-full-runtime-33",
+    "cwd": "services/local-runtime",
+    "argv": [
+      "-m",
+      "pytest",
+      "tests/",
+      "-q"
+    ],
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "receiptSha256": "b3f7355298c3e2322f6815c154026b44a1bd87ece43996467dbd8bff4e6c9bdc",
+    "logSha256": "73f5166f335d54198981a3de4afb218be165ade3380d99a1c125c963b1da4abb",
+    "passed": 2301,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "warnings": 63,
+    "durationSeconds": 3687.25
+  },
+  "reusedFrontend": {
+    "id": "product-frontend-full-24",
+    "cwd": "apps/chrome-extension",
+    "argv": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run"
+    ],
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "receiptSha256": "9d7ffd9c23e2b97b7577d1443a395a5d94fe90f59134b345b09271f26a236396",
+    "logSha256": "ea07f8ebff8c2fee3c63aac7c7e31c889f6134d789e53421070355e7989cea0b",
+    "passed": 927,
+    "files": 92,
+    "scopedReuse": true
+  },
+  "reusedTypecheck": {
+    "id": "product-typecheck-23",
+    "cwd": "apps/chrome-extension",
+    "argv": [
+      "pnpm",
+      "typecheck"
+    ],
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "receiptSha256": "53d5f1658b3e4ea24cccfe2d01a1a25b29d3b307ba6d1dfdd7206e8f8122d74b",
+    "logSha256": "8abe64490a6a0ae1b8ec00a78dfe9e9307f5e6efcc94bdefca9c886a5cc79410",
+    "scopedReuse": true
+  },
+  "reusedBuild": {
+    "id": "product-build-e2e-25",
+    "cwd": "apps/chrome-extension",
+    "argv": [
+      "pnpm",
+      "build:e2e"
+    ],
+    "originalExit": 0,
+    "wrapperExit": 0,
+    "receiptSha256": "d152599cd5ac9a28de0622c7a772f739544396058e77bf98f0d10af23d936d95",
+    "logSha256": "f90cc31782f2af78b7377d6fe6ff431302a74cd85a8e5021cec797c94cada771",
+    "scopedReuse": true
+  },
+  "controlChecks": {
+    "executionControl": 0,
+    "stagePacket": 0,
+    "deliveryPlan": 0,
+    "sourceProofPolicy": 0,
+    "gitDiffCheck": 0,
+    "productPassInferredFromControl": false
+  },
+  "heavySuitesSerial": true,
+  "tools": {
+    "bd_run.mjs": "d1b9d17ec3af580acc67be15a7f14cd6b78b320d1b367d860a62c243f346dbbd",
+    "stageb_assets.py": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1",
+    "stageb_node_guard.mjs": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+    "stageb_node_probe.mjs": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+  },
+  "frontendReuseLimit": "419 inventoried extension files unchanged; no observed relevant delta; uninventoried configuration and complete installed dependencies not exhaustively byte-proven",
+  "notProven": [
+    "fresh_B6",
+    "semantic_review",
+    "B7",
+    "Stage_C",
+    "H_preview",
+    "V3_PASS"
+  ]
+}

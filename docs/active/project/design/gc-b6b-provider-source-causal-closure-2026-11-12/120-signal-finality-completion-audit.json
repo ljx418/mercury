@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "navia-signal-finality-final-audit/v1",
+  "auditedAtUtc": "2026-11-13T17:46:39.291Z",
+  "sourceFilesStable": 25,
+  "typedLeavesStable": 2141,
+  "pathKindEntriesStable": 2291,
+  "qualifiedToolsStable": 7,
+  "immutableAdditionalPinsStable": 56,
+  "changedCodeFiles": [
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "before": "ed079b040461b64da79094dcd6b2d16ac6c7e219930ab64f48f9fb66de43ae54",
+      "after": "87c001633fc5fd0f9f1a172d3726ce776dcf2edd50ae0d9c2ebab9a5ab1ce2c9",
+      "bytes": 4952
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "before": "b886a7839a0a013e77c7428cbabc7e4ac9c35fd0d485b774934c28abed91b7b6",
+      "after": "8d3ccdd0b2c11991f59860f89ef26bc8673a25f642fb561611eecc5d800dccfc",
+      "bytes": 48193
+    }
+  ],
+  "protectedProductionUnchanged": true,
+  "productContractsAndThresholdsUnchanged": true,
+  "attempts": [
+    {
+      "attemptId": "signal-qual-s2-01",
+      "actualOriginalExit": 0,
+      "actualWrapperExit": 0,
+      "rawFilesUnchanged": 8,
+      "archivedOwnedEntries": 22,
+      "originalOwnedAbsent": true,
+      "groupsClosed": 4,
+      "receiptSha256": "17807074ae0747057681f653a7b421594c4204f6d9ed800d15b1eb5495bb9181",
+      "logSha256": "492e7e25ea89218d719dc6d4f0e9ee46c7a768e21f8c17d019e6f882b57332f2",
+      "cleanupSha256": "168f9bdfb649d6566506b749f98dd5086cc9371167c3f8a003777d5435f0a7ae",
+      "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+    },
+    {
+      "attemptId": "signal-qual-whole-stageb-03",
+      "actualOriginalExit": 0,
+      "actualWrapperExit": 0,
+      "rawFilesUnchanged": 16,
+      "archivedOwnedEntries": 215,
+      "originalOwnedAbsent": true,
+      "groupsClosed": 8,
+      "receiptSha256": "da3c533d916d8e01457d31f1c895513acd2b2c38d6f73bd3f359c6d3e2b24e86",
+      "logSha256": "fe9e1d7e673dfd402dfee8ac0d283b2447689bedec8804e43ee2b75681db50cf",
+      "cleanupSha256": "77828eba1e830a8816579bafe0c131a34b5c3c3fbd32b4aa395f1112c9dd40fd",
+      "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+    }
+  ],
+  "executionAndWriteFlagsAllClosed": true,
+  "liveCandidateAllowed": false,
+  "historicalNegativesPreserved": [
+    "n2-qual-whole-stageb-01",
+    "n2-qual-whole-stageb-02"
+  ],
+  "automaticProcessRecognitionFixed": false,
+  "originalStructuredTaskLifecycleVerified": true,
+  "independentDecisions": [
+    {
+      "role": "test",
+      "messageId": "msg_c4308baef0fe",
+      "dispatchId": "ctx_688fee34e8f6",
+      "decision": "ACCEPT"
+    },
+    {
+      "role": "architecture",
+      "messageId": "msg_e8e84cca9814",
+      "statusMessageId": "msg_055a69fe218f",
+      "dispatchId": "ctx_cc5250d418b8",
+      "decision": "ACCEPT"
+    }
+  ],
+  "notB6OrStageBOrV3Pass": true,
+  "historicalNegativeRawEvidence": [
+    {
+      "id": "n2-qual-whole-stageb-01",
+      "log": "7532205b5a4f55f772da664d8d782abad0fb01529ec273dacee8015c9cc59785",
+      "receipt": "ba332c136b849ffffa058dea853ccb000cbb3fcee247c1bac347b28e4d9af407",
+      "cleanup": "18dc68b99e076caa3320de73285f07632a9e6ac2e90448d7c706b19d7e8fdc29",
+      "rawHashesVerified": true,
+      "actualOriginalExit": 1,
+      "actualWrapperExit": 1
+    },
+    {
+      "id": "n2-qual-whole-stageb-02",
+      "log": "235b2eee033e27243ecabfa6d2eeec512ad5d2f170dc8c915154aefbaa6e58de",
+      "receipt": "ff31485eff59673b79645ff7a949c783b6b188411c5feacb0849d573cac00d8d",
+      "cleanup": "a266bea3a7b2b584e12de8e7f50bf837719cb3facf109b6171d648436c050ab4",
+      "rawHashesVerified": true,
+      "actualOriginalExit": 1,
+      "actualWrapperExit": 1
+    }
+  ],
+  "originalPrimaryWindowVerifiedIdle": true,
+  "independentTaskStatesVerifiedCompleted": true,
+  "independentReviewerResourcesVerifiedReleased": true,
+  "requirementAudit": [
+    {
+      "requirement": "original ClaudeCode Orca task binding",
+      "status": "satisfied_functional_structured_binding",
+      "evidence": [
+        "msg_e09dfb146433",
+        "msg_480c3a681177"
+      ],
+      "limit": "automatic process recognition remains unsupported; official context-only task/report route qualified"
+    },
+    {
+      "requirement": "ONLY two frozen111/112 signal test code paths",
+      "status": "satisfied",
+      "evidence": [
+        "115-signal-finality-static-return.json",
+        "source25_current_rehash",
+        "inventory_exact_two_leaf_delta"
+      ]
+    },
+    {
+      "requirement": "one actual named S2 qualification",
+      "status": "satisfied",
+      "evidence": [
+        "signal-qual-s2-01: actual1pass/original0/wrapper0",
+        "168f9bdfb649d6566506b749f98dd5086cc9371167c3f8a003777d5435f0a7ae"
+      ]
+    },
+    {
+      "requirement": "one NEW COMPLETE P5-03",
+      "status": "satisfied",
+      "evidence": [
+        "isolated6/main1506_allpass",
+        "original0/wrapper0",
+        "77828eba1e830a8816579bafe0c131a34b5c3c3fbd32b4aa395f1112c9dd40fd"
+      ]
+    },
+    {
+      "requirement": "TWO independent noncontributor I1 decisions",
+      "status": "satisfied",
+      "evidence": [
+        "msg_c4308baef0fe",
+        "msg_e8e84cca9814"
+      ]
+    },
+    {
+      "requirement": "contracts/thresholds unchanged, negatives retained",
+      "status": "satisfied",
+      "evidence": [
+        "production_and_manifest_pins_unchanged",
+        "historical_negative_raw_hashes_verified"
+      ]
+    },
+    {
+      "requirement": "stop on new429, no unauthorized live candidate",
+      "status": "satisfied_observed_scope",
+      "evidence": [
+        "no_new429_observed_or_reported",
+        "all_execution_flags_closed",
+        "no_candidate_invocation_or_grant_created"
+      ]
+    },
+    {
+      "requirement": "report program coordinate and next gate",
+      "status": "recorded",
+      "evidence": [
+        "119-signal-finality-codex-checkpoint.md"
+      ],
+      "coordinate": "V3/V3-5.10/Stage B/B-6",
+      "nextGate": "separately admitted fresh sealed candidate readiness; not started"
+    }
+  ],
+  "finalPlanningAndDiffChecks": [
+    {
+      "command": "python3 -B scripts/verify_v3_execution_control.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "goalCompletionAudit": "all_explicit_current_goal_requirements_verified_with_documented_binding_limit"
+}

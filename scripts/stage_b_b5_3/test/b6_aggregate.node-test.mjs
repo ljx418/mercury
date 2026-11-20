@@ -19,6 +19,7 @@ import {
   B6_AXIS_MINIMUM,
   B6_RUBRIC_AXES,
   evaluateB6Aggregate,
+  isPublishableSemanticNoGo,
 } from "../lib/b6_aggregate.mjs";
 import { buildCandidateAuthority } from "../lib/b6_authority.mjs";
 import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } from "../lib/registry.mjs";
@@ -208,6 +209,30 @@ test("B6 aggregate 6/10: a CRITICAL error fails", () => {
   const verdict = evaluate(rows, sentinel(authority), {}, authority);
   assert.equal(verdict.positive, false);
   assert.ok(codesOf(verdict).includes(B6_AGGREGATE_FAILURE.CRITICAL_ERROR));
+  assert.equal(isPublishableSemanticNoGo(verdict.failures), true);
+});
+
+test("B6 aggregate: an UNKNOWN critical error is invalid evidence, not a publishable semantic NO-GO", () => {
+  const authority = authorityFixture();
+  const rows = sixRows(authority);
+  rows[1].criticalErrors = ["callerInventedCriticalError"];
+  const verdict = evaluate(rows, sentinel(authority), {}, authority);
+  assert.equal(verdict.positive, false);
+  assert.ok(codesOf(verdict).includes(B6_AGGREGATE_FAILURE.CRITICAL_ERROR_INVALID));
+  assert.equal(isPublishableSemanticNoGo(verdict.failures), false);
+});
+
+test("B6 aggregate: a valid low score and sentinel reversal remain a publishable semantic NO-GO", () => {
+  const authority = authorityFixture();
+  const rows = sixRows(authority);
+  rows[2].axes.factualAccuracy = 3;
+  const repeated = sentinel(authority);
+  repeated.reviews[1].materialClaimVerdicts[0].verdict = "partially_supported";
+  const verdict = evaluate(rows, repeated, {}, authority);
+  assert.equal(verdict.positive, false);
+  assert.ok(codesOf(verdict).includes(B6_AGGREGATE_FAILURE.AXIS_BELOW_MINIMUM));
+  assert.ok(codesOf(verdict).includes(B6_AGGREGATE_FAILURE.SENTINEL_REVERSED));
+  assert.equal(isPublishableSemanticNoGo(verdict.failures), true);
 });
 
 test("B6 aggregate 7/10: a REVERSED sentinel fails", () => {

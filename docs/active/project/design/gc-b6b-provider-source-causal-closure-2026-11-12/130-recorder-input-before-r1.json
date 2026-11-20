@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "navia-private-fresh-six-recorder-design-inputs/v1",
+  "purpose": "two_file_PRIVATE_implementation_and_later_OFFLINE_qualification_only",
+  "captureState": {"implementationActivated": false, "qualificationActivated": false, "liveActivated": false},
+  "activationAuthority": "current_execution_control_only_captureState_is_historical_not_permission",
+  "candidateOperationIssued": false,
+  "sourceReadinessI1": {
+    "decision": "docs/active/project/design/gc-b6b-source-readiness-i1-decision-2026-11-12.md",
+    "sha256": "6129684e721453cfa44d59bf1488672b0f6b9e2c71400d887e3c264c34ea5e85",
+    "reviews": [
+      "01a1cbaf-21f1-7141-a102-87cc47eb528f",
+      "01a1cbaf-221f-7403-b815-39df97ef3df1"
+    ],
+    "sourceFreeze": {
+      "snapshot": "/home/administrator/navia-private/source-readiness-repair-20261111/static18/snapshot.json",
+      "sha256": "2b97158fe247a9ea692a801696f4e5798be91f09ea3b92eab7651a2a4437f487",
+      "digest": "3cfbae38edb0df14e5ccb05b06cd64c00223528cd97e420e5453f4601b511bae",
+      "sourceFiles": 12
+    },
+    "selectedInventory": {
+      "path": "/home/administrator/navia-private/source-readiness-repair-20261111/static18/selected-source-inventory.json",
+      "sha256": "992a85473b015b0e8b73c8a5ff12d433c0d7814ffcb5da85b0b66eb122c2bf77",
+      "digest": "e023edf000c951474af3d4c3e0d5721e8542073b82352700459455067cb68f87",
+      "selectedPaths": 2140,
+      "universalExtraFileOrDependencyProof": false
+    }
+  },
+  "privateRoot": "/home/administrator/navia-private/b6-fresh-six-recorder-20261112",
+  "allowedNewSourceFiles": [
+    "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/run_once.py",
+    "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py"
+  ],
+  "before": {
+    "privateRootExists": false,
+    "sourceFilesExist": false
+  },
+  "newRootMode": "0700",
+  "newSourceMode": "0600",
+  "privateDataAuthority": "Codex_only_separately_activated_scope_inventory_pins_retention_no_live_inputs_now",
+  "reviewedPrivateReference": {"path": "/home/administrator/navia-private/b6-binding-observation-operator-20261109/observe_once.mjs", "sha256": "58ac9fc00dd39969d492ed3e9d623f2a7f0b64e52b51b998ac16b3f44ff3c3d5", "functions": ["cookieBindingVerdict", "environmentRefusalCodes", "lockedProviderBindingVerdict"], "executionAllowed": false, "qualificationInherited": false},
+  "spentCandidateReference": {"path": "/home/administrator/navia-private/b6b-20261109T130305Z/run_once.py", "sha256": "7f5502fb4e7edfb1ea62e4a4722e09cd27dfd340939d52913b1de8afe2164555", "executionAllowed": false, "operationRemainsSpent": true},
+  "nodeExecutable": {
+    "path": "/usr/bin/node",
+    "sha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d"
+  },
+  "ownerPins": {
+    "scripts/stage_b_b5_3/prepare_candidate.mjs": "ae4fe70629a9094056a5ebac4f3808028cf4f07dd8a75d76b1a18c13e39372ec",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9dd4a3164ccd65dbb5a6adc56ca5e8bd671e038f7ef5a6bef850da7c0a956274",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "c905a15f8e7f7a1980ce70dd4bb110308f122bfbf8d5e0e98366d5542c6b6142",
+    "scripts/stage_b_b5_3/sequencer.mjs": "ed0fc1ec034f0dee7946b0c658ec1e2db17b9459b4cfe30a08943eb74c58fe6a",
+    "scripts/stage_b_b5_3/lib/candidate_dependencies.mjs": "bbc92082581240dd832db443b3252f72a964c9e7d605d9b6988077e8e0effc0c",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "96b512052eaa98c2785e8750b97cb058be3570fc9b07ec603b5d2a02d0e8888f",
+    "scripts/stage_b_b5_3/lib/browser_scratch.mjs": "f970a831d52e051919d57852b8cae2fd6f7b550d0166f39cbc163b128f1e19be",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "89c5487b4024450af40f08232f81ce90775b3b6d10e7b7aa2347d813d1cf6cef",
+    "scripts/stage_b_b5_3/lib/contracts.mjs": "4349868e367f3d0be595268233456b716a69a56f73194eef346cf3d079c5a0c8",
+    "scripts/stage_b_b5_3/lib/authorization.mjs": "6bbd44a7517738791ea1adb74cb48e7c4e37652accc1b9cb6c4f7ab0f4b47776",
+    "scripts/stage_b_b5_3/lib/process_ownership.mjs": "51c431f8e8bd9dff20070c5b45b0c132e77638b73de18a414d170f3aca282072",
+    "scripts/stage_b_b5_3/lib/review_protocol.mjs": "931cd54169442dbccb48b66c334716d962ca53a48a4409c5fa9856098b0f8f33",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "75fb85e18bd4b6739833e0566e0ad4409d799f5c6a9903ce8154e3f5fe3d356c",
+    "scripts/stage_b_b5_3/lib/retention_ledger.mjs": "d2ce803759b1688ccc56e87489250170b18f91b672969e0a620d01519313b1bf",
+    "scripts/stage_b_b5_3/lib/public_evidence.mjs": "763d1f6787eb3b536e4264a434a476942ab2b5f6e2c6181f0dbf9e1e5656b548"
+  },
+  "qualificationTools": {
+    "root": "/home/administrator/navia-private/b6ae-c/wrappers/",
+    "pins": {
+      "wrapper": "39e33d894057e884293f843f23ee6e8fb92312aa9ff351480820dce42e80b692",
+      "guard": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+      "pythonProbe": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1",
+      "carrier": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+      "assetHelper": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1",
+      "nodeGuard": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+      "nodeProbe": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+    }
+  },
+  "qualification": {
+    "mode": "off",
+    "environment": {"NAVIA_OPERATOR_STAGEB_MODE": "off"},
+    "invocationCorrection": {
+      "previousInputSha256": "ff3a9292800bcd0d33f18ad145cca30f5e4b00932d238197b14d70a3f19047cc",
+      "reason": "wrapper does not forward parent bytecode environment; explicit interpreter -B required",
+      "automaticWrapperModuleEntryMeasurement": false,
+      "explicitModulePinsAndLoadedPackageCheckRequired": true,
+      "activation": "pending_independent_review_no_tests_executed"
+    },
+    "pythonModulePins": {
+      "/mnt/c/workSpace/navia/services/local-runtime/.venv/lib/python3.12/site-packages/pytest/__init__.py": "ee37885c9583f843390684dfb496907f87a0905128e7a3cf4ad227f49ff34c2d",
+      "/mnt/c/workSpace/navia/services/local-runtime/.venv/lib/python3.12/site-packages/pytest/__main__.py": "37f8b6a3df1aef71336bce85e366db968ede153dd72ad4e60bebff79e279dc40"
+    },
+    "cwdArgument": "services/local-runtime",
+    "deadlineSeconds": 900,
+    "argv": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py"
+    ],
+    "outputRoot": "/home/administrator/navia-private/source-readiness-repair-20261111/fresh-recorder-qualification02",
+    "benignChildren": "verified_same_python_only_no_Node_Runtime_native_model_browser_network_or_credential",
+    "guardBootstrapAdditions": "disclosed_not_live_kernel_environment_measurement"
+  },
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "deletionReceiptRequired": true,
+  "assurance": {
+    "method": "actual_parent_popen_environment_and_pinned_owner_transform_review",
+    "downstreamEnvironmentObservation": "not_instrumented",
+    "livePerSourcePreSpawnGuard": false,
+    "executableCrossRuntimeParityClaimed": false
+  },
+  "publicProductContractsChanged": false,
+  "privateEffectiveBindingAmendment": {
+    "previousInputSha256": "82bdcfe715e147b22ffc3dc1909f8fed17fec52717f9332b3e53a02598b4a01f",
+    "architectureReviews": ["01a1cc26-3faf-7d80-ada5-ba61b986ea2d", "01a1cc26-3fd4-7bd0-97c2-aba456d57be6"],
+    "requiredBindings": ["PATH", "NAVIA_BROWSER_EXECUTABLE", "NAVIA_B6_BROWSER_SCRATCH_BASE", "NAVIA_MEDIA_TOOL_ROOT", "NAVIA_ASR_ROOT", "NAVIA_WP_B_VISION_PROVIDER_DB", "NAVIA_WP_B_EXTENSION_ROOT", "NAVIA_RUNTIME_PYTHON", "NAVIA_MEDIA_FFMPEG_PATH", "NAVIA_MEDIA_FFPROBE_PATH"],
+    "legacyChromeAlias": "optional_exact_equality_with_effective_browser",
+    "unknownInheritedOrFinalNaviaNamespace": "refused",
+    "nonPathBindings": "canonical_absolute_path_data",
+    "qualification01AcceptanceScopePreserved": true,
+    "qualification02Activated": false
+  }
+}

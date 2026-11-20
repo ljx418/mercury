@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-gc-b6x-validation/v1",
+  "commands": [
+    {
+      "name": "focused-conflict-and-existing-comprehension",
+      "result": "87 passed",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-full",
+      "result": "1358 passed, 3 skipped",
+      "exitCode": 0
+    },
+    {
+      "name": "stage-b-offline-isolated-runtime",
+      "result": "6 passed",
+      "exitCode": 0
+    },
+    {
+      "name": "stage-b-offline-remaining",
+      "result": "981 passed",
+      "exitCode": 0
+    },
+    {
+      "name": "git-diff-check",
+      "result": "clean",
+      "exitCode": 0
+    }
+  ],
+  "totalStageBOfflineAssertions": 987
+}

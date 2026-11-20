@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "navia-qualified-data-receipt/v1",
+  "atUtc": "2026-11-15T07:53:08.105Z",
+  "root": "/home/administrator/navia-private/b6-t107-v6-readiness-20261115T075049Z",
+  "sourceFiles": 26,
+  "typedLeaves": 2141,
+  "pathKindEntries": 2291,
+  "sourceOverlays": 0,
+  "mode": "readiness",
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+  ],
+  "deadlineSeconds": 1200,
+  "files": [
+    {
+      "file": "authority-before-baseline.json",
+      "sha256": "7d7f916eab59a184cb96b0afc8be952bfd0f3ea4fd9ecfe8ba65e6e7a3dc8bae",
+      "bytes": 1288,
+      "mode": 384
+    },
+    {
+      "file": "inputs-t107-v6-readiness-01.json",
+      "sha256": "b91c157930ebfa374cefef64da08f2964bd3eed39facb146e8ebb527898afde0",
+      "bytes": 23422,
+      "mode": 384
+    },
+    {
+      "file": "selected-source-inventory.json",
+      "sha256": "f4fab17088ac3d7127915236717538e8525ba332704a73a022b1350c6bac516f",
+      "bytes": 498533,
+      "mode": 384
+    },
+    {
+      "file": "source-entry-set.json",
+      "sha256": "16e8f2e1eacb655765328da5b8e5063d569c63b94000fd5435e65a4894ecc42c",
+      "bytes": 339222,
+      "mode": 384
+    }
+  ],
+  "claimCreated": false,
+  "targetStarted": false,
+  "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z"
+}

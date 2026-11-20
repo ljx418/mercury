@@ -1,0 +1,39 @@
+{
+  "originalExitCode": 0,
+  "httpStatus": 200,
+  "requestAttempts": 1,
+  "retries": 0,
+  "connectionClosed": true,
+  "productCapabilityPassed": true,
+  "capabilityStatusPersisted": true,
+  "candidate": false,
+  "newCandidateIssued": false,
+  "credentialValueLengthDigestRecorded": false,
+  "responseBodyRecorded": false,
+  "retention": {
+    "schemaVersion": "v3-5.10-b6-retention-public/v1",
+    "runId": "provider-capability-qualification-20261109T125850Z",
+    "artifactKind": "provider-capability-diagnostic",
+    "diagnosisOnly": true,
+    "eligibleAsCandidateRow": false,
+    "eligibleAsBlindReviewInput": false,
+    "eligibleAsSentinel": false,
+    "eligibleAsFutureMachineGateEvidence": false,
+    "impliesB7Authorization": false,
+    "owner": "Codex",
+    "deadlineUtc": "2026-11-16T13:10:00.000Z",
+    "deletionReceiptRequired": true,
+    "deletionReceiptState": "required-not-received",
+    "rootReference": "67adb86356cf1b503cacc5b34345553715993b1d87202689d20d106fbf42ccc2",
+    "digestCount": 7,
+    "digests": [
+      "10ec749f2a22620c3eccb440725b4634b5bc508d9d57c87cda89cae1a0d8a1eb",
+      "26db2cf6c6cce3d94fc9f31dea533e158e25940ba2f8b6cc31635e3ab79d15cb",
+      "4338dcda716297c96c11d0e39ede3b553744f42eee90906b68c3d2c5e25e48bd",
+      "9c5d4ae1977a1de8da254a8bf0d3bafc64a3bf0bb24889dea316ff9a633833b9",
+      "b55e5efd80d8e70df77653f70e71e99da1c62dc3ab3aa1e10e16b2d13ac3a374",
+      "e3763e0e4504f23ccb55db5db62516c56e41396af8519561dea589a1f98eb051",
+      "fb6d5bdd169434a09a39c07cb703031a4ce40deb6694d944b02e33f0638f964c"
+    ]
+  }
+}

@@ -36,6 +36,16 @@ export const productPreflight = await import(
   `file://${path.join(productLib, "preflight.mjs").replaceAll("\\", "/")}`
 );
 /**
+ * The WP-B owned Chrome startup helpers.
+ *
+ * They are the SUPPORTED pattern for an owned browser: the owned spawn, the
+ * bounded CDP polling and the browser-level `Extensions.loadUnpacked`. The
+ * B-6 harness reuses them instead of forking a second CDP or cleanup owner.
+ */
+export const ownedChromeHelpers = await import(
+  `file://${path.join(productLib, "chrome.mjs").replaceAll("\\", "/")}`
+);
+/**
  * The PRODUCT harness error class.
  *
  * It is the STABLE marker of an external-input block: the product refuses an

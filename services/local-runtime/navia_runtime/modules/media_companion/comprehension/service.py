@@ -1,16 +1,27 @@
 from __future__ import annotations
 
 import hashlib
+import fcntl
 import json
 import logging
 import math
+import os
 import re
+import secrets
+import stat
+import time
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 
 from ..outline import canonical_hash
 from ..task_store import MediaTaskStore, MediaTaskStoreError
+from .attempt_journal import (
+    JOURNAL_STATE_INVALID,
+    ProviderAttemptJournal,
+    bind_attempt_observer,
+)
 from .quality import compose_brief_from_validated_claims, validate_grounded_comprehension
 from .synthesis import GroundedSynthesisReceipt, MiniMaxGroundedSynthesisProvider, synthesis_style
 
@@ -41,6 +52,10 @@ _INPUT_REFUSAL_MESSAGES = {
 }
 _INPUT_REFUSAL_CODES = frozenset(_INPUT_REFUSAL_MESSAGES)
 logger = logging.getLogger(__name__)
+_SEMANTIC_MAX_BYTES = 16777216
+# Private fixed-field control records fit within this slice of the existing
+# metadata budget; this is not a new product payload limit.
+_SEMANTIC_INTENT_MAX_BYTES = 4096
 
 
 def _stable_id(prefix: str, *parts: object, length: int) -> str:
@@ -82,16 +97,144 @@ class MediaComprehensionService:
         private_evidence_root: str | Path,
         synthesis_provider_factory: Callable[[], MiniMaxGroundedSynthesisProvider] | None = None,
         input_authority: Any | None = None,
+        storage_accountant: Any | None = None,
     ) -> None:
         self._store = store
         self._private_root = Path(private_evidence_root).resolve()
         self._synthesis_provider_factory = synthesis_provider_factory
+        # GC-B6AE-C (F1): the durable capacity owner. The published semantic
+        # bytes are charged against the SAME persistent quota as the display
+        # generations, so a semantic publication is never free.
+        if storage_accountant is None:
+            from ..display_representation.storage import DisplayStorageAccountant
+
+            storage_accountant = DisplayStorageAccountant(self._private_root.parent)
+        self._storage_accountant = storage_accountant
         # The ONE composition point that binds the input of a task to the
         # grounded chain. When no authority is injected, the service composes
         # the default one from the durable owners of the SAME Runtime: the
         # local-import binding and the task's dependency lease.
         self._input_authority = input_authority
         self._default_input_authority: Any | None = None
+
+    def semantic_projection(self, task_id: str, expected_revision: int | None = None) -> dict[str, Any] | None:
+        """The V2.1 ONLY semantic projection of a task.
+
+        Preserve the immutable derivative's chapter identities without changing
+        the legacy workspace projection or its outline identity formula.
+        """
+
+        head = self._store.head(task_id)
+        if head is None or not head.get("semanticGenerationId"):
+            return None
+        projection = self.get(task_id, expected_revision)
+        if not isinstance(projection, dict):
+            return None
+        if projection.get("schemaVersion") != "v3-media-workspace-comprehension-projection/v2":
+            return None
+        quality = dict(projection.get("quality") or {})
+        if quality.get("mode") != "grounded_model":
+            return None
+        status = quality.get("status")
+        if status not in {"complete", "limited"}:
+            return None
+        grounded = projection.get("grounded")
+        if not isinstance(grounded, dict) or not grounded.get("brief"):
+            return None
+        authorization = dict(projection.get("authorization") or {})
+        if authorization.get("groundedTextCloudStatus") != "granted":
+            return None
+        task = projection["task"]
+        catalog = projection.get("evidenceCatalog") or []
+        if (task.get("taskId") != task_id or not catalog
+                or any(item.get("taskId") != task_id for item in catalog)
+                or catalog != sorted(catalog, key=lambda item: (
+                    item["timestampStartMs"], item["timestampEndMs"], item["evidenceId"]))):
+            return None
+        evidence_sha256 = canonical_hash([
+            {key: item[key] for key in ("evidenceId", "contentSha256", "timestampStartMs", "timestampEndMs")}
+            for item in catalog
+        ])
+        derivative = self._load_grounded_v2_1(task_id, task["taskRevision"], evidence_sha256)
+        if derivative is None or derivative["binding"].get("sourceIdentity") != task["sourceIdentity"]:
+            return None
+        source_chapters = derivative.get("chapters")
+        outline = dict(projection["outline"])
+        chapters = outline.get("chapters")
+        if (not isinstance(source_chapters, list) or not source_chapters
+                or not isinstance(chapters, list) or len(chapters) != len(source_chapters)):
+            return None
+        ids = [chapter.get("chapterId") for chapter in source_chapters]
+        if (any(not isinstance(value, str) or not re.fullmatch(r"chapter_[a-f0-9]{16}", value) for value in ids)
+                or len(set(ids)) != len(ids)
+                or any(chapter.get("order") != index for index, chapter in enumerate(source_chapters))):
+            return None
+        result = {
+            "summary": derivative["brief"]["text"],
+            "chapters": [{**chapter, "keyPoints": [chapter["thesis"]], "evidenceNote": ""}
+                         for chapter in source_chapters],
+        }
+        expected_chapters = self._synthesized_chapters(task_id, task["taskRevision"], catalog, result)
+        outline_id = _stable_id(
+            "outline", task_id, task["taskRevision"], "grounded-v2", evidence_sha256,
+            canonical_hash(result), "structured", length=32,
+        )
+        if (chapters != expected_chapters or task.get("outlineId") != outline_id
+                or outline.get("outlineId") != outline_id
+                or outline.get("taskId") != task_id or outline.get("taskRevision") != task["taskRevision"]
+                or outline.get("summary") != derivative["brief"]["text"]
+                or outline.get("contentSha256") != canonical_hash({
+                    key: value for key, value in outline.items() if key != "contentSha256"})
+                or any(grounded.get(key) != derivative.get(key) for key in ("brief", "claims", "regions"))
+                or quality.get("status") != derivative["quality"]["status"]
+                or quality.get("failureCodes") != derivative["quality"]["failureCodes"]
+                or any(authorization.get(key) != derivative["receipt"][key]
+                       for key in ("providerId", "modelId", "outboundDerivedTextSha256"))):
+            return None
+        nodes = projection["mindmap"].get("nodes") or []
+        if not nodes or nodes[0].get("kind") != "root" or not isinstance(nodes[0].get("label"), str):
+            return None
+        title = nodes[0]["label"]
+        if (outline.get("title") != title[:240]
+                or projection["timeline"] != self._timeline(outline_id, chapters, catalog)
+                or projection["mindmap"] != self._mindmap(outline_id, task_id, title, chapters)):
+            return None
+        # Only IDs change here; semantic text, windows and evidence stay exact.
+        chapters = [{**chapter, "chapterId": source["chapterId"]}
+                    for chapter, source in zip(chapters, source_chapters)]
+        outline["chapters"] = chapters
+        outline.pop("contentSha256")
+        outline["contentSha256"] = canonical_hash(outline)
+        timeline = self._timeline(outline_id, chapters, catalog)
+        mindmap = self._mindmap(outline_id, task_id, title, chapters)
+        if self._store.head(task_id) != head:
+            return None
+        # The style fields of the semantic projection are always null: the
+        # style risk belongs to the workspace projection, not to the
+        # semantic product.
+        quality["style"] = None
+        quality["styleRisk"] = None
+        return {
+            "schemaVersion": "navia-semantic-projection/v1",
+            "task": dict(projection["task"]),
+            "authorization": {
+                "groundedTextCloudStatus": authorization.get("groundedTextCloudStatus"),
+                "providerId": authorization.get("providerId"),
+                "modelId": authorization.get("modelId"),
+                "outboundDerivedTextSha256": authorization.get("outboundDerivedTextSha256"),
+                "rawMediaUploadCount": int(authorization.get("rawMediaUploadCount") or 0),
+            },
+            "quality": quality,
+            "grounded": {
+                "brief": dict(grounded["brief"]),
+                "claims": [dict(item) for item in grounded.get("claims") or []],
+                "regions": [dict(item) for item in grounded.get("regions") or []],
+            },
+            "evidenceCatalog": [dict(item) for item in projection.get("evidenceCatalog") or []],
+            "outline": outline,
+            "timeline": timeline,
+            "mindmap": mindmap,
+        }
 
     def get(self, task_id: str, expected_revision: int | None = None) -> dict[str, Any]:
         task = self._store.get(task_id)
@@ -110,11 +253,15 @@ class MediaComprehensionService:
             {key: item[key] for key in ("evidenceId", "contentSha256", "timestampStartMs", "timestampEndMs")}
             for item in ordered
         ])
-        grounded_v2 = (
-            self._load_grounded_v2_1(task_id, task["revision"], evidence_sha256)
-            or self._load_grounded_v2(task_id, task["revision"], evidence_sha256)
+        semantic_head = self._store.head(task_id)
+        has_semantic_head = bool(semantic_head and semantic_head.get("semanticGenerationId"))
+        grounded_v2 = self._load_grounded_v2_1(task_id, task["revision"], evidence_sha256)
+        if grounded_v2 is None and not has_semantic_head:
+            grounded_v2 = self._load_grounded_v2(task_id, task["revision"], evidence_sha256)
+        synthesis = (
+            self._load_synthesis(task_id, task["revision"], evidence_sha256)
+            if grounded_v2 is None and not has_semantic_head else None
         )
-        synthesis = self._load_synthesis(task_id, task["revision"], evidence_sha256) if grounded_v2 is None else None
         grounded_result = None
         if grounded_v2 is not None:
             grounded_result = {
@@ -217,29 +364,56 @@ class MediaComprehensionService:
         response, a transcript, an evidence text, a title, a Cookie, a key, a
         private path, raw media or an evidence id.
         """
-        from .diagnostics import build_stage_b_diagnostic
+        from .diagnostics import (
+            DIAGNOSTIC_SET_SCHEMA_VERSION,
+            build_stage_b_diagnostic,
+        )
 
-        stages: list[dict[str, Any]] = []
-        for entry in getattr(provider, "stage_b_diagnostics", []) or []:
-            if isinstance(entry, dict):
-                stages.append(entry)
-        stages.append(build_stage_b_diagnostic(
-            stage=stage,
-            failure_code=failure_code,
-            candidate=candidate,
-            evidence=evidence,
-            final_outcome="fail_closed",
-            provider_outbound_http_attempts=self._provider_outbound_attempts(provider),
-        ))
-        payload = {
-            "schemaVersion": "v3-media-grounded-chapter-diagnostic-set/v1",
-            "taskId": task_id,
-            "stages": stages,
-        }
+        try:
+            stages: list[dict[str, Any]] = []
+            for entry in getattr(provider, "stage_b_diagnostics", []) or []:
+                if isinstance(entry, dict):
+                    stages.append(entry)
+            stages.append(build_stage_b_diagnostic(
+                stage=stage,
+                failure_code=failure_code,
+                candidate=candidate,
+                evidence=evidence,
+                final_outcome="fail_closed",
+                provider_outbound_http_attempts=self._provider_outbound_attempts(provider),
+                provider_transport=self._provider_transport(provider),
+            ))
+            payload = {
+                "schemaVersion": DIAGNOSTIC_SET_SCHEMA_VERSION,
+                "taskId": task_id,
+                "stages": stages,
+            }
+        except Exception:  # noqa: BLE001 - a diagnostic is a record, never a gate
+            # The collection of the ACTUAL facts must never change the
+            # failure the caller sees: a defect in the private diagnostic
+            # is never a new refusal and never a masked one.
+            logger.warning(
+                "V3510B_DIAGNOSTIC_BUILD_FAILED taskId=%s stage=%s", task_id, stage,
+            )
+            return
         try:
             directory = self._private_root / "diagnostics" / task_id
             directory.mkdir(parents=True, exist_ok=True, mode=0o700)
             target = directory / "stage-b-diagnostic.json"
+            # The stages of the EARLIER routes of THIS task are RETAINED:
+            # the initial, the repair and the terminal facts of one task
+            # are one trail and the last write never erases the earlier
+            # ones.  A record of another task or of another private
+            # profile is never merged.
+            retained = self._retained_stages(target, task_id)
+            known = {
+                json.dumps(stage, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                for stage in payload["stages"]
+            }
+            payload["stages"] = [
+                stage for stage in retained
+                if json.dumps(stage, ensure_ascii=False, sort_keys=True, separators=(",", ":")) not in known
+            ] + payload["stages"]
             temporary = target.with_name(target.name + ".tmp")
             temporary.write_bytes(
                 json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -255,6 +429,33 @@ class MediaComprehensionService:
             logger.warning("V3510B_DIAGNOSTIC_WRITE_FAILED taskId=%s stage=%s", task_id, stage)
 
     @staticmethod
+    def _retained_stages(target: Any, task_id: str) -> list[dict[str, Any]]:
+        """The stages of the CURRENT private set of THIS task, if any.
+
+        The ONE owner of the private chapter diagnostic decides whether
+        the previous record is admissible: a missing, an unreadable, a
+        foreign, a malformed, a mixed or an HISTORICAL record is refused
+        WHOLESALE.  It is never repaired, never partially retained and
+        never merged into the next record, and the newly collected
+        diagnostic is never lost because of it.
+        """
+
+        from .diagnostics import chapter_diagnostic_set_is_admissible
+
+        try:
+            parsed = json.loads(Path(target).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+        if not isinstance(parsed, dict) or parsed.get("taskId") != task_id:
+            return []
+        if not chapter_diagnostic_set_is_admissible(parsed):
+            logger.warning(
+                "V3510B_DIAGNOSTIC_HISTORY_REFUSED taskId=%s", task_id,
+            )
+            return []
+        return [dict(stage) for stage in parsed["stages"]]
+
+    @staticmethod
     def _provider_outbound_attempts(provider: Any) -> int | None:
         """The ACTUAL number of outbound Provider HTTP attempts.
 
@@ -265,6 +466,55 @@ class MediaComprehensionService:
         if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
             return value
         return None
+
+    @staticmethod
+    def _provider_transport(provider: Any) -> dict[str, Any]:
+        """The ACTUAL Provider transport facts of the CURRENT adapter.
+
+        The count is KNOWN only when the adapter instrumented its own HTTP
+        boundary AND its own observations account for EVERY attempt the
+        adapter reports.  The task-scoped attempts that a PREVIOUS adapter
+        instance already made were never observed: the count stays UNKNOWN,
+        the missing attempts are never invented and an UNKNOWN count is
+        never a zero physical request count.
+        """
+
+        from .diagnostics import (
+            build_provider_transport,
+        )
+
+        observations = getattr(provider, "provider_transport_observations", None)
+        if not isinstance(observations, dict):
+            return build_provider_transport(attempt_count_known=False)
+        known = observations.get("attemptCountKnown")
+        attempts = observations.get("attempts")
+        if type(known) is not bool or not known or not isinstance(attempts, list):
+            return build_provider_transport(attempt_count_known=False)
+        records = [attempt for attempt in attempts if isinstance(attempt, dict)]
+        total = MediaComprehensionService._provider_outbound_attempts(provider)
+        if not (
+            isinstance(total, int)
+            and not isinstance(total, bool)
+            and total == len(records)
+        ):
+            # The observations of THIS instance do not account for EVERY
+            # attempt the adapter reports.  The count stays UNKNOWN: the
+            # missing attempts are NEVER padded with invented records and
+            # a task baseline is never a per-adapter proof.
+            return build_provider_transport(attempt_count_known=False)
+        return build_provider_transport(attempt_count_known=True, attempts=records)
+
+    @staticmethod
+    def _provider_current_receipt(provider: Any) -> GroundedSynthesisReceipt | None:
+        """Return the adapter's current receipt without inventing a count."""
+        snapshot = getattr(provider, "current_grounded_receipt", None)
+        if not callable(snapshot):
+            return None
+        try:
+            value = snapshot()
+        except Exception:  # pragma: no cover - an optional diagnostic surface
+            return None
+        return value if isinstance(value, GroundedSynthesisReceipt) else None
 
     @staticmethod
     def _provider_receipt_extras(provider: Any) -> dict[str, Any]:
@@ -355,6 +605,31 @@ class MediaComprehensionService:
             "text": item["text"],
         } for item in ordered]
         provider = self._synthesis_provider_factory()
+        # GC-B6Q: the DURABLE outbound attempt journal of THIS task. It is
+        # created BEFORE the first send, so a Runtime that dies before any
+        # send still proves ZERO, and an attempt that was sent and whose
+        # response was lost is still counted. The binding is INTERNAL: it
+        # never changes a public endpoint, a public schema or a response.
+        attempt_journal = ProviderAttemptJournal(self._private_root, task_id)
+        if not attempt_journal.ensure():
+            # The durable attempt journal could not be created: the synthesis
+            # is refused BEFORE any outbound send.
+            raise MediaTaskStoreError(
+                "V352_SYNTHESIS_RESPONSE_INVALID",
+                "The durable outbound attempt journal could not be created.",
+                status=502,
+            )
+        attempt_state = attempt_journal.state()
+        if attempt_state.state == JOURNAL_STATE_INVALID:
+            # An INVALID existing journal is TERMINAL: it is never treated as
+            # absent and it is never replaced by a reported count.
+            raise MediaTaskStoreError(
+                "V352_SYNTHESIS_RESPONSE_INVALID",
+                "The durable outbound attempt journal is invalid.",
+                status=502,
+            )
+        attempt_baseline = attempt_state.count or 0
+        bind_attempt_observer(provider, attempt_journal.observer(), attempt_baseline)
         # The Provider's receipt extras (attempt id, request/response digests,
         # latency, finish reason) are a record of the request that ALREADY
         # HAPPENED. They are therefore read AFTER the request, never before it:
@@ -506,6 +781,125 @@ class MediaComprehensionService:
                         source_claim_indexes=composition.source_claim_indexes,
                         **validation_args,
                     )
+            # A disclosed evidence conflict is an honest, publishable LIMITED
+            # result, but the same Provider may still be able to resolve it by
+            # narrowing unsupported statements or selecting consistent direct
+            # evidence. Spend only the remaining task-wide request budget and
+            # accept the regenerated candidate only when the unchanged
+            # independent validator proves it COMPLETE. Any refusal, malformed
+            # response, persistent conflict or new quality defect preserves the
+            # original limited derivative byte-for-byte.
+            recoverable_conflict_failures = {
+                "V3510B_EVIDENCE_CONFLICT_UNRESOLVED",
+                "V3510B_BRIEF_COVERAGE_INSUFFICIENT",
+            }
+            current_failure_codes = set(derivative["quality"]["failureCodes"])
+            if (
+                "V3510B_EVIDENCE_CONFLICT_UNRESOLVED" in current_failure_codes
+                and current_failure_codes.issubset(recoverable_conflict_failures)
+            ):
+                resolve_conflict = getattr(provider, "resolve_conflict_v2", None)
+                if resolve_conflict is not None:
+                    original_derivative = derivative
+                    original_candidate = candidate
+
+                    def retain_original_with_current_receipt(
+                        current_receipt: GroundedSynthesisReceipt,
+                    ) -> None:
+                        nonlocal derivative, receipt, provider_receipt_extras, validation_args
+                        current_extras = self._provider_receipt_extras(provider)
+                        current_args = {
+                            **validation_args,
+                            "provider_receipt_extras": current_extras,
+                        }
+                        derivative = validate_grounded_comprehension(
+                            original_candidate,
+                            ordered,
+                            receipt=self._receipt_dict(current_receipt),
+                            **current_args,
+                        )
+                        receipt = current_receipt
+                        provider_receipt_extras = current_extras
+                        validation_args = current_args
+
+                    try:
+                        resolved_candidate, resolved_receipt = resolve_conflict(
+                            title=title,
+                            evidence=outbound,
+                            candidate=candidate,
+                            style=style,
+                        )
+                        resolved_extras = self._provider_receipt_extras(provider)
+                        resolved_args = {
+                            **validation_args,
+                            "provider_receipt_extras": resolved_extras,
+                        }
+                        resolved_derivative = validate_grounded_comprehension(
+                            resolved_candidate,
+                            ordered,
+                            receipt=self._receipt_dict(resolved_receipt),
+                            **resolved_args,
+                        )
+                        # Conflict resolution can honestly leave only brief
+                        # coverage unresolved. Reuse the existing deterministic
+                        # claim composer in that exact case, then require the
+                        # unchanged independent validator to prove COMPLETE.
+                        resolved_candidate_for_publication = resolved_candidate
+                        if resolved_derivative["quality"]["failureCodes"] == [
+                            "V3510B_BRIEF_COVERAGE_INSUFFICIENT"
+                        ]:
+                            composition = compose_brief_from_validated_claims(
+                                resolved_candidate,
+                                ordered,
+                                task_id=task_id,
+                                task_revision=expected_revision,
+                                media_duration_ms=validation_args["media_duration_ms"],
+                            )
+                            if composition is not None:
+                                resolved_candidate_for_publication = composition.candidate
+                                resolved_derivative = validate_grounded_comprehension(
+                                    composition.candidate,
+                                    ordered,
+                                    receipt=self._receipt_dict(resolved_receipt),
+                                    brief_origin="deterministic_claim_composer",
+                                    source_claim_indexes=composition.source_claim_indexes,
+                                    **resolved_args,
+                                )
+                        if resolved_derivative["quality"]["status"] == "complete":
+                            candidate = resolved_candidate_for_publication
+                            receipt = resolved_receipt
+                            provider_receipt_extras = resolved_extras
+                            validation_args = resolved_args
+                            derivative = resolved_derivative
+                        else:
+                            self._write_stage_b_diagnostic(
+                                task_id=task_id,
+                                stage="provider_conflict_resolution",
+                                failure_code=(resolved_derivative["quality"]["failureCodes"] or [
+                                    "V3510B_EVIDENCE_CONFLICT_UNRESOLVED",
+                                ])[0],
+                                candidate=resolved_candidate,
+                                evidence=ordered,
+                                provider=provider,
+                            )
+                            retain_original_with_current_receipt(resolved_receipt)
+                    except MediaTaskStoreError as conflict_error:
+                        self._write_stage_b_diagnostic(
+                            task_id=task_id,
+                            stage="provider_conflict_resolution",
+                            failure_code=conflict_error.code,
+                            candidate=None,
+                            evidence=ordered,
+                            provider=provider,
+                        )
+                        current_receipt = self._provider_current_receipt(provider)
+                        if (
+                            current_receipt is not None
+                            and current_receipt.request_count > receipt.request_count
+                        ):
+                            retain_original_with_current_receipt(current_receipt)
+                        else:
+                            derivative = original_derivative
             # G1: the authority is checked again immediately before the
             # atomic publication, so a task that moved during the Provider
             # call can never publish.
@@ -521,6 +915,271 @@ class MediaComprehensionService:
             self._save_synthesis(task_id, expected_revision, evidence_sha256, result, receipt, style, style_risk)
         return self.get(task_id, expected_revision)
 
+    def _publish_semantic_generation(
+        self,
+        task_id: str,
+        revision: int,
+        evidence_sha256: str,
+        derivative: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Record the published V2.1 bytes as an immutable semantic generation."""
+
+        from ..display_representation.contracts import canonical_hash as contract_canonical_hash
+        from ..display_representation.identity import derive_generation_id
+
+        payload = json.dumps(
+            derivative, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        receipt = derivative.get("receipt")
+        if not isinstance(receipt, dict):
+            raise MediaTaskStoreError(
+                "V3510B_PROVIDER_RESPONSE_INVALID",
+                "The published derivative does not carry a provider receipt.",
+                status=500,
+            )
+        if len(payload) > _SEMANTIC_MAX_BYTES:
+            from ..display_representation.storage import StorageQuotaError
+
+            raise StorageQuotaError("The semantic object exceeds its fixed reservation", scope="semantic", task_id=task_id)
+        digest = hashlib.sha256(payload).hexdigest()
+        with self._semantic_publication_lock():
+            self._recover_semantic_publications_locked()
+            existing = self._store.find_semantic_generation(
+                task_id, task_revision=revision, evidence_catalog_sha256=evidence_sha256,
+                derivative_sha256=digest,
+            )
+            generation_id = (
+                existing["generationId"] if existing is not None
+                else derive_generation_id(task_id, revision, evidence_sha256, digest)
+            )
+            relative = (
+                existing["relativePath"] if existing is not None
+                else f"semantic-generations/{task_id}/{generation_id}/derivative.json"
+            )
+            path = self._semantic_owned_path(relative)
+            if existing is not None and self._read_semantic_bytes(path) != payload:
+                raise MediaTaskStoreError("DISPLAY_SOURCE_DRIFT", "Immutable semantic bytes changed.", status=409)
+            _, intent = self._semantic_intent(
+                task_id, generation_id, relative, digest, len(payload), retain=path.exists()
+            )
+            # The intent names the reservation BEFORE admission. A crash at
+            # either boundary cannot leave written bytes without an owner.
+            self._reserve_semantic_intent(intent)
+            self._semantic_mkdir(path.parent)
+            if path.exists():
+                if self._read_semantic_bytes(path) != payload:
+                    raise MediaTaskStoreError("DISPLAY_SOURCE_DRIFT", "Immutable semantic bytes changed.", status=409)
+            else:
+                self._write_semantic_file(path, payload)
+            # Do not free anything on an exception: COMMIT may already have
+            # happened. Recovery queries the durable row before any deletion.
+            published = self._store.publish_semantic_generation(
+                task_id,
+                generation_id=generation_id,
+                task_revision=revision,
+                evidence_catalog_sha256=evidence_sha256,
+                derivative_sha256=digest,
+                provider_receipt_sha256=contract_canonical_hash(receipt),
+                relative_path=relative,
+                byte_length=len(payload),
+            )
+            self._storage_accountant.settle(
+                intent["reservationId"], actual_bytes=len(payload)
+            )
+            return published
+
+    @contextmanager
+    def _semantic_publication_lock(self):
+        self._private_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        path = self._private_root / "semantic-publication.lock"
+        descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        try:
+            deadline = time.monotonic() + 10
+            while True:
+                try:
+                    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise MediaTaskStoreError("DISPLAY_SOURCE_DRIFT", "Semantic publication is busy.", status=409)
+                    time.sleep(0.05)
+            yield
+        finally:
+            os.close(descriptor)
+
+    def _semantic_owned_path(self, relative: str) -> Path:
+        parts = Path(relative).parts
+        if not parts or Path(relative).is_absolute() or any(part in {"..", "."} for part in parts):
+            raise OSError("Invalid semantic ownership path")
+        path = self._private_root
+        for part in parts:
+            path = path / part
+            if path.is_symlink():
+                raise OSError("A semantic ownership path is a symbolic link")
+        if not path.resolve().is_relative_to(self._private_root):
+            raise OSError("Semantic ownership escaped its root")
+        return path
+
+    @staticmethod
+    def _read_semantic_bytes(path: Path, *, limit: int = _SEMANTIC_MAX_BYTES) -> bytes:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            facts = os.fstat(descriptor)
+            if not stat.S_ISREG(facts.st_mode) or facts.st_size > limit:
+                raise OSError("Semantic payload exceeds its read budget or is not a regular file")
+            with os.fdopen(descriptor, "rb", closefd=False) as stream:
+                payload = stream.read(limit + 1)
+            # Keep the allocation bounded even if the same file grows after
+            # fstat; the opened descriptor also pins the object being read.
+            if len(payload) > limit:
+                raise OSError("Semantic payload exceeds its read budget")
+            return payload
+        finally:
+            os.close(descriptor)
+
+    @staticmethod
+    def _semantic_sync_directory(path: Path) -> None:
+        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+
+    def _semantic_mkdir(self, path: Path) -> None:
+        missing = []
+        current = path
+        while not current.exists():
+            missing.append(current)
+            current = current.parent
+        for directory in reversed(missing):
+            directory.mkdir(mode=0o700)
+            self._semantic_sync_directory(directory.parent)
+
+    def _write_semantic_file(self, path: Path, payload: bytes) -> None:
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        self._semantic_sync_directory(path.parent)
+
+    def _semantic_intent(
+        self, task_id: str, generation_id: str, relative: str, digest: str, size: int, *, retain: bool
+    ) -> tuple[Path, dict[str, Any]]:
+        key = hashlib.sha256(relative.encode("utf-8")).hexdigest()
+        path = self._semantic_owned_path(f"semantic-publication-intents/{key}.json")
+        facts = {
+            "taskId": task_id, "generationId": generation_id, "relativePath": relative,
+            "derivativeSha256": digest, "byteLength": size,
+        }
+        if path.exists():
+            intent = json.loads(self._read_semantic_bytes(path, limit=_SEMANTIC_INTENT_MAX_BYTES))
+            self._validate_semantic_intent(intent)
+            if any(
+                intent.get(key) != value for key, value in facts.items()
+                if key != "generationId" or not intent["retain"]
+            ):
+                raise OSError("Semantic install ownership changed")
+            return path, intent
+        intent = {**facts, "reservationId": "res_" + secrets.token_hex(16), "retain": retain}
+        self._semantic_mkdir(path.parent)
+        temporary = path.with_suffix(".pending")
+        if temporary.is_symlink():
+            raise OSError("Semantic intent staging is a symbolic link")
+        if temporary.exists():
+            temporary.unlink()
+        self._write_semantic_file(
+            temporary, json.dumps(intent, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        )
+        temporary.replace(path)
+        self._semantic_sync_directory(path.parent)
+        return path, intent
+
+    @staticmethod
+    def _validate_semantic_intent(intent: dict[str, Any]) -> None:
+        required = {"taskId", "generationId", "relativePath", "derivativeSha256", "byteLength", "reservationId", "retain"}
+        if not isinstance(intent, dict) or set(intent) != required or type(intent["retain"]) is not bool:
+            raise OSError("Malformed semantic install intent")
+        if (
+            not isinstance(intent["taskId"], str)
+            or not re.fullmatch(r"media_task_[0-9a-f]{32}", intent["taskId"])
+            or not isinstance(intent["generationId"], str)
+            or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", intent["generationId"])
+            or not isinstance(intent["reservationId"], str)
+            or not re.fullmatch(r"res_[0-9a-f]{32}", intent["reservationId"])
+            or not isinstance(intent["derivativeSha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", intent["derivativeSha256"])
+            or type(intent["byteLength"]) is not int or intent["byteLength"] < 0
+        ):
+            raise OSError("Malformed semantic ownership identity")
+        expected = f"semantic-generations/{intent['taskId']}/{intent['generationId']}/derivative.json"
+        legacy = rf"grounded-comprehension-v2\.1/{intent['taskId']}/revision-[0-9]+/[0-9a-f]{{64}}\.json"
+        if intent["relativePath"] != expected and not (
+            intent["retain"] and isinstance(intent["relativePath"], str)
+            and re.fullmatch(legacy, intent["relativePath"])
+        ):
+            raise OSError("Semantic install ownership path changed")
+
+    def _reserve_semantic_intent(self, intent: dict[str, Any]) -> None:
+        self._validate_semantic_intent(intent)
+        self._storage_accountant.reserve(
+            scope="semantic", task_id=intent["taskId"], reservation_id=intent["reservationId"]
+        )
+
+    def recover_semantic_publications(self) -> list[dict[str, Any]]:
+        """Reconcile exact committed bytes or remove only an owned uncommitted install."""
+        with self._semantic_publication_lock():
+            return self._recover_semantic_publications_locked()
+
+    def _recover_semantic_publications_locked(self) -> list[dict[str, Any]]:
+        from ..display_representation.identity import derive_generation_id
+
+        # Old V2.1 files remain readable and immutable. Register their physical
+        # bytes conservatively, without making an old file a new semantic head.
+        legacy = self._semantic_owned_path("grounded-comprehension-v2.1")
+        for path in sorted(legacy.glob("*/revision-*/*.json")):
+            relative = path.relative_to(self._private_root).as_posix()
+            path = self._semantic_owned_path(relative)
+            payload = self._read_semantic_bytes(path)
+            digest = hashlib.sha256(payload).hexdigest()
+            task_id = path.parent.parent.name
+            generation_id = derive_generation_id(task_id, 0, digest, digest)
+            self._semantic_intent(task_id, generation_id, relative, digest, len(payload), retain=True)
+        results = []
+        root = self._semantic_owned_path("semantic-publication-intents")
+        for intent_path in sorted(root.glob("*.json")):
+            self._semantic_owned_path(intent_path.relative_to(self._private_root).as_posix())
+            intent = json.loads(self._read_semantic_bytes(intent_path, limit=_SEMANTIC_INTENT_MAX_BYTES))
+            self._validate_semantic_intent(intent)
+            relative = intent["relativePath"]
+            if intent_path.stem != hashlib.sha256(relative.encode("utf-8")).hexdigest():
+                raise OSError("Semantic install intent identity changed")
+            path = self._semantic_owned_path(relative)
+            committed = self._store.semantic_generation(intent["taskId"], intent["generationId"])
+            if committed is not None:
+                expected = (intent["derivativeSha256"], relative, intent["byteLength"])
+                actual = (committed["derivativeSha256"], committed["relativePath"], committed["byteLength"])
+                if actual != expected:
+                    raise OSError("Committed semantic ownership changed")
+            if committed is not None or intent["retain"]:
+                self._reserve_semantic_intent(intent)
+                payload = self._read_semantic_bytes(path)
+                if len(payload) != intent["byteLength"] or hashlib.sha256(payload).hexdigest() != intent["derivativeSha256"]:
+                    raise OSError("Immutable semantic bytes changed")
+                self._storage_accountant.settle(intent["reservationId"], actual_bytes=len(payload))
+                results.append({"generationId": intent["generationId"], "state": "retained"})
+            else:
+                if path.exists():
+                    path.unlink()
+                    self._semantic_sync_directory(path.parent)
+                if path.exists() or path.is_symlink():
+                    raise OSError("Semantic cleanup remains incomplete")
+                self._storage_accountant.release(intent["reservationId"], verified_deleted=True)
+                intent_path.unlink()
+                self._semantic_sync_directory(root)
+                results.append({"generationId": intent["generationId"], "state": "removed"})
+        return results
+
     def _synthesis_path(self, task_id: str, revision: int) -> Path:
         return self._private_root / "synthesis" / task_id / f"revision-{revision}.json"
 
@@ -531,6 +1190,21 @@ class MediaComprehensionService:
         return self._private_root / "grounded-comprehension-v2.1" / task_id / f"revision-{revision}" / f"{evidence_sha256}.json"
 
     def _load_grounded_v2_1(self, task_id: str, revision: int, evidence_sha256: str) -> dict[str, Any] | None:
+        head = self._store.head(task_id)
+        if head is not None and head.get("semanticGenerationId"):
+            record = self._store.semantic_generation(task_id, head["semanticGenerationId"])
+            if record is None:
+                raise MediaTaskStoreError("DISPLAY_SOURCE_DRIFT", "Semantic head is unavailable.", status=409)
+            if (record["taskRevision"], record["evidenceCatalogSha256"]) != (revision, evidence_sha256):
+                return None
+            path = self._semantic_owned_path(record["relativePath"])
+            payload = self._read_semantic_bytes(path)
+            if len(payload) != record["byteLength"] or hashlib.sha256(payload).hexdigest() != record["derivativeSha256"]:
+                raise MediaTaskStoreError("DISPLAY_SOURCE_DRIFT", "Immutable semantic bytes changed.", status=409)
+            return self._load_versioned_grounded(
+                path, "v3-media-grounded-comprehension/v2.1", task_id, revision, evidence_sha256,
+                payload=payload,
+            )
         return self._load_versioned_grounded(
             self._grounded_v2_1_path(task_id, revision, evidence_sha256),
             "v3-media-grounded-comprehension/v2.1",
@@ -555,12 +1229,18 @@ class MediaComprehensionService:
         task_id: str,
         revision: int,
         evidence_sha256: str,
+        *,
+        payload: bytes | None = None,
     ) -> dict[str, Any] | None:
         try:
-            value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+            if payload is None:
+                payload = MediaComprehensionService._read_semantic_bytes(path)
+            value = json.loads(payload.decode("utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
             return None
-        binding = value.get("binding") if isinstance(value, dict) else None
+        if not isinstance(value, dict):
+            return None
+        binding = value.get("binding")
         if value.get("schemaVersion") != schema_version or not isinstance(binding, dict):
             return None
         if (binding.get("taskId"), binding.get("taskRevision"), binding.get("evidenceCatalogSha256")) != (task_id, revision, evidence_sha256):
@@ -591,8 +1271,9 @@ class MediaComprehensionService:
         if value.get("schemaVersion") != "v3-media-grounded-comprehension/v2.1":
             raise MediaTaskStoreError("V3510B_PROVIDER_RESPONSE_INVALID", "V2.1 writer requires a V2.1 derivative.", status=500)
         binding = value["binding"]
-        path = self._grounded_v2_1_path(binding["taskId"], binding["taskRevision"], binding["evidenceCatalogSha256"])
-        self._atomic_save_grounded(path, value)
+        self._publish_semantic_generation(
+            binding["taskId"], binding["taskRevision"], binding["evidenceCatalogSha256"], value
+        )
 
     @staticmethod
     def _atomic_save_grounded(path: Path, value: dict[str, Any]) -> None:

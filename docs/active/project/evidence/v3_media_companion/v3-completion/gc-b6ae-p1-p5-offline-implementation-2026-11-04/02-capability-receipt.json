@@ -1,0 +1,66 @@
+{
+  "decoder": {
+    "decoderEngine": "pyav",
+    "libraryContent": {
+      "byteCount": 132112492,
+      "contentSha256": "66b4228ea6641a9340f20843f232b4e03c39f23cb5e6eda1f6370ec7b5b21e3c",
+      "fileCount": 310
+    },
+    "pythonVersion": "3.12.3",
+    "versions": {
+      "PIL": "12.3.0",
+      "numpy": "2.5.3",
+      "pyav": "19.0.1"
+    }
+  },
+  "environment": {
+    "isolation": "user+mount+network+pid namespace, chroot, seccomp, rlimits, PDEATHSIG",
+    "platform": "linux",
+    "pythonVersion": "3.12.3"
+  },
+  "facts": {
+    "decoder_available": true,
+    "file_output_limit_enforced": true,
+    "memory_limit_enforced": true,
+    "network_denied": true,
+    "no_external_media_reference": true,
+    "no_unrelated_file_system_visibility": true,
+    "process_containment": true
+  },
+  "measuredLimits": {
+    "addressSpaceBytes": 1073741824,
+    "chapterDecodeMilliseconds": 30000,
+    "chapterDecodedFrames": 4096,
+    "cpuSeconds": 60,
+    "fileSizeBytes": 8388608,
+    "openFiles": 64,
+    "pngBytes": 8388608,
+    "processes": 65536,
+    "sourceBytes": 2147483648,
+    "totalDecodedFrames": 32768
+  },
+  "missingFacts": [],
+  "policyId": "chapter-display-local-v1",
+  "probe": {
+    "addressSpaceLimit": "1073741824",
+    "cpuSecondsLimit": 60,
+    "etcReadable": false,
+    "externalMediaErrno": 2,
+    "externalMediaOpened": false,
+    "fileSizeLimit": "8388608",
+    "inheritedDescriptors": [
+      0,
+      1,
+      2
+    ],
+    "mntReadable": false,
+    "openFilesLimit": "64",
+    "pid": 1,
+    "pidNamespaceInitPid": 1,
+    "socketCreated": false,
+    "socketErrno": 1
+  },
+  "reasons": [],
+  "schemaVersion": "navia-display-capability/v1",
+  "verdict": "supported"
+}

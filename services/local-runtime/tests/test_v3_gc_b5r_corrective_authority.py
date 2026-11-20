@@ -20,6 +20,11 @@ from typing import Any
 
 import pytest
 
+from semantic_head_fixtures import (
+    published_semantic_paths,
+    semantic_head_path,
+)
+
 from navia_runtime.modules.media_companion.acquisition.coordinator import (
     MediaAcquisitionCoordinator,
     MediaAcquisitionError,
@@ -301,9 +306,8 @@ def build_stack(
     }
 
 
-def published(private: Path) -> list[Path]:
-    root = private / "grounded-comprehension-v2.1"
-    return sorted(root.rglob("*.json")) if root.exists() else []
+def published(stack: dict[str, Any]) -> list[Path]:
+    return published_semantic_paths(stack["store"], stack["private"], TASK)
 
 
 # ---------------------------------------------------------------------------
@@ -359,7 +363,7 @@ def test_c1_a_fresh_manager_with_the_same_generation_is_accepted(
     assert fresh.leased_snapshot(TASK) is None
     stack["authority"]._generation_resolver = manager_resolver(fresh)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    assert published(stack["private"]), "the derivative must be published"
+    assert published(stack), "the derivative must be published"
     assert len(stack["provider"].calls) == 1
 
 
@@ -386,7 +390,7 @@ def test_c1_a_changed_generation_is_refused_before_the_provider(
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3_MEDIA_CROSS_TASK_REUSE"
     assert stack["provider"].calls == [], "the Provider must not be asked"
-    assert published(stack["private"]) == [], "nothing may be published"
+    assert published(stack) == [], "nothing may be published"
 
 
 def test_c1_an_unverifiable_generation_is_refused_before_the_provider(
@@ -399,7 +403,7 @@ def test_c1_an_unverifiable_generation_is_refused_before_the_provider(
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3_MEDIA_DEPENDENCY_NOT_READY"
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_c1_a_missing_resolver_is_refused_before_the_provider(tmp_path: Path) -> None:
@@ -409,7 +413,7 @@ def test_c1_a_missing_resolver_is_refused_before_the_provider(tmp_path: Path) ->
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3_MEDIA_DEPENDENCY_NOT_READY"
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 # ---------------------------------------------------------------------------
@@ -433,7 +437,7 @@ def test_c1_a_live_coordinator_task_with_another_identity_is_refused(
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     assert error.value.code == "V3_MEDIA_TRANSCRIPT_SOURCE_MISMATCH"
     assert stack["provider"].calls == []
-    assert published(stack["private"]) == []
+    assert published(stack) == []
 
 
 def test_c1_a_coordinator_without_a_live_entry_keeps_the_durable_verdict(
@@ -455,7 +459,7 @@ def test_c1_a_coordinator_without_a_live_entry_keeps_the_durable_verdict(
     # the CURRENT generation all agree, so a valid durable product stays
     # readable and a restarted coordinator never blocks it.
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    assert published(stack["private"]), "the derivative must be published"
+    assert published(stack), "the derivative must be published"
     assert len(stack["provider"].calls) == 1
 
 
@@ -471,14 +475,14 @@ def test_c1_a_failed_authority_check_publishes_nothing(tmp_path: Path) -> None:
     before = {
         "provider_calls": len(stack["provider"].calls),
         "factory_calls": stack["factory_calls"]["count"],
-        "published": len(published(stack["private"])),
+        "published": len(published(stack)),
     }
     with pytest.raises(MediaTaskStoreError):
         stack["service"].synthesize(TASK, stack["task"]["revision"], True)
     after = {
         "provider_calls": len(stack["provider"].calls),
         "factory_calls": stack["factory_calls"]["count"],
-        "published": len(published(stack["private"])),
+        "published": len(published(stack)),
     }
     assert after == before
     assert after["published"] == 0
@@ -544,7 +548,7 @@ def test_c1_the_published_derivative_satisfies_the_frozen_v2_1_schema(
     )
     drive_import_ready(stack["imports"], IMPORT_ID)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files, "the derivative must be published"
     derivative = json.loads(files[0].read_text(encoding="utf-8"))
     errors = list(validator.iter_errors(derivative))
@@ -603,7 +607,7 @@ def test_c5_the_repair_path_also_publishes_a_schema_valid_derivative(
     )
     drive_import_ready(stack["imports"], IMPORT_ID)
     stack["service"].synthesize(TASK, stack["task"]["revision"], True)
-    files = published(stack["private"])
+    files = published(stack)
     assert files, "the repair route must publish the derivative"
     derivative = json.loads(files[0].read_text(encoding="utf-8"))
     errors = list(validator.iter_errors(derivative))
@@ -674,6 +678,7 @@ def test_c1_the_public_app_composition_synthesizes_over_the_real_database(
     ).materialize(TASK)
 
     runtime_app.media_comprehension_service.synthesize(TASK, task["revision"], True)
-    root = private / "grounded-comprehension-v2.1"
-    assert sorted(root.rglob("*.json")), "the app composition must publish the derivative"
+    assert semantic_head_path(runtime_app.media_outline_task_store, private, TASK).is_file(), (
+        "the app composition must publish the derivative"
+    )
     assert len(provider.calls) == 1

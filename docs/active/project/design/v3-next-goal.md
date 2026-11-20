@@ -1,7 +1,17 @@
 # Next Goal: P2 Recovery And Necessary Offline Correction
 
-Copy the complete block below. USER activation is required. This proposal does
-not revive the spent run or authorize a new visible candidate.
+The recovery goal below is already activated; do not dispatch a duplicate writer.
+Current task: `task_08326884b9d8`, dispatch `ctx_b38266dfc724`.
+Use this short continuation for the next session; it creates no live permission:
+
+```text
+接续 Navia 当前 P2 离线恢复任务，先读 AGENTS.md、development-workflow.spec.md、最新 delivery plan 与 execution-control。接收现有 ClaudeCode task_08326884b9d8 的实际静态交付，不重派任务；关闭源码写入并核对九文件实际差异，由未贡献者集中审查，再绑定实际源码完成必要的私有套件和受影响 Node 组合验证。普通问题在同一任务集中修正，复用未漂移证明，429 即停。禁止重启旧运行、读取 Cookie/Key、调用 Provider 或启动新的可见候选。停在新候选实际准入前，报告 P0–P5、完整 V3 剩余范围、阻塞与下一责任人。
+```
+
+## Original Activated Goal
+
+The complete original scope follows for reference; it does not revive the spent
+run or authorize a new visible candidate.
 
 ```text
 接续 /mnt/c/workspace/navia，按 development-workflow.spec.md 和 v3-delivery-plan-2026-11-20.md 连续完成 P2 恢复及必要离线纠正，停在“新可见候选实际准入”门，不把本子包完成称为P2完成。先读 AGENTS.md、当前 execution-control 和313暂停事实，复用有效P1/280/294与305历史证明，不重跑无关全量、不复活旧run/授权/输入/ClaudeCode任务。

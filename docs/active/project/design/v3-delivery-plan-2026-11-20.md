@@ -14,6 +14,27 @@ a green acceptance harness. Agent expansion remains outside this V3 scope.
 
 ## Actual Progress And Dependencies
 
+### Latest Recovery Checkpoint
+
+The maintenance checkpoint is `328d108`; it is not product acceptance. Bounded
+24-root expired-data disposal is complete and LATE, with receipts in
+`p2-offline-recovery-2026-11-20/`; global cleanup is not proved. Concentrated
+causal analysis and an exact nine-file offline work card are recorded there.
+ClaudeCode task `task_08326884b9d8`, dispatch `ctx_b38266dfc724`, is the sole
+admitted STATIC writer. Startup readiness is not completion or quota proof.
+No target qualification or live candidate is admitted at this checkpoint.
+
+| Next unit | Deliverable | Responsible / acceptance |
+| --- | --- | --- |
+| P2-D1 static return | Exact permitted delta, actual parse checks, retained failures | ClaudeCode; Codex closes source writes and checks scope |
+| P2-D2 qualification | Actual pinned private suite and affected complete Node composition, exact terminal/cleanup | Bound test operator, one heavy job; independent noncontributor accepts |
+| P2-D3 ordinary correction | Consolidated blocking fixes in same task, impact-based requalification | ClaudeCode; reviewer checks changed proof, not unrelated history |
+| P2-E readiness only | Fresh candidate prerequisites and blockers, actual eligible authority | Codex; STOP before any new visible invocation |
+
+Do not reopen completed disposal, duplicate causal analyses or rerun complete
+Runtime without a relevant source impact. Historical UNKNOWN/negative findings
+remain. A later live candidate needs separate actual admission; this plan grants none.
+
 | Milestone | Current evidence / status | Exit and next owner |
 | --- | --- | --- |
 | P0 scope/ownership | Accepted in historical scope; this maintenance revises workflow only | Codex precise handover before any new writer |

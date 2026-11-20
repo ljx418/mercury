@@ -50,7 +50,22 @@ preserve partial changes, close the old writer scope, bind one exact new task an
 send one complete prompt. Quota restoration is a USER report, not proof of backend
 success. NEW ClaudeCode429 stops new CLI work immediately; no retries, replacement
 session/model/key or Codex takeover without explicit USER takeover authority.
-Codex remains documentation/maintenance owner for this batch. No CLI is resumed.
+Codex remains documentation/maintenance owner. Any later implementation dispatch
+must be recorded in dynamic authority; this specification itself resumes no CLI.
+
+### Handover And Correction Loop
+
+- Coordinator freezes one complete work card and exact writer paths. The writer
+  returns actual changes, commands, failures and unresolved risks, not a PASS claim.
+- Close source writes before qualification; bind actual returned bytes and review
+  readiness once. Keep tests and implementation in distinct admitted phases when
+  existing safety policy requires it; do not confuse static checks with execution.
+- Send ordinary corrections to the SAME implementation task. A new workpack is
+  needed only for a genuine owner/scope/contract change, not each failed assertion.
+- Reviewer consolidates all blocking findings in one response. Recheck corrections
+  and impacted consumers, not every unchanged historical acceptance package.
+- Metadata, source readiness, actual environment readiness and actual runtime
+  success are separate facts. Record the next missing fact and its owner explicitly.
 
 ## 4. Design -> Implement -> Validate -> Accept
 

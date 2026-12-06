@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title":"Stage C：工作区交互与发布权威","locale":"zh-CN","quality_profile":"showcase","viewBox":[900,820]},
+  "participants": [
+    {"id":"panel","type":"frontend","label":"Navia 侧栏"},
+    {"id":"workspace","type":"frontend","label":"视觉工作区"},
+    {"id":"player","type":"external","label":"来源播放器"},
+    {"id":"runtime","type":"backend","label":"Runtime API"},
+    {"id":"store","type":"database","label":"版本存储"}
+  ],
+  "segments": [
+    {"from":142,"to":312,"label":"入口与只读加载"},
+    {"from":325,"to":438,"label":"证据回跳"},
+    {"from":451,"to":761,"label":"用户确认后生成，按代际读写布局"}
+  ],
+  "messages": [
+    {"from":"panel","to":"workspace","y":176,"label":"打开所选任务"},
+    {"from":"workspace","to":"runtime","y":217,"label":"认证读取当前任务与修订"},
+    {"from":"runtime","to":"store","y":258,"label":"读取语义与展示绑定"},
+    {"from":"runtime","to":"workspace","y":296,"label":"投影与生成版标识","variant":"return"},
+    {"from":"workspace","to":"player","y":363,"label":"绑定来源后 seek"},
+    {"from":"player","to":"workspace","y":406,"label":"读回实际状态","variant":"return"},
+    {"from":"workspace","to":"runtime","y":487,"label":"确认图谱生成"},
+    {"from":"runtime","to":"store","y":528,"label":"绑定同修订已发布证据"},
+    {"from":"runtime","to":"workspace","y":569,"label":"操作状态与图谱生成版","variant":"return"},
+    {"from":"workspace","to":"runtime","y":610,"label":"GET / PATCH 当前代布局"},
+    {"from":"runtime","to":"store","y":651,"label":"版本化读写"},
+    {"from":"runtime","to":"workspace","y":692,"label":"布局版本或冲突","variant":"return"}
+  ],
+  "cards": [
+    {"dot":"cyan","title":"独立交互","items":["侧栏不是回跳控制者；工作区经 MediaJumpbackController 和浏览器桥调用播放器。","到达时间不是帧像素已经呈现的证明。"]},
+    {"dot":"emerald","title":"数据语义","items":["本地 OCR 与授权选帧视觉是各自独立的证据步骤，不互相替代。","任务内问答是 Runtime 的独立、同修订请求；概念图布局绑定图谱生成代际，不是任务全局布局。"]}
+  ]
+}

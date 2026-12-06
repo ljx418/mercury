@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Navia Stage C：用户主路径目标",
+    "subtitle": "独立审查后的交付版",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "views": [
+      {"id":"target","label":"目标路径","focus":["source","acquire","publish","workspace","seek","graph"],"note":"读取视频、发布有证据的理解结果、查看证据并回跳；图谱须确认且布局可恢复。"}
+    ]
+  },
+  "components": [
+    {"id":"source","type":"external","label":"视频来源","sublabel":"B站页面与实例","pos":[40,220],"size":[155,68]},
+    {"id":"acquire","type":"backend","label":"本地媒体管线","sublabel":"获取 / ASR / 关键帧","pos":[265,220],"size":[165,68]},
+    {"id":"publish","type":"database","label":"可追溯发布","sublabel":"任务 / 修订 / 证据","pos":[500,220],"size":[165,68]},
+    {"id":"workspace","type":"frontend","label":"视觉工作区","sublabel":"概要 / 时间线","pos":[735,220],"size":[165,68]},
+    {"id":"seek","type":"frontend","label":"证据回跳","sublabel":"绑定来源播放器","pos":[980,220],"size":[165,68]},
+    {"id":"graph","type":"backend","label":"证据概念图","sublabel":"独立生成 / 布局","pos":[735,395],"size":[165,68]}
+  ],
+  "connections": [
+    {"id":"observe","from":"source","to":"acquire"},
+    {"id":"derive","from":"acquire","to":"publish"},
+    {"id":"read","from":"publish","to":"workspace","variant":"emphasis"},
+    {"id":"navigate","from":"workspace","to":"seek","variant":"emphasis"},
+    {"id":"layout","from":"workspace","to":"graph","fromSide":"bottom","toSide":"top"}
+  ],
+  "cards": [
+    {"dot":"cyan","title":"目标","items":["C0 任务与修订隔离；C1 认证帧和视频时轴；C2 播放器回跳与失败恢复。","C3 经确认的证据图谱及图谱代际绑定布局；C4 键盘与窄窗保持可用。"]},
+    {"dot":"emerald","title":"阶段边界","items":["任务内问答须引用当前证据；导出迁移属于 Stage D。","受限反馈预览不替代 B-7 独立复算或正式 Stage C 出门。"]},
+    {"dot":"amber","title":"验证边界","items":["离线结果不能替代真实来源、模型产物、图谱、双任务和播放器回跳。","后续验收须分别记录真实交互证据、未运行项目及清理事实。"]}
+  ]
+}

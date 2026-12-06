@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navia Stage C 阶段验收报告</title>
+  <style>
+    :root { color-scheme: light; color: #202629; background: #f6f8f7; font: 16px/1.65 system-ui, sans-serif; }
+    body { max-width: 1080px; padding: 32px clamp(16px, 4%, 48px); margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .3rem 0; }
+    h2 { font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+    p { margin: .55rem 0; }
+    header { border-bottom: 1px solid #bdc8c5; padding-bottom: 18px; }
+    a { color: #04577a; text-underline-offset: 3px; }
+    code { overflow-wrap: anywhere; }
+    .verdict { border-left: 4px solid #ad6920; background: #fff8ec; padding: 10px 14px; }
+    .table { overflow-x: auto; }
+    table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .94rem; }
+    th, td { border-bottom: 1px solid #d1d9d6; text-align: start; vertical-align: top; padding: 9px; }
+    th { background: #e7efec; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+    figure { margin: 0; border: 1px solid #bdc8c5; border-radius: 5px; background: white; overflow: hidden; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 8px 12px; font-size: .92rem; }
+    footer { border-top: 1px solid #bdc8c5; margin-top: 30px; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>2026-12-06 · V3 / V3-5.10 / Stage C / H-PREVIEW</p>
+    <h1>Navia 阶段性自动验收</h1>
+    <p class="verdict"><strong>未全绿，正式出门未通过。</strong> 本页汇报本轮离线自动化与源码审计；不等于真实双视频选审，更不是 Stage C 或 V3 签署。</p>
+  </header>
+  <main>
+    <section>
+      <h2>目标与当前架构</h2>
+      <p><a href="../../../design/stage-c-acceptance-architecture.html">Archify 目标图</a> ·
+        <a href="../../../design/stage-c-as-built-architecture.html">Archify 源码现状图</a> ·
+        <a href="../../../design/stage-c-workspace-sequence.html">Archify 工作区时序</a> ·
+        <a href="../../../design/stage-c-acceptance-runbook.md">验收分层与执行手册</a> ·
+        <a href="../../../01-prd.md#18-v3-media-companion-规划目标">原始 PRD §18</a></p>
+      <p><strong>目标：</strong> B站识别、可解释的输入与本地媒体处理、同源摘要和章节、可追溯证据回跳，以及单独确认的概念图与可恢复布局。</p>
+      <p><strong>现状：</strong> 侧栏负责入口与任务状态；工作区路由选择任务，Runtime 返回的身份和修订才是数据依据。语义证据与展示帧独立，图谱与布局按生成代际绑定，回跳须向播放器读回。图谱不是章节树，展示帧不能成为新的事实证据。</p>
+      <p>三张图的 Archify 校验均为 9/9、错误 0、警告 0。独立审查人 Lorentz 对照原 PRD、工作区、回跳控制器及 Runtime API，认可三图合看作为架构总览，指出的两处文案已修正。时序中的图谱状态是异步轮询结果，不是同步生成返回。这不是产品通过或预览准入。</p>
+    </section>
+    <section>
+      <h2>用户主路径与阶段差距</h2>
+      <div class="table"><table>
+        <thead><tr><th scope="col">验收项</th><th scope="col">应看到的结果</th><th scope="col">仍需实际证明</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">C0 双任务</th><td>打开 A、切换 B、返回 A，标识、摘要与修订不串；刷新与返回一致</td><td>真实同浏览器两视频任务和旧任务兼容</td></tr>
+          <tr><th scope="row">C1 图文与帧</th><td>摘要、章节与引用可理解；证据帧与展示帧对得上各自来源</td><td>真实解码与章节帧覆盖</td></tr>
+          <tr><th scope="row">C2 时间线</th><td>视频相对时间；点证据后正确播放器定位，并读回实际位置</td><td>真实时间回读、精确帧、滚轮/缩放和失败恢复</td></tr>
+          <tr><th scope="row">C3 关系图</th><td>确认后生成；节点边均有同任务证据；拖动并重开后布局保留</td><td>真实图谱生成、布局恢复与 grounded Ask 的语义核查</td></tr>
+          <tr><th scope="row">C4 可用性</th><td>侧栏 360/420、工作区 768/1280，键盘/ARIA、断连恢复及资源清理</td><td>原生侧栏、四视口、退出后的真实进程审计</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Headless 截图证据</h2>
+      <p>截图仅证明实际构建中的对应界面和交互，接口响应为合成夹具。无用户视频、真实 Provider、生产 Cookie 或真实播放器。</p>
+      <div class="gallery">
+        <figure><a href="headless/01-outline-a.png"><img src="headless/01-outline-a.png" width="1280" height="820" alt="样例 A 的大纲界面、合成摘要与文字证据回退"></a><figcaption>① 样例 A：大纲与摘要可读，没有代表帧时显示文字证据回退。</figcaption></figure>
+        <figure><a href="headless/02-outline-b.png"><img src="headless/02-outline-b.png" width="1280" height="820" alt="样例 B 的大纲界面"></a><figcaption>② 切换 B：修订与任务 ID 匹配，A 的大纲不再显示；随后返回和刷新恢复 A。</figcaption></figure>
+        <figure><a href="headless/03-timeline-narrow.png"><img src="headless/03-timeline-narrow.png" width="768" height="820" alt="768 像素宽的章节时间线，显示视频相对时间"></a><figcaption>③ 768 像素工作区：用 Enter 进入时间线；区间为 0:00 到 1:30，未读取真实播放位置。</figcaption></figure>
+        <figure><a href="headless/04-runtime-offline.png"><img src="headless/04-runtime-offline.png" width="768" height="820" alt="模拟 Runtime 断开后隐藏任务内容与重新连接入口"></a><figcaption>④ 模拟断连：刷新后旧任务内容清空，页面如实显示断连状态。</figcaption></figure>
+      </div>
+      <p>构建页面上仍可见知识长文、图文笔记、深度专栏入口，符合审查发现：Stage D 的导出分离不是这轮已完成项。</p>
+    </section>
+    <section>
+      <h2>命令、退出及作用域</h2>
+      <div class="table"><table>
+        <thead><tr><th scope="col">检查</th><th scope="col">状态</th><th scope="col">证据范围</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">执行控制 / Stage Packet</th><td>PASS / PASS（0 / 0）</td><td>13 路线项、3 workpacks；真实操作未开启</td></tr>
+          <tr><th scope="row">测试清单</th><td>FAIL（1）</td><td><code>TEST_INVENTORY_DRIFT</code>；414 → 417 模块，漏记 3 个 L2（预览桥接、操作约束、单次 Cookie 读取）；未以重生成清单掩盖发现</td></tr>
+          <tr><th scope="row">执行控制与 Stage Packet 回归</th><td>PASS（0 / 0）</td><td>Pytest 执行控制 163、Stage Packet 30，共 193 通过</td></tr>
+          <tr><th scope="row">扩展完整 Vitest</th><td>中断（143）</td><td><code>npm test -- --maxWorkers=2 --reporter=dot</code> 在 Windows 挂载盘运行超过 23 分钟，无完整汇总；结束自有进程后优先验证工作区。不将中途输出计作全套通过。</td></tr>
+          <tr><th scope="row">扩展类型检查、生产构建</th><td>PASS（0 / 构建完成）</td><td><code>npm run typecheck</code> 成功；WXT 生产构建成功，整个首次浏览器命令仍因固定 Chromium 1223 不存在而退出 1</td></tr>
+          <tr><th scope="row">Runtime 全量</th><td>启动拒绝（4）</td><td><code>.venv/bin/python -m pytest tests -q -p no:cacheprovider</code> 在 conftest 拒绝：<code>operator guard authority is PARTIAL</code>。环境加载了系统 <code>sitecustomize</code>，没有完整守卫绑定。未执行用例，未绕过守卫。</td></tr>
+          <tr><th scope="row">Stage B 预览级离线全套</th><td>中断（124）</td><td><code>run_offline_suite.mjs --phase=preview</code> 计划 98 个文件，外部 canary 排除。在 <code>b6ae_c_closure</code> 的 T25 逐字段变异处达到本次 480 秒上限，未得到完整结果。</td></tr>
+          <tr><th scope="row">实际扩展的隔离 Headless 交互</th><td>PASS（0）</td><td>兼容性 Chromium 156.0.8078.4；五项检查、四张图，<a href="headless/headless-receipt.json">构建摘要和关闭收据</a>。首次兼容性校验的标题选择器歧义已定点修正；没有放宽业务断言。</td></tr>
+          <tr><th scope="row">真实双视频与正式六源</th><td>NOT RUN</td><td>本轮未启动真实链，不能以合成路径或旧证据替代</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>验收判断与下一步</h2>
+      <p>请重点审阅任务切换与来源归属、章节/证据可读性、回跳反馈、图谱版本与布局保持。当前证据不足以让人类签收上述真实路径，可先审阅目标、实现边界与实际自动化画面。</p>
+      <p><a href="../../../design/gc-stage-c-visual-workspace/294-hpreview-v58-execution-no-go.json">v58 失败原始收尾</a>：准备通过，预检退出、runner 未调用、根因未知。下一次以一个入口绑定一次范围，先解决已知的预检归因与预览来源选择，再跑一次。不要把六源资格、通用 harness 边缘回归或重复审批排到人工反馈的前面。</p>
+      <p><strong>剩余路线：</strong> Stage C H-PREVIEW 真实证据 → 正式 B6/B7 与 C0–C4 签署 → Stage D 导出 → Stage E 集成验收 → V3-6 固定矩阵、V3-7 独立审计与项目复盘。</p>
+      <p>清理：测试专用浏览器已关闭，临时构建及 profile 已删除，Runtime 启动拒绝留下的空测试目录已删除，17861 无监听。未关闭用户已有浏览器。</p>
+    </section>
+  </main>
+  <footer>本轮为当前开发工作树审计，不是干净 Git 提交的发布资格收据。未以版本签署替换人工验收。</footer>
+</body>
+</html>

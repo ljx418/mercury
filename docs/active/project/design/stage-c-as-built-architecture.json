@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title":"Navia Stage C：源码中的责任边界","locale":"zh-CN","quality_profile":"showcase"},
+  "components": [
+    {"id":"player","type":"external","label":"页面适配与播放器","sublabel":"身份 / 播放读回","pos":[40,190],"size":[178,70]},
+    {"id":"panel","type":"frontend","label":"扩展侧栏与桥","sublabel":"任务入口 / 会话","pos":[248,190],"size":[170,70]},
+    {"id":"acquire","type":"backend","label":"Runtime 媒体获取","sublabel":"字幕或本地 ASR","pos":[456,190],"size":[178,70]},
+    {"id":"semantic","type":"database","label":"语义合同与发布","sublabel":"证据 / 大纲 / 问答","pos":[672,190],"size":[178,70]},
+    {"id":"workspace","type":"frontend","label":"路由与工作区","sublabel":"任务 / 修订校验","pos":[888,190],"size":[178,70]},
+    {"id":"display","type":"backend","label":"独立展示生成","sublabel":"版本清单 / 帧读取","pos":[888,40],"size":[178,70]},
+    {"id":"graph","type":"backend","label":"概念关系生成","sublabel":"确认 / 同源证据","pos":[888,360],"size":[178,70]},
+    {"id":"layout","type":"database","label":"版本化布局","sublabel":"绑定生成版 / 并发校验","pos":[1104,360],"size":[175,70]}
+  ],
+  "connections": [
+    {"id":"page-bridge","from":"player","to":"panel"},
+    {"id":"session-acquisition","from":"panel","to":"acquire"},
+    {"id":"inputs-publication","from":"acquire","to":"semantic"},
+    {"id":"authenticated-read","from":"semantic","to":"workspace","variant":"emphasis"},
+    {"id":"display-read","from":"display","to":"workspace","fromSide":"bottom","toSide":"top"},
+    {"id":"consent-graph","from":"workspace","to":"graph","fromSide":"bottom","toSide":"top"},
+    {"id":"generation-layout","from":"graph","to":"layout"}
+  ],
+  "cards": [
+    {"dot":"cyan","title":"进入、导航与回跳","items":["sidepanel → workspace/main → MediaWorkspaceRouter/MediaWorkspaceShell。路由是选择，不是身份授权。","MediaJumpbackController 经浏览器桥向正确播放器发命令并读回；普通时间回跳与展示帧精确回跳不是同一个证明。"]},
+    {"dot":"emerald","title":"运行时数据边界","items":["字幕或本地 ASR；本地 OCR 与获准的选帧视觉分别产生证据。语义 evidence PNG 与展示帧使用不同 API，后者不新增事实证据。","工作区按任务与修订发起 grounded Ask；概念图不是默认章节树。布局按图谱生成版本单独读取和保存。"]},
+    {"dot":"amber","title":"系统边界","items":["workspace_candidate 是验收产物构建器，不是生产读取路径。","代码拓扑不证明真实 A→B→A、实时回跳、图谱质量、布局恢复或关闭后无资源残留。"]}
+  ]
+}

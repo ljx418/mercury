@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "navia-hpreview-v108-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+    "sha256": "303398a59db70da1b37b33d0bdd39048436037b71a5c5155d71fb59dab415f30"
+  },
+  "independent": true,
+  "reviewerAgentId": "b7d41e0c9a2f5386",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "45be2ccc778b4858f4e81c08aeeecaf196fba9042c2592beb06388b0340bd68a",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "2d845f2778aa9a9318877878201932cab48f83d94ad4b23e54184e5a6450ef2c",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "481cacd7d39e06c54dca25e12214f2676d17cef3d8305ca7cfa2dbd1c6ac8e9f",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "b5cb7816e6b4319f1799e4ada58ee92945207a7bd5ce352c89b27610d202765b",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs": "79b1ad7a9878990c3fc1cf12da5c60016d83fe377fcf61a5f950569b95afc9ce",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "708819476fbab3b21a68d8ba83f1c7fe3f88e99d05424ab81966e62a4585cb0a",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "299f45f9501000568151f51260e693e6f8da47787480a4dd091ee3cab3910169",
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs": "93a2dcd2480236143f4b696b0738762d2abd94df8029e24acd122b9b06beef56",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "c885f1e998ae5f9d5f2ab0980d3e8e3b54244376860232551855f6af359512eb",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "5e270eebeda887d61310e65bfd8fd52a840f795bbb82c4c4ea1808db1a5b0b33",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "775a723fbdcea354423c0e69a97f78d80d6ebdd918202d02fe6902407f0ad8a2",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "47c66628bd6b8a73238f9cf0bdf8999c4215e303040feba86d0946f566935b24",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "04726fb6fc112f80fa8d6077925f89bb13e1d99cd08c8323b49e78e6f78d5614",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "53a8d301ce45c92818dae6f243dd8fd6b67b2270f8088cb88d67782788dad67b",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "9b6a1fcbd63ec501b707366dcd6c41d1999add1747700b4d6d677370ea24d961",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "40bc9eb074665a5261911c4dd9f5373d7b2380cc31b83c237ca426a6b1f7e8d1",
+    "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs": "7d8b4e954848237d356de1934e8a605633b014870027e7fca8af1c14d4e38b1d",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "43d1428f2533f27250a86c9e6da681da7e6448911c7a7b63423c003b88fda330",
+    "scripts/test_verify_v3_execution_control.py": "3e022d069c5eb174fa45f475df15fc73ba75b1e61d159ff050d8c6b538cf4acc",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2d841b93bf2fab72040eb63f01ae8db4a9cf81f339318b36c17224d3f3636915",
+    "scripts/verify_v3_execution_control.py": "c43d71eddc0816d8a810811bd940e632b8d7c32420cfc48dba30365bfd17c003",
+    "scripts/verify_v3_stage_packet.py": "4adb3b20b471691c0a91154d518d7d0e3304b477b60c995a3fd65ca5ea3a4604",
+    "services/local-runtime/navia_runtime/app.py": "cc5c1e9c98d42be10043d23fc75b4fa482eca0d4c0e8570a00c1a98cb9e03b27",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "189d42fd82422c17eed1b20f4bcb84871bd2f00aa0e3fbf17fe41f5ccebead7f",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "58d50ba810e704c54230f8fccf879aa80d47a20f075cd3f758f24eeffec59b4a",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "85d841067e33a81607c658fd0dbd83ae92748f9bcbec8ba5dc63475a19aba990",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/strict_graph_preview.py": "45fe9826022ecb304fdd0a830fd2224bb36df767b9260e01dd517218cddc96de",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "b250a34d0a6bf50e5765d9647377ae62f6ec6ed62c02c92512a921139e0708c7",
+    "services/local-runtime/navia_runtime/modules/media_companion/task_store.py": "3d793273613160928a9b7268900e62824c1253afa686a95c9ac0779905a0e160",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "d5d7476dbff0ac199ec27e371a0b928d44ac0b9166b56c2ccefb616e465498dd",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "a0322642e8b704280fbe1090b8b1de96606df5f7e6e0789c758def4da018b48b",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": "a7df49f07adaaa2c25a0d6f0b0fd3240376ec51771286d30b6bb21df8d773fce"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+    "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 814214
+      }
+    },
+    "rebuildReproduction": {
+      "command": "rm -rf /tmp/navia-v109-build-review-v109reissue && mkdir -p /tmp/navia-v109-build-review-v109reissue/ext && cp -a /tmp/navia-build-v109/ext/. /tmp/navia-v109-build-review-v109reissue/ext/ && rm -rf /tmp/navia-v109-build-review-v109reissue/ext/chrome-mv3-unpacked && rsync -a --delete --exclude node_modules --exclude chrome-mv3-unpacked --exclude .output /mnt/c/workSpace/navia/apps/chrome-extension/ /tmp/navia-v109-build-review-v109reissue/ext/ && cd /tmp/navia-v109-build-review-v109reissue/ext && NAVIA_E2E_BRIDGE=1 node_modules/.bin/wxt build",
+      "rebuiltFileCount": 99,
+      "rebuiltManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+      "rebuiltBackgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+      "reproduced": true
+    }
+  }
+}

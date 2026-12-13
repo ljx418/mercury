@@ -2702,6 +2702,25 @@ class V3ExecutionControlTest(unittest.TestCase):
         })
         return candidate
 
+    def control_file_loads(self, gate: dict):
+        """Patch only the packet's control-file read.
+
+        `verify_v3_stage_packet.json` is the shared json module, so patching its
+        `loads` also replaces every record parse inside the execution-control
+        validator. Intercept the control file's own text instead and leave every
+        other parse to the real loader.
+        """
+        control_text = (ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8")
+        real_loads = json.loads
+
+        def loads(raw, *args, **kwargs):
+            text = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+            if text == control_text:
+                return gate
+            return real_loads(raw, *args, **kwargs)
+
+        return patch("verify_v3_stage_packet.json.loads", side_effect=loads)
+
     def test_design_gate_accepts_only_bounded_design(self) -> None:
         validate(self.design_gate())
 
@@ -3012,6 +3031,13 @@ class V3ExecutionControlTest(unittest.TestCase):
 
     def test_design_packet_checks_execution_authority_and_action_flags(self) -> None:
         packet = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
+        # A design gate precedes the post-V108 successor, so this projection
+        # carries neither the successor registration nor its correction scope:
+        # the packet may only advertise a registration the control binds.
+        for key, *_ in (*execution_control.V108_OFFLINE_PROFILES, *execution_control.V109_OFFLINE_PROFILES):
+            packet.pop(key, None)
+        packet.pop("correctionScope", None)
+        packet.pop("correctionScopeSha256", None)
         packet["previewOperationBudget"] = {
             field: 0 for field in (
                 "providerRequestsMaximum", "graphRequestsMaximum", "cookieReadsMaximum",
@@ -3026,7 +3052,7 @@ class V3ExecutionControlTest(unittest.TestCase):
             "implementationAllowed": False,
             "visibleActionAllowed": False,
         })
-        with patch("verify_v3_stage_packet.json.loads", return_value=self.design_gate()):
+        with self.control_file_loads(self.design_gate()):
             validate_packet_control(packet, DEFAULT_PACKET)
             for field in ("implementationAllowed", "visibleActionAllowed"):
                 for value in (None, True):
@@ -3037,7 +3063,7 @@ class V3ExecutionControlTest(unittest.TestCase):
                         invalid[field] = value
                     with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, "design packet must forbid"):
                         validate_packet_control(invalid, DEFAULT_PACKET)
-        with patch("verify_v3_stage_packet.json.loads", return_value=self.offline_gate()):
+        with self.control_file_loads(self.offline_gate()):
             with self.assertRaisesRegex(ValueError, "design packet coordinate disagrees with execution control"):
                 validate_packet_control(packet, DEFAULT_PACKET)
 
@@ -3672,7 +3698,7 @@ class Order6ReadonlyFixtureAdmissionTests(unittest.TestCase):
     def test_packet_rejects_old_refs_and_predecessor_drift(self):
         ec = execution_control
         packet = json.loads((stage_packet.DEFAULT_PACKET / "stage-control.json").read_bytes())
-        for key, *_ in ec.V108_OFFLINE_PROFILES:
+        for key, *_ in (*ec.V108_OFFLINE_PROFILES, *ec.V109_OFFLINE_PROFILES):
             packet.pop(key, None)
         packet.pop("correctionScope", None)
         packet["status"] = packet["coordinate"]["state"] = "offline_qualification"
@@ -3873,7 +3899,7 @@ class Order6RealDiagnosticAdmissionTests(unittest.TestCase):
     def test_packet_must_mirror_exact_refs_and_effect_budget(self):
         ec = execution_control
         packet = json.loads((stage_packet.DEFAULT_PACKET / "stage-control.json").read_bytes())
-        for key, *_ in ec.V108_OFFLINE_PROFILES:
+        for key, *_ in (*ec.V108_OFFLINE_PROFILES, *ec.V109_OFFLINE_PROFILES):
             packet.pop(key, None)
         for key in ("correctionScope", "correctionScopeSha256", "userDecisionPath", "userDecisionSha256",
                     "allowedHarnessFiles", "allowedTestFiles", "allowedProductFiles", "allowedGovernanceFiles",
@@ -4143,6 +4169,233 @@ class PostV108SuccessorOfflineScopeTests(unittest.TestCase):
 
                 with self.assertRaises(ValueError):
                     execution_control.validate_v109_successor_pin_proof(copy.deepcopy(self.control), drifted_reader, ROOT)
+
+    def test_execution_pin_proof_binds_this_generation_build_review_and_its_reproduction(self) -> None:
+        proof = json.loads((ROOT / execution_control.V108_SNAPSHOT_PIN_PROOF_PATH).read_bytes())
+        self.assertIn("buildReview", proof)
+        review_ref = proof["buildReview"]
+        self.assertEqual(set(review_ref), {"path", "sha256"})
+        raw = (ROOT / review_ref["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), review_ref["sha256"])
+        review = json.loads(raw)
+        build = review["build"]
+        reproduction = build["rebuildReproduction"]
+        self.assertEqual(review["schemaVersion"], "navia-hpreview-v108-build-review/v1")
+        self.assertEqual(review["scope"], execution_control.V108_COMBINED_APPROVAL)
+        self.assertIs(review["independent"], True)
+        self.assertEqual(review["result"], "OFFLINE_BUILD_READY")
+        self.assertIs(review["liveActions"], False)
+        self.assertIs(reproduction["reproduced"], True)
+        self.assertEqual(reproduction["rebuiltFileCount"], build["extensionFileCount"])
+        self.assertEqual(reproduction["rebuiltManifestSha256"], build["extensionManifestSha256"])
+        self.assertEqual(reproduction["rebuiltBackgroundJsSha256"], build["backgroundJsSha256"])
+        self.assertEqual(proof["extensionFileCount"], build["extensionFileCount"])
+        self.assertEqual(proof["extensionManifestSha256"], build["extensionManifestSha256"])
+        self.assertEqual(proof["backgroundJsSha256"], build["backgroundJsSha256"])
+        # The successor binds its own build record, never the frozen V108 one.
+        self.assertNotEqual(review_ref, execution_control.V108_BUILD_REVIEW)
+        # Every reviewed source is pinned at the bytes it has right now.
+        for path, pin in review["sourcePins"].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), pin, path)
+
+    def test_execution_pin_proof_refuses_a_missing_or_unreproduced_build_review(self) -> None:
+        proof = json.loads((ROOT / execution_control.V108_SNAPSHOT_PIN_PROOF_PATH).read_bytes())
+        review_path = proof["buildReview"]["path"]
+
+        def drifted_proof_reader(drifted):
+            def reader(ref, label):
+                if ref["path"] == execution_control.V108_SNAPSHOT_PIN_PROOF_PATH:
+                    return drifted
+                return json.loads((ROOT / ref["path"]).read_bytes())
+            return reader
+
+        without = {key: value for key, value in proof.items() if key != "buildReview"}
+        malformed = {**proof, "buildReview": {"path": review_path}}
+        for label, drifted in (("build review removed", without),
+                               ("build review malformed", malformed)):
+            with self.subTest(drift=label), self.assertRaises(ValueError):
+                execution_control.validate_v109_successor_pin_proof(
+                    copy.deepcopy(self.control), drifted_proof_reader(drifted), ROOT)
+
+        # A build review whose reproduction does not reproduce its own build is
+        # refused even when its bytes are otherwise well formed.
+        broken = json.loads((ROOT / review_path).read_bytes())
+        broken["build"]["rebuildReproduction"]["rebuiltManifestSha256"] = "1" * 64
+
+        def broken_reader(ref, label):
+            if ref["path"] == review_path:
+                return broken
+            return json.loads((ROOT / ref["path"]).read_bytes())
+
+        with self.assertRaises(ValueError):
+            execution_control.validate_v109_successor_pin_proof(
+                copy.deepcopy(self.control), broken_reader, ROOT)
+
+        # A build review whose source pin no longer matches the bytes on disk
+        # is refused, and the frozen V108 build review is never this
+        # generation's own review.
+        drifted = json.loads((ROOT / review_path).read_bytes())
+        drifted["sourcePins"][sorted(drifted["sourcePins"])[0]] = "2" * 64
+
+        def drifted_reader(ref, label):
+            if ref["path"] == review_path:
+                return drifted
+            return json.loads((ROOT / ref["path"]).read_bytes())
+
+        with self.assertRaises(ValueError):
+            execution_control.validate_v109_successor_pin_proof(
+                copy.deepcopy(self.control), drifted_reader, ROOT)
+
+        frozen = {**proof, "buildReview": dict(execution_control.V108_BUILD_REVIEW)}
+
+        def frozen_reader(ref, label):
+            if ref["path"] == execution_control.V108_SNAPSHOT_PIN_PROOF_PATH:
+                return frozen
+            return json.loads((ROOT / ref["path"]).read_bytes())
+
+        with self.assertRaises(ValueError):
+            execution_control.validate_v109_successor_pin_proof(
+                copy.deepcopy(self.control), frozen_reader, ROOT)
+
+    def test_inherited_order6_sources_keep_their_closed_pin_and_their_current_bytes(self) -> None:
+        inherited = json.loads(
+            (ROOT / execution_control.V108_INHERITED_SOURCE_PLAN["path"]).read_bytes())["sourcePins"]
+        freeze = json.loads(
+            (ROOT / execution_control.V108_SOURCE_FREEZE["path"]).read_bytes())["sourcePins"]
+        for path in execution_control.V108_INHERITED_SOURCE_PATHS:
+            self.assertIn(path, inherited, path)
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), inherited[path], path)
+            # The inherited sources really did move: the frozen V108 closure
+            # still pins their previous bytes, which is why the successor
+            # scope exempts exactly these two paths.
+            self.assertIn(path, freeze, path)
+            self.assertNotEqual(freeze[path], inherited[path], path)
+
+    def test_inherited_order6_sources_are_the_only_exemption(self) -> None:
+        inherited = json.loads(
+            (ROOT / execution_control.V108_INHERITED_SOURCE_PLAN["path"]).read_bytes())["sourcePins"]
+        freeze = json.loads(
+            (ROOT / execution_control.V108_SOURCE_FREEZE["path"]).read_bytes())["sourcePins"]
+        drifted = {path for path, digest in freeze.items()
+                   if path in inherited and inherited[path] != digest}
+        self.assertEqual(drifted, set(execution_control.V108_INHERITED_SOURCE_PATHS))
+
+    def test_gate_owner_accepts_claude_code_only_while_the_scope_review_is_bound(self) -> None:
+        control = copy.deepcopy(self.control)
+        gate = control["nextClaudeCodeGate"]
+        self.assertEqual(gate["owner"], "ClaudeCode")
+        self.assertTrue(execution_control.gate_owner_is_bound(control, gate, ROOT))
+        # An unbound scope review drops the migrated owner back to no acceptance.
+        drifted = copy.deepcopy(control)
+        drifted["postV108OperatorRoleMigrationReview"] = {
+            **control["postV108OperatorRoleMigrationReview"], "sha256": "0" * 64}
+        self.assertFalse(execution_control.gate_owner_is_bound(drifted, drifted["nextClaudeCodeGate"], ROOT))
+        # The legacy owner stays accepted without any migration binding.
+        legacy = copy.deepcopy(control)
+        legacy["nextClaudeCodeGate"]["owner"] = "Codex"
+        self.assertTrue(execution_control.gate_owner_is_bound(legacy, legacy["nextClaudeCodeGate"], ROOT))
+
+
+class LegacyLineageDriftTests(unittest.TestCase):
+    """Classify the eight historical-line failures this suite carries.
+
+    Those failures are one causal class. Each of them re-verifies a frozen
+    record's pin against the current tree, and the accepted V3-5.10 line has
+    legitimately advanced the files those records name:
+
+    * "cancellation preview closeout digest drift" (3 tests) - the frozen V72
+      cancellation manifest pins scripts/stage_b_b5_3/lib/preview_closeout.mjs
+      at the bytes it had when the cancellation delta was authored.
+    * "qualification fixture source drift" (2 tests) - the frozen 2026-12-01
+      independent fixture review pins
+      services/local-runtime/tests/binding_acquisition_fixture.py.
+    * "post-V96 reviewed v8 Runtime material ... drift" (3 tests) - the frozen
+      V96 node-row offline closeout pins concept_graph.py and
+      concept_graph_contracts.py.
+
+    The records stay frozen and the governance validator keeps refusing the
+    drifted historical pins, which is the expected negative case of the
+    successor workcard (section 6, negative case 4: a source pin that no longer
+    matches the tree must refuse the plan). The current bytes are witnessed by
+    the current generation instead. This test proves that classification so it
+    cannot drift unnoticed; it does not turn the eight failures into passes.
+    """
+
+    HISTORICAL_PINS = (
+        ("scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+         "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v72-cancellation-offline.sha256"),
+        ("services/local-runtime/tests/binding_acquisition_fixture.py",
+         "docs/active/project/design/gc-stage-c-visual-workspace/242-test-isolation-source-ready-corrective-2026-12-01.json"),
+        ("services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+         "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v96-node-rows-offline-closeout.json"),
+        ("services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+         "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v96-node-rows-offline-closeout.json"),
+    )
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.control = json.loads(CONTROL.read_text(encoding="utf-8"))
+
+    def read_bound(self, ref: dict) -> dict:
+        raw = (ROOT / ref["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), ref["sha256"], ref["path"])
+        return json.loads(raw)
+
+    def historical_pin(self, path: str) -> str:
+        manifest = ROOT / ("docs/active/project/design/gc-stage-c-visual-workspace/"
+                           "242-hpreview-v72-cancellation-offline.sha256")
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            digest, separator, name = line.partition("  ")
+            if separator and name == path:
+                return digest
+        for record in ("242-test-isolation-source-ready-corrective-2026-12-01.json",
+                       "242-hpreview-post-v96-node-rows-offline-closeout.json"):
+            data = json.loads((ROOT / "docs/active/project/design/gc-stage-c-visual-workspace" / record).read_bytes())
+            pins = data.get("fixturePins") or data.get("reviewedSourcePins") or {}
+            if path in pins:
+                return pins[path]
+        raise AssertionError("no frozen historical record names " + path)
+
+    def current_generation_pins(self) -> tuple:
+        """The digest-bound chain that witnesses the current bytes.
+
+        execution control -> V108 closeout -> source freeze -> V108 intent ->
+        V108 build review.
+        """
+        closeout = self.read_bound(self.control["v108PreviewCloseout"])
+        freeze = self.read_bound(closeout["sourceFreeze"])
+        intent = self.read_bound(freeze["refreshBasis"]["postV79Admission"])
+        review = self.read_bound(intent["buildReview"])
+        return freeze["sourcePins"], review["sourcePins"]
+
+    def test_every_drifted_historical_pin_is_witnessed_by_the_current_generation(self) -> None:
+        freeze_pins, review_pins = self.current_generation_pins()
+        for path, record in self.HISTORICAL_PINS:
+            with self.subTest(path=path, record=record):
+                historical = self.historical_pin(path)
+                self.assertRegex(historical, r"^[0-9a-f]{64}$")
+                current = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                if historical == current:
+                    continue
+                witness = freeze_pins.get(path) or review_pins.get(path)
+                self.assertIsNotNone(witness, path + " has no current-generation witness")
+                self.assertEqual(witness, current, path + " is not witnessed at its current bytes")
+
+    def test_the_drifted_historical_pins_still_name_the_frozen_records(self) -> None:
+        """The frozen records keep naming the historical bytes; only the tree moved."""
+        freeze_pins, review_pins = self.current_generation_pins()
+        drifted = 0
+        for path, _record in self.HISTORICAL_PINS:
+            current = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            if self.historical_pin(path) != current:
+                drifted += 1
+        self.assertEqual(drifted, len(self.HISTORICAL_PINS))
+        self.assertEqual(
+            freeze_pins["scripts/stage_b_b5_3/lib/preview_closeout.mjs"],
+            hashlib.sha256((ROOT / "scripts/stage_b_b5_3/lib/preview_closeout.mjs").read_bytes()).hexdigest())
+        self.assertEqual(
+            review_pins["services/local-runtime/tests/binding_acquisition_fixture.py"],
+            hashlib.sha256((ROOT / "services/local-runtime/tests/binding_acquisition_fixture.py").read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

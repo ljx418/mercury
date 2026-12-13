@@ -14,6 +14,7 @@ from scripts.verify_v3_stage_packet import (
     REQUIRED_FILES,
     ROOT,
     validate,
+    validate_control,
     validate_bounded_preview_operation_binding,
     validate_preview_admission_binding,
     validate_preview_binding_correction_binding,
@@ -35,6 +36,33 @@ def rewrite_manifest(packet: Path) -> None:
         digest = hashlib.sha256((packet / name).read_bytes()).hexdigest()
         rows.append(f"{digest}  {name}")
     (packet / "PAYLOAD_MANIFEST.sha256").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+SUCCESSOR_OFFLINE_REGISTRATION_KEY = "postV108DualPreviewSuccessorOfflineRegistration"
+OPERATOR_ROLE_MIGRATION_KEY = "postV108OperatorRoleMigration"
+LEGACY_GATE_ID = "LEGACY-PRE-SUCCESSOR-SCOPE-PROJECTION"
+SUCCESSOR_GATE_ID = "STAGE-C-HPREVIEW-POST-V108-SUCCESSOR"
+SUCCESSOR_SCOPE_PATH = ("docs/active/project/design/gc-stage-c-visual-workspace/"
+                        "242-hpreview-post-v108-combined-admission-request.md")
+
+
+def legacy_control(control: dict) -> dict:
+    """Project the live control onto a gate that precedes the post-V108 successor.
+
+    The post-V108 successor package owns the successor scope registration and
+    the operator role migration, and the live control carries both only while
+    its own gate is the next gate. A synthetic control parked at an older scope
+    therefore keeps neither, and keeps that scope's historical operator role.
+    """
+    candidate = json.loads(json.dumps(control))
+    candidate.pop(SUCCESSOR_OFFLINE_REGISTRATION_KEY, None)
+    candidate.pop(OPERATOR_ROLE_MIGRATION_KEY, None)
+    gate = candidate["nextClaudeCodeGate"]
+    gate["owner"] = "Codex"
+    gate["id"] = LEGACY_GATE_ID
+    for key in ("correctionScope", "correctionScopeSha256", "userDecisionPath", "userDecisionSha256"):
+        gate.pop(key, None)
+    return candidate
 
 
 def test_post_v80_packet_entry_rejects_duplicate_fields_before_projecting(tmp_path):
@@ -679,7 +707,7 @@ def test_scoped_correction_binding_rejects_permission_and_scope_drift() -> None:
 
 
 def test_hpreview_finalization_scope_binds_offline_packet_without_live_permission() -> None:
-    execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text())
+    execution = legacy_control(json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text()))
     scope_path = "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-finalization-correction-2026-12-03.json"
     scope_digest = hashlib.sha256((ROOT / scope_path).read_bytes()).hexdigest()
     execution["coordinate"]["state"] = "offline_scoped_correction"
@@ -758,6 +786,25 @@ def test_current_gate_records_consumed_preview_no_go_and_allows_only_offline_des
             with pytest.raises(ValueError, match="writable scope"):
                 validate_scoped_correction_binding({**packet, field: []}, execution)
         return
+    if gate.get("id") == SUCCESSOR_GATE_ID:
+        validate_scoped_correction_binding(packet, execution)
+        assert packet["status"] == "offline_scoped_correction"
+        assert packet["implementationAllowed"] is True
+        assert packet["visibleActionAllowed"] is False
+        assert packet["fullGatesAllowed"] is False
+        assert packet["productSourceChangesAllowed"] is False
+        assert packet["testFixtureChangesAllowed"] is True
+        assert execution["currentAuthorization"]["consumed"] is True
+        for field in ("providerRequestsMaximum", "graphRequestsMaximum", "cookieReadsMaximum",
+                      "browserMaximum", "retryBudget", "reserveBudget"):
+            altered = {**packet, "previewOperationBudget": dict(
+                packet["previewOperationBudget"], **{field: 1})}
+            with pytest.raises(ValueError, match="zero external budgets"):
+                validate_scoped_correction_binding(altered, execution)
+        for field in ("allowedGovernanceFiles", "allowedHarnessFiles"):
+            with pytest.raises(ValueError, match="post-V108 successor offline packet"):
+                validate_scoped_correction_binding({**packet, field: []}, execution)
+        return
     assert packet["status"] == "offline_design_required"
     assert packet["implementationAllowed"] is False
     assert packet["visibleActionAllowed"] is False
@@ -778,7 +825,7 @@ def test_current_gate_records_consumed_preview_no_go_and_allows_only_offline_des
 
 
 def scoped_correction_fixture() -> tuple[dict, dict]:
-    execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text())
+    execution = legacy_control(json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text()))
     scope_path = "docs/active/project/design/gc-stage-c-visual-workspace/242-snapshot-predicate-correction-2026-12-02.json"
     scope_digest = hashlib.sha256((ROOT / scope_path).read_bytes()).hexdigest()
     execution["coordinate"]["state"] = "offline_scoped_correction"
@@ -838,15 +885,22 @@ def test_current_packet_exposes_consumed_no_go_and_zero_live_budget_during_offli
         "docs/active/project/design/stage-c-route-a-offline-scope-proposal.json",
         "docs/active/project/design/stage-c-route-a-once-admission-proposal.json",
     }
-    assert control["status"] == ("offline_scoped_correction" if route_a else "offline_design_required")
-    assert control["implementationAllowed"] is route_a
+    scoped = route_a or control.get("correctionScope") == SUCCESSOR_SCOPE_PATH
+    assert control["status"] == ("offline_scoped_correction" if scoped else "offline_design_required")
+    assert control["implementationAllowed"] is scoped
     assert control["visibleActionAllowed"] is False
     assert control["fullGatesAllowed"] is False
     assert control["contractPolicy"] == "none"
-    assert control["consumedPreviewOperationBinding"]["operationRunId"] == "gc-b6b-20261204T083500Z"
-    assert control["latestPreviewOperationResult"]["failureCode"] == "B6_STAGE_A_MEDIA_TASK_BLOCKED"
+    execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    # The consumed preview operation is the run the execution control consumed,
+    # and the standing preview result is a no-go with unknown request totals
+    # that never entered order 6.
+    assert control["consumedPreviewOperationBinding"]["operationRunId"] == execution["currentAuthorization"]["runId"]
+    assert control["latestPreviewOperationResult"]["result"] == "PREVIEW_NO_GO"
     assert control["latestPreviewOperationResult"]["requestTotalsKnown"] is False
-    assert control["latestPreviewOperationResult"]["order6"]["started"] is False
+    assert control["latestPreviewOperationResult"]["order6Entered"] is False
+    assert control["latestPreviewOperationResult"]["stagePass"] is False
+    assert control["latestPreviewOperationResult"]["retryUnchangedAllowed"] is False
     assert control["previousConsumedPreviewOperationBinding"]["operationRunId"] == "gc-b6b-20261204T054336Z"
     assert control["previousPreviewOperationResult"]["failureCode"] == "B6_EXECUTION_CLOSURE_INVALID"
     assert control["previewOperationBudget"]["providerRequestsMaximum"] == 0
@@ -859,11 +913,12 @@ def test_current_offline_design_gate_cannot_be_expanded_to_source_or_live_scope(
     gate = execution["nextClaudeCodeGate"]
     validate(DEFAULT_PACKET)
     route_a = gate.get("id") in {"STAGE-C-ROUTE-A-OFFLINE-PREFLIGHT", "STAGE-C-ROUTE-A-APPROVED-OFFLINE"}
-    assert gate["status"] == ("offline_scoped_correction" if route_a else "offline_design_required")
-    assert gate["implementationAllowed"] is route_a
+    scoped = route_a or gate.get("id") == SUCCESSOR_GATE_ID
+    assert gate["status"] == ("offline_scoped_correction" if scoped else "offline_design_required")
+    assert gate["implementationAllowed"] is scoped
     assert execution["currentAuthorization"]["consumed"] is True
     for field, value in (("visibleActionAllowed", True), ("fullGatesAllowed", True),
-                         ("implementationAllowed", not route_a), ("productSourceChangesAllowed", True), ("providerRequestsMaximum", 1),
+                         ("implementationAllowed", not scoped), ("productSourceChangesAllowed", True), ("providerRequestsMaximum", 1),
                          ("cookieReadsMaximum", 1), ("retryBudget", 1)):
         altered = json.loads(json.dumps(execution))
         altered["nextClaudeCodeGate"][field] = value
@@ -873,7 +928,7 @@ def test_current_offline_design_gate_cannot_be_expanded_to_source_or_live_scope(
 
 
 def test_permission_diagnostic_scoped_gate_binds_exact_scope_review_and_zero_budget() -> None:
-    execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text())
+    execution = legacy_control(json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text()))
     scope_path = "docs/active/project/design/gc-stage-c-visual-workspace/244-v52-permission-diagnostic-scope-2026-12-04.json"
     review_path = "docs/active/project/design/gc-stage-c-visual-workspace/245-v52-permission-diagnostic-independent-review-2026-12-04.json"
     scope = json.loads((ROOT / scope_path).read_text())
@@ -1010,3 +1065,122 @@ def test_placeholder_command_is_rejected(tmp_path: Path) -> None:
     rewrite_manifest(packet)
     with pytest.raises(ValueError, match="placeholder"):
         validate(packet)
+
+
+def test_post_v108_successor_packet_mirrors_the_control_and_refuses_drift() -> None:
+    packet = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
+    execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    gate = execution["nextClaudeCodeGate"]
+    successor_keys = ("v108PreviewCloseout", "postV108AdmissionApproval", "postV108OperatorRoleMigration",
+                      "postV108OperatorRoleMigrationReview", "v108StrictQualification", "v108SnapshotPinProof",
+                      "postV108DualPreviewSuccessorOfflineRegistration")
+    # The packet is the checked projection of the control, so every successor
+    # record is mirrored byte for byte and every external budget is zero.
+    for key in successor_keys:
+        assert packet[key] == execution[key], key
+    assert packet["status"] == "offline_scoped_correction"
+    assert packet["coordinate"] == execution["coordinate"]
+    assert packet["consumedOperation"]["retryAllowed"] is False
+    assert packet["previewOperationBudget"] == {key: 0 for key in (
+        "providerRequestsMaximum", "graphRequestsMaximum", "cookieReadsMaximum", "browserMaximum",
+        "syntheticHeadlessBrowserMaximum", "userMediaTasksMaximum", "downloadsMaximum", "importsMaximum",
+        "audioOutputMaximum", "tabCaptureMaximum", "retryBudget", "reserveBudget", "runtimeMaximum",
+        "publicMetadataRequestsMaximum")}
+    assert "postV108StaticAdmission" not in packet
+    if gate.get("id") != "STAGE-C-HPREVIEW-POST-V108-SUCCESSOR":
+        return
+    validate_scoped_correction_binding(packet, execution)
+    # A successor record that drifts in the packet is refused.
+    for key in successor_keys:
+        with pytest.raises(ValueError, match="post-V108 successor offline packet"):
+            validate_scoped_correction_binding(
+                {**packet, key: {**execution[key], "sha256": "0" * 64}}, execution)
+    # A projection field that drifts in the packet is refused.
+    for key, value in (
+        ("allowedHarnessFiles", ["scripts/stage_b_b5_3/other.mjs"]),
+        ("allowedTestFiles", ["scripts/stage_b_b5_3/test/other.mjs"]),
+        ("allowedProductFiles", ["apps/chrome-extension/entrypoints/sidepanel/main.tsx"]),
+        ("allowedGovernanceFiles", []),
+        ("harnessSourceChangesAllowed", False),
+        ("productSourceChangesAllowed", True),
+        ("testFixtureChangesAllowed", False),
+        ("localSyntheticTestsAllowed", False),
+        ("semanticReviewAllowed", True),
+        ("privateToolImplementationAllowed", True),
+        ("installationAllowed", True),
+        ("claudeDispatchAllowed", True),
+        ("automaticTakeoverAllowed", True),
+        ("correctionScopeSha256", "0" * 64),
+        ("userDecisionSha256", "0" * 64),
+        ("spentOperationPlanSha256", "0" * 64),
+        ("consumedOperation", {"runId": "gc-b6b-20261213T010101Z", "authorizationId": "authorization-hpreview-c3b-20261213T010101Z", "retryAllowed": True}),
+    ):
+        with pytest.raises(ValueError, match="post-V108 successor offline packet"):
+            validate_scoped_correction_binding({**packet, key: value}, execution)
+    # The static admission is never part of the offline packet.
+    with pytest.raises(ValueError, match="post-V108 successor offline packet"):
+        validate_scoped_correction_binding(
+            {**packet, "postV108StaticAdmission": {"path": "elsewhere.json", "sha256": "0" * 64}}, execution)
+    # One non-zero external budget is refused.
+    with pytest.raises(ValueError, match="zero external budgets"):
+        validate_scoped_correction_binding(
+            {**packet, "previewOperationBudget": dict(packet["previewOperationBudget"], runtimeMaximum=1)}, execution)
+
+
+def test_packet_offline_registration_key_must_be_bound_by_the_execution_control(monkeypatch) -> None:
+    """The packet is a checked projection of the control.
+
+    The offline registration key it carries must exist in the execution control
+    itself, and the packet status must mirror the control gate status, so the
+    packet can never advertise a gate the control does not carry.
+    """
+    data = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
+    control = json.loads(
+        (ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    assert data.get(SUCCESSOR_OFFLINE_REGISTRATION_KEY) is not None
+    assert SUCCESSOR_OFFLINE_REGISTRATION_KEY in control
+
+    def without_key(path, label):
+        projected = json.loads(json.dumps(control))
+        projected.pop(SUCCESSOR_OFFLINE_REGISTRATION_KEY, None)
+        return projected
+
+    monkeypatch.setattr("scripts.verify_v3_stage_packet.read_standing_projection", without_key)
+    with pytest.raises(ValueError, match="packet offline registration key is not bound"):
+        validate_control(data, DEFAULT_PACKET)
+
+    def with_other_gate(path, label):
+        projected = json.loads(json.dumps(control))
+        projected["nextClaudeCodeGate"]["status"] = "offline_design_required"
+        return projected
+
+    monkeypatch.setattr("scripts.verify_v3_stage_packet.read_standing_projection", with_other_gate)
+    with pytest.raises(ValueError, match="packet registration must mirror the execution control gate status"):
+        validate_control(data, DEFAULT_PACKET)
+
+
+def test_packet_registration_requires_the_canonical_control_and_correction_scope(monkeypatch) -> None:
+    """The registration scope is fixed in both gate states.
+
+    A packet that carries the offline registration key may only point at the
+    canonical execution control and at the scope the registration was made
+    under. A gate that is no longer the offline correction gate does not relax
+    either requirement.
+    """
+    data = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
+    control = json.loads(
+        (ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    drifted = {**data, "correctionScope": "docs/active/project/design/elsewhere.md"}
+    with pytest.raises(ValueError, match="canonical control and correction scope"):
+        validate_control(drifted, DEFAULT_PACKET)
+
+    def with_live_gate(path, label):
+        projected = json.loads(json.dumps(control))
+        projected["nextClaudeCodeGate"]["status"] = "offline_design_required"
+        return projected
+
+    monkeypatch.setattr("scripts.verify_v3_stage_packet.read_standing_projection", with_live_gate)
+    live = {**data, "status": "offline_design_required"}
+    live["correctionScope"] = "docs/active/project/design/elsewhere.md"
+    with pytest.raises(ValueError, match="canonical control and correction scope"):
+        validate_control(live, DEFAULT_PACKET)

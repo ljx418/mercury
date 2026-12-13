@@ -10,7 +10,21 @@ This direction controls scheduling, not contract/safety/authorization waivers.
 
 ## Current Coordinate
 
-Current coordinate (2026-12-10): V3 / V3-5.10 / Stage C / H-PREVIEW /
+Current coordinate (2026-12-13): V3 / V3-5.10 / Stage C / H-PREVIEW /
+ordinal 45, the post-V108 successor. The operator role is migrated from Codex
+to Navia-ClaudeCode主控 and is bound by the
+[operator role migration](docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json)
+with its independent scope review. The successor scope is registered offline
+against the frozen post-V108 combined admission request, and the ordinal-45
+build is reproduced from the current sources and bound by its own build review
+and execution pin proof. Every external budget is zero and no operation is
+activated: this is not H-PREVIEW, not Stage B/B6/B7, not a Stage C exit and
+not V3 PASS. The predecessor run `gc-b6b-20261211T114235Z` (V108) is consumed
+and closed without a complete human preview; order 5 published its graph and
+order 6 was refused. See the
+[V108 closeout](docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json).
+
+Historical coordinate (2026-12-10): V3 / V3-5.10 / Stage C / H-PREVIEW /
 V99 graph response incomplete. Ordinal 35 and same-build local qualification
 passed. Order 5 qualified, published its synthesis and displayed it, but the
 graph was refused at response unpack (finish_incomplete). The actual upstream
@@ -251,9 +265,12 @@ N2 retrospectively or authorize anotherclick/media/web/Providerprobe. Read
 
 ## Execution Rules
 
-- Codex is the integration owner and sole real operator. For the active
-  authorized package, delegate disjoint writes and read-only verification;
-  do not auto-resume old ClaudeCode tasks or create competing writers.
+- The real operator is Navia-ClaudeCode主控, bound by the post-V108 operator
+  role migration record and its independent scope review; the frozen records
+  still name Codex as the historical operator and are never rewritten to
+  match. For the active authorized package, delegate disjoint writes and
+  read-only verification; do not auto-resume old ClaudeCode tasks or create
+  competing writers.
 - One writer per writable path and one heavy job; independent noncontributor
   reviews the final delta. Follow Long-Running Delegation And Handback in the
   workflow spec; use real child handles, not polling loops or assumed liveness.

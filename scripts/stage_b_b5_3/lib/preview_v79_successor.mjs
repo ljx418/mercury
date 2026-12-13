@@ -471,10 +471,15 @@ const V108_ADMISSION = ref(`${design}/242-hpreview-v108-execution-intent.json`, 
 const V108_BUILD_REVIEW = ref(`${design}/242-hpreview-v108-build-review.json`, "38096fe8f732b519ae8ba31a6ed24e138c45820074ff50a6186bb6f7e0c68887");
 export const V108_REQUEST = ref(`${design}/242-hpreview-post-v108-combined-admission-request.md`, "038b4fa3a89d052f912dd68ac57e0d0b1493bafb13069df42424ed2e21ca12bc");
 export const V108_SCOPE_PATH = `${design}/242-hpreview-post-v108-combined-approval.json`;
-export const V108_SCOPE = ref(V108_SCOPE_PATH, "948831cecb4f2359a291cd22aa4d4ca86e2bac786cfcee016640a492fb66d8d8");
+export const V108_SCOPE = ref(V108_SCOPE_PATH, "303398a59db70da1b37b33d0bdd39048436037b71a5c5155d71fb59dab415f30");
 export const V108_OPERATOR_ROLE = "Navia-ClaudeCode主控";
-export const V108_OPERATOR_MIGRATION = ref(`${design}/242-hpreview-post-v108-operator-role-migration.json`, "11c83fac8e28b055eb29d5326b4a25ba91b78ca18531368120c8ddaffe7c856b");
-export const V108_OPERATOR_MIGRATION_REVIEW = ref(`${design}/242-hpreview-post-v108-operator-role-migration-scope-review.json`, "f5a6cb3e4a8eeafbcc47d9579bc5153c405219c34c039af4addba578e556d6d6");
+export const V108_OPERATOR_MIGRATION = ref(`${design}/242-hpreview-post-v108-operator-role-migration.json`, "6995f55b74ea8b4f78bc665fe428d8a9f353a09ba7517254332614440d807f7a");
+export const V108_FROZEN_USER_AUTHORIZATIONS = Object.freeze([
+  "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+  "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+  "docs/active/project/design/v3-order6-ten-further-diagnostics-2026-12-13.json",
+]);
+export const V108_OPERATOR_MIGRATION_REVIEW = ref(`${design}/242-hpreview-post-v108-operator-role-migration-scope-review.json`, "ebe3b8972d494ef5e47a9930d03321481d07284d5f63300cb22a3aa9101ef8d1");
 export const V108_SNAPSHOT_PIN_PROOF_PATH = `${design}/242-hpreview-v109-execution-pin-proof.json`;
 export const V108_STATIC_ADMISSION_PATH = `${design}/242-hpreview-v109-dual-static-admission.json`;
 export const V108_CONTROL_KEYS = Object.freeze(["v108PreviewCloseout", "postV108AdmissionApproval",
@@ -546,6 +551,14 @@ export const V80_LARGE_REVIEWED_SOURCES = Object.freeze([
   "scripts/stage_b_b5_3/run_one_bvid.mjs",
   "scripts/verify_v3_execution_control.py",
   "scripts/test_verify_v3_execution_control.py",
+]);
+// The ordinal-45 successor registration grew two pinned review sources past
+// the legacy 64 KiB read cap. The legacy standing-local gates still read
+// exactly those two pins by path, so the cap is raised for exactly those two
+// paths and for no other path.
+export const V109_REVIEWED_TEST_SOURCE_CAPS = new Map([
+  ["scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs", 256 * 1024],
+  ["scripts/tests/test_verify_v3_stage_packet.py", 256 * 1024],
 ]);
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const digest = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
@@ -2398,11 +2411,13 @@ function readSnapshotPinProof(binding, read, review, path, version, scope, kind 
     const hashes = ["executionPinsSha256", "reviewOnlyTestSha256", "extensionManifestSha256", "backgroundJsSha256"];
     const counts = ["sourcePinCount", "extensionFileCount", "contractFileCount"];
     const positive = ["positiveAccepted", "negativeRejected", "strictRuntimeLoadVerified", "temporarySnapshotRemoved"];
-    if (!exact(proof, ["schemaVersion", "approvalSha256", "closureUnresolved", "liveActions", ...hashes, ...counts, ...positive])
+    const extra = version === "v109" ? ["buildReview"] : [];
+    if (!exact(proof, ["schemaVersion", "approvalSha256", "closureUnresolved", "liveActions", ...hashes, ...counts, ...positive, ...extra])
         || proof.schemaVersion !== `navia-hpreview-${version}-${kind}-pin-proof/v1` || proof.approvalSha256 !== scope.sha256
         || proof.closureUnresolved !== 0 || proof.liveActions !== false
         || !positive.every(key => proof[key] === true) || !hashes.every(key => digest(proof[key]))
         || !counts.every(key => Number.isSafeInteger(proof[key]) && proof[key] > 0)
+        || (version === "v109" && !reference(proof.buildReview))
         || !["extensionManifestSha256", "backgroundJsSha256", "extensionFileCount"].every(key => proof[key] === review?.build?.[key])
         || proof.reviewOnlyTestSha256 !== review.sourcePins?.[V100_REVIEW_ONLY_TEST]) return null;
     return proof;
@@ -2689,7 +2704,8 @@ function v108OperatorMigrationMatches(migration, review) {
         .every(schema => binding.requiredOn.includes(schema))
       || !exact(binding.migrationBindingShape, ["path", "sha256"])
       || binding.migrationBindingShape.path !== V108_OPERATOR_MIGRATION.path
-      || binding.migrationBindingShape.sha256 !== "self") return false;
+      || binding.migrationBindingShape.sha256 !== "self"
+      || !equal(binding.frozenUserAuthorizationsUnchanged, V108_FROZEN_USER_AUTHORIZATIONS)) return false;
   const decisions = migration.registrationDecisions;
   // The harness list is an ordered array, so it is compared by ordered deep
   // equality. The object-only key-set helper can never accept an array.
@@ -2766,6 +2782,7 @@ function readV108Successor({ control, admission, authority, read }) {
   const inheritedPins = readExact(read, V108_INHERITED_SOURCE_PLAN).sourcePins ?? {};
   const reviewPaths = [...new Set([...Object.keys(basis.buildReview.sourcePins), ...v108ReviewedChanges])];
   if (!exact(review, ["schemaVersion", "scope", "independent", "reviewerAgentId", "result", "liveActions", "sourcePins", "build"])
+      || equal(spec.buildReview, V108_BUILD_REVIEW)
       || review.schemaVersion !== "navia-hpreview-v108-build-review/v1" || !equal(review.scope, scopeRef)
       || review.independent !== true || typeof review.reviewerAgentId !== "string" || !review.reviewerAgentId
       || review.result !== "OFFLINE_BUILD_READY" || review.liveActions !== false
@@ -2780,8 +2797,17 @@ function readV108Successor({ control, admission, authority, read }) {
       })
       || review.sourcePins[V99_STRICT_SOURCE] !== basis.strictQualification.sourceSha256) return null;
   const { build } = review, oldBuild = prior.sourceBuildBinding;
-  if (!exact(build, ["extensionFileCount", "extensionManifestSha256", "backgroundJsSha256", "buildMount"])
-      || !["extensionFileCount", "extensionManifestSha256", "backgroundJsSha256"].every(key => build[key] === oldBuild[key])
+  if (!exact(build, ["extensionFileCount", "extensionManifestSha256", "backgroundJsSha256", "buildMount",
+        "rebuildReproduction"])
+      || !Number.isSafeInteger(build.extensionFileCount) || build.extensionFileCount <= 0
+      || !digest(build.extensionManifestSha256) || !digest(build.backgroundJsSha256)
+      || !exact(build.rebuildReproduction, ["command", "rebuiltFileCount", "rebuiltManifestSha256",
+        "rebuiltBackgroundJsSha256", "reproduced"])
+      || typeof build.rebuildReproduction.command !== "string" || !build.rebuildReproduction.command
+      || build.rebuildReproduction.rebuiltFileCount !== build.extensionFileCount
+      || build.rebuildReproduction.rebuiltManifestSha256 !== build.extensionManifestSha256
+      || build.rebuildReproduction.rebuiltBackgroundJsSha256 !== build.backgroundJsSha256
+      || build.rebuildReproduction.reproduced !== true
       || !exact(build.buildMount, ["schemaVersion", "directoryIdentity"])
       || build.buildMount.schemaVersion !== "navia-hpreview-post-v74-build-mount/v1"
       || !exact(build.buildMount.directoryIdentity, ["uid", "dev", "ino"])
@@ -2792,6 +2818,7 @@ function readV108Successor({ control, admission, authority, read }) {
     [path, v108ReviewedChanges.includes(path) ? review.sourcePins[path]
       : V108_INHERITED_SOURCE_PATHS.includes(path) ? inheritedPins[path] : pin]));
   if (snapshotPinProof?.contractFileCount !== basis.previousPinProof.contractFileCount
+      || !equal(snapshotPinProof?.buildReview, spec.buildReview)
       || !v108ExecutionPinsMatch(snapshotPinProof, executionPins, 64)
       || !Object.entries(executionPins).every(([path, pin]) => {
         const bytes = read(ref(path, pin));

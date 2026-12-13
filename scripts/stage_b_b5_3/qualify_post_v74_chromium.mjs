@@ -36,7 +36,8 @@ import { readV79Successor, v79LocalPlanMatches, v79SuccessorControlMatches, veri
   V106_PREVIOUS, V106_CONTROL_KEYS, V106_CLOSEOUT,
   V107_PREVIOUS, V107_CONTROL_KEYS, V107_CLOSEOUT, V107_STATIC_ADMISSION_PATH,
   V108_PREVIOUS, V108_CONTROL_KEYS, V108_CLOSEOUT, V108_STATIC_ADMISSION_PATH,
-  V80_LARGE_REVIEWED_SOURCES, V84_LARGE_REVIEWED_SOURCES } from "./lib/preview_v79_successor.mjs";
+  V80_LARGE_REVIEWED_SOURCES, V84_LARGE_REVIEWED_SOURCES,
+  V109_REVIEWED_TEST_SOURCE_CAPS } from "./lib/preview_v79_successor.mjs";
 
 const CONTROL = "docs/active/project/design/v3-execution-control.json";
 const PACKET = "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json";
@@ -136,7 +137,8 @@ export function readMountedStandingBytes(ref, repositoryRoot = ROOT, { ordinal }
     : V84_LARGE_REVIEWED_SOURCES.includes(ref?.path) ? 160 * 1024
     : ref?.path === "scripts/verify_v3_execution_control.py" ? 1024 * 1024
     : ref?.path === "scripts/verify_v3_stage_packet.py" ? 192 * 1024
-    : V80_LARGE_REVIEWED_SOURCES.includes(ref?.path) || V97_LARGE_REVIEWED_SOURCES.includes(ref?.path) ? 512 * 1024 : null);
+    : V80_LARGE_REVIEWED_SOURCES.includes(ref?.path) || V97_LARGE_REVIEWED_SOURCES.includes(ref?.path) ? 512 * 1024
+    : V109_REVIEWED_TEST_SOURCE_CAPS.get(ref?.path) ?? null);
   if (maximumBytes === null) return readMappingMaterialBytes(ref, repositoryRoot);
   const file = resolveRepositoryFile(repositoryRoot, ref.path);
   assert.ok(file && fs.statSync(file).size <= maximumBytes);

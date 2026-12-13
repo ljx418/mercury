@@ -28,7 +28,8 @@ import { v79LocalPlanMatches, claimV80LocalLineage, v80LocalLineageMatches, V79_
   V105_SNAPSHOT_PIN_PROOF_PATH, v105ExecutionPinsMatch,
   V106_CLOSEOUT, V106_PREVIOUS, isV106Successor, readClosedV106PreviewBasis,
   V108_CLOSEOUT, V108_SCOPE, V108_SNAPSHOT_PIN_PROOF_PATH, readClosedV108PreviewBasis,
-  readV108SnapshotPinProof, v108ExecutionPinsMatch, v108ExecutionPinPathsMatch } from "../lib/preview_v79_successor.mjs";
+  readV108SnapshotPinProof, v108ExecutionPinsMatch, v108ExecutionPinPathsMatch,
+  V109_REVIEWED_TEST_SOURCE_CAPS } from "../lib/preview_v79_successor.mjs";
 import { privateDirectoryIdentity } from "../lib/preview_operation_custody.mjs";
 import { POST_V74_SUCCESSOR_PROFILE, successorPolicy, verifyAttributionPredecessor } from "../lib/preview_attribution_draft.mjs";
 import { POST_V74_LOCAL_LIMITS, postV74QualificationIntentDigest, postV74QualificationReceiptPath,
@@ -36,6 +37,25 @@ import { POST_V74_LOCAL_LIMITS, postV74QualificationIntentDigest, postV74Qualifi
 
 const digest = char => char.repeat(64);
 const ordinal36ReviewedTest = "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs";
+
+test("the legacy pinned-source read cap exempts exactly the two grown review sources", () => {
+  const root = path.resolve(fileURLToPath(import.meta.url), "../../../..");
+  const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+  // The ordinal-45 registration grew two pinned review sources past the
+  // legacy 64 KiB cap, and the legacy standing-local gates still read them.
+  const exempted = [...V109_REVIEWED_TEST_SOURCE_CAPS.keys()];
+  assert.deepEqual(exempted.sort(), [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+  ]);
+  for (const relative of exempted) {
+    const bytes = readFileSync(path.join(root, relative));
+    assert.ok(bytes.length > 65536, relative);
+    assert.ok(readMountedStandingBytes({ path: relative, sha256: sha(bytes) }).equals(bytes), relative);
+  }
+  // No other path is exempt: the cap map carries no other entry.
+  assert.equal(V109_REVIEWED_TEST_SOURCE_CAPS.size, 2);
+});
 
 test("ordinal 43 uses V106's exact graph refusal without reopening its run", () => {
   const frame = ordinal => ({ standingAttempt: { ordinal } });
@@ -123,6 +143,58 @@ test("ordinal 45 proof binds the frozen V108 basis and the current executable cl
   const liveRead = binding => binding.path === V108_SNAPSHOT_PIN_PROOF_PATH ? liveBytes : read(binding);
   assert.equal(readV108SnapshotPinProof({ path: V108_SNAPSHOT_PIN_PROOF_PATH, sha256: sha(liveBytes) },
     liveRead, review, V108_SCOPE), null);
+});
+
+test("ordinal 45 proof binds this generation's build review and its reproduced build", () => {
+  const root = path.resolve(fileURLToPath(import.meta.url), "../../../..");
+  const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+  const read = binding => readFileSync(path.join(root, binding.path));
+  const proofBytes = readFileSync(path.join(root, V108_SNAPSHOT_PIN_PROOF_PATH));
+  const proof = JSON.parse(proofBytes.toString("utf8"));
+  // The ordinal-45 proof names the build review its own build was reproduced
+  // from. That reference is part of the proof's exact key set, so a proof
+  // without it, or with a malformed one, is not a proof of this generation.
+  assert.ok(proof.buildReview, "the ordinal 45 proof must name its build review");
+  assert.deepEqual(Object.keys(proof.buildReview).sort(), ["path", "sha256"]);
+  const reviewBytes = readFileSync(path.join(root, proof.buildReview.path));
+  assert.equal(sha(reviewBytes), proof.buildReview.sha256);
+  const review = JSON.parse(reviewBytes.toString("utf8"));
+  // The successor binds its own build record, not the frozen V108 one.
+  assert.notEqual(proof.buildReview.path,
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-build-review.json");
+  assert.equal(review.schemaVersion, "navia-hpreview-v108-build-review/v1");
+  assert.equal(review.independent, true);
+  assert.equal(review.result, "OFFLINE_BUILD_READY");
+  assert.equal(review.liveActions, false);
+  const build = review.build;
+  const reproduction = build.rebuildReproduction;
+  assert.equal(typeof reproduction.command, "string");
+  assert.ok(reproduction.command.length > 0);
+  assert.equal(reproduction.reproduced, true);
+  assert.equal(reproduction.rebuiltFileCount, build.extensionFileCount);
+  assert.equal(reproduction.rebuiltManifestSha256, build.extensionManifestSha256);
+  assert.equal(reproduction.rebuiltBackgroundJsSha256, build.backgroundJsSha256);
+  assert.equal(proof.extensionFileCount, build.extensionFileCount);
+  assert.equal(proof.extensionManifestSha256, build.extensionManifestSha256);
+  assert.equal(proof.backgroundJsSha256, build.backgroundJsSha256);
+  // Every reviewed source is pinned at the bytes it has right now.
+  for (const [relative, pin] of Object.entries(review.sourcePins)) {
+    assert.equal(sha(readFileSync(path.join(root, relative))), pin, relative);
+  }
+  // A proof that drops the build review reference, or states a malformed one,
+  // is refused by the reader.
+  const basis = readClosedV108PreviewBasis(V108_CLOSEOUT, read);
+  const legacyReview = { build: basis.buildReview.build, sourcePins: basis.buildReview.sourcePins };
+  const without = { ...proof };
+  delete without.buildReview;
+  const withoutBytes = Buffer.from(JSON.stringify(without));
+  const withoutRead = binding => binding.path === V108_SNAPSHOT_PIN_PROOF_PATH ? withoutBytes : read(binding);
+  assert.equal(readV108SnapshotPinProof({ path: V108_SNAPSHOT_PIN_PROOF_PATH, sha256: sha(withoutBytes) },
+    withoutRead, legacyReview, V108_SCOPE), null);
+  const malformedBytes = Buffer.from(JSON.stringify({ ...proof, buildReview: { path: proof.buildReview.path } }));
+  const malformedRead = binding => binding.path === V108_SNAPSHOT_PIN_PROOF_PATH ? malformedBytes : read(binding);
+  assert.equal(readV108SnapshotPinProof({ path: V108_SNAPSHOT_PIN_PROOF_PATH, sha256: sha(malformedBytes) },
+    malformedRead, legacyReview, V108_SCOPE), null);
 });
 
 for (const ordinal of [36, 37, 38, 39]) test(`ordinal ${ordinal} local reader bounds the oversized reviewed test by its exact path`, t => {
@@ -761,7 +833,12 @@ test("standing qualifier watchdog observes natural exit and stops on revocation"
     let admitted = mode !== "closed";
     const signals = [];
     let spawned = 0;
-    const start = Date.now();
+    // The watchdog windows are milliseconds wide. The test drives an injected
+    // clock so a loaded machine cannot decide whether the natural exit was
+    // observed inside the session window.
+    const start = 1000;
+    let clock = start;
+    const now = () => { const value = clock; clock += 1; return value; };
     const child = new EventEmitter();
     child.pid = 123456;
     child.stdin = new PassThrough();
@@ -773,7 +850,7 @@ test("standing qualifier watchdog observes natural exit and stops on revocation"
       return true;
     };
     const result = await superviseStandingLocalChild({ args: [], input: Buffer.from("fixture"), options: {},
-      session: start + 50, cleanup: start + 75, disposal: start + 100, pollMs: 2, guard: () => admitted,
+      session: start + 50, cleanup: start + 75, disposal: start + 100, pollMs: 2, guard: () => admitted, now,
       readIdentity: () => "exact-fixture", killGroup,
       spawnImpl: () => {
         spawned++;

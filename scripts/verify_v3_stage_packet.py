@@ -839,12 +839,22 @@ def validate_control(data: dict[str, Any], packet: Path, *,
         require(isinstance(value, str) and value, f"missing authority.{key}")
         require((ROOT / value).is_file(), f"missing authority file: {value}")
 
-    for key, _, scope, _ in module.V108_OFFLINE_PROFILES:
+    for key, _, scope, _ in (*module.V108_OFFLINE_PROFILES, *module.V109_OFFLINE_PROFILES):
         if key in data or data.get("correctionScope") == scope["path"]:
-            require(data.get("status") == "offline_scoped_correction"
-                    and data.get("correctionScope") == scope["path"]
+            control = read_standing_projection(ROOT / authority["executionControl"], "execution control")
+            gate = control.get("nextClaudeCodeGate", {})
+            require(key in control,
+                    "packet offline registration key is not bound by the execution control")
+            require(data.get("correctionScope") == scope["path"]
                     and authority["executionControl"] == "docs/active/project/design/v3-execution-control.json",
-                    "post-V108 packet registration requires the exact offline correction gate")
+                    "post-V108 packet registration requires the canonical control and correction scope")
+            if gate.get("status") == "offline_scoped_correction":
+                require(data.get("status") == "offline_scoped_correction"
+                        and data.get("correctionScope") == scope["path"],
+                        "post-V108 packet registration requires the exact offline correction gate")
+            else:
+                require(data.get("status") == gate.get("status"),
+                        "packet registration must mirror the execution control gate status")
     real_refs = module.ORDER6_REAL_ALL_REFS.intersection(data)
     if data.get("status") == module.ORDER6_REAL_STATUS or real_refs:
         require(data.get("status") == module.ORDER6_REAL_STATUS

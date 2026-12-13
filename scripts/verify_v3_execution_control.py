@@ -565,7 +565,7 @@ def validate_preview_standing_authority(binding, spend, operation, read_bound_fi
 
 def validate_standing_local_gate(data, gate, root):
     require(data["coordinate"]["state"] == gate["status"] == "standing_local_qualification"
-            and data["coordinate"]["stage"] == "Stage C" and gate["owner"] == "Codex"
+            and data["coordinate"]["stage"] == "Stage C" and gate_owner_is_bound(data, gate, root)
             and gate["kind"] == "standing_local_qualification" and gate.get("contractPolicy") == "none"
             and all(gate.get(key) is False for key in (
                 "implementationAllowed", "visibleActionAllowed", "claudeDispatchAllowed", "semanticReviewAllowed",
@@ -655,7 +655,8 @@ def validate_standing_local_gate(data, gate, root):
         "parentCleanupDeadlineUtc": plan["cleanupByUtc"],
     }}
     validate_preview_standing_authority(data["previewStandingAuthority"], spend, operation,
-                                        read_bound_file, utc_now(), effect="localQualification")
+                                        read_bound_file, utc_now(), effect="localQualification",
+                                        operator_binding=(v108_operator_binding(data) if ordinal == 45 else None))
 
 
 def validate_v76_local_basis(data, ref, plan, read, read_bound_file):
@@ -1835,19 +1836,19 @@ V108_COMBINED_SCOPE = {
 }
 V108_COMBINED_APPROVAL = {
     "path": f"{_PREVIEW_DESIGN}/242-hpreview-post-v108-combined-approval.json",
-    "sha256": "948831cecb4f2359a291cd22aa4d4ca86e2bac786cfcee016640a492fb66d8d8",
+    "sha256": "303398a59db70da1b37b33d0bdd39048436037b71a5c5155d71fb59dab415f30",
 }
 V108_OPERATOR_MIGRATION = {
     "path": f"{_PREVIEW_DESIGN}/242-hpreview-post-v108-operator-role-migration.json",
-    "sha256": "11c83fac8e28b055eb29d5326b4a25ba91b78ca18531368120c8ddaffe7c856b",
+    "sha256": "6995f55b74ea8b4f78bc665fe428d8a9f353a09ba7517254332614440d807f7a",
 }
 V108_OPERATOR_MIGRATION_REVIEW = {
     "path": f"{_PREVIEW_DESIGN}/242-hpreview-post-v108-operator-role-migration-scope-review.json",
-    "sha256": "f5a6cb3e4a8eeafbcc47d9579bc5153c405219c34c039af4addba578e556d6d6",
+    "sha256": "ebe3b8972d494ef5e47a9930d03321481d07284d5f63300cb22a3aa9101ef8d1",
 }
 V108_SUCCESSOR_REGISTRATION = {
     "path": f"{_PREVIEW_DESIGN}/242-hpreview-post-v108-successor-offline-registration.json",
-    "sha256": "a4497f6f2a2648fe78ddda59a309a304ba5638dad55961736f4cc9f435244898",
+    "sha256": "f97a8ed7797f675db338e9fbbbaa43b5f62a73e849ef733c56c0c11de2067578",
 }
 V108_SUCCESSOR_GATE_ID = "STAGE-C-HPREVIEW-POST-V108-SUCCESSOR"
 V108_SUCCESSOR_OFFLINE_KEY = "postV108DualPreviewSuccessorOfflineRegistration"
@@ -1881,6 +1882,7 @@ V108_MIGRATION_INVARIANTS = (
 V108_FROZEN_USER_AUTHORIZATIONS = (
     "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
     "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+    "docs/active/project/design/v3-order6-ten-further-diagnostics-2026-12-13.json",
 )
 V108_GOVERNANCE_FILES = (
     "scripts/verify_v3_execution_control.py",
@@ -4272,12 +4274,29 @@ def read_mounted_standing_successor(data, admission, read_bound_file, read, prio
 
     build = review["build"]
     old_build = prior["sourceBuildBinding"]
+    build_keys = {"extensionFileCount", "extensionManifestSha256", "backgroundJsSha256", "buildMount"}
+    # The ordinal-45 successor records the independent rebuild it reproduced
+    # from the current sources inside its build facts. The earlier generations
+    # had no second build record to bind, so their key set stays unchanged.
+    if version == "v108":
+        build_keys.add("rebuildReproduction")
     require(isinstance(build, dict)
-            and set(build) == {"extensionFileCount", "extensionManifestSha256", "backgroundJsSha256", "buildMount"}
+            and set(build) == build_keys
             and type(build["extensionFileCount"]) is int and 0 < build["extensionFileCount"] < 2**53
             and all(v79_digest(build[key]) for key in ("extensionManifestSha256", "backgroundJsSha256"))
             and (version != "v79" or build["extensionManifestSha256"] != old_build["extensionManifestSha256"]),
             "post-V79 replacement build identity invalid")
+    if version == "v108":
+        reproduction = build["rebuildReproduction"]
+        require(isinstance(reproduction, dict)
+                and set(reproduction) == {"command", "rebuiltFileCount", "rebuiltManifestSha256",
+                    "rebuiltBackgroundJsSha256", "reproduced"}
+                and isinstance(reproduction["command"], str) and bool(reproduction["command"])
+                and reproduction["rebuiltFileCount"] == build["extensionFileCount"]
+                and reproduction["rebuiltManifestSha256"] == build["extensionManifestSha256"]
+                and reproduction["rebuiltBackgroundJsSha256"] == build["backgroundJsSha256"]
+                and reproduction["reproduced"] is True,
+                "post-V108 successor build reproduction invalid")
     if version in ("v102", "v103", "v104", "v105", "v106", "v107", "v108"):
         require(all(build[key] == old_build[key] for key in (
             "extensionFileCount", "extensionManifestSha256", "backgroundJsSha256")),
@@ -4322,8 +4341,12 @@ def read_v100_snapshot_pin_proof(data, read, build, reviewed_pins, *, version="v
     flags = ("positiveAccepted", "negativeRejected", "strictRuntimeLoadVerified", "temporarySnapshotRemoved")
     counts = ("sourcePinCount", "extensionFileCount", "contractFileCount")
     build_keys = ("extensionManifestSha256", "backgroundJsSha256", "extensionFileCount")
+    # The ordinal-45 successor names the build review its own build was
+    # reproduced from. The earlier generations had no second build record to
+    # bind, so their proofs keep the historical key set unchanged.
+    extra_keys = ("buildReview",) if version == "v108" else ()
     require(set(proof) == {"schemaVersion", "approvalSha256", "executionPinsSha256", "reviewOnlyTestSha256",
-                "closureUnresolved", "liveActions", *flags, *counts, *build_keys}
+                "closureUnresolved", "liveActions", *flags, *counts, *build_keys, *extra_keys}
             and proof["schemaVersion"] == schema
             and proof["approvalSha256"] == approval["sha256"]
             and v79_digest(proof["executionPinsSha256"])
@@ -4334,6 +4357,11 @@ def read_v100_snapshot_pin_proof(data, read, build, reviewed_pins, *, version="v
             and type(proof["closureUnresolved"]) is int and proof["closureUnresolved"] == 0
             and all(proof[key] is True for key in flags) and proof["liveActions"] is False,
             f"{label} execution pin proof does not match the reviewed compiled build and closure")
+    if version == "v108":
+        require(set(proof["buildReview"]) == {"path", "sha256"}
+                and isinstance(proof["buildReview"]["path"], str) and bool(proof["buildReview"]["path"])
+                and v79_digest(proof["buildReview"]["sha256"]),
+                f"{label} execution pin proof build review reference invalid")
     if version in ("v106", "v107", "v108"):
         closeout, label_version = {"v106": (V106_CLOSEOUT, "V106"),
                                    "v107": (V107_CLOSEOUT, "V107"),
@@ -4462,7 +4490,8 @@ def read_v98_offline_review_paths(scope, read):
 
 def validate_v79_local_binding(successor, local, *, previous=V79_PREVIOUS):
     prior, _, spec, build = successor
-    predecessor = (V107_CLOSEOUT if previous == V107_PREVIOUS else V106_CLOSEOUT if previous == V106_PREVIOUS
+    predecessor = (V108_CLOSEOUT if previous == V108_PREVIOUS
+                   else V107_CLOSEOUT if previous == V107_PREVIOUS else V106_CLOSEOUT if previous == V106_PREVIOUS
                    else spec.get("localOnlyCloseout", previous["controller"]))
     if previous in (V106_PREVIOUS, V107_PREVIOUS):
         previous = V104_PREVIOUS  # The same required local pins apply to both topologies.
@@ -4809,15 +4838,28 @@ def _validate_v79_dual_binding(data, gate, plan, review, read_bound_file, now, *
     if ordinal == 45:
         pins, old_pins = freeze["sourcePins"], historical["sourcePins"]
         changed = set(V108_HARNESS_FILES) | set(V108_TEST_FILES) | set(V108_VALIDATOR_FILES)
+        inherited_pins = read_v79_record(V108_INHERITED_SOURCE_PLAN,
+                                         "post-V108 inherited source plan", read_bound_file)["sourcePins"]
         old_proof = read(V108_CLOSEOUT, "V108 closeout")["localQualification"]
         old_local = read(old_proof["plan"], "V108 historical local plan")
+
+        def expected_pin(path, fallback):
+            # The frozen post-V108 scope exempts the two inherited order-6
+            # sources: their pin is the closed record's own pin, and every
+            # other historical pin keeps the value it had before.
+            if path in V108_INHERITED_SOURCE_PATHS:
+                return inherited_pins[path]
+            if path in changed:
+                return reviewed[path]
+            return fallback
+
         require(len(pins) == len(old_pins) == 64 and pins.keys() == old_pins.keys()
                 and not any(is_preview_test_path(path) for path in pins)
-                and all(pins[path] == (reviewed[path] if path in changed else digest)
+                and all(pins[path] == expected_pin(path, digest)
                         for path, digest in old_pins.items())
                 and all(local["sourcePins"].get(path) == digest for path, digest in pins.items())
                 and V107_STATIC_PROJECTION_PATH not in local["sourcePins"]
-                and all(local["sourcePins"].get(path) == reviewed.get(path, digest)
+                and all(local["sourcePins"].get(path) == expected_pin(path, digest)
                         for path, digest in old_local["sourcePins"].items() if path != V107_STATIC_PROJECTION_PATH),
                 "post-V108 executable freeze changes the 64-path topology or unapproved bytes")
     if ordinal >= 37:
@@ -5715,7 +5757,7 @@ def validate_prepared_preview_binding(
     if static_ordinal is not None:
         projection = dual_static_projection(plan, review, ordinal=static_ordinal)
         projection_path = {42: V105_STATIC_PROJECTION_PATH, 43: V106_STATIC_PROJECTION_PATH,
-                           44: V107_STATIC_PROJECTION_PATH}[static_ordinal]
+                           44: V107_STATIC_PROJECTION_PATH, 45: V108_STATIC_PROJECTION_PATH}[static_ordinal]
         require(v76_qualification_plan["sourcePins"].get(projection_path)
                 == hashlib.sha256(projection).hexdigest(),
                 "post-V105 dual candidate differs from the reviewed local static projection")
@@ -8307,7 +8349,8 @@ def gate_owner_is_bound(data: dict, gate: dict, root: Path) -> bool:
     owner = gate.get("owner")
     if owner == "Codex":
         return True
-    if owner != "ClaudeCode" or data.get("postV108OperatorRoleMigration") != V108_OPERATOR_MIGRATION:
+    if owner != "ClaudeCode" or data.get("postV108OperatorRoleMigration") != V108_OPERATOR_MIGRATION \
+            or data.get("postV108OperatorRoleMigrationReview") != V108_OPERATOR_MIGRATION_REVIEW:
         return False
 
     def read_bound_file(path, digest, label):
@@ -8317,6 +8360,10 @@ def gate_owner_is_bound(data: dict, gate: dict, root: Path) -> bool:
 
     try:
         validate_v108_operator_migration_record(V108_OPERATOR_MIGRATION, read_bound_file)
+        review = read_v79_record(V108_OPERATOR_MIGRATION_REVIEW,
+                                 "post-V108 operator role migration scope review", read_bound_file)
+        if review.get("result") != "OFFLINE_SCOPE_READY" or review.get("reviewed") != V108_OPERATOR_MIGRATION:
+            return False
     except (ValueError, OSError):
         return False
     return True
@@ -8325,21 +8372,42 @@ def gate_owner_is_bound(data: dict, gate: dict, root: Path) -> bool:
 def validate_v109_successor_pin_proof(data: dict, read, root: Path) -> None:
     """Bind the ordinal-45 execution pin proof to the executable closure on disk.
 
-    The proof is accepted only when its declared build facts equal the frozen
-    post-V108 build, its closure topology equals the historical V108 closure, and
-    its execution pin digest equals the digest of the sixty-four executable
-    sources as they exist right now. A drifted source is refused.
+    The proof is accepted only when its declared build facts equal the build this
+    successor reproduced from the current sources, its closure topology equals
+    the historical V108 closure, and its execution pin digest equals the digest
+    of the sixty-four executable sources as they exist right now. A drifted
+    source is refused.
     """
     ref = data.get("v108SnapshotPinProof", {})
     require(isinstance(ref, dict) and set(ref) == {"path", "sha256"}
             and ref["path"] == V108_SNAPSHOT_PIN_PROOF_PATH and v79_digest(ref["sha256"]),
             "post-V108 successor execution pin proof reference invalid")
     proof = read(ref, "post-V108 successor execution pin proof")
+    review_ref = proof.get("buildReview", {})
+    require(isinstance(review_ref, dict) and set(review_ref) == {"path", "sha256"}
+            and isinstance(review_ref["path"], str) and bool(review_ref["path"])
+            and v79_digest(review_ref["sha256"]),
+            "post-V108 successor build review reference invalid")
+    review = read(review_ref, "post-V108 successor build review")
+    build_facts = review.get("build", {})
+    reproduction = build_facts.get("rebuildReproduction", {})
+    require(review.get("schemaVersion") == "navia-hpreview-v108-build-review/v1"
+            and review.get("scope") == V108_COMBINED_APPROVAL
+            and review.get("independent") is True and review.get("result") == "OFFLINE_BUILD_READY"
+            and review.get("liveActions") is False
+            and review_ref != V108_BUILD_REVIEW
+            and isinstance(review.get("sourcePins"), dict) and bool(review["sourcePins"])
+            and all(hashlib.sha256(read_repository_source_bytes(root, path)).hexdigest() == digest
+                    for path, digest in review["sourcePins"].items())
+            and isinstance(reproduction, dict) and reproduction.get("reproduced") is True
+            and reproduction.get("rebuiltFileCount") == build_facts.get("extensionFileCount")
+            and reproduction.get("rebuiltManifestSha256") == build_facts.get("extensionManifestSha256")
+            and reproduction.get("rebuiltBackgroundJsSha256") == build_facts.get("backgroundJsSha256"),
+            "post-V108 successor build review is not a reproduced build of the current sources")
     freeze = read(V108_SOURCE_FREEZE, "post-V108 source freeze")
-    closure = freeze["executionClosureVerification"]
-    build = {"extensionFileCount": closure["extensionFiles"],
-             "extensionManifestSha256": freeze["build"]["manifestSha256"],
-             "backgroundJsSha256": freeze["build"]["backgroundJsSha256"]}
+    build = {"extensionFileCount": build_facts["extensionFileCount"],
+             "extensionManifestSha256": build_facts["extensionManifestSha256"],
+             "backgroundJsSha256": build_facts["backgroundJsSha256"]}
     reviewed = {V100_REVIEW_ONLY_TEST: hashlib.sha256(
         read_repository_source_bytes(root, V100_REVIEW_ONLY_TEST)).hexdigest()}
     read_v100_snapshot_pin_proof(data, read, build, reviewed, version="v108")
@@ -9534,7 +9602,7 @@ def validate_risk_bounded_preview(data: dict, gate: dict, root: Path) -> None:
             and data.get("coordinate", {}).get("state") == "bounded_preview_operation"
             and gate.get("status") == "bounded_preview_operation"
             and gate.get("kind") == "bounded_user_preview"
-            and gate.get("owner") == "Codex",
+            and gate_owner_is_bound(data, gate, root),
             "risk-bounded preview coordinate or owner invalid")
     expected_permissions = {
         "requiresExplicitUserAuthorization": False,

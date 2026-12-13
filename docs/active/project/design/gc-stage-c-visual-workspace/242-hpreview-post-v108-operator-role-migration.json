@@ -12,7 +12,10 @@
     "kind": "direct_user_handover",
     "summary": "USER 于 2026-12-13 明确指派本会话为「Navia-ClaudeCode主控」，接管同目录内后续 V3 开发、验收统筹和交付；原 Codex 会话不再并行写入、操作或监督。交接文本同时声明：职责移交不是扩大外部权限；当前门 offline_design_required、所有外部动作零；冻结记录中真实操作者仍写 Codex，不得冒用或绕过；需要变更时须核对本次用户交接授权与现行控制，合法地主控与执行角色分离或显式迁移并独立复核。",
     "handoverScope": "full_handover_not_subtask_return",
-    "verbatimSource": "user_turn_in_current_session_transcript"
+    "verbatimSource": "user_turn_in_current_session_transcript",
+    "decidedAtUtcPrecision": "decidedAtUtc 记录的是 USER 作出该交接决定的 UTC 自然日下界，不是精确到秒的时刻。",
+    "inRepositoryCarrier": false,
+    "inRepositoryCarrierNote": "本仓内没有该次 USER 交接的载体记录（其他 USER 授权有载体文件，本交接没有）。因此本记录的可核验范围限于：本文件自身的字节、由它派生的机器绑定，以及本次独立复核对该局限的显式保留。不以任何仓内文件冒充该交接的载体。"
   },
   "frozenRecordsUnchanged": true,
   "frozenRecordsNote": "V79 至 V108 的全部冻结记录（含 plan / review / intent / closeout / envelope / approval / evidence）中的真实操作者仍写 Codex，本包不改写、不重签、不补写。迁移只对本包新产生的记录与本次条件执行生效。",
@@ -67,9 +70,10 @@
     },
     "frozenUserAuthorizationsUnchanged": [
       "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
-      "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json"
+      "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+      "docs/active/project/design/v3-order6-ten-further-diagnostics-2026-12-13.json"
     ],
-    "frozenUserAuthorizationsNote": "这两份仍然有效的 USER 授权写着 realOperator: Codex，本包保持其原字节不改写、不重签；本条只约束本包新产生的 decision 与 envelope 必须记录迁移后的真实操作者并绑定本记录，使冒用 Codex 身份在机器上不可通过。",
+    "frozenUserAuthorizationsNote": "这三份仍然有效的 USER 授权（第一、二份写着 realOperator: Codex；第三份 v3-order6-ten-further-diagnostics-2026-12-13.json 原本就没有 realOperator 字段）在本包内保持其原字节不改写、不重签；本条只约束本包新产生的 decision 与 envelope 必须记录迁移后的真实操作者并绑定本记录，使冒用 Codex 身份在机器上不可通过。三份授权的字节摘要分别为 73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c、6218e944b7b54d075969ce78d38d14d2dc1701a6cbb241fee11613d1d1375a42、ba9ab82879457333429c8180a609caf37ec98990b521741f4960eb14f997ba4b。",
     "legacyGenerationsUnchanged": "ordinal ≤44 的分支没有 operatorRole 字段，其精确等值断言一字不改；operatorRole 只在 ordinal 45 的分支上被要求。"
   },
   "registrationDecisions": {

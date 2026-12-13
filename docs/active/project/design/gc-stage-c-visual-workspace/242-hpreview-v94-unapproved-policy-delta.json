@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "navia-hpreview-unapproved-policy-delta/v1",
+  "status": "proposal_only",
+  "approvalRecorded": false,
+  "liveActionAllowed": false,
+  "proposal": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-graph-prompt-only-proposal.md",
+    "sha256": "27f3a6e7396691b4b86af967a590f631cd0d3e958249bac9d09df5b9d83606f9"
+  },
+  "currentPolicyPaths": [
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v4/policy.json",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/policy.json"
+  ],
+  "jsonPointer": "/systemPrompt",
+  "baselinePolicySha256": "f987126a1d580094e77ec4df591b1b95058da4e4c8f341b476c8f7a4a8a16b33",
+  "baselinePromptSha256": "40727d249b02796e70a911256c308397fdebcada2607c82da7d6e0b81fc47e43",
+  "proposedPromptSha256": "1216d1f14326759c87504d9656613e348f06b9d53cf198ca34821e689593a39d",
+  "expectedPolicySha256AfterPromptOnly": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3",
+  "unchangedTransportSha256": "f9e30b61af4bd827b88783aa5abebfe57bda006d372ca94273f87ef3431e21a0",
+  "serializedPromptBytes": {
+    "baseline": 1621,
+    "proposed": 1620
+  }
+}

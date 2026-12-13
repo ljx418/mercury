@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "navia-stage-c-core-ui-dispatch/v1",
+  "atUtc": "2026-11-22T06:10:33.724Z",
+  "actualDispatch": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_c37dcdba5e7d",
+    "dispatchId": "ctx_d68a4be6cd80",
+    "taskId": "task_ed8aeb77d695",
+    "runId": "run_1ea7a478c234",
+    "state": "ready",
+    "agent": "claude",
+    "terminal": "term_9cbe895809203c8cc16bd541aaec2678",
+    "scope": "docs/active/project/design/gc-stage-c-visual-workspace/02-core-ui-implementation-2026-11-21.md",
+    "sourceWritesAllowed": true,
+    "productSourceChangesAllowed": true,
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
+  },
+  "priorDispatchFinality": "succeeded/settled/exited/released",
+  "workCardSha256": "06634a2313a92e57b887894b5f0836204498398dcb5c071e2821a288f4ffbb43",
+  "before": "docs/active/project/design/gc-stage-c-visual-workspace/03-core-ui-before-2026-11-21.json",
+  "actualReadyIsNotCompletion": true,
+  "administrativeChecks": {
+    "executionControl": 0,
+    "stagePacket": 0,
+    "deliveryPlan": 0,
+    "diffCheck": 0
+  },
+  "formalP2B6B7Accepted": false,
+  "stageCOrV3Pass": false,
+  "readOnlyLookahead": "Prior native lookahead handle no longer exists; no design agent running or duplicated. C3 design remains coordinator-owned, not implementation-authorized."
+}

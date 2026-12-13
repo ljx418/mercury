@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "navia-test-isolation-source-review/v1",
+  "independent": true,
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "verdict": "SOURCE_READY_FOR_CONSOLIDATED_QUALIFICATION",
+  "implementationDispatch": "ctx_02d50fb34e6d",
+  "reviewScope": "Current operator binding instead of temporary task path/lease; original fixture bootstrap authority; existing owner and parent cleanup controls preserved",
+  "fixturePins": {
+    "services/local-runtime/tests/runtime_test_isolation.py": "b3e2428a95672f21f98acd2d4b518b89a0153d61b742cf7e3f63b5126f07cf4b",
+    "services/local-runtime/tests/test_v1_5_runtime_profile.py": "fe7153e3f8eaf5cce3c08dfaef5d37bd462fbf7d4498301bbc25172643c9b379",
+    "scripts/stage_b_b5_3/test/test_web_preview_runtime.py": "90af187b3d930273acd56bdddf0d882527b0a3304c2cdba883570ef907e43416"
+  },
+  "implementerGuardedResults": {"runtimeModule": 35, "observerModule": 48, "sameCollection": 83, "previousFailureCombination": 41},
+  "independentTestsRerun": false,
+  "preparedCodeCopiesDisposed": [
+    {"rootRef": "44ce47412d5a54528745db64097397f1fb57cdeda974ed6c8154396f14f3b952", "disposedAtUtc": "2026-11-30T16:11:03.155Z", "activeCodeUsers": 0, "withinOriginalCap": true},
+    {"rootRef": "ecd24a6eb24912d216eb63d6e325dcd2c4fb2fe5e8a2a61383f657ea507a1390", "disposedAtUtc": "2026-11-30T16:19:49.681Z", "activeCodeUsers": 0, "withinOriginalCap": true}
+  ],
+  "fullQualificationPassed": false,
+  "humanPreviewReady": false,
+  "stagePass": false
+}

@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "navia-bounded-audio-design-vectors/v1",
+  "status": "PROPOSED_CONFORMANCE_INPUTS_NOT_EXECUTED_PRODUCT_TESTS",
+  "authority": "USER requests bounded engineering compatibility, alternative selection/freeze still required",
+  "units": "exact seconds as Rational; programs include intermediate points and endpoint. Native fixtures must additionally prove packet/decode/container/real extraction identities.",
+  "policies": {
+    "A": {
+      "sourceAbsoluteBudget": "1/nativeSampleRate",
+      "adjacentStepBudget": "1/nativeSampleRate",
+      "productBudget": {
+        "numerator": "1",
+        "denominator": "1000"
+      }
+    },
+    "B": {
+      "sourceAbsoluteBudget": "productBudget-outputClockBudget-offsetRoundingError",
+      "adjacentStepBudget": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "productBudget": {
+        "numerator": "1",
+        "denominator": "100"
+      }
+    },
+    "shared": {
+      "outputClockBudget": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingBudget": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "noPerFrameReset": true,
+      "noEndpointOnlyCheck": true,
+      "noFittedDriftRemoval": true,
+      "outputCountAndIdentityRequired": true,
+      "rounding": "nearest_ms_ties_away_from_zero_once"
+    }
+  },
+  "cases": [
+    {
+      "id": "continuous",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "ACCEPT",
+        "A": "ACCEPT",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "actual242-one-positive-tick-then-plateau",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "44100"
+          },
+          {
+            "numerator": "1",
+            "denominator": "44100"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "ACCEPT",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "one-negative-tick-timestamp-jitter",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "44100"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "44100"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "ACCEPT",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "two-one-tick-steps-not-reset-budget",
+      "residualProgram": {
+        "kind": "ramp",
+        "step": {
+          "numerator": "1",
+          "denominator": "44100"
+        },
+        "count": 2
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "twenty-small-cumulative-steps",
+      "residualProgram": {
+        "kind": "ramp",
+        "step": {
+          "numerator": "1",
+          "denominator": "44100"
+        },
+        "count": 20
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "five-hundred-small-cumulative-steps",
+      "residualProgram": {
+        "kind": "ramp",
+        "step": {
+          "numerator": "1",
+          "denominator": "44100"
+        },
+        "count": 500
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "over-budget-peak-returns-to-zero",
+      "residualProgram": {
+        "kind": "triangle",
+        "step": {
+          "numerator": "1",
+          "denominator": "44100"
+        },
+        "count": 500
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "B-global-exact-budget-with-small-steps",
+      "residualProgram": {
+        "kind": "ramp",
+        "step": {
+          "numerator": "151",
+          "denominator": "160000"
+        },
+        "count": 10
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "B-global-one-native-tick-over",
+      "residualProgram": {
+        "kind": "ramp",
+        "step": {
+          "numerator": "66751",
+          "denominator": "70560000"
+        },
+        "count": 10
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "B-local-step-exact-one-ms",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1000"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "ACCEPT"
+      }
+    },
+    {
+      "id": "B-local-step-one-tick-over",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "451",
+            "denominator": "441000"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "output-clock-one-tick-over",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "8000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "offset-rounding-over-half-ms",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "3",
+        "denominator": "5000"
+      },
+      "hardIdentityValid": true,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "payload-mismatch-zero-clock-error",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": false,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    },
+    {
+      "id": "consumed-WAV-mismatch",
+      "residualProgram": {
+        "kind": "literal",
+        "values": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      },
+      "sampleRate": 44100,
+      "outputClockError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "offsetRoundingError": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "hardIdentityValid": false,
+      "expected": {
+        "strictV1": "REFUSE",
+        "A": "REFUSE",
+        "B": "REFUSE"
+      }
+    }
+  ],
+  "additionalProductionCases": [
+    {
+      "id": "producer-parser-same-verdict",
+      "expected": "SAME_PROFILE_SAME_RESULT"
+    },
+    {
+      "id": "forged-low-error-summary",
+      "expected": "REFUSE_RECOMPUTE_FROM_BOUND_OBSERVATIONS"
+    },
+    {
+      "id": "missing-time-or-missing-profile",
+      "expected": "REFUSE_NO_ZERO_DEFAULT"
+    },
+    {
+      "id": "noninteger-count-bool-NaN-infinity",
+      "expected": "REFUSE"
+    },
+    {
+      "id": "monotonic-PTS-violation",
+      "expected": "REFUSE"
+    },
+    {
+      "id": "unknown-trim-format-or-rate-change",
+      "expected": "REFUSE"
+    },
+    {
+      "id": "output-middle-drift-but-first-sample-ok",
+      "expected": "REFUSE"
+    },
+    {
+      "id": "subtitle-already-movie-time",
+      "expected": "UNCHANGED_NO_AUDIO_SHIFT"
+    },
+    {
+      "id": "WAV-ASR-origin-offset",
+      "expected": "APPLIED_ONCE_BEFORE_CATALOG"
+    },
+    {
+      "id": "failure-cancel-or-cleanup-error",
+      "expected": "CANNOT_BECOME_QUALIFIED_FROM_SMALL_SKEW"
+    },
+    {
+      "id": "old-v1-positive-and-negative",
+      "expected": "UNCHANGED"
+    },
+    {
+      "id": "published-old-derivative",
+      "expected": "BYTE_IDENTICAL_NO_REPAIR"
+    },
+    {
+      "id": "remux-one-tick-time-mutation",
+      "expected": "REFUSE_EXACT_PRE_POST_COMPARE_EVEN_IF_BUDGET_SMALL"
+    },
+    {
+      "id": "hidden-fill-drop-or-async-compensation",
+      "expected": "REFUSE_CONFIGURATION_OR_INPUT_BINDING_NOT_JUST_CHECK_COUNTS"
+    }
+  ],
+  "supportDomainCases": [
+    {
+      "id": "ceil-output-valid-prefix",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "ceil-output-unsupported-tail",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 0,
+      "endMs": 24,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "REFUSE"
+    },
+    {
+      "id": "floor-output-valid-prefix",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 371,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "missing-two-output-samples",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 370,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "REFUSE"
+    },
+    {
+      "id": "extra-two-output-samples",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 373,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "REFUSE"
+    },
+    {
+      "id": "flush-not-completed",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": false,
+      "expected": "REFUSE"
+    },
+    {
+      "id": "rounded-offset-leaves-movie",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 1,
+      "movieDurationMs": 23,
+      "flushCompleted": true,
+      "expected": "REFUSE"
+    },
+    {
+      "id": "movie-end-exact",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 0,
+      "endMs": 23,
+      "offsetMs": 1000,
+      "movieDurationMs": 1023,
+      "flushCompleted": true,
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "empty-ASR-interval",
+      "nativeRate": 44100,
+      "nativeSamples": 1024,
+      "outputSamples": 372,
+      "startMs": 23,
+      "endMs": 23,
+      "offsetMs": 0,
+      "movieDurationMs": 100,
+      "flushCompleted": true,
+      "expected": "REFUSE"
+    }
+  ],
+  "outputClockCases": [
+    {
+      "id": "shared-origin-and-grid-budget-exact",
+      "originError": {
+        "numerator": "1",
+        "denominator": "32000"
+      },
+      "maximumFrameResidual": {
+        "numerator": "1",
+        "denominator": "32000"
+      },
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "wrong-output-origin-despite-contiguous-clock",
+      "originError": {
+        "numerator": "1",
+        "denominator": "8000"
+      },
+      "maximumFrameResidual": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "each-part-small-but-shared-budget-over",
+      "originError": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "maximumFrameResidual": {
+        "numerator": "1",
+        "denominator": "16000"
+      },
+      "expected": "REFUSE"
+    }
+  ]
+}

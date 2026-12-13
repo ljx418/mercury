@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "navia-hpreview-offline-implementation-closeout/v1",
+  "status": "offline_ready_no_live_admission",
+  "recordedAtUtc": "2026-12-09T12:27:14Z",
+  "userDecision": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v96-node-rows-user-decision.json",
+    "sha256": "230619e70881e06ea4e7ba5521cc7d66de141fb69b6f40c0f2ae24a1fed7e021"
+  },
+  "contractFreeze": {
+    "path": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/freeze.json",
+    "sha256": "7b5d9f352022753b98b91be5c97053ab85112780426880d484526f2128b76b1c"
+  },
+  "contractManifest": {
+    "path": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/PAYLOAD_MANIFEST.sha256",
+    "sha256": "d1cdda63de2639db93a65cbca96aba5025ee2abcb2038fa4cfb6e69ca2d9ee3c"
+  },
+  "contractIndependentReview": {
+    "path": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/independent-review.json",
+    "sha256": "47898ea74b0f63dad0307e3ef815de9b68eafc17ef3b4a42165b9acba44a2759"
+  },
+  "defaultRuntimeContract": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6",
+  "optInRuntimeContract": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8",
+  "reviewerAgentId": "01a25ab1-9f93-7462-b5d3-e9bb30ec8406",
+  "sourceReview": "READY_FOR_OFFLINE_STATIC_SIGNOFF",
+  "reviewedSourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "7644ad2c94636916c6d43340eabf428809c0ea89a80a05aea71e37e4b4a18183",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "8a2a638901afb94bb5dbcb4bad5ce93d95cd04d78facd1332e694516429da457",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": "ecd3888b9270e286d9f52886b1688a4891e02309ad25b83a8adf72a7015f3b30",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/freeze.json": "7b5d9f352022753b98b91be5c97053ab85112780426880d484526f2128b76b1c",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/PAYLOAD_MANIFEST.sha256": "d1cdda63de2639db93a65cbca96aba5025ee2abcb2038fa4cfb6e69ca2d9ee3c"
+  },
+  "verified": {
+    "manifestEntries": 18,
+    "identicalNonTransportSchemas": 12,
+    "scopedWireModulePassed": 79,
+    "scopedWireModuleFailed": 0,
+    "scopedV8NewCases": 15,
+    "legacyScopedCases": 64,
+    "fixtureMode": "ordinary_isolated_no_network_with_synthetic_http",
+    "fullRuntimeSuiteRun": false
+  },
+  "preserved": {
+    "singleGraphCompletionMaximum": 1,
+    "sharedPrimaryFamilyMaximum": 8,
+    "automaticRetries": 0,
+    "sourceSubstitutions": 0,
+    "publicProductSchemas": true,
+    "qualityAcceptance": true,
+    "providerModelCredentialSelection": true
+  },
+  "actual": {
+    "realProviderCalls": 0,
+    "visibleWindows": 0,
+    "hostedEnforcementProved": false,
+    "stagePass": false,
+    "realOperationActivated": false
+  },
+  "pending": "Fresh independently bound v8 preview admission, new valid real-operation authority, order 5 full, order 6 core, same-run HTML/C0-C4/redacted screenshots"
+}

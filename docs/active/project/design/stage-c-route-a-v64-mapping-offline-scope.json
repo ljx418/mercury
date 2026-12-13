@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-hpreview-mapping-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T143604Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "activeRealRunsAllowed": false,
+  "objective": "Reproduce and correct the scalar video codec variable overwriting the single-container audio declaration in mapping finalization. Keep all source, budget, timing and cache receipt invariants. v64 exact inner predicate remains UNKNOWN.",
+  "priorExecutionEvidence": {
+    "same": true,
+    "sha": "dd9aa87be6c64ee1bf5fbf170502b951182d5c82b9ab41b06bfcc78f31f7c544",
+    "entries": [
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "sha256": "d753733607354cf358108faf3bfe0387ae6d46c874e23b14e562f326d1f0fbc8",
+        "byteCount": 126045
+      },
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+        "sha256": "b467e96805194d5025c16480a4fa600e19b992f3b328968257808a14569ea584",
+        "byteCount": 10015
+      },
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "sha256": "7a773dfb6814d092cf07411f4795c7e4b31b7b0692c071d665e6407955e25a34",
+        "byteCount": 117748
+      }
+    ]
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "docs/active/project/design/stage-c-route-a-v64-mapping-offline-scope.json",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md"
+  ]
+}

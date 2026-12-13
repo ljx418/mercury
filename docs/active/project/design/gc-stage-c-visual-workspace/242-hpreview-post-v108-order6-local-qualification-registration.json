@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-order6-local-qualification-registration/v1",
+  "decision": "option_a_exact_offline_implementation_only",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-workcard.md",
+    "sha256": "242ce1ac5539d0f001bf3ac97beea9aeba2f295d1091b70770ab0554652d7c3f"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/order6_diagnostic.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs",
+    "scripts/stage_b_b5_3/order6_local_qualification.py"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs",
+    "services/local-runtime/tests/test_v3_yt_dlp_downloader.py"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

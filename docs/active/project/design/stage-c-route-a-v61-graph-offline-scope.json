@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-hpreview-graph-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T114418Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "activeRealRunsAllowed": false,
+  "objective": "Distinguish graph failure phases, preserve identity-bound negative evidence, and verify the desktop delivery path offline. No change to generation contracts, graph quality, or spend.",
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+    "services/local-runtime/tests/test_v3_concept_graph.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/lib/preview_desktop_delivery.mjs",
+    "scripts/stage_b_b5_3/test/preview_desktop_delivery.node-test.mjs",
+    "scripts/stage_b_b5_3/lib/preview_standing_window.mjs",
+    "scripts/stage_b_b5_3/test/preview_standing_window.node-test.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "docs/active/project/design/stage-c-route-a-v61-graph-offline-scope.json",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md",
+    "docs/active/project/design/stage-c-route-a-hpreview-standing-window.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-change-v62.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-06-r18.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v62-reviewed.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v62-independent-review.json"
+  ]
+}

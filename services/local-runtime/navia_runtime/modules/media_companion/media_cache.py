@@ -955,7 +955,9 @@ class MediaDownloadCache:
         try:
             if not isinstance(receipt, dict) or receipt.get("sourceIdentity") != source_identity or receipt.get("outputVideoSha256") != content_sha256:
                 return None
-            package().validate(CONTRACT_SCHEMA_IDS["mappingReceipt"], receipt)
+            from .display_representation.contracts import validate_mapping_receipt
+
+            validate_mapping_receipt(receipt)
             encoded = canonical_bytes(receipt)
             return encoded.decode("utf-8") if len(encoded) <= 32768 else None
         except (ValueError, TypeError, RecursionError):

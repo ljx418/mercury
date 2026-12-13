@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "navia-stage-c-offline-correction/v1",
+  "id": "242-snapshot-predicate-correction-2026-12-02",
+  "stage": "Stage C",
+  "owner": "Codex",
+  "phase": "implementation",
+  "purpose": "Correct the snapshot/tool-binding collision and reconcile the Runtime refusal predicate catalog with actual owner sites, then resume the frozen consolidated offline qualification.",
+  "userDirection": "Continue Option B to a usable H-PREVIEW human acceptance window; permit only evidenced non-core risk acceptance.",
+  "allowedFiles": [
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+    "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs",
+    "scripts/stage_b_b5_3/lib/source_observation.mjs",
+    "scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-snapshot-predicate-correction-2026-12-02.json"
+  ],
+  "sourcePinsBefore": {
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063",
+    "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs": "80271536f61b5b930af2013a135e96b178343f3b9e670d34d2d9dca8d637e894",
+    "scripts/stage_b_b5_3/lib/source_observation.mjs": "075aae1b92c90233d19d79896015e4ec76889e84d61c9870cc10c5f223366a8c",
+    "scripts/stage_b_b5_3/test/source_observation.node-test.mjs": "e7718d17a559ab2a7025bbe947264b002fa00febffb33f39e5344db8fb668298",
+    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+  },
+  "governancePinsBefore": {
+    "scripts/verify_v3_execution_control.py": "b1564307af9d89d2f09eb0cff73ba1f87536b7d4fea5e3857b9a3a3de8799c15",
+    "scripts/test_verify_v3_execution_control.py": "86f70bfaca9f7dbccde5d97b38e691500be93bc2136db945bcf635c685c3b5ef",
+    "scripts/verify_v3_stage_packet.py": "1eaceb592aa1c1552977240cd51692df070e6de80e2c631b37cee8a7e625cff3",
+    "scripts/tests/test_verify_v3_stage_packet.py": "f17f7d4b4dd80469819ff75c285fdd1f173b84032fbedba35c87a48eb0001479",
+    "docs/active/project/design/v3-execution-control.json": "ed2eebe3d10e8949ade316033e6ce1aaa8296871d098a64cd10a427de0e356dc",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "10aad23c419a85427d7d756f809135dee5e5dd606a9d4868fa7b7b39ed8f44e1",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "162678285a0d4a8814544c5de099e067ff6920baef228e05c60c3cc4df76c396"
+  },
+  "permissions": {
+    "implementationAllowed": true,
+    "productSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "governanceChangesAllowed": "only to encode and test this exact scoped-correction gate and bind the Stage Packet",
+    "contractChangeAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "localSyntheticTestsAllowed": true,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "installationAllowed": false,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "workItems": [
+    {
+      "id": "snapshot-tool-binding",
+      "owner": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "acceptance": [
+        "No manifest file is copied beneath a path occupied by a pinned tool-binding directory.",
+        "The snapshot materializes and is re-read by the production verifier.",
+        "Tool identity remains bound to the pinned input; no source-tree fallback is introduced.",
+        "Symlink, missing file, byte drift and extra executable mutations remain fail-closed."
+      ]
+    },
+    {
+      "id": "runtime-predicate-catalog",
+      "owner": "timeline_provenance.py + timeline_refusal_predicates.json",
+      "acceptance": [
+        "Map every literal, dynamic and duplicate refusal site to one stable catalog identity and actual owner.",
+        "Account explicitly for t005, t010 and t012 duplicate annotations and the 194/197/231/222 counts.",
+        "Retain bijection between effective refusal sites and catalog entries; unknown, missing, duplicate, wrong-owner and call-shape drift remain rejected.",
+        "Do not weaken refusal behavior or merely update expected counts."
+      ]
+    },
+    {
+      "id": "runtime-predicate-catalog-binding",
+      "owner": "source_producer_diagnostics.py + test_v3_b6b_source_producer_closure.py",
+      "acceptance": [
+        "Catalog regeneration updates only the current catalog digest binding; it does not alter refusal semantics or bypass catalog validation.",
+        "The source baseline field retains its original meaning and is not replaced with the post-change source digest.",
+        "The AST bijection test proves unique stable identities for all admitted owner sites and explicit exclusions for dynamic/untagged sites."
+      ]
+    }
+  ],
+  "s5Asset": {
+    "status": "locally_present_catalog_hash_verified_not_yet_qualification_pass",
+    "modelId": "funasr-sensevoice-small-q8",
+    "revision": "90c1c61912018b70ada0fcc024ea24aca62f2e63",
+    "license": "Apache-2.0 + MIT runtime",
+    "relativeRoot": ".navia/asr/models/funasr-sensevoice-small-q8",
+    "files": [
+      {"path": "llama-funasr-sensevoice", "byteLength": 2442392, "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"},
+      {"path": "sensevoice-small-q8.gguf", "byteLength": 254208320, "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"},
+      {"path": "fsmn-vad.gguf", "byteLength": 1720512, "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"}
+    ],
+    "noCopyInstallDownloadOrInferenceDuringThisAdmission": true
+  },
+  "qualificationConstraints": {
+    "selectorInventory": 414,
+    "selected": 411,
+    "deferred": 3,
+    "l3ExecutionAllowed": false,
+    "frontEnd1026EvidenceReusableIfPinsUnchanged": true,
+    "syntheticChromiumOneShotAlreadyConsumed": true,
+    "interactionRecorderStatusIfNotIndependentlyAuthorized": "NOT_RUN",
+    "fullMatrixAfterCorrectionFreezeOnly": true,
+    "freshOwnedRootsRequired": true,
+    "proxyVariablesMustBeUnsetForLoopbackQualification": true
+  },
+  "riskPolicy": {
+    "nonWaivable": ["security", "privacy", "authorization", "dataIntegrity", "sourceIdentity", "coreMediaInput", "coreSummary", "cleanup"],
+    "riskAcceptanceRequires": ["causalEvidence", "provenNonCoreImpact", "humanObservableEffect", "mitigationOrRollback", "namedOwner"],
+    "failedTestsMayNotBeRelabeledPass": true
+  },
+  "exitCriteria": [
+    "All three corrective work items have production-owner regressions and pass their affected focused suites or carry an explicitly reviewed non-core risk acceptance.",
+    "A non-contributing reviewer independently reviews the final delta and risk classifications.",
+    "Applicable consolidated offline qualification records PASS/FAIL/NOT_RUN/RISK_ACCEPTED exactly.",
+    "Execution-control, Stage Packet, source/bundle identities, privacy scan and owned cleanup are verified.",
+    "A usable same-build human-preview entry is ready on loopback without claiming Stage C/B/V3 PASS."
+  ],
+  "scopedCorrectionResult": {
+    "recordedAtUtc": "2026-12-02T04:20:58Z",
+    "status": "FOCUSED_CORRECTION_VERIFIED_WITH_NONCORE_RISKS_AWAITING_QUALIFICATION_ADMISSION",
+    "snapshotAndObservation": {
+      "status": "PASS",
+      "command": "node --test --test-concurrency=1 scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+      "tests": 57,
+      "passed": 57,
+      "failed": 0,
+      "exit": 0,
+      "temporaryRootRemoved": true
+    },
+    "runtimePredicateCatalog": {
+      "status": "PASS_CURRENT_SOURCE_BIJECTION_WITH_HISTORICAL_COUNT_RISK_ACCEPTED",
+      "command": "original carrier + verified guard -> pytest tests/test_v3_b6b_source_producer_closure.py::test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites -q -p no:cacheprovider",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "exit": 0,
+      "operatorBootstrapVerified": true,
+      "freshTemporaryRootRemoved": true
+    },
+    "predicateCountReconciliation": {
+      "currentWorkspace": {
+        "catalogRows": 203,
+        "literalAnnotations": 203,
+        "uniqueLiteralIds": 203,
+        "duplicateIds": 0,
+        "untaggedSites": 27,
+        "dynamicSites": 1,
+        "effectiveRefusalCallSites": 231,
+        "equation": "203 + 27 + 1 = 231",
+        "sha256": "586a9d0531c4821aabad8fe3013717182867218e49ed465832f27b0ad9a5198a"
+      },
+      "repositoryHeadSnapshot": {
+        "catalogRows": 194,
+        "literalAnnotations": 194,
+        "uniqueLiteralIds": 194,
+        "duplicateIds": 0,
+        "untaggedSites": 27,
+        "dynamicSites": 1,
+        "effectiveRefusalCallSites": 222,
+        "equation": "194 + 27 + 1 = 222",
+        "qualificationUse": "Reference only; not substituted for the correction-admission source snapshot."
+      },
+      "admissionSnapshot": {
+        "reportedCatalogRows": 194,
+        "reportedLiteralAnnotations": 197,
+        "reportedEffectiveRefusalCallSites": 231,
+        "reportedTestExpectation": 222,
+        "duplicateIdsReported": ["t005", "t010", "t012"],
+        "sourceContentAvailableForIndependentRecount": false,
+        "cause": "Only the source digest was retained at admission; the exact source bytes needed to reproduce 197 and the reported duplicate annotations were not preserved in the active workpack.",
+        "status": "RISK_ACCEPTED_HISTORICAL_AUDIT_TRACEABILITY_ONLY"
+      }
+    },
+    "s5Readiness": {
+      "qualificationStatus": "NOT_RUN",
+      "diagnosticObservation": "One focused readiness composition reported pass, but its harness copied cataloged local model assets into a fresh root despite noCopyInstallDownloadOrInferenceDuringThisAdmission=true; exclude that run from qualification evidence.",
+      "retryAllowed": false
+    },
+    "governance": {
+      "executionControl": "PASS",
+      "stagePacket": "PASS",
+      "focusedTests": 56,
+      "focusedTestsPassed": 56,
+      "focusedTestsFailed": 0,
+      "gitDiffCheck": "PASS"
+    },
+    "independentReview": {
+      "status": "CORE_CODE_REVIEW_COMPLETE_NONCORE_RISKS_ACCEPTED_QUALIFICATION_NOT_APPROVED",
+      "qualificationApproved": false,
+      "humanPreviewApproved": false,
+      "notes": [
+        "S5 child output excludes unused acquisition/transcript fields.",
+        "AST catalog test documents 27 untagged sites and one dynamic forwarder and checks line/column.",
+        "Reviewer did not independently rerun commands; execution evidence is coordinator-produced.",
+        "Independent read-only review accepted the diagnostic vocabulary extension and missing admission-byte recount only as non-core risks; it did not accept the historical 197/duplicate facts as verified and did not approve qualification or H-PREVIEW."
+      ]
+    },
+    "riskAcceptances": [
+      {
+        "id": "RISK-DIAGNOSTIC-ENUM-EXTENSION",
+        "owner": "Codex",
+        "status": "RISK_ACCEPTED_NONCORE_DIAGNOSTIC_ONLY",
+        "causalEvidence": "The eight qualification_authority_* values are consumed only by REFUSALS/STAGE_REFUSALS validation; the targeted production-runner regression passes all eight exact categories and rejects unknown and cross-stage values.",
+        "impact": "Internal bounded refusal-diagnostic projection only; no source acceptance rule, media input, summary generation, public contract or upload behavior is changed by these enum additions.",
+        "humanObservableEffect": "A bounded authority failure can retain a specific diagnostic category instead of losing its projection; successful user-visible media/summary output is unchanged.",
+        "mitigationOrRollback": "Unknown and cross-stage values remain rejected. If independent review finds an authorization or behavior-boundary issue, stop qualification and create a separately hash-scoped correction; do not silently remove or broaden categories.",
+        "evidence": [
+          "node --test --test-concurrency=1 --test-name-pattern='current producer authority enums project exactly' scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs: 1/1 pass, exit 0",
+          "source_producer_diagnostics.py references the enum tuple only from the bounded refusal vocabularies and their validators"
+        ]
+      },
+      {
+        "id": "RISK-HISTORICAL-PREDICATE-COUNT-PROVENANCE",
+        "owner": "Codex",
+        "status": "RISK_ACCEPTED_HISTORICAL_TRACEABILITY_ONLY",
+        "causalEvidence": "Current workspace and repository HEAD counts were independently recomputed. The correction-admission source was recorded by digest only, so its reported 197 annotation count and t005/t010/t012 duplicate annotations cannot be re-derived from preserved bytes.",
+        "impact": "Historical correction audit traceability only; the current-source bijection remains directly tested and exact.",
+        "humanObservableEffect": "None in media acquisition, summary generation or UI; only the ability to reproduce the intermediate historical count is reduced.",
+        "mitigationOrRollback": "Retain the current 203/27/1=231 source-to-catalog regression and digest. Require a preserved read-only source snapshot or per-site receipt for future historical count reconciliation.",
+        "evidence": [
+          "Current workspace AST: 203 literal unique IDs + 27 untagged + 1 dynamic = 231 refusal call sites; catalog rows=203.",
+          "Repository HEAD AST/catalog: 194 literal unique IDs + 27 untagged + 1 dynamic = 222 refusal call sites; catalog rows=194.",
+          "Correction admission source digest exists, but its exact source bytes are absent from the admitted workpack."
+        ]
+      }
+    ],
+    "consolidatedQualification": {
+      "status": "NOT_RUN_CURRENT_CONTROL_FORBIDS_FULL_GATES",
+      "priorReport": "docs/active/project/design/gc-stage-c-visual-workspace/242-consolidated-qualification-resume-result-2026-12-02.json",
+      "selector": {"inventory": 414, "selected": 411, "deferred": 3},
+      "inventoryCheck": "PASS: node scripts/v3_test_plan.mjs --check; no target tests executed by this command",
+      "syntheticChromium": "ONE_SHOT_PREVIOUSLY_SIGTRAP_UNKNOWN_CAUSE_CONSUMED_NO_RETRY"
+    },
+    "humanPreview": {
+      "status": "NOT_AUTHORIZED_BY_CURRENT_CONTROL",
+      "visibleActionAllowed": false,
+      "fullGatesAllowed": false,
+      "providerRequestsMaximum": 0,
+      "browserMaximum": 0,
+      "userMediaTasksMaximum": 0
+    },
+    "stagePacketLegacyBudget": {
+      "status": "RISK_ACCEPTED_METADATA_CLARITY_ONLY",
+      "observation": "The Stage Packet retains a historical candidateRuns=1 field from another workpack; current offline correction gate remains authoritative with visibleActionAllowed=false and all current external budgets zero.",
+      "mitigation": "Do not treat the legacy field as current authorization; clarify its workpack ownership only in a separately admitted gate transition."
+    },
+    "resultingSourceSha256": {
+      "scripts/stage_b_b5_3/lib/execution_closure.mjs": "76e9a8aca24505ee330770a35076e1a2e5f3afdc936e9798bc430a2650767474",
+      "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs": "c67fdaa045a756513b6b500faa7bd4c6196972d3cdc75c095bd14ab9c5c285d7",
+      "scripts/stage_b_b5_3/lib/source_observation.mjs": "b1753218380c7a3cb463dc32e124b69411746cb3f6175ba486811b25f2805400",
+      "scripts/stage_b_b5_3/test/source_observation.node-test.mjs": "514d6cf8cdf200f8685fd4accc0fd24676d7dc33cd3f7be605b81a0e71749ef1",
+      "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs": "d9c1eaf08b27f28894167934ae215cd6b16f336bd63e80836e7ff81dc3de3f9d",
+      "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "7a773dfb6814d092cf07411f4795c7e4b31b7b0692c071d665e6407955e25a34",
+      "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json": "586a9d0531c4821aabad8fe3013717182867218e49ed465832f27b0ad9a5198a",
+      "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "d01a4c6768396bda1eb39d0e711fb46c8dc1f2a7b18f1092c651437ac30e939f",
+      "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "727753a5ca46f7a87b9a856a57b87b5abb62121f4d739384ffa9ecf9b53d9c12"
+    }
+  }
+}

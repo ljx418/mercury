@@ -1,0 +1,587 @@
+{
+  "schemaVersion": "navia-prelaunch-reviewed-operation/v23",
+  "atUtc": "2026-11-28T11:30:09.358Z",
+  "previewOperation": {
+    "status": "PREPARATION_ONLY_PENDING_ACTUAL_READINESS_REVIEW",
+    "owner": "Codex",
+    "authority": "Latest USER requests multiple different video windows in same browser; standing V3/USER222; exactly5+6 sequential, graph0, no retry or formal acceptance",
+    "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "nonCandidate": true
+    },
+    "previewMode": "core",
+    "runId": "gc-b6b-20261128T112445Z",
+    "authorizationId": "authorization-gc-b6b-20261128T112445Z",
+    "root": "/tmp/nv-C2-Joqrwt",
+    "deleteByUtc": "2026-11-28T15:00:00Z",
+    "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+    "freshIdentities": true,
+    "consumed": false,
+    "visibleActivated": false,
+    "limits": {
+      "sources": 2,
+      "graphCompletions": 0,
+      "synthesisAndGraphRequests": 8,
+      "retries": 0,
+      "reserves": false,
+      "sequencer": false,
+      "blindReview": false,
+      "sessionMaximumMilliseconds": 3000000,
+      "parentCleanupDeadlineUtc": "2026-11-28T12:23:09.358Z",
+      "tasksMaximum": 2,
+      "totalSynthesisAndGraphRequests": 16
+    },
+    "environmentBinding": "Fresh C2 ORIGINAL software/model copies, no C1 or expired DATA reuse. Fresh native54/S5controls2/R89/build0, core51. Existing browser/Runtime owner reused across two independent task/player/workspace bindings.",
+    "capacityEvidence": "USER restored + B23/B24 actual successful synthesis earlier; not a promise of current availability, no new probe.",
+    "cleanup": "Same reviewed parent finally after bounded owned shutdown; exact C2 root removed, sanitized separate multivideo terminal+checksum. Both source/player pairs disposed together only by owned resource cleanup; no foreign process or root touched.",
+    "independentPrelaunchStatus": "PENDING",
+    "stagePass": false,
+    "sessionStopAtUtc": "2026-11-28T12:18:09.358Z",
+    "additionalSources": [
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2"
+      }
+    ]
+  },
+  "sessionStopAtUtc": "2026-11-28T12:18:09.358Z",
+  "latestAdmissibleStartAtUtc": "2026-11-28T11:50:09.358Z",
+  "readiness": {
+    "sourcePins": [
+      {
+        "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+        "sha256": "c5f6616132a14dced3c769229ad320fc5b9d44849937731e1f730ac1c5c93c33"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+        "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "sha256": "00c734f763308f9d512e754a924f6c26aa3d8ec32a2049981be834086fe1a7c3"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+        "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+        "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+        "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "sha256": "2b1915d8658eea5a68448daa22e2d098e578af72383f89ba66f36f70fa4a3e02"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+        "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+        "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+        "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+        "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+        "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+        "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+        "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "sha256": "f43d5088ac96474350734c9635a752c95743dc761070e1dfd998cc38dbf03e92"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+        "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+        "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+      },
+      {
+        "file": "scripts/tests/test_verify_v3_stage_packet.py",
+        "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/app.py",
+        "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+        "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+        "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+        "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+        "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+        "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+        "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+        "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+        "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+        "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+        "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+        "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+        "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+        "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+        "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+        "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+      },
+      {
+        "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+        "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+        "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+        "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+        "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+        "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+        "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+        "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+        "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+        "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+        "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+        "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+        "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+        "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+        "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+        "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+      }
+    ],
+    "governancePaths": [
+      "scripts/verify_v3_execution_control.py",
+      "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "scripts/verify_v3_stage_packet.py"
+    ],
+    "bootstrapReceiptSha256": "65e4a272848612c810717e37b1ee3d21cad67e669f96b4520961e2b8a27813ba",
+    "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "freshEnvironmentReceipts": [
+      {
+        "kind": "S5",
+        "file": "/tmp/nv-C2-Joqrwt/s5/owner.json",
+        "sha256": "dcad76f1814f2ab7aa1a77454221e8c52bd788214f635a424a67240ff963ca5e"
+      },
+      {
+        "kind": "native",
+        "file": "/tmp/nv-C2-Joqrwt/fresh-native-consumers-result.json",
+        "sha256": "f6f43918544a00e5653319d271ed6b34a6cfc51ee91665ace24a1f028e2e7549",
+        "stdoutFile": "/tmp/nv-C2-Joqrwt/fresh-native-consumers.stdout.log",
+        "stdoutSha256": "cfb64657b9b41730ed307d0258b100ff04ff613c298a943442399752fd0ea2a1"
+      },
+      {
+        "kind": "build",
+        "file": "/tmp/nv-C2-Joqrwt/build-result.json",
+        "sha256": "9b6af02e5e4dc51f81b0a3808c1d0848d9ade51f32877906a180f341872380d8",
+        "stdoutFile": "/tmp/nv-C2-Joqrwt/build.stdout.log",
+        "stdoutSha256": "cc6339b8499d6e5a9ed0e37dd9f2e72b6afb68e5b4bce600fca22198f25f1a62"
+      },
+      {
+        "kind": "R8",
+        "file": "/tmp/nv-C2-Joqrwt/guided-v3-r8-result.json",
+        "sha256": "7cbc900403f8ecaaa49995260480266ad9c70e96aec0c2d15c89c51e91ae830e",
+        "stdoutFile": "/tmp/nv-C2-Joqrwt/guided-v3-r8.stdout.log",
+        "stdoutSha256": "2bf0c882fd8bb5dadd95405a0aa985ea63e9f889dd935a4fb3720f1eeb0121c6"
+      },
+      {
+        "kind": "core",
+        "file": "/tmp/nv-C2-Joqrwt/core-tests-result.json",
+        "sha256": "378229e90d9de52cfb43838cb88682783dc5ab9fd1cca7d9507914b6c8f93cd4",
+        "stdoutFile": "/tmp/nv-C2-Joqrwt/core-tests.stdout.log",
+        "stdoutSha256": "00ed698f4cea84dafd3de2114affc5abf3e356ff22b841903d08b3441d5ed513"
+      }
+    ],
+    "sourceProofReuse": {
+      "publicPackages": [
+        {
+          "root": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-core-preview-2026-11-28",
+          "manifestSha256": "7ddbd98e8af0b634ed361dad24a17a9ad3de25c825a99c732131e91d01468e6a"
+        }
+      ],
+      "unchangedPins": [
+        {
+          "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+          "sha256": "c5f6616132a14dced3c769229ad320fc5b9d44849937731e1f730ac1c5c93c33"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+          "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+          "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+          "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+          "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+          "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+          "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+          "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+          "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+          "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+          "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+          "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+          "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+          "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+        },
+        {
+          "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+          "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+        },
+        {
+          "file": "scripts/tests/test_verify_v3_stage_packet.py",
+          "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/app.py",
+          "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+          "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+          "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+          "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+          "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+          "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+          "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+          "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+          "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+          "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+          "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+          "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+          "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+          "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+          "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+          "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+          "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+        },
+        {
+          "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+          "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+        },
+        {
+          "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+          "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+          "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+          "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+          "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+          "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+          "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+          "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+          "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+          "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+          "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+          "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+          "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+          "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+          "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+        },
+        {
+          "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+          "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+        }
+      ],
+      "scope": "49 unchanged source pins;3 changed preview paths proved by current whole51 and independent source/test READY. Secondary proof explicitly normal product byte/UI/journal, not first-source B6capture9 copied."
+    },
+    "captureIdentity": {
+      "qualifiedReceiptSha256": "60c61ab937295c6066b1d5fa2009ffb159d75510832bb428b4f85ae1c3d2a4e3",
+      "actualSourceSchemaPassed": true,
+      "nineFixtureClosures": true,
+      "notLiveCapture": true,
+      "bothFrozenSourceSchemasCheckedBeforeConsumeAndLaunch": true
+    },
+    "providerMetadataReceiptSha256": "186beb85660763f84359a1dc053feb30cf4999639c8510b97136f1d46e37d2e8",
+    "credentialMaintenanceOperationId": "provider-generation-migration-20261127T135502082Z",
+    "coreTests": {
+      "actualPassed": 51,
+      "scope": "whole_human_preview_owner_file",
+      "graphMaximum": 0
+    },
+    "DATA4": true
+  },
+  "snapshot": {
+    "fileCount": 720,
+    "manifestSha256": "4e45f74af0dc8c60dccc68a49142d5b616fd656ccd92f3c44f62b5c4370e95b7"
+  },
+  "controllers": [
+    {
+      "name": "consume",
+      "source": "import {execFileSync} from \"node:child_process\";\nexecFileSync(\"python3\",[\"scripts/verify_v3_execution_control.py\"],{cwd:process.cwd(),stdio:\"pipe\"});\nexecFileSync(\"python3\",[\"scripts/verify_v3_stage_packet.py\"],{cwd:process.cwd(),stdio:\"pipe\"});\n\nimport fs from \"node:fs\";import crypto from \"node:crypto\";import net from \"node:net\";\nimport {consumeAuthorization} from \"./scripts/stage_b_b5_3/lib/authorization.mjs\";\nimport {FROZEN_SIX,ACTIVE_REGISTRY_SHA256} from \"./scripts/stage_b_b5_3/lib/registry.mjs\";\nimport {verifyExecutionSnapshot} from \"./scripts/stage_b_b5_3/lib/execution_closure.mjs\";\nimport {verifyCandidateDependencies} from \"./scripts/stage_b_b5_3/lib/candidate_dependencies.mjs\";\nimport {verifyBrowserTransportAuthority} from \"./scripts/stage_b_b5_3/lib/browser_launch.mjs\";\nconst root=\"/tmp/nv-C2-Joqrwt\",repo=process.cwd(),sha=p=>crypto.createHash(\"sha256\").update(fs.readFileSync(p)).digest(\"hex\");\nconst control=JSON.parse(fs.readFileSync(\"docs/active/project/design/v3-execution-control.json\")),op=control.boundedPreviewOperation;\nif(control.coordinate.state!==\"bounded_preview_operation\"||op.phase!==\"authorized_unconsumed\"||control.currentAuthorization.consumed!==false||Date.now()>=Date.parse(op.sessionStopAtUtc))throw Error(\"operationphase\");\nconst expected=JSON.parse(fs.readFileSync(\"docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-implementation.json\"));\nfor(const x of expected.currentFiles)if(sha(x.file)!==x.sha256)throw Error(\"sourcepin\");\nconst base=\"docs/active/project/design/gc-stage-c-visual-workspace/\",review=JSON.parse(fs.readFileSync(base+\"242-bounded-B-prelaunch-v23-review.json\")),plan=JSON.parse(fs.readFileSync(base+\"242-bounded-B-prelaunch-v23-reviewed.json\"));\nif(Date.now()>Date.parse(plan.latestAdmissibleStartAtUtc))throw Error(\"admissionwindow\");\nconst exactGovernancePaths=[\"scripts/verify_v3_execution_control.py\",\"scripts/test_verify_v3_execution_control_current_fixture.py\",\"scripts/verify_v3_stage_packet.py\"];\nif(JSON.stringify(plan.readiness.governancePaths)!==JSON.stringify(exactGovernancePaths)||!Array.isArray(review.governancePins)||review.governancePins.length!==3)throw Error(\"governancescope\");\nfor(const file of exactGovernancePaths){const rows=review.governancePins.filter(x=>x.file===file);if(rows.length!==1||sha(file)!==rows[0].sha256)throw Error(\"currentgovernancebinding\");}\n\nfor(const pin of plan.readiness.sourcePins)if(sha(pin.file)!==pin.sha256)throw Error(\"reviewedsourcepin\");\nif(sha(\"/tmp/nv-C2-Joqrwt/bootstrap-owner.json\")!==review.bootstrapReceiptSha256||sha(\"/tmp/nv-C2-Joqrwt/guard/sitecustomize.py\")!==review.guardSha256||fs.lstatSync(\"/tmp/nv-C2-Joqrwt/venv/lib/python3.12/site-packages\").isSymbolicLink())throw Error(\"physicalenvironmentbinding\");\nconst prepared=JSON.parse(fs.readFileSync(root+\"/preparation-result.json\")),env=JSON.parse(fs.readFileSync(root+\"/candidate-environment.json\")),manifest=JSON.parse(fs.readFileSync(prepared.manifestPath));\nif(sha(prepared.manifestPath)!==review.closureSha256)throw Error(\"reviewedclosure\");\n\nconst firstSnapshotFile=root+\"/snapshot-admission-receipt.json\";\nif(fs.existsSync(firstSnapshotFile))throw Error(\"snapshot_boundary_already_observed\");\nconst snapshotEvents=[];let snapshotVerdict=null,snapshotThrew=false,snapshotErrorClass=null;\ntry{\n snapshotVerdict=verifyExecutionSnapshot({manifest,snapshotRoot:prepared.snapshotRoot,toolRoot:repo,\n  onDiagnostic:event=>{if(snapshotEvents.length<32)snapshotEvents.push(event)}});\n}catch(error){snapshotThrew=true;snapshotErrorClass=[\"ENOENT\",\"EACCES\",\"EIO\",\"ENOEXEC\"].includes(error?.code)?error.code:\"unexpected\";}\nconst size=value=>Array.isArray(value)?value.length:null;\nconst firstSnapshot={schemaVersion:\"navia-private-snapshot-boundary/v1\",runId:op.runId,boundary:\"admission\",atUtc:new Date().toISOString(),\n ok:snapshotVerdict?.ok===true,threw:snapshotThrew,errorClass:snapshotErrorClass,codes:Array.isArray(snapshotVerdict?.codes)?snapshotVerdict.codes:[],\n counts:{drifted:size(snapshotVerdict?.drifted),missing:size(snapshotVerdict?.missing),extra:size(snapshotVerdict?.extra),\n  contractMissing:size(snapshotVerdict?.contract?.missing),contractDrifted:size(snapshotVerdict?.contract?.drifted),contractExtra:size(snapshotVerdict?.contract?.extra)},\n diagnostics:snapshotEvents};\nfs.writeFileSync(firstSnapshotFile,JSON.stringify(firstSnapshot,null,2)+\"\\n\",{mode:0o600,flag:\"wx\"});\nif(snapshotThrew||snapshotVerdict?.ok!==true)throw Error(\"snapshot\");\n\nif(sha(env.NAVIA_RUNTIME_PYTHON)!==\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"||Buffer.byteLength(env.TMPDIR)>32)throw Error(\"environment\");\nif(Object.keys(env).some(k=>k.startsWith(\"NAVIA_B5_TEST_\")||k.includes(\"VALIDATION_\")||k===\"NODE_OPTIONS\"))throw Error(\"testboundary\");\nprocess.env.PATH=env.PATH;\nconst probe=root+\"/prelaunch-probe\";\nconst deps=verifyCandidateDependencies({environment:env,childRoot:prepared.snapshotRoot,dependencyFile:prepared.dependencyFile,mode:\"identity\",ownedRoot:probe});fs.rmSync(probe,{recursive:true,force:true});\nif(!deps.ok)throw Error(\"dependency:\"+deps.codes.join(\",\"));\nif(!verifyBrowserTransportAuthority({environment:env}).ok)throw Error(\"browserauthority\");\nconst cookie=fs.lstatSync(op.cookieFile);if(!cookie.isFile()||cookie.isSymbolicLink())throw Error(\"inputfile\");\nconst free=await new Promise(resolve=>{const server=net.createServer();server.once(\"error\",()=>resolve(false));server.listen(17861,\"127.0.0.1\",()=>server.close(()=>resolve(true)));});\nif(!free)throw Error(\"runtimeportoccupied\");\n\nconst {validateFrozenDocument}=await import(\"./scripts/stage_b_b5_3/lib/schema_validator.mjs\");\nconst sourceIdentity={runId:op.runId,registrySha256:ACTIVE_REGISTRY_SHA256,order:String(op.source.order),bvid:op.source.bvid};\nconst sourceSchema=await validateFrozenDocument({bytes:Buffer.from(JSON.stringify(sourceIdentity)),schemaId:\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\",preparedPythonPath:env.NAVIA_RUNTIME_PYTHON,contractRoot:prepared.snapshotRoot+\"/docs/active/project/contracts/gc-b6ae\"});\nif(!sourceSchema.ok||sourceSchema.childTerminal?.observed!==true)throw Error(\"capture-source-schema\");\nconst secondarySource={runId:op.runId,registrySha256:ACTIVE_REGISTRY_SHA256,order:\"6\",bvid:\"BV1qM9fB8Eb2\"};\nconst secondarySchema=await validateFrozenDocument({bytes:Buffer.from(JSON.stringify(secondarySource)),schemaId:\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\",preparedPythonPath:env.NAVIA_RUNTIME_PYTHON,contractRoot:prepared.snapshotRoot+\"/docs/active/project/contracts/gc-b6ae\"});\nif(!secondarySchema.ok||secondarySchema.childTerminal?.observed!==true)throw Error(\"secondary-source-schema\");\n\nif(sha(root+\"/capture-identity-qualified.json\")!==plan.readiness.captureIdentity.qualifiedReceiptSha256)throw Error(\"capture-source-qualifiedbinding\");\n\n\nif(sha(root+\"/actual-provider-metadata-qualified.json\")!==plan.readiness.providerMetadataReceiptSha256)throw Error(\"metadatareceiptbinding\");\nif(control.latestCredentialVerification?.operationId!==plan.readiness.credentialMaintenanceOperationId)throw Error(\"credentialoperationbinding\");\nconst {prepareOwnedVisionProviderMetadata}=await import(\"./apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs\");\nconst mdroot=fs.mkdtempSync(root+\"/admission-metadata-\");\ntry{\n const copied=prepareOwnedVisionProviderMetadata({sourceDb:repo+\"/.navia/navia.sqlite3\",ownedRoot:mdroot,run:(_b,args,options)=>({status:0,...{stdout:execFileSync(env.NAVIA_RUNTIME_PYTHON,args,{...options,encoding:\"utf8\"})}})});\n const program=\"import sys,json\\nsys.path.insert(0,sys.argv[1])\\nfrom navia_runtime.modules.media_companion.vision.provider_settings import VisionProviderStore\\nclass NoSecrets:\\n    storage_kind=\\\"forbidden_metadata_boundary\\\"\\n    def get(self,*args): raise AssertionError(\\\"metadata touched secret\\\")\\n    set=delete=get\\ns=VisionProviderStore(sys.argv[2],NoSecrets())\\npid=s.selected_provider_id()\\nassert pid==\\\"minimax-cn-openai-vision\\\"\\nassert s.provider_credential_state(pid)==\\\"verified\\\"\\ncfg=s.verified_configuration(pid)\\nassert cfg is not None and cfg[\\\"testStatus\\\"][\\\"status\\\"]==\\\"ok\\\"\\nassert s._conn.execute(\\\"SELECT COUNT(*) FROM provider_credential_generations\\\").fetchone()[0]==1\\nprint(json.dumps({\\\"credentialState\\\":\\\"verified\\\",\\\"configurationPresent\\\":True,\\\"capabilityStatus\\\":\\\"ok\\\",\\\"copiedSelectedGenerations\\\":1,\\\"secretBoundaryCalls\\\":0}))\\ns._conn.close()\\n\";\n if(!program)throw Error(\"metadataprogramabsent\");\n execFileSync(env.NAVIA_RUNTIME_PYTHON,[\"-I\",\"-B\",\"-c\",program,prepared.snapshotRoot+\"/services/local-runtime\",copied.dbPath],{stdio:\"pipe\",timeout:20000});\n}finally{fs.rmSync(mdroot,{recursive:true,force:true});}\n\n\n\n\n\n\nif(plan.previewOperation.previewMode!==\"core\"||op.previewMode!==\"core\"||op.limits.graphCompletions!==0\n ||op.limits.synthesisAndGraphRequests!==8||op.limits.retries!==0||op.limits.sources!==2||op.limits.totalSynthesisAndGraphRequests!==16||JSON.stringify(op.additionalSources)!==JSON.stringify([{order:\"6\",bvid:\"BV1qM9fB8Eb2\"}]))throw Error(\"corelimits\");\nfor(const item of plan.readiness.freshEnvironmentReceipts){\n if(sha(item.file)!==item.sha256||item.stdoutFile&&sha(item.stdoutFile)!==item.stdoutSha256)throw Error(\"qualificationbinding\");\n const r=JSON.parse(fs.readFileSync(item.file));\n if(item.kind===\"S5\"){if(r.status!==\"S5_QUALIFIED_NOT_PREVIEW\"||r.steps.some(s=>s.code!==0||s.remaining||s.timedOut))throw Error(\"S5fresh\");}\n else if(r.code!==0||r.signal!==null||r.timedOut||r.remaining||r.parentInterrupted)throw Error(\"qualificationnegative\");\n}\nconst reuse=plan.readiness.sourceProofReuse;\nfor(const item of reuse.publicPackages){\n const file=item.root+\"/PAYLOAD_MANIFEST.sha256\";\n if(sha(file)!==item.manifestSha256)throw Error(\"reusemanifest\");\n for(const line of fs.readFileSync(file,\"utf8\").trim().split(\"\\n\")){\n const m=/^([a-f0-9]{64})  ([a-zA-Z0-9_.-]+)$/.exec(line);\n if(!m||sha(item.root+\"/\"+m[2])!==m[1])throw Error(\"reusepayload\");\n }\n}\nfor(const pin of reuse.unchangedPins)if(sha(pin.file)!==pin.sha256)throw Error(\"unchangedqualification\");\nconst core=JSON.parse(fs.readFileSync(root+\"/core-tests-result.json\"));\nif(core.code!==0||core.actualPassed!==51||core.graphMaximum!==0||core.remaining\n ||sha(root+\"/core-tests.stdout.log\")!==core.stdoutSha256)throw Error(\"coretests\");\nif(Date.now()>Date.parse(plan.latestAdmissibleStartAtUtc))throw Error(\"finaladmissionwindow\");\nfs.writeFileSync(root+\"/visible-operation.started\",JSON.stringify({runId:op.runId,atUtc:new Date().toISOString()})+\"\\n\",{mode:0o600,flag:\"wx\"});\nconst consumed=consumeAuthorization({stageRoot:root+\"/stage\",authorizationId:op.authorizationId,runId:op.runId,registrySha256:ACTIVE_REGISTRY_SHA256,identities:FROZEN_SIX.map(x=>({order:x.order,bvid:x.bvid}))});\nif(!consumed.ok)throw Error(\"authorization:\"+consumed.reason);\nconst grant=consumed.grants.find(x=>String(x.order)===\"5\");if(!grant)throw Error(\"grantabsent\");\nconst additionalGrant=consumed.grants.find(x=>String(x.order)===\"6\");if(!additionalGrant)throw Error(\"additionalgrantabsent\");\nconst result={runId:op.runId,authorizationId:op.authorizationId,parentConsumed:true,childConsumed:false,grant,additionalGrant,sourcePinCount:expected.currentFiles.length,preparedSnapshotVerified:true,dependencyParity:true,browserAuthority:true,runtimePortFree:true,atUtc:new Date().toISOString()};\nfs.writeFileSync(root+\"/authorization-receipt.json\",JSON.stringify(result,null,2)+\"\\n\",{mode:0o600,flag:\"wx\"});\nconsole.log(JSON.stringify({runId:result.runId,parentConsumed:true,childConsumed:false,sourcePinCount:result.sourcePinCount,prelaunchReady:true}));\n",
+      "sha256": "ef15d15ad3bcfaa71011a89684dc2dd4c4765452f555bf2d7cef07400623a3d4"
+    },
+    {
+      "name": "launch",
+      "source": "{\nconst {execFileSync}=await import(\"node:child_process\");\nexecFileSync(\"python3\",[\"scripts/verify_v3_execution_control.py\"],{cwd:process.cwd(),stdio:\"pipe\"});\nexecFileSync(\"python3\",[\"scripts/verify_v3_stage_packet.py\"],{cwd:process.cwd(),stdio:\"pipe\"});\n\nconst fs=await import(\"node:fs\");const crypto=await import(\"node:crypto\");const net=await import(\"node:net\");\nconst {consumeAuthorization}=await import(\"./scripts/stage_b_b5_3/lib/authorization.mjs\");\nconst {FROZEN_SIX,ACTIVE_REGISTRY_SHA256}=await import(\"./scripts/stage_b_b5_3/lib/registry.mjs\");\nconst {verifyExecutionSnapshot}=await import(\"./scripts/stage_b_b5_3/lib/execution_closure.mjs\");\nconst {verifyCandidateDependencies}=await import(\"./scripts/stage_b_b5_3/lib/candidate_dependencies.mjs\");\nconst {verifyBrowserTransportAuthority}=await import(\"./scripts/stage_b_b5_3/lib/browser_launch.mjs\");\nconst root=\"/tmp/nv-C2-Joqrwt\",repo=process.cwd(),sha=p=>crypto.createHash(\"sha256\").update(fs.readFileSync(p)).digest(\"hex\");\nconst control=JSON.parse(fs.readFileSync(\"docs/active/project/design/v3-execution-control.json\")),op=control.boundedPreviewOperation;\nif(control.coordinate.state!==\"bounded_preview_operation\"||op.phase!==\"running_consumed\"||control.currentAuthorization.consumed!==true||Date.now()>=Date.parse(op.sessionStopAtUtc))throw Error(\"operationphase\");\nconst expected=JSON.parse(fs.readFileSync(\"docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-implementation.json\"));\nfor(const x of expected.currentFiles)if(sha(x.file)!==x.sha256)throw Error(\"sourcepin\");\nconst base=\"docs/active/project/design/gc-stage-c-visual-workspace/\",review=JSON.parse(fs.readFileSync(base+\"242-bounded-B-prelaunch-v23-review.json\")),plan=JSON.parse(fs.readFileSync(base+\"242-bounded-B-prelaunch-v23-reviewed.json\"));\nif(Date.now()>Date.parse(plan.latestAdmissibleStartAtUtc))throw Error(\"admissionwindow\");\nconst exactGovernancePaths=[\"scripts/verify_v3_execution_control.py\",\"scripts/test_verify_v3_execution_control_current_fixture.py\",\"scripts/verify_v3_stage_packet.py\"];\nif(JSON.stringify(plan.readiness.governancePaths)!==JSON.stringify(exactGovernancePaths)||!Array.isArray(review.governancePins)||review.governancePins.length!==3)throw Error(\"governancescope\");\nfor(const file of exactGovernancePaths){const rows=review.governancePins.filter(x=>x.file===file);if(rows.length!==1||sha(file)!==rows[0].sha256)throw Error(\"currentgovernancebinding\");}\n\nfor(const pin of plan.readiness.sourcePins)if(sha(pin.file)!==pin.sha256)throw Error(\"reviewedsourcepin\");\nif(sha(\"/tmp/nv-C2-Joqrwt/bootstrap-owner.json\")!==review.bootstrapReceiptSha256||sha(\"/tmp/nv-C2-Joqrwt/guard/sitecustomize.py\")!==review.guardSha256||fs.lstatSync(\"/tmp/nv-C2-Joqrwt/venv/lib/python3.12/site-packages\").isSymbolicLink())throw Error(\"physicalenvironmentbinding\");\nconst prepared=JSON.parse(fs.readFileSync(root+\"/preparation-result.json\")),env=JSON.parse(fs.readFileSync(root+\"/candidate-environment.json\")),manifest=JSON.parse(fs.readFileSync(prepared.manifestPath));\nif(sha(prepared.manifestPath)!==review.closureSha256)throw Error(\"reviewedclosure\");\n\nconst firstSnapshotFile=root+\"/snapshot-launch-receipt.json\";\nif(fs.existsSync(firstSnapshotFile))throw Error(\"snapshot_boundary_already_observed\");\nconst snapshotEvents=[];let snapshotVerdict=null,snapshotThrew=false,snapshotErrorClass=null;\ntry{\n snapshotVerdict=verifyExecutionSnapshot({manifest,snapshotRoot:prepared.snapshotRoot,toolRoot:repo,\n  onDiagnostic:event=>{if(snapshotEvents.length<32)snapshotEvents.push(event)}});\n}catch(error){snapshotThrew=true;snapshotErrorClass=[\"ENOENT\",\"EACCES\",\"EIO\",\"ENOEXEC\"].includes(error?.code)?error.code:\"unexpected\";}\nconst size=value=>Array.isArray(value)?value.length:null;\nconst firstSnapshot={schemaVersion:\"navia-private-snapshot-boundary/v1\",runId:op.runId,boundary:\"launch\",atUtc:new Date().toISOString(),\n ok:snapshotVerdict?.ok===true,threw:snapshotThrew,errorClass:snapshotErrorClass,codes:Array.isArray(snapshotVerdict?.codes)?snapshotVerdict.codes:[],\n counts:{drifted:size(snapshotVerdict?.drifted),missing:size(snapshotVerdict?.missing),extra:size(snapshotVerdict?.extra),\n  contractMissing:size(snapshotVerdict?.contract?.missing),contractDrifted:size(snapshotVerdict?.contract?.drifted),contractExtra:size(snapshotVerdict?.contract?.extra)},\n diagnostics:snapshotEvents};\nfs.writeFileSync(firstSnapshotFile,JSON.stringify(firstSnapshot,null,2)+\"\\n\",{mode:0o600,flag:\"wx\"});\nif(snapshotThrew||snapshotVerdict?.ok!==true)throw Error(\"snapshot\");\n\nif(sha(env.NAVIA_RUNTIME_PYTHON)!==\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"||Buffer.byteLength(env.TMPDIR)>32)throw Error(\"environment\");\nif(Object.keys(env).some(k=>k.startsWith(\"NAVIA_B5_TEST_\")||k.includes(\"VALIDATION_\")||k===\"NODE_OPTIONS\"))throw Error(\"testboundary\");\nprocess.env.PATH=env.PATH;\nconst probe=root+\"/prelaunch-probe\";\nconst deps=verifyCandidateDependencies({environment:env,childRoot:prepared.snapshotRoot,dependencyFile:prepared.dependencyFile,mode:\"identity\",ownedRoot:probe});fs.rmSync(probe,{recursive:true,force:true});\nif(!deps.ok)throw Error(\"dependency:\"+deps.codes.join(\",\"));\nif(!verifyBrowserTransportAuthority({environment:env}).ok)throw Error(\"browserauthority\");\nconst cookie=fs.lstatSync(op.cookieFile);if(!cookie.isFile()||cookie.isSymbolicLink())throw Error(\"inputfile\");\nconst free=await new Promise(resolve=>{const server=net.createServer();server.once(\"error\",()=>resolve(false));server.listen(17861,\"127.0.0.1\",()=>server.close(()=>resolve(true)));});\nif(!free)throw Error(\"runtimeportoccupied\");\n\nconst {validateFrozenDocument}=await import(\"./scripts/stage_b_b5_3/lib/schema_validator.mjs\");\nconst sourceIdentity={runId:op.runId,registrySha256:ACTIVE_REGISTRY_SHA256,order:String(op.source.order),bvid:op.source.bvid};\nconst sourceSchema=await validateFrozenDocument({bytes:Buffer.from(JSON.stringify(sourceIdentity)),schemaId:\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\",preparedPythonPath:env.NAVIA_RUNTIME_PYTHON,contractRoot:prepared.snapshotRoot+\"/docs/active/project/contracts/gc-b6ae\"});\nif(!sourceSchema.ok||sourceSchema.childTerminal?.observed!==true)throw Error(\"capture-source-schema\");\nconst secondarySource={runId:op.runId,registrySha256:ACTIVE_REGISTRY_SHA256,order:\"6\",bvid:\"BV1qM9fB8Eb2\"};\nconst secondarySchema=await validateFrozenDocument({bytes:Buffer.from(JSON.stringify(secondarySource)),schemaId:\"https://navia.local/contracts/gc-b6ae/acceptance/definitions/v2\",preparedPythonPath:env.NAVIA_RUNTIME_PYTHON,contractRoot:prepared.snapshotRoot+\"/docs/active/project/contracts/gc-b6ae\"});\nif(!secondarySchema.ok||secondarySchema.childTerminal?.observed!==true)throw Error(\"secondary-source-schema\");\n\nif(sha(root+\"/capture-identity-qualified.json\")!==plan.readiness.captureIdentity.qualifiedReceiptSha256)throw Error(\"capture-source-qualifiedbinding\");\n\n\nif(sha(root+\"/actual-provider-metadata-qualified.json\")!==plan.readiness.providerMetadataReceiptSha256)throw Error(\"metadatareceiptbinding\");\nif(control.latestCredentialVerification?.operationId!==plan.readiness.credentialMaintenanceOperationId)throw Error(\"credentialoperationbinding\");\nconst {prepareOwnedVisionProviderMetadata}=await import(\"./apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs\");\nconst mdroot=fs.mkdtempSync(root+\"/admission-metadata-\");\ntry{\n const copied=prepareOwnedVisionProviderMetadata({sourceDb:repo+\"/.navia/navia.sqlite3\",ownedRoot:mdroot,run:(_b,args,options)=>({status:0,...{stdout:execFileSync(env.NAVIA_RUNTIME_PYTHON,args,{...options,encoding:\"utf8\"})}})});\n const program=\"import sys,json\\nsys.path.insert(0,sys.argv[1])\\nfrom navia_runtime.modules.media_companion.vision.provider_settings import VisionProviderStore\\nclass NoSecrets:\\n    storage_kind=\\\"forbidden_metadata_boundary\\\"\\n    def get(self,*args): raise AssertionError(\\\"metadata touched secret\\\")\\n    set=delete=get\\ns=VisionProviderStore(sys.argv[2],NoSecrets())\\npid=s.selected_provider_id()\\nassert pid==\\\"minimax-cn-openai-vision\\\"\\nassert s.provider_credential_state(pid)==\\\"verified\\\"\\ncfg=s.verified_configuration(pid)\\nassert cfg is not None and cfg[\\\"testStatus\\\"][\\\"status\\\"]==\\\"ok\\\"\\nassert s._conn.execute(\\\"SELECT COUNT(*) FROM provider_credential_generations\\\").fetchone()[0]==1\\nprint(json.dumps({\\\"credentialState\\\":\\\"verified\\\",\\\"configurationPresent\\\":True,\\\"capabilityStatus\\\":\\\"ok\\\",\\\"copiedSelectedGenerations\\\":1,\\\"secretBoundaryCalls\\\":0}))\\ns._conn.close()\\n\";\n if(!program)throw Error(\"metadataprogramabsent\");\n execFileSync(env.NAVIA_RUNTIME_PYTHON,[\"-I\",\"-B\",\"-c\",program,prepared.snapshotRoot+\"/services/local-runtime\",copied.dbPath],{stdio:\"pipe\",timeout:20000});\n}finally{fs.rmSync(mdroot,{recursive:true,force:true});}\n\n\n\n\n\n\nif(plan.previewOperation.previewMode!==\"core\"||op.previewMode!==\"core\"||op.limits.graphCompletions!==0\n ||op.limits.synthesisAndGraphRequests!==8||op.limits.retries!==0||op.limits.sources!==2||op.limits.totalSynthesisAndGraphRequests!==16||JSON.stringify(op.additionalSources)!==JSON.stringify([{order:\"6\",bvid:\"BV1qM9fB8Eb2\"}]))throw Error(\"corelimits\");\nfor(const item of plan.readiness.freshEnvironmentReceipts){\n if(sha(item.file)!==item.sha256||item.stdoutFile&&sha(item.stdoutFile)!==item.stdoutSha256)throw Error(\"qualificationbinding\");\n const r=JSON.parse(fs.readFileSync(item.file));\n if(item.kind===\"S5\"){if(r.status!==\"S5_QUALIFIED_NOT_PREVIEW\"||r.steps.some(s=>s.code!==0||s.remaining||s.timedOut))throw Error(\"S5fresh\");}\n else if(r.code!==0||r.signal!==null||r.timedOut||r.remaining||r.parentInterrupted)throw Error(\"qualificationnegative\");\n}\nconst reuse=plan.readiness.sourceProofReuse;\nfor(const item of reuse.publicPackages){\n const file=item.root+\"/PAYLOAD_MANIFEST.sha256\";\n if(sha(file)!==item.manifestSha256)throw Error(\"reusemanifest\");\n for(const line of fs.readFileSync(file,\"utf8\").trim().split(\"\\n\")){\n const m=/^([a-f0-9]{64})  ([a-zA-Z0-9_.-]+)$/.exec(line);\n if(!m||sha(item.root+\"/\"+m[2])!==m[1])throw Error(\"reusepayload\");\n }\n}\nfor(const pin of reuse.unchangedPins)if(sha(pin.file)!==pin.sha256)throw Error(\"unchangedqualification\");\nconst core=JSON.parse(fs.readFileSync(root+\"/core-tests-result.json\"));\nif(core.code!==0||core.actualPassed!==51||core.graphMaximum!==0||core.remaining\n ||sha(root+\"/core-tests.stdout.log\")!==core.stdoutSha256)throw Error(\"coretests\");\nif(Date.now()>Date.parse(plan.latestAdmissibleStartAtUtc))throw Error(\"finaladmissionwindow\");\n}\nimport fs from \"node:fs\";import crypto from \"node:crypto\";import {spawn} from \"node:child_process\";\nimport {createOwnedProcessTracker} from \"./scripts/stage_b_b5_3/lib/process_ownership.mjs\";\nconst root=\"/tmp/nv-C2-Joqrwt\",sha=p=>crypto.createHash(\"sha256\").update(fs.readFileSync(p)).digest(\"hex\");\nconst control=JSON.parse(fs.readFileSync(\"docs/active/project/design/v3-execution-control.json\")),op=control.boundedPreviewOperation;\nconst receipt=JSON.parse(fs.readFileSync(root+\"/authorization-receipt.json\")),prepared=JSON.parse(fs.readFileSync(root+\"/preparation-result.json\"));\nif(op.phase!==\"running_consumed\"||control.currentAuthorization.consumed!==true||receipt.runId!==op.runId||sha(root+\"/authorization-receipt.json\")!==control.currentAuthorization.privateReceiptSha256||Date.now()>=Date.parse(op.sessionStopAtUtc))throw Error(\"admission\");\nconst env=JSON.parse(fs.readFileSync(root+\"/candidate-environment.json\"));\nfor(const k of [\"DISPLAY\",\"WAYLAND_DISPLAY\",\"XDG_RUNTIME_DIR\",\"DBUS_SESSION_BUS_ADDRESS\",\"PULSE_SERVER\"])if(process.env[k])env[k]=process.env[k];\nenv.NAVIA_BILIBILI_COOKIE_FILE=op.cookieFile;\nif(receipt.additionalGrant?.order!==\"6\"||receipt.additionalGrant?.bvid!==\"BV1qM9fB8Eb2\")throw Error(\"additionalgrantbinding\");\nenv.NAVIA_CORE_PREVIEW_ADDITIONAL_GRANT=JSON.stringify({grantId:receipt.additionalGrant.grantId,authorizationDigest:receipt.additionalGrant.authorizationDigest});\nif(Object.keys(env).some(k=>k.startsWith(\"NAVIA_B5_TEST_\")||k.startsWith(\"NAVIA_VALIDATION_\")||k===\"NODE_OPTIONS\"))throw Error(\"testenv\");\nfs.writeFileSync(root+\"/runner.started\",JSON.stringify({runId:op.runId,atUtc:new Date().toISOString()})+\"\\n\",{mode:0o600,flag:\"wx\"});\nconst tracker=createOwnedProcessTracker();\nconst child=spawn(\"/usr/bin/node\",[prepared.snapshotRoot+\"/scripts/stage_b_b5_3/run_one_bvid.mjs\",\"--order=5\",\"--bvid=BV1HTbi6LERi\",\"--run-id=\"+op.runId,\"--evidence-root=\"+root+\"/evidence\",\"--grant-id=\"+receipt.grant.grantId,\"--authorization-digest=\"+receipt.grant.authorizationDigest,\"--display-mode=v2\",\"--human-preview=1\",\"--human-preview-scope=core\",\"--core-preview-additional-order=6\",\"--mute-audio\"],{cwd:prepared.snapshotRoot,env,detached:true,stdio:[\"ignore\",\"pipe\",\"pipe\"]});\nlet closed=false,readyReported=false,twoReadyReported=false,timedOut=false,spawnError=null,initializationFailure=false,bytes=0,watch=null,timer=null;\nconst timers=[],streams=[];\nconst closedFact=new Promise(resolve=>{child.once(\"error\",e=>{spawnError=e.code??\"spawn_error\"});child.once(\"close\",(code,signal)=>{closed=true;resolve({code,signal})});});\nconst signalOwned=s=>{if(!closed&&Number.isInteger(child.pid))try{process.kill(-child.pid,s)}catch{}};\nconst abort=()=>{if(closed)return;timedOut=true;try{fs.writeFileSync(root+\"/private/human-preview-end.json\",JSON.stringify({reason:\"owned_session_deadline\"})+\"\\n\",{mode:0o600,flag:\"wx\"})}catch{}\ntimers.push(setTimeout(()=>signalOwned(\"SIGTERM\"),20000),setTimeout(()=>signalOwned(\"SIGKILL\"),60000));};\nconst interrupted=()=>{initializationFailure=true;abort();signalOwned(\"SIGTERM\")};\nprocess.once(\"SIGINT\",interrupted);process.once(\"SIGTERM\",interrupted);\nconst state={schemaVersion:\"navia-owned-preview-operation/v1\",runId:op.runId,parentPid:process.pid,runnerPid:child.pid,startedAtUtc:new Date().toISOString(),sessionStopAtUtc:op.sessionStopAtUtc,deleteByUtc:op.deleteByUtc,phase:\"runner-started\",ready:false,candidate:false,stagePass:false};\nconst persist=()=>fs.writeFileSync(root+\"/live-state.json\",JSON.stringify(state,null,2)+\"\\n\",{mode:0o600});\ntry{\ntracker.track(child.pid,{label:\"5/BV1HTbi6LERi\"});\ntimer=setTimeout(abort,Math.max(1,Date.parse(op.sessionStopAtUtc)-Date.now()));\npersist();\nfor(const [input,name]of [[child.stdout,\"stdout\"],[child.stderr,\"stderr\"]]){\nconst output=fs.createWriteStream(root+\"/runner.\"+name+\".log\",{flags:\"wx\",mode:0o600});streams.push(output);\noutput.once(\"error\",()=>{initializationFailure=true;abort();signalOwned(\"SIGTERM\")});\ninput.on(\"data\",b=>{bytes+=b.length;if(bytes<=16*1024*1024)output.write(b);else abort()});}\nconst readyFile=root+\"/private/human-preview.json\";\n\n\nconst reportReady=()=>{if(!fs.existsSync(readyFile))return;try{\n const x=JSON.parse(fs.readFileSync(readyFile));\n if(x.schemaVersion!==\"navia-human-preview/v2\"||x.previewMode!==\"core\"||typeof x.coreReady!==\"boolean\"||x.fullReady!==false||x.everReady!==false\n ||x.graphRequestMaximum!==0||x.graphPostsAdmitted!==0||x.runId!==op.runId||x.bvid!==\"BV1HTbi6LERi\"\n ||x.requestedViews!==2||!Array.isArray(x.views)||x.views.length>2)throw Error(\"groupready\");\n const ids=new Set();const expected=[[\"5\",\"BV1HTbi6LERi\"],[\"6\",\"BV1qM9fB8Eb2\"]];\n for(let i=0;i<x.views.length;i++){const v=x.views[i];\n if(v.order!==expected[i][0]||v.bvid!==expected[i][1]||!/^media_task_[0-9a-f]{32}$/.test(v.taskId)||ids.has(v.taskId)||typeof v.coreReady!==\"boolean\")throw Error(\"viewbinding\");\n ids.add(v.taskId);}\n const count=x.views.filter(v=>v.coreReady).length;\n if(x.coreReady&&count<1||typeof x.allRequestedViewsReady!==\"boolean\"||x.allRequestedViewsReady!==(count===2))throw Error(\"viewcount\");\n const readyCount=x.coreReady?count:0;\n const previous=JSON.stringify({phase:state.phase,readyViews:state.readyViews,views:state.views});\n if(readyCount>0){readyReported=true;twoReadyReported ||= readyCount===2;state.actualReadyAtUtc ??= new Date().toISOString();}\n Object.assign(state,{ready:false,coreReady:readyCount>0,fullReady:false,coreEverReady:readyReported,allViewsEverReady:twoReadyReported,\n requestedViews:2,readyViews:readyCount,allRequestedViewsReady:readyCount===2,\n views:x.views.map(v=>({order:v.order,bvid:v.bvid,taskId:v.taskId,workspaceUrl:v.workspaceUrl,coreReady:x.coreReady&&v.coreReady,seekLocated:v.seekLocated})),\n phase:readyCount===2?\"awaiting-human-core\":readyCount===1?\"awaiting-human-core-partial\":readyReported?\"core-views-unavailable\":x.phase===\"preparing-additional-view\"?\"preparing-additional-view\":\"preparing-views\",\n workspaceUrl:readyCount?x.views.find(v=>v.coreReady)?.workspaceUrl??null:null,taskId:x.taskId});\n persist();\n if(previous!==JSON.stringify({phase:state.phase,readyViews:state.readyViews,views:state.views}))console.log(JSON.stringify({phase:state.phase,views:state.views,requestedViews:2,readyViews:readyCount,sessionStopAtUtc:op.sessionStopAtUtc}));\n }catch{initializationFailure=true;abort();signalOwned(\"SIGTERM\")}};\nwatch=fs.watch(root+\"/private\",reportReady);watch.once(\"error\",()=>{initializationFailure=true;abort();signalOwned(\"SIGTERM\")});reportReady();\nconsole.log(JSON.stringify({phase:\"runner-started\",runId:op.runId,pid:child.pid,stopAtUtc:op.sessionStopAtUtc}));\n}catch{initializationFailure=true;abort();signalOwned(\"SIGTERM\")}\nconst {code,signal}=await closedFact;\nclearTimeout(timer);for(const t of timers)clearTimeout(t);watch?.close();for(const stream of streams)stream.end();\nprocess.removeListener(\"SIGINT\",interrupted);process.removeListener(\"SIGTERM\",interrupted);\nawait new Promise(r=>setTimeout(r,1000));\nconst sightings=tracker.leaks(),killed=tracker.killOwnedLeaks();if(killed.length)await new Promise(r=>setTimeout(r,1000));const remaining=tracker.leaks();tracker.stop();\nlet machine=null;try{const x=JSON.parse(fs.readFileSync(root+\"/evidence/bvid-5-BV1HTbi6LERi/b5-source-receipt.json\"));machine={disposition:x.disposition,failureCode:x.failureCode,cleanup:x.cleanup,attempted:x.attempted,runId:x.runId,taskId:x.taskId};}catch{}\n\nconst {STAGE_A_PRODUCT_FAILURE_CODE,STAGE_A_ACQUISITION_STATE}=await import(\"./scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs\");\nconst {parseStrictJson}=await import(\"./scripts/stage_b_b5_3/lib/strict_json.mjs\");\nconst diagnosticPath=root+\"/evidence/bvid-5-BV1HTbi6LERi/failure-diagnostic.json\";\ntry{if(fs.existsSync(diagnosticPath)){\n const st=fs.lstatSync(diagnosticPath);\n if(st.isFile()&&!st.isSymbolicLink()&&st.size<=1024*1024){\n  const d=parseStrictJson(fs.readFileSync(diagnosticPath)),a=d.authorityAcquisitionDiagnostic;\n   const status=v=>Number.isInteger(v)&&v>=100&&v<=599?v:null;\n   const code=v=>v==null?null:STAGE_A_PRODUCT_FAILURE_CODE.includes(v)?v:\"unknown\";\n   if(a)state.authorityAcquisitionDiagnostic={httpStatus:status(a.httpStatus),identityMatched:a.identityMatched===true,\n    state:[...STAGE_A_ACQUISITION_STATE,\"unknown\",\"unavailable\"].includes(a.state)?a.state:\"unknown\",failureCode:code(a.failureCode)};\n   state.resolveDiagnostics=Array.isArray(d.resolveObservations)?d.resolveObservations.slice(0,10).map(x=>({\n    httpStatus:status(x?.status),disposition:[\"created\",\"attached\",\"published\",\"replayed\",\"blocked\"].includes(x?.disposition)?x.disposition:\"unknown\",\n    failureCode:code(x?.error)})):[];\n   const trace=d.stageACausalTrace,n=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:null;\n   state.stageACausalCounts=trace?.schemaVersion===\"navia-stage-a-causal-trace/v1\"?{\n    cancellationStarts:n(trace.cancellationStarts),totalEvents:n(trace.totalEvents),dropped:n(trace.dropped)}:null;\n }else{state.terminalDiagnosticUnavailable=true;}\n }else{state.terminalDiagnosticUnavailable=true;}\n}catch{state.terminalDiagnosticUnavailable=true;}\n\n\ntry{\n const previewFile=root+\"/private/human-preview.json\";\n if(fs.existsSync(previewFile)){\n  const st=fs.lstatSync(previewFile);\n  if(!st.isFile()||st.isSymbolicLink()||st.size>1024*1024)throw Error(\"previewmetadata\");\n  const p=parseStrictJson(fs.readFileSync(previewFile));\n  if(p.runId!==op.runId||p.bvid!==\"BV1HTbi6LERi\"||p.taskId!==machine?.taskId)throw Error(\"previewidentity\");\n  const {projectConceptOperation:projectOperation,projectConceptFailureDiagnostic:projectFailure}=await import(\"./scripts/stage_b_b5_3/lib/human_preview.mjs\");\n  state.previewOutcome={coreEverReady:p.coreEverReady===true,fullReady:p.fullReady===true,previewMode:p.previewMode,allRequestedViewsReady:p.allRequestedViewsReady===true,additionalViewFailure:p.additionalViewFailure??null,views:Array.isArray(p.views)?p.views.map(v=>({order:v.order,bvid:v.bvid,taskId:v.taskId,lastObservedCoreReady:v.coreReady,seekLocated:v.seekLocated})):[],graphPostsAdmitted:Number.isInteger(p.graphPostsAdmitted)&&p.graphPostsAdmitted>=0&&p.graphPostsAdmitted<=1?p.graphPostsAdmitted:null,\n   seekLocated:p.seekLocated===true,layoutReopened:p.layoutReopened===true,everReady:p.everReady===true,\n   graphCleanupKnown:p.graphCleanupKnown===true,...projectOperation({state:p.graphState,failureCode:p.graphFailureCode,cleanupState:p.graphCleanupState}),\n   failure:projectFailure({schemaVersion:\"navia-private-concept-failure/v1\",taskId:p.taskId,operationId:p.graphOperationId,failure:p.graphFailureDiagnostic},\n    {taskId:machine.taskId,operationId:p.graphOperationId})};\n }\n}catch{state.previewDiagnosticUnavailable=true;}\n\nObject.assign(state,{phase:\"terminal\",code,signal,spawnError,initializationFailure,timedOut,everReady:false,coreEverReady:readyReported,allViewsEverReady:twoReadyReported,coreReady:false,finishedAtUtc:new Date().toISOString(),ownedLeakSightings:sightings,killedOwnedPids:killed,stillAliveAtCloseout:remaining.length,machine});\n\nconst report={schemaVersion:\"navia-core-preview-terminal/v1\",runId:op.runId,previewMode:\"core\",\ncandidate:false,stagePass:false,fullPreviewReady:false,coreEverReady:readyReported,allViewsEverReady:twoReadyReported,\nrequestedViews:2,viewResults:state.previewOutcome?.views??[],additionalViewFailure:state.previewOutcome?.additionalViewFailure??null,\ngraphRequestsAdmitted:state.previewOutcome?.graphPostsAdmitted??null,\nseekLocated:state.previewOutcome?.seekLocated??false,exitCode:code,signal,\ntimedOut,initializationFailure,ownedLeakSightings:sightings.length,stillAliveAtCloseout:remaining.length,\nfinishedAtUtc:state.finishedAtUtc,originalDeleteByUtc:op.deleteByUtc,\ndisposition:machine?.disposition??null,failureCode:machine?.failureCode??null,\naccounting:null,ledgerValid:null,privateReceiptWritten:false,projectionFailed:false,\ncleanup:{rootRef:crypto.createHash(\"sha256\").update(root).digest(\"hex\"),removed:false,\nnoPrefixCleanup:true,originalInstalledAssetsUntouched:true}};\nconst readAccounting=async()=>{const {readStageAccounting}=await import(\"./scripts/stage_b_b5_3/lib/action_ledger.mjs\");return readStageAccounting({stageRoot:root+\"/stage\",candidateRunId:op.runId});};\n// TERMINAL_CAPTURE_AND_DISPOSAL_BEGIN\ntry {\n try {\n  persist();fs.writeFileSync(root+\"/live-result.json\",JSON.stringify(state,null,2)+\"\\n\",{mode:0o600,flag:\"wx\"});\n  report.privateReceiptWritten=true;\n } catch { report.projectionFailed=true; }\n try {\n  const accounting=await readAccounting();\n  report.accounting=accounting.totals;report.ledgerValid=accounting.totals.integrityOk===true;\n } catch { report.projectionFailed=true; }\n} finally {\n if(!remaining.length){\n  try {\n   const st=fs.lstatSync(root);\n   if(fs.realpathSync(root)!==root||!st.isDirectory()||st.isSymbolicLink()||st.uid!==process.getuid())throw Error(\"cleanupownership\");\n   fs.rmSync(root,{recursive:true});report.cleanup.removed=!fs.existsSync(root);\n   report.cleanup.atUtc=new Date().toISOString();report.cleanup.withinOriginalCap=Date.now()<Date.parse(op.deleteByUtc);\n  } catch { report.cleanup.failed=true; }\n }\n}\n// TERMINAL_CAPTURE_AND_DISPOSAL_END\nconst {detectSecretHits}=await import(\"./scripts/stage_b_b5_3/lib/contracts.mjs\");\nconst {detectAbsolutePaths}=await import(\"./scripts/stage_b_b5_3/lib/privacy.mjs\");\nconst out=JSON.stringify(report,null,2)+\"\\n\";\nif(detectSecretHits(out).length||detectAbsolutePaths(out).length)throw Error(\"terminalprojection\");\nconst output=\"docs/active/project/evidence/v3_media_companion/v3-completion/codex-core-multivideo-preview-2026-11-28-terminal.json\";\nfs.writeFileSync(output,out,{flag:\"wx\",mode:0o600});\nfs.writeFileSync(output+\".sha256\",crypto.createHash(\"sha256\").update(out).digest(\"hex\")+\"  \"+output.split(\"/\").at(-1)+\"\\n\",{flag:\"wx\",mode:0o600});\nconsole.log(JSON.stringify({phase:\"terminal\",code,coreEverReady:readyReported,fullReady:false,removed:report.cleanup.removed}));\nprocess.exitCode=code===0&&!spawnError&&!initializationFailure&&!remaining.length&&!sightings.length&&report.cleanup.removed&&!report.projectionFailed&&report.ledgerValid===true?0:1;\n",
+      "sha256": "0813484f415edaafd241fc0e662cff84b2fd3d236bccd6dd3920a98923703618"
+    }
+  ],
+  "publicTerminal": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-core-multivideo-preview-2026-11-28-terminal.json",
+  "noFormalPass": true,
+  "noProviderModelKeyChange": true,
+  "preparationCorrection": {
+    "snapshotRebuiltBeforeConsumption": true,
+    "priorCurrentBatchMetadataPreserved": true,
+    "noMediaTaskCreated": true,
+    "originalLeaseUnchanged": true,
+    "reason": "Final owned focus accounting added; snapshot refreshed after source freeze"
+  },
+  "terminalChecks": {
+    "scope": "actual_terminal_section_faults",
+    "passed": 6,
+    "source": "\nconst assert=require(\"assert/strict\");const A=Object.getPrototypeOf(async function(){}).constructor;const code=\"// TERMINAL_CAPTURE_AND_DISPOSAL_BEGIN\\ntry {\\n try {\\n  persist();fs.writeFileSync(root+\\\"/live-result.json\\\",JSON.stringify(state,null,2)+\\\"\\\\n\\\",{mode:0o600,flag:\\\"wx\\\"});\\n  report.privateReceiptWritten=true;\\n } catch { report.projectionFailed=true; }\\n try {\\n  const accounting=await readAccounting();\\n  report.accounting=accounting.totals;report.ledgerValid=accounting.totals.integrityOk===true;\\n } catch { report.projectionFailed=true; }\\n} finally {\\n if(!remaining.length){\\n  try {\\n   const st=fs.lstatSync(root);\\n   if(fs.realpathSync(root)!==root||!st.isDirectory()||st.isSymbolicLink()||st.uid!==process.getuid())throw Error(\\\"cleanupownership\\\");\\n   fs.rmSync(root,{recursive:true});report.cleanup.removed=!fs.existsSync(root);\\n   report.cleanup.atUtc=new Date().toISOString();report.cleanup.withinOriginalCap=Date.now()<Date.parse(op.deleteByUtc);\\n  } catch { report.cleanup.failed=true; }\\n }\\n}\\n\";\n(async()=>{const rows=[];for(const mode of [\"normal\",\"write_fail\",\"accounting_fail\",\"both_fail\",\"cleanup_fail\",\"owned_remains\"]){\n let exists=true;const fs={writeFileSync(){if([\"write_fail\",\"both_fail\"].includes(mode))throw Error(\"injected\");},\n lstatSync(){return{isDirectory:()=>true,isSymbolicLink:()=>false,uid:process.getuid()};},realpathSync:r=>r,\n rmSync(){if(mode===\"cleanup_fail\")throw Error(\"injected\");exists=false;},existsSync:()=>exists};\n const report={accounting:null,ledgerValid:null,projectionFailed:false,privateReceiptWritten:false,cleanup:{removed:false}};\n const readAccounting=async()=>{if([\"accounting_fail\",\"both_fail\"].includes(mode))throw Error(\"injected\");return{totals:{integrityOk:true}};};\n await new A(\"fs\",\"root\",\"report\",\"persist\",\"state\",\"readAccounting\",\"remaining\",\"op\",code)(fs,\"/synthetic-owned\",report,()=>{}, {},readAccounting,mode===\"owned_remains\"?[1]:[],{deleteByUtc:\"2099-01-01T00:00:00Z\"});\n assert.equal(report.cleanup.removed,![\"cleanup_fail\",\"owned_remains\"].includes(mode));\n if([\"accounting_fail\",\"both_fail\"].includes(mode))assert.equal(report.ledgerValid,null);\n if([\"write_fail\",\"accounting_fail\",\"both_fail\"].includes(mode))assert.equal(report.projectionFailed,true);\n if(mode===\"cleanup_fail\")assert.equal(report.cleanup.failed,true);\n rows.push({mode,passed:true});\n }console.log(JSON.stringify({scope:\"actual_terminal_section_faults\",passed:rows.length,rows}));})().catch(e=>{console.error(e);process.exitCode=1});\n",
+    "sha256": "34cfc072878297a237e7208d750fc7ceffcb3ed231b826aea19e9f36d585f65d",
+    "notLive": true,
+    "reason": "Independent review requested mandatory finally cleanup for failed terminal writes/accounting; unknown ledger stays null, cleanup failures remain failures.",
+    "unchangedOwnerSectionReused": true
+  },
+  "groupReadiness": {
+    "requestedViews": 2,
+    "bothMustBeIndividuallyBound": true,
+    "partialMustBeLabelled": true,
+    "fullReady": false,
+    "graph0AllTasks": true,
+    "closedOrNavigatedViewReadinessUpdated": true,
+    "perTaskProviderCap": 8,
+    "totalProviderCap": 16,
+    "noSourceCompletion": true,
+    "secondaryCapture": "bound product bytes / cleanup-complete operation / durable display journal / rendered UI, NOT B6 capture9"
+  },
+  "parentReadyChecks": {
+    "source": "\nconst assert=require(\"assert/strict\");const source=\"const reportReady=()=>{if(!fs.existsSync(readyFile))return;try{\\n const x=JSON.parse(fs.readFileSync(readyFile));\\n if(x.schemaVersion!==\\\"navia-human-preview/v2\\\"||x.previewMode!==\\\"core\\\"||typeof x.coreReady!==\\\"boolean\\\"||x.fullReady!==false||x.everReady!==false\\n ||x.graphRequestMaximum!==0||x.graphPostsAdmitted!==0||x.runId!==op.runId||x.bvid!==\\\"BV1HTbi6LERi\\\"\\n ||x.requestedViews!==2||!Array.isArray(x.views)||x.views.length>2)throw Error(\\\"groupready\\\");\\n const ids=new Set();const expected=[[\\\"5\\\",\\\"BV1HTbi6LERi\\\"],[\\\"6\\\",\\\"BV1qM9fB8Eb2\\\"]];\\n for(let i=0;i<x.views.length;i++){const v=x.views[i];\\n if(v.order!==expected[i][0]||v.bvid!==expected[i][1]||!/^media_task_[0-9a-f]{32}$/.test(v.taskId)||ids.has(v.taskId)||typeof v.coreReady!==\\\"boolean\\\")throw Error(\\\"viewbinding\\\");\\n ids.add(v.taskId);}\\n const count=x.views.filter(v=>v.coreReady).length;\\n if(x.coreReady&&count<1||typeof x.allRequestedViewsReady!==\\\"boolean\\\"||x.allRequestedViewsReady!==(count===2))throw Error(\\\"viewcount\\\");\\n const readyCount=x.coreReady?count:0;\\n const previous=JSON.stringify({phase:state.phase,readyViews:state.readyViews,views:state.views});\\n if(readyCount>0){readyReported=true;twoReadyReported ||= readyCount===2;state.actualReadyAtUtc ??= new Date().toISOString();}\\n Object.assign(state,{ready:false,coreReady:readyCount>0,fullReady:false,coreEverReady:readyReported,allViewsEverReady:twoReadyReported,\\n requestedViews:2,readyViews:readyCount,allRequestedViewsReady:readyCount===2,\\n views:x.views.map(v=>({order:v.order,bvid:v.bvid,taskId:v.taskId,workspaceUrl:v.workspaceUrl,coreReady:x.coreReady&&v.coreReady,seekLocated:v.seekLocated})),\\n phase:readyCount===2?\\\"awaiting-human-core\\\":readyCount===1?\\\"awaiting-human-core-partial\\\":readyReported?\\\"core-views-unavailable\\\":x.phase===\\\"preparing-additional-view\\\"?\\\"preparing-additional-view\\\":\\\"preparing-views\\\",\\n workspaceUrl:readyCount?x.views.find(v=>v.coreReady)?.workspaceUrl??null:null,taskId:x.taskId});\\n persist();\\n if(previous!==JSON.stringify({phase:state.phase,readyViews:state.readyViews,views:state.views}))console.log(JSON.stringify({phase:state.phase,views:state.views,requestedViews:2,readyViews:readyCount,sessionStopAtUtc:op.sessionStopAtUtc}));\\n }catch{initializationFailure=true;abort();signalOwned(\\\"SIGTERM\\\")}};\\n\";\nconst setup=()=>{let value=null,aborts=0;const state={};const fs={existsSync:()=>true,readFileSync:()=>JSON.stringify(value)};\nconst owner=new Function(\"fs\",\"op\",\"readyFile\",\"state\",\"persist\",\"abort\",\"signalOwned\",\"console\",\"let readyReported=false,twoReadyReported=false,initializationFailure=false;\"+source+\";return {run:reportReady,history:()=>({readyReported,twoReadyReported,initializationFailure})};\")(fs,{runId:\"synthetic-run\",sessionStopAtUtc:\"2099-01-01T00:00:00Z\"},\"/synthetic-ready\",state,()=>{},()=>{aborts++;},()=>{},{log(){}});\nreturn{owner,state,set:x=>{value=x;},aborts:()=>aborts};};\nconst base={schemaVersion:\"navia-human-preview/v2\",previewMode:\"core\",coreReady:true,fullReady:false,everReady:false,graphRequestMaximum:0,graphPostsAdmitted:0,runId:\"synthetic-run\",bvid:\"BV1HTbi6LERi\",requestedViews:2,allRequestedViewsReady:true,phase:\"awaiting-human-core\",taskId:\"media_task_\"+\"5\".repeat(32),\nviews:[{order:\"5\",bvid:\"BV1HTbi6LERi\",taskId:\"media_task_\"+\"5\".repeat(32),coreReady:true,workspaceUrl:\"synthetic5\"},{order:\"6\",bvid:\"BV1qM9fB8Eb2\",taskId:\"media_task_\"+\"6\".repeat(32),coreReady:true,workspaceUrl:\"synthetic6\"}]};\nconst c=setup();c.set(base);c.owner.run();assert.equal(c.state.readyViews,2);\nconst one=structuredClone(base);one.views[1].coreReady=false;one.allRequestedViewsReady=false;c.set(one);c.owner.run();assert.equal(c.state.readyViews,1);assert.equal(c.state.allRequestedViewsReady,false);\nconst zero=structuredClone(one);zero.views[0].coreReady=false;zero.coreReady=false;c.set(zero);c.owner.run();assert.equal(c.state.readyViews,0);assert.equal(c.state.coreReady,false);assert.equal(c.owner.history().twoReadyReported,true);assert.equal(c.aborts(),0);\nconst ended=structuredClone(base);ended.coreReady=false;c.set(ended);c.owner.run();assert.equal(c.state.readyViews,0);assert.ok(c.state.views.every(v=>v.coreReady===false));\nfor(const kind of [\"duplicate\",\"source\",\"full\"]){const bad=structuredClone(base);if(kind===\"duplicate\")bad.views[1].taskId=bad.views[0].taskId;if(kind===\"source\")bad.views[1].bvid=\"foreign\";if(kind===\"full\")bad.fullReady=true;const x=setup();x.set(bad);x.owner.run();assert.equal(x.aborts(),1);assert.equal(x.owner.history().readyReported,false);}\nconsole.log(JSON.stringify({scope:\"actual_parent_watcher_current_vs_ever\",transitions:[2,1,0],invalidCases:3,passed:7,noLive:true}));\n",
+    "sha256": "8a64d41ab3d2b04014b5680186ea6c80ef7373559bf4e84b115af8cbbc122c98",
+    "scope": "actual_parent_watcher_current_vs_ever",
+    "passed": 7,
+    "transitions": [
+      2,
+      1,
+      0
+    ],
+    "noLive": true
+  }
+}

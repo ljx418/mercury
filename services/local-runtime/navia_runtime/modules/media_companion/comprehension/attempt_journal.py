@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import errno
 import fcntl
+import hashlib
 import json
 import os
 import time
@@ -52,6 +53,18 @@ from typing import Any, Callable
 PROVIDER_ATTEMPT_JOURNAL_SCHEMA = "v3-media-provider-attempt-journal/v1"
 PROVIDER_ATTEMPT_JOURNAL_FILENAME = "provider-attempt-journal.jsonl"
 PROVIDER_ATTEMPT_JOURNAL_LOCK_FILENAME = "provider-attempt-journal.lock"
+
+#: The versioned continuity marker of ONE task ledger.  It is a PRIVATE
+#: marker of the existing ledger owner and it is NEVER a second attempt
+#: ledger: the sequence file stays the count authority.
+PROVIDER_ATTEMPT_CONTINUITY_SCHEMA = "navia-provider-attempt-continuity/v1"
+PROVIDER_ATTEMPT_CONTINUITY_FILENAME = "provider-attempt-continuity.json"
+
+#: The phases of the continuity marker.
+CONTINUITY_PHASE_INITIALIZING = "initializing"
+CONTINUITY_PHASE_READY = "ready"
+CONTINUITY_PHASE_PENDING = "pending"
+CONTINUITY_PHASE_BLOCKED = "blocked"
 PROVIDER_ATTEMPT_JOURNAL_KEYS = ("schemaVersion", "taskId", "sequence")
 
 # The FROZEN cap of the task-wide outbound attempts.
@@ -164,6 +177,16 @@ def read_provider_attempt_state(path: Path | str, task_id: str) -> ProviderAttem
         return _invalid(JOURNAL_REASON_UNREADABLE)
     if len(raw) > PROVIDER_ATTEMPT_JOURNAL_MAX_BYTES:
         return _invalid(JOURNAL_REASON_TOO_LARGE)
+    return parse_provider_attempt_state(raw, task_id)
+
+
+def parse_provider_attempt_state(raw: bytes, task_id: str) -> ProviderAttemptState:
+    """Parse the EXPLICIT state of ONE journal from its EXACT bytes.
+
+    The parser is the SAME matrix for the path reader and for the pinned
+    descriptor reader, so a journal is never judged by two different rules.
+    """
+
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
@@ -301,6 +324,9 @@ class ProviderAttemptJournal:
         internal accounting-integrity failure and the caller MUST NOT send.
         """
         descriptor = self._acquire_lock()
+        # The descriptor is bound BEFORE any refusal: the finally block
+        # never masks the intended refusal with an unbound name.
+        handle: int | None = None
         try:
             state = read_provider_attempt_state(self.path, self._task_id)
             if state.state == JOURNAL_STATE_INVALID:
@@ -327,8 +353,15 @@ class ProviderAttemptJournal:
                     "the durable attempt record is too large",
                 )
             try:
-                self.ensure()
-                handle = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+                # The ledger is NEVER recreated here: a journal that
+                # disappeared lost its count and its evidence, and it is
+                # an integrity failure rather than a fresh start.
+                if not self.path.exists():
+                    raise ProviderAttemptJournalError(
+                        JOURNAL_REASON_UNREADABLE,
+                        "the durable attempt journal disappeared",
+                    )
+                handle = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW, 0o600)
                 try:
                     payload = (line + "\n").encode("utf-8")
                     written = os.write(handle, payload)
@@ -356,17 +389,414 @@ class ProviderAttemptJournal:
     def observer(self) -> Callable[[], None]:
         """The observer that the outbound send boundary calls."""
 
-        def _observe() -> None:
+        def _observe(request_sha256: str | None = None) -> None:
             self.record_attempt()
 
         return _observe
 
+    # ------------------------------------------------------------------
+    # GC-C3: the durable continuity of the task ledger.
+    #
+    # The marker is a PRIVATE witness of the EXISTING ledger owner.  It
+    # pins the descriptor identity, the validated prefix and the count
+    # floor of the sequence file, so a disappeared, truncated or replaced
+    # ledger is refused instead of being silently recreated.  The sequence
+    # file stays the COUNT authority: the marker never grants a slot and it
+    # never resets an allowance.
+    # ------------------------------------------------------------------
 
-def read_task_provider_attempt_state(private_root: Path | str, task_id: str) -> ProviderAttemptState:
-    """The EXPLICIT state of ONE task journal."""
-    journal = ProviderAttemptJournal(private_root, task_id)
-    return journal.state()
+    @property
+    def continuity_path(self) -> Path:
+        """The path of the continuity marker of THIS task."""
 
+        return self.directory / PROVIDER_ATTEMPT_CONTINUITY_FILENAME
+
+    def read_continuity(self) -> dict[str, Any] | None:
+        """The continuity marker of THIS task, when it exists."""
+
+        try:
+            raw = self.continuity_path.read_bytes()
+        except OSError:
+            return None
+        try:
+            value = json.loads(raw.decode("utf-8"))
+        except (OSError, ValueError):
+            return None
+        return value if isinstance(value, dict) else None
+
+    def _write_continuity(self, marker: dict[str, Any]) -> None:
+        """Write the continuity marker ATOMICALLY and durably."""
+
+        self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        payload = json.dumps(
+            marker, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        temporary = self.directory / (PROVIDER_ATTEMPT_CONTINUITY_FILENAME + ".tmp")
+        descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            written = os.write(descriptor, payload)
+            if written != len(payload):
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_UNREADABLE,
+                    "the continuity marker was not written completely",
+                )
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+        os.replace(temporary, self.continuity_path)
+        directory = os.open(self.directory, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        except OSError:
+            pass
+        finally:
+            os.close(directory)
+
+    @staticmethod
+    def _descriptor_identity(descriptor: int) -> tuple[str, str]:
+        stat_result = os.fstat(descriptor)
+        return (str(stat_result.st_dev), str(stat_result.st_ino))
+
+    def _open_pinned_ledger(self) -> tuple[int, dict[str, Any]]:
+        """Open the EXISTING ledger WITHOUT a create and validate it.
+
+        The descriptor identity, the validated prefix and the count come
+        from the SAME opened descriptor, so a replaced file is detected.
+        """
+
+        try:
+            descriptor = os.open(self.path, os.O_RDWR | os.O_APPEND | os.O_NOFOLLOW)
+        except FileNotFoundError:
+            raise ProviderAttemptJournalError(
+                JOURNAL_REASON_UNREADABLE, "the durable attempt journal is missing"
+            )
+        except OSError:
+            raise ProviderAttemptJournalError(
+                JOURNAL_REASON_UNREADABLE,
+                "the durable attempt journal could not be opened",
+            )
+        try:
+            device, inode = self._descriptor_identity(descriptor)
+            length = os.fstat(descriptor).st_size
+            if length > PROVIDER_ATTEMPT_JOURNAL_MAX_BYTES:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_TOO_LARGE, "the durable attempt journal is too large"
+                )
+            data = os.pread(descriptor, length, 0) if length else b""
+            state = parse_provider_attempt_state(data, self._task_id)
+            if state.state != JOURNAL_STATE_VALID:
+                raise ProviderAttemptJournalError(
+                    state.reason or JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal is invalid",
+                )
+            return descriptor, {
+                "device": device,
+                "inode": inode,
+                "byteLength": length,
+                "prefixSha256": hashlib.sha256(data).hexdigest(),
+                "count": int(state.count or 0),
+            }
+        except BaseException:
+            os.close(descriptor)
+            raise
+
+    def initialize_continuity(
+        self, *, task_id: str, lineage_id: str, root_sha256: str
+    ) -> dict[str, Any]:
+        """Initialize the ledger of a VIRGIN trusted lineage.
+
+        It is only legal when BOTH the marker and the ledger are absent.
+        The initializing marker is written and fsynced FIRST, then the
+        exclusive empty ledger, then the ready marker.  An interrupted
+        initialization blocks and it is never silently recreated.
+        """
+
+        descriptor = self._acquire_lock()
+        try:
+            if self.read_continuity() is not None or self.path.exists():
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the ledger of the task is already initialized",
+                )
+            marker = {
+                "schemaVersion": PROVIDER_ATTEMPT_CONTINUITY_SCHEMA,
+                "taskId": task_id,
+                "lineageId": lineage_id,
+                "rootSha256": root_sha256,
+                "phase": CONTINUITY_PHASE_INITIALIZING,
+                "device": None,
+                "inode": None,
+                "byteLength": 0,
+                "prefixSha256": hashlib.sha256(b"").hexdigest(),
+                "count": 0,
+                "pendingSequence": None,
+                "lastIntentId": None,
+                "pendingIntentId": None,
+            }
+            self._write_continuity(marker)
+            handle = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            try:
+                os.fsync(handle)
+            finally:
+                os.close(handle)
+            stat_result = os.stat(self.path)
+            ready = dict(marker)
+            ready["phase"] = CONTINUITY_PHASE_READY
+            ready["device"] = str(stat_result.st_dev)
+            ready["inode"] = str(stat_result.st_ino)
+            self._write_continuity(ready)
+            return ready
+        finally:
+            self._release_lock(descriptor)
+
+    def continuity_pin(
+        self, *, task_id: str, lineage_id: str, root_sha256: str
+    ) -> dict[str, Any]:
+        """PIN the current validated state of the ledger of ONE task.
+
+        The marker and the ledger are validated TOGETHER under the same
+        lock.  A missing, replaced or truncated ledger is a refusal and it
+        is never silently recreated.
+        """
+
+        descriptor = self._acquire_lock()
+        # The descriptor is bound BEFORE any refusal: the finally block
+        # never masks the intended refusal with an unbound name.
+        handle: int | None = None
+        try:
+            marker = self.read_continuity()
+            if marker is None:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_UNREADABLE, "the continuity marker is missing"
+                )
+            if marker.get("schemaVersion") != PROVIDER_ATTEMPT_CONTINUITY_SCHEMA:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID, "the continuity marker schema is unknown"
+                )
+            if marker.get("taskId") != task_id or marker.get("lineageId") != lineage_id:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_TASK_MISMATCH,
+                    "the continuity marker belongs to another task",
+                )
+            if marker.get("rootSha256") != root_sha256:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the continuity marker belongs to another root",
+                )
+            if marker.get("phase") != CONTINUITY_PHASE_READY:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the continuity marker is not ready",
+                )
+            handle, current = self._open_pinned_ledger()
+            try:
+                if marker.get("device") != current["device"] or marker.get("inode") != current["inode"]:
+                    raise ProviderAttemptJournalError(
+                        JOURNAL_REASON_RECORD_INVALID,
+                        "the durable attempt journal was replaced",
+                    )
+                if (
+                    int(marker.get("byteLength") or 0) != current["byteLength"]
+                    or marker.get("prefixSha256") != current["prefixSha256"]
+                ):
+                    raise ProviderAttemptJournalError(
+                        JOURNAL_REASON_RECORD_INVALID,
+                        "the durable attempt journal was truncated or replaced",
+                    )
+                if current["count"] < int(marker.get("count") or 0):
+                    raise ProviderAttemptJournalError(
+                        JOURNAL_REASON_SEQUENCE_INVALID,
+                        "the durable attempt journal was reset",
+                    )
+                # The pin carries the FACTS of the ledger, never an open
+                # descriptor: every append opens and closes its OWN
+                # descriptor under the same lock, so a long lived service
+                # never keeps a file handle of a ledger it no longer uses.
+                current["descriptor"] = None
+                # The LAST ADMITTED intent of the ledger: it is the witness
+                # that the journal owner and the store must agree on
+                # before the next append.
+                current["lastIntentId"] = marker.get("lastIntentId")
+                current["pendingIntentId"] = marker.get("pendingIntentId")
+                return current
+            finally:
+                try:
+                    os.close(handle)
+                except OSError:
+                    pass
+        finally:
+            self._release_lock(descriptor)
+
+    def continuity_append(
+        self,
+        pin: dict[str, Any],
+        intent_id: str,
+        *,
+        expected_previous_intent_id: str | None = None,
+        expected_sequence: int | None = None,
+    ) -> int:
+        """Append ONE attempt through the PINNED descriptor.
+
+        The pending marker is durable BEFORE the append, the append never
+        creates the file and the ready checkpoint advances the validated
+        prefix and the count afterwards.  A legitimate concurrent append
+        of a cooperative writer advances the count and is allowed; a
+        vanished, truncated or replaced ledger is a refusal.
+
+        The append is BOUND to the intent that owns it: the last admitted
+        intent of the marker must be the intent that the owner committed
+        before this one, so a ledger that moved without its committed
+        witness is a refusal and never an unattributed append.
+        """
+
+        descriptor = self._acquire_lock()
+        # The descriptor is bound BEFORE any refusal: the finally block
+        # never masks the intended refusal with an unbound name.
+        handle: int | None = None
+        try:
+            marker = self.read_continuity()
+            if marker is None or marker.get("phase") != CONTINUITY_PHASE_READY:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID, "the continuity marker is not ready"
+                )
+            if str(marker.get("lastIntentId") or "") != str(expected_previous_intent_id or ""):
+                # The marker and the committed witness disagree about the
+                # LAST admitted intent: the append is refused instead of
+                # becoming an unattributed record.
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the continuity marker and the committed witness disagree",
+                )
+            # The append opens and closes its OWN descriptor: the pin
+            # carries the validated FACTS of the ledger, never an open
+            # file handle.
+            try:
+                handle = os.open(self.path, os.O_RDWR | os.O_APPEND | os.O_NOFOLLOW)
+            except OSError as error:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_UNREADABLE,
+                    "the durable attempt journal could not be opened",
+                ) from error
+            try:
+                path_stat = os.stat(self.path)
+            except OSError:
+                os.close(handle)
+                handle = None
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_UNREADABLE, "the durable attempt journal is missing"
+                )
+            device, inode = self._descriptor_identity(handle)
+            if (str(path_stat.st_dev), str(path_stat.st_ino)) != (device, inode):
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal was replaced",
+                )
+            if str(pin.get("device")) != device or str(pin.get("inode")) != inode:
+                # The ledger was replaced AFTER the pin: the append is
+                # refused instead of writing into another file.
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal was replaced",
+                )
+            length = os.fstat(handle).st_size
+            if length > PROVIDER_ATTEMPT_JOURNAL_MAX_BYTES:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_TOO_LARGE,
+                    "the durable attempt journal is too large",
+                )
+            data = os.pread(handle, length, 0) if length else b""
+            pinned_length = int(pin["byteLength"])
+            if hashlib.sha256(data[:pinned_length]).hexdigest() != pin["prefixSha256"]:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal was truncated or replaced",
+                )
+            state = parse_provider_attempt_state(data, self._task_id)
+            if state.state != JOURNAL_STATE_VALID:
+                raise ProviderAttemptJournalError(
+                    state.reason or JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal is invalid",
+                )
+            count = int(state.count or 0)
+            if count < int(pin["count"]):
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_SEQUENCE_INVALID,
+                    "the durable attempt journal was reset",
+                )
+            if count != int(marker.get("count") or 0):
+                # The ledger moved BEYOND its committed checkpoint: an
+                # extra record without its DB witness is never adopted.
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_SEQUENCE_INVALID,
+                    "the durable attempt journal moved beyond its committed checkpoint",
+                )
+            if length != int(marker.get("byteLength") or 0) or hashlib.sha256(data).hexdigest() != str(
+                marker.get("prefixSha256") or ""
+            ):
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_RECORD_INVALID,
+                    "the durable attempt journal does not match its committed checkpoint",
+                )
+            if count >= PROVIDER_ATTEMPT_JOURNAL_MAX_RECORDS:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_CAP_EXCEEDED,
+                    "the durable attempt journal reached the frozen cap",
+                )
+            next_sequence = count + 1
+            if expected_sequence is not None and next_sequence != int(expected_sequence):
+                # The ledger does NOT carry the sequence that the
+                # COMMITTED witness expects: the append is refused
+                # BEFORE the record is written, so the irreversible act
+                # never happens against a witness that disagrees.
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_SEQUENCE_INVALID,
+                    "the durable attempt journal does not carry the expected sequence",
+                )
+            pending = dict(marker)
+            pending["phase"] = CONTINUITY_PHASE_PENDING
+            pending["pendingSequence"] = next_sequence
+            pending["pendingIntentId"] = intent_id
+            pending["count"] = count
+            pending["byteLength"] = length
+            pending["prefixSha256"] = hashlib.sha256(data).hexdigest()
+            pending["device"] = device
+            pending["inode"] = inode
+            self._write_continuity(pending)
+            payload = {
+                "schemaVersion": PROVIDER_ATTEMPT_JOURNAL_SCHEMA,
+                "taskId": self._task_id,
+                "sequence": next_sequence,
+            }
+            line = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            encoded = (line + "\n").encode("utf-8")
+            if len(encoded) > PROVIDER_ATTEMPT_JOURNAL_MAX_LINE_BYTES:
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_TOO_LARGE, "the durable attempt record is too large"
+                )
+            written = os.write(handle, encoded)
+            if written != len(encoded):
+                raise ProviderAttemptJournalError(
+                    JOURNAL_REASON_UNREADABLE,
+                    "the durable attempt record was not written completely",
+                )
+            os.fsync(handle)
+            ready = dict(pending)
+            ready["phase"] = CONTINUITY_PHASE_READY
+            ready["pendingSequence"] = None
+            ready["pendingIntentId"] = None
+            ready["count"] = next_sequence
+            ready["byteLength"] = length + len(encoded)
+            ready["prefixSha256"] = hashlib.sha256(data + encoded).hexdigest()
+            ready["lastIntentId"] = intent_id
+            self._write_continuity(ready)
+            return next_sequence
+        finally:
+            if handle is not None:
+                try:
+                    os.close(handle)
+                except OSError:
+                    pass
+            self._release_lock(descriptor)
 
 def bind_attempt_observer(
     provider: Any,

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-hpreview-material-user-decision/v1",
+  "decision": "approved_prompt_only_refreeze",
+  "recordedAtUtc": "2026-12-09T09:08:12Z",
+  "userText": "批准方案 A，仅重冻图谱提示词，其他合同、预算和验收标准不变。",
+  "proposal": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-graph-prompt-only-proposal.md",
+    "sha256": "27f3a6e7396691b4b86af967a590f631cd0d3e958249bac9d09df5b9d83606f9"
+  },
+  "delta": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-unapproved-policy-delta.json",
+    "sha256": "60b34e67b4c5133dbb5a5ca22488cd966886380a0e94294a5ef18655f5ef1a32"
+  },
+  "previousCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-execution-closeout.json",
+    "sha256": "9f221c7c8e88513b973deb8a462cd1ffb3a8adab7f744a96c5643b0faf6e48bb"
+  },
+  "expectedPolicySha256": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3",
+  "expectedPromptSha256": "1216d1f14326759c87504d9656613e348f06b9d53cf198ca34821e689593a39d",
+  "preserved": {
+    "schemas": true,
+    "provider": true,
+    "qualityAcceptance": true,
+    "requestBudgets": true,
+    "automaticRetries": 0
+  },
+  "activatesLiveOperation": false
+}

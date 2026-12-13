@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v26-reviewed.json",
+  "snapshotSha256": "6161dafd96b4de4e7742b5c0503a69b1073758a3b448b68b9e33f7a25a37974e",
+  "closureSha256": "b99901aa6b8408c8e71c202d8d97f007a35fdf56671a8191aa6254682c7c9465",
+  "runId": "gc-b6b-20261128T132500Z",
+  "bootstrapReceiptSha256": "a6a739d192e85eebd12cc4a509115d82cf88f118d3ac8bf1cc93a2ab72d9d259",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "2d6c69a15834c461623d1e7d87ba6c8e840d86cc5752c3f9c584cf3f1607701f"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "7b6df9c87bd09b14ba7d09dd0ddcd8bada8ae890ac0e28a804239e9ca3bf1b0a"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "controllerSha256": "ac58957f1ff5e3259456646be068904a330c041f4bf26a40453e084729821dc2",
+  "admissionChecksSha256": "f5fda320551a54253cc8fb8b90c1243b5a18902a9e3e185462f3c5a3e9b2a130",
+  "atUtc": "2026-11-28T14:25:28.640Z",
+  "executionEvidence": "Actual independent noncontributor final v26 launch-only READY; priorv25 launch failed admission before runner/browser because authoritypointer was still prospective descriptor. Prior logs and positive snapshot preserved; new wx snapshot once. No real media or Provider executed; source/terminal/parent code unchanged. Reported7 typed continuation checks accepted, not independently rerun.",
+  "remainingCondition": "Actual55 governance plus13 packet and direct/throwing gates; launch-only continuation before14:35:28.285Z. Parent NEVER consumed again, both children unused. Originalactivation14:07:32.237Z/stop14:50/cleanup14:55/cap17 unchanged.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

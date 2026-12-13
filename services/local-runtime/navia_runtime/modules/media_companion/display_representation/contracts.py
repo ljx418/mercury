@@ -59,6 +59,7 @@ CONTRACT_SCHEMA_IDS = {
     "sourceConsumptionReceipt": "https://navia.local/contracts/gc-b6ae/product/source-consumption-receipt/v1",
     "timelineMapping": "https://navia.local/contracts/gc-b6ae/product/timeline-mapping/v1",
     "workspace": "https://navia.local/contracts/gc-b6ae/product/workspace/v2",
+    "boundedMappingReceipt": "https://navia.local/contracts/gc-audio-timing-bounded-v3/mapping-receipt/v1",
 }
 
 #: The unchanged legacy authorities the new contracts reference live next to
@@ -171,7 +172,28 @@ class ContractPackage:
 
     def _load(self) -> None:
         resources: Dict[str, Resource] = {}
-        for path in sorted(self.root.rglob("*.schema.json")):
+        paths = list(self.root.rglob("*.schema.json"))
+        bounded = self.root.parent / "gc-audio-timing-bounded-v3"
+        if bounded.is_dir():
+            freeze = strict_json_loads((bounded / "freeze.json").read_text(encoding="utf-8"))
+            if (freeze.get("status") != "approved" or freeze.get("profileId") != "bounded-audio-10ms/v3"
+                    or freeze.get("implementationAllowed") is not True):
+                raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "bounded audio contract is not frozen")
+            for row in freeze["artifacts"] + [freeze["review"]]:
+                if row["file"] not in {"mapping-receipt.schema.json", "policy.json", "semantics.md", "independent-review.json"}:
+                    raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "bounded contract reference invalid")
+                if sha256_hex((bounded / row["file"]).read_bytes()) != row["sha256"]:
+                    raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "bounded audio contract drift")
+            review = strict_json_loads((bounded / "independent-review.json").read_text(encoding="utf-8"))
+            if review.get("independent") is not True or review.get("result") != "READY_FOR_FREEZE":
+                raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "bounded contract review invalid")
+            inherited = freeze.get("inheritedSemantics")
+            if (not isinstance(inherited, dict) or inherited.get("file") != "../gc-audio-timing-bounded-v2/semantics.md"
+                    or sha256_hex((self.root.parent / "gc-audio-timing-bounded-v2/semantics.md").read_bytes()) != inherited.get("sha256")
+                    or sha256_hex((self.root.parent / "gc-audio-timing-bounded/semantics.md").read_bytes()) != "a5d0b88257a604ff0c01294274745b81193e72665e696f11207338ac126129f1"):
+                raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "bounded inherited semantics drift")
+            paths.append(bounded / "mapping-receipt.schema.json")
+        for path in sorted(paths):
             schema = strict_json_loads(path.read_text(encoding="utf-8"))
             uri = schema.get("$id")
             if not isinstance(uri, str):
@@ -237,6 +259,23 @@ class ContractPackage:
 
 
 _PACKAGE: Optional[ContractPackage] = None
+
+
+def validate_mapping_receipt(receipt: Any) -> None:
+    """Explicit old/exact versus USER-selected bounded qualification dispatch."""
+    version = receipt.get("schemaVersion") if isinstance(receipt, dict) else None
+    if version == "navia-mapping-receipt/v1":
+        schema = CONTRACT_SCHEMA_IDS["mappingReceipt"]
+    elif version == "navia-mapping-receipt/bounded-audio-v3":
+        schema = CONTRACT_SCHEMA_IDS["boundedMappingReceipt"]
+    else:
+        raise DisplayContractError("DISPLAY_CONTRACT_INVALID", "unknown mapping receipt version")
+    package().validate(schema, receipt)
+    if version == "navia-mapping-receipt/bounded-audio-v3":
+        from ..acquisition.audio_timing import validate_summary
+        from .rational import to_fraction
+
+        validate_summary(receipt["audioTiming"], to_fraction(receipt["audioOutputOrigin"]))
 
 
 def package() -> ContractPackage:

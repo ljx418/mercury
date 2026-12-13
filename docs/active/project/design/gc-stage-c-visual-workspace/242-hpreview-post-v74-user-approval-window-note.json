@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-hpreview-user-approval-window-note/v1",
+  "receivedAtUtc": "2026-12-07T15:03:44.747Z",
+  "standingUntilUtc": "2026-12-07T23:03:44.747Z",
+  "source": "current_user_approved_conditional_decision_and_eight_hour_development_window",
+  "decisionDraft": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-conditional-decision-draft.json",
+    "sha256": "54bb86b416aab01cd621c57f30a418c353786cdd4a7c0e29431b7f4602c8a405"
+  },
+  "exactOperationApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-successor-user-approval.json",
+    "sha256": "322fed1d9ed39f750f67cd330995fed3f0c4c7626cfbc4b2e411024f01a0b3cb"
+  },
+  "maxAttemptsPerFrozenPhase": 1,
+  "noAutomaticRetry": true,
+  "previousOperationRemainsSpent": true,
+  "supersededUnclaimedProjectionSha256": "507b7ad98bcad66c30490a2112068f5a8320eaed9a252056669491ec1dc7659a",
+  "rebindReason": "Before any claim, corrected whole-second live cutoff and made the slot-17 policy selector unambiguous."
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "navia-hpreview-offline-codec-check/v1",
+  "scope": "274-hpreview-async-admission-proposed-scope.json",
+  "source": "ffmpeg lavfi testsrc2, no external files",
+  "output": "H.264 MP4, memory only",
+  "encodeExitCode": 0,
+  "probeExitCode": 0,
+  "fullDecodeExitCode": 0,
+  "decodedFrameCount": 24,
+  "durationSeconds": 4,
+  "bytes": 53821,
+  "audioTracks": 0,
+  "temporaryFiles": 0,
+  "liveActions": 0,
+  "proofScope": "Local encode, stream inspection and full decode only. Does not prove capture, redaction, desktop delivery, product readiness, or execution authority."
+}

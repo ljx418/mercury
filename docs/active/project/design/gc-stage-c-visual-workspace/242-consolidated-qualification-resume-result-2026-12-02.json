@@ -1,0 +1,313 @@
+{
+ "schemaVersion": "navia-consolidated-qualification-resume-result/v1",
+ "taskId": "task_702410c3a5c6",
+ "dispatchId": "ctx_83139dc85f7b",
+ "executor": "ClaudeCode",
+ "coordinator": "Codex",
+ "resumes": "task_702410c3a5c6 / ctx_85ad146b11b7 (interrupted before worker_done)",
+ "recordedAtUtc": "2026-12-01T16:30:00Z",
+ "implementationAllowed": false,
+ "sourceOrFixtureEditsAllowed": false,
+ "visibleOrRealActionAllowed": false,
+ "admission": {
+  "control": "docs/active/project/design/v3-execution-control.json",
+  "gate": "nextClaudeCodeGate",
+  "qualificationExecutor": "ClaudeCode",
+  "fullGatesAllowed": true,
+  "claudeDispatchAllowed": true,
+  "testFixtureChangesAllowed": false,
+  "verified": true
+ },
+ "freezeVerification": {
+  "productPins": 9,
+  "productPinsMatchBeforeAndAfter": true,
+  "fixturePins": 4,
+  "fixturePinsMatchBeforeAndAfter": true,
+  "fixturePinFiles": [
+   "services/local-runtime/tests/runtime_test_isolation.py",
+   "services/local-runtime/tests/test_v1_5_runtime_profile.py",
+   "scripts/stage_b_b5_3/test/test_web_preview_runtime.py",
+   "services/local-runtime/tests/binding_acquisition_fixture.py"
+  ],
+  "fixturePinDocumentationOmission": "The execution prompt lists three test-only pins; the independent fixture review binds four (binding_acquisition_fixture.py is the fourth). All four were checked and match; the prompt omission was NOT edited.",
+  "persistentOriginalCodeGuardSha256": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+  "persistentOriginalCodeCarrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+  "persistentOriginalCodeUnchanged": true,
+  "manifestSha256": "ca117f3fca6621897680dcc666111ce7a883a0883312ca5687d7faa206981722",
+  "sourceReviewSha256": "a03d709e71a414301aa189324fe8953dc3410c1db697a53ba343ab6c44193cf6",
+  "fixtureReviewSha256": "858ae090a79e725d183ca7fc54a6bf6e27d8fa80fbca4b6187b237297c99d6f5",
+  "executionPromptSha256": "a2adabe119992c10fc7f0db445bdddacef3a2d29bb808418109f9b5198a5edf4"
+ },
+ "selector": {
+  "source": "docs/active/project/design/v3-test-inventory.json",
+  "recomputedFromPolicy": true,
+  "total": 414,
+  "selected": 411,
+  "deferred": 3,
+  "deferredFiles": [
+   "bilibili_learning/test_llm_providers.py",
+   "bilibili_learning/test_video_outline.py",
+   "scripts/stage_b_b5_3/test/canary_bvid1.node-test.mjs"
+  ],
+  "inventoryDrift": [],
+  "l3Executed": false
+ },
+ "guardAssets": {
+  "reconstructedGuardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "reconstructedGuardBytes": 28918,
+  "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+  "carrierBytes": 6069,
+  "reconstruction": "original CODE read-only; exactly two reviewed digest literals replaced inside each fresh root (ASR launcher 2bac71... -> dd1d50c7..., display chain 93c811... -> 6c2a20fd...)",
+  "bootstrapProof": {
+   "state": "verified",
+   "version": "codex-operational-v2",
+   "exit": 0,
+   "provedInEveryRoot": true
+  }
+ },
+ "domains": [
+  {
+   "domain": "runtime",
+   "executedByThisBatch": false,
+   "reason": "Coordinator supplied an authoritative FAIL from the interrupted dispatch; no source/test correction occurred after it, so it was preserved and NOT rerun.",
+   "command": "original guard + carrier -> pytest tests/",
+   "exit": 1,
+   "counts": {
+    "passed": 1433,
+    "failed": 1,
+    "skipped": 1
+   },
+   "failingTest": "tests/test_v3_b6b_source_producer_closure.py::test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites",
+   "verdict": "FAIL"
+  },
+  {
+   "domain": "frontend",
+   "executedByThisBatch": true,
+   "priorEvidenceValidity": "INVALID: three apps/chrome-extension modules changed after the earlier 1026 evidence, so the frontend domain was executed fresh in a new owned root.",
+   "root": "/dev/shm/navia-qual-frontend-20261201T144528Z-118777",
+   "startUtc": "2026-12-01T14:45:28Z",
+   "deadlineUtc": "2026-12-01T16:45:28Z",
+   "endUtc": "2026-12-01T14:55:29Z",
+   "steps": [
+    {
+     "command": "npm run typecheck",
+     "cwd": "apps/chrome-extension",
+     "exit": 0
+    },
+    {
+     "command": "npm test (vitest run)",
+     "cwd": "apps/chrome-extension",
+     "exit": 0,
+     "testFiles": 102,
+     "tests": 1026,
+     "durationSeconds": 520.17
+    },
+    {
+     "command": "npm run build",
+     "cwd": "apps/chrome-extension",
+     "exit": 0
+    },
+    {
+     "command": "npm run build:e2e",
+     "cwd": "apps/chrome-extension",
+     "exit": 0,
+     "artifactIdentity": "e2e (NAVIA_E2E_BRIDGE=1)",
+     "artifactContainsE2eMessageTypes": true
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "domain": "harness",
+   "executedByThisBatch": true,
+   "root": "/dev/shm/navia-qual-harness-20261201T144546Z-119278",
+   "startUtc": "2026-12-01T14:45:46Z",
+   "deadlineUtc": "2026-12-01T16:45:46Z",
+   "endUtc": "2026-12-01T15:54:40Z",
+   "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs --phase=preview",
+   "cwd": "/mnt/c/workSpace/navia",
+   "selector": {
+    "selectedFiles": 95,
+    "deferredFiles": 1,
+    "deferred": [
+     "scripts/stage_b_b5_3/test/canary_bvid1.node-test.mjs"
+    ]
+   },
+   "isolatedRealRuntimeApiPhase": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0
+   },
+   "counts": {
+    "tests": 1821,
+    "pass": 1795,
+    "fail": 26,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "durationMs": 3320279.98,
+   "exit": 1,
+   "failureFamilies": {
+    "EXECUTION_CLOSURE_TOOL_BINDING_INVALID (prepared candidate lock / execution closure / dependency identity absent)": 21,
+    "verified owned readiness and ASR assets absent (S5 x3, R8.3 x1)": 4,
+    "R3.7 candidate lock not writable in this environment": 1,
+    "webpage_readiness synthetic headless fixture: approved Playwright Chromium exited SIGTRAP immediately after launch (cause UNKNOWN)": 1
+   },
+   "syntheticHeadlessBrowserUsed": 1,
+   "verdict": "NOT COMPLETE"
+  },
+  {
+   "domain": "other-node",
+   "executedByThisBatch": true,
+   "root": "/dev/shm/navia-qual-other-20261201T144615Z-119777",
+   "command": "node --test --test-concurrency=1 <module> (per module)",
+   "modulesAttempted": 23,
+   "validNodeTestModules": 22,
+   "validNodeTestModulesExit0": 22,
+   "wrongRunnerDuplicate": {
+    "module": "apps/chrome-extension/e2e/validate-v2-external-brain-productization-report.test.mjs",
+    "exit": 1,
+    "classification": "WRONG_RUNNER_INVALID_DUPLICATE: this is a Vitest module (vitest.config.ts has no include override) and is already covered by the frontend domain Vitest run (102 files / 1026 tests, exit 0). The node --test attempt is not a product test failure.",
+    "notRerun": true
+   },
+   "verdict": "PASS for the 22 applicable node modules"
+  },
+  {
+   "domain": "other-python",
+   "executedByThisBatch": true,
+   "selectedModules": 17,
+   "deferredL3Excluded": 2,
+   "attempts": [
+    {
+     "attempt": 1,
+     "root": "/dev/shm/navia-qual-other-20261201T144615Z-119777",
+     "exit": 2,
+     "classification": "BOOTSTRAP_CONFIG_FAILURE: NAVIA_DB_PATH pointed at a directory, so the collection-time import of navia_runtime.app raised sqlite3.OperationalError. NOT a test failure and NOT a PASS; no test body executed.",
+     "counts": null
+    },
+    {
+     "attempt": 2,
+     "root": "/dev/shm/navia-qual-other-20261201T144615Z-119777",
+     "exit": 0,
+     "result": "405 passed, 123 subtests passed in 169.31s",
+     "classification": "INVALID_UNQUALIFIED: reused the attempt1 root; under the fresh-root-per-run rule this receipt is preserved but NOT counted as PASS."
+    },
+    {
+     "attempt": 3,
+     "root": "/dev/shm/navia-qual-otherpy-20261201T161627Z-252240",
+     "startUtc": "2026-12-01T16:16:27Z",
+     "deadlineUtc": "2026-12-01T18:16:27Z",
+     "endUtc": "2026-12-01T16:19:27Z",
+     "exit": 0,
+     "result": "405 passed, 123 subtests passed in 165.01s (0:02:45)",
+     "command": "original guard + carrier -> pytest -q -r s --tb=short -p qualification_historical_d1_fixture <17 selected modules>",
+     "classification": "QUALIFIED: fresh root, new run identity, NAVIA_DB_PATH is a real sqlite file whose parent was created before the app import, original guard/carrier unchanged.",
+     "verdict": "PASS"
+    }
+   ],
+   "verdict": "PASS (fresh root run only)"
+  },
+  {
+   "domain": "interaction-and-private-recorder",
+   "executedByThisBatch": false,
+   "verdict": "NOT_RUN",
+   "reason": "no separate native/real authorization; no visible window and no user media were started"
+  }
+ ],
+ "inventoryCoverage": {
+  "total": 414,
+  "runtimePython": 175,
+  "harnessNode": 96,
+  "frontendVitest": 102,
+  "extensionE2eLibNode": 19,
+  "otherNode": 3,
+  "otherPython": 19,
+  "deferredL3": 3,
+  "coveredThisBatch": {
+   "frontendVitest": 102,
+   "harnessNode": 95,
+   "extensionE2eLibAndOtherNode": 22,
+   "otherPython": 17,
+   "runtimePython": 0
+  },
+  "notRun": {
+   "runtimePython": 175,
+   "harnessNodeL3Deferred": 1,
+   "otherPythonL3Deferred": 2
+  }
+ },
+ "roots": [
+  {
+   "domain": "frontend",
+   "root": "/dev/shm/navia-qual-frontend-20261201T144528Z-118777",
+   "maxLifetimeSeconds": 7200,
+   "deadlineUtc": "2026-12-01T16:45:28Z",
+   "ownedExit": "steps exited 0/0/0/0",
+   "ownedDescendantsAfterExit": 0,
+   "exactDeleted": true,
+   "residualScan": 0
+  },
+  {
+   "domain": "harness",
+   "root": "/dev/shm/navia-qual-harness-20261201T144546Z-119278",
+   "maxLifetimeSeconds": 7200,
+   "deadlineUtc": "2026-12-01T16:45:46Z",
+   "ownedExit": "suite exit 1",
+   "ownedDescendantsAfterExit": 0,
+   "exactDeleted": true,
+   "residualScan": 0
+  },
+  {
+   "domain": "other",
+   "root": "/dev/shm/navia-qual-other-20261201T144615Z-119777",
+   "maxLifetimeSeconds": 7200,
+   "deadlineUtc": "2026-12-01T16:46:16Z",
+   "ownedExit": "node group done, python attempts exited",
+   "ownedDescendantsAfterExit": 0,
+   "exactDeleted": true,
+   "residualScan": 0
+  },
+  {
+   "domain": "other-python-fresh",
+   "root": "/dev/shm/navia-qual-otherpy-20261201T161627Z-252240",
+   "maxLifetimeSeconds": 7200,
+   "deadlineUtc": "2026-12-01T18:16:27Z",
+   "ownedExit": "pytest exit 0",
+   "ownedDescendantsAfterExit": 0,
+   "exactDeleted": true,
+   "residualScan": 0
+  }
+ ],
+ "privacyAndLimits": {
+  "cookieReads": 0,
+  "keyReads": 0,
+  "realProviderRequests": 0,
+  "userMediaTasks": 0,
+  "graphRequests": 0,
+  "l3Executed": false,
+  "visibleBrowserWindows": 0,
+  "syntheticHeadlessBrowserMaximum": 1,
+  "syntheticHeadlessBrowserUsed": 1,
+  "externalRequests": 0,
+  "ambientProxyClearedInEveryDomain": true,
+  "rawLogs": "kept inside the fresh owned roots only and destroyed with them; only structured facts were extracted"
+ },
+ "closingChecks": {
+  "verify_v3_execution_control.py": 0,
+  "verify_v3_stage_packet.py": 0,
+  "sourceFreezeDrift": 0,
+  "repositoryWritesOutsideGeneratedBuildOutput": 0,
+  "generatedBuildOutputRewritten": "apps/chrome-extension/chrome-mv3-unpacked (99 files, sanctioned build commands)"
+ },
+ "verdicts": {
+  "fullQualificationPassed": false,
+  "independentReviewClaimed": false,
+  "humanAcceptanceClaimed": false,
+  "stageCPass": false,
+  "bPass": false,
+  "v3Pass": false,
+  "graphBudgetConsumed": false,
+  "note": "Implementation running the tests is NOT an independent PASS. Results are handed back to Codex for independent review."
+ }
+}

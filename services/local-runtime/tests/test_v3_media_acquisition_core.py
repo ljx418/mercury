@@ -9,7 +9,9 @@ import subprocess
 import sys
 import threading
 import time
+from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -782,7 +784,8 @@ sys.stdin.readline()
         child.stdin.close()
 
 
-def test_cancel_after_transcript_success_blocks_late_product_publication(tmp_path: Path):
+@pytest.mark.parametrize("through_projection", [False, True])
+def test_cancel_after_transcript_success_blocks_late_product_publication(tmp_path: Path, monkeypatch, through_projection):
     from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
     from navia_runtime.modules.media_companion.task_store import MediaTaskStoreError
     from navia_runtime.modules.media_companion.transcript_projection import MediaTranscriptProjectionService
@@ -808,11 +811,44 @@ def test_cancel_after_transcript_success_blocks_late_product_publication(tmp_pat
     active_projection = MediaTranscriptProjectionService(coordinator, NoTranscript(), store).get(TASK_ID)
     assert active_projection["state"] == "succeeded"
     assert active_projection["canCancel"] is True
-    assert store.begin_cancel_source_task(TASK_ID) == "cancelling"
-    with pytest.raises(MediaTaskStoreError) as blocked_transition:
-        store.transition(TASK_ID, store.get(TASK_ID)["revision"], "acquiring")
-    assert blocked_transition.value.code == "TASK_CANCELLED"
-    assert store.finish_cancel_source_task(TASK_ID) == "cancelled"
+    if through_projection:
+        import navia_runtime.app as runtime_app
+
+        class CompletedTranscript:
+            def get(self, task_id):
+                return {"state": "succeeded", "result": {}, "progress": [], "resources": None}
+
+            def private_segments(self, task_id):
+                return [{"segmentId": "synthetic", "startMs": 0, "endMs": 1_000, "text": "synthetic"}]
+
+        transcripts = CompletedTranscript()
+        projection = MediaTranscriptProjectionService(coordinator, transcripts, store)
+        materializer = MediaProductMaterializer(store, projection, tmp_path / "evidence")
+        monkeypatch.setattr(runtime_app, "media_transcript_service", transcripts)
+        monkeypatch.setattr(runtime_app, "media_acquisition_coordinator", coordinator)
+        monkeypatch.setattr(runtime_app, "media_product_materializer", materializer)
+        monkeypatch.setattr(runtime_app, "media_transcript_projection_service", projection)
+        extension_id = "a" * 32
+        monkeypatch.setenv("NAVIA_LOCAL_FILES_EXTENSION_ID", extension_id)
+        origin = f"chrome-extension://{extension_id}"
+        token = runtime_app.companion_session_broker.issue(origin)["token"]
+        headers = {"Authorization": f"Bearer {token}", "Origin": origin}
+        try:
+            client = TestClient(runtime_app.app)
+            cancelled = client.delete(f"/v1/media/task-projections/{TASK_ID}", headers=headers)
+            assert cancelled.status_code == 200
+            assert cancelled.json()["data"]["projection"]["state"] == "cancelled"
+        finally:
+            runtime_app.companion_session_broker.revoke(headers["Authorization"], origin)
+        assert store.source_authority_by_task(TASK_ID)["state"] == "cancelled"
+        assert store.get(TASK_ID)["terminalFailureCode"] == "TASK_CANCELLED"
+        assert transcripts.get(TASK_ID)["state"] == "succeeded"
+    else:
+        assert store.begin_cancel_source_task(TASK_ID) == "cancelling"
+        with pytest.raises(MediaTaskStoreError) as blocked_transition:
+            store.transition(TASK_ID, store.get(TASK_ID)["revision"], "acquiring")
+        assert blocked_transition.value.code == "TASK_CANCELLED"
+        assert store.finish_cancel_source_task(TASK_ID) == "cancelled"
     assert MediaTranscriptProjectionService(coordinator, NoTranscript(), store).get(TASK_ID)["state"] == "cancelled"
     with pytest.raises(MediaTaskStoreError) as blocked:
         MediaProductMaterializer(store, Projection(), tmp_path / "evidence").materialize(TASK_ID)
@@ -1226,6 +1262,269 @@ def test_execute_replay_during_inflight_acquisition_never_calls_acquirer_twice(t
     assert not thread.is_alive()
     assert len(results) == 1
     assert acquirer.calls == ["identity", "probe", "subtitle"]
+
+
+def _order6_core(tmp_path):
+    from navia_runtime.modules.media_companion.processing_handoff import ProcessingHandoffOwner
+
+    store = MediaTaskStore(tmp_path / "runtime.sqlite3")
+    sandbox = TaskArtifactSandbox(tmp_path / "tasks")
+    owned = fixture.compose_pinned_access_owner(TASK_ID, root=tmp_path, authority_epoch=store.source_authority_epoch)
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=owned.owner, authority_store=store)
+    req = request(part_id="p1", source_identity="portal:bilibili:BV1ZpYd66ELP:41828944992:p1")
+    coordinator.create(req)
+    identity = MediaIdentity("bilibili", req.media_id, req.playback_unit_id, req.part_id, 1, 1, 1.0)
+    handoff = ProcessingHandoffOwner(store=store, leases=owned.leases, access=owned.owner)
+    access = owned.owner.select(task_id=TASK_ID, adapter_id="bilibili", lease_id=owned.lease_id)
+    launch = {
+        "task_id": TASK_ID, "identity": identity, "expected_format_ids": ("80", "30280"),
+        "access": access, "work_deadline": time.monotonic() + 10.0, "handoff_owner": handoff,
+    }
+    return coordinator, store, owned, launch
+
+
+def test_order6_coordinator_cancel_signals_then_waits_for_child_and_owner_close(tmp_path: Path):
+    from navia_runtime.modules.media_companion.acquisition.downloaders.yt_dlp import _Order6TransportResult
+    from navia_runtime.modules.media_companion.processing_handoff import ProcessingHandoffError
+
+    coordinator, store, owned, launch = _order6_core(tmp_path)
+    handoff = launch["handoff_owner"]
+    task_root = coordinator.sandbox._task_roots[TASK_ID]
+    entered = threading.Event()
+    latched = threading.Event()
+    allow_exit = threading.Event()
+    results, errors = [], []
+
+    def transport(**kwargs):
+        with handoff.guard_order6_transport(
+            **{key: kwargs[key] for key in ("task_id", "identity", "expected_format_ids", "access")},
+        ) as event:
+            assert event is kwargs["stop_event"]
+        entered.set()
+        assert event.wait(3)
+        latched.set()
+        assert allow_exit.wait(3)
+        return _Order6TransportResult(
+            "cancelled", process="exit_observed",
+            lease_credentials_released=owned.owner._release_task_lease_credentials(kwargs["access"]),
+        )
+
+    def worker():
+        try:
+            results.append(coordinator._diagnose_order6_transport(
+                **launch, downloader=SimpleNamespace(_diagnose_order6_transport=transport),
+            ))
+        except Exception as exc:
+            errors.append(exc)
+
+    thread = threading.Thread(target=worker)
+    thread.start()
+    try:
+        assert entered.wait(3)
+        with pytest.raises(ProcessingHandoffError) as foreign:
+            with handoff.guard_order6_transport(
+                **{key: launch[key] for key in ("task_id", "identity", "expected_format_ids", "access")},
+            ):
+                pytest.fail("another thread borrowed the live launch")
+        assert foreign.value.code == "V3_MEDIA_ORDER6_BINDING_REFUSED"
+        for execute in (
+            lambda: coordinator.acquire_input(TASK_ID, lease_store=None, acquirers={}),
+            lambda: coordinator.complete(TASK_ID),
+            lambda: coordinator.record_route_failure(TASK_ID, "credentialed_subtitle", "V3_MEDIA_SUBTITLE_UNAVAILABLE"),
+            lambda: coordinator.local_import_eligibility(TASK_ID, coordinator.get(TASK_ID)["sourceIdentity"]),
+            lambda: coordinator.bind_local_import(
+                task_id=TASK_ID, source_identity=coordinator.get(TASK_ID)["sourceIdentity"],
+                route="explicit_local_media_asr", import_id="synthetic",
+                dependency_generation="generation", video_manifest_sha256="a" * 64,
+                visual_receipt_sha256="b" * 64,
+            ),
+        ):
+            with pytest.raises(MediaAcquisitionError) as busy:
+                execute()
+            assert busy.value.code == "V3_MEDIA_ACQUISITION_IN_PROGRESS"
+        with pytest.raises(MediaAcquisitionError) as stopping:
+            coordinator.cancel(TASK_ID)
+        assert stopping.value.code == "V3_MEDIA_ACQUISITION_IN_PROGRESS"
+        assert latched.wait(3)
+        assert task_root.is_dir()
+        assert store.source_authority_by_task(TASK_ID)["state"] == "active"
+        assert coordinator.selected_input(TASK_ID) is None
+    finally:
+        allow_exit.set()
+        thread.join(timeout=4)
+    assert not thread.is_alive() and not errors
+    result, = results
+    assert result.outcome == "cancelled"
+    assert result.transport.process == "exit_observed"
+    assert result.callback_closed and result.binding_closed and result.sandbox_removed
+    assert not task_root.exists()
+    assert coordinator.get(TASK_ID)["state"] == "cancelled"
+    assert store.source_authority_by_task(TASK_ID)["state"] == "cancelled"
+    assert store.load_processing_handoff(TASK_ID) is None
+    with pytest.raises(MediaAcquisitionError) as replay:
+        coordinator._diagnose_order6_transport(
+            **launch, downloader=SimpleNamespace(_diagnose_order6_transport=transport),
+        )
+    assert replay.value.code == "V3_MEDIA_TASK_INVALID"
+
+
+@pytest.mark.parametrize(("process", "owner_close"), [("cleanup_unproved", True), ("exit_observed", False)])
+def test_order6_coordinator_retains_task_root_for_unproved_finality(tmp_path: Path, monkeypatch, process, owner_close):
+    from navia_runtime.modules.media_companion.acquisition.downloaders.yt_dlp import _Order6TransportResult
+
+    coordinator, store, owned, launch = _order6_core(tmp_path)
+    task_root = coordinator.sandbox._task_roots[TASK_ID]
+    calls = []
+    handoff = launch["handoff_owner"]
+    close = handoff.close_order6_transport
+
+    def close_binding(*args, **kwargs):
+        calls.append("close")
+        if not owner_close:
+            return SimpleNamespace(callback_closed=False, binding_closed=False)
+        return close(*args, **kwargs)
+
+    monkeypatch.setattr(handoff, "close_order6_transport", close_binding)
+    result = coordinator._diagnose_order6_transport(
+        **launch, downloader=SimpleNamespace(
+            _diagnose_order6_transport=lambda **_kwargs: _Order6TransportResult(
+                "complete", process=process, lease_credentials_released=True,
+            ),
+        ),
+    )
+    assert result.outcome == "cleanup_incomplete" and not result.sandbox_removed
+    assert calls == ([] if process == "cleanup_unproved" else ["close"])
+    assert task_root.is_dir() and TASK_ID in coordinator._executing
+    assert coordinator.get(TASK_ID)["failureCode"] == "V3_MEDIA_CLEANUP_INCOMPLETE"
+    assert store.source_authority_by_task(TASK_ID)["state"] == "cleanup_incomplete"
+    with pytest.raises(MediaAcquisitionError) as cancellation:
+        coordinator.cancel(TASK_ID)
+    assert cancellation.value.code == "V3_MEDIA_ACQUISITION_IN_PROGRESS"
+    assert handoff.stopped(TASK_ID) and task_root.is_dir()
+    owned.revoke()
+
+
+@pytest.mark.parametrize("field", ["task_id", "media_id", "playback_unit_id", "part_id", "authority_epoch"])
+def test_order6_coordinator_wrong_binding_does_not_enter_handoff(tmp_path: Path, field):
+    coordinator, store, _owned, launch = _order6_core(tmp_path)
+    if field == "task_id":
+        launch[field] = "media_task_" + "2" * 32
+    elif field == "authority_epoch":
+        access = launch["access"]
+        launch["access"] = replace(access, authority_epoch=access.authority_epoch + 1)
+    else:
+        keys = {"media_id": {"media_id": "BVwrong"}, "playback_unit_id": {"playback_unit_id": "456"},
+                "part_id": {"part_id": "p2", "part_index": 2, "part_count": 2}}
+        launch["identity"] = replace(launch["identity"], **keys[field])
+
+    def never(**_kwargs):
+        pytest.fail("invalid coordinator binding reached another owner")
+
+    launch["handoff_owner"] = SimpleNamespace(
+        bind_order6_transport=never, close_order6_transport=never, order6_transport_invocation=never,
+    )
+    with pytest.raises(MediaAcquisitionError) as refused:
+        coordinator._diagnose_order6_transport(**launch, downloader=SimpleNamespace(_diagnose_order6_transport=never))
+    assert refused.value.code == "V3_MEDIA_TASK_INVALID"
+    assert store.source_authority_by_task(TASK_ID)["state"] == "active"
+    assert not coordinator._executing
+
+
+def test_order6_coordinator_expired_lease_refusal_preserves_normal_task(tmp_path: Path):
+    coordinator, store, owned, launch = _order6_core(tmp_path)
+    task_root = coordinator.sandbox._task_roots[TASK_ID]
+    owned.expire()
+
+    def never(**_kwargs):
+        pytest.fail("expired lease reached downloader")
+
+    result = coordinator._diagnose_order6_transport(**launch, downloader=SimpleNamespace(_diagnose_order6_transport=never))
+    assert result.outcome == "binding_refused" and result.transport is None
+    assert result.callback_closed and result.binding_closed and not result.sandbox_removed
+    assert task_root.is_dir() and TASK_ID not in coordinator._executing
+    assert coordinator.get(TASK_ID)["state"] == "created"
+    assert store.source_authority_by_task(TASK_ID)["state"] == "active"
+    assert coordinator.cancel(TASK_ID)["state"] == "cancelled"
+
+
+@pytest.mark.parametrize("lease", ["exact", "corrupted", "foreign"])
+def test_order6_coordinator_cancel_before_bind_requires_proved_lease_release(tmp_path: Path, monkeypatch, lease):
+    coordinator, store, owned, launch = _order6_core(tmp_path)
+    task_root = coordinator.sandbox._task_roots[TASK_ID]
+    current_access = launch["access"]
+    release = owned.owner._release_task_lease_credentials
+    release_calls = []
+    foreign = foreign_access = None
+    if lease == "corrupted":
+        launch["access"] = replace(current_access, credential_binding_sha256="f" * 64)
+    elif lease == "foreign":
+        foreign_root = tmp_path / "foreign"
+        foreign_root.mkdir()
+        foreign_task = "media_task_" + "2" * 32
+        foreign = fixture.compose_pinned_access_owner(foreign_task, root=foreign_root)
+        foreign_access = foreign.owner.select(task_id=foreign_task, adapter_id="bilibili", lease_id=foreign.lease_id)
+        launch["access"] = replace(current_access, lease_id=foreign.lease_id)
+
+    def release_exact(access):
+        release_calls.append(access)
+        return release(access)
+
+    monkeypatch.setattr(owned.owner, "_release_task_lease_credentials", release_exact)
+    assert len(owned.owner.resolve(current_access)) == 1
+    entered = threading.Event()
+    allow_bind = threading.Event()
+    signal = threading.Event()
+    coordinator.register_stop_signal(TASK_ID, signal.set)
+    results, errors = [], []
+    handoff = launch["handoff_owner"]
+    bind = handoff.bind_order6_transport
+
+    def deferred_bind(**kwargs):
+        entered.set()
+        assert allow_bind.wait(3)
+        return bind(**kwargs)
+
+    def never(**_kwargs):
+        pytest.fail("cancellation before bind reached downloader")
+
+    def worker():
+        try:
+            results.append(coordinator._diagnose_order6_transport(
+                **launch, downloader=SimpleNamespace(_diagnose_order6_transport=never),
+            ))
+        except BaseException as exc:
+            errors.append(exc)
+
+    monkeypatch.setattr(handoff, "bind_order6_transport", deferred_bind)
+    thread = threading.Thread(target=worker)
+    thread.start()
+    try:
+        assert entered.wait(3)
+        with pytest.raises(MediaAcquisitionError) as cancellation:
+            coordinator.cancel(TASK_ID)
+        assert cancellation.value.code == "V3_MEDIA_ACQUISITION_IN_PROGRESS"
+        assert signal.is_set() and task_root.is_dir()
+    finally:
+        allow_bind.set()
+        thread.join(4)
+    assert not thread.is_alive() and not errors
+    result, = results
+    assert result.transport is None and result.callback_closed and result.binding_closed
+    if lease == "exact":
+        assert result.outcome == "cancelled" and result.sandbox_removed
+        assert release_calls == [current_access] and owned.owner.resolve(current_access) == []
+        assert not task_root.exists()
+        assert coordinator.get(TASK_ID)["state"] == "cancelled"
+        assert store.source_authority_by_task(TASK_ID)["state"] == "cancelled"
+    else:
+        assert result.outcome == "cleanup_incomplete" and not result.sandbox_removed
+        assert not release_calls and len(owned.owner.resolve(current_access)) == 1
+        assert task_root.is_dir()
+        assert coordinator.get(TASK_ID)["state"] == "failed"
+        assert store.source_authority_by_task(TASK_ID)["state"] == "cleanup_incomplete"
+        if foreign is not None:
+            assert len(foreign.owner.resolve(foreign_access)) == 1
+    assert store.load_processing_handoff(TASK_ID) is None
 
 
 def test_coordinator_prefers_subtitle_and_is_idempotent(tmp_path: Path):

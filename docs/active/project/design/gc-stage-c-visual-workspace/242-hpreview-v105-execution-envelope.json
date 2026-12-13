@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "navia-preview-authority-envelope/v1",
+  "approvalSha256": "53e03d9f404307b4c7cd59ef3960ea691dec91f9556bc1a269c1f6eb25060ca7",
+  "decisionId": "decision_64337de970607550ced3a73ae70f548d",
+  "purpose": "stage-c-hpreview",
+  "notBeforeUtc": "2026-12-11T06:09:54Z",
+  "expiresAtUtc": "2026-12-11T06:47:14Z",
+  "maximumStarts": {
+    "total": 2,
+    "localQualification": 1,
+    "dualPreview": 1
+  },
+  "allowedEffects": {
+    "localQualification": {
+      "browser": 1,
+      "cookie": 0,
+      "provider": 0,
+      "publicMetadata": 0,
+      "sources": [],
+      "retries": 0
+    },
+    "dualPreview": {
+      "browser": 1,
+      "cookie": 1,
+      "provider": 16,
+      "publicMetadata": 2,
+      "sources": [
+        {
+          "order": 5,
+          "bvid": "BV1HTbi6LERi",
+          "mode": "full",
+          "requests": 8,
+          "graph": 1
+        },
+        {
+          "order": 6,
+          "bvid": "BV1qM9fB8Eb2",
+          "mode": "core",
+          "requests": 8,
+          "graph": 0
+        }
+      ],
+      "retries": 0
+    }
+  }
+}

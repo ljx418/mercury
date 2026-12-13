@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-successor-offline-registration/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+    "sha256": "038b4fa3a89d052f912dd68ac57e0d0b1493bafb13069df42424ed2e21ca12bc"
+  },
+  "combinedApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+    "sha256": "948831cecb4f2359a291cd22aa4d4ca86e2bac786cfcee016640a492fb66d8d8"
+  },
+  "operatorRoleMigration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+    "sha256": "11c83fac8e28b055eb29d5326b4a25ba91b78ca18531368120c8ddaffe7c856b"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "operatorRole": "Navia-ClaudeCode主控",
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/tests/test_verify_v3_stage_packet.py"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-successor-offline-registration.json"
+  ],
+  "productSourceChangesAllowed": false,
+  "harnessSourceChangesAllowed": true,
+  "testFixtureChangesAllowed": true,
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "contractPolicy": "none"
+}

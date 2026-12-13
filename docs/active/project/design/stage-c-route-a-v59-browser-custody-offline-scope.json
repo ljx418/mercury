@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-route-a-browser-custody-offline-scope/v1",
+  "userDirection": "启用精确离线纠偏范围，修复并独立复核浏览器启动与清理留证，再凭新准入执行双视频验收。",
+  "workpack": "docs/active/project/design/stage-c-route-a-v59-browser-custody-workpack.md",
+  "workpackSha256": "41aa261cb0eaca16ca93e5530774c58f090ece5a72b0cd471936823b0a4e4265",
+  "consumedRunId": "gc-b6b-20261206T073245Z",
+  "freshRunAuthorized": false,
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/b6l_browser_transport.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ]
+}

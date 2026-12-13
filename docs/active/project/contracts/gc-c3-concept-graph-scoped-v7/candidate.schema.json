@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph/candidate/v1",
+  "title": "PROPOSED coordinator-v2 C3 candidate",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "APPROVED",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "status",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "navia-concept-candidate/v1"
+        },
+        "status": {
+          "const": "generated"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 48,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidateKey",
+              "label",
+              "kind",
+              "evidenceIds",
+              "seekMs"
+            ],
+            "properties": {
+              "candidateKey": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/CandidateKey"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "kind": {
+                "enum": [
+                  "concept",
+                  "claim"
+                ]
+              },
+              "evidenceIds": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/EvidenceIds"
+              },
+              "seekMs": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/SeekMs"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 96,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceKey",
+              "targetKey",
+              "relation",
+              "evidenceIds"
+            ],
+            "properties": {
+              "sourceKey": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/CandidateKey"
+              },
+              "targetKey": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/CandidateKey"
+              },
+              "relation": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Relation"
+              },
+              "evidenceIds": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/EvidenceIds"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "status",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "navia-concept-candidate/v1"
+        },
+        "status": {
+          "const": "insufficient"
+        },
+        "nodes": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "edges": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

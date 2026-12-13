@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-hpreview-graph-refusal/v2",
+  "runId": "gc-b6b-20261209T114642Z",
+  "planSha256": "5a1e1c3174779b22e751f1ad044d41358164b73e6f233c497473b16c15cedb6b",
+  "diagnostic": {
+    "bindingSha256": "8f96f557c5417cde274c20e853e0d2c422c4c892e8b149e0facc64edb00487d1",
+    "validationStage": "wire_validation",
+    "failureClass": "candidate_schema",
+    "wireViolations": [
+      {
+        "keyword": "additionalProperties",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "scratchRemoved": true,
+    "rootRemoved": true
+  }
+}

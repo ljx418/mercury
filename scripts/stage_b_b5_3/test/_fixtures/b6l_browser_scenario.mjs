@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawn } from "node:child_process";
 
 const harnessDir = path.dirname(new URL(import.meta.url).pathname);
 const libDir = path.resolve(harnessDir, "..", "..", "lib");
@@ -25,11 +26,14 @@ const {
   BROWSER_FAILURE,
   BROWSER_PHASE,
   BROWSER_TRANSPORT,
+  browserStartupCustodyClosed,
+  browserStartupFailureFacts,
   classifyBrowserFailure,
   createBrowserPhaseState,
   launchOwnedBrowser,
   resolveBrowserLaunchPlan,
   resolveLiveBrowserFacts,
+  writePreviewBrowserStartupFailure,
 } = await import(path.join(libDir, "browser_launch.mjs"));
 const {
   browserScratchBindingFromEnvironment,
@@ -42,6 +46,12 @@ const { openStageLedger, validateLedgerRecord } = await import(path.join(libDir,
 const { chromeLaunchAudit } = await import(path.join(libDir, "chrome_launch_audit.mjs"));
 
 const scenario = process.argv[2] ?? "";
+
+// The BENIGN owned child of the doubled OS boundary.
+//
+// It is a MODULE LEVEL LITERAL CONSTANT: the coordinator freezes its hash
+// by standard AST, never by an import.  It never starts a browser.
+const BENIGN_OWNED_CHILD_PROGRAM = "setTimeout(() => {}, 60000)";
 
 /**
  * The recording OS/CDP boundary doubles.
@@ -57,6 +67,16 @@ function recordingAdapters({
   childExitCode = null,
   swapContexts = false,
   extensionLoadFails = false,
+  realOwnedChild = false,
+  endpointUnavailable = false,
+  holdEndpointBody = false,
+  holdConnect = false,
+  holdExtension = false,
+  cleanupFails = false,
+  onSpawn = null,
+  onFetch = null,
+  onConnect = null,
+  onExtension = null,
 } = {}) {
   const calls = {
     spawnBrowser: 0,
@@ -87,6 +107,10 @@ function recordingAdapters({
     },
     on() {},
   };
+  // The REAL benign owned child of the doubled OS boundary: it is a
+  // synthetic Node process, never a browser, and its identity and its
+  // ACTUAL close are observed.
+  const owned = { pid: null, child: null, closed: false, terminalObserved: false };
   const controlContext = {
     browser: null,
     browserSession: null,
@@ -107,6 +131,12 @@ function recordingAdapters({
         async send(method) {
           if (method === "Extensions.loadUnpacked") {
             calls.loadUnpacked += 1;
+            if (typeof onExtension === "function") onExtension();
+            if (holdExtension) {
+              // The LATE extension acquisition: the extension is returned
+              // after the owner already latched the stop.
+              await new Promise((resolve) => { setTimeout(resolve, 200); });
+            }
             return extensionLoadFails ? { id: "NOT-AN-EXTENSION-ID" } : { id: extensionId };
           }
           return null;
@@ -125,10 +155,36 @@ function recordingAdapters({
         calls.spawnBrowser += 1;
         calls.executable = executable;
         calls.argv = args;
+        if (realOwnedChild) {
+          owned.child = spawn(process.execPath, ["-e", BENIGN_OWNED_CHILD_PROGRAM], { stdio: "ignore" });
+          owned.pid = owned.child.pid;
+          if (typeof onSpawn === "function") onSpawn();
+          return owned.child;
+        }
         return child;
       },
-      async terminateBrowserTree() {
+      async terminateBrowserTree(target) {
         calls.terminateBrowserTree += 1;
+        if (realOwnedChild && target) {
+          // The OWNED child is terminated and its ACTUAL close is awaited.
+          try { target.kill("SIGTERM"); } catch { /* the child is already gone */ }
+          await new Promise((resolve) => {
+            const timer = setTimeout(resolve, 4000);
+            target.once("exit", () => {
+              clearTimeout(timer);
+              owned.closed = true;
+              owned.terminalObserved = true;
+              resolve();
+            });
+          });
+        }
+        if (cleanupFails) {
+          // The SYNTHETIC cleanup refusal of the owned tree: the failure is
+          // retained by the owner and it is never swallowed.  The REAL owned
+          // child is terminated BEFORE the refusal: a simulated production
+          // refusal can never leak the child of the scenario.
+          throw new Error("the synthetic owned tree cleanup refusal");
+        }
       },
       inspectBrowserStartup() {
         return { ownedProcessCount: 1, windowsCdpReachable: true };
@@ -138,6 +194,12 @@ function recordingAdapters({
       async connectOverCDP(url) {
         calls.connectOverCDP += 1;
         calls.cdpUrl = url;
+        if (typeof onConnect === "function") onConnect();
+        if (holdConnect) {
+          // The LATE acquisition: the connection is returned after the
+          // owner already latched the stop.
+          await new Promise((resolve) => { setTimeout(resolve, 200); });
+        }
         return browser;
       },
       async close() {
@@ -152,8 +214,30 @@ function recordingAdapters({
         return swapContexts ? nativeContext : controlContext;
       },
     },
-    async fetch(url) {
+    async fetch(url, init = {}) {
       calls.fetch += 1;
+      if (typeof onFetch === "function") onFetch();
+      if (endpointUnavailable) {
+        // The endpoint is never exposed: the owner must stop on its own
+        // signal and never on a timeout.
+        throw new Error("the synthetic endpoint is not exposed");
+      }
+      if (holdEndpointBody) {
+        // The endpoint BODY never completes: the owner waits inside it and
+        // only the cancellation of the request can end the wait.
+        calls.endpointBodyHeld = true;
+        return {
+          ok: true,
+          json: () => new Promise((_resolve, reject) => {
+            const signal = init?.signal ?? null;
+            const onAbort = () => reject(new Error("the synthetic endpoint body was aborted"));
+            if (signal?.aborted) onAbort();
+            else if (typeof signal?.addEventListener === "function") {
+              signal.addEventListener("abort", onAbort, { once: true });
+            }
+          }),
+        };
+      }
       const match = /127\.0\.0\.1:(\d+)/.exec(String(url));
       calls.fetchPorts.push(match ? Number(match[1]) : null);
       return { ok: true, json: async () => ({ webSocketDebuggerUrl: "ws://127.0.0.1:9222/devtools/browser/b6l" }) };
@@ -163,7 +247,7 @@ function recordingAdapters({
       return `${receiptPort}\n/devtools/browser/b6l\n`;
     },
   };
-  return { calls, child, adapters, nativeContext, controlContext };
+  return { calls, child, adapters, nativeContext, controlContext, owned };
 }
 
 const WINDOWS_EXECUTABLE = "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe";
@@ -217,6 +301,29 @@ function windowsPlan({ adapters, overrides = {}, scratch = null } = {}) {
 const results = {};
 
 switch (scenario) {
+  case "v59_startup_custody": {
+    const { recordPreviewPhaseClosed } = await import(path.join(libDir, "preview_operation_custody.mjs"));
+    const { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } = await import(path.join(libDir, "registry.mjs"));
+    const [privateRoot, runId, closeMode] = process.argv.slice(3);
+    let closeCalls = 0;
+    try {
+      await launchOwnedBrowser({ plan: { transportClass: BROWSER_TRANSPORT.LINUX_PLAYWRIGHT,
+        profileDir: "unused-by-double", chromium: { launchPersistentContext: async () => ({
+          get pages() { throw new Error("unusable acquired context"); },
+          async close() { closeCalls++; if (closeMode === "fail") throw new Error("controlled failure"); },
+        }) },
+      } });
+      throw new Error("malformed context unexpectedly accepted");
+    } catch (error) {
+      const failure = browserStartupFailureFacts(error);
+      if (!writePreviewBrowserStartupFailure({ privateRoot, runId, registrySha256: ACTIVE_REGISTRY_SHA256,
+        order: 5, bvid: FROZEN_SIX[4].bvid, error })) throw error;
+      recordPreviewPhaseClosed("runner", runId, browserStartupCustodyClosed(failure));
+      results.closeCalls = closeCalls;
+      results.ok = false;
+    }
+    break;
+  }
   case "windows_composition": {
     const recorded = recordingAdapters();
     const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
@@ -258,7 +365,7 @@ switch (scenario) {
       chromium: {
         async launchPersistentContext() {
           recorded.calls.launchPersistentContext += 1;
-          return recorded.nativeContext;
+          return { ...recorded.nativeContext, async close() { recorded.calls.browserClose++; } };
         },
       },
       profileDir: "/tmp/b6l-profile",
@@ -275,7 +382,8 @@ switch (scenario) {
     results.spawnBrowser = recorded.calls.spawnBrowser;
     results.nativeHasPages = typeof handle.nativeContext?.pages === "function";
     results.extensionId = handle.extensionId;
-    await handle.close();
+    await Promise.all([handle.close(), handle.close()]);
+    results.browserClose = recorded.calls.browserClose;
     break;
   }
   case "plan_unsupported": {
@@ -678,6 +786,202 @@ switch (scenario) {
     results.audit = chromeLaunchAudit("pid=none cdpPort=null profileRef=abc\n--mute-audio present: false\nchromeLaunchLineSha256=none\nchromeLaunched=false\n");
     break;
   }
+  case "startup_stop": {
+    // The ACKNOWLEDGED startup stop: the OS boundary is doubled with a
+    // REAL benign owned Node child, the endpoint is never exposed and the
+    // administrative stop reaches the SAME owner that spawned the child.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      realOwnedChild: true,
+      endpointUnavailable: true,
+      onSpawn: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+      results.cleanupFailure = error?.cleanupFailure ?? null;
+    }
+    results.spawnBrowser = recorded.calls.spawnBrowser;
+    results.connectOverCDP = recorded.calls.connectOverCDP;
+    results.loadUnpacked = recorded.calls.loadUnpacked;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    results.ownedPid = recorded.owned.pid;
+    results.ownedClosed = recorded.owned.closed;
+    results.ownedTerminalObserved = recorded.owned.terminalObserved;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "startup_stop_endpoint_body": {
+    // The ENDPOINT BODY is pending when the stop arrives: the owner waits
+    // inside the body and only the cancellation of the request can end it.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      holdEndpointBody: true,
+      onFetch: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+    }
+    results.endpointBodyHeld = recorded.calls.endpointBodyHeld === true;
+    results.connectOverCDP = recorded.calls.connectOverCDP;
+    results.loadUnpacked = recorded.calls.loadUnpacked;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "startup_stop_late_acquisition": {
+    // The LATE acquisition: the CDP connection is returned after the owner
+    // already latched the stop and the late result is closed.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      holdConnect: true,
+      onConnect: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+    }
+    results.connectOverCDP = recorded.calls.connectOverCDP;
+    results.loadUnpacked = recorded.calls.loadUnpacked;
+    results.browserClose = recorded.calls.browserClose;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "startup_stop_cleanup_refusal": {
+    // The STARTUP REFUSAL with a CLEANUP REFUSAL: the owned tree can not
+    // be terminated and the rejection RETAINS the cleanup failure.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      realOwnedChild: true,
+      endpointUnavailable: true,
+      cleanupFails: true,
+      onSpawn: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+      // The CLEANUP FAILURE of the startup travels with the rejection.
+      results.cleanupFailure = error?.cleanupFailure ?? null;
+      results.cleanupFailures = Array.isArray(error?.cleanupFailures) ? error.cleanupFailures : [];
+    }
+    results.spawnBrowser = recorded.calls.spawnBrowser;
+    results.connectOverCDP = recorded.calls.connectOverCDP;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "startup_late_acquisition_cleanup_refusal": {
+    // The LATE acquisition with a CLEANUP REFUSAL: the acquired browser can
+    // not be closed and the rejection RETAINS the cleanup failure.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      holdConnect: true,
+      cleanupFails: true,
+      onConnect: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+      results.cleanupFailure = error?.cleanupFailure ?? null;
+      results.cleanupFailures = Array.isArray(error?.cleanupFailures) ? error.cleanupFailures : [];
+    }
+    results.connectOverCDP = recorded.calls.connectOverCDP;
+    results.browserClose = recorded.calls.browserClose;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "startup_stop_extension": {
+    // The LATE extension acquisition: the extension is returned after the
+    // owner already latched the stop.
+    const controller = new AbortController();
+    const recorded = recordingAdapters({
+      holdExtension: true,
+      onExtension: () => controller.abort(),
+    });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+      results.cleanupFailure = error?.cleanupFailure ?? null;
+    }
+    results.loadUnpacked = recorded.calls.loadUnpacked;
+    results.browserClose = recorded.calls.browserClose;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "close_concurrent": {
+    // The CONCURRENT close: two callers await the SAME shared promise and
+    // the owned tree is closed exactly once.
+    const recorded = recordingAdapters();
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const handle = await launchOwnedBrowser({ plan: plan.plan });
+    const [first, second] = await Promise.all([handle.close(), handle.close()]);
+    results.concurrentSamePromise = first === second;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    results.browserClose = recorded.calls.browserClose;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
+  case "close_failure": {
+    // The CLEANUP FAILURE of the owned tree: the failure is retained by
+    // the handle and it is never swallowed.
+    const recorded = recordingAdapters({ cleanupFails: true });
+    const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6lr-scratch-"));
+    const plan = windowsPlan({ adapters: recorded.adapters, scratch: syntheticScratch(scratchRoot) });
+    const handle = await launchOwnedBrowser({ plan: plan.plan });
+    const cleanup = await handle.close();
+    results.cleanupOk = cleanup?.ok === true;
+    results.cleanupFailure = handle.cleanupFailure ?? null;
+    results.terminateBrowserTree = recorded.calls.terminateBrowserTree;
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    break;
+  }
   case "phase_codes": {
     const phases = createBrowserPhaseState();
     results.planned = phases.phase;
@@ -688,6 +992,61 @@ switch (scenario) {
     phases.advance(BROWSER_PHASE.TRANSPORT_ESTABLISHED);
     results.established = phases.phase;
     results.establishedCode = phases.fail();
+    break;
+  }
+  case "linux_late_context_close_refusal": {
+    // The LINUX late close of the ACQUIRED context: the context can not be
+    // closed and the REFUSAL RETAINS the cleanup failure.
+    //
+    // ONLY the OS/CDP boundary is doubled: the chromium double, the
+    // PRODUCTION launch owner, the PRODUCTION refusal and the PRODUCTION
+    // close are the real ones.  The direct Windows-plan rejection alone
+    // never proves the cleanup severity of the Linux transport.
+    const controller = new AbortController();
+    const calls = { launchPersistentContext: 0, contextClose: 0 };
+    const refusedContext = {
+      async close() {
+        calls.contextClose += 1;
+        throw new Error("the synthetic late context close refusal");
+      },
+    };
+    const plan = resolveBrowserLaunchPlan({
+      environment: {},
+      platform: "linux",
+      repositoryRoot: "/mnt/c/workspace/navia",
+      chromium: {
+        async launchPersistentContext() {
+          calls.launchPersistentContext += 1;
+          // The administrative stop arrives WHILE the context is acquired:
+          // the production owner closes the LATE context and the refusal
+          // travels with the cleanup failure.
+          controller.abort();
+          return refusedContext;
+        },
+      },
+      profileDir: "/tmp/b6l-profile",
+      extensionRoot: "/tmp/b6l-extension",
+      headless: false,
+    });
+    if (!plan.ok) {
+      results.error = { codes: plan.codes, reason: plan.reason };
+      break;
+    }
+    const phases = createBrowserPhaseState();
+    try {
+      await launchOwnedBrowser({ plan: plan.plan, phaseState: phases, signal: controller.signal });
+      results.error = null;
+    } catch (error) {
+      results.error = classifyBrowserFailure(error, { phase: phases.phase });
+      // The ADMINISTRATIVE nature of the refusal is EXPLICIT.
+      results.cancelled = error?.cancelled === true;
+      results.stage = error?.browserStage ?? null;
+      // The CLEANUP FAILURE of the late context travels with the refusal.
+      results.cleanupFailure = error?.cleanupFailure ?? null;
+      results.cleanupFailures = Array.isArray(error?.cleanupFailures) ? error.cleanupFailures : [];
+    }
+    results.launchPersistentContext = calls.launchPersistentContext;
+    results.contextClose = calls.contextClose;
     break;
   }
   default:

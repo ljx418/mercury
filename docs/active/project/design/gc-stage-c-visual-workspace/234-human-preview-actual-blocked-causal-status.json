@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "navia-human-preview-actual-blocked/v1",
+  "atUtc": "2026-11-24T14:11:38.770Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "admission": "docs/active/project/design/gc-stage-c-visual-workspace/233-human-preview-preparation-and-live-admission.json",
+  "runId": "h-preview-20261124T135128Z-5d1c5ba2",
+  "status": "ACTUAL_BLOCKED_NOT_H_PREVIEW_READY",
+  "directDriverExit": 0,
+  "directRunnerExit": 0,
+  "exitMeaning": "Transport/lifecycle terminal only; blocked disposition and readyObserved=false are negative, never PASS",
+  "privateResult": {
+    "file": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/live-result.json",
+    "sha256": "cbebe647de9e71a63ff5c3f11dee588ee36565ed1b5514c6c6f848e4be3acf9e"
+  },
+  "machine": {
+    "file": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/evidence/bvid-5-BV1HTbi6LERi/b5-source-receipt.json",
+    "sha256": "77ed52c798fd77e67145d4d177263896583ea48140ac05eebacef20b0902a769",
+    "disposition": "blocked",
+    "failureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+    "stageADiagnostic": {
+      "code": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+      "phase": "media-task-blocked",
+      "controlState": "clicked",
+      "permissionState": "unknown",
+      "policyState": "granted",
+      "capabilityState": "available",
+      "runtimeState": "connected",
+      "credentialState": "establishing",
+      "contextState": "absent",
+      "acquisitionState": "idle",
+      "resolveStatusClass": "absent",
+      "authorityPollCount": 1,
+      "authorityRowCount": 1,
+      "exactIdentityMatchCount": 1,
+      "authorityStateClass": "pending",
+      "mediaTaskPollCount": 6,
+      "mediaTaskRowCount": 1,
+      "mediaTaskStateClass": "blocked",
+      "elapsedBucket": "under-1m",
+      "productPhase": null,
+      "productFailureCode": null,
+      "observationState": "absent"
+    },
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    }
+  },
+  "facts": [
+    "Fresh order5 only; authority active and execute returned200; media_tasks became cancelled within15s",
+    "One owned muted Chromium and isolated Runtime;28 Cookie injected; no values emitted",
+    "No synthesis/graph/derivative/bundle/preview readiness; requestCount remains unknown, not invented zero",
+    "Parent cleanup removed exact composition/snapshot/transients; owned leak sightings0/stillAlive0"
+  ],
+  "causalLimits": [
+    "No explicit cancel appears in PAGE response observer; background-worker requests were not proved absent",
+    "Companion sessions coexist; normal issuance alone does not revoke prior sessions",
+    "Lease60s/channel20s does not itself explain cancellation at15s",
+    "Underlying Runtime stdout/stderr pipes were not retained, and task DB correctly removed by owner cleanup; exact historical cancellation trigger is UNKNOWN"
+  ],
+  "next": "Read-only concentrated StageA cancellation producer/caller analysis; reproduce any concrete ordinary defect in affected L1 before one coherent correction. Do not rerun the failed frozen scene or infer an authorization restoration.",
+  "readOnlySidecar": {
+    "agentId": "01a20daf-5c75-7f92-b49e-a5d8efb4fcfa",
+    "scope": "Frontend StageA/credential/processing-owner callers; no writes/tests/live"
+  },
+  "noStagePass": true,
+  "remaining": [
+    "P2/core formal acceptance",
+    "Actual H-PREVIEW",
+    "Formal B6/B7",
+    "Stage D/E/E3",
+    "V3-6/V3-7/CLOSEOUT-R retrospective"
+  ],
+  "retention": {
+    "owner": "Codex",
+    "deleteByUtc": "2026-11-27T08:09:59Z",
+    "privateRootRefSha256": "05dd4ac1bcd313d73276ecaa240a745726587f34b8affb0b02a73ee5254b9a4f",
+    "deletionReceiptRequired": true
+  }
+}

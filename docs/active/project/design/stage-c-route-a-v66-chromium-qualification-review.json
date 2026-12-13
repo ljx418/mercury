@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "navia-route-a-v66-chromium-qualification-review/v1",
+  "planSha256": "10c56a333b6d81ea3502fcd57d5d7c05333ad6c0aeeee94c1a6e489426f1c8a5",
+  "approvalSha256": "d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34",
+  "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+  "independentNoncontributor": true,
+  "result": "READY",
+  "lifecycleEvidence": [
+    "Initial findings were retained: parent observation, absolute expiry, exact fixture worker, common root, uncertain timeout.",
+    "Current implementation uses an external parent observer, absolute timeout, path-derived exact worker ID and a pinned /tmp short root.",
+    "The reviewer reported no blocking finding for the final plan and verified all six harness and both product pins."
+  ],
+  "liveActions": false,
+  "reviewDoesNotAuthorizeActivation": true,
+  "scope": "One local Chromium qualification only. No dual-video authorization, Cookie, Provider, Runtime, real site or media."
+}

@@ -18,6 +18,7 @@ import {
   materializeExecutionSnapshot,
   verifyExecutionClosure,
   verifyExecutionSnapshot,
+  resolveToolIdentities,
 } from "../lib/execution_closure.mjs";
 import {
   REVIEW_PROTOCOL_FAILURE,
@@ -67,6 +68,45 @@ function scratch(prefix) {
 // ---------------------------------------------------------------------------
 // H1 — the sealed execution closure
 // ---------------------------------------------------------------------------
+
+test("H1: first identity diagnostics are closed and cannot alter the actual verifier verdict", () => {
+  const snapshotRoot = path.join(scratch("navia-closure-diagnostic-"), "candidate");
+  const manifest = buildExecutionClosureManifest({ repoRoot });
+  assert.equal(materializeExecutionSnapshot({ manifest, repoRoot, toolRoot: repoRoot, snapshotRoot }).ok, true);
+  const events = [];
+  const clean = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: repoRoot,
+    onDiagnostic: event => events.push(event) });
+  assert.equal(clean.ok, true, JSON.stringify({ codes: clean.codes, events }));
+  const fields = events.filter(event => event.kind === "identity-field");
+  assert.equal(fields.length, 8);
+  assert.ok(fields.every(event => event.outcome === "match"));
+  assert.ok(events.some(event => event.probe === "python-version" && event.exitCode === 0));
+  assert.deepEqual(verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: repoRoot,
+    onDiagnostic: () => { throw Error("private callback failure"); } }), clean);
+  const failed = [];
+  const changed = { ...manifest, toolIdentities: { ...manifest.toolIdentities, node: "v0.0.0" } };
+  const refused = verifyExecutionSnapshot({ manifest: changed, snapshotRoot, toolRoot: repoRoot,
+    onDiagnostic: event => failed.push(event) });
+  assert.equal(refused.ok, false);
+  assert.ok(refused.codes.includes(EXECUTION_CLOSURE_FAILURE.TOOL));
+  assert.deepEqual(failed.filter(event => event.kind === "identity-field" && event.outcome !== "match"),
+    [{ kind: "identity-field", field: "node", outcome: "mismatch" }]);
+  assert.equal(JSON.stringify([...events, ...failed]).includes(repoRoot), false);
+});
+
+test("H1: a real failed version probe reports its exit without stderr or paths", () => {
+  const root = scratch("navia-version-diagnostic-");
+  const bin = path.join(root, "services/local-runtime/.venv/bin");
+  fs.mkdirSync(bin, { recursive: true });
+  fs.symlinkSync("/usr/bin/false", path.join(bin, "python"));
+  const events = [];
+  const identity = resolveToolIdentities({ repoRoot: root, onDiagnostic: event => events.push(event) });
+  assert.equal(identity.python, null);
+  assert.deepEqual(events.find(event => event.probe === "python-version"),
+    { kind: "probe", probe: "python-version", outcome: "unavailable", exitCode: 1, errorClass: "process_exit", signal: null });
+  assert.equal(JSON.stringify(events).includes(root), false);
+  assert.equal(JSON.stringify(events).includes("/usr/bin/false"), false);
+});
 
 test("H1: the closure resolves the executed roots and verifies clean", () => {
   const manifest = buildExecutionClosureManifest({ repoRoot });

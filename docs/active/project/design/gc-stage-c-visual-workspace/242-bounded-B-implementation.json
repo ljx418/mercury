@@ -1,0 +1,4396 @@
+{
+  "schemaVersion": "navia-bounded-B-implementation/v1",
+  "atUtc": "2026-11-28T03:21:52.010Z",
+  "status": "C4_ATTRIBUTED_NEGATIVE_DISPOSED",
+  "actualUserSelection": "按方案B继续推进",
+  "contractRoot": "docs/active/project/contracts/gc-audio-timing-bounded-v3",
+  "owner": "Codex solewriter/operator",
+  "claudeDispatchAllowed": false,
+  "liveAllowed": false,
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "beforeSha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "beforeSha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "beforeSha256": "ac7bb3321c19dfd1478679bbf797cb3b68af1461dfbeeca865b79456bd996c9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "beforeSha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "beforeSha256": "a923c86f2164ca73596c01743c52a93dd3bddbfd3e9223b170fcf719479ebfbb"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "beforeSha256": "06319b4ab75b27281f6038ce27b2a74a1cc1e601fe8a8170e4c8660e4f3becca"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "beforeSha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "beforeSha256": "6e9772c4dce73132fb58ac6dae2d51c2766c5af3dfde95d8e1128fefbae28c61"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "beforeSha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "beforeSha256": "6eea9fb5f0435fab677992b28a49331d919c44ebc0d26f4af0df93fea542be3b"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "beforeSha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "beforeSha256": "5e84fa8f635e5bcd260e8123104579146cb371194c87462005f9c5e36af8c060"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "beforeSha256": "00b4603e1194f3538e0dcc297462500ce872b5ea684fbc5cedaaf7907a444ed2"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "beforeSha256": "428b6db88473464fd9a89f1ce25a7767ef0722461dc23881b0b310db89b4b214"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+      "beforeSha256": "000290940cb78a4b703da8359a616cf1501680c22c575d88049264e6f511a13d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+      "beforeSha256": "6dbb6ac3c1d68d9beb87447210fd0d2276f7cfa16aee5ad661730f9397abd6a9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+      "beforeSha256": "04d8030c366f9890032e929d3197907528b981d4beb0b66fffd7485930c8478d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "beforeSha256": "faf33384eaf30553e40d754b8a8428a5f4d3cdfe7dd0f204758792c002d6098d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "beforeSha256": "677131db3f6abf38781f1e6418896c3a0e09cef5d8d997b00a8113ea313916af"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "beforeSha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+      "beforeSha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+      "beforeSha256": "ed24ba386d61c4c5b2ecbe85c05fbdb52a1563038c3c295e54f018f09b992024"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+      "beforeSha256": "899fc8065b5ce5245ee48fd4b45dd6e50add076292442579c23c8641031a9cb9"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "beforeSha256": "7a2afaaf40e816727556ae67c66837a3e17942a36103e35d7edd8c5f0f6a0e91"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "beforeSha256": "9b4a29663be9e3e7ba9dcbfeec00bd62a2be26da449a6e102f0dfb9ed312959a"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "beforeSha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "beforeSha256": null,
+      "role": "guided_C3_adapter",
+      "beforeHashUnavailableNotInEarlierWorkcard": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+      "beforeSha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d",
+      "role": "unchanged_qualification_input"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+      "beforeSha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37",
+      "role": "unchanged_qualification_input"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+      "beforeSha256": null,
+      "role": "same-purpose scoped wire L1 owner composition"
+    }
+  ],
+  "sourcePolicy": "One writer, all producers/parsers/extraction/actual-WAV/cache/source/intervalconsumers; no helper-onlyfix. Legacydefaults exact; app explicitlynewprofile.",
+  "testPolicy": "AffectedL0/L1 then consolidated syntheticnative and impactedpreview qualification; unchanged fullproof reuse, no perbugfullrun",
+  "privateAssetsDeadlineUtc": "2026-11-28T17:00:00Z",
+  "expiredDataReuseAllowed": false,
+  "independentReviewAgent": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "stagePass": false,
+  "contractFreeze": "docs/active/project/contracts/gc-audio-timing-bounded-v3/freeze.json",
+  "independentVerdict": "ACTUAL_READY_FOR_FREEZE_R3",
+  "actualProductSourceAdmission": true,
+  "focusedResult": {
+    "passed": 29,
+    "directExit": 0,
+    "rootRemoved": true,
+    "remainingProcesses": false,
+    "modules": [
+      "test_v3_bounded_audio_timing.py",
+      "test_v3_bounded_audio_timing_native.py"
+    ],
+    "includes": "realcache restart, actualWAVstaging/ASRdoubleconsumption, sourcesnapshot, interval/catalog refusal, originaldeadline refusalbefore spawn, noncanonicalrational refusal"
+  },
+  "nativeQualification": {
+    "admitted": true,
+    "scope": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+    "phase": "ONE consolidated affected native batch",
+    "generatedMediaOnly": true,
+    "networkMediaCookieProviderASRModelCalls": 0,
+    "sourceFreezeRequired": true,
+    "deadlineSeconds": 180,
+    "deleteByUtc": "2026-11-27T08:09:59Z"
+  },
+  "nativeEnvironment": {
+    "root": "/tmp/nv-bB-native-v3RR1A",
+    "python": "/tmp/nv-bB-native-v3RR1A/venv/bin/python",
+    "sha256": "4f75dce76929aca4bb2352236b57eb644f1897f174fbdbc8e258564b879becf7",
+    "officialSourceSha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+    "existingDependencies": true,
+    "guardConftestUnmodified": true,
+    "bootstrapNaturallyAbsent": true,
+    "systemInstalls": 0
+  },
+  "currentFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "3477e2295b65373967813bbf415aca1347537b10454ea1eb8a91d5ad6516d836"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "b6484110521fbf9d7737e8f2d9ec9dc6b2521035f15b95f53889b5206f769a53"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "dc0435a7caf05fb33bd0a1c302770a22a3e4c31b8cc026e015af842b4047d18e"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+      "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+      "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+      "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "04b98f1a95cda2ea3ee47f1186aaee6b090f8ebe927faacdc63f96ba71aedc48"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+      "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "sha256": "a82615ed78cd3f55e4fda3a4a3d1c0668c676ab636e15f16b55ab4dcd32c547f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "2d2f4edbcb8a1514dea2d81caacd378e2f327da972ad5a6b31c2f6f3856aab81"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+      "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+      "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+      "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+      "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+      "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "sha256": "0eba2736d31536b8e00828a8cf852b05614c05d9e23c48d9f4da8b3ee550cd06"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+      "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+      "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+      "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+      "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+      "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+      "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+      "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+      "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+      "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+      "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+      "sha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+      "sha256": "e6444e908f4a2bf2360dd04a8782b058838c316c9a044307393e7264c026ea30"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+      "sha256": "ff2f3445b815b6c8c0e65859316c62baa9373b6b288bca7bfebfcc9c81724c84"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+      "sha256": "0404d0709543d0cc0e9d34445f217ca514f463d96df120ca1b1118e6fb9c5319"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs",
+      "sha256": "254585b8846dfc5f0c2e9fb60e1114f634d40e2ef46b8be6dabc6278d17f2a41"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+      "sha256": "e29164fb5ca0516d25e8c6a809067464777a7b4e278ffd8ffd5649930955258d"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_observation.mjs",
+      "sha256": "075aae1b92c90233d19d79896015e4ec76889e84d61c9870cc10c5f223366a8c"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+      "sha256": "e7718d17a559ab2a7025bbe947264b002fa00febffb33f39e5344db8fb668298"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs",
+      "sha256": "9ae11925ae1c32b5b6c9a5f9e1aea37209061a843cd3e0017ef86e28f3025fb6"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/source_observation_causal.py",
+      "sha256": "78ee9d8ba7a537485c6525cbbfd21208c181625ff4abc2ec4fea585c13ddfb80"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_failure_attribution.node-test.mjs",
+      "sha256": "67a0bf79b2ad0ea411ecbd573455c65265c97a98809df58c0f79f0b7a6711f6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/primary_failure_attribution.node-test.mjs",
+      "sha256": "db85aaa8d4a3ebea35938ffbd02c7b2b5661bcbc4f93ebf1e5c0f984c3e4cbf8"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/background/index.ts",
+      "sha256": "82813b88ce179b52a850e0b955c0189f81d1ba71855ed484c9b119fc4eea2be7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/native_entry_control.mjs",
+      "sha256": "a71ce34e1ebde48aae96faf3dbf8c18fc2eab8d30bd02196c0d183bb30b55e51"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_entry_control.node-test.mjs",
+      "sha256": "e7ff74347c5ea72af831435bfbee8746a981825b5fbec9f87c9472d5f0790615"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_sidepanel_gesture.node-test.mjs",
+      "sha256": "71c8346972d810479c5d88f436c9d80514e8ca13e9403297b4ac19cf875d790d"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/sidepanel/main.tsx",
+      "sha256": "79761f566d7758b9662c34bdfdbe33e5dfefbe1edfc90693348bb8055cdb086a"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistory.ts",
+      "sha256": "835e12b1a28bd3211a213c8ee7c01068a6eba566cc29ded3416b9f5b08c5f520"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistoryOverlay.test.tsx",
+      "sha256": "ef018ab56ac2fa58e609293d7dcf5081c4cf4b77863587df237db77f3b55ce6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/webpage_preview.mjs",
+      "sha256": "0bc62fd69eb79531d7bfd62049a4b5cbdc299381833a8b04fd0f15bc12fc6265"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/web_preview_runtime.py",
+      "sha256": "0a31b2427540d5cb6d5c4de29a802fcd925414ea36db72a15f83dde8edf57088"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/test_web_preview_runtime.py",
+      "sha256": "1fb8def769af504c89bb548d351697bb22d84d4f1e682e31d7a6a4cbdd18dcc3"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_preview.node-test.mjs",
+      "sha256": "2d72b817c5d078c3f752be9655395da3860b4a82daef5ef6ed39dc35c54ef599"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_environment.node-test.mjs",
+      "sha256": "d3e6fa6273579423cf7f5c61d129bcb77181610325b728b322e5e20062b22677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_readiness.node-test.mjs",
+      "sha256": "dd2b3d055483a776c63bcf3de5f3181d738da5fc5e193d282ef5eed7c01fe97e"
+    }
+  ],
+  "nativeInitialNegative": {
+    "passed": 0,
+    "failed": 5,
+    "directExit": 1,
+    "rootRemoved": true,
+    "cause": "PyAV presents known partialfinalAACframe; systemFFmpeg emitsfullpaddedlastframe. Outputcount mismatch correctlyrefused, no tolerancechanged."
+  },
+  "causalControls": {
+    "passed": 2,
+    "directExit": 0,
+    "rootRemoved": true,
+    "results": [
+      {
+        "rate": 44100,
+        "nativePresented": 8820,
+        "cliDecoded": 9216,
+        "nativeLast": 628,
+        "cliLast": 1024
+      },
+      {
+        "rate": 48000,
+        "nativePresented": 9600,
+        "cliDecoded": 10240,
+        "nativeLast": 384,
+        "cliLast": 1024
+      }
+    ]
+  },
+  "nativeR2Negative": {
+    "passed": 0,
+    "failed": 7,
+    "directExit": 1,
+    "rootRemoved": true,
+    "cause": "Double subtraction of packet skipEnd rejected nativepresentedlastAU beforeextraction"
+  },
+  "causalPacketExtent": {
+    "passed": 1,
+    "directExit": 0,
+    "rootRemoved": true,
+    "rate": 44100,
+    "k": 1024,
+    "last": {
+      "duration": 628,
+      "skipEnd": 396,
+      "nativeSamples": 628
+    },
+    "oldNegativeRetained": true
+  },
+  "historicalSourceBindings": {
+    "revision": "R1_prior_native_negative",
+    "files": [
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+        "sha256": "7825217fd374f343c549b21f661fe8bb660f1709d3f42ade6c69e56f16ccf75d"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "sha256": "76275aab50e6d15afe9ce2b6a633cd66cf4dddae21a41c8c8208c84d548bd4a2"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+        "sha256": "15760fc45b9be725286171e140932a16d57bec7a2e6f59a99cb869def180fc31"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+        "sha256": "45ed3d613e96593d7d12ccd07aafcc69c0b5f776f6ba33a5e7ff0bae9d2c5103"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "sha256": "aeb3a484b688290c20770e3ca613be2585479499d5cdebd9d57a5ca7a19cd784"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+        "sha256": "e518a2361be019b22c3a1176d0f53594b567292ceb25f6957cd7b5f6ee24ec9b"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+        "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+        "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+        "sha256": "2596bc560a95856c5ffa1ad7163afaf36fbe6b1227409eca2e61872b4c54b9ce"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/app.py",
+        "sha256": "4748346092a7324ac50ff909b9887fcd91bd784a147c27676d163c37c6e5934e"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+        "sha256": "23e999cca69f144477a2e28b56b95464952895882e8d57adb671d725b93ff163"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+        "sha256": "6b9bcb5d4fa6e81d2636284cc85dd72a3bcce74ebda4722ad9af01a20e1ed6e1"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+        "sha256": "48eb275d2e4639b0698375dbac11351af3393e3bdc1a80a50431a904fc290519"
+      },
+      {
+        "file": "scripts/verify_v3_execution_control.py",
+        "sha256": "f39f90134180dab374af84ff85a7ddd3d7492ae7bb9957855bad46bd0278e399"
+      },
+      {
+        "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+        "sha256": "2ffce7a1a6d5cf09bfe8ad1efae7e7ddc6fdbc2fe97597e2943ba50459ae9840"
+      }
+    ]
+  },
+  "affectedQualification": {
+    "passed": 182,
+    "directExit": 0,
+    "rootRemoved": true,
+    "remainingProcesses": false,
+    "modules": [
+      "test_v3_bounded_audio_timing.py",
+      "test_v3_bounded_audio_timing_native.py",
+      "test_v3_b6ae_c_audio_lineage.py",
+      "test_v3_b6ae_c_remux_boundary.py",
+      "test_v3_b6ae_c_acquisition_lineage.py"
+    ],
+    "scope": "R3 coherent initial; later bounded-only review corrections checked separately; unchanged155existing proofs reused"
+  },
+  "independentFinalReview": {
+    "agentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+    "initialResult": "NOT_READY",
+    "findings": [
+      "Originalcarriedbudget reset",
+      "Noncanonical rational accepted",
+      "Workcard stale sourcebindings"
+    ],
+    "corrections": "Shared originaldeadline checkedbefore spawn/throughoutread/wait/success, strictPTS everyversion, actualsourcepins refreshed",
+    "status": "REREVIEW_PENDING",
+    "actualResult": "READY_concentrated_final_delta",
+    "boundPriorWorkcardSha256": "386a74a7d5553762c7b23e23e39fd8fbd0d32885067dbf1912ddc4ca2ddaceb9"
+  },
+  "previewPreparation": {
+    "root": "/tmp/nv-bp-6UoluL",
+    "buildActualExit": 0,
+    "buildOwnedProcessRemaining": false,
+    "build": "/tmp/nv-bp-6UoluL/extension-build",
+    "sameDeadlineUtc": "2026-11-27T08:09:59Z",
+    "visibleActivated": false,
+    "affectedMatrix": [
+      {
+        "id": "build",
+        "status": "PASS",
+        "exit": 0
+      },
+      {
+        "id": "S5",
+        "status": "PASS",
+        "scope": "Existingcomplete b6b_semantic_binding_diagnostic normal/controlledstop/earlyexit/custody, same unmodified guard/carrier, currentPython/app/source, freshlycopiedownedverifiedmodelassets; no modelinference/browser/Cookie/Provider",
+        "passed": 19,
+        "directExit": 0,
+        "guardProbeExit": 0,
+        "assetPrepareExit": 0,
+        "assetVerifyExit": 0,
+        "ownedProcessRemaining": false,
+        "actualReceipt": "/tmp/nv-bp-6UoluL/s5/owner.json"
+      },
+      {
+        "id": "R8",
+        "status": "PASS",
+        "scope": "Existing b6lr8_runtime_environment completefile, currentPython/environment andsealedRuntime/readiness, no media/Provider",
+        "passed": 9,
+        "directExit": 0,
+        "ownedProcessRemaining": false,
+        "receipt": "/tmp/nv-bp-6UoluL/r8-result.json"
+      },
+      {
+        "id": "snapshot",
+        "status": "PASS",
+        "prepared": true,
+        "files": 662,
+        "snapshotVerified": true,
+        "contractProbe": true,
+        "manifestSha256": "e3e9d359346790277000041b994caa2f3ec25f7727854b1d819cde5410b526ac",
+        "receipt": "/tmp/nv-bp-6UoluL/preparation-result.json"
+      },
+      {
+        "id": "livePreview",
+        "status": "NOT_ACTIVATED"
+      }
+    ],
+    "offlineBoundSeconds": 1800,
+    "oldProofs": "232affectedqualification retained unchanged;182/29actualaffectedsourceproofs; nofullrestart",
+    "oldDataReuse": false,
+    "sourceAssetRoot": "/mnt/c/workspace/navia/.navia/asr",
+    "liveAllowed": false,
+    "buildResult": "/tmp/nv-bp-6UoluL/build-result.json",
+    "s5Root": "/tmp/nv-bp-6UoluL/s5",
+    "actualClosureRecheck": {
+      "snapshot": true,
+      "composition": true,
+      "drift": 0,
+      "missing": 0,
+      "extra": 0,
+      "actualExit": 0
+    }
+  },
+  "governanceCompatibility": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-governance-compatibility.json",
+  "governanceActual": {
+    "currentValidatorExit": 0,
+    "inventoryCheckExit": 0,
+    "currentAdapterPassed": 29,
+    "currentAdapterSubtests": 70,
+    "directExit": 0,
+    "prior28pass1failRetained": true,
+    "stageAndCurrentAdapterCombinedPassed": 42,
+    "subtests": 70,
+    "actualExit": 0,
+    "activationFocusedPassed": 44,
+    "activationSubtests": 84,
+    "activationDirectExit": 0
+  },
+  "governanceProjectionRepair": {
+    "reason": "Currentpacket stillold designstatus vsselectedB implementation",
+    "independentProposal": "ACCEPTABLE delegatedfullcurrentvalidator +exactstate/permission/contractroot+manifest; allsixgatechecksremain",
+    "noLiveGrant": true,
+    "currentProjectionSynchronized": true,
+    "independentResult": "ACTUAL_READY_METADATA_DELTA_17_SOURCE_PINS"
+  },
+  "fullSourceReuseCheck": {
+    "base": "204-preview-full-final-source-freeze.json +236overrides+242costguard+current17+testpolicy/inventory",
+    "files": 2095,
+    "unexpectedDrift": [],
+    "actualCheckExit": 0,
+    "formalFullPass": false
+  },
+  "previewOperation": {
+    "status": "NEGATIVE_ATTRIBUTED_DISPOSED",
+    "owner": "Codex",
+    "authority": "Latest explicit USER requests correctedcloseout and all-new identity for attributable sequential two-video verification; standingV3 scope. One fresh operation, not C3 replay or capacity proof.",
+    "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "nonCandidate": true
+    },
+    "additionalSources": [
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2"
+      }
+    ],
+    "previewMode": "core",
+    "runId": "gc-b6b-20261129T005100Z",
+    "authorizationId": "authorization-gc-b6b-20261129T005100Z",
+    "root": "/tmp/nv-C4-OiSrDm",
+    "deleteByUtc": "2026-11-29T03:00:00Z",
+    "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+    "freshIdentities": true,
+    "consumed": true,
+    "visibleActivated": true,
+    "limits": {
+      "sources": 2,
+      "graphCompletions": 0,
+      "synthesisAndGraphRequests": 8,
+      "retries": 0,
+      "reserves": false,
+      "sequencer": false,
+      "blindReview": false,
+      "sessionMaximumMilliseconds": 3000000,
+      "parentCleanupDeadlineUtc": "2026-11-29T02:03:14.073Z",
+      "tasksMaximum": 2,
+      "totalSynthesisAndGraphRequests": 16
+    },
+    "environmentBinding": "Original installed software/models physically copied; guard same259196, Python e50, package tree d81bff. FreshS5controls2 +18unchangedreuse, realASR1/display39/selecteddownload1=41scopednative, R89/build0/capturefixture9/affected94. No expiredDATA.",
+    "capacityEvidence": "Health UNKNOWN, no paid neutral probe or key/model substitution. First actual error/429 stops without automaticretry.",
+    "cleanup": {
+      "rootRef": "5e39ee54ecebabf8e3ec367e64c08a8e35661764845f4c27e0f3f99e60fd42a0",
+      "removed": true,
+      "noPrefixCleanup": true,
+      "originalInstalledAssetsUntouched": true,
+      "atUtc": "2026-11-29T01:23:01.945Z",
+      "withinOriginalCap": true
+    },
+    "independentPrelaunchStatus": "READY_FOR_COORDINATOR_ACTIVATION",
+    "stagePass": false,
+    "sessionStopAtUtc": "2026-11-29T01:58:14.073Z",
+    "phase": "closed",
+    "activatedAtUtc": "2026-11-29T01:15:09.114Z",
+    "finishedAtUtc": "2026-11-29T01:23:01.719Z"
+  },
+  "performanceCorrection": {
+    "owner": "Codex",
+    "scope": "Existing timeline_provenance.py metadataencode owner andcurrent tests; puregeneratedmetadata causal cost check thenequivalentencoding optimization, samecanonicalbytes/limits/cancel/deadlines; no newdownload/Provider",
+    "wallBudgetMilliseconds": 10000,
+    "metadataBytes": 16777216,
+    "numericBUnchanged": true,
+    "sourceWritesAllowed": true,
+    "liveAllowed": false,
+    "actual": {
+      "metadataFixture": {
+        "canonicalBytes": 9390425,
+        "sha256": "bebd2b24ca81be9dcf9c4c5a29215a732bb7cc4788ed4021d41c49c0f6961432",
+        "calls": 3,
+        "beforeSeconds": 3.91,
+        "afterSeconds": 1.189,
+        "measurementOnly": true
+      },
+      "preservedNegativeControls": [
+        {
+          "kind": "six-minute-generated-stereo-full-chain",
+          "result": "FAIL",
+          "cause": "time_exhausted",
+          "stage": "post-native audio document encoding",
+          "wallBudgetMilliseconds": 10000
+        },
+        {
+          "kind": "consolidated-five-module-control",
+          "result": "INTERRUPTED",
+          "signal": "SIGTERM",
+          "administrativeTimeoutMilliseconds": 180000,
+          "qualificationPassed": false,
+          "ownedGroupRemaining": false,
+          "rootRemoved": true
+        },
+        {
+          "kind": "causal-measurement-only",
+          "result": "MEASURED_NOT_QUALIFIED",
+          "premuxCumulativeSeconds": 2.9037097319996974,
+          "copyRemuxCumulativeSeconds": 3.3446789299996453,
+          "extractionCumulativeSeconds": 5.244169005999538,
+          "cause": "time_exhausted",
+          "measurementTestExit": 0,
+          "mandatoryProofExit": 1
+        }
+      ],
+      "implementation": "Canonical-equivalent bounded C encoding; same-call actual serialized pairs; private exact comparison body with combined canonical pair cap; remove duplicate native clock/geometry only where unconditional serializer/parser already proves them; no cross-call trust flag/cache.",
+      "polling": "Every container plus shared counter at most256nodes includingkeys/values, and guard/end/pre/postC originaldeadline checks. Same valid-input admission, but simultaneous malformed/expired first-refusal priority may differ.",
+      "currentQualification": {
+        "result": "PASS",
+        "directExit": 0,
+        "passed": 60,
+        "seconds": 38.74,
+        "modules": [
+          "test_v3_bounded_audio_timing.py",
+          "test_v3_bounded_audio_timing_native.py"
+        ],
+        "mandatorySixMinuteStereoOriginalTenSecondProofPassed": true,
+        "measurementOnlyTestNotUsedAsQualification": true,
+        "remainingOwnedProcesses": false,
+        "ownedTempRootRemoved": true
+      },
+      "originalBudgetsUnchanged": true,
+      "newLiveRun": false,
+      "affectedLegacyRegression": {
+        "result": "PASS",
+        "passed": 155,
+        "directExit": 0,
+        "seconds": 145.93,
+        "remainingOwnedProcesses": false,
+        "ownedRootRemoved": true
+      }
+    },
+    "independentReview": {
+      "reviewer": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+      "actual": "READY_FINAL_POLLING_AND_SAME_CALL_VALIDATION_DELTA",
+      "timelineSha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c",
+      "proofContextSha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c",
+      "pureTestSha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a",
+      "nativeTestSha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412",
+      "readOnly": true,
+      "noPrivateDataRead": true,
+      "noTestsByReviewer": true,
+      "notHumanOrStagePass": true
+    }
+  },
+  "operatorEnvironmentGap": {
+    "fact": "PreparedPATH excludesWindowsPowerShell directory; productWindowsvault factoryuses shutil.which",
+    "actualTerminalCause": false,
+    "correction": "Bind explicitknownWindowsPowerShell directory/WSL interop before futureeligibleoperation; no keyread/configsubstitution",
+    "stopRequestActual": "Runneralreadyterminal ENOENT beforeSIGNAL; no owned signal sent"
+  },
+  "historicalBindingsBeforePerformance": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "643065edc84cc10598aa3ddb2e8aa88ed1f708f5da48695ad58b9097ce0833ef"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "94040c04c90a83dcf4d5f2c7f0795dc0dcb8072c2a62d0445d97ba167ebbbcd5"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5707fc41c4ad2c31d63016976fc96e2b598c293908aaf2d461430570d398ba8"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "b501b2a7a8fa737e69f386c04ffa2f78cac04e438c3731824866b8409a018cfa"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "32c0b0aae0117713ba33809cef9c0fec4d575939605f91ab24c6675bff26d192"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "d05ec2c8bbae163ccc01c135a6b5827daa31332ef8855ad55f155b1f5aeb317c"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "fdbcbbf46ad3ab04abe5d7a3db0dc43b12a678ecb0583724235161e55f75f6fe"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "2a3b8cd92f57e74317cf233d3eeb90caccbb403880ae7fcedef18ba892ad1275"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "ca0d5f8b25de7d325e4b8a600ff7ab68a7bc632b80123048bf05608b54146daa"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+    }
+  ],
+  "governanceFinalQualification": {
+    "passed": 53,
+    "subtestsPassed": 85,
+    "directExit": 0,
+    "seconds": 6.14,
+    "ownedRootRemoved": true,
+    "remainingProcesses": 0
+  },
+  "preparedButNotStartedV2": {
+    "result": "NOT_STARTED_UNCONSUMED",
+    "runId": "h-preview-B2-20261127T075754059Z-f732e89492",
+    "snapshotFileCount": 662,
+    "contractProbe": true,
+    "snapshotVerified": true,
+    "manifestSha256": "ac8bf7f7cb22d130d0d601361a1cd25c8970b2b9afe73427fab105d725e7cf6f",
+    "startupWindowClosed": true,
+    "authorizationConsumed": false,
+    "visibleAction": false,
+    "rootDisposed": true,
+    "notARealRunFailure": true
+  },
+  "closedOldBatch": {
+    "originalPrivateAssetsDeadlineUtc": "2026-11-27T08:09:59Z",
+    "disposal": {
+      "atUtc": "2026-11-27T08:03:34.346Z",
+      "finishedAtUtc": "2026-11-27T08:03:35.113Z",
+      "beforeDeadline": true,
+      "scope": "exactdocumented239and242roots",
+      "payloadRead": false,
+      "foreignDeletion": false,
+      "roots": [
+        {
+          "id": "239-preview",
+          "pathSha256": "b03fe5e5c9084eb1739995053fada356362d2fbf53474e462c0e4daded051843",
+          "existed": false,
+          "absentAfter": true,
+          "deletedByThisOperation": false
+        },
+        {
+          "id": "239-causal",
+          "pathSha256": "e533b5258b6390ac78d818e9e3eeeb719c5fa3c828d8414a67b02d01e5382e97",
+          "existed": false,
+          "absentAfter": true,
+          "deletedByThisOperation": false
+        },
+        {
+          "id": "239-initial",
+          "pathSha256": "05dd4ac1bcd313d73276ecaa240a745726587f34b8affb0b02a73ee5254b9a4f",
+          "existed": false,
+          "absentAfter": true,
+          "deletedByThisOperation": false
+        },
+        {
+          "id": "B-spent",
+          "pathSha256": "13abc7cd85ce4e061a0ea8ca7861ed3739a3dbb40d1c7c0225a8612487d4b02c",
+          "uid": 1000,
+          "mode": "700",
+          "inode": "4050445",
+          "deletedByThisOperation": true,
+          "absentAfter": true
+        },
+        {
+          "id": "B-draft2",
+          "pathSha256": "5bc6506c575b9d7b0f407e94b475fb70af1f6f060811ca4fc9ab57c2c5cfc91d",
+          "uid": 1000,
+          "mode": "700",
+          "inode": "4301443",
+          "deletedByThisOperation": true,
+          "absentAfter": true
+        },
+        {
+          "id": "B-unstarted3",
+          "pathSha256": "aa0cf345d3a01a487a2a2dcf936c48c78aa49555193ec7eee2c554281b22bfcb",
+          "uid": 1000,
+          "mode": "700",
+          "inode": "4278101",
+          "deletedByThisOperation": true,
+          "absentAfter": true
+        },
+        {
+          "id": "B-native",
+          "pathSha256": "480f46b20d189884c221bed2091586a0bf07c6548c3e8925f571f8d3747b41cd",
+          "uid": 1000,
+          "mode": "700",
+          "inode": "4050485",
+          "deletedByThisOperation": true,
+          "absentAfter": true
+        }
+      ],
+      "allAbsentAfter": true,
+      "remainingOwnedProcesses": false,
+      "stagePass": false
+    }
+  },
+  "freshAssetBatch": {
+    "root": "/tmp/nv-C3-JpUd41",
+    "deleteByUtc": "2026-11-28T17:00:00Z",
+    "status": "QUALIFIED_NOT_LIVE",
+    "disposed": false,
+    "originalSoftwareOnly": true,
+    "bootstrapReceiptSha256": "a6a739d192e85eebd12cc4a509115d82cf88f118d3ac8bf1cc93a2ab72d9d259"
+  },
+  "sourceCallbackCausal": {
+    "scope": "Existingowner/test inspection andgeneratedneutralPCM nativeauxiliaryconsumption; no source/model/key replacement, no live/Provider retry",
+    "known": "Premux andmappingfinalization completed; materializevisual500; callbackunreached; missingsemanticgeneration",
+    "hypotheses": [
+      "auxiliaryASR cleanup-incomplete propagation",
+      "precallback ownerexception"
+    ],
+    "rootCause": "OFFLINE_OWNER_CONFLICT_PROVEN_FIXED; live500stableCodeNotRetainedDoNotRetrospectivelyClaimExactLiveCause",
+    "noRaceClaim": true,
+    "independentFinding": "Confirmedcode-levelownershipconflict: FunAsrtranscribefinallydeletescallerstagingbeforeAFTERvalidator. Consistentwithlive, notprovenlivecause.",
+    "admittedCorrection": "RemoveonlyFunAsradapterearlywholeinputrootcleanup; callerTaskAudioStagercleansafteractualAFTERvalidation. SharednativehostAPI/guards/thresholds/budgetsunchanged; nativegeneratedspeechcausalcontrolrequired.",
+    "independentProposal": "READY_FOR_IMPLEMENTATION Parfit01a21b9b; no live retry",
+    "offlineNativeBefore": {
+      "directExit": 1,
+      "seconds": 2.99,
+      "realInstalledModel": true,
+      "generatedSpeech": true,
+      "afterTranscribeInputExists": false,
+      "failureCode": "V3_MEDIA_TRANSCRIPT_CLEANUP_INCOMPLETE",
+      "stagingRemoved": true,
+      "activeNativeProcesses": 0
+    },
+    "offlineNativeAfter": {
+      "directExit": 0,
+      "passed": 1,
+      "seconds": 1.14,
+      "realInstalledModel": true,
+      "generatedSpeech": true,
+      "afterTranscribeInputExists": true,
+      "WavAndOwnerBytesExact": true,
+      "consumptionPublished": true,
+      "segmentCount": 1,
+      "stagingRemoved": true,
+      "activeNativeProcesses": 0
+    },
+    "affectedRegression": {
+      "result": "INTERRUPTED_NOT_PASS",
+      "administrativeTimeoutSeconds": 120,
+      "signal": "SIGTERM",
+      "completeFileResult": false,
+      "closeoutGroupReportedRemaining": true,
+      "streamDotsNotQualification": true
+    },
+    "L1Prevention": {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "independentResult": "READY_L1_COMPONENT_INTEGRATION",
+      "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7",
+      "OSOrModelInferenceDoubledOnly": true,
+      "cleanupAndAfterValidationReal": true,
+      "actualTestResult": "PENDING_IN_CONSOLIDATED_BATCH"
+    },
+    "ownershipInvariant": "Provider owns/reaps nativeprocess, NOT callerstagingroot. TaskAudioStager verifiesinput+ownerAFTERinference and owns final rootcleanup."
+  },
+  "closedFreshBatch": {
+    "originalDeadlineUtc": "2026-11-27T09:15:00Z",
+    "disposal": {
+      "atUtc": "2026-11-27T09:16:21.550Z",
+      "finishedAtUtc": "2026-11-27T09:16:22.048Z",
+      "rootSha256": "35ba683f3ed72ce6f7969815196cfe7e7f59972abe8e12e5973819a7f2bc5d61",
+      "uid": 1000,
+      "mode": "700",
+      "inode": "4050508",
+      "removed": true,
+      "deadlineCompliant": false,
+      "payloadReadByDisposal": false
+    },
+    "processCloseout": {
+      "atUtc": "2026-11-27T09:22:33.318Z",
+      "possibleEntireUidJobBirthWindowProcesses": 0,
+      "allSystemZombies": 0,
+      "exactOriginalPGID": "NOT_RECORDED_HISTORICAL_GAP",
+      "signals": 0,
+      "expiredPayloadRead": false
+    },
+    "terminalSoftwareHashReadTimestamp": "NOT_SAMPLED_NOT_CLAIMED_DEADLINE_COMPLIANT"
+  },
+  "previousFreshAssetBatch": {
+    "purpose": "new-batch-after-exact-old-disposal",
+    "root": "/tmp/nv-Bfresh-C6cqCW",
+    "originalSources": [
+      "system-installedPython3.12.3",
+      "repository-installeddependencywheels",
+      "originalinstalledmodelcatalog",
+      "currentrepositorysourcebuild"
+    ],
+    "oldBatchAssetReuse": false,
+    "oldDataDeadlineExtended": false,
+    "deleteByUtc": "2026-11-27T09:15:00Z",
+    "interpreterSha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "bootstrapExit": 0,
+    "qualification": {
+      "S5": {
+        "passed": 19,
+        "directExit": 0,
+        "guardProbeExit": 0,
+        "assetPrepareExit": 0,
+        "assetVerifyExit": 0,
+        "wholeSeconds": 452.579
+      },
+      "R8": {
+        "passed": 9,
+        "directExit": 0,
+        "seconds": 39.437
+      },
+      "affected": {
+        "passed": 215,
+        "directExit": 0,
+        "seconds": 181.63,
+        "actualGuardedCarrier": true,
+        "originalBudgets": true,
+        "ownedTestRootRemoved": true
+      },
+      "governance": {
+        "passed": 46,
+        "subtestsPassed": 85,
+        "directExit": 0,
+        "seconds": 6.07
+      },
+      "guardedAdmissionNegatives": [
+        {
+          "code": 4,
+          "testsRun": 0,
+          "cause": "ordinaryvendorShimwithoutoperatorcarrier"
+        },
+        {
+          "code": 4,
+          "testsRun": 0,
+          "cause": "isolatedpytestmissingexplicitRuntimeimportroot",
+          "archived": true
+        }
+      ],
+      "correctedCommand": "actualimmutablecarrier+guard; pytest -o pythonpath=.; no protectedlogicchanges",
+      "finalClosure": {
+        "fileCount": 662,
+        "contractProbe": true,
+        "verified": true,
+        "manifestSha256": "eb48069e2f25f5e23cb0b1d5ba20c07776a0eb3f3f69fb099b46fe3266178bca"
+      },
+      "buildExit": 0
+    },
+    "liveActivated": true,
+    "prelaunchIndependentReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v3-review.json",
+    "actualPreview": {
+      "runId": "h-preview-B3-20261127T083946775Z-da188148c6",
+      "startedAtUtc": "2026-11-27T08:51:41.939Z",
+      "finishedAtUtc": "2026-11-27T08:54:09.779Z",
+      "result": "NEGATIVE_NOT_READY",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "observedError": "The display workspace carries no semantic generation.",
+      "semanticState": "legacy_readonly",
+      "sourceProducerDiagnostic": {
+        "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+        "stages": {
+          "pending_proof": {
+            "outcome": "reached",
+            "refusal": "none"
+          },
+          "mapping_finalization": {
+            "outcome": "reached",
+            "refusal": "none"
+          },
+          "callback_dispatch": {
+            "outcome": "unreached",
+            "refusal": "none"
+          },
+          "qualification": {
+            "outcome": "unreached",
+            "refusal": "none"
+          },
+          "write_completion": {
+            "outcome": "unreached",
+            "refusal": "none"
+          }
+        },
+        "observation": {
+          "descriptorState": "ready",
+          "lastObservationPhase": "complete",
+          "exceptionFamily": "none",
+          "causeClass": "none",
+          "enteredCount": 1,
+          "completedCount": 1,
+          "transport": {
+            "readState": "read",
+            "byteCount": 6788735,
+            "payloadClass": "success_envelope",
+            "wrapperFailure": null
+          }
+        },
+        "binding": {
+          "taskIdMatched": true,
+          "sourceIdentityMatched": true,
+          "acquisitionMatched": true
+        }
+      },
+      "visualMaterializationHttpStatus": 500,
+      "legacyMaterializationHttpStatus": 200,
+      "visualStableFailureCode": "NOT_RETAINED_BY_HUMAN_PREVIEW_OBSERVER",
+      "synthesisAttempts": 1,
+      "providerHttpAttempts": 2,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "ownedLeakSightings": 0,
+      "stillAlive": 0,
+      "everReady": false,
+      "parentAndChildSpent": true,
+      "audioNumericAndWallBudgetsUnchanged": true
+    }
+  },
+  "authorityCausalCorrection": {
+    "status": "SOURCE_REVIEW_READY_AFFECTED_TESTS_PASSED_ROOT_CAUSE_UNKNOWN",
+    "rootCause": "UNKNOWN",
+    "actualRefusal": "qualification_source_authority_mismatch",
+    "scope": "Private eight closed enum refinement of existing predicates; no decision,readcount,permission,versionkeyset,timelinecatalog or audio budget change",
+    "reviewer": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+    "testScope": "Pure8 orderedbranches; realstore4negative+revision2callbackpositive; realrunner8projection+unknown/crossstage; previewguard8",
+    "noLiveRetry": true,
+    "results": {
+      "audioLineage": {
+        "passed": 70,
+        "directExit": 0,
+        "seconds": 57.66,
+        "wholeFile": true,
+        "actualGuardedCarrier": true,
+        "ownedTestRootRemoved": true,
+        "remainingProcesses": false
+      },
+      "nodeTargeted": {
+        "passed": 3,
+        "directExit": 0,
+        "seconds": 43.75,
+        "realRunnerScenarios": 10,
+        "unknownAndCrossStageRefused": true
+      }
+    },
+    "strictCostGuard": {
+      "missingUnknownOrUnreachedStopsBeforeSynthesis": true,
+      "actualWholeHumanPreviewPassed": 19,
+      "directExit": 0,
+      "sourceCorrection": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v5-source-correction.json"
+    },
+    "finalClosureManifestSha256": "a00a7e604e37994a2d5f9c7bd20c1c0f826200ee5e80c8763752d51058103395",
+    "operatorProjectionNegative": {
+      "atUtc": "2026-11-27T11:22:34.644Z",
+      "sourcePinRejectedBeforeParentConsume": true,
+      "staleGovernancePinsOnly": true,
+      "cause": "Administrativepatchbuilder secondedit reread oldfile, losing pendingprojection. FixedinmemoryreadPending, no product/test edit.",
+      "parentConsumed": false,
+      "childConsumed": false
+    }
+  },
+  "previewOperationHistory": [
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "h-preview-B4-20261127T093959803Z-fc9371c649",
+      "authorizationId": "authorization-h-preview-B4-20261127T093959803Z-fc9371c649",
+      "root": "/tmp/nv-Bnext-bCACBk",
+      "deleteByUtc": "2026-11-27T12:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": true,
+      "visibleActivated": true,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T10:40:00Z"
+      },
+      "environmentBinding": "NEWoriginalsoftware/modelbatch e50Python+actualS5-19/ASR-109/R8-9/newbuild; ASRinputownershipfix9d2867.. andBclockprofileunchanged; noexpiredRootassets; finalclosure/admissionrequired",
+      "capacityEvidence": "Actual240 sameProviderneutralHTTP200 retained; adapters/endpoint/model unchanged. No additional paid neutralprobe or inferredfutureavailability; any429stops lane.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T09:57:27.203Z",
+      "sessionStopAtUtc": "2026-11-27T10:35:00Z",
+      "result": "NEGATIVE_NOT_READY"
+    },
+    {
+      "status": "RUNNING",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "h-preview-B5-20261127T101131740Z-e2931450e789",
+      "authorizationId": "authorization-h-preview-B5-20261127T101131740Z-e2931450e789",
+      "root": "/tmp/nv-B5-raw9hI",
+      "deleteByUtc": "2026-11-27T12:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": true,
+      "visibleActivated": true,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T11:15:00Z"
+      },
+      "environmentBinding": "Unexpired qualified software/model/build from original batch /tmp/nv-Bnext-bCACBk only; original12UTCcap; newoperation root and allrun/stage/private/evidence identities; no oldmedia/receipts reused. Updated source diagnostic producer+reader snapshot required.",
+      "capacityEvidence": "Actual240 sameProviderneutralHTTP200 retained; adapters/endpoint/model unchanged. No additional paid neutralprobe or inferredfutureavailability; any429stops lane.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Exactlyone operation to distinguish eight existing authority predicates. Any source refusal/generic/unknown/missing stops synthesis/Provider; no second attribution operation. Only original fullsource qualification admits graph1/shared8; no causalfix claim from diagnostic testpass.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T10:16:20.565Z",
+      "sessionStopAtUtc": "2026-11-27T11:05:00Z",
+      "runnerStartedAtUtc": "2026-11-27T10:28:37.723Z",
+      "result": "DISPLAY_DECODE_FAILED_NOT_READY"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "h-preview-B6-20261127T104502255Z-6bb3a45ceebd",
+      "authorizationId": "authorization-h-preview-B6-20261127T104502255Z-6bb3a45ceebd",
+      "root": "/tmp/nv-B6-UGKLT4",
+      "deleteByUtc": "2026-11-27T12:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T11:35:00Z"
+      },
+      "environmentBinding": "Originalbatchcap12 unchanged. Samee50Python; hostlibraryabsoluteexternal-link replacedby8123physicalfiles copieddirectlyfromlawfuloriginal source, completebefore/after/copySHA d81bff059615ae1a3490f16e5e72d3a0b904cbcbeeb9f6b7d2d15f3d598d8999. EnvironmentLAYOUTchanged andnewidentity/snapshot required. Newalloperationroots; no oldmedia/receipts/data.",
+      "capacityEvidence": "PrioractualProvider2calls inB5closed; no additional paidneutralprobe, substitution or quotaassumption; any429stops lane.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "NOTasecondsourceauthority attribution. Exactlyone corrected-environment productpreview afteractualgeneratedisolateddecode BEFOREfailure/AFTER3pass. Fullsource5stageexactproof mandatory BEFOREpaid synthesis; missing/unknown/refused stops. No dataretry or extension.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T10:49:51.284Z",
+      "sessionStopAtUtc": "2026-11-27T11:30:00Z",
+      "result": "NOT_STARTED_UNCONSUMED_ADMISSION_WINDOW_CLOSED"
+    },
+    {
+      "runId": "h-preview-B8-20261127T114657191Z-3d93c5291e2f",
+      "phase": "terminal",
+      "result": "NOT_ACTIVATED_WINDOW_CLOSED",
+      "consumed": false,
+      "externalActions": 0
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "h-preview-B7-20261127T112343484Z-d5754912d959",
+      "authorizationId": "authorization-h-preview-B7-20261127T112343484Z-d5754912d959",
+      "root": "/tmp/nv-B7-3b1lKL",
+      "deleteByUtc": "2026-11-27T12:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": true,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T11:57:00Z"
+      },
+      "environmentBinding": "Originalbatchcap12 unchanged. Samee50Python; hostlibraryabsoluteexternal-link replacedby8123physicalfiles copieddirectlyfromlawfuloriginal source, completebefore/after/copySHA d81bff059615ae1a3490f16e5e72d3a0b904cbcbeeb9f6b7d2d15f3d598d8999. EnvironmentLAYOUTchanged andnewidentity/snapshot required. Newalloperationroots; no oldmedia/receipts/data.",
+      "capacityEvidence": "PrioractualProvider2calls inB5closed; no additional paidneutralprobe, substitution or quotaassumption; any429stops lane.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "NOTasecondsourceauthority attribution. Exactlyone corrected-environment productpreview afteractualgeneratedisolateddecode BEFOREfailure/AFTER3pass. Fullsource5stageexactproof mandatory BEFOREpaid synthesis; missing/unknown/refused stops. No dataretry or extension.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T11:26:43.284Z",
+      "sessionStopAtUtc": "2026-11-27T11:52:00Z",
+      "result": "DISPLAY_DECODE_FAILED_NOT_READY"
+    },
+    {
+      "status": "NEGATIVE_NOT_READY",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "h-preview-B9-20261127T123000903Z-3e80cdd851",
+      "authorizationId": "authorization-h-preview-B9-20261127T123000903Z-3e80cdd851",
+      "root": "/tmp/nv-B9-ZjC2Xr",
+      "deleteByUtc": "2026-11-27T15:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T13:14:07.473Z"
+      },
+      "environmentBinding": "Fresh original installed software physicallycopied andguard/sourcebound; B9e50Python, packagesd81bff; actualnewASR/decode54, compositeS5, Runtime9 and ownWXTbuild; nooldDATA",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "One fresh noncandidate order5 product preview afteroriginal1GiB generated1080p control failed88frames beforestreaming thenpassed240after. Actualwhole52decoderrequalified withinfresh54. No claim retrospective real failurecausecertain; all5sourcequalificationstages required before paid synthesis.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T12:42:23.115Z",
+      "sessionStopAtUtc": "2026-11-27T13:11:07.473Z",
+      "result": "B6_BUNDLE_MANIFEST_DRIFT"
+    },
+    {
+      "status": "NEGATIVE_NOT_READY",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T125644Z",
+      "authorizationId": "authorization-gc-b6b-20261127T125644Z",
+      "root": "/tmp/nv-B10-UHbTPs",
+      "deleteByUtc": "2026-11-27T15:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T13:41:37.618Z"
+      },
+      "environmentBinding": "SamecurrentlyvalidoriginalsoftwarebatchB9/e50/physicald81bff/guard259/build and qualifiedassets; separatefreshoperationroot. FailedB9media/derivative neverreused. Allpreviousoperationidentities remainspent",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Onefreshnoncandidateoperation afterschemaidentitycausalcorrection. Operationtag remainsnonCandidate; sourceexactfourkeyfrozenformat no extra keys. B9runidinvalid definitely; notclaimsoleunknowncapturefailure. Actualproductsource/display/UIstillrequired.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T13:01:25.412Z",
+      "sessionStopAtUtc": "2026-11-27T13:38:37.618Z",
+      "result": "CONCEPT_ENTRY_BUTTON_TIMEOUT_NO_GRAPH_POST"
+    },
+    {
+      "status": "NEGATIVE_NOT_READY",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T132442Z",
+      "authorizationId": "authorization-gc-b6b-20261127T132442Z",
+      "root": "/tmp/nv-B11-8YBpjz",
+      "deleteByUtc": "2026-11-27T15:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T14:09:28.537Z"
+      },
+      "environmentBinding": "SamecurrentlyvalidoriginalsoftwarebatchB9/e50/physicald81bff/guard259/build and qualifiedassets; separatefreshoperationroot. FailedB9media/derivative neverreused. Allpreviousoperationidentities remainspent",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Onefreshorder5noncandidate concept-entry attribution+preview; B10 actualdisplay9closed/seeklocated butentrycauseUNKNOWN. TypedreadonlyGET/code/UI beforegraphclick, noforcedbutton/noeligibledefault. Any429stopslane, no repeatfailedgraphrequest; oldrunsspent.",
+      "phase": "terminal",
+      "activatedAtUtc": "2026-11-27T13:28:50.830Z",
+      "sessionStopAtUtc": "2026-11-27T14:06:28.537Z",
+      "result": "CONCEPT_PROVIDER_UNAVAILABLE_NO_GRAPH_POST"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T142219Z",
+      "authorizationId": "authorization-gc-b6b-20261127T142219Z",
+      "root": "/tmp/nv-B12-s1b3WN",
+      "deleteByUtc": "2026-11-27T15:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T14:56:00Z"
+      },
+      "environmentBinding": "SamecurrentlyvalidoriginalsoftwarebatchB9/e50/physicald81bff/guard259/build and qualifiedassets; separatefreshoperationroot. FailedB9media/derivative neverreused. Allpreviousoperationidentities remainspent",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Freshsingleorder5noncandidate afterACTUALsamekeycredentialgeneration +onecapability200 andrealcopiedmetadataownerqualification; B11sourcelegacyblock materiallychanged. No source/derivative/task reuse, no furtherprobe. Recompute metadataowner beforeconsumeandspawn; graph1/shared8/retry0; finalUSERpreviewonlynotformalB6.",
+      "phase": "running_consumed",
+      "activatedAtUtc": "2026-11-27T14:38:11.642Z",
+      "sessionStopAtUtc": "2026-11-27T14:53:00Z"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T144544Z",
+      "authorizationId": "authorization-gc-b6b-20261127T144544Z",
+      "root": "/tmp/nv-B13-6HTdOt",
+      "deleteByUtc": "2026-11-27T15:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T14:58:00Z"
+      },
+      "environmentBinding": "SamecurrentlyvalidoriginalsoftwarebatchB9/e50/physicald81bff/guard259/build and qualifiedassets; separatefreshoperationroot. FailedB9media/derivative neverreused. Allpreviousoperationidentities remainspent",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Freshorder5afterindependentlyreviewedtwo-lineledgerstagecorrection; B12spentandgraphterminalUNKNOWN. Source/summary/capture/seekrealpassed,graphstillunproven. Samegraph1/shared8/retry0,nooldmedia.",
+      "phase": "running_consumed",
+      "activatedAtUtc": "2026-11-27T14:48:51.304Z",
+      "sessionStopAtUtc": "2026-11-27T14:56:00Z"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T150700Z",
+      "authorizationId": "authorization-gc-b6b-20261127T150700Z",
+      "root": "/tmp/nv-B14-CTUkYD",
+      "deleteByUtc": "2026-11-27T18:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T16:00:00Z"
+      },
+      "environmentBinding": "FreshB14physicaloriginalsoftware/modelassets only; e50/d81bff/guard259, actualnewS5controls2/native54/R89/build0. OldB9-B13DATAremoved14:56:41, no links/media/taskreuse.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Freshorder5noncandidate afterB13authorityblocked UNKNOWN. Existingread-onlyexactboundacquisitionGET onceonblocked providesallowlistedcause, notpermissionorrepair. Ledgertwolinefixqualified; graphstillunproven. No automaticretry withinoperation; shared8/graph1.",
+      "phase": "running_consumed",
+      "activatedAtUtc": "2026-11-27T15:11:28.779Z",
+      "sessionStopAtUtc": "2026-11-27T15:55:00Z"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T160148Z",
+      "authorizationId": "authorization-gc-b6b-20261127T160148Z",
+      "root": "/tmp/nv-B16-cwxYpO",
+      "deleteByUtc": "2026-11-27T18:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T16:55:00Z"
+      },
+      "environmentBinding": "FreshB14physicaloriginalsoftware/modelassets only; e50/d81bff/guard259, actualnewS5controls2/native54/R89/build0. OldB9-B13DATAremoved14:56:41, no links/media/taskreuse.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Onefreshorder5noncandidate afterB14CONCEPT_GRAPH_INVALID; privatefailureclassproducer+exactmatchedterminalprojectionnowqualified. B14branchremainsUNKNOWN; no historicalmodelresponse/media/taskreuse. Ifgraphfailsagain, stoppaidlane andclassifyactualcause beforeanyfutureoperation; noautomaticretry/repair. Fullgraph/layoutmandatory, nocore-onlysubstitution.",
+      "phase": "authorized_unconsumed",
+      "activatedAtUtc": "2026-11-27T16:11:01.888Z",
+      "sessionStopAtUtc": "2026-11-27T16:50:00Z"
+    },
+    {
+      "status": "AUTHORIZED_NOT_CONSUMED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T164219Z",
+      "authorizationId": "authorization-gc-b6b-20261127T164219Z",
+      "root": "/tmp/nv-B17-XMGAmk",
+      "deleteByUtc": "2026-11-27T18:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T17:35:00Z"
+      },
+      "environmentBinding": "FreshB14physicaloriginalsoftware/modelassets only; e50/d81bff/guard259, actualnewS5controls2/native54/R89/build0. OldB9-B13DATAremoved14:56:41, no links/media/taskreuse.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Freshorder5afterv15admissionUNKNOWN_NOT_STARTED_unconsumed; no historicalsuccessclearsnegative. Firstactualsnapshotverdict/probeeventsrecordedwx BEFOREthrow, nosuccesscache/recheck. ClosedC3classattributionqualified, graph1/shared8/retry0. Onsameactualfailurestoplaneandcausallyresolve; fullgraph/layoutrequired.",
+      "phase": "authorized_unconsumed",
+      "activatedAtUtc": "2026-11-27T16:46:44.093Z",
+      "sessionStopAtUtc": "2026-11-27T17:30:00Z"
+    },
+    {
+      "status": "FAILED_DISPOSED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T165726Z",
+      "authorizationId": "authorization-gc-b6b-20261127T165726Z",
+      "root": "/tmp/nv-B18-QC3HB9",
+      "deleteByUtc": "2026-11-27T18:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T17:50:00Z"
+      },
+      "environmentBinding": "FreshB14physicaloriginalsoftware/modelassets only; e50/d81bff/guard259, actualnewS5controls2/native54/R89/build0. OldB9-B13DATAremoved14:56:41, no links/media/taskreuse.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Newoperationafterv16WINDOW_CLOSED_NOT_STARTED_0external; notoldwindowextension. v15snapshotUNKNOWNretained. Samequalifiedsource, nonewproductfix. Latestadmissionheadroomincreasedwithinunchangedmax50sessionandsamecap18; firstactualverdictwx, no successfulrecheckclearing. Oneorder5 graph1/shared8/retry0.",
+      "phase": "terminal_failed_disposed",
+      "activatedAtUtc": "2026-11-27T17:05:11.152Z",
+      "sessionStopAtUtc": "2026-11-27T17:45:00Z",
+      "parentConsumed": true,
+      "actualFinishedAtUtc": "2026-11-27T17:09:12.558Z",
+      "everReady": false,
+      "actualOutcome": {
+        "graphPostsAdmitted": 1,
+        "seekLocated": true,
+        "layoutReopened": false,
+        "everReady": false,
+        "graphCleanupKnown": false,
+        "graphState": "failed",
+        "graphTerminal": "failed",
+        "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+        "graphCleanupState": "pending",
+        "failure": {
+          "failureClass": "edge_witness",
+          "nodeCount": 27,
+          "edgeCount": 22,
+          "violations": []
+        }
+      },
+      "ownedLeakSightings": 0,
+      "remainingOwnedProcesses": 0,
+      "cleanupKnown": false,
+      "privateDataDisposed": true
+    },
+    {
+      "status": "FAILED_DISPOSED",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T174054Z",
+      "authorizationId": "authorization-gc-b6b-20261127T174054Z",
+      "root": "/tmp/nv-B20-o9nWwZ",
+      "deleteByUtc": "2026-11-27T20:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T18:35:58.700Z"
+      },
+      "environmentBinding": "FreshB19physicalORIGINALsoftware/modelassets e50/d81/guard259; actualS5fresh2+18unchangedreuse/native54/R89/build0. B14/B18DATAremoved17:17:51 before18cap; nonewkey/probe/model.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "New implementation profile after B18 exactedge_witness, notanunchangedretry: independentlyreviewedprompt-v2 preservesall13schemas,witness,Provider,budgets; actualconsumer166, cleanup53,closure61,newseal682. Sameorder5 graph1/shared8/retry0; no local candidate repair, no cause inference into UNKNOWN history.",
+      "phase": "terminal_failed_disposed",
+      "activatedAtUtc": "2026-11-27T17:44:23.472Z",
+      "sessionStopAtUtc": "2026-11-27T18:30:58.700Z",
+      "parentConsumed": true,
+      "actualFinishedAtUtc": "2026-11-27T17:48:06.584Z",
+      "everReady": false,
+      "actualOutcome": {
+        "graphPostsAdmitted": 1,
+        "seekLocated": true,
+        "layoutReopened": false,
+        "everReady": false,
+        "graphCleanupKnown": false,
+        "graphState": "failed",
+        "graphTerminal": "failed",
+        "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+        "graphCleanupState": "pending",
+        "failure": {
+          "failureClass": "candidate_schema",
+          "nodeCount": 26,
+          "edgeCount": 22,
+          "violations": [
+            {
+              "keyword": "oneOf",
+              "location": []
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            },
+            {
+              "keyword": "additionalProperties",
+              "location": [
+                "edges",
+                "item"
+              ]
+            }
+          ]
+        }
+      },
+      "ownedLeakSightings": 0,
+      "remainingOwnedProcesses": 0,
+      "cleanupKnown": false,
+      "privateDataDisposed": true
+    },
+    {
+      "status": "FAILED_EXTERNAL_429",
+      "owner": "Codex",
+      "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261127T183238Z",
+      "authorizationId": "authorization-gc-b6b-20261127T183238Z",
+      "root": "/tmp/nv-B21-AR0ji2",
+      "deleteByUtc": "2026-11-27T20:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": false,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-27T19:28:07.459Z"
+      },
+      "environmentBinding": "SameB19ORIGINALsoftware/models stillvalidbefore20UTC; exacte50/d81/guard259/kernel6c2. Actualnative54/build0/S5composite2+18 unchangedproofreuse; newguidedRuntime9 actual. B20DATAremoved18:31:38, no task/mediareuse.",
+      "capacityEvidence": "Previousclosedrunssynthesizedsuccessfully; no newpaidprobe. Any429stops lane. Not a capacity guarantee.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "Newimplementation afterB18witness/B20candidate_schema; notanotherprompt-onlyretry. Separateindependentlyfrozenguided-v3: closedimmutableprofile, sameproducingRecipient/Provider/budgets, ONEguidedfunction/no strict guarantee/noextraHTTP/fallback/localrepair; scopednormalterminalcleanupreconciler exactownerproof. Realbehaviorunknown; iffailurestop paidlane.",
+      "phase": "terminal_failed_disposed",
+      "activatedAtUtc": "2026-11-27T18:44:50.269Z",
+      "sessionStopAtUtc": "2026-11-27T19:23:07.459Z",
+      "parentConsumed": true,
+      "everReady": false,
+      "actualFinishedAtUtc": "2026-11-27T18:46:43.810Z",
+      "providerRuntimeAttempts": 1,
+      "graphPostsAdmitted": 0,
+      "guidedProfileActual": "NOT_EXERCISED",
+      "cleanupFailure": null,
+      "remainingOwnedProcesses": 0,
+      "disposedAtUtc": "2026-11-27T19:15:13.559Z"
+    },
+    {
+      "status": "FAILED_EDGE_WITNESS",
+      "owner": "Codex",
+      "authority": "Latest USER actual reports429 restored and directs fresh one-source full preview + USER222/standingV3 scope",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261128T023210Z",
+      "authorizationId": "authorization-gc-b6b-20261128T023210Z",
+      "root": "/tmp/nv-B23-vhF3Zm",
+      "deleteByUtc": "2026-11-28T07:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": true,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-28T03:29:57.804Z"
+      },
+      "environmentBinding": "Fresh B22 physical copies from ORIGINAL installed software/models; B19/B21 disposed, no DATA reuse. Actual freshS5controls2/native54/R89/build0; same e50/d81/guard259/kernel6c2.",
+      "capacityEvidence": "USER reported restoration in current turn; no capacity probe, not a guarantee",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "First real guided-v3 graph behavior remains unexercised because B21 failed before graph with typed429. USER reports that external condition removed; exactly one fresh operation with no new product/prompt/profile changes.",
+      "sessionStopAtUtc": "2026-11-28T03:24:57.804Z",
+      "phase": "terminal_failed_disposed",
+      "activatedAtUtc": "2026-11-28T02:41:27.595Z",
+      "parentConsumedAtUtc": "2026-11-28T02:42:05.784Z",
+      "actualRequests": 3,
+      "graphPostsAdmitted": 1,
+      "cleanupKnown": true,
+      "everReady": false
+    },
+    {
+      "status": "FAILED_SCOPED_DECLARATION",
+      "owner": "Codex",
+      "authority": "Latest USER actual reports429 restored and directs fresh one-source full preview + USER222/standingV3 scope",
+      "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "nonCandidate": true
+      },
+      "runId": "gc-b6b-20261128T031509Z",
+      "authorizationId": "authorization-gc-b6b-20261128T031509Z",
+      "root": "/tmp/nv-B24-0KU2JG",
+      "deleteByUtc": "2026-11-28T07:00:00Z",
+      "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+      "freshIdentities": true,
+      "consumed": true,
+      "visibleActivated": false,
+      "limits": {
+        "sources": 1,
+        "graphCompletions": 1,
+        "synthesisAndGraphRequests": 8,
+        "retries": 0,
+        "reserves": false,
+        "sequencer": false,
+        "blindReview": false,
+        "sessionMaximumMilliseconds": 3000000,
+        "parentCleanupDeadlineUtc": "2026-11-28T04:12:38.613Z"
+      },
+      "environmentBinding": "Same fresh B22 ORIGINAL physicalsoftware/models; original07UTC lease unchanged. Native54/S5controls2/build0 unchangedconsumerproofreuse; scoped212/H17/DATA4/newR89 actual. All B23 media DATA disposed03:05:16Z, no reuse.",
+      "capacityEvidence": "USER reportedrestore; B23 actually reached successfulsummary and graph response, not a guarantee for nextrequest; no extra probe.",
+      "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+      "independentPrelaunchStatus": "ACTUAL_READY_FOR_COORDINATOR_ACTIVATION",
+      "stagePass": false,
+      "attributionBoundary": "New independently frozen same-purpose evidence-scoped wire v4, not another prompt-only retry. Explicit group evidence declaration exactly expanded; original final schema/witness/time/membership and all public product schemas unchanged. B23 remains spent and negative.",
+      "sessionStopAtUtc": "2026-11-28T04:07:38.613Z",
+      "phase": "terminal_failed_disposed",
+      "activatedAtUtc": "2026-11-28T03:21:52.010Z",
+      "parentConsumedAtUtc": "2026-11-28T03:22:51.298Z",
+      "graphPostsAdmitted": 1,
+      "cleanupKnown": true,
+      "everReady": false,
+      "disposedAtUtc": "2026-11-28T03:51:26.030Z"
+    }
+  ],
+  "admissionFailureV5": {
+    "atUtc": "2026-11-27T10:17:12.645Z",
+    "code": "preview deadline invalid",
+    "parentConsumed": true,
+    "childConsumed": false,
+    "externalOperationStarted": false,
+    "cause": "Coordinator failed to gate dependent consume after nonzero direct governance; original activation10:16:20.565 +stop11:10 exceeds50min",
+    "activationRetaggingForbidden": true,
+    "budgetIncreaseForbidden": true,
+    "repair": "Independentexactshorterstop521147 reviewed; originalactivatedAtandspentparentpreserved",
+    "closedByShorterStopReview": true,
+    "governanceAfterProjection": {
+      "passed": 48,
+      "subtestsPassed": 85,
+      "directExit": 0,
+      "seconds": 5.51
+    },
+    "incompleteProjectionUnitNegative": {
+      "failed": 1,
+      "passedBeforeStop": 3,
+      "subtestsPassed": 4,
+      "retained": true,
+      "noExternalAction": true
+    }
+  },
+  "operatorControllerBinding": {
+    "full": "14c7e5787904f4d4632cbb22247ccf5a4a18863b8612ae37db41866e857ffe7c",
+    "checks": "ed44b96884ee988c021e9e844886ae0325af0829ef28d902a3c6348403870466",
+    "independentChecksReview": "READ_ONLY_READY",
+    "parentReconsumption": false,
+    "failedPrerequisiteThrows": true,
+    "sourceSchemaBeforeConsumeAndSpawn": true
+  },
+  "currentStatus": "Sequential5then6 helper65/static4 source READY; final operator review pending, no live action",
+  "operatorV6Admission": {
+    "result": "NOT_STARTED_UNCONSUMED",
+    "stageMarkerAbsent": true,
+    "externalActions": 0,
+    "sourcePinFailure": "Stale governance workcard projection from patchbuilder secondedit; corrected readpending",
+    "laterAttempt": "Throwinggovernancecheckedactualwindow andrefusedafter11:00; no consume"
+  },
+  "actualV7": {
+    "runId": "h-preview-B7-20261127T112343484Z-d5754912d959",
+    "everReady": false,
+    "sourceFiveStagesReached": true,
+    "semanticComplete": true,
+    "providerHttpAttempts": 4,
+    "synthesisAttempts": 1,
+    "cleanupClosed": true,
+    "ownedLeaks": 0,
+    "liveRootCause": "NOT_PROVEN_FROM_DETAIL"
+  },
+  "streamingCorrection": {
+    "status": "COMPLETE_52_REQUALIFIED_IN_FRESH_54_PENDING_PRODUCT_PREVIEW",
+    "reviewerDesignReady": true,
+    "generatedBefore": {
+      "failed": 1,
+      "directExit": 1,
+      "seconds": 2.51,
+      "decodedFrames": 88,
+      "workerExitCode": 4,
+      "countersComplete": false,
+      "originalAddressSpaceBytes": 1073741824,
+      "ownedTestRootRemoved": true
+    },
+    "noBudgetIncrease": true,
+    "after": {
+      "passed": 52,
+      "directExit": 0,
+      "seconds": 50.76,
+      "completeFiles": 4,
+      "native1080pFrames": 240,
+      "originalAddressSpaceBytes": 1073741824,
+      "actualGuardedCarrier": true,
+      "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+      "ownedTestRootRemoved": true,
+      "remainingProcesses": 0
+    }
+  },
+  "oldPhysicalBatchDisposal": {
+    "schemaVersion": "navia-exact-owned-batch-disposal/v1",
+    "startedAtUtc": "2026-11-27T11:49:26.503Z",
+    "finishedAtUtc": "2026-11-27T11:49:30.577Z",
+    "deleteByUtc": "2026-11-27T12:00:00Z",
+    "deadlineCompliant": true,
+    "roots": [
+      {
+        "rootDigest": "e26bbb71419dafde932d30cb440dd5b1cc02092204c5c29190bb929572d28a80",
+        "dev": 2096,
+        "ino": 4050516,
+        "uid": 1000,
+        "mode": "0700",
+        "removed": true
+      },
+      {
+        "rootDigest": "30b96a67ff952cea9c94e9c58f33088f3db96c9bfc50093c48aa286f38bc9abc",
+        "dev": 2096,
+        "ino": 4303138,
+        "uid": 1000,
+        "mode": "0700",
+        "removed": true
+      },
+      {
+        "rootDigest": "bc5b899a6f9923c121e013079c0197e924819164a96cdebfd840cd7826607250",
+        "dev": 2096,
+        "ino": 4302370,
+        "uid": 1000,
+        "mode": "0700",
+        "removed": true
+      },
+      {
+        "rootDigest": "79f9b8adc6c23104187c43d0e6d04a3559102c65fcfd45a8fcfd48a15ddb7f70",
+        "dev": 2096,
+        "ino": 4277917,
+        "uid": 1000,
+        "mode": "0700",
+        "removed": true
+      },
+      {
+        "rootDigest": "cbe7e173d7b2b60d9f672d894822be94455f403e533ca7892ba661b81f853ecd",
+        "dev": 2096,
+        "ino": 4328121,
+        "uid": 1000,
+        "mode": "0700",
+        "removed": true
+      }
+    ],
+    "allRemoved": true,
+    "signalsSent": 0,
+    "broadCleanup": false,
+    "originalSoftwareOrUserProfileDeleted": false
+  },
+  "freshAssetBatchHistory": [
+    {
+      "root": "/tmp/nv-Bnext-bCACBk",
+      "purpose": "freshoriginalsoftware_ASR-owner-correction_completequalification",
+      "deleteByUtc": "2026-11-27T12:00:00Z",
+      "oldBatchAssetReuse": false,
+      "oldDataDeadlineExtended": false,
+      "pythonSha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+      "bootstrapExit": 0,
+      "administrativeQualificationMaximumSeconds": 900,
+      "realOperationMaximumMilliseconds": 3000000,
+      "liveActivated": true,
+      "qualification": {
+        "S5": {
+          "passed": 19,
+          "directExit": 0,
+          "guardProbeExit": 0,
+          "assetPrepareExit": 0,
+          "assetVerifyExit": 0,
+          "wholeSeconds": 436.572
+        },
+        "R8": {
+          "passed": 9,
+          "directExit": 0,
+          "seconds": 20.85
+        },
+        "affected": {
+          "passed": 109,
+          "directExit": 0,
+          "seconds": 303.86,
+          "actualGuardedCarrier": true,
+          "originalBudgets": true,
+          "ownedTestRootRemoved": true
+        },
+        "governance": {
+          "passed": 50,
+          "subtestsPassed": 85,
+          "directExit": 0,
+          "seconds": 6.35
+        },
+        "guardedAdmissionNegatives": [
+          {
+            "code": 4,
+            "testsRun": 0,
+            "cause": "ordinaryvendorShimwithoutoperatorcarrier"
+          },
+          {
+            "code": 4,
+            "testsRun": 0,
+            "cause": "isolatedpytestmissingexplicitRuntimeimportroot",
+            "archived": true
+          }
+        ],
+        "correctedCommand": "actualimmutablecarrier+guard; pytest -o pythonpath=.; no protectedlogicchanges",
+        "finalClosure": {
+          "fileCount": 662,
+          "contractProbe": true,
+          "verified": true,
+          "manifestSha256": "bf96a2d42d30aa269ebfdf118923b97e5a4274f9d466e50819a18561ba8fc589"
+        },
+        "buildExit": 0,
+        "decoder": {
+          "beforeFailed": 1,
+          "afterPassed": 3,
+          "directExit": 0,
+          "seconds": 3.09,
+          "actualIsolatedDecode": true,
+          "guardSha256": "72deb2ff23681ceb47c1fbd8cef761c9a78d753170015cee33c534177d58a71d",
+          "environmentLayoutChanged": true,
+          "physicalLibraryTreeSha256": "d81bff059615ae1a3490f16e5e72d3a0b904cbcbeeb9f6b7d2d15f3d598d8999"
+        }
+      },
+      "prelaunchIndependentReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v7-review.json",
+      "actualPreview": {
+        "runId": "h-preview-B5-20261127T101131740Z-e2931450e789",
+        "startedAtUtc": "2026-11-27T10:28:37.723Z",
+        "finishedAtUtc": "2026-11-27T10:30:43.101Z",
+        "everReady": false,
+        "failureCode": "DISPLAY_DECODE_FAILED",
+        "sourceProducerDiagnostic": {
+          "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+          "stages": {
+            "pending_proof": {
+              "outcome": "reached",
+              "refusal": "none"
+            },
+            "mapping_finalization": {
+              "outcome": "reached",
+              "refusal": "none"
+            },
+            "callback_dispatch": {
+              "outcome": "reached",
+              "refusal": "none"
+            },
+            "qualification": {
+              "outcome": "reached",
+              "refusal": "none"
+            },
+            "write_completion": {
+              "outcome": "reached",
+              "refusal": "none"
+            }
+          },
+          "observation": {
+            "descriptorState": "ready",
+            "lastObservationPhase": "complete",
+            "exceptionFamily": "none",
+            "causeClass": "none",
+            "enteredCount": 1,
+            "completedCount": 1,
+            "transport": {
+              "readState": "read",
+              "byteCount": 6788735,
+              "payloadClass": "success_envelope",
+              "wrapperFailure": null
+            }
+          },
+          "binding": {
+            "taskIdMatched": true,
+            "sourceIdentityMatched": true,
+            "acquisitionMatched": true
+          }
+        },
+        "sourceBindingFacts": {
+          "sourceDocument": "present",
+          "sourceMapping": "present",
+          "sourceExtraction": "present",
+          "sourceAsrConsumption": "present",
+          "sourceAudioOrigin": "present",
+          "inputAuthority": "present"
+        },
+        "synthesisAttempts": 1,
+        "providerHttpAttempts": 2,
+        "semanticStatus": "complete",
+        "cleanup": {
+          "runtimeScratchDeleted": true,
+          "profileRootDeleted": true,
+          "cleanupFailure": null
+        },
+        "ownedLeakSightings": 0,
+        "stillAlive": 0,
+        "authorizationSpent": true,
+        "noSecondAttributionRun": true
+      },
+      "actualPreviewHistory": [
+        {
+          "runId": "h-preview-B4-20261127T093959803Z-fc9371c649",
+          "startedAtUtc": "2026-11-27T09:57:58.271Z",
+          "finishedAtUtc": "2026-11-27T09:59:19.364Z",
+          "result": "NEGATIVE_NOT_READY",
+          "failureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+          "sourceProducerDiagnostic": {
+            "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+            "stages": {
+              "pending_proof": {
+                "outcome": "reached",
+                "refusal": "none"
+              },
+              "mapping_finalization": {
+                "outcome": "reached",
+                "refusal": "none"
+              },
+              "callback_dispatch": {
+                "outcome": "reached",
+                "refusal": "none"
+              },
+              "qualification": {
+                "outcome": "refused",
+                "refusal": "qualification_source_authority_mismatch"
+              },
+              "write_completion": {
+                "outcome": "unreached",
+                "refusal": "none"
+              }
+            },
+            "observation": {
+              "descriptorState": "ready",
+              "lastObservationPhase": "complete",
+              "exceptionFamily": "none",
+              "causeClass": "none",
+              "enteredCount": 1,
+              "completedCount": 1,
+              "transport": {
+                "readState": "read",
+                "byteCount": 6788735,
+                "payloadClass": "success_envelope",
+                "wrapperFailure": null
+              }
+            },
+            "binding": {
+              "taskIdMatched": true,
+              "sourceIdentityMatched": true,
+              "acquisitionMatched": true
+            }
+          },
+          "visualMaterializationHttpStatus": 409,
+          "legacyMaterializationHttpStatus": 409,
+          "synthesisAttempts": 0,
+          "providerHttpAttempts": 0,
+          "providerCountBasis": "synthesis neverentered; ledger no provider events",
+          "cleanup": {
+            "runtimeScratchDeleted": true,
+            "profileRootDeleted": true,
+            "cleanupFailure": null
+          },
+          "ownedLeakSightings": 0,
+          "stillAlive": 0,
+          "everReady": false,
+          "parentAndChildSpent": true,
+          "asrProjection": "succeeded before worker cancellation"
+        }
+      ],
+      "layoutCorrection": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-decoder-layout-correction.json",
+      "disposed": true,
+      "disposedAtUtc": "2026-11-27T11:49:30.577Z",
+      "deadlineCompliant": true
+    },
+    {
+      "root": "/tmp/nv-B14-CTUkYD",
+      "deleteByUtc": "2026-11-27T18:00:00Z",
+      "originalSourcesOnly": true,
+      "oldDataReused": false,
+      "bootstrapReceiptSha256": "0cf6ed13139bad02fd343c195b2b090ca292e5262020e90c0fa2f16b18430555",
+      "S5Composite": {
+        "freshControls": 2,
+        "unchangedReused": 18,
+        "newWhole20Claimed": false
+      },
+      "nativeConsumersPassed": 54,
+      "nativeSeconds": 71.51,
+      "R8Passed": 9,
+      "R8Seconds": 20.536,
+      "buildExit": 0,
+      "buildSeconds": 28.623,
+      "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+      "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+      "prelaunchIndependentReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v17-review.json",
+      "disposed": true,
+      "disposedAtUtc": "2026-11-27T17:17:51.329Z"
+    }
+  ],
+  "pendingPrelaunch": {
+    "revision": "v19",
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v19-reviewed.json",
+    "sha256": "e42fb7f5511a7d56ecc42035fdcb88311aad6c040fdc2e55fe636d17b696d809",
+    "status": "PENDING_ACTUAL_INDEPENDENT_REVIEW",
+    "priorNotReadyRecorded": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v19-review-negative.json"
+  },
+  "governanceV9InitialNegative": {
+    "passedBeforeStop": 28,
+    "failed": 1,
+    "subtestsPassed": 70,
+    "directExit": 1,
+    "remainingProcesses": 0,
+    "cause": "WorkcardliveAllowed accidentaltrue, not an authorizationowner; directcontrol/stage0 correctlyseparate",
+    "actualLiveActions": 0,
+    "correction": "KeepworkcardliveAllowedfalse; boundedoperationauthorityonlyinexecution-control"
+  },
+  "actualV9": {
+    "runId": "h-preview-B9-20261127T123000903Z-3e80cdd851",
+    "everReady": false,
+    "code": 1,
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    },
+    "ownedLeaks": 0,
+    "stillAlive": 0
+  },
+  "captureIdentityCorrection": {
+    "actualNegativeB9": "Source.runIdviolatesfrozenformat; sameauthoredinputsinglefieldchange reproducesrefusal",
+    "actualSourceSchema": {
+      "oldRejected": true,
+      "newAccepted": true,
+      "fullDraftValidator": true
+    },
+    "actualSameSourceAuthoredCapture": {
+      "passed": 1,
+      "allNineClosureTrue": true,
+      "stagingRemoved": true
+    },
+    "codeOrContractChanges": 0,
+    "notSoleHistoricalCauseClaim": true
+  },
+  "actualV10": {
+    "runId": "gc-b6b-20261127T125644Z",
+    "everReady": false,
+    "sourceQualified": true,
+    "semanticComplete": true,
+    "providerHttpAttempts": 3,
+    "displayCaptured": "captured",
+    "displayCounts": {
+      "evidence": 28,
+      "thumbnails": 5,
+      "chapters": 6,
+      "displayFrames": 6
+    },
+    "displayClosure": {
+      "identityClosed": true,
+      "catalogClosed": true,
+      "thumbnailsClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "cleanupClosed": true
+    },
+    "displayActions": {
+      "displayOperation": 1,
+      "decodeAttempt": 6,
+      "pngPublished": 6
+    },
+    "displayAccountingKnown": true,
+    "seekLocated": true,
+    "graphPostsAdmitted": 0,
+    "graphCleanupKnown": true,
+    "layoutReopened": false,
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    },
+    "ownedLeaks": 0,
+    "stillAlive": 0
+  },
+  "conceptEntryCausalScope": {
+    "status": "AFFECTED_CONSOLIDATED_50_AND_APP2_PASS_INDEPENDENT_DELTA_READY",
+    "independentDesignReview": "READY",
+    "facts": "Buttonrequiresabsent+canGenerate; routecorrect; actualGETstatusnotretained, no rootcauseclaim",
+    "changes": "Preserveprivacyboundary; beforeclicksafeGET+UIstructuralfacts; privatefailurescreenshotonly; currentcoreapp-composeddiscovery control",
+    "excluded": "No forcebutton/no inventedeligibility/no threshold/budget/contractchange/no liveuntilfreshreview",
+    "actualNode": {
+      "passed": 41,
+      "directExit": 0,
+      "seconds": 9.44,
+      "completeAffectedFiles": 3,
+      "notes": "Prior32/33negatives retained: JSONescapedUNC thenUNCtail; correctedstructuralredaction andfulltail"
+    },
+    "actualAppDiscovery": {
+      "passed": 2,
+      "directExit": 0,
+      "seconds": 4.46,
+      "actualGuardedCarrier": true,
+      "ownedTestRootRemoved": true,
+      "remainingProcesses": 0,
+      "scope": "Realappcomposeddiscovery +credentialreadspy; HTTP/secretboundariesdoubled; notactualB10cause"
+    },
+    "actualConsolidated": {
+      "passed": 50,
+      "directExit": 0,
+      "seconds": 3.689,
+      "completeFiles": 4,
+      "actualPreparedPython": true,
+      "sourceDeltaReviewed": true
+    },
+    "negativeHistory": "Earlierprivacy32/33 and independent findings retained; no wholeRuntime rerun, no B10causeclaim"
+  },
+  "actualV11": {
+    "runId": "gc-b6b-20261127T132442Z",
+    "everReady": false,
+    "entry": {
+      "httpStatus": 200,
+      "state": "absent",
+      "canGenerate": false,
+      "failureCode": "CONCEPT_PROVIDER_UNAVAILABLE"
+    },
+    "entryUi": {
+      "surfacePresent": false,
+      "buttonPresent": false,
+      "buttonVisible": false,
+      "buttonEnabled": false
+    },
+    "seekLocated": true,
+    "graphPostsAdmitted": 0,
+    "graphCleanupKnown": true,
+    "displayStatus": "captured",
+    "displayCounts": {
+      "evidence": 28,
+      "thumbnails": 5,
+      "chapters": 6,
+      "displayFrames": 6
+    },
+    "displayClosure": {
+      "identityClosed": true,
+      "catalogClosed": true,
+      "thumbnailsClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "cleanupClosed": true
+    },
+    "providerHttpAttempts": 2,
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    },
+    "ownedLeaks": 0,
+    "stillAlive": 0
+  },
+  "providerLegacyFacts": {
+    "metadataReadOnly": true,
+    "selectedExists": true,
+    "hasGenerationLocator": false,
+    "generationTable": true,
+    "selectedGenerationExists": false,
+    "metadataTestOk": true,
+    "secretReads": 0,
+    "sourceWrites": 0,
+    "actualC3Refusal": "CONCEPT_PROVIDER_UNAVAILABLE",
+    "causeBoundary": "Originalsourcelegacy andcopyhelperalsoomitsgenuinegenerationmetadata; sourcelegacymustuseactualproductexplicit-save, nocopyupgrade"
+  },
+  "providerMetadataCorrection": {
+    "status": "L1_5_PASS_INDEPENDENT_SOURCE_READY",
+    "passed": 5,
+    "directExit": 0,
+    "seconds": 5.643,
+    "sourceUnchanged": true,
+    "copySecretReads": 0,
+    "realTargetOwner": true,
+    "legacyNotUpgraded": true,
+    "metadataDriftRefusedByRealConsumer": true,
+    "onlySelectedGenerationCopied": true,
+    "scope": "Componentintegration, not actualconfigrepairorliveproof"
+  },
+  "actualCredentialMaintenanceScope": {
+    "status": "ACTUAL_CLOSED_QUALIFIED_BUDGET_SPENT",
+    "purpose": "Realproductowner sameactivekey/config immutablegeneration migration andONE standardneutralPNG capabilityqualification",
+    "existingUserAuthority": [
+      "ActualUSER suppliedMinimaxconfiguration/save/verify directions; no newkey/modelselection",
+      "v3-standing-retry-authorization-2026-11-08.md",
+      "gc-b6b-child09-provider-authorization-checkpoint.md StandardCapabilityRequalification; newoperation, oldbudgetsremainspent"
+    ],
+    "noImplicitPermissionFrom222Alone": true,
+    "limits": {
+      "providerRequests": 1,
+      "retries": 0,
+      "browser": 0,
+      "cookie": 0,
+      "userMedia": 0,
+      "seconds": 300
+    },
+    "persistentSideEffect": "ExistingVisionProviderStore.upsert retires oldreference and publishesnewreference for SAME key; normaluserconfigurationisnottemporaryassetcleanup",
+    "qualification": "Upsertresetsuntested; actualRegistry.test resultONLY throughrealupdate_test_status aftersamegeneration/configcheck, no oldokrestore/no SQLbackfill",
+    "reviewRequiredBeforeAnyCredentialReadWriteOrNetwork": true,
+    "reviewerCorrections": {
+      "optionalInternalExpectedLifecycle": "Calleroldkeymaynotoverwriteconcurrentusergeneration; expectedwitness checkedbyrealupsert beforeallocation, existingpublicationCAS remains",
+      "cleanup": "Everyownedconnection getsfinallyclosure; failurecounts retained, no fakeclosed",
+      "administrativeReserve": "300execution +15kill +reap/receipt margin30; ProviderHTTP120 unchanged",
+      "status": "SAME_PACKAGE_CORRECTING_NOT_ACTIVATED"
+    },
+    "actualQualification": {
+      "node": {
+        "passed": 11,
+        "directExit": 0,
+        "seconds": 10.106,
+        "realOwnersBoundaryDoublesOnly": true
+      },
+      "python": {
+        "passed": 16,
+        "directExit": 0,
+        "seconds": 6.85,
+        "scope": "WholeVisionSettings14inclnewCAS+coreC3discovery2",
+        "actualGuardedCarrier": true,
+        "ownedTestRootRemoved": true,
+        "remainingProcesses": 0
+      },
+      "independentSourceReview": "READY",
+      "publicContractChanged": false,
+      "providerRegistryChanged": false,
+      "defaultSaveBehaviorChanged": false
+    },
+    "plan": "docs/active/project/design/gc-stage-c-visual-workspace/242-provider-credential-maintenance-reviewed.json",
+    "planSha256": "65d4412a943f2bc3de831bb84ed7d33416bb202bc939718388f0f7253a95e5f0",
+    "review": "docs/active/project/design/gc-stage-c-visual-workspace/242-provider-credential-maintenance-review.json",
+    "initialAdmissionNegative": {
+      "directExit": 1,
+      "cause": "coordinate/gatestatusprojectiondisagreed",
+      "startedMarkerAbsent": true,
+      "consumed": false,
+      "credentialReads": 0,
+      "credentialWrites": 0,
+      "providerRequests": 0,
+      "sourceCodeChanged": false
+    },
+    "actual": {
+      "operationId": "provider-generation-migration-20261127T135502082Z",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": false,
+      "ownedLeakSightings": 0,
+      "ownedPidsKilled": 0,
+      "remaining": 0,
+      "result": {
+        "browserStarts": 0,
+        "capabilityStatusPersisted": true,
+        "cleanupFailures": [],
+        "connectionsClosed": true,
+        "cookieRead": false,
+        "credentialCalls": {
+          "delete": 1,
+          "get": 6,
+          "set": 1
+        },
+        "credentialContentsRecorded": false,
+        "currentCredentialState": "verified",
+        "failureClass": null,
+        "finishedAtUtc": "2026-11-27T14:20:36.672759Z",
+        "httpClientsCreated": 1,
+        "httpStatus": 200,
+        "operationId": "provider-generation-migration-20261127T135502082Z",
+        "persistentConfigurationIsNotTemporary": true,
+        "productCapabilityPassed": true,
+        "providerEndpointModelSelectionUnchanged": true,
+        "publishedOwnedGenerationPresent": true,
+        "requestAttempts": 1,
+        "retryCount": 0,
+        "sameKeyReadback": true,
+        "saved": true,
+        "startedAtUtc": "2026-11-27T14:20:32.525616Z",
+        "userMediaRead": false
+      },
+      "finishedAtUtc": "2026-11-27T14:20:37.700Z"
+    }
+  },
+  "actualB12Governance": {
+    "passed": 54,
+    "subtestsPassed": 85,
+    "directExit": 0,
+    "remainingProcesses": false,
+    "atUtc": "2026-11-27T14:38:57.196Z"
+  },
+  "actualB12": {
+    "runId": "gc-b6b-20261127T142219Z",
+    "everReady": false,
+    "graphPostsAdmitted": 1,
+    "graphCleanupKnown": false,
+    "initiatingFailure": "ledger_detail_value_not_allowed_stage",
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0
+  },
+  "previewLedgerCorrection": {
+    "actualPassed": 32,
+    "directExit": 0,
+    "seconds": 1.48,
+    "sourceDelta": "twoexistingledgerstages_only",
+    "graphTerminalB12": "UNKNOWN",
+    "atUtc": "2026-11-27T14:46:15.618Z"
+  },
+  "actualB13Governance": {
+    "passed": 55,
+    "subtestsPassed": 85,
+    "directExit": 0,
+    "remainingProcesses": false,
+    "atUtc": "2026-11-27T14:49:36.049Z"
+  },
+  "actualB13": {
+    "runId": "gc-b6b-20261127T144544Z",
+    "exitCode": 0,
+    "everReady": false,
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0,
+    "disposition": "blocked",
+    "failureCode": "B6_STAGE_A_AUTHORITY_BLOCKED",
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    },
+    "stageADiagnostic": {
+      "code": "B6_STAGE_A_AUTHORITY_BLOCKED",
+      "phase": "authority-blocked",
+      "controlState": "clicked",
+      "permissionState": "unknown",
+      "policyState": "granted",
+      "capabilityState": "available",
+      "runtimeState": "connected",
+      "credentialState": "idle",
+      "contextState": "absent",
+      "acquisitionState": "failed",
+      "resolveStatusClass": "absent",
+      "authorityPollCount": 1,
+      "authorityRowCount": 1,
+      "exactIdentityMatchCount": 1,
+      "authorityStateClass": "blocked",
+      "mediaTaskPollCount": 0,
+      "mediaTaskRowCount": 0,
+      "mediaTaskStateClass": "absent",
+      "elapsedBucket": "under-1m",
+      "productPhase": null,
+      "productFailureCode": null,
+      "observationState": "absent"
+    },
+    "providerAttemptCount": 0,
+    "providerRequestCount": null
+  },
+  "batchDisposal": {
+    "deleteByUtc": "2026-11-27T15:00:00Z",
+    "finishedAtUtc": "2026-11-27T14:56:41.573Z",
+    "ownedRoots": 6,
+    "removed": 6,
+    "ownedProcessesAtDelete": 0,
+    "allRemoved": true,
+    "deadlineMet": true,
+    "persistentUserConfigurationDeleted": false
+  },
+  "blockedAuthorityDiagnostic": {
+    "readOnly": true,
+    "existingAuthenticatedRoute": true,
+    "identityBound": true,
+    "maxReads": 1,
+    "boundedByOriginalDeadlineAndOwnerCancel": true,
+    "decisionUnchanged": true,
+    "affectedTestsPassed": 44,
+    "directExit": 0,
+    "independentFinalReviewPending": true
+  },
+  "actualB14Governance": {
+    "passed": 56,
+    "subtestsPassed": 85,
+    "directExit": 0,
+    "remainingProcesses": false,
+    "atUtc": "2026-11-27T15:12:39.376Z"
+  },
+  "actualB14": {
+    "runId": "gc-b6b-20261127T150700Z",
+    "everReady": false,
+    "graphPostsAdmitted": 1,
+    "graphFailureCodeObservedInPrivateUi": "CONCEPT_GRAPH_INVALID",
+    "validationClass": "UNKNOWN",
+    "graphCleanupKnown": false,
+    "seekLocated": true,
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0
+  },
+  "conceptDiagnosticQualification": {
+    "wholeAffectedPythonPassed": 163,
+    "pythonSeconds": 114.16,
+    "directExit": 0,
+    "actualGuardedCarrier": true,
+    "parentInterrupted": false,
+    "remainingProcesses": false,
+    "ownedTestRootRemoved": true,
+    "priorInterruptedOutcome": "UNKNOWN",
+    "priorFixtureFailure": {
+      "passed": 33,
+      "failed": 1,
+      "retained": true
+    },
+    "focusedFixtureControlPassed": 1,
+    "nodeWholeOwnerFinalPassed": 25,
+    "otherUnaffectedNodeCasesReused": 23,
+    "noNewWhole48Claimed": true,
+    "independentSourceReady": true,
+    "sourceDelta": "Privateclosedfailureclassesandmatchedgraphstateonly; wire/prompt/quality/budgetsunchanged",
+    "atUtc": "2026-11-27T16:02:25.755Z"
+  },
+  "unconsumedPreparations": [
+    {
+      "runId": "gc-b6b-20261127T155749Z",
+      "rootRef": "25d48fbcd9467033973f5eddf95c7aa0472e53ae98b74a3aa9dc2796a5b6dbaa",
+      "removed": true,
+      "externalActions": 0,
+      "atUtc": "2026-11-27T16:01:48.634Z"
+    },
+    {
+      "runId": "gc-b6b-20261127T160148Z",
+      "status": "NOT_STARTED",
+      "initialAdmissionCause": "UNKNOWN",
+      "parentConsumed": false,
+      "externalActions": 0,
+      "rootRemoved": true,
+      "rootRef": "ba221ed8334982204604b16c4bc454da997ea01c9790545a9aedb4d677f1778b",
+      "atUtc": "2026-11-27T16:42:19.504Z"
+    },
+    {
+      "runId": "gc-b6b-20261127T164219Z",
+      "status": "NOT_STARTED",
+      "cause": "governance_admission_window_closed",
+      "parentConsumed": false,
+      "snapshotObserved": false,
+      "externalActions": 0,
+      "rootRemoved": true,
+      "rootRef": "af577bf51d4e1d176e0f533d4397bc7b33a208c7a2a1452e4500eb0140514fdf",
+      "atUtc": "2026-11-27T16:57:26.868Z"
+    }
+  ],
+  "actualV15Admission": {
+    "runId": "gc-b6b-20261127T160148Z",
+    "parentConsumed": false,
+    "started": false,
+    "externalActions": 0,
+    "firstResult": "snapshot_false_generic",
+    "initialCause": "UNKNOWN",
+    "laterReadOnlyChecksPassed": 2,
+    "windowExpired": true
+  },
+  "closureDiagnosticQualification": {
+    "completeAffectedOwnerFiles": 2,
+    "actualPassed": 61,
+    "directExit": 0,
+    "seconds": 235.866,
+    "parentInterrupted": false,
+    "remainingProcesses": false,
+    "focusedActualPassed": 2,
+    "operatorFirstReceiptInlineActualPassed": 3,
+    "defaultVerdictUnchanged": true,
+    "noRetryOrCache": true,
+    "noPublicSchemaChange": true,
+    "independentSourceReady": true,
+    "atUtc": "2026-11-27T16:44:30.701Z"
+  },
+  "currentBlocker": "Prepared material USER decision: core-first feedback versus versioned bounded regeneration versus verified configuration migration; ordinary authority remains",
+  "temporaryDisposalB14AndB18": {
+    "schemaVersion": "navia-exact-owner-disposal/v1",
+    "atUtc": "2026-11-27T17:17:51.329Z",
+    "originalDeleteByUtc": "2026-11-27T18:00:00Z",
+    "withinOriginalCap": true,
+    "roots": [
+      {
+        "rootRef": "ff7b51dffcda26d0abf92d11ff0efa0a7f859244b61754d5f1c90828a340ae7d",
+        "ownerReceiptSha256": "a0f3f82dbcf2a72907ef44b0f3a0e7e6a4ffe3bebbc48053551615b2843a57e3",
+        "removed": true
+      },
+      {
+        "rootRef": "a13973a5b3eab54db33539bca2499cc1c8e9ef35d55c4d47a9a5a81ebcc955d5",
+        "ownerReceiptSha256": "0cf6ed13139bad02fd343c195b2b090ca292e5262020e90c0fa2f16b18430555",
+        "removed": true
+      }
+    ],
+    "remainingOwnedProcessCount": 0,
+    "processAuditScope": "original_owned_tracker_and_readable_proc_cwd_exe_argv_no_global_environment_reads",
+    "runtimePortFree": true,
+    "allRootsAbsent": true,
+    "originalInstalledSoftwareUntouched": true,
+    "persistentUserCredentialUntouched": true,
+    "noPrefixCleanup": true,
+    "noUnrelatedProcessSignal": true
+  },
+  "promptClarification": {
+    "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph-prompt-v2",
+    "freezeSha256": "243d4c6082246acb5a660acef682fcd76fcf8bb693ef1e0bc91755a17f220154",
+    "promptSha256": "df3bb0c8b503a9bfb3a68d049aa5c689f64abeee6c88c0440e7ee67a6617d844",
+    "independentProspectiveResult": "READY_FOR_OFFLINE_IMPLEMENTATION",
+    "userScopeRecord": "docs/active/project/design/gc-stage-c-visual-workspace/14-user-c3-purpose-approval-2026-11-22.md",
+    "ordinaryTransition": true,
+    "requiresNewUserDecision": false,
+    "liveAllowed": false,
+    "finalReview": "ACTUAL_SOURCE_READY_QUALIFICATION_REPORTED"
+  },
+  "temporaryDisposalB20": {
+    "schemaVersion": "navia-exact-owner-disposal/v1",
+    "atUtc": "2026-11-27T18:31:38.272Z",
+    "rootRef": "fc32e749df51eab3beb3c5d4f4fd80ad16caf4915cb7d2217ed2c084cde9fd4e",
+    "ownerReceiptSha256": "d84cef61ebeaacb297c65093cfdb2f114cfe8a72c12a3c89cbee9206a7dd14bf",
+    "originalDeleteByUtc": "2026-11-27T20:00:00Z",
+    "withinOriginalCap": true,
+    "removed": true,
+    "originalOwnedPidsGone": true,
+    "priorOwnedTrackerRemaining": 0,
+    "noProcessSignal": true,
+    "noPrefixCleanup": true,
+    "softwareBatchNotDeleted": true,
+    "persistentUserCredentialUntouched": true
+  },
+  "guidedTransport": {
+    "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph-guided-v3",
+    "manifestSha256": "29fdfccea817c58e695768c8474c52a175620dae38fe3c1835f50329af0b6173",
+    "freezeSha256": "08b03524e8e0ad6687e164af7ef86642cdf5cf83f3fb0ad17c650321fb839fcc",
+    "promptSha256": "e0b1d62e0b8c00ccd63555404fb4046530fd1a39fba8312f3c60e44761a0b48e",
+    "actualProspectiveAndFinalSourceReady": true,
+    "coherentFourPythonFiles": {
+      "passed": 251,
+      "seconds": 121.83,
+      "receiptSha256": "81c60be6df0c835caeb8c2cabb3be0daad1d8bd48ebe4fcc9196c5b42e8a9521"
+    },
+    "focused19Passed": true,
+    "cleanupFocused6Passed": true,
+    "h1Affected": {
+      "passed": 7,
+      "seconds": 104.864,
+      "receiptSha256": "3b96e137147f757df6130c301ebd217ddf21bba1cebbd62965947761eccbbd27"
+    },
+    "c3DataPassed": 3,
+    "oldFullClosure61ReusedOnly": true,
+    "newWholeClosure61Claimed": false,
+    "liveAllowed": false,
+    "oldNegativeHistoryPreserved": true,
+    "finalReview": "ACTUAL_FINAL_SOURCE_AND_TEST_READY_QUALIFICATION_REPORTED"
+  },
+  "temporaryDisposalB19AndB21": {
+    "schemaVersion": "navia-exact-owner-disposal/v1",
+    "atUtc": "2026-11-27T19:15:13.559Z",
+    "originalDeleteByUtc": "2026-11-27T20:00:00Z",
+    "withinOriginalCap": true,
+    "roots": [
+      {
+        "rootRef": "82dfe0ff5b531378de6288067c568ce8411a95be43b8dd94e19a2a7cc57e234b",
+        "ownerReceiptSha256": "f9d5d538829c8cdfcfa237a7afbb13cc62cc860d163d738ca820eafebf909ce8",
+        "removed": true
+      },
+      {
+        "rootRef": "f3e355e372d7332b685f20d841c6d1d833ea9314b2833336b5a36ff78f3ce5fe",
+        "ownerReceiptSha256": "1cff7838d31aa58b89589cacbe33e2c5ea821c79a1766aba843c124b5b35eeec",
+        "removed": true
+      }
+    ],
+    "remainingOwnedProcessCount": 0,
+    "processAuditScope": "original_owned_tracker_and_readable_proc_cwd_exe_argv_no_global_environment_reads",
+    "runtimePortFree": true,
+    "allRootsAbsent": true,
+    "originalInstalledSoftwareUntouched": true,
+    "persistentUserCredentialUntouched": true,
+    "noPrefixCleanup": true,
+    "noUnrelatedProcessSignal": true
+  },
+  "latestUserCapacityRestoration": {
+    "atUtc": "2026-11-28T02:31:53.608Z",
+    "actualUserText": "429阻塞已解除，使用全新身份和合法资产完成单视频完整预览",
+    "scope": "fresh one-source full H-PREVIEW under existing bounds, no probe/retry/key/model change",
+    "capacityReportedByUser": true,
+    "capacityIndependentlyProbed": false,
+    "oldOperationReplay": false
+  },
+  "freshAssetBatchPreparation": {
+    "root": "/tmp/nv-B22-9CcZIH",
+    "deleteByUtc": "2026-11-28T07:00:00Z",
+    "bootstrapReceiptSha256": "67e964e87f38e97d923ee69dba55be1ac71cbe412ba0e6fc3c94aee3a4cac7f1",
+    "oldDataReuse": false,
+    "independentPrelaunchRequired": true,
+    "status": "QUALIFIED"
+  },
+  "latestFreshPrelaunch": {
+    "plan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v21-reviewed.json",
+    "sha256": "cf261a279c31431fa7b47945ac56193948aa751ed19e451f1b38c5dac0519998",
+    "phase": "independent_ready_activated",
+    "runId": "gc-b6b-20261128T031509Z",
+    "cap": "2026-11-28T07:00:00Z",
+    "proofPartition": "52product/test =45 unchanged +7 qualified scoped; 3currentgovernance separately reviewed"
+  },
+  "previousCloseoutBeforeB23": {
+    "atUtc": "2026-11-27T19:16:02.191Z",
+    "reason": "verified_external_provider_http_429",
+    "eligibleOfflineCloseoutComplete": true,
+    "fullHumanPreviewReady": false,
+    "nextCondition": "verified external capacity restoration; fresh lawful original assets and fresh operation prerequisites; no replay or automatic probe",
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-bounded-B-guided-v3-offline-ready-429-2026-11-28/"
+  },
+  "prelaunchActualQualification": {
+    "governancePassed": 63,
+    "subtestsPassed": 85,
+    "directControlExit": 0,
+    "directStageExit": 0,
+    "throwingAdmissionExit": 0
+  },
+  "scopedWireCorrection": {
+    "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/242-evidence-scoped-wire-proposal.md",
+    "proposalSha256": "fa29d012e602bd00df0b885e883f2df2c2ab3fb9f770d4d0c0dcebe46fc682f5",
+    "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v4",
+    "contractManifestSha256": "a1d7ad540eb18d945457861269d22d2c0a6c29c6e43f220046537c44d4a3c915",
+    "prospectiveIndependent": "READY_FOR_OFFLINE_IMPLEMENTATION",
+    "stage": "SOURCE_TEST_READY",
+    "liveAllowed": false,
+    "oldThreePackagesImmutable": true,
+    "originalFinalValidatorUnchanged": true,
+    "noRepairOfOldCandidate": true,
+    "originalGraph1Shared8Retry0": true,
+    "initialFocusedResult": {
+      "passed": 30,
+      "errors": 2,
+      "cause": "newfixture reused one source identity across different fresh task IDs; production correctly refused historical mutation",
+      "correctedInFixtureOnly": true,
+      "receiptSha256": "60d0c9b957bd9a3f8d780de6db0e250a6fe834987938f6009d06a2a28784bd6b"
+    },
+    "coherentNegative": {
+      "passed": 209,
+      "failed": 3,
+      "causes": [
+        "same-empty-ledger unlink/write reused inode, fixture had not produced its stated distinct-descriptor fault",
+        "following truncated-ledger test depended on preceding mutation",
+        "scoped contract schema error type needed same stable graph-invalid boundary conversion"
+      ],
+      "receiptSha256": "1eaa663d21ea83f5b0a0c5bcc8574b7f1c68cc939bb5f3e30a30e7fd051e20ea",
+      "noOldNegativeRetagged": true
+    },
+    "coherentQualification": {
+      "actualPassed": 212,
+      "files": [
+        "test_v3_concept_graph.py",
+        "test_v3_concept_graph_budget.py",
+        "test_v3_concept_graph_scoped_wire.py"
+      ],
+      "seconds": 121.06,
+      "receiptSha256": "f8a74c6e0eab780048401ceced63d356f1de0fadd291712c581182c74be0a19c",
+      "stdoutSha256": "69e336e409b4be5f4deef7d55b8549f0a04a7b74ef1550b7604ff05a0cecdcf8",
+      "exitCode": 0,
+      "signal": null,
+      "ownedTestRootRemoved": true,
+      "scope": "reported actual complete affected graph owner files, not full Runtime or independent rerun"
+    },
+    "finalIndependent": {
+      "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+      "result": "SOURCE_TEST_READY",
+      "scope": "actual read-only finalsource+reported212, no private originals or independent rerun",
+      "remaining": "actual four-package H1/newRuntime/newseal and independent freshprelaunch"
+    },
+    "H1": {
+      "actualPassed": 7,
+      "receiptSha256": "e9c5b441b9c61d4829e56ffd456f10ae9370f21281aeaedfb126d50971660176",
+      "scope": "H1_only_four_package_execution_data",
+      "stdoutSha256": "6edee7b344a91500cfa026712023a01f2c88b10536f84b7f58397fdada5b2bcb",
+      "exitCode": 0
+    },
+    "DATA": {
+      "actualPassed": 4,
+      "exitCode": 0
+    },
+    "realOutcome": "B24_DECLARATION_REFUSED_EXACT_REASON_UNKNOWN"
+  },
+  "temporaryDisposalB23": {
+    "schemaVersion": "navia-exact-owner-disposal/v1",
+    "atUtc": "2026-11-28T03:05:16.881Z",
+    "originalDeleteByUtc": "2026-11-28T07:00:00Z",
+    "withinOriginalCap": true,
+    "roots": [
+      {
+        "rootRef": "df33530913484d6d7d801dc66289985b0990d6469784e3daff70c6c2ba9ceaa1",
+        "ownerReceiptSha256": "1284683a917f56b97efad1468e6cbcfcd516d2d5bcbf028988d65ff7c7cc68d2",
+        "removed": true
+      }
+    ],
+    "remainingOwnedProcessCount": 0,
+    "processAuditScope": "original_owned_tracker_and_readable_proc_cwd_exe_argv_no_global_environment_reads",
+    "runtimePortFree": true,
+    "allRootsAbsent": true,
+    "originalInstalledSoftwareUntouched": true,
+    "persistentUserCredentialUntouched": true,
+    "noPrefixCleanup": true,
+    "noUnrelatedProcessSignal": true
+  },
+  "actualB23": {
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-bounded-B-guided-v3-witness-negative-2026-11-28/",
+    "runId": "gc-b6b-20261128T023210Z",
+    "sourceTaskReady": true,
+    "summaryPublished": true,
+    "displayClosures": 9,
+    "seekLocated": true,
+    "graphPosts": 1,
+    "runtimeRequests": 3,
+    "graphFailureClass": "edge_witness",
+    "graphCleanupComplete": true,
+    "wholePreviewReady": false,
+    "exactFailedEdgeSets": "UNKNOWN",
+    "replayed": false
+  },
+  "futureOracleCorrection": {
+    "stage": "IMPLEMENTED_FOCUSED_TESTS_PASS",
+    "purpose": "Correct future diagnostic schema selection, not repair or reclassify B24",
+    "PythonL1Passed": 36,
+    "legacyDiagnosticPassed": 9,
+    "NodePassed": 30,
+    "noRealCalls": true,
+    "noNewWhole212": true,
+    "independentResult": "SOURCE_TEST_READY",
+    "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062"
+  },
+  "actualB24": {
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-scoped-wire-material-decision-2026-11-28/",
+    "runId": "gc-b6b-20261128T031509Z",
+    "sourceReady": true,
+    "summaryPublished": true,
+    "displayClosures": 9,
+    "seekLocated": true,
+    "runtimeRequests": 4,
+    "graphPosts": 1,
+    "graphCleanupComplete": true,
+    "wholePreviewReady": false,
+    "wireValidationVsExpansion": "UNKNOWN",
+    "retrospectiveRepair": false
+  },
+  "materialPreviewDecision": {
+    "document": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-material-decision.md",
+    "documentSha256": "7d11ff0d0fa6e08e366656cb0e9025c4cb42ebd0c1acaff85b982c56ceb7ab78",
+    "status": "READY_AWAITING_EXPLICIT_USER_CHOICE",
+    "recommended": "route1_core_feedback_first",
+    "options": [
+      "route1_core_feedback_first",
+      "route2_conditional_graph_requests_2_with_shared_task_cap8",
+      "route3_verified_strict_output_configuration"
+    ],
+    "notOrdinaryExecutionReauthorization": true,
+    "selected": null
+  },
+  "temporaryDisposalB22AndB24": {
+    "schemaVersion": "navia-exact-owner-disposal/v1",
+    "atUtc": "2026-11-28T03:51:26.030Z",
+    "originalDeleteByUtc": "2026-11-28T07:00:00Z",
+    "withinOriginalCap": true,
+    "roots": [
+      {
+        "rootRef": "579049e9374ce7b6e00cd0f795cbc4f8fd985dcda9628c56155cb68becbaccba",
+        "ownerReceiptSha256": "bba543d2d8bede91e6493f04f4a6537d46ef5c6c138f12e3e1bfcf56a04ef0f8",
+        "removed": true
+      },
+      {
+        "rootRef": "7660a2390aec3685cb273f767a9918043cb95f3c55a6ef5ff4e05234e2b0a3ec",
+        "ownerReceiptSha256": "67e964e87f38e97d923ee69dba55be1ac71cbe412ba0e6fc3c94aee3a4cac7f1",
+        "removed": true
+      }
+    ],
+    "remainingOwnedProcessCount": 0,
+    "processAuditScope": "original_owned_tracker_and_readable_proc_cwd_exe_argv_no_global_environment_reads",
+    "runtimePortFree": true,
+    "allRootsAbsent": true,
+    "originalInstalledSoftwareUntouched": true,
+    "persistentUserCredentialUntouched": true,
+    "noPrefixCleanup": true,
+    "noUnrelatedProcessSignal": true
+  },
+  "closeoutHandback": {
+    "atUtc": "2026-11-28T03:54:05.712Z",
+    "reason": "prepared_material_scope_or_frozen_graph_budget_decision",
+    "eligibleOfflineCloseoutComplete": true,
+    "fullHumanPreviewReady": false,
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-scoped-wire-material-decision-2026-11-28/",
+    "nextOwner": "USER",
+    "nextAction": "Choose route1/2/3; no generic Cookie/browser authorization needed"
+  },
+  "route1": {
+    "selected": true,
+    "graphMaximum": 0,
+    "fullPreviewClaimAllowed": false,
+    "sourceCompletionAllowed": false,
+    "sourceChanges": [
+      "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "scripts/stage_b_b5_3/run_one_bvid.mjs"
+    ],
+    "testChanges": [
+      "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+    ],
+    "existingAudioAndSourceUnchanged": true,
+    "sourceIndependentResult": "SOURCE/TEST and prelaunch READY actual Parfit",
+    "coreWholeTestsPassed": 51,
+    "operationAuthority": "Only v22 control/review permits live; this implementation card itself does not grant external actions",
+    "actualRunId": "gc-b6b-20261128T080908Z",
+    "coreReady": true,
+    "fullReady": false,
+    "actualHumanSteps": "docs/active/project/design/gc-stage-c-visual-workspace/242-core-human-preview.md",
+    "actualUserRequest": "我给删除了 你尝试在同一个浏览器内使用多个不同视频窗口给我看看具体效果",
+    "additionalSources": [
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2"
+      }
+    ],
+    "admittedImplementationFiles": [
+      "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+    ],
+    "currentCoreReady": false,
+    "currentActualOutcome": "V3510B_PROVIDER_UNAVAILABLE",
+    "secondaryFlowExercised": false
+  },
+  "previousSourceBindingBeforeRouteA": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "6ede23334fc1fcb369cc5de7947095bce0da08085f17119f856b09022b1d83a5"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "7e6c1be080b4071138302327b94bedcc1160619bcd93ac29fedc9b8b68408552"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+      "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+      "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+      "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "2b1915d8658eea5a68448daa22e2d098e578af72383f89ba66f36f70fa4a3e02"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+      "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "sha256": "f43d5088ac96474350734c9635a752c95743dc761070e1dfd998cc38dbf03e92"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "00c734f763308f9d512e754a924f6c26aa3d8ec32a2049981be834086fe1a7c3"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+      "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+      "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+      "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+      "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+      "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "sha256": "c5f6616132a14dced3c769229ad320fc5b9d44849937731e1f730ac1c5c93c33"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+      "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+      "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+      "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+      "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+      "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+      "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+      "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+      "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+      "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+      "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+    }
+  ],
+  "routeA": {
+    "scopeDocument": "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-core-route-A.md",
+    "sourceReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-route-A-source-review.json",
+    "coreTests": 65,
+    "terminalChecks": 17,
+    "parentChecks": 14,
+    "sourceSnapshot720": true,
+    "queueProduct": false,
+    "concurrencyProduct": false,
+    "formalPass": false,
+    "preconsumeMetadataCorrection": {
+      "atUtc": "2026-11-28T14:09:21.215Z",
+      "reason": "workcard still carried previous governance hashes; exact new independently reviewed pins refreshed",
+      "paths": [
+        "scripts/verify_v3_execution_control.py",
+        "scripts/test_verify_v3_execution_control_current_fixture.py"
+      ],
+      "noGrantConsumed": true,
+      "noExternalAction": true
+    }
+  },
+  "previousPrivateAssetsDeadlineBeforeRouteA": "2026-11-27T15:00:00Z",
+  "routeAContinuation": {
+    "revision": "v26",
+    "sourceUnchanged": true,
+    "parentAlreadyConsumedNeverReconsume": true,
+    "reviewSha256": "f53dbe60d57a375eec0af8add7b7f10a1fc71938dbe4858cba51df9a57ed6130"
+  },
+  "liveAuthorityOwner": "Only execution-control reviewed bounded operation authorizes live; implementation workcard remains source-only and cannot grant live",
+  "currentSequentialRun": {
+    "runId": "gc-b6b-20261128T132500Z",
+    "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-sequential-core-gc-b6b-20261128T132500Z-terminal.json",
+    "sha256": "9d1e0362e688619223f54201f18661be1b156c3cb93be1b6337e0773f90ed04f",
+    "sourceAttempts": 2,
+    "mediaTasks": 2,
+    "runtimeSynthesize": 1,
+    "providerHttpAttempts": 3,
+    "allViewsEverReady": false,
+    "primaryPartialObservedByCoordinator": true,
+    "primaryPartialNotFormalQualification": true,
+    "actualRunnerExit": 1,
+    "actualRunnerCause": "UNKNOWN",
+    "diagnosticProjectionCause": "confirmed lexical registry binding outside block; private results lost before disposal; never retrospectively reconstruct",
+    "rootDisposed": true,
+    "automaticRetry": false
+  },
+  "closeoutCorrection": {
+    "sourceFiles": [
+      "scripts/stage_b_b5_3/lib/preview_closeout.mjs"
+    ],
+    "testFiles": [
+      "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs"
+    ],
+    "noLiveRetry": true,
+    "sourceReview": "pending",
+    "affectedTestsPassed": 16,
+    "sourceSha256": "3bc6c301e96f9e1be6264ada0d71b40b3d7817a9ce885a396150b915805f191e",
+    "integration": "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-closeout-correction.json",
+    "integrationSha256": "cafbb8b64baf8fdfbeb6aef0daf38d4cc0140ce31e8ee599a4229f60510e47de",
+    "futureCompositionOnly": true,
+    "independentReview": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-sequential-core-closeout-2026-11-28/04-independent-review.json",
+    "independentReady": true
+  },
+  "c4FreshRequest": {
+    "runId": "gc-b6b-20261129T005100Z",
+    "authorizationId": "authorization-gc-b6b-20261129T005100Z",
+    "deleteByUtc": "2026-11-29T03:00:00Z",
+    "authority": "Latest explicit USER asks correctedcloseout with fresh identity for attributable sequential realverification",
+    "actualMediaStarted": true,
+    "parentConsumed": true,
+    "sourceTest94Passed": true,
+    "producerRegression3Passed": true,
+    "prelaunchRevision": "v29",
+    "attributionBeforeDisposalTest3Passed": true,
+    "wholeAffected94Passed": true,
+    "independentOperatorReviewSha256": "c8be1c9814001eb156ca86f0c744931b077bcdddd38a5c664a9f364c0a910d96",
+    "actualReviewResult": "READY_FOR_COORDINATOR_ACTIVATION",
+    "liveActivated": true,
+    "status": "TERMINAL_NEGATIVE_ATTRIBUTED_DISPOSED",
+    "finishedAtUtc": "2026-11-29T01:23:01.719Z"
+  },
+  "c4SourceReview": {
+    "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+    "result": "SOURCE_TEST_READY",
+    "scope": "narrowsecondaryattribution+closeoutcomposition; reported94 and exactrunnerrestoreproofaccepted; notlive"
+  },
+  "c4ActualResult": {
+    "runId": "gc-b6b-20261129T005100Z",
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-sequential-attributable-2026-11-29/",
+    "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-sequential-core-gc-b6b-20261129T005100Z-terminal.json",
+    "terminalSha256": "fbf04c6ca08281f6ce0495ab9d3a65730df9d9fe1431878e8cbb6579848d4d6f",
+    "attributionSha256": "9af2b00afa9ce484ac41fa5855f64cdf27ab9362bafb5f280dc91860b1a75ea1",
+    "attributionPersistedBeforeDisposal": true,
+    "primaryPublicationStatus": "complete",
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "primarySeekLocated": true,
+    "secondaryQualified": false,
+    "secondaryFailureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "secondaryRefusals": [
+      "pending_proof_observation_absent",
+      "callback_no_cache_provenance"
+    ],
+    "exactUnderlyingException": "UNKNOWN",
+    "scope": "Source-observation/provenance branch, not proved fileabsence or cachehitcause",
+    "allViewsEverReady": false,
+    "accounting": {
+      "mediaTasks": 2,
+      "runtimeSynthesize": 1,
+      "providerHttpAttempts": 3
+    },
+    "sourceCausalSyntheticChecks": 2,
+    "rootDisposed": true,
+    "ownedLeaks": 0,
+    "independentOutcomeReview": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-sequential-attributable-2026-11-29/04-independent-review.json"
+  },
+  "historicalCurrentFilesBeforeNativeWebRepair": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "3477e2295b65373967813bbf415aca1347537b10454ea1eb8a91d5ad6516d836"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "b6484110521fbf9d7737e8f2d9ec9dc6b2521035f15b95f53889b5206f769a53"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "dc0435a7caf05fb33bd0a1c302770a22a3e4c31b8cc026e015af842b4047d18e"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+      "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+      "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+      "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "04b98f1a95cda2ea3ee47f1186aaee6b090f8ebe927faacdc63f96ba71aedc48"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+      "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "sha256": "a82615ed78cd3f55e4fda3a4a3d1c0668c676ab636e15f16b55ab4dcd32c547f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "2d2f4edbcb8a1514dea2d81caacd378e2f327da972ad5a6b31c2f6f3856aab81"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+      "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+      "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+      "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+      "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+      "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "sha256": "0eba2736d31536b8e00828a8cf852b05614c05d9e23c48d9f4da8b3ee550cd06"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+      "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+      "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+      "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+      "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+      "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+      "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+      "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+      "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+      "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+      "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+      "sha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+      "sha256": "e6444e908f4a2bf2360dd04a8782b058838c316c9a044307393e7264c026ea30"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+      "sha256": "ff2f3445b815b6c8c0e65859316c62baa9373b6b288bca7bfebfcc9c81724c84"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+      "sha256": "0404d0709543d0cc0e9d34445f217ca514f463d96df120ca1b1118e6fb9c5319"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs",
+      "sha256": "254585b8846dfc5f0c2e9fb60e1114f634d40e2ef46b8be6dabc6278d17f2a41"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+      "sha256": "e29164fb5ca0516d25e8c6a809067464777a7b4e278ffd8ffd5649930955258d"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_observation.mjs",
+      "sha256": "075aae1b92c90233d19d79896015e4ec76889e84d61c9870cc10c5f223366a8c"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+      "sha256": "e7718d17a559ab2a7025bbe947264b002fa00febffb33f39e5344db8fb668298"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs",
+      "sha256": "9ae11925ae1c32b5b6c9a5f9e1aea37209061a843cd3e0017ef86e28f3025fb6"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/source_observation_causal.py",
+      "sha256": "78ee9d8ba7a537485c6525cbbfd21208c181625ff4abc2ec4fea585c13ddfb80"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_failure_attribution.node-test.mjs",
+      "sha256": "67a0bf79b2ad0ea411ecbd573455c65265c97a98809df58c0f79f0b7a6711f6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/primary_failure_attribution.node-test.mjs",
+      "sha256": "db85aaa8d4a3ebea35938ffbd02c7b2b5661bcbc4f93ebf1e5c0f984c3e4cbf8"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/background/index.ts",
+      "sha256": "82813b88ce179b52a850e0b955c0189f81d1ba71855ed484c9b119fc4eea2be7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/native_entry_control.mjs",
+      "sha256": "a71ce34e1ebde48aae96faf3dbf8c18fc2eab8d30bd02196c0d183bb30b55e51"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_entry_control.node-test.mjs",
+      "sha256": "e7ff74347c5ea72af831435bfbee8746a981825b5fbec9f87c9472d5f0790615"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_sidepanel_gesture.node-test.mjs",
+      "sha256": "71c8346972d810479c5d88f436c9d80514e8ca13e9403297b4ac19cf875d790d"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/sidepanel/main.tsx",
+      "sha256": "79761f566d7758b9662c34bdfdbe33e5dfefbe1edfc90693348bb8055cdb086a"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistory.ts",
+      "sha256": "835e12b1a28bd3211a213c8ee7c01068a6eba566cc29ded3416b9f5b08c5f520"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistoryOverlay.test.tsx",
+      "sha256": "ef018ab56ac2fa58e609293d7dcf5081c4cf4b77863587df237db77f3b55ce6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/webpage_preview.mjs",
+      "sha256": "216b4b5949efc4885f938a60acd0119f6abab6f421ac04615bb0e228653aa155"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/web_preview_runtime.py",
+      "sha256": "76d455d0bae94e2e6bb3c124526199457b54df5ae4a87120ca79cc1a2ffd04c1"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/test_web_preview_runtime.py",
+      "sha256": "e8d5dd0a2db525a4ae035e30f0f55d2390b6e2c271cd3128cb17877c00b2cb09"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_preview.node-test.mjs",
+      "sha256": "1c333d304411393f5b1bf81416768d924277917cff1ef021ed08dbc17b630a09"
+    }
+  ],
+  "nativeWebpageRepair": {
+    "result": "docs/active/project/design/gc-stage-c-visual-workspace/242-native-webpage-repair-result-2026-11-29.md",
+    "liveAllowed": false,
+    "humanReady": false,
+    "actualW2Disposed": true,
+    "actualW3Disposed": true,
+    "finalPython": 31,
+    "finalNode": 11,
+    "affectedVitest": 42,
+    "buildExit": 0,
+    "independentReview": "Epicurus OFFLINE_READY; actual W3 remains negative"
+  },
+  "historicalCurrentFilesBeforeW4": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "b47e3538d08b7440191e5f338ca019fbb385b9dc6086d8b9fb4a4660663ad1f7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "4a263b34f2e71263d2b0e005963372c8ed40071cb6a3bd9b9e5c45635f27cc12"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "14af756acf1e8e886f151509473a59d5956f9e9afe20a474a2568473d8948412"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "ad95688c54402054c8c16163b7163489427feca924565f3cbad53c2fe6e66063"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "3477e2295b65373967813bbf415aca1347537b10454ea1eb8a91d5ad6516d836"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "b6484110521fbf9d7737e8f2d9ec9dc6b2521035f15b95f53889b5206f769a53"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "dc0435a7caf05fb33bd0a1c302770a22a3e4c31b8cc026e015af842b4047d18e"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "5133560f33bdbb32e5ce1a07dc118eae44dcf7fc97bed3d121b684a1d67e2ea7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/funasr_llamacpp.py",
+      "sha256": "9d2867e8f9a0b17880ada9c6383e664d18d7ce4382b976017d03b7a753d7bb74"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_provider.py",
+      "sha256": "47b383fbedb9297e97674067b30822fefb01d38468150a6c7da8d60fae1af4c1"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_source_proof_native.py",
+      "sha256": "b3ed68ce77c0994c6fc320bc93b855a90d83f9cbaffd095fa1a4076ac5d8f2fb"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_asr_input_ownership.py",
+      "sha256": "03a8fcac2c019e8d9f2c0e6074f44a6b57647724391d6aa456deed48c68020c7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "04b98f1a95cda2ea3ee47f1186aaee6b090f8ebe927faacdc63f96ba71aedc48"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_audio_lineage.py",
+      "sha256": "8b607eb93e1d955563a60a1c2e5b36517ae786409e66cb2b41657c0d044c1677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "sha256": "40d76aa52f1e03047892f3263fde1fc745507a2b70c17cf6b75bf8105d3e5413"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "sha256": "a82615ed78cd3f55e4fda3a4a3d1c0668c676ab636e15f16b55ab4dcd32c547f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "2d2f4edbcb8a1514dea2d81caacd378e2f327da972ad5a6b31c2f6f3856aab81"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+      "sha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_display_streaming_selection.py",
+      "sha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "b3529bf88e59593c4d97eeb3a43966fc213dd70541807d065df8e58575ad99f9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "sha256": "ced43952d095582fd5cffb33152b770cd2aba2065f4a72dba79376497e8f9f22"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_display_capture.node-test.mjs",
+      "sha256": "9f51f7073d9243973826c6808850e4e152729afbbaf793100b1b45ac36c1ff1f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/privacy.mjs",
+      "sha256": "f11634a4b9f251b46eb56d0baeca17cab1e89d1053a703c77e8514491bd2e838"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/privacy_scan.node-test.mjs",
+      "sha256": "7c27fd254d124aca9aa2223b0e28c41846f776a1aa580e8999e195d1bf28705f"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "sha256": "0eba2736d31536b8e00828a8cf852b05614c05d9e23c48d9f4da8b3ee550cd06"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs",
+      "sha256": "fc469df66b2a2bebc6891e383053bc6afe87e72e147512b79300897b5a38fdde"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/provider_credential_maintenance.mjs",
+      "sha256": "03cee789bd4ba06d8514c829e17db408069db5fa146898e8aadf1cd7ef40ece1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "9b2196c7bc0e959c1a6849d0f3a6dc4ab0cc71187d8631802fa3c73429fdde54"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+      "sha256": "680ed4956ba299dc28d581f0e151aa9f994d55e141dd19a0d991d48f2f820dc7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+      "sha256": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "sha256": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "c4dc8d6fe0086c9770a0bafdf2c528f422ce0ee1275939634df90e7d23eb37b3"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "sha256": "d460e3b0ef0761cb39964d5f8b31cf8818a936ed3907755c2941464de6da30f8"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "d2330ac87d3b56ea06c4104ea6374f2ef6e09c29cd07c507181c6dcc7140b798"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "c237d6b96563ebed796760d2bbf91e7659be8b0a424c850436e0c29fb9f884f8"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+      "sha256": "9d9fab842e46026514e53dfa30faf775ea262eea9fb3d324f24a4e4ea8a1cbfe"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs",
+      "sha256": "0f2f452b791a2f029188bd6f5086750ba81b53bb79f83f44180f6815fa71e4b1"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "d17d93bbdd26b5ce570a774e2f4b82ddc2cde76b00c5d82c2c2c89c3b38735aa"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+      "sha256": "ae51d6c8451bcfff1a55e3e12d6a584d26fe248ca6c6b9912febe7991e296426"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "db872df8feda18f34d93485375cb1a47acbd95c29d9a8ed9db1a7639c8eaf6d0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6f_candidate_invariants.py",
+      "sha256": "154c327d4311edf844430598492d7e220175b817ffd21fd0c9db7fc3c2a52c1d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6d_chapter_balance.py",
+      "sha256": "6f04a36fbf3dd048e3093ed1474350f1c46010d474d7ee1d63a0d5d6cac4aa37"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+      "sha256": "2018c0e0af8cc31daaeaeb945707aea9aefa985066e1e138d11d4d060d4fe580"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+      "sha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+      "sha256": "e6444e908f4a2bf2360dd04a8782b058838c316c9a044307393e7264c026ea30"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+      "sha256": "ff2f3445b815b6c8c0e65859316c62baa9373b6b288bca7bfebfcc9c81724c84"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+      "sha256": "0404d0709543d0cc0e9d34445f217ca514f463d96df120ca1b1118e6fb9c5319"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs",
+      "sha256": "254585b8846dfc5f0c2e9fb60e1114f634d40e2ef46b8be6dabc6278d17f2a41"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+      "sha256": "e29164fb5ca0516d25e8c6a809067464777a7b4e278ffd8ffd5649930955258d"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/source_observation.mjs",
+      "sha256": "075aae1b92c90233d19d79896015e4ec76889e84d61c9870cc10c5f223366a8c"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+      "sha256": "e7718d17a559ab2a7025bbe947264b002fa00febffb33f39e5344db8fb668298"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs",
+      "sha256": "9ae11925ae1c32b5b6c9a5f9e1aea37209061a843cd3e0017ef86e28f3025fb6"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/source_observation_causal.py",
+      "sha256": "78ee9d8ba7a537485c6525cbbfd21208c181625ff4abc2ec4fea585c13ddfb80"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_failure_attribution.node-test.mjs",
+      "sha256": "67a0bf79b2ad0ea411ecbd573455c65265c97a98809df58c0f79f0b7a6711f6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/primary_failure_attribution.node-test.mjs",
+      "sha256": "db85aaa8d4a3ebea35938ffbd02c7b2b5661bcbc4f93ebf1e5c0f984c3e4cbf8"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/background/index.ts",
+      "sha256": "82813b88ce179b52a850e0b955c0189f81d1ba71855ed484c9b119fc4eea2be7"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/native_entry_control.mjs",
+      "sha256": "a71ce34e1ebde48aae96faf3dbf8c18fc2eab8d30bd02196c0d183bb30b55e51"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_entry_control.node-test.mjs",
+      "sha256": "e7ff74347c5ea72af831435bfbee8746a981825b5fbec9f87c9472d5f0790615"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/native_sidepanel_gesture.node-test.mjs",
+      "sha256": "71c8346972d810479c5d88f436c9d80514e8ca13e9403297b4ac19cf875d790d"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/sidepanel/main.tsx",
+      "sha256": "79761f566d7758b9662c34bdfdbe33e5dfefbe1edfc90693348bb8055cdb086a"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistory.ts",
+      "sha256": "835e12b1a28bd3211a213c8ee7c01068a6eba566cc29ded3416b9f5b08c5f520"
+    },
+    {
+      "file": "apps/chrome-extension/src/sessionHistoryOverlay.test.tsx",
+      "sha256": "ef018ab56ac2fa58e609293d7dcf5081c4cf4b77863587df237db77f3b55ce6a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/webpage_preview.mjs",
+      "sha256": "0bc62fd69eb79531d7bfd62049a4b5cbdc299381833a8b04fd0f15bc12fc6265"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/web_preview_runtime.py",
+      "sha256": "0a31b2427540d5cb6d5c4de29a802fcd925414ea36db72a15f83dde8edf57088"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/test_web_preview_runtime.py",
+      "sha256": "1fb8def769af504c89bb548d351697bb22d84d4f1e682e31d7a6a4cbdd18dcc3"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_preview.node-test.mjs",
+      "sha256": "2d72b817c5d078c3f752be9655395da3860b4a82daef5ef6ed39dc35c54ef599"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_environment.node-test.mjs",
+      "sha256": "d3e6fa6273579423cf7f5c61d129bcb77181610325b728b322e5e20062b22677"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/webpage_readiness.node-test.mjs",
+      "sha256": "dd2b3d055483a776c63bcf3de5f3181d738da5fc5e193d282ef5eed7c01fe97e"
+    }
+  ],
+  "runtimeParityCloseout": {
+    "result": "docs/active/project/design/gc-stage-c-visual-workspace/242-runtime-parity-and-stage-c-gap-2026-11-29.md",
+    "liveAllowed": false,
+    "humanReady": false,
+    "actualW4Disposed": true,
+    "python": 39,
+    "nodeEnvironmentAndConsumer": 16,
+    "syntheticReadiness": 1,
+    "productionPythonChanged": false,
+    "fullSuitesRerun": false,
+    "independentReview": "Epicurus OFFLINE_SOURCE_READY and W4 actual fact review"
+  }
+}

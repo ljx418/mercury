@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "navia-c3-actual-concentrated-residual-review/v1",
+  "actualMessageId": "msg_48dc4441172a",
+  "taskId": "task_c1e512ee04ef",
+  "dispatchId": "ctx_88dd67d3d4f2",
+  "outcome": "succeeded_review_only",
+  "verdict": "PARTIAL_NOT_READY",
+  "reviewScope": "Full current SAME24, including carried partial55; source59/report54 matched; read-only no targets executed",
+  "findings": [
+    {
+      "id": "R62-1",
+      "severity": "HIGH",
+      "owner": "attempt_journal.py/task_store.py/concept_graph.py",
+      "refs": [
+        "synthesis.py:1837,2134",
+        "task_store.py:2881-2921,3177-3185",
+        "attempt_journal.py:655-668",
+        "concept_graph.py:1344-1405"
+      ],
+      "kept": "Same serialized request bytes/hash, bounded full marker, consumed+admitted before separate C; SQL commit failure blocks later HTTP",
+      "defect": "Expected sequence checked only after append; dispatch omits initialized state; failure path copies sequence from file and records httpAttempts=1 without committed SQL/dispatch",
+      "required": "Committed expected witness before append, actual boundary counts/finality; injected COMMIT failure holds on-disk charge/no SQL witness/no HTTP/no next append/send"
+    },
+    {
+      "id": "R62-2",
+      "severity": "HIGH",
+      "owner": "generic and Vision provider_settings.py",
+      "refs": [
+        "provider_settings.py:456-459,513-539,724-735,775-788,1069-1083",
+        "vision/provider_settings.py:413-450,520-539",
+        "app.py:899-901"
+      ],
+      "kept": "Exact digest, legacy untrusted migration, distinct trust states, real startup retries",
+      "defect": "Generic enabled CAS rejects intentional same-ID import after tombstone; clear reads ref in separate interval; retry refuses deleted old ref still named by disabled row. Vision can INSERT after expected row deleted and publish loser generation or read prior ref before real transaction",
+      "required": "Atomic expected prior row/ref/state and retirement, deliberate reimport allowed, durable exact legacy/loser cleanup ownership; ordinary real-store save/delete orderings, failed vault cleanup retry and explicit repair"
+    },
+    {
+      "id": "R62-3",
+      "severity": "HIGH",
+      "owner": "task_store.py/concept_graph.py/synthesis.py",
+      "refs": [
+        "task_store.py:2977-3024",
+        "concept_graph.py:2243-2268,1265-1283,1399-1405,1490-1508",
+        "synthesis.py:335-358"
+      ],
+      "kept": "Healthy consumed/admitted/dispatching/terminal flow; stable timeout",
+      "defect": "C lacks worker token/current cancel-revoke fence; DELETE doesn't signal active transport; failed branch overwrites cancelled and drops terminal receipt while counting unsent HTTP; unshielded timeout/wait_for teardown not bounded; receipt closes after graph becomes visible",
+      "required": "Exact worker/intent CAS, terminal-preserving cancellation and bounded transport-close with actual count/failure receipt; success receipt before/with graph publication; ordinary after-B-before-C and active cancellation without refund/resend"
+    },
+    {
+      "id": "R62-4",
+      "severity": "HIGH",
+      "owner": "concept_graph.py graph install/recovery",
+      "refs": [
+        "concept_graph.py:1742-1767,2350-2389,1750-1758,1779-1797"
+      ],
+      "defect": "Final link/charge before CAS; recovery checks only stage then releases while final bytes remain; suppressed stage unlink/fsync marked complete",
+      "required": "Durable exact owned final-install versus preexisting winner proof, reconcile final/stage/reservation before release, close owner resources; fail final DB CAS after link/settle, blocked final cleanup retains charge/retry, verified absence releases exact charge, winner survives"
+    },
+    {
+      "id": "R62-5",
+      "severity": "HIGH",
+      "owner": "concept_graph.py/task_store.py/display_representation/storage.py",
+      "refs": [
+        "concept_graph.py:2540-2636,1831-1923",
+        "task_store.py:3819-3834,3627-3648,540-567,2704-2708,4199",
+        "storage.py:404-412,561-563",
+        "test_v3_concept_graph.py:1844-1859"
+      ],
+      "defect": "Purge deletes bytes before checking active saves; normal completed worker appears live; UNKNOWN unprotected; duplicate graph charge release; task-level purge deletes grant/operation audit and unfinished saves; missing replacement/revoke/startup cleanup; response fence not frozen store transaction and omits original policy/epoch/catalog/layout visibility",
+      "required": "Shared authority and bounded file-read fence all replies; protect LIVE/UNKNOWN ownership before mutations; exact object purge with retained revoked audit, historical authorized reads; pending410 then graph/layout404 after proven bytes/charge purge and operation/replay410"
+    },
+    {
+      "id": "R62-6",
+      "severity": "HIGH",
+      "owner": "claim/input and layout owners",
+      "refs": [
+        "task_store.py:3332-3345,3496-3524,3107-3135",
+        "concept_graph.py:1094-1098,1023-1027,1306-1313,2088-2096,2178-2202",
+        "app.py:4797-4808",
+        "test_v3_concept_graph.py:2269-2277"
+      ],
+      "kept": "Named semantic checks/no-key discovery/preclaim size/revoked replay, layout prior pair/busy improved",
+      "defect": "Duplicate inside transaction bypasses replay auth and double rollback; prechecked immutable buffer rebuilt; claim only SQL count not actual journal witness; B missing adapter/lineage check; stage cleanup suppressed, incomplete old cleanup returns200(testexpects200) but frozen section7 requires503; PATCH finalresponse lacks current source/head/path/hash/reservation/owner fence",
+      "required": "One immutable named snapshot/buffer; authoritative duplicate/claim/send fences; cleanup-incomplete503 keeps winner, next save no reservation until cleanup; postCAS revoke/stale no layout bytes"
+    },
+    {
+      "id": "R62-7",
+      "severity": "HIGH",
+      "owner": "ComprehensionViews.tsx and Python fixture",
+      "refs": [
+        "ComprehensionViews.tsx:984-998,1068-1075",
+        "test_v3_concept_graph.py:112-193,2392-2425"
+      ],
+      "kept": "Served SHA/overlapping-ID negative/both seeks/conflict viewport+positions",
+      "defect": "Action fence must also bind currently displayed task/source/current resolution if projection lags; fixture real shared DB/settings mutation and imported app fake stores/open owners; failing-setup test fails before DB effect and restores test globals itself",
+      "required": "Current displayed action identity fence; scoped real composition with preregistered cleanup/DB/settings/globals/connections; assert failure after mutation and normal teardown"
+    }
+  ],
+  "next": "ONE SAME24 completion in owner order; no requirement waiver/new platform matrix",
+  "methodFactsRetained": [
+    "Final PIPESTATUS[0] observed0 separately from pipeline method deviation",
+    "Unauthorized temp patch staging",
+    "Broad /tmp/patch*.diff deletion, ownership impact UNKNOWN",
+    "Report guard hash typo, protected guard unchanged"
+  ],
+  "formalStageOrPreviewPass": false,
+  "noAutomaticWriterOrRun": true,
+  "atUtc": "2026-11-23T09:54:10.735Z",
+  "heldSource": "docs/active/project/design/gc-stage-c-visual-workspace/59-c3-residual-actual-return-source-hold.json",
+  "all24AndGuardPinsStillMatch": true,
+  "report54StillMatches": true,
+  "ordinaryEnvironmentAuthorityStillMatches": true,
+  "actualPreviousWriter": {
+    "dispatchId": "ctx_2c3c8839d6cf",
+    "state": "succeeded",
+    "stage": "settled",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "coordinatorCausalDecision": {
+    "trigger": "Repeated51/62 same core owner/caller and ordinary-oracle omissions",
+    "classification": "product state transition and fixture proof incompleteness, not new environment/harness cap",
+    "evidence": "actual62 read-only full source and caller trace",
+    "alternative": "Reuse frozen architecture and real owner transactions, pair each transition with falsifying ordinary case; no new framework/full gate",
+    "admission": "Explicit coordinator same-workpack source/L0L1 follow-up under existing USER offline purpose/process approval, not review-authorized automatic writer"
+  }
+}

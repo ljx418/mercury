@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-hpreview-post-v98-successor-admission-decision/v1",
+  "decision": "user_approved_exact_admission_only_delta",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v98-successor-admission.md",
+  "predecessorCloseoutSha256": "de988d45392e8450d6a0f8994fc2103f61c3e67c4f3c14ef698d31ce2435677a",
+  "allowedAdmissionFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py"
+  ],
+  "additionalBehaviorFilesAllowed": [],
+  "externalEffectsDuringImplementation": 0,
+  "replaysAllowed": false,
+  "activatesAnyOperation": false,
+  "followupRequiresFreshPairedAdmission": true,
+  "addsOperationAllowance": false
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-hpreview-post-v98-offline-approval/v1",
+  "decision": "user_approved_exact_offline_correction",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v98-layout-proof-scope.md",
+    "sha256": "8e417214c47812538c8c9e4beaa5cd8faf7f5b5cad53bdd7b0b1f7297779cda3"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v98-execution-closeout.json",
+    "sha256": "de988d45392e8450d6a0f8994fc2103f61c3e67c4f3c14ef698d31ce2435677a"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "69f137e205f9bc31b9b9c775ed2c8dff7caf812b6f02d011788508d47e45a806",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "93914f6656387b6cdff747290b4d32d14d251bb62b7bfb5847c84537aff76908"
+  },
+  "finalIndependentReviewRequired": true,
+  "externalActionsAllowed": false,
+  "activatesAnyOperation": false,
+  "conditionalFollowup": {
+    "freshLocalQualificationsMaximum": 1,
+    "freshDualPreviewsMaximum": 1,
+    "requiresFreshPairedAdmission": true,
+    "dualRequiresSameBuildLocalQualification": true,
+    "v98ReplayAllowed": false
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "navia-s5-guard-binding-proposal/v1",
+  "atUtc": "2026-11-24T11:27:53.508Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/216-user-s5-guard-binding-approval.json",
+  "status": "INDEPENDENT_READY_FOR_EXACT_BINDING_ONLY_VERSION",
+  "owner": "Codex sole implementation writer after actual READY",
+  "oldTools": {
+    "guard": {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation/sitecustomize.py",
+      "sha256": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+      "bytes": 28918
+    },
+    "carrier": {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation/isolated_entry.py",
+      "sha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+      "bytes": 6069
+    }
+  },
+  "destination": {
+    "root": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb",
+    "guard": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py",
+    "carrier": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py",
+    "mode": "0700 root,0600 source files,never imported/executed before separate qualification admission"
+  },
+  "replacements": [
+    {
+      "owner": "native ASR launcher",
+      "source": "services/local-runtime/navia_runtime/modules/media_companion/asr/asr_sandbox_launcher.py",
+      "before": "2bac71d82baaa16d3388083e175c9b19c12f3a086148512745ee03c486297212",
+      "after": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06"
+    },
+    {
+      "owner": "display sandbox package Python chain",
+      "source": "services/local-runtime/navia_runtime/modules/media_companion/display_representation",
+      "before": "93c81166fce1fd7c62716f64da1f3e15efec46dddc08a3d6d6ec02b6983ef86d",
+      "after": "4193a119c35aab0b68014f913f25a20438f15448fdb255949a94265c3b32e267"
+    }
+  ],
+  "displayChain": {
+    "algorithm": "SHA256 of newline-joined sorted filename + space + content SHA256, no trailing newline; exactly existing guard algorithm",
+    "members": [
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/__init__.py",
+        "bytes": 1427,
+        "sha256": "4bc20344634fcb5c27bba12fa0340b9494aa57a51d051bf4bfb36d2e08365984"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/admission.py",
+        "bytes": 14793,
+        "sha256": "1ba5c55e232b108d92fa0f81aab885a6179f098881d70c1046fba85b9b4a1f7d"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/capability.py",
+        "bytes": 7751,
+        "sha256": "b89ed324815bace06e26155c678c403c1de7f7e82f90fa93d7682337079193f4"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+        "bytes": 9357,
+        "sha256": "6e9772c4dce73132fb58ac6dae2d51c2766c5af3dfde95d8e1128fefbae28c61"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/identity.py",
+        "bytes": 2166,
+        "sha256": "3982f8ec5b2bd97cc0425312c6e2a4ee56d45fcfcba8cd153ba8ca2bdc8b2517"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/isolation.py",
+        "bytes": 36171,
+        "sha256": "79412c7c187469737a9102e27c0b38bfcc6a44e55a4d1f9c45890c7b00bb72a8"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/journal.py",
+        "bytes": 8501,
+        "sha256": "04cfb8550623d00da54883b40f52540a43c80f5124cd25233f38f4d965dcd4eb"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/phase_watchdog.py",
+        "bytes": 12846,
+        "sha256": "f58109952b6e0e82c2274f8075a3a52b21c0290bd3c76ad455e31d93ff6d485a"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/pixels.py",
+        "bytes": 13055,
+        "sha256": "033baeda91686ece96e278ac54c957153a765a10fd6ae0ccf20802fe351b845a"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/rational.py",
+        "bytes": 7605,
+        "sha256": "47f7061c047e2e842816b492733c2c25b490505ca1ca532000e944397f0ff8d7"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/sandbox_bootstrap.py",
+        "bytes": 8689,
+        "sha256": "0d4bc094c6c4d000ac56ce570e249d9e1a3ba96d4f62781f5dfa5f8920cd258b"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/sandbox_launcher.py",
+        "bytes": 2446,
+        "sha256": "1e85d479ae5e150e0de3ff28f4296e17096f82828ae3594f1912271866973688"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/seek.py",
+        "bytes": 2025,
+        "sha256": "6c13037882ca5dccd9adc3f08fe87ef932fc16cb7967bafc23b3d32d6a501ed1"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py",
+        "bytes": 96154,
+        "sha256": "1535339e6ef6ae5711a27225b9bd87c30890f992ab45556e6bbcdd096c986cf9"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+        "bytes": 28424,
+        "sha256": "e8f28c954a4ab3f46b735e8ed226a87f761d8c0fc9d9a014d608652b6d1ecbfd"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/worker.py",
+        "bytes": 30164,
+        "sha256": "04d8030c366f9890032e929d3197907528b981d4beb0b66fffd7485930c8478d"
+      }
+    ],
+    "sha256": "4193a119c35aab0b68014f913f25a20438f15448fdb255949a94265c3b32e267"
+  },
+  "nativeProcessSha256": "4c2a2188afb904b2e32d60cfd538ec7e0c0b3a79135423f05e61dc59efc69920",
+  "candidate": {
+    "guardSha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+    "guardBytes": 28918,
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "carrierBytes": 6069
+  },
+  "invariants": [
+    "Exactly two 64-character digest literal substitutions",
+    "Masking those exact constants produces identical old/new UTF8 bytes and ordered AST",
+    "No guard branch, syscall,root,network,credential,allowlist,permission,threshold,timeout,budget or GUARD_VERSION change",
+    "Original sources/pins/evidence untouched; old private qualification remains stale",
+    "Current22 product/test source hold215 unchanged",
+    "Create a distinct code version, no old DATA traversal/reuse",
+    "Later qualification binds current full source/build/interpreter/inputs and new owned DATA, exact original exits/custody/deletion receipts"
+  ],
+  "review": {
+    "required": "Actual noncontributor READY_FOR_BINDING_ONLY_VERSION before creation",
+    "candidateNotWritten": true,
+    "executionAllowed": false,
+    "actualDispatch": {
+      "atUtc": "2026-11-24T11:29:12.584Z",
+      "delivery": "reopened",
+      "followUpOf": "ctx_b8cc38c16c48",
+      "dispatchId": "ctx_ecb3e1ced8a8",
+      "taskId": "task_151c8c9f8851",
+      "runId": "run_1ea7a478c234",
+      "state": "ready",
+      "agent": "codex",
+      "terminal": "term_4c4d7db48ac9cd35e9ce76676fd62e20",
+      "scope": "Read-only independent prospective exact digest binding review217; not source implementation or acceptance",
+      "workerDoneReceived": false
+    },
+    "actualReturn": {
+      "messageId": "msg_770e1346e323",
+      "taskId": "task_151c8c9f8851",
+      "dispatchId": "ctx_ecb3e1ced8a8",
+      "outcome": "succeeded",
+      "verdict": "READY_FOR_BINDING_ONLY_VERSION",
+      "receivedAtUtc": "2026-11-24T11:30:16.315Z"
+    }
+  },
+  "stagePass": false
+}

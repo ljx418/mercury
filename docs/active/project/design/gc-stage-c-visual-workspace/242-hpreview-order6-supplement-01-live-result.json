@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "navia-order6-real-transport-closeout/v1",
+  "runId": "hpreview-o6-supplement-01-20261213T075553Z",
+  "planSha256": "725b96896d758dea53c67011ab20e153e5430b79dae88a06420660ced30218cf",
+  "reviewSha256": "3ab189254dc10fa3c965a0e2de80cabebceb4c1e8e6280a09ac756364acb6c0e",
+  "debitSha256": "aa5b18060f55dc3ed47255730660694d8ac3e2bc593b1bfbf1bdc13c821891ca",
+  "supervisorExitCode": 1,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-real-transport-supervisor-result/v1",
+    "runId": "hpreview-o6-supplement-01-20261213T075553Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": true,
+    "ownedNamespaceEmpty": true,
+    "ownedMountUnmounted": true,
+    "failurePhase": null,
+    "operation": {
+      "schemaVersion": "navia-order6-real-transport-worker/v1",
+      "status": "refused",
+      "phase": "workspace",
+      "ownedProcessesClosed": true,
+      "browserIsolationProved": true,
+      "brokerRuntimeBound": false,
+      "runtimeResult": null,
+      "effects": {
+        "runtimeStarts": 1,
+        "browserStarts": 1,
+        "publicIdentityRequests": 1,
+        "brokerRequests": 0,
+        "privateClaims": 0,
+        "providerRequests": 0,
+        "graphRequests": 0,
+        "publications": 0,
+        "uploads": 0,
+        "videoNavigations": 0,
+        "ordinaryAcquisitions": 0,
+        "asrRequests": 0,
+        "retries": 0,
+        "cookieReadAttempts": 0
+      },
+      "runtimeStartup": {
+        "spawnObserved": true,
+        "spawnFailed": false,
+        "bootstrapSent": true,
+        "readyAccepted": true,
+        "parentCode": null,
+        "childCode": null,
+        "terminal": {
+          "observed": true,
+          "exitCode": null,
+          "signal": "SIGINT"
+        }
+      },
+      "publicIdentityOutcome": "accepted",
+      "observedRequests": {
+        "metadataSends": null,
+        "mediaSends": null
+      }
+    }
+  },
+  "realTransportReached": false,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false,
+  "activatesAnyOperation": false
+}

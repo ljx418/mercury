@@ -42,7 +42,7 @@ export function collectBilibiliPageState(documentRef: Document, href: string): B
   const partCount = Math.max(1, pages.length || positiveInteger(videoData.videos) || 1);
   const requestedPart = Math.min(location.partIndex, partCount);
   const selectedPart = pages[requestedPart - 1] ?? pages[0] ?? null;
-  const video = documentRef.querySelector<HTMLVideoElement>("video");
+  const video = selectBilibiliPlaybackElement(documentRef);
 
   const bvid = cleanString(videoData.bvid) || cleanString(initialState.bvid) || location.bvid;
   const cid =
@@ -87,6 +87,14 @@ export function collectBilibiliPageState(documentRef: Document, href: string): B
     currentTimeSeconds,
     transcriptAvailability: resolveTranscriptAvailability(documentRef, playInfo)
   };
+}
+
+export function selectBilibiliPlaybackElement(documentRef: Document): HTMLVideoElement | null {
+  const roots = documentRef.querySelectorAll("#bilibili-player");
+  if (roots.length > 1) return null;
+  // A known but empty player root must not send the seek to an unrelated video.
+  const candidates = (roots[0] ?? documentRef).querySelectorAll<HTMLVideoElement>("video");
+  return candidates.length === 1 ? candidates[0] : null;
 }
 
 export function readAssignedJson(documentRef: Document, assignmentName: string): UnknownRecord {

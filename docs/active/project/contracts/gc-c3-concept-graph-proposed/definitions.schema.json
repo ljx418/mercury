@@ -1,0 +1,890 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1",
+  "title": "PROPOSED coordinator-v3 C3 definitions",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "PROPOSED_NOT_APPROVED_NOT_FROZEN",
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Uuid": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "Uuid4": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "Uuid5": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "TaskId": {
+      "type": "string",
+      "pattern": "^media_task_[a-f0-9]{32}$"
+    },
+    "SourceIdentity": {
+      "type": "string",
+      "pattern": "^portal:bilibili:BV[A-Za-z0-9]{10}:[^:\\s]+:[^:\\s]+$"
+    },
+    "EvidenceId": {
+      "type": "string",
+      "pattern": "^(?:mtr|mev)_[a-f0-9]{32}$"
+    },
+    "ConceptNodeId": {
+      "type": "string",
+      "pattern": "^concept_[a-f0-9]{16}$"
+    },
+    "ConceptEdgeId": {
+      "type": "string",
+      "pattern": "^edge_[a-f0-9]{16}$"
+    },
+    "CandidateKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "Relation": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "contradicts",
+        "causes",
+        "precedes",
+        "co_occurs_with",
+        "generalizes",
+        "specializes",
+        "qualifies"
+      ]
+    },
+    "EvidenceIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/EvidenceId"
+      }
+    },
+    "SeekMs": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    "ExpectedInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "taskRevision",
+        "sourceIdentity",
+        "semanticGenerationId",
+        "evidenceCatalogSha256",
+        "derivativeSha256"
+      ],
+      "properties": {
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+        },
+        "taskRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceIdentity": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/SourceIdentity"
+        },
+        "semanticGenerationId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+        },
+        "evidenceCatalogSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "derivativeSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "Recipient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerId",
+        "modelId",
+        "endpointClass",
+        "structureMode",
+        "endpointOrigin",
+        "providerConfigSha256"
+      ],
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "endpointClass": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "structureMode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "endpointOrigin": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#@]+$"
+        },
+        "providerConfigSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "Position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        }
+      }
+    },
+    "Viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
+        }
+      }
+    },
+    "Positions": {
+      "type": "object",
+      "maxProperties": 48,
+      "propertyNames": {
+        "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ConceptNodeId"
+      },
+      "additionalProperties": {
+        "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Position"
+      }
+    },
+    "LiveState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "semanticAuthorityEpoch",
+        "sourceAuthorityEpoch",
+        "acquisitionPolicyId",
+        "acquisitionPolicyRevision",
+        "sourceAuthorityState"
+      ],
+      "properties": {
+        "semanticAuthorityEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sourceAuthorityEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "acquisitionPolicyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "acquisitionPolicyRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceAuthorityState": {
+          "const": "published"
+        }
+      }
+    },
+    "Counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durableAdmissions",
+        "httpAttempts",
+        "taskAdmissions",
+        "nodesPublished",
+        "edgesPublished",
+        "elapsedMs"
+      ],
+      "properties": {
+        "durableAdmissions": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "httpAttempts": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "taskAdmissions": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            }
+          ]
+        },
+        "nodesPublished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "edgesPublished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 96
+        },
+        "elapsedMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "durableAdmissions": {
+                "const": 0
+              }
+            },
+            "required": [
+              "durableAdmissions"
+            ]
+          },
+          "then": {
+            "properties": {
+              "httpAttempts": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "httpAttempts": {
+                "const": 1
+              }
+            },
+            "required": [
+              "httpAttempts"
+            ]
+          },
+          "then": {
+            "properties": {
+              "durableAdmissions": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "taskAdmissions": {
+                "const": 0
+              }
+            },
+            "required": [
+              "taskAdmissions"
+            ]
+          },
+          "then": {
+            "properties": {
+              "durableAdmissions": {
+                "const": 0
+              },
+              "httpAttempts": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoreBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "taskRevision",
+        "sourceIdentity",
+        "semanticGenerationId",
+        "evidenceCatalogSha256",
+        "derivativeSha256",
+        "sourceAdapterId"
+      ],
+      "properties": {
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+        },
+        "taskRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceIdentity": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/SourceIdentity"
+        },
+        "semanticGenerationId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+        },
+        "evidenceCatalogSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "derivativeSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "sourceAdapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeId",
+        "label",
+        "kind",
+        "evidenceIds",
+        "seekMs"
+      ],
+      "properties": {
+        "nodeId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ConceptNodeId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "claim"
+          ]
+        },
+        "evidenceIds": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/EvidenceIds"
+        },
+        "seekMs": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/SeekMs"
+        }
+      }
+    },
+    "Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edgeId",
+        "sourceNodeId",
+        "targetNodeId",
+        "relation",
+        "evidenceIds"
+      ],
+      "properties": {
+        "edgeId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ConceptEdgeId"
+        },
+        "sourceNodeId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ConceptNodeId"
+        },
+        "targetNodeId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ConceptNodeId"
+        },
+        "relation": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Relation"
+        },
+        "evidenceIds": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/EvidenceIds"
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipient",
+        "grantId",
+        "receiptSha256"
+      ],
+      "properties": {
+        "recipient": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Recipient"
+        },
+        "grantId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "receiptSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "Grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "grantId",
+        "operationId",
+        "purposeId",
+        "expectedInput",
+        "inputSha256",
+        "recipient",
+        "confirmedAt",
+        "sourceAuthorityEpoch",
+        "semanticAuthorityEpoch",
+        "acquisitionPolicyId",
+        "acquisitionPolicyRevision",
+        "sessionBindingSha256",
+        "revokedAt"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "navia-concept-grant/v1"
+        },
+        "grantId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "operationId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "purposeId": {
+          "const": "concept-graph-grounded-v1"
+        },
+        "expectedInput": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ExpectedInput"
+        },
+        "inputSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "recipient": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Recipient"
+        },
+        "confirmedAt": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+        },
+        "sourceAuthorityEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "semanticAuthorityEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "acquisitionPolicyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "acquisitionPolicyRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sessionBindingSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256",
+          "description": "Issuance audit SHA256 of canonical {sessionId,runtimeInstanceId,extensionOriginSha256}, not a bearer lookup or token digest; later session expiry/reconnect does not erase the bounded operation grant."
+        },
+        "revokedAt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+            }
+          ]
+        }
+      }
+    },
+    "GraphRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graphGenerationId",
+        "graphPayloadSha256",
+        "graphBytesSha256"
+      ],
+      "properties": {
+        "graphGenerationId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+        },
+        "graphPayloadSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "graphBytesSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "LayoutRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layoutPayloadSha256"
+      ],
+      "properties": {
+        "layoutPayloadSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    },
+    "OutboundEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "kind",
+        "timestampStartMs",
+        "timestampEndMs",
+        "text"
+      ],
+      "properties": {
+        "evidenceId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/EvidenceId"
+        },
+        "kind": {
+          "enum": [
+            "transcript",
+            "ocr_block",
+            "vision_caption"
+          ]
+        },
+        "timestampStartMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "timestampEndMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        }
+      }
+    },
+    "InstallIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intentId",
+        "taskId",
+        "ownerKind",
+        "ownerId",
+        "stagingPath",
+        "finalPath",
+        "byteSha256",
+        "byteLength",
+        "reservationId",
+        "ownership",
+        "reusedOwnerId"
+      ],
+      "properties": {
+        "intentId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+        },
+        "ownerKind": {
+          "enum": [
+            "graph",
+            "layout"
+          ]
+        },
+        "ownerId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "stagingPath": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^concept-staging/[A-Za-z0-9_/-]+/(graph|layout)\\.json$"
+        },
+        "finalPath": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^concept-(generations|layouts)/[A-Za-z0-9_/-]+(?:\\.json|/graph\\.json)$"
+        },
+        "byteSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "reservationId": {
+          "type": "string",
+          "pattern": "^res_[a-f0-9]{32}$"
+        },
+        "ownership": {
+          "enum": [
+            "owned",
+            "reused"
+          ]
+        },
+        "reusedOwnerId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ownership": {
+                "const": "reused"
+              }
+            },
+            "required": [
+              "ownership"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reusedOwnerId": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reusedOwnerId": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SendIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intentId",
+        "taskId",
+        "lineageId",
+        "purpose",
+        "operationId",
+        "recipientSha256",
+        "requestSha256",
+        "phase",
+        "admittedSequence",
+        "ownerPid",
+        "ownerStart",
+        "receipt",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "intentId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "taskId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+        },
+        "lineageId": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+        },
+        "purpose": {
+          "enum": [
+            "synthesis",
+            "concept"
+          ]
+        },
+        "operationId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+            }
+          ]
+        },
+        "recipientSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "requestSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "phase": {
+          "enum": [
+            "prepared",
+            "admitted",
+            "dispatching",
+            "terminal",
+            "uncertain"
+          ]
+        },
+        "admittedSequence": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          ]
+        },
+        "ownerPid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ownerStart": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "receipt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/receipt/v1"
+            }
+          ]
+        },
+        "createdAt": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+        },
+        "updatedAt": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "concept"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "properties": {
+              "operationId": {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  "admitted",
+                  "dispatching"
+                ]
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "admittedSequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

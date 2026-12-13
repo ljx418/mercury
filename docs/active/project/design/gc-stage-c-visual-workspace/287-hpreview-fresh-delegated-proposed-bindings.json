@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-hpreview-fresh-delegated-proposed-bindings/v1",
+  "status": "PENDING_USER_APPROVAL",
+  "proposal": 286,
+  "design": "docs/active/project/design/gc-stage-c-visual-workspace/286-hpreview-fresh-delegated-admission.md",
+  "designSha256": "314e3338c00e1334e193d85d4f85f547cf86dfd0fc8cbe3f37eec249280e9fed",
+  "independentDecisionReview": "READY_TO_SUBMIT",
+  "filesProposedForOfflineBinding": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/286-hpreview-fresh-delegated-admission.md": "314e3338c00e1334e193d85d4f85f547cf86dfd0fc8cbe3f37eec249280e9fed",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "59453f6a84679d2fe59898296ae238018bce12acc19396bf474ca15efee44fe8",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "32f60c461e472f1d289770bd60ab7c1d6a5168e2be8a3a0c2748a68c1fee5b2a",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "788061f16b3a82150052f767b422b026ab53d4bc7d47fbe091dfbaf73638be1a",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "2c67973bfb077f745c1122008fdcfb9f036214d546a27442cc296767f11c86e5",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "521dc9b46d50244ada6c024191c945422686a064febf463dd1e21ea8b0e614ff",
+    "scripts/verify_v3_execution_control.py": "2c9326597acef911e99260aae338e1d9c9106108113d45adc38c3fc3266706f8",
+    "scripts/test_verify_v3_execution_control.py": "5ca52d5cf004cc2f7415d111089e2926bbe2fe5c572ae51c40777f5626e25bb1",
+    "scripts/verify_v3_stage_packet.py": "692b45f1dccdddac4225f6e661f70d90487aaa42564a66304ac65cf066a6917f",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9b64706416a2bb7fecfdc4536c7615b4a630734539bfee5a43ecbec411e03814",
+    "docs/active/project/design/v3-execution-control.json": "a63aca2ec1960b20b451dfb4ea2aaf268105aa3fd1c6fe87bdcc0f694810e937",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "87310919ed7b6b15c4be50fbb34225364c7e4c661365e45e8a55893587ee123c",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "ab8262dde9404a3cd802e6926644326e08ca50eb4c285439b2d1132c088674a3"
+  },
+  "existingConsumedRun": "gc-b6b-20261205T120449Z",
+  "existingConsumedApproval": 278,
+  "offlineExternalActionsMaximum": 0,
+  "liveActivationAllowed": false,
+  "newRunId": null,
+  "absoluteWindow": null
+}

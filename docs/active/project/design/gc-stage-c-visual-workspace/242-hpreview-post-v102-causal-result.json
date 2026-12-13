@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-hpreview-post-v102-causal-result/v1",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-causal-approval.json",
+    "sha256": "cb4bb6ca47473542d00442391b67a639e55ca534ca01ca19d1a5e1a1b1a92132"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-closeout.json",
+    "sha256": "950d5ac3f631ef4d432225ad883c8e15b80333bf981195e2219c039fce6f7eee"
+  },
+  "test": {
+    "path": "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+    "sha256": "8f5b329b5840e19ade9da646f0f4a37121a22365765b28576ab65040d4cd7974",
+    "command": "unshare --user --map-current-user --net /usr/bin/node ./node_modules/vitest/vitest.mjs run --maxWorkers=1 src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+    "workingDirectory": "apps/chrome-extension",
+    "passed": 65,
+    "failed": 0
+  },
+  "governance": {
+    "positiveChecks": 2,
+    "invalidMutationsRejected": 5
+  },
+  "projectionDeletes": {
+    "sameVideoTracking": 0,
+    "snapshotMismatch": 1,
+    "transientSwitch": 1,
+    "sustainedSwitch": 1
+  },
+  "review": {
+    "independent": true,
+    "agentId": "01a25fb8-5203-7583-a3a9-6a7783c7b623",
+    "result": "READY_TEST_ONLY"
+  },
+  "externalActions": 0,
+  "productionBehaviorChanged": false,
+  "historicalTrigger": "unknown",
+  "realOperationActivated": false,
+  "stagePass": false
+}

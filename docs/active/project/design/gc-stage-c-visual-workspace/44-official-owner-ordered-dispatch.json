@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "navia-c3-owner-ordered-official-dispatch/v1",
+  "atUtc": "2026-11-23T03:50:38.702Z",
+  "dispatch": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_e4627058b978",
+    "dispatchId": "ctx_aab98dd41057",
+    "taskId": "task_3fd8a230576a",
+    "runId": "run_1ea7a478c234",
+    "terminal": "term_d2c13f319c036e7e57b06b463dcbc2c6",
+    "state": "ready",
+    "agent": "claude",
+    "role": "sole_original_chain_owner_ordered_c3_repair",
+    "scope": "docs/active/project/design/gc-stage-c-visual-workspace/41-c3-owner-ordered-workpack.md",
+    "sourceWritesAllowed": true,
+    "pythonTargetTestsAllowed": true,
+    "extensionAffectedL0L1Allowed": true,
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
+  },
+  "priorTask": "task_9a34eebffbb5",
+  "priorActualMessage": "msg_04e659789ad0",
+  "priorState": "succeeded/settled/exited/released",
+  "sourceBefore": "docs/active/project/design/gc-stage-c-visual-workspace/43-c3-owner-ordered-current-before.json",
+  "sourceBeforeSha256": "daca8fa5a3af008f65d5809c1bbc5ce5280dfb96ae9a0938247e5d2ef5bfdff3",
+  "environment": "docs/active/project/design/gc-stage-c-visual-workspace/42-c3-l1-environment-receipt.json",
+  "environmentSha256": "5588f63c1ac02e4b3bb3bc921a265d652cd0b0be1bf8dd21fc255d8ccaa8326d",
+  "environmentPreflight": true,
+  "pythonProductTestsRun": false,
+  "meaning": "Ready is not implemented or passed;2 Python/2 TS L1 only with unchanged conftest/guard, no full/live",
+  "coordinatorTerminal": "term_91e445ab-3616-4fb3-b674-c022948e3ab9"
+}

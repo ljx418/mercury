@@ -3,8 +3,8 @@
 本文件是后继 packet 的完整设计输入，不是已经批准的产品 schema 或正式签署。
 实际机器门读取 execution-control；历史独立 I1 已有指定范围通过，不能把
 本表旧坐标当成重开 I1 的指令。实际版本/样本冻结前不能用本表执行真实验收。
-近期目标按 `07-stage-c-fast-path.md` 为 Stage C 验收后 H-preview，
-不等待 D/R/K 正式终验，也不把预览反馈代替下述 E3 签署。
+近期目标按 `07-stage-c-fast-path.md` 先完成风险分级准入并交付 H-PREVIEW，
+收集反馈后继续 Stage C 正式出门；不把预览反馈代替下述 E3 签署。
 
 ## 1. 已有 H01–H10 不重编号
 

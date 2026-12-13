@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "navia-c3-freeze/v1",
+  "status": "approved",
+  "approvedBy": "Codex",
+  "approvedAtUtc": "2026-11-28T02:57:44.137Z",
+  "coordinatorRevision": "evidence-scoped-wire-v4",
+  "contractChange": "model_wire_explicit_group_scope_exact_decode_final_witness_unchanged",
+  "implementationAllowed": true,
+  "localSyntheticTestsAllowed": true,
+  "visibleActionAllowed": false,
+  "semanticReviewAllowed": false,
+  "fullGatesAllowed": false,
+  "approval": {
+    "userRecord": "docs/active/project/design/gc-stage-c-visual-workspace/14-user-c3-purpose-approval-2026-11-22.md",
+    "userRecordSha256": "cc01ed1319fe205237791134c09ff3493f2d40482aeb5a3c41404df21009c326",
+    "independentReview": "independent-review.json",
+    "independentReviewSha256": "ea4306acc6fab4dfbe00251be2d254daab67a91d351b4eab43049c87d065dc83",
+    "result": "READY_FOR_OFFLINE_IMPLEMENTATION"
+  },
+  "promotion": {
+    "sourceRoot": "docs/active/project/contracts/gc-c3-concept-graph-guided-v3",
+    "originalManifestSha256": "29fdfccea817c58e695768c8474c52a175620dae38fe3c1835f50329af0b6173",
+    "architecture": "docs/active/project/design/gc-stage-c-visual-workspace/242-evidence-scoped-wire-proposal.md",
+    "architectureSha256": "fa29d012e602bd00df0b885e883f2df2c2ab3fb9f770d4d0c0dcebe46fc682f5",
+    "allowedTransformation": "New scoped model transport+explicit policy encoding/prompt; normative decoding prose; review/freeze/manifest. Other12schema bytes, final validator/witness, Provider, budgets unchanged."
+  },
+  "payloads": [
+    {
+      "file": "README.md",
+      "sha256": "a421f33750f28610333f32efc3c30a7c2ba67ae6e53ef974369c7aeaf1319804"
+    },
+    {
+      "file": "candidate.schema.json",
+      "sha256": "ae4ebb6afda64f4a822159de033bbd2d8bd66a54c9de29ccab8ab3c3f5e777df"
+    },
+    {
+      "file": "contract.md",
+      "sha256": "cc7b8c9eff4f8118fdc3949c8efc1c4973847d9c2df31947dc82e51356d56b14"
+    },
+    {
+      "file": "definitions.schema.json",
+      "sha256": "720d0ef70a4313159f62d57a3b739b432212dc016520f0567d670c14a9d55d42"
+    },
+    {
+      "file": "error.schema.json",
+      "sha256": "c55bf5a9b307a4b5bb134875af03804a9304ea44c8594116ee6d25016b8acdfb"
+    },
+    {
+      "file": "graph.schema.json",
+      "sha256": "fa81927a7e28f2da18a3ec0c681c7fb05d59ae71c4b9d53846cfe509702c7f85"
+    },
+    {
+      "file": "independent-review.json",
+      "sha256": "ea4306acc6fab4dfbe00251be2d254daab67a91d351b4eab43049c87d065dc83"
+    },
+    {
+      "file": "journal-continuity.schema.json",
+      "sha256": "dae84f46d0a5e2fad601360541135d340944870c9e9260b8881d2c00b5918225"
+    },
+    {
+      "file": "layout-request.schema.json",
+      "sha256": "f8f03725f656ad436f7249c8be1a76dcc8eceefbeff517e34290759943d81895"
+    },
+    {
+      "file": "layout.schema.json",
+      "sha256": "8bdf3d760f9a6c7deb0206db4033d00b5691bc4b11c5c9d5a2759c06939272fc"
+    },
+    {
+      "file": "operation.schema.json",
+      "sha256": "6c637a9c17368bc28f9fa4093bce61bc75576cb505a62ec4e46828d1078d810b"
+    },
+    {
+      "file": "policy.json",
+      "sha256": "f987126a1d580094e77ec4df591b1b95058da4e4c8f341b476c8f7a4a8a16b33"
+    },
+    {
+      "file": "receipt.schema.json",
+      "sha256": "e44a6915b3a7300af1c2e51867c28188faf3037cf8a3d918629e8cc2e856e9f9"
+    },
+    {
+      "file": "request.schema.json",
+      "sha256": "059b3cef82f3043bc1ba6f380505771b4dd0fcb113cda5d0bd7998957beb0103"
+    },
+    {
+      "file": "status.schema.json",
+      "sha256": "d57eb59157db09c95ece89976488af1b3719e9f8cbe2655e9af70405dbda4d98"
+    },
+    {
+      "file": "transport.schema.json",
+      "sha256": "f9e30b61af4bd827b88783aa5abebfe57bda006d372ca94273f87ef3431e21a0"
+    },
+    {
+      "file": "wire.schema.json",
+      "sha256": "7d4d2adba4c6f08db40b9b675b603d3d61bca3609f87fd60522366e90081672a"
+    }
+  ]
+}

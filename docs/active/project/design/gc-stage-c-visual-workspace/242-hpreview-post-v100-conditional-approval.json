@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-hpreview-post-v100-conditional-approval/v1",
+  "decision": "批准下一次准入方案。先把测试文件保留在审查清单、移出运行冻结，并用最终候选的实际字节做扣账前正负对照；复核通过后，依次执行一次新本地资格和一次全新双视频。不重跑 V100，strict 请求字节不变就不重复合成资格。",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v100-execution-pin-and-admission.md",
+    "sha256": "be45559a39e7db56270acbee8daeca9e69c9e91c474d4501fb30fd433558a7b2"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v100-execution-closeout.json",
+    "sha256": "f40590e816384118bca14af9c805b1be35c8bd45dceb89fb6dd3a9ffbd8b3135"
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "1919a2b56521a263cfb41d2b79250b8327d9ccc191eb9de2cd2698a0400d5b18",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "a971e26315a1d49538a8352d6ed2ab2a6ecee0769fe19bef9280dd7fd7ae4119",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "ce683401c64bb9481de54dad7db0ddaa2a7713654ebe5985d39c131edb3c1f5a",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "266c94a304cb23977ca0223960a25a3d698947cd9dbbfcae63b5315a33fc926f",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "692857b11d6de1db8be458a3501563dd8e1fbfb7590dfac3defe748416769ab1",
+    "scripts/verify_v3_execution_control.py": "2302370110da09f5e3b427894013e3675aa9c6a85a510dd6505edb226264ecde",
+    "scripts/verify_v3_stage_packet.py": "3cf3e8345c422625b48ccc5b9c9be36ea985dd638e12b3eaf21582021a341c04"
+  },
+  "offlineExternalActionsAllowed": false,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "conditionalEffects": {
+    "localQualification": {
+      "browser": 1,
+      "cookie": 0,
+      "provider": 0,
+      "publicMetadata": 0,
+      "sources": [],
+      "retries": 0
+    },
+    "dualPreview": {
+      "browser": 1,
+      "cookie": 1,
+      "provider": 16,
+      "publicMetadata": 2,
+      "sources": [
+        {
+          "order": 5,
+          "bvid": "BV1HTbi6LERi",
+          "mode": "full",
+          "requests": 8,
+          "graph": 1
+        },
+        {
+          "order": 6,
+          "bvid": "BV1qM9fB8Eb2",
+          "mode": "core",
+          "requests": 8,
+          "graph": 0
+        }
+      ],
+      "retries": 0
+    }
+  }
+}

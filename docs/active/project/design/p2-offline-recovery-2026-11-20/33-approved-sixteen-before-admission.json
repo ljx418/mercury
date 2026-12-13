@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "navia-p2-approved-sixteen-before/v1",
+  "atUtc": "2026-11-20T14:06:15.978Z",
+  "actualUserApproval": "docs/active/project/design/p2-offline-recovery-2026-11-20/32-user-sixteen-file-approval.md",
+  "userApprovalSha256": "5595a9c3a8b0f28b1f30d2c0fe04b133ae4edbdce3c8de4f2a05a0e26dd652d9",
+  "completeWorkpack": "docs/active/project/design/p2-offline-recovery-2026-11-20/31-proposed-complete-claudecode-workpack.md",
+  "workpackSha256": "f84db25956a4af10a8ff67a37f017082bc3d3bbac9f70fa04d39943123c9262c",
+  "architecture": "docs/active/project/design/p2-offline-recovery-2026-11-20/29-complete-owner-and-test-entry-decision.md",
+  "architectureSha256": "ed0ba96ceb1d9be1f00eb9dda1e62bba862f8aff92e3305e3a83d7005cdd2467",
+  "beforePins": {
+    "run_once.py": "b2f4ff17e6bcb18785e5b6dabba5ce17f09c78aad3e05958134fd13d3b2cf5e7",
+    "recorder_test.py": "7cc27cb973339c0287bc8f7b18fe4c40e7309ff4a485446d27a053aed9777ff2",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "5f34c6b0caba44e2e51d60582e1e5f47d0bf7b6d62ee179a109a682aa5605d61",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "1662f8af2e0ea2b45b671aa8022cfcb82354b97fe46bd5b507d6165fbb09bf5b",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "1154cb87cc42793627ebb9024f445eb39ca6e7417a7740e0cbcd21093b80f8bf",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "73be6afcc01db869f2311170f36439a89c3a5df6cf7a9771526c3658b6b20827",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "58c58d6203da829cb871d502aa392037d6fd1f82a43bee838b56f9a12a947d93",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "949791951af1a935486391264f8ec90cab20ea3650cb8ffe23f7de3854acf2c9",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "625d1e7070501937b7a40de15a425766e9cbdb2c1fef078f8a5e8ab627e2ca04",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "f7a068eac139eb284a7897c33f6783305f89c6e4ff5c54ad09e60dcf9900dc5d",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "abfff34c509ff8c01030178197d2d1c9e07ad15133f1a669d7b8240e0054a791",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "36fca99ba2885c04b959da83b5912910959d3f328eb3b8ca4c94f979f51ee369",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "96b512052eaa98c2785e8750b97cb058be3570fc9b07ec603b5d2a02d0e8888f",
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "035ea9265d8ca82167534698714275cdec1e0cbc11ef0275ff495ef69ef180ad",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "51938d6854272eefb7ea5f47935f278faf36aadc40723464b885d63ccf081b48"
+  },
+  "allSixteenActualPinsMatched": true,
+  "protected8ActuallyMatched": true,
+  "newFiveBeforeCopies": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_v2.mjs",
+      "sha256": "abfff34c509ff8c01030178197d2d1c9e07ad15133f1a669d7b8240e0054a791",
+      "mode": "0600",
+      "unexecutedCodeCopy": true,
+      "reusedExactExistingCopy": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+      "sha256": "36fca99ba2885c04b959da83b5912910959d3f328eb3b8ca4c94f979f51ee369",
+      "mode": "0600",
+      "unexecutedCodeCopy": true,
+      "reusedExactExistingCopy": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+      "sha256": "96b512052eaa98c2785e8750b97cb058be3570fc9b07ec603b5d2a02d0e8888f",
+      "mode": "0600",
+      "unexecutedCodeCopy": true,
+      "reusedExactExistingCopy": false
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+      "sha256": "035ea9265d8ca82167534698714275cdec1e0cbc11ef0275ff495ef69ef180ad",
+      "mode": "0600",
+      "unexecutedCodeCopy": true,
+      "reusedExactExistingCopy": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs",
+      "sha256": "51938d6854272eefb7ea5f47935f278faf36aadc40723464b885d63ccf081b48",
+      "mode": "0600",
+      "unexecutedCodeCopy": true,
+      "reusedExactExistingCopy": false
+    }
+  ],
+  "privateCodeCopiesRoot": "/home/administrator/navia-private/p2-offline-recovery-20261120T033718Z",
+  "deadlineUnchanged": "2026-11-27T08:09:59Z",
+  "priorTask": "task_9880bce18bdf",
+  "priorDispatch": "ctx_079d5bb846cb",
+  "priorActuallySettledReleased": true,
+  "formalFollowupPending": true,
+  "sourcePhase": "sole_ClaudeCode_STATIC_after_official_dispatch",
+  "applyPatchExecutable": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0KzHVrt/apply_patch",
+  "applyPatchActuallyExecutable": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "designContributorsCannotFinalSign": [
+    "01a1f731-1ad8-7f50-9dee-0a87845eeeab",
+    "01a1f731-1b48-7272-a7ac-186b6eff136e"
+  ],
+  "priorNegativesUnknownRetained": true
+}

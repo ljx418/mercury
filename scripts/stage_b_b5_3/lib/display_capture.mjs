@@ -45,7 +45,7 @@ import {
 } from "./display_v2.mjs";
 import { productSeekTargetDigests } from "./product_seek.mjs";
 import { decodePngRgb24 } from "./png_reader.mjs";
-import { buildBlindProjectionV2, projectionPrivacyDefectsV2 } from "./blind_projection_v2.mjs";
+import { buildBlindProjectionV2, buildBlindImageProof, projectionPrivacyDefectsV2 } from "./blind_projection_v2.mjs";
 import { isStrictPng, referencedEvidenceIds, normalizeEvidenceText } from "./review_bundle.mjs";
 import { validateV21Artifact } from "./v21_artifact.mjs";
 
@@ -68,7 +68,7 @@ function blindInputFromSnapshot(document, artifact) {
   };
 }
 import { parseStrictJson } from "./strict_json.mjs";
-import { V2_SCHEMA_IDS, validateFrozenDocument } from "./schema_validator.mjs";
+import { V2_SCHEMA_IDS, SCHEMA_PROBLEM_CATEGORIES, validateFrozenDocument } from "./schema_validator.mjs";
 
 export const DISPLAY_CAPTURE_FAILURE = Object.freeze({
   ROOT: "B6_DISPLAY_CAPTURE_ROOT_INVALID",
@@ -438,12 +438,84 @@ function originalChaptersClosed(artifactBytes, chapters) {
 }
 
 /**
+ * The CANCELLATION of an ACCEPTED display operation.
+ *
+ * The EXISTING DELETE route of the product is reused: no new public
+ * endpoint is introduced.  The REQUEST and the ACKNOWLEDGEMENT are two
+ * DIFFERENT facts: a request that was sent is never an acknowledgement,
+ * and the identity of an operation that is not known stays unknown.
+ *
+ * The request owns its own bounded deadline: it is never cancelled by the
+ * administrative stop that caused it.
+ *
+ * @returns {Promise<object>} the facts of the cancellation: whether the
+ *   request was sent, whether the product acknowledged it, the status, the
+ *   state of the operation and the identity that was used.
+ */
+export async function cancelDisplayOperation({
+  runtimePort,
+  headers = null,
+  taskId = null,
+  operationId = null,
+  fetchImpl = fetch,
+  timeoutMs = 10_000,
+} = {}) {
+  const identity = typeof operationId === "string" && operationId.length > 0 ? operationId : null;
+  const unknown = {
+    requested: false,
+    acknowledged: false,
+    status: null,
+    operationState: null,
+    operationId: identity,
+    reason: "the display operation identity is unknown",
+  };
+  if (!identity || typeof taskId !== "string" || !taskId) {
+    return unknown;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetchImpl(
+      `http://127.0.0.1:${runtimePort}/v2/media/tasks/${encodeURIComponent(taskId)}`
+      + `/display-operations/${encodeURIComponent(identity)}`,
+      { method: "DELETE", headers: headers ?? {}, signal: controller.signal },
+    );
+    const status = Number.isInteger(response?.status) ? response.status : null;
+    let operationState = null;
+    try {
+      const payload = await response.json();
+      operationState = payload?.data?.operation?.state ?? null;
+    } catch {
+      // The acknowledgement stays unknown: the answer carried no operation.
+    }
+    return {
+      requested: true,
+      // The ACKNOWLEDGEMENT is the PRODUCT's own answer.
+      acknowledged: status !== null && status >= 200 && status < 300
+        && operationState === "cancelled",
+      status,
+      operationState,
+      operationId: identity,
+      reason: null,
+    };
+  } catch {
+    return {
+      ...unknown,
+      requested: true,
+      reason: "the cancellation request did not answer",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Capture one committed display generation into the COMPLETE v2 bundle.
  *
  * Every closure predicate is recomputed from the bytes that were written
  * and re-read; a missing part is never treated as a closed part.
  */
-export async function captureDisplayGeneration({
+async function captureDisplayGenerationOwned({
   source,
   manifest,
   frames,
@@ -457,9 +529,12 @@ export async function captureDisplayGeneration({
   preparedPythonPath = null,
   contractRoot = null,
   runtimeSourceRoot = null,
-  repoRoot
-} = {}) {
-  const fail = (code, detail) => ({ ok: false, code, detail, bundle: null, receipt: null });
+  repoRoot,
+  signal = null,
+  validateImpl = null,
+  interruptAt = null,
+} = {}, owned = { staging: null, owned: false }) {
+  const fail = (code, detail, extra = {}) => ({ ok: false, code, detail, bundle: null, receipt: null, ...extra });
   if (!manifest || manifest.schemaVersion !== "navia-display-manifest/v1") {
     return fail(DISPLAY_CAPTURE_FAILURE.MANIFEST, "the display manifest is not the product manifest");
   }
@@ -578,6 +653,11 @@ export async function captureDisplayGeneration({
   const staging = path.join(root.path, `.display-staging-${process.pid}-${Date.now()}`);
   try {
     fs.mkdirSync(staging, { mode: 0o700, recursive: false });
+    // The EXACT owned staging of THIS capture.  It is published only after
+    // the directory was created by this run, so a foreign directory with the
+    // same name is never removed.
+    owned.staging = staging;
+    owned.owned = true;
     fs.mkdirSync(path.join(staging, "display"), { mode: 0o700, recursive: false });
     const thumbnailDirectory = path.join(staging, "thumbnails");
     if (thumbnailBytes.size > 0) {
@@ -621,6 +701,12 @@ export async function captureDisplayGeneration({
     }
 
     // (2) The seek map and its digest.
+    if (interruptAt === "after_payload_write") {
+      // The TEST-ONLY interruption AFTER the payload was written and
+      // WHILE the owned staging still exists: the exact owned removal is
+      // the only action that can be refused afterwards.
+      throw new Error("the simulated interruption at " + interruptAt);
+    }
     const displayGenerationId = String(source?.displayGenerationId ?? operation.displayGenerationId ?? "");
     const displayManifestSha256 = createHash("sha256").update(manifestBytes).digest("hex");
     const targetDigests = productSeekTargetDigests(chapters.map((chapter) => ({
@@ -834,11 +920,30 @@ export async function captureDisplayGeneration({
       captureReceipt: receipt
     };
     const bundleDocumentBytes = Buffer.from(canonicalBytes(bundleDocument), "utf8");
+    // The CANCELLATION is checked before the VALIDATION work: a stopped
+    // capture never spends the validation of the bundle.
+    if (signal?.aborted) {
+      return fail(DISPLAY_CAPTURE_FAILURE.WRITE, "the capture was stopped before the bundle validation");
+    }
     // One complete on-disk admission validates all referenced acceptance
     // schemas plus the full product operation, without revalidating subsets.
-    const staged = await readDisplayReviewBundle({ directory: staging, preparedPythonPath, contractRoot, runtimeSourceRoot });
-    if (!staged.ok || !staged.bundle.bundleDocumentBytes.equals(bundleDocumentBytes)) {
-      return fail(DISPLAY_CAPTURE_FAILURE.BUNDLE, "the complete on-disk bundle did not close");
+    const staged = await readDisplayReviewBundle({
+      directory: staging, preparedPythonPath, contractRoot, runtimeSourceRoot, signal,
+      validateImpl,
+    });
+    if (!staged.ok) {
+      // The CONCRETE admission verdict travels with the refusal: the
+      // refusal code and its predicate are the only facts that can
+      // attribute this collapse, so they are never replaced by a generic
+      // sentence.  The cleanup custody of the wrapper is NOT changed: this
+      // refusal carries no validator terminal.
+      return fail(DISPLAY_CAPTURE_FAILURE.BUNDLE,
+        `the complete on-disk bundle did not close: ${staged.code ?? "B6_BUNDLE_SCHEMA_INVALID"} ${staged.detail ?? "the admission refused the bundle"}`,
+        { admissionCode: staged.code ?? null });
+    }
+    if (!staged.bundle.bundleDocumentBytes.equals(bundleDocumentBytes)) {
+      return fail(DISPLAY_CAPTURE_FAILURE.BUNDLE,
+        "the complete on-disk bundle did not close: the re-read bundle document is not the written bundle document");
     }
     // The capture manifest describes exactly the payload files.
     const described = new Set(captureManifest.files.map((file) => file.path));
@@ -856,8 +961,24 @@ export async function captureDisplayGeneration({
     if (thumbnailBytes.size > 0) fsyncDirectory(thumbnailDirectory);
     fsyncDirectory(staging);
 
+    // The CANCELLATION is checked IMMEDIATELY BEFORE the installation: a
+    // bundle is never installed and never published after an
+    // administrative stop.  The staged bytes are removed by the owner.
+    if (signal?.aborted) {
+      return fail(DISPLAY_CAPTURE_FAILURE.WRITE, "the capture was stopped before the bundle installation");
+    }
+
     fs.mkdirSync(path.dirname(bundleDirectory), { mode: 0o700, recursive: true });
+    // The OWNERSHIP of the destination: an EXISTING destination is never
+    // replaced.  A bundle that is already there is a REFUSAL and never an
+    // overwrite, and the failed custody can not later complete.
+    if (lstatOrNull(bundleDirectory)) {
+      return fail(DISPLAY_CAPTURE_FAILURE.WRITE, "the destination already exists: the bundle is never installed over another bundle");
+    }
     fs.renameSync(staging, bundleDirectory);
+    // The staging is INSTALLED: it is not owned staging any more and it is
+    // never removed by the cleanup owner.
+    owned.owned = false;
     fsyncDirectory(path.dirname(bundleDirectory));
 
     const bundle = {
@@ -908,10 +1029,62 @@ export async function captureDisplayGeneration({
       receipt
     };
   } catch (error) {
-    return fail(DISPLAY_CAPTURE_FAILURE.WRITE, error?.message ?? "the capture failed");
-  } finally {
-    fs.rmSync(staging, { recursive: true, force: true });
+    // The TERMINAL of the owned validation child travels with EVERY
+    // refusal of the capture: the abort is not the only path that
+    // carries it.
+    return fail(DISPLAY_CAPTURE_FAILURE.WRITE, error?.message ?? "the capture failed", {
+      childTerminal: error?.childTerminal ?? null,
+    });
   }
+}
+
+/**
+ * The COMPLETE capture of one committed display generation.
+ *
+ * The wrapper owns the SINGLE cleanup of the EXACT owned staging
+ * directory: a removal failure is EXPLICIT and it is never swallowed.
+ */
+export async function captureDisplayGeneration(options = {}) {
+  const owned = { staging: null, owned: false };
+  const outcome = await captureDisplayGenerationOwned(options, owned);
+  const cleanup = { removed: true, reason: null };
+  // The UNKNOWN terminal of the owned validation child RETAINS the possibly
+  // used staging: the resources may still be in use and they are never
+  // removed while the custody of the validator is unknown.
+  const childTerminal = outcome?.childTerminal ?? null;
+  const validatorCustodyRetained = Boolean(childTerminal) && childTerminal.observed !== true;
+  if (owned.owned && owned.staging) {
+    if (validatorCustodyRetained) {
+      cleanup.removed = false;
+      cleanup.reason = "the owned validation child did not reach an observed terminal: the staging custody is retained";
+    } else {
+      try {
+        // The TEST-ONLY refusal of the EXACT owned removal.  It is
+        // deterministic and it never depends on the permission of a parent
+        // directory, and it touches no other root.
+        if (process.env.NAVIA_B5_TEST_CAPTURE_REMOVAL_REFUSAL === "1") {
+          throw new Error("the synthetic refusal of the owned staging removal");
+        }
+        fs.rmSync(owned.staging, { recursive: true, force: true });
+        owned.owned = false;
+      } catch (error) {
+        cleanup.removed = false;
+        cleanup.reason = String(error?.message ?? error).slice(0, 200);
+      }
+    }
+  }
+  if (cleanup.removed) return { ...outcome, stagingCleanup: cleanup };
+  // The cleanup failure is EXPLICIT: the initiating cause of the refusal is
+  // retained and the cleanup fact is published beside it.
+  return {
+    ...outcome,
+    ok: false,
+    code: outcome.code ?? DISPLAY_CAPTURE_FAILURE.WRITE,
+    detail: `${outcome.detail ?? "the capture failed"}; the owned staging could not be removed`,
+    bundle: null,
+    receipt: null,
+    stagingCleanup: cleanup,
+  };
 }
 
 /**
@@ -1093,24 +1266,24 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   const snapshots = new Map();
   const readFile = (relative) => {
     if (!/^(?:[a-z-]+\.(?:json|jsonl)|PRIVATE_MANIFEST\.sha256|(?:display|thumbnails)\/[a-zA-Z0-9_-]+\.png)$/.test(relative)) {
-      throw new Error("invalid bundle path");
+      throw new DisplayBundlePredicateError("invalid bundle path");
     }
     const target = path.join(directory, relative);
-    if (hasSymlinkComponent(target)) throw new Error("symbolic bundle path");
+    if (hasSymlinkComponent(target)) throw new DisplayBundlePredicateError("symbolic bundle path");
     const descriptor = fs.openSync(target, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
     try {
       const stat = fs.fstatSync(descriptor);
       const limit = relative.endsWith(".png") ? DISPLAY_BODY_LIMITS.frame : DISPLAY_BODY_LIMITS.derivative;
-      if (!stat.isFile() || stat.nlink !== 1 || stat.size > limit) throw new Error("invalid bundle file");
+      if (!stat.isFile() || stat.nlink !== 1 || stat.size > limit) throw new DisplayBundlePredicateError("invalid bundle file");
       const bytes = Buffer.alloc(stat.size);
       let offset = 0;
       while (offset < bytes.length) {
         const count = fs.readSync(descriptor, bytes, offset, bytes.length - offset, offset);
-        if (!count) throw new Error("short bundle file");
+        if (!count) throw new DisplayBundlePredicateError("short bundle file");
         offset += count;
       }
       const after = fs.fstatSync(descriptor);
-      if (stat.size !== after.size || stat.mtimeMs !== after.mtimeMs || stat.ctimeMs !== after.ctimeMs) throw new Error("bundle changed during read");
+      if (stat.size !== after.size || stat.mtimeMs !== after.mtimeMs || stat.ctimeMs !== after.ctimeMs) throw new DisplayBundlePredicateError("bundle changed during read");
       snapshots.set(relative, { bytes, stat });
       return bytes;
     } finally { fs.closeSync(descriptor); }
@@ -1135,18 +1308,18 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   if (expected.size === 0) {
     return refuse("B6_DISPLAY_BUNDLE_INVALID", "the outer inventory is empty");
   }
-  if (expected.size > 30) throw new Error("too many bundle files");
+  if (expected.size > 30) throw new DisplayBundlePredicateError("too many bundle files");
   // The EXACT file set: the inventory names every file of the bundle.
   const present = [];
   const walk = (base, prefix) => {
     for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
       const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
-        if (prefix || !["display", "thumbnails"].includes(entry.name)) throw new Error("unexpected bundle directory");
+        if (prefix || !["display", "thumbnails"].includes(entry.name)) throw new DisplayBundlePredicateError("unexpected bundle directory");
         walk(path.join(base, entry.name), relative);
         continue;
       }
-      if (!entry.isFile()) throw new Error("nonregular bundle entry");
+      if (!entry.isFile()) throw new DisplayBundlePredicateError("nonregular bundle entry");
       present.push(relative);
     }
   };
@@ -1170,7 +1343,7 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   }
   const metadataBytes = [...snapshots.entries()].filter(([relative]) => relative !== "artifact.json" && !relative.endsWith(".png"))
     .reduce((sum, [, snapshot]) => sum + snapshot.bytes.length, 0);
-  if (metadataBytes > DISPLAY_BODY_LIMITS.derivative) throw new Error("bundle metadata exceeds its bound");
+  if (metadataBytes > DISPLAY_BODY_LIMITS.derivative) throw new DisplayBundlePredicateError("bundle metadata exceeds its bound");
   const documents = {};
   for (const relative of [...DISPLAY_BUNDLE_DERIVED, ...DISPLAY_BUNDLE_PAYLOADS.filter((file) => file !== "evidence.jsonl")]) {
     if (!expected.has(relative)) {
@@ -1179,7 +1352,7 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
     try {
       const bytes = snapshots.get(relative).bytes;
       documents[relative] = parseStrictJson(bytes);
-      if (relative !== "artifact.json" && !canonicalBytes(documents[relative]).equals(bytes)) throw new Error("noncanonical document");
+      if (relative !== "artifact.json" && !canonicalBytes(documents[relative]).equals(bytes)) throw new DisplayBundlePredicateError("noncanonical document");
     } catch (error) {
       return refuse("B6_DISPLAY_BUNDLE_INVALID", `the bundle file ${relative} is not a strict document: ${error?.code ?? "invalid"}`);
     }
@@ -1187,7 +1360,7 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   const payloadPaths = [...expected.keys()].filter((file) => !DISPLAY_BUNDLE_DERIVED.includes(file));
   const captureManifest = { schemaVersion: DISPLAY_SCHEMA_VERSIONS.captureManifest,
     files: payloadPaths.map((file) => ({ path: file, sha256: hash(snapshots.get(file).bytes), byteLength: snapshots.get(file).bytes.length })) };
-  if (!same(captureManifest, documents["capture-manifest.json"])) throw new Error("capture manifest drift");
+  if (!same(captureManifest, documents["capture-manifest.json"])) throw new DisplayBundlePredicateError("capture manifest drift");
   const manifest = documents["display-manifest.json"], operation = documents["display-operation.json"];
   const binding = documents["review-binding.json"], seekMap = documents["seek-map.json"];
   for (const [document, version] of [
@@ -1200,40 +1373,41 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   if (!same(binding.source, documents["source.json"]) || !same(binding.binding, manifest.binding)
     || binding.displayGenerationId !== operation.displayGenerationId
     || binding.displayManifestSha256 !== hash(snapshots.get("display-manifest.json").bytes)
-    || binding.captureManifestSha256 !== captureManifestSha256(captureManifest)) throw new Error("review binding drift");
+    || binding.captureManifestSha256 !== captureManifestSha256(captureManifest)) throw new DisplayBundlePredicateError("review binding drift");
   const evidenceBytes = snapshots.get("evidence.jsonl")?.bytes;
-  if (!evidenceBytes || evidenceBytes.at(-1) !== 10) throw new Error("missing evidence lines");
+  if (!evidenceBytes || evidenceBytes.at(-1) !== 10) throw new DisplayBundlePredicateError("missing evidence lines");
   const evidence = [];
   let start = 0;
   for (let index = 0; index < evidenceBytes.length; index++) {
     if (evidenceBytes[index] !== 10) continue;
     const line = evidenceBytes.subarray(start, index), record = parseStrictJson(line);
-    if (!canonicalBytes(record).equals(line)) throw new Error("noncanonical evidence");
+    if (!canonicalBytes(record).equals(line)) throw new DisplayBundlePredicateError("noncanonical evidence");
     evidence.push(record);
     start = index + 1;
   }
-  if (!same(evidence, orderEvidence(evidence))) throw new Error("catalog order drift");
+  if (!same(evidence, orderEvidence(evidence))) throw new DisplayBundlePredicateError("catalog order drift");
   const frames = manifest.frames, chapters = manifest.chapters;
-  const provedFrames = new Map(), thumbnailBytes = new Map();
+  const provedFrames = new Map(), thumbnailBytes = new Map(), frameBytes = new Map();
   const thumbnails = [], displayPngs = [];
   const wanted = new Set(DISPLAY_BUNDLE_PAYLOADS);
   for (const frame of frames) {
     const relative = `display/${frame.frameId}.png`, bytes = snapshots.get(relative)?.bytes;
-    if (!bytes || provedFrames.has(frame.frameId)) throw new Error("missing or repeated display frame");
+    if (!bytes || provedFrames.has(frame.frameId)) throw new DisplayBundlePredicateError("missing or repeated display frame");
     wanted.add(relative);
     const decoded = decodePngRgb24(bytes);
     provedFrames.set(frame.frameId, { pngSha256: hash(bytes), pixelSha256: hash(decoded.rgb),
       width: decoded.width, height: decoded.height, byteLength: bytes.length });
+    frameBytes.set(frame.frameId, bytes);
     displayPngs.push({ frameId: frame.frameId, pngBase64: bytes.toString("base64") });
   }
   for (const record of evidence.filter((record) => record.thumbnailAvailable === true)) {
     const relative = `thumbnails/${record.evidenceId}.png`, bytes = snapshots.get(relative)?.bytes;
-    if (!bytes || !isStrictPng(bytes) || thumbnailBytes.has(record.evidenceId)) throw new Error("invalid semantic thumbnail");
+    if (!bytes || !isStrictPng(bytes) || thumbnailBytes.has(record.evidenceId)) throw new DisplayBundlePredicateError("invalid semantic thumbnail");
     wanted.add(relative);
     thumbnailBytes.set(record.evidenceId, { bytes, ...decodeSemanticPng(bytes) });
     thumbnails.push({ evidenceId: record.evidenceId, pngBase64: bytes.toString("base64") });
   }
-  if (payloadPaths.length !== wanted.size || payloadPaths.some((file) => !wanted.has(file))) throw new Error("payload set drift");
+  if (payloadPaths.length !== wanted.size || payloadPaths.some((file) => !wanted.has(file))) throw new DisplayBundlePredicateError("payload set drift");
   const targetDigests = productSeekTargetDigests(chapters.map((chapter) => ({
     binding: manifest.binding, displayGenerationId: binding.displayGenerationId,
     manifestSha256: binding.displayManifestSha256, chapterId: chapter.chapterId,
@@ -1244,7 +1418,7 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
     targetBound: displayTimingClosed(manifest), commandAccepted: false, observedTimeAvailable: false, observedTime: null }));
   const expectedSeekMap = { schemaVersion: DISPLAY_SCHEMA_VERSIONS.seekMap, displayGenerationId: binding.displayGenerationId,
     displayManifestSha256: binding.displayManifestSha256, chapters, targetChecks };
-  if (!same(expectedSeekMap, seekMap)) throw new Error("seek map drift");
+  if (!same(expectedSeekMap, seekMap)) throw new DisplayBundlePredicateError("seek map drift");
   const closure = recomputeClosure({ source: { ...binding.source, ...binding.binding }, manifest, manifestFrames: frames,
     provedFrames, chapters, operation, orderedEvidence: evidence, thumbnailBytes,
     artifactBytes: snapshots.get("artifact.json").bytes, semanticProjection: documents["semantic-projection.json"], targetChecks,
@@ -1255,7 +1429,7 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
       displayManifestSha256: hash(snapshots.get("display-manifest.json").bytes), captureManifestSha256: captureManifestSha256(captureManifest),
       seekMapSha256: seekMapSha256(seekMap), reviewBindingSha256: reviewBindingSha256(binding),
       bundleSha256: bundleSha256({ captureManifestSha256: captureManifestSha256(captureManifest), reviewBindingSha256: reviewBindingSha256(binding) }) } });
-  if (receipt.status !== "captured" || !same(receipt, documents["capture-receipt.json"])) throw new Error("capture receipt drift or incomplete closure");
+  if (receipt.status !== "captured" || !same(receipt, documents["capture-receipt.json"])) throw new DisplayBundlePredicateError("capture receipt drift or incomplete closure");
   const bundleDocument = { schemaVersion: DISPLAY_SCHEMA_VERSIONS.reviewBundle, source: binding.source,
     artifactBase64: snapshots.get("artifact.json").bytes.toString("base64"), semanticProjection: documents["semantic-projection.json"], evidence,
     thumbnails: thumbnails.sort((a, b) => a.evidenceId < b.evidenceId ? -1 : 1), displayManifest: manifest,
@@ -1265,14 +1439,33 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   for (const [relative, snapshot] of snapshots) {
     const stat = fs.lstatSync(path.join(directory, relative));
     if (stat.isSymbolicLink() || stat.nlink !== 1 || stat.ino !== snapshot.stat.ino || stat.dev !== snapshot.stat.dev
-      || stat.size !== snapshot.stat.size || stat.mtimeMs !== snapshot.stat.mtimeMs || stat.ctimeMs !== snapshot.stat.ctimeMs) throw new Error("bundle replaced during validation");
+      || stat.size !== snapshot.stat.size || stat.mtimeMs !== snapshot.stat.mtimeMs || stat.ctimeMs !== snapshot.stat.ctimeMs) throw new DisplayBundlePredicateError("bundle replaced during validation");
   }
   const blind = blindInputFromSnapshot(bundleDocument, snapshots.get("artifact.json").bytes);
   const projection = buildBlindProjectionV2(blind);
   const privateReceipt = documents["artifact.json"].receipt;
   const receiptIdentities = [privateReceipt.providerId, privateReceipt.modelId, privateReceipt.endpointClass]
     .filter((value) => typeof value === "string" && value.length > 0);
-  const privacy = projectionPrivacyDefectsV2(projection, { receiptIdentities });
+  // The image transport proofs of THIS immutable snapshot.
+  //
+  // Every entry is bound to the exact container, the exact index of the
+  // projection and the exact snapshot bytes that the decode above already
+  // proved.  A value that the snapshot did not decode contributes no proof
+  // and is scanned as ordinary text.
+  const imageProofs = [];
+  bundleDocument.displayPngs.forEach((item, index) => {
+    const proved = provedFrames.get(item.frameId), bytes = frameBytes.get(item.frameId);
+    if (!proved || !bytes) return;
+    imageProofs.push(buildBlindImageProof({ container: "displayPngs", index, bytes,
+      width: proved.width, height: proved.height, pixelSha256: proved.pixelSha256 }));
+  });
+  bundleDocument.thumbnails.forEach((item, index) => {
+    const proved = thumbnailBytes.get(item.evidenceId);
+    if (!proved) return;
+    imageProofs.push(buildBlindImageProof({ container: "thumbnails", index, bytes: proved.bytes,
+      width: proved.width, height: proved.height, pixelSha256: hash(proved.rgba) }));
+  });
+  const privacy = projectionPrivacyDefectsV2(projection, { receiptIdentities, imageProofs });
   if (!privacy.ok) return refuse(privacy.defects.some((entry) => entry.code === "B6_BLIND_PROVIDER_LEAK")
     ? "B6_BLIND_PROVIDER_LEAK" : "B6_BUNDLE_MANIFEST_DRIFT", "the blind projection contains a forbidden private fact");
   const result = {
@@ -1302,34 +1495,150 @@ function readDisplayBundleSnapshot({ directory, preparedPythonPath, contractRoot
   return result;
 }
 
+/**
+ * A CLOSED predicate of the bundle snapshot reader.
+ *
+ * The snapshot reader refuses an immutable bundle with a stable internal
+ * predicate.  The predicate is carried by this error type alone, so a
+ * NATIVE error -- whose message may contain an absolute private pathname --
+ * can never be mistaken for an owned predicate and can never be copied into
+ * a capture detail.
+ */
+class DisplayBundlePredicateError extends Error {
+  constructor(predicate) {
+    super(predicate);
+    this.name = "DisplayBundlePredicateError";
+    this.predicate = predicate;
+  }
+}
+
+/** The FIXED fallback of a predicate that is not an owned one. */
+const UNLISTED_SNAPSHOT_PREDICATE = "unlisted_predicate";
+
+/**
+ * The CLOSED description of a frozen validation verdict.
+ *
+ * A refusal detail may only carry the CLOSED vocabulary of the validation
+ * transport: the stage is one of the two known stages and every problem
+ * category is one of the allowlisted categories of the transport.  A value
+ * that is not in that vocabulary is never copied into the detail: an
+ * arbitrary validator message, an instance path, a keyword and a stderr
+ * excerpt can never reach a capture detail, so the refusal stays a bounded
+ * fact and the diagnostic stays closed.
+ */
+function describeVerdict(verdict) {
+  const stage = verdict?.stage === "reader" ? "reader" : (verdict?.stage === "schema" ? "schema" : "unknown_stage");
+  const categories = Array.isArray(verdict?.categories) ? verdict.categories : [];
+  const known = categories.filter((category) => SCHEMA_PROBLEM_CATEGORIES.includes(category));
+  const unknown = categories.length - known.length;
+  const unique = [...new Set(known)].sort();
+  const listed = unique.length > 0 ? unique.join(",") : "no_listed_category";
+  return `stage=${stage} categories=${listed} unlisted=${unknown > 0 ? "present" : "absent"}`;
+}
+
 /** Synchronous product-oracle reader; explicit prepared owner inputs are required. */
 export function readDisplayBundle(options = {}) {
   try { return readDisplayBundleSnapshot(options); }
-  catch {
-    return { ok: false, code: "B6_DISPLAY_BUNDLE_INVALID", detail: "the immutable bundle failed validation",
+  catch (error) {
+    // The CONCRETE predicate of the refusal is RETAINED, and it is retained
+    // only when it is an OWNED predicate: a collapsed refusal can never be
+    // attributed, and an arbitrary error text -- a native message may carry
+    // an absolute private pathname -- can never reach a capture detail.
+    const predicate = error instanceof DisplayBundlePredicateError && typeof error.predicate === "string"
+      ? error.predicate
+      : UNLISTED_SNAPSHOT_PREDICATE;
+    return { ok: false, code: "B6_DISPLAY_BUNDLE_INVALID",
+      detail: `the immutable bundle failed validation: ${predicate}`,
       bundle: null, receipt: null, counts: null, digests: null, closure: null };
   }
 }
 
 /** Complete production admission, shared by initial capture and later authority. */
-export async function readDisplayReviewBundle({ directory, preparedPythonPath, contractRoot, runtimeSourceRoot } = {}) {
+export async function readDisplayReviewBundle({
+  directory, preparedPythonPath, contractRoot, runtimeSourceRoot, signal = null,
+  validateImpl = null,
+} = {}) {
   if (!preparedPythonPath || !contractRoot) return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
     detail: "the prepared interpreter and sealed contract root are required", bundle: null, receipt: null,
     counts: null, digests: null, closure: null };
   const result = readDisplayBundle({ directory, preparedPythonPath, contractRoot, runtimeSourceRoot });
   if (!result.ok) return result;
-  const operationVerdict = await validateFrozenDocument({ bytes: canonicalBytes(result.bundle.displayOperation),
-    schemaId: "https://navia.local/contracts/gc-b6ae/product/operation/v1", preparedPythonPath, contractRoot });
-  if (!operationVerdict.ok) return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID", detail: "the durable operation failed frozen validation",
-    bundle: null, receipt: null, counts: null, digests: null, closure: null };
-  const verdict = await validateFrozenDocument({ bytes: result.bundle.bundleDocumentBytes,
-    schemaId: V2_SCHEMA_IDS.reviewBundle, preparedPythonPath, contractRoot });
-  if (!verdict.ok) return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID", detail: "the complete re-read bundle failed frozen validation",
-    bundle: null, receipt: null, counts: null, digests: null, closure: null };
+  // The REFUSAL of the admission: every negative outcome of this owner has
+  // the SAME shape, so a stopped validation is never a partial success.
+  const refuse = (detail, extra = {}) => ({
+    ok: false, code: "B6_BUNDLE_SCHEMA_INVALID", detail,
+    bundle: null, receipt: null, counts: null, digests: null, closure: null,
+    ...extra,
+  });
+  // The CANCELLABLE validation: a validator that was stopped by the
+  // administrative stop is a NEGATIVE verdict and never an exception.
+  const validate = async (options) => {
+    try {
+      // The OPTIONAL injected validator: the owner of the validation is
+      // still this module and the default is the production validator.
+      return typeof validateImpl === "function"
+        ? await validateImpl(options)
+        : await validateFrozenDocument(options);
+    } catch (error) {
+      if (signal?.aborted) {
+        // The TERMINAL of the owned validation child travels with the
+        // refusal: an UNKNOWN terminal stays an unknown fact.
+        return { stopped: true, childTerminal: error?.childTerminal ?? null };
+      }
+      throw error;
+    }
+  };
+  // The CANCELLATION is checked BEFORE the FIRST validator: no validation
+  // child is started after an administrative stop.
+  if (signal?.aborted) {
+    return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
+      detail: "the bundle validation was stopped before the first validator",
+      bundle: null, receipt: null, counts: null, digests: null, closure: null };
+  }
+  const operationVerdict = await validate({ bytes: canonicalBytes(result.bundle.displayOperation),
+    schemaId: "https://navia.local/contracts/gc-b6ae/product/operation/v1", preparedPythonPath, contractRoot,
+    signal });
+  if (operationVerdict?.stopped) {
+    return refuse("the bundle validation was stopped during the first validator", {
+      childTerminal: operationVerdict.childTerminal ?? null,
+    });
+  }
+  if (!operationVerdict.ok) return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
+    detail: `the durable operation failed frozen validation: ${describeVerdict(operationVerdict)}`,
+    bundle: null, receipt: null, counts: null, digests: null, closure: null,
+    // The TERMINAL of the owned validation child travels with an ORDINARY
+    // refusal and not only with an abort.
+    childTerminal: operationVerdict.childTerminal ?? null };
+  // The stop is checked BEFORE the SECOND validator: a subsequent validator
+  // is never launched after an administrative stop.
+  if (signal?.aborted) {
+    return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
+      detail: "the bundle validation was stopped before the second validator",
+      bundle: null, receipt: null, counts: null, digests: null, closure: null };
+  }
+  const verdict = await validate({ bytes: result.bundle.bundleDocumentBytes,
+    schemaId: V2_SCHEMA_IDS.reviewBundle, preparedPythonPath, contractRoot, signal });
+  if (verdict?.stopped) {
+    return refuse("the bundle validation was stopped during the second validator", {
+      childTerminal: verdict.childTerminal ?? null,
+    });
+  }
+  if (!verdict.ok) return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
+    detail: `the complete re-read bundle failed frozen validation: ${describeVerdict(verdict)}`,
+    bundle: null, receipt: null, counts: null, digests: null, closure: null,
+    // The TERMINAL of the owned validation child travels with an ORDINARY
+    // refusal and not only with an abort.
+    childTerminal: verdict.childTerminal ?? null };
   // Re-read after the awaited child: no pathname replacement may win that gap.
   const final = readDisplayBundle({ directory, preparedPythonPath, contractRoot, runtimeSourceRoot });
   if (!final.ok || !final.bundle.bundleDocumentBytes.equals(result.bundle.bundleDocumentBytes)) {
     return { ok: false, code: "B6_BUNDLE_MANIFEST_DRIFT", detail: "the bundle changed during schema validation",
+      bundle: null, receipt: null, counts: null, digests: null, closure: null };
+  }
+  // A CANCELLED validation never publishes a positive admission.
+  if (signal?.aborted) {
+    return { ok: false, code: "B6_BUNDLE_SCHEMA_INVALID",
+      detail: "the bundle validation was stopped before the admission",
       bundle: null, receipt: null, counts: null, digests: null, closure: null };
   }
   return final;

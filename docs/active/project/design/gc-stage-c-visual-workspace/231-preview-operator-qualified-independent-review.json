@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "navia-preview-operator-qualified-review/v1",
+  "atUtc": "2026-11-24T13:41:41.818Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/230-preview-operator-source-and-qualification.json",
+  "sourceFreezeSha256": "4f69f9ed4c15e309ce9677021ac1f683943e1038584ba88edd5c3e192d01472b",
+  "qualification": {
+    "execSession": 67706,
+    "directDriverExit": 0,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "sourceFiles": 2090,
+    "tools": 8,
+    "result": {
+      "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/preview-operator-result.json",
+      "sha256": "a2f1968b87a47dea1dfd3d66dc5bb5e4b99ce471b37776cee693944f3e15e7a1"
+    },
+    "sourceHeld": true
+  },
+  "independent": {
+    "agent": "Codex Arendt",
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "role": "Read-only noncontributor actual delta/readiness review",
+    "status": "ACTUAL_NOT_READY_TWO_BLOCKING_FINDINGS",
+    "scope": "Current coherent214/227 repairs, immutable-reference preservation/current fixture adapter, optional one-source preview operator and actual proof applicability; no new source/test/live job",
+    "actualReturn": {
+      "atUtc": "2026-11-24T13:44:26.572Z",
+      "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+      "findings": [
+        "Graph admission must reject owner stop/monotonic expiry before forwarding; close async workspace is insufficient",
+        "Unknown/failed preceding display accounting must prevent graph/preview entry"
+      ],
+      "verified": "24 tests actual direct0 and2090 source pins/99 build artifacts matched independently",
+      "historicalFixtureAdapter": "Accepted for H-PREVIEW compatibility proof; original negatives unchanged, no verifier waiver/refreeze"
+    },
+    "finalActualReturn": {
+      "atUtc": "2026-11-24T13:51:28.051Z",
+      "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+      "result": "READY_FOR_BOUNDED_H_PREVIEW_PREPARATION",
+      "findingsClosed": [
+        "F1 stop/expiry admission before forwarding",
+        "F2 failed display accounting refuses entry"
+      ],
+      "actualEvidence": "29/29 direct0, 2090 source pins/tools8 independently matched, exact3-file delta"
+    }
+  },
+  "realPreview": {
+    "status": "NOT_ACTIVATED",
+    "scope": "docs/active/project/design/gc-stage-c-visual-workspace/206-h-preview-real-authorization-request.json",
+    "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+    "plannedComposition": "Fresh owned source tree with exact qualified99 build at official extensionBuild root, sealed afterward by existing preparation; existing toolRoot and exact prepared native312 venv. Do not edit repository generated assets. One order5 child grant only, no sequencer/aggregate/retry/reserve.",
+    "readiness": "Requires actual independent readiness and current source/build/dependency bindings before Cookie/Chrome/Provider"
+  },
+  "stagePass": false,
+  "correction": {
+    "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+    "scope": [
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "beforeSha256": "784922bc3a15332ef75967b2262a0aedc3a66b4875be77fa68c3446c71cd457b"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "beforeSha256": "67e9dc0ef047b8ee3d68026111e1ae937a1a46e16db7c423e90794d02c8b3bd3"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "beforeSha256": "ae9409e52b0ea7006af39839e86d6b9e4178883e8301def9d899567f8ff509f9"
+      }
+    ],
+    "purpose": "Same workpack actual two ordinary findings; no extra scope, source helper/runner/L1 tests only",
+    "qualification": {
+      "execSession": 20214,
+      "directDriverExit": 0,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "sourceFilesMatched": 2090,
+      "toolsMatched": 8,
+      "result": {
+        "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/preview-final-result.json",
+        "sha256": "79db525b8851add24e5ef0f7c5de93624d600993a0eae7859796edb0fa081b92"
+      }
+    },
+    "stagePass": false,
+    "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/232-preview-review-correction-source-and-qualification.json",
+    "coreL1": {
+      "passed": 14,
+      "failed": 0,
+      "directExit": 0
+    },
+    "after": [
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "bytes": 239197,
+        "sha256": "acd9569a15246526178dbfc787f4517b917db71c8c1296b2b3381395b8e20a61"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "bytes": 14216,
+        "sha256": "23fcff6dc484b8a7c6346493b0626e5200754520672a67c415e392e8860a440d"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "bytes": 12819,
+        "sha256": "ff01587ba39a3b760116240e9ec572ffc7210f9bc4431b89a7fd35bdb22da07a"
+      }
+    ],
+    "status": "INDEPENDENTLY_READY_WITH_PRELAUNCH_BINDING_CONDITIONS"
+  }
+}

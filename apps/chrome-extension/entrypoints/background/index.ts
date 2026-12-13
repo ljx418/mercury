@@ -51,12 +51,23 @@ import {
   PortalProcessingOwnerGuard,
   dispatchMediaProcessingOwnerMessage,
   isProcessingOwnerTerminalEvidence,
-  revokeMediaProcessingOwners
+  revokeMediaProcessingOwners,
+  type MediaProcessingCancellationInitiator, type MediaSourceChangeKind
 } from "../../src/modules/media_companion/PortalProcessingOwnerGuard";
+
+import {
+  SOURCE_RETURN_MESSAGE_TYPE,
+  isVerifiedSourceReturn
+} from "../../src/pageSourceReturn";
+import {
+  performSourceReturn,
+  type SourceReturnDeps
+} from "./sourceReturn";
 
 const RUNTIME_URL = "http://127.0.0.1:17861";
 const CONTENT_SCRIPT_FILE = "content-scripts/content.js";
 const INJECTABLE_PROTOCOLS = new Set(["http:", "https:"]);
+const sidePanelPreparations = new Map<number, Promise<void>>();
 
 declare const __NAVIA_E2E_BRIDGE__: boolean;
 
@@ -69,6 +80,8 @@ let e2eMediaSessionCookieReadCount = 0;
 let e2eMediaCredentialCookieReadCount = 0;
 let e2eRuntimeMessageReceivedCount = 0;
 let mediaCookieChangeListenerRegistered = false;
+type E2EMediaCancellation = { initiator: MediaProcessingCancellationInitiator; sourceChange?: MediaSourceChangeKind };
+const e2eMediaCancellationStarts = new Map<string, E2EMediaCancellation | null>();
 let e2eMediaCredentialLastFailure: { stage: string; errorName: string; elapsedMs?: number; channelRemainingMs?: number } | null = null;
 
 const mediaSessionRegistry = createBilibiliBrowserSessionRegistry(
@@ -331,6 +344,16 @@ const mediaProcessingOwnerGuard = new PortalProcessingOwnerGuard({
       return false;
     }
   },
+  onCancellationStart: __NAVIA_E2E_BRIDGE__ ? (taskId, initiator, sourceChange) => {
+    // A failed attempt can precede the observed DELETE. Without a dispatch
+    // identifier it is not safe to attribute any request after a second start.
+    if (e2eMediaCancellationStarts.has(taskId)) {
+      e2eMediaCancellationStarts.set(taskId, null);
+      return;
+    }
+    if (e2eMediaCancellationStarts.size >= 64) return;
+    e2eMediaCancellationStarts.set(taskId, { initiator, ...(sourceChange ? { sourceChange } : {}) });
+  } : undefined,
   cancelTask: async (taskId) => {
     await bootstrapLocalRuntimeSession();
     // The authenticated TASK-PROJECTION cancellation owner: it cancels the
@@ -389,6 +412,12 @@ declare global {
   var __naviaE2EDrainR2Observations:
     | (() => Array<Record<string, unknown>>)
     | undefined;
+  var __naviaE2EMediaCancellationInitiator:
+    | ((taskId: string) => MediaProcessingCancellationInitiator | null)
+    | undefined;
+  var __naviaE2EMediaCancellationDetail:
+    | ((taskId: string) => E2EMediaCancellation | null)
+    | undefined;
   var __naviaE2EMediaSessionDiagnostics:
     | (() => {
       cookieReadCount: number;
@@ -405,11 +434,21 @@ declare global {
 
 export default defineBackground(() => {
   globalThis.__naviaRelayCaptureDiagnostic = () => runtimeCaptureTransport.diagnostic;
-  void configureSidePanel();
+  void configureSidePanel().catch(() => {});
+  chrome.tabs.query({}, (tabs) => {
+    for (const tab of tabs) {
+      if (tab.id !== undefined) void prepareSidePanelForTab(tab.id).catch(() => {});
+    }
+  });
+  chrome.tabs.onCreated?.addListener((tab) => {
+    if (tab.id !== undefined) void prepareSidePanelForTab(tab.id).catch(() => {});
+  });
   ensureMediaCookieChangeListener();
   if (__NAVIA_E2E_BRIDGE__) {
     globalThis.__naviaE2EExecuteSidePanelCommand = executeSidePanelE2ECommand;
     globalThis.__naviaE2EDrainR2Observations = () => e2eR2ObservationQueue.splice(0);
+    globalThis.__naviaE2EMediaCancellationInitiator = (taskId) => e2eMediaCancellationStarts.get(taskId)?.initiator ?? null;
+    globalThis.__naviaE2EMediaCancellationDetail = (taskId) => e2eMediaCancellationStarts.get(taskId) ?? null;
     globalThis.__naviaE2EMediaSessionDiagnostics = () => {
       const revocation = bilibiliCredentialEnvelopeBroker.revocationDiagnostics();
       return {
@@ -436,7 +475,7 @@ export default defineBackground(() => {
 
   chrome.permissions.onRemoved.addListener((permissions) => {
     if (bilibiliCredentialEnvelopeBroker.isRelevantPermissionRemoval(permissions)) {
-      void revokeMediaCredentialsAndRegisteredTasks();
+      void revokeMediaCredentialsAndRegisteredTasks("permission-revoked");
     }
   });
 
@@ -518,7 +557,7 @@ export default defineBackground(() => {
         hasTab: sender.tab !== undefined
       }).then(async (response) => {
         if (message.command === "revoke_policy" && response.ok) {
-          await revokeMediaCredentialsAndRegisteredTasks();
+          await revokeMediaCredentialsAndRegisteredTasks("policy-revoked");
         }
         sendResponse(response);
       });
@@ -548,6 +587,26 @@ export default defineBackground(() => {
       }
       sendResponse({ ok: true, observationKey });
       return false;
+    }
+    if (message?.type === SOURCE_RETURN_MESSAGE_TYPE) {
+      // The Background is the ONE owner of the whole-page source return.
+      // The owner itself refuses an unapproved sender, a missing session, an
+      // unknown session, an illegal source and a source that the session
+      // owner does not confirm, BEFORE any tab is touched.
+      const raw = (message as { request?: unknown }).request;
+      const request = raw && typeof raw === "object" && !Array.isArray(raw)
+        ? (raw as { sessionId?: unknown; url?: unknown })
+        : null;
+      void performSourceReturn(sourceReturnDeps(), sender, request)
+        .then((outcome) => sendResponse({ ok: isVerifiedSourceReturn(outcome.status), ...outcome }))
+        .catch(() => sendResponse({
+          ok: false,
+          status: "failed_source_tab_unavailable",
+          tabId: null,
+          windowId: null,
+          url: null
+        }));
+      return true;
     }
     if (isOpenWorkspaceAction(message)) {
       const actionObservation = consumeR2WorkspaceAction(message.origin);
@@ -631,6 +690,7 @@ export default defineBackground(() => {
   });
 
   chrome.tabs.onRemoved.addListener((tabId) => {
+    sidePanelPreparations.delete(tabId);
     localImportNavigationGuard.onTabRemoved(tabId);
     // The tab event epoch advances on the removal too: a registration that
     // spans the removal can never bind a closed tab.
@@ -643,25 +703,30 @@ export default defineBackground(() => {
 
   chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
     localImportNavigationGuard.onTabUpdated(tabId, changeInfo);
+    // The tab event epoch advances on every INVALIDATING navigation event, so
+    // an asynchronous registration that spans one is refused.  The ONE owner
+    // of that decision is the guard itself: only a URL-only event that is
+    // provably the same canonical media of the SAME already observed tab may
+    // leave an in-flight registration alive.
+    const invalidatesInFlightRegistration = mediaProcessingOwnerGuard.onTabUpdated(tabId, changeInfo);
+    if (invalidatesInFlightRegistration) bumpMediaProcessingTabEpoch(tabId);
     if (changeInfo.status === "loading" || typeof changeInfo.url === "string") {
-      // The tab event epoch advances on every navigation event, so an
-      // asynchronous registration that spans a navigation is refused.
-      bumpMediaProcessingTabEpoch(tabId);
+      void prepareSidePanelForTab(tabId).catch(() => {});
     }
-    mediaProcessingOwnerGuard.onTabUpdated(tabId, changeInfo);
     if (mediaCaptureController.activeGrantId() && (changeInfo.status === "loading" || typeof changeInfo.url === "string")) {
       void mediaCaptureController.stop({ type: MEDIA_CAPTURE_MESSAGE_TYPE, command: "stop", reason: "navigation" });
     }
   });
 
   chrome.tabs.onActivated.addListener(({ tabId }) => {
+    void prepareSidePanelForTab(tabId).catch(() => {});
     localImportNavigationGuard.onTabActivated(tabId);
   });
 
   chrome.commands?.onCommand.addListener((command) => {
     if (command !== "open-navia-sidepanel") return;
     globalThis.__naviaActionInvocationCount = (globalThis.__naviaActionInvocationCount ?? 0) + 1;
-    void chrome.tabs.query({ active: true, currentWindow: true }).then(async (tabs) => {
+    chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
       const tab = tabs[0];
       if (!tab) return;
       if (mediaCaptureController.hasArmedCapture()) await mediaCaptureController.startArmed(tab);
@@ -676,14 +741,17 @@ export default defineBackground(() => {
  * The revocation affects exactly the tasks this Background owner
  * registered: an unused lease or an unrelated task is never cancelled.
  */
-async function revokeMediaCredentialsAndRegisteredTasks(): Promise<void> {
+async function revokeMediaCredentialsAndRegisteredTasks(
+  initiator: "permission-revoked" | "policy-revoked" | "cookie-changed",
+): Promise<void> {
   // The revocation path WAITS for every registered cancellation and
   // CONSUMES its outcome: a cancellation that FAILED keeps its binding and
   // is counted here, so the Background never reports a revocation that did
   // not happen.
   const outcome = await revokeMediaProcessingOwners(
     () => bilibiliCredentialEnvelopeBroker.revokeAll(),
-    mediaProcessingOwnerGuard
+    mediaProcessingOwnerGuard,
+    initiator,
   );
   mediaProcessingCancellationFailures.length = 0;
   mediaProcessingCancellationFailures.push(...outcome.failures);
@@ -693,7 +761,7 @@ function ensureMediaCookieChangeListener() {
   if (mediaCookieChangeListenerRegistered || !chrome.cookies?.onChanged) return;
   chrome.cookies.onChanged.addListener((change) => {
     if (bilibiliCredentialEnvelopeBroker.isRelevantCookieChange(change.cookie)) {
-      void revokeMediaCredentialsAndRegisteredTasks();
+      void revokeMediaCredentialsAndRegisteredTasks("cookie-changed");
     }
   });
   mediaCookieChangeListenerRegistered = true;
@@ -728,8 +796,9 @@ async function configureSidePanel(tabId?: number) {
   if (!chrome.sidePanel) return;
   // Keep action clicks observable so an armed tab-capture request can consume
   // Chrome's user activation before the side panel is opened.
-  await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false });
-  if (tabId !== undefined) {
+  if (tabId === undefined) {
+    await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false });
+  } else {
     await chrome.sidePanel.setOptions({
       tabId,
       path: __NAVIA_E2E_BRIDGE__ ? `sidepanel.html?naviaE2ETabId=${tabId}` : "sidepanel.html",
@@ -738,11 +807,21 @@ async function configureSidePanel(tabId?: number) {
   }
 }
 
+function prepareSidePanelForTab(tabId: number): Promise<void> {
+  const existing = sidePanelPreparations.get(tabId);
+  if (existing) return existing;
+  const preparing = configureSidePanel(tabId);
+  sidePanelPreparations.set(tabId, preparing);
+  void preparing.catch(() => {
+    if (sidePanelPreparations.get(tabId) === preparing) sidePanelPreparations.delete(tabId);
+  });
+  return preparing;
+}
+
 async function openSidePanelForTab(tab: chrome.tabs.Tab) {
   if (tab.windowId === undefined || tab.id === undefined || !chrome.sidePanel?.open) return;
-  await ensureContentBridgeForTab(tab.id, tab.url);
-  await configureSidePanel(tab.id);
   try {
+    // Invoke the gesture-gated API before any asynchronous preparation.
     await chrome.sidePanel.open({ tabId: tab.id, windowId: tab.windowId });
     if (__NAVIA_E2E_BRIDGE__) {
       globalThis.__naviaE2ENativeSidePanelOpen = {
@@ -764,6 +843,7 @@ async function openSidePanelForTab(tab: chrome.tabs.Tab) {
     }
     throw error;
   }
+  await ensureContentBridgeForTab(tab.id, tab.url);
 }
 
 async function ensureContentBridgeForTab(tabId: number, url?: string) {
@@ -787,6 +867,65 @@ function isInjectableUrl(url?: string) {
     return false;
   }
 }
+
+/**
+ * The dependencies of the whole-page source return owner.
+ *
+ * The session binding comes from the EXISTING read-only Runtime session
+ * route through the EXISTING Runtime proxy. It adds no endpoint, no
+ * permission, no credential meaning and no credential propagation.
+ */
+function sourceReturnDeps(): SourceReturnDeps {
+  return {
+    extensionId: chrome.runtime.id,
+    extensionBaseUrl: chrome.runtime.getURL(""),
+    readSessionBinding: readRuntimeSessionBinding,
+    listTabs: async () => (await chrome.tabs.query({})).flatMap((tab) => (typeof tab.id === "number"
+      ? [{ id: tab.id, url: tab.url, windowId: tab.windowId, active: tab.active }]
+      : [])),
+    activateTab: async (tabId) => {
+      await chrome.tabs.update(tabId, { active: true });
+    },
+    readTab: async (tabId) => {
+      try {
+        const tab = await chrome.tabs.get(tabId);
+        return typeof tab.id === "number"
+          ? { id: tab.id, url: tab.url, windowId: tab.windowId, active: tab.active }
+          : null;
+      } catch {
+        return null;
+      }
+    },
+    createTab: async (url) => {
+      const created = await chrome.tabs.create({ url, active: true });
+      return { id: created.id };
+    },
+    focusWindow: async (windowId) => {
+      await chrome.windows.update(windowId, { focused: true });
+    },
+    delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  };
+}
+
+/**
+ * The read-only Runtime session owner.
+ *
+ * A missing session and a session without a bound page are different
+ * facts, and both are decided by the Runtime session owner alone.
+ */
+async function readRuntimeSessionBinding(sessionId: string): Promise<{ found: boolean; boundUrl: string | null }> {
+  const proxied = await proxyRuntimeFetch({ path: `/v1/sessions/${encodeURIComponent(sessionId)}`, method: "GET" });
+  if (proxied.status === 404) {
+    return { found: false, boundUrl: null };
+  }
+  if (!proxied.ok) {
+    throw new Error("runtime_session_unavailable");
+  }
+  const data = (proxied.body as { data?: { activePage?: { url?: unknown } | null } } | undefined)?.data;
+  const url = data?.activePage?.url;
+  return { found: true, boundUrl: typeof url === "string" ? url : null };
+}
+
 
 function executeSidePanelE2ECommand(command: unknown): Promise<unknown> {
   const port = e2eNativeSidePanelPort ?? e2eSidePanelPort;

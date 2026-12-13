@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph/receipt/v1",
+  "title": "PROPOSED coordinator-v3 C3 receipt",
+  "$comment": "USER14 approves product purpose/offline scope, not real requests or technical freeze. This proposed package is not registered for production.",
+  "x-navia-status": "APPROVED",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "grantId",
+    "intentId",
+    "lineageId",
+    "recipient",
+    "inputSha256",
+    "systemPromptSha256",
+    "transportSchemaSha256",
+    "requestSha256",
+    "responseSha256",
+    "graphPayloadSha256",
+    "admittedSequence",
+    "durableAdmissions",
+    "httpAttempts",
+    "taskAdmissions",
+    "transportFinality",
+    "finishReason",
+    "elapsedMs",
+    "failureCode"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-receipt/v1"
+    },
+    "operationId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+    },
+    "grantId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+    },
+    "intentId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+    },
+    "lineageId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+    },
+    "recipient": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+    },
+    "inputSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "systemPromptSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "transportSchemaSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "requestSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "responseSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "graphPayloadSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "admittedSequence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      ]
+    },
+    "durableAdmissions": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      ]
+    },
+    "httpAttempts": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      ]
+    },
+    "taskAdmissions": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        }
+      ]
+    },
+    "transportFinality": {
+      "enum": [
+        "not_started",
+        "closed",
+        "unknown"
+      ]
+    },
+    "finishReason": {
+      "enum": [
+        "not_sent",
+        "completed",
+        "provider_error",
+        "timeout",
+        "cancelled",
+        "invalid",
+        "unknown"
+      ]
+    },
+    "elapsedMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "failureCode": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/error/v1#/$defs/FailureCode"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "finishReason": {
+            "const": "completed"
+          }
+        },
+        "required": [
+          "finishReason"
+        ]
+      },
+      "then": {
+        "properties": {
+          "transportFinality": {
+            "const": "closed"
+          },
+          "failureCode": {
+            "type": "null"
+          },
+          "durableAdmissions": {
+            "const": 1
+          },
+          "httpAttempts": {
+            "const": 1
+          },
+          "taskAdmissions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "admittedSequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "responseSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          },
+          "graphPayloadSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "durableAdmissions": {
+            "const": 0
+          }
+        },
+        "required": [
+          "durableAdmissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "httpAttempts": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "httpAttempts": {
+            "const": 1
+          }
+        },
+        "required": [
+          "httpAttempts"
+        ]
+      },
+      "then": {
+        "properties": {
+          "durableAdmissions": {
+            "const": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "taskAdmissions": {
+            "const": 0
+          }
+        },
+        "required": [
+          "taskAdmissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "durableAdmissions": {
+            "const": 0
+          },
+          "httpAttempts": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "durableAdmissions": {
+            "const": 1
+          }
+        },
+        "required": [
+          "durableAdmissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "admittedSequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        }
+      }
+    }
+  ]
+}

@@ -24,8 +24,19 @@ def apply_limits() -> None:
         pass
 
     library = ctypes.CDLL("libseccomp.so.2", use_errno=True)
+    library.seccomp_init.argtypes = [ctypes.c_uint32]
     library.seccomp_init.restype = ctypes.c_void_p
     library.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+    library.seccomp_syscall_resolve_name.restype = ctypes.c_int
+    # Declare the fixed prefix of the variadic API, including its pointer.
+    library.seccomp_rule_add.argtypes = [
+        ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint,
+    ]
+    library.seccomp_rule_add.restype = ctypes.c_int
+    library.seccomp_load.argtypes = [ctypes.c_void_p]
+    library.seccomp_load.restype = ctypes.c_int
+    library.seccomp_release.argtypes = [ctypes.c_void_p]
+    library.seccomp_release.restype = None
     context = library.seccomp_init(ctypes.c_uint32(0x7FFF0000))
     if not context:
         raise OSError("seccomp_init failed")

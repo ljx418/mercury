@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "navia-c3-actual-repeated-owner-consumer-review/v1",
+  "atUtc": "2026-11-24T01:45:15.362Z",
+  "actualMessageId": "msg_d7a5ed5f5435",
+  "taskId": "task_d08356ab8bf1",
+  "dispatchId": "ctx_35da8096649a",
+  "verdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/133-c3-actual-consumer-whole-source-hold.json",
+  "all24GuardAndReportPinsMatch": true,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "findings": [
+    {
+      "id": "A",
+      "severity": "HIGH",
+      "refs": "concept_graph.py2726-2812,3237-3287;task_store.py3691-3718;test6992-7145",
+      "defect": "Graph/layout GET bypass richer snapshot; saveproof accepts incompletephase/no installedbyteidentity; route drift beforecall not actualfinalboundary"
+    },
+    {
+      "id": "B",
+      "severity": "HIGH",
+      "refs": "concept_graph.py1728-1777,2266-2298,2507-2527;task_store.py4287-4304",
+      "defect": "Closed successfulsend thenreservefailure leaves terminal intentreceipt/no operationreceipt; failure skips terminalreceipt and can overwritepublishedaudit/counters"
+    },
+    {
+      "id": "C",
+      "severity": "HIGH",
+      "refs": "concept_graph.py3842-4059,1426-1452,2923-2927,3150-3209,3670-3696;task_store.py2719-2728,4666-4755",
+      "defect": "Unlink/chargeeffects beforefinalownershipcheck; allfinishedoperationloopcaneraseunrevokedpublication/protectedlayout; revoke skipsfailedcancelled; layoutcomplete/nextsave lacks deferredpurgeretry; ordinary bytes/charge exactowner proof absent"
+    }
+  ],
+  "kept": [
+    "Noresend,per-send exitfacts/callback capture",
+    "Exact registration and NEW/head/historical controls",
+    "Terminal-known and independent-safe-generation intended semantics",
+    "ScopedPython102 and unchangedTS22"
+  ],
+  "coordinatorCausalStop": {
+    "trigger": "RepeatedsameA/B/C after115/129",
+    "actualReadOnlySourceCheck": true,
+    "rootCauses": [
+      "Second artifactauthorizationfamily not in priorcallerlist",
+      "Sendterminal facts conflated publication outcome and persistedafter falliblereserve",
+      "Proof/revoke eligibility separated from physicaleffect; stagingloop bypasses generationprotection"
+    ],
+    "next": "docs/active/project/design/gc-stage-c-visual-workspace/141-c3-repeated-consumer-readonly-causal-closure.md",
+    "sourceAdmission": false
+  },
+  "historyRetained": true,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false
+}

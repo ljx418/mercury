@@ -19,6 +19,13 @@ def validate(plan, control=None):
     validate_plan(plan, control=planning_control() if control is None else control)
 
 
+def model_after_stage_c(plan):
+    # Keep the modeled transition coherent so acceptance-binding tests reach
+    # their intended oracle instead of failing the unique-current-stage check.
+    plan["current"] = "Stage-D"
+    next(row for row in plan["stages"] if row["id"] == "Stage-D")["status"] = "current"
+
+
 @pytest.fixture
 def plan():
     data = json.loads((ROOT / DIRECTORY / "plan.json").read_text())
@@ -90,6 +97,7 @@ def test_filled_subphases_do_not_override_blocked_machine_stage(plan):
     row = next(r for r in plan["stages"] if r["id"] == "Stage-C")
     row["status"] = "passed"
     row["acceptedSubphases"] = list(row["subphases"])
+    model_after_stage_c(plan)
     with pytest.raises(ValueError, match="contradicts execution control"):
         validate(plan)
 
@@ -115,6 +123,7 @@ def test_new_pass_needs_bound_acceptance_decision(plan):
     row = next(r for r in plan["stages"] if r["id"] == "Stage-C")
     row["status"] = "passed"
     row["acceptedSubphases"] = list(row["subphases"])
+    model_after_stage_c(plan)
     with pytest.raises(ValueError, match="acceptance decision not bound"):
         validate(plan, control=control)
 
@@ -125,6 +134,7 @@ def test_plan_card_cannot_be_an_acceptance_decision(plan):
     row = next(r for r in plan["stages"] if r["id"] == "Stage-C")
     row["status"] = "passed"
     row["acceptedSubphases"] = list(row["subphases"])
+    model_after_stage_c(plan)
     row["acceptanceDecision"] = {"path": row["evidence"], "sha256": "0" * 64}
     control.setdefault("planAcceptances", {})["Stage-C"] = row["acceptanceDecision"]
     with pytest.raises(ValueError, match="not a plan card"):

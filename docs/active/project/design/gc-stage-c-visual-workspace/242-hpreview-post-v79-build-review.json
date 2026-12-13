@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "navia-hpreview-v79-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v79-offline-scope.json",
+    "sha256": "dc65f28d2c44aa2573eea8eaa7902e2690655bafd7b969ca2bec4233a8f4c933"
+  },
+  "independent": true,
+  "reviewerAgentId": "01a255af-1081-7e20-9f87-031f64256904",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "apps/chrome-extension/src/contentBridge.ts": "facd019f6ee4d46591eb257eb819cf4b7126d337b51f0612d6d4b8d8d8f57671",
+    "apps/chrome-extension/src/contentBridge.test.ts": "a07c4c0070ffcdd76d88f6d01c49e244d4a5ab545ecb2b80fb757a54ce73d076",
+    "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter.ts": "4fd75b95ea954f3537ed0651b2ab035c2e7dc9b39b01add126396aac5c9ce969",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "c740fd325479f30428d207bd6c690cc5467d7e7c0737a72bf872e5dc041dfe4c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaLongArticleSeekBinding.test.tsx": "eecccec857db94cc6ae50d715c8a3b7c6320ef8c80f28ed8966cac743ab0b43a",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaSeekCore.test.ts": "4a87236c0c23beb388541ccab6b9e01fc756ea1893aa1bb1e2ab82b8cd9ffc44",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaTimelineCore.test.tsx": "1a9c103fc7e4d4d167fee7a55860386e7d5411bdfd8814ac70e636e9a78d8f8a",
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts": "f5f656036ef6f05130c59925c5cbff05b14216cc945d9141d05751bd477bbd31",
+    "apps/chrome-extension/e2e/v3-b6ae-local-player.mjs": "b1c947e08aac305489c26b476ea02ae7268a6fca7061089cc595dbc8a2406e01"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "f06927f555e2f852da67073dff612a4ea91da546ab5009dcb36c209c37a69c85",
+    "backgroundJsSha256": "bc06e8502c167bc4cb377f7dbf7582c46e8181daec8ee90bace852c128fd0835",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 1238172
+      }
+    }
+  }
+}

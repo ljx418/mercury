@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-c3-bounded-operation-scope/v1",
+  "status": "approved_for_preparation",
+  "scopeId": "hpreview-order5-c3-then-order6-core-v1",
+  "approvalRecord": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-v5-user-scope-approval-2026-12-03.md",
+    "sha256": "de409851e9b534c14b6a2a8e60738873f021c378d8ef06ee23f8d8f09620831e"
+  },
+  "authorityBindings": {
+    "order5SelectionPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json",
+    "order5SelectionSha256": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "order6RoutePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-core-route-A.md",
+    "order6RouteSha256": "5348c2f30f963f29a7762230a55b7bd72bd06cc79f11407419df9a5df8b7083b"
+  },
+  "operation": {
+    "sources": [
+      { "order": 5, "bvid": "BV1HTbi6LERi", "mode": "full", "graphCompletionsMaximum": 1, "sharedSynthesisFamilyRequestsMaximum": 8 },
+      { "order": 6, "bvid": "BV1qM9fB8Eb2", "mode": "core", "graphCompletionsMaximum": 0, "synthesisRequestsMaximum": 8 }
+    ],
+    "executionOrder": [5, 6],
+    "automaticRetries": 0,
+    "transportRetries": 0,
+    "reserveSources": 0,
+    "substitutions": 0,
+    "queueOrConcurrency": false,
+    "blindReview": false
+  },
+  "review": { "semanticReviewAllowed": false, "fullGatesAllowed": false, "stagePass": false, "v3Pass": false },
+  "authorizationSemantics": {
+    "visibleActionPermissionIsScopeCeilingOnly": true,
+    "currentRunAuthorizationGranted": false,
+    "freshOperationPlanAndIndependentReviewRequired": true
+  },
+  "livePrerequisites": {
+    "freshRunSpecificHarnessGrantRequired": true,
+    "authenticatedPerOperationProductConfirmationRequired": true,
+    "productConfirmationMustBindRunSourceRecipientAndInputHash": true,
+    "harnessGrantIsNotProductConfirmation": true
+  },
+  "failurePolicy": "Stop on source refusal, HTTP 429, unknown request accounting, identity drift, privacy failure, or uncertain cleanup; preserve the result and never auto-retry."
+}

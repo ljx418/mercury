@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "navia-preview-residual-progress/v1",
+  "atUtc": "2026-11-24T11:04:40.908Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "sourceAdmission": "docs/active/project/design/gc-stage-c-visual-workspace/214-residual-source-admission-and-before.json",
+  "state": "USER_BINDING_APPROVED_PROSPECTIVE_INDEPENDENT_REVIEW",
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/asr_sandbox_launcher.py",
+      "bytes": 2420,
+      "sha256": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06",
+      "changedFromBefore": true
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "bytes": 397990,
+      "sha256": "35c080a8381ce18e3ee6a9330b0ebed50cd460e13069be5774de57e11e32acef",
+      "changedFromBefore": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "bytes": 261919,
+      "sha256": "939f104768bbfa871145b6846aa22f0845197488253959efcd108bd856c4b839",
+      "changedFromBefore": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_corrective_authority.py",
+      "bytes": 27819,
+      "sha256": "66c8456ea4b4a4537a5ed3f022f9ec07b574d31927716f12cdf0bfa2e39e490c",
+      "changedFromBefore": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_asr_sandbox_abi.py",
+      "bytes": 3296,
+      "sha256": "aa388ad057b0a67f85445dcaa0b8599dbdad65d5070f1482b99559ce9a22ce49",
+      "changedFromBefore": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_provider_http_fixture_contract.py",
+      "bytes": 4464,
+      "sha256": "9f45758770a87c9092cfac2268c5656733ef7b89393e2bc653019e05a612712e",
+      "changedFromBefore": true
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "bytes": 5294,
+      "sha256": "ed2bcb6f6de2108518da30bdedcd3938f2ab2b05892d1a7b84815312457b4619",
+      "changedFromBefore": true
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "bytes": 91140,
+      "sha256": "7cfe9f161cbf1820bb1a2710378c1c2463f2811da46b9857b7648b0663e22065",
+      "changedFromBefore": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+      "bytes": 21466,
+      "sha256": "2abfc31eb9c924bf12c661b0ffa8dc108e5fb48d67c75fc7744b62304ee310b0",
+      "changedFromBefore": true
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/index.mjs",
+      "bytes": 12993,
+      "sha256": "25f7870403b4121b774c5c929bdf8ccc9e369fe016bd90972b54cd6e73a84aad",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs",
+      "bytes": 25368,
+      "sha256": "24d42d4cca9f93ebb400619e9b403b5fe3618ade8ed03350402d533235d02f16",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+      "bytes": 30286,
+      "sha256": "7ee43d27dbb5e743fad42b1f8c3dfba32f8bb28986cf6e52b8f697bbe5b32812",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "bytes": 49601,
+      "sha256": "84585bbb0c24cc157cf4983ecf1054f7dfdeef4aec28c017e19077195635bf78",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "bytes": 5100,
+      "sha256": "87c7ef5845067ddbe709ec5e10cfaf2956f159c4129625968c11f57688951979",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_runner_driver.mjs",
+      "bytes": 6729,
+      "sha256": "7b52b24c6c4ed3ce832dac10b03e8284f8b388c5864031cee9945c8304cb94cf",
+      "changedFromBefore": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr4_preflight_harness.mjs",
+      "bytes": 8013,
+      "sha256": "14ff68db95bc57e91b43693b266fd6601d3cdb171f74215eeb4572b486280651",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+      "bytes": 50078,
+      "sha256": "4f808153064cb5a53fb979410acdc4db4b57d889e6d37e6ee55b5341ec78e20a",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+      "bytes": 15562,
+      "sha256": "f2119088c94ad1da95db65624e048ea6859dd9728613c100e29c4809d64c53f4",
+      "changedFromBefore": false
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+      "bytes": 179108,
+      "sha256": "9a49489d1925586d13de7e1d3deadcd4761acd2bde83a936306548743632cb20",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs",
+      "bytes": 8705,
+      "sha256": "dc4908010dfbe29e1f6808eccc9f00a1f588843a1c66ab2e1e019979790baa6b",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/production_preflight.mjs",
+      "bytes": 55760,
+      "sha256": "9336666d0578c50cda110f3a450fb6ae3b4d343dad16e6cca129ec874c647046",
+      "changedFromBefore": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "bytes": 235491,
+      "sha256": "546a6d6ce7ac122e7764f0b1dc6ec6f90623b2a0f9ea08f29d9baa43ed944912",
+      "changedFromBefore": true
+    }
+  ],
+  "protectedPartition": {
+    "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+    "sha256": "35c080a8381ce18e3ee6a9330b0ebed50cd460e13069be5774de57e11e32acef",
+    "outsideAllowedFunctionSpansSha256": "dc89e210bdc8ccff410cba954ab4ad9cebb4f8b1a3e1c5f2dbc9d6f2f42ded7f",
+    "orderedOutsideAstSha256": "65b9a6d33a0b1176073a77685d35d2d500f9a770b5d4b466db85c49b3355d519",
+    "allowed": [
+      {
+        "name": "_native_transport_observation",
+        "firstLine": 2127,
+        "lastLine": 2185,
+        "sha256": "13700764d4779f395c63f20588a55810012796e453a50aa5ea5bfba3e13b3169",
+        "decorators": [
+          "Name(id='contextmanager', ctx=Load())"
+        ],
+        "signature": "arguments(posonlyargs=[], args=[], kwonlyargs=[arg(arg='owned_root', annotation=Name(id='Path', ctx=Load()))], kw_defaults=[None], defaults=[])"
+      },
+      {
+        "name": "_bind_native_observation",
+        "firstLine": 2188,
+        "lastLine": 2234,
+        "sha256": "5d1f6b3425f8e5d2798843a2dd1eb7fed5151f2916093c8e688815c53be3b37f",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[arg(arg='command', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[])"
+      },
+      {
+        "name": "install_provider_http_boundary",
+        "firstLine": 5506,
+        "lastLine": 5579,
+        "sha256": "cae5a6dce7c09eddaceb3a7273f902d2d15f3420f858cc8d2589b7497edd92c7",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[], kwonlyargs=[arg(arg='responder')], kw_defaults=[None], defaults=[])"
+      },
+      {
+        "name": "child_drive",
+        "firstLine": 7700,
+        "lastLine": 7870,
+        "sha256": "4944f2491d3025208e7e0111e22b88f500c5e5e654f948f1ee39976eddd9ddba",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[arg(arg='case', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[arg(arg='work', annotation=Name(id='Path', ctx=Load()))], kw_defaults=[None], defaults=[])"
+      }
+    ],
+    "conftestSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+  },
+  "protectedOutsideBytesAstDecoratorsAndSignaturesMatch": true,
+  "guardCompatibility": {
+    "guardSha256": "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79",
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "bindings": [
+      {
+        "owner": "native ASR launcher",
+        "guardLiteral": "2bac71d82baaa16d3388083e175c9b19c12f3a086148512745ee03c486297212",
+        "currentSource": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06",
+        "trigger": "Only when native ASR boundary is actually invoked; readiness fixture doubles inference, so do not claim this failure was reached in S5."
+      },
+      {
+        "owner": "display sandbox full Python package chain",
+        "guardLiteral": "93c81166fce1fd7c62716f64da1f3e15efec46dddc08a3d6d6ec02b6983ef86d",
+        "currentSource": "4193a119c35aab0b68014f913f25a20438f15448fdb255949a94265c3b32e267",
+        "trigger": "Guard checks chain at actual DecodeSandbox._run_child; normal S5 follows real materialize-visual, which needs display decode. Static incompatibility, not an executed S5 failure."
+      }
+    ]
+  },
+  "qualification": {
+    "approval": "docs/active/project/design/gc-stage-c-visual-workspace/213-user-offline-s5-qualification-approval.json",
+    "granted": true,
+    "activated": false,
+    "consumed": false,
+    "reason": "USER permits unchanged guard only; current source changes invalidate embedded guard source bindings. No guard write, asset preparation or S5 run performed."
+  },
+  "requestedDecision": {
+    "question": "Create a new independently reviewed version preserving the original guard/carrier, changing only the two reviewed source-digest bindings and nothing else?",
+    "actualUserAnswer": "Approved by actual USER; see216",
+    "noAutomaticSubstitution": true,
+    "authority": "docs/active/project/design/gc-stage-c-visual-workspace/216-user-s5-guard-binding-approval.json"
+  },
+  "progress": [
+    "ASR C ABI fixed without policy/limit changes",
+    "Provider fixture accepts actual strict JSON content bytes and preserves in-process TestClient; unknown external destinations refused",
+    "Native observation uses explicit fresh owned root with protected verifier partition unchanged",
+    "Task identities fresh; normal frontend source guard expected explicitly",
+    "Chrome cleanup failure consumed and cleanup.json records retained failure",
+    "Known-closed Runtime model receipts explicit; missing receipt/terminal preserves custody and prevents sequencer",
+    "Shared benign Runtime literal serves actual owned preflight child; configured browser checked instead of unrelated cached Chromium",
+    "Real SQLite cancellation cases use owned pending recursive views, retaining actual sqlite3 process and unchanged production queries/limits",
+    "Correct normal runner terminal parser and scoped static binding checker"
+  ],
+  "checks": [
+    {
+      "id": "asr_before_abi",
+      "directExit": 1,
+      "actualChildReturnCode": -11,
+      "stdoutSha256": "49f72d6bdd780179a12c119f8d16d3c2f0e10e631e5456db3e13534a96b5558d"
+    },
+    {
+      "id": "new_l1_first",
+      "directExit": 1,
+      "passed": 12,
+      "failed": 1,
+      "warnings": 1,
+      "stdoutSha256": "07a8aece158ae76e0214a9e116d4676c94b7a83cbc067bd1e29bda19985c29af",
+      "reason": "TestClient base URL normalization; corrected by exact structured origin checks"
+    },
+    {
+      "id": "new_l1_final",
+      "startUtc": "2026-11-24T10:55:10.874Z",
+      "finishUtc": "2026-11-24T10:55:13.127Z",
+      "directExit": 0,
+      "passed": 13,
+      "warnings": 1,
+      "stdoutSha256": "51833e299c2a5a1083014d9f7c0270715d3fad8d481faea11f04d95d70c24df6",
+      "scope": "Two complete pure L1 modules only; not native/full/Stage acceptance"
+    },
+    {
+      "id": "test_inventory",
+      "directExit": 0,
+      "modules": 381,
+      "levels": {
+        "L0": 2,
+        "L1": 16,
+        "L2": 360,
+        "L3": 3
+      }
+    },
+    {
+      "id": "changed_node_syntax_and_diff_check",
+      "directExit": 0
+    },
+    {
+      "id": "execution_control",
+      "directExit": 0
+    }
+  ],
+  "remaining": [
+    "Consolidated affected Runtime/Node/frontend regression on held coherent current source",
+    "Correct matrix runner and ordinary cwd grouping, with independently agreed historical NA retained",
+    "Lawful current-source S5 readiness/custody qualification after binding decision and independent freeze",
+    "Real Windows ACL lane with explicit normal OS bridge environment, no forged canary",
+    "Noncontributor actual final acceptance",
+    "Real-purpose206 USER response and lawful same-version H-PREVIEW operation"
+  ],
+  "historicalFullNegative": "docs/active/project/design/gc-stage-c-visual-workspace/212-preview-full-final-batch-actual-results.json",
+  "externalActionsThisContinuation": 0,
+  "stagePass": false,
+  "readOnlyQualificationPlanning": {
+    "atUtc": "2026-11-24T11:06:30.463Z",
+    "state": "PLAN_ONLY_NOT_ADMITTED_OR_EXECUTED",
+    "sourceHoldRechecked": true,
+    "schedule": "One heavy lane, actual direct exits, no per-fix full restart; fresh logs/identities, current tools/environment and final source pre/post binding required.",
+    "rows": [
+      {
+        "id": "runtime_affected",
+        "cwd": "services/local-runtime",
+        "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+        "argv": [
+          "-B",
+          "-m",
+          "pytest",
+          "tests/test_v3_asr_provider.py",
+          "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+          "tests/test_v3_b6b_semantic_binding_diagnostic.py",
+          "tests/test_v3_b6b_source_producer_closure.py",
+          "tests/test_v3_b6b_subtitle_source_proof.py",
+          "tests/test_v3_concept_graph.py",
+          "tests/test_v3_gc_b5r_corrective_authority.py",
+          "tests/test_asr_sandbox_abi.py",
+          "tests/test_provider_http_fixture_contract.py",
+          "-q",
+          "-r",
+          "s"
+        ],
+        "scope": "Nine complete affected modules. Includes actual C3 predecessor before corrective-authority module; native ABI integration plus actual four publication consumers. Not a new full Runtime claim."
+      },
+      {
+        "id": "stageB_affected_ordinary",
+        "cwd": ".",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6_lifecycle.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr4_scratch_composition.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr7_sealed_preflight_runtime.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6u_browser_authority.node-test.mjs",
+          "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+          "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs"
+        ],
+        "scope": "Complete affected modules and shared-double/preflight consumers. Existing display qualification bindings needed by applicable fixture commands; not yet admitted."
+      },
+      {
+        "id": "extension_node_cleanup",
+        "cwd": ".",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "apps/chrome-extension/e2e/lib/v3WpBVisibleSession.node-test.mjs"
+        ],
+        "scope": "Complete actual consumer, no historical PX6 alteration."
+      },
+      {
+        "id": "frontend_affected_and_corrected_runner",
+        "cwd": "apps/chrome-extension",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "--pool=forks",
+          "--maxWorkers=1",
+          "src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+          "e2e/validate-v2-external-brain-productization-report.test.mjs"
+        ],
+        "scope": "Both complete files through their declared Vitest runner and standard config. No custom config, source edits or validator changes; old node --test error retained."
+      },
+      {
+        "id": "other_python_repository",
+        "cwd": ".",
+        "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+        "argv": [
+          "-B",
+          "-m",
+          "pytest",
+          "scripts/test_verify_gc_b6ae_contracts.py",
+          "scripts/test_verify_gc_b6b_source_proof_policy.py",
+          "scripts/test_verify_v3_active_execution_control.py",
+          "scripts/test_verify_v3_delivery_plan.py",
+          "scripts/test_verify_v3_execution_control.py",
+          "scripts/tests/test_verify_v3_stage_packet.py",
+          "-q",
+          "-r",
+          "s"
+        ],
+        "scope": "Six repository script modules from normal repository cwd, fixing actual205 collection routing. No PYTHONPATH/site/module stripping."
+      },
+      {
+        "id": "other_python_runtime",
+        "cwd": "services/local-runtime",
+        "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+        "argv": [
+          "-B",
+          "-m",
+          "pytest",
+          "navia_runtime/modules/agent_loop/tests/test_agent_loop.py",
+          "navia_runtime/modules/mindmap/tests/test_mindmap.py",
+          "navia_runtime/modules/page_reading/tests/test_a_v1_1_contract_freeze.py",
+          "navia_runtime/modules/page_reading/tests/test_a_v1_2_contract_freeze.py",
+          "navia_runtime/modules/page_reading/tests/test_a_v1_2_corpus_evidence.py",
+          "navia_runtime/modules/page_reading/tests/test_a_v1_2_eval_corpus.py",
+          "navia_runtime/modules/page_reading/tests/test_high_signal_page.py",
+          "navia_runtime/modules/page_reading/tests/test_structured_page.py",
+          "-q",
+          "-r",
+          "s"
+        ],
+        "scope": "Eight Runtime-internal modules from normal project cwd; no guard bypass."
+      },
+      {
+        "id": "s5_current_readiness",
+        "cwd": ".",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+        ],
+        "scope": "Complete file including normal/controlled-stop/early-exit S5 through unchanged lawful carrier and an independently frozen admitted guard. Requires actual USER guard-binding decision;213 alone currently insufficient."
+      },
+      {
+        "id": "real_runtime_preflight_assets",
+        "cwd": ".",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/b6lr8_runtime_environment.node-test.mjs"
+        ],
+        "scope": "Separate real readiness prerequisites from USER213 lawful assets; no browser/Provider/user media. Actual guard/custody/input binding still due."
+      },
+      {
+        "id": "wsl_acl_host_lane",
+        "cwd": ".",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/b6lr6_wsl_acl_bridge.node-test.mjs"
+        ],
+        "scope": "Existing real-host ACL case needs explicitly bound normal Windows OS bridge environment, currently missing from205 PATH. Preserve fixed real applier/inspector and exact owned root; no mocked real-host PASS."
+      }
+    ],
+    "reuse": {
+      "evidence": "docs/active/project/design/gc-stage-c-visual-workspace/212-preview-full-final-batch-actual-results.json",
+      "rule": "Reuse only unaffected module results with explicit unchanged source/config/dependency/transitive consumer binding; retain original full rows as negative, never sum selected results into a new full run. Independent final adjudication required.",
+      "frontendProductionUnchanged": true,
+      "build99FilesFrom214": "Candidate may reuse actual source/config/dependency-bound build only if all bound frontend production and artifact bytes still match; not automatically accepted.",
+      "legacyPx6AndC7": "Explicit independent scoped NA only; original failures/skips remain, not PASS/release waiver."
+    },
+    "stillMissing": [
+      "Exact prospective current carrier/guard/asset/environment/input admission",
+      "Actual consolidated execution, all original exit/custody/cleanup records",
+      "Final independent noncontributor acceptance",
+      "Real-purpose206 USER answer and lawful H-PREVIEW operation"
+    ]
+  }
+}

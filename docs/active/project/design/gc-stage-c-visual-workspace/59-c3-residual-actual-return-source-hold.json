@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "navia-c3-residual-actual-return/v1",
+  "atUtc": "2026-11-23T09:47:26.332Z",
+  "actualWorkerDone": "msg_c978fbbd3e65",
+  "taskId": "task_3c3f09845ed6",
+  "dispatchId": "ctx_2c3c8839d6cf",
+  "outcome": "succeeded_by_worker_not_acceptance",
+  "coordinatorClassification": "PARTIAL_PENDING_CONCENTRATED_REVIEW",
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before56Sha256": "cd64f778fac7eb0cdc3071624213073ba5c6ae5fdd3d871752f80887f64eae77",
+      "sha256": "cd64f778fac7eb0cdc3071624213073ba5c6ae5fdd3d871752f80887f64eae77",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before56Sha256": "c5b7972e6717e24a324fdcfab612853ce9618503afb246af07ac621663fb763c",
+      "sha256": "c5b7972e6717e24a324fdcfab612853ce9618503afb246af07ac621663fb763c",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before56Sha256": "acdd2f8ebe5696299c42f6a84ad6b3a48c41ad314ce4b08fd5dff0302498b568",
+      "sha256": "feae0ef754efaa0834c5d0b0ca0b455def66093bda5ed8649f8cee37194f431a",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before56Sha256": "d55a9fd7ced905b18ddcb869eb7086bb17717fa4b5e17ecd6682f0c15e2f45fe",
+      "sha256": "ad0ea6ea9654354927e2275f0f9cc5fdeb117a81b94bac4aec61c2b1e767d6f3",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before56Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before56Sha256": "b193740fa094df13be98c0fb1b4f453e0f76d81a6435ad2bbcfa5d069810787c",
+      "sha256": "b193740fa094df13be98c0fb1b4f453e0f76d81a6435ad2bbcfa5d069810787c",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before56Sha256": "31e75fa28bff957a469b761d15c7ea2a7912538c447e99951642c0fbe5f88100",
+      "sha256": "594302c44c42f6eae28fbd2c51d8c914dda2438ba67b9a8e9479484fef7e2484",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before56Sha256": "421b2510dd246af5a89ba0dc2c21bcea87ef2f1bf206ecd40e4c1e3d44ca426c",
+      "sha256": "421b2510dd246af5a89ba0dc2c21bcea87ef2f1bf206ecd40e4c1e3d44ca426c",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before56Sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before56Sha256": "51f7efa8306ff24e8c5e724f783e194663f444b5945e5dfd558e52ff7e4049d7",
+      "sha256": "fb3504eabf4b4eee6ebaa7e5e71b37e3afbdc52865c6702aea5f1ed6d7a72c9b",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before56Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince56": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before56Sha256": "23b068e6bfdaf5b0f42b96dddb9c35f8c32a9ca081d76b244d3552294c015d3c",
+      "sha256": "47c509f76612f9693e0e8cc9f21af347c72585b2d286b1ba0d2c98a63b5c8a02",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before56Sha256": "5b837437ae98078038cc27f6ce49c648720d4c7e5d45cbe03a56915c3b672ba2",
+      "sha256": "9830ed17914442690a325a8cbc936af3466c7c7267086b77bd565ecfaf367a99",
+      "changedSince56": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before56Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince56": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before56Sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789",
+      "changedSince56": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before56Sha256": "ec64c87d701f8ab9b31f0054fc730ca27d618f84344741376d48e56b8bd32c72",
+      "sha256": "81b53f0a7e12cd54206b787fd46856c227253b42bd09c22334849852a11d9006",
+      "changedSince56": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before56Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince56": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before56Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince56": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before56Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince56": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before56Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince56": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before56Sha256": "7b3cf27ec0db61f89d26aaefbef5549e6732ea9579d36a4555ed15eaedf5e2dd",
+      "sha256": "306747544bfb9f8f2eb2cb69063175bcfd2eabaa3f040606314fe44959b6a3e4",
+      "changedSince56": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before56Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince56": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before56Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince56": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before56Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince56": false
+    }
+  ],
+  "changedSince56": 9,
+  "unchangedSince56": 15,
+  "all24BeforeAfterReportPinsMatched": true,
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true
+    }
+  ],
+  "environmentReceiptUnchanged": true,
+  "report": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/54-c3-residual-delivery.md",
+    "sha256": "439b875da28fb2a5840a0af55ee6828f6de860df9aff58bfe15a1f42435e0c0d"
+  },
+  "actualWorkerShow": {
+    "state": "succeeded",
+    "stage": "settled",
+    "liveness": "live",
+    "activity": "idle",
+    "terminalState": "reclaimable"
+  },
+  "reportedChecks": {
+    "python": {
+      "passed": 54,
+      "warningCount": 1
+    },
+    "typescript": {
+      "passed": 21
+    },
+    "typecheck": 0
+  },
+  "observedFinalTranscriptChecks": {
+    "python": "PY_EXIT=0 from PIPESTATUS[0],54 passed",
+    "typescript": "TS_EXIT=0 from PIPESTATUS[0],21 passed",
+    "typecheck": "TC_EXIT=0 from PIPESTATUS[0]",
+    "sourceExact": true,
+    "contentComplete": false,
+    "scope": "bounded transcript only"
+  },
+  "mandatoryUnassertedOrdinaryCases": [
+    "DB commit failure after durable append prevents later send",
+    "save versus delete credential race and cleanup",
+    "admitted send cancellation stable charged outcome",
+    "installed final CAS failure charge retained until exact bytes absent",
+    "postpurge read404"
+  ],
+  "methodDeviations": [
+    {
+      "fact": "Temporary /tmp patch-input files via shell heredoc prohibited by57",
+      "evidence": "actual worker-read and54",
+      "compliant": false
+    },
+    {
+      "fact": "rm -f /tmp/patch*.diff broad cleanup without exact owner inventory",
+      "ownershipOrHarmlessnessInferred": false
+    },
+    {
+      "fact": "Final outputs piped to tail; actual PIPESTATUS[0] separately captured0",
+      "directCommandMethodCompliant": false,
+      "doNotConvertObservedExitToUnknown": true
+    },
+    {
+      "fact": "54 binding_acquisition_fixture SHA typo dd2d7 vs actual dd2f7",
+      "sourceDrift": false
+    }
+  ],
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "retention": "env42 exact owner root deadline2026-11-27T08:09:59Z unchanged; no prefix cleanup"
+}

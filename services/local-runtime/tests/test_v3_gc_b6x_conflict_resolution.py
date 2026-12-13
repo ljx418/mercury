@@ -13,6 +13,8 @@ from semantic_head_fixtures import (
     semantic_head_path,
 )
 
+from synthesis_provider_fixtures import observed_synthesis_double
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.synthesis import (
     GroundedSynthesisReceipt,
@@ -95,6 +97,7 @@ def _extras(suffix: str) -> dict[str, Any]:
 
 
 def _service_provider(*, resolution: str, calls: dict[str, int]):
+    @observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _extras("2" if calls["resolve"] else "1")
@@ -176,6 +179,7 @@ def test_service_resolves_conflict_then_composes_the_remaining_brief_coverage(tm
     store, private, task = _build(tmp_path)
     calls = {"initial": 0, "resolve": 0}
 
+    @observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _extras("2" if calls["resolve"] else "1")

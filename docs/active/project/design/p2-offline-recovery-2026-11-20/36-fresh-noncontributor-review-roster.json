@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-p2-fresh-independent-review/v1",
+  "atUtc": "2026-11-20T14:59:23.365Z",
+  "actualSourceHeld": "docs/active/project/design/p2-offline-recovery-2026-11-20/35-actual-sixteen-static-return-held.json",
+  "scope": "actual source and decisive written oracles, not behavior acceptance",
+  "reviewers": [
+    {
+      "agent": "01a1f977-133a-74e3-b039-5d2c5e6be574",
+      "name": "Mill",
+      "scope": "private_two_lifecycle_guard_compatibility_and_process_oracles",
+      "designOrImplementationContributor": false,
+      "status": "read_only_review_pending"
+    },
+    {
+      "agent": "01a1f977-139b-73e0-8e50-e088ada3b133",
+      "name": "Hypatia",
+      "scope": "repository_fourteen_actual_owner_chain_and_process_composition",
+      "designOrImplementationContributor": false,
+      "status": "read_only_review_pending"
+    }
+  ],
+  "priorDesignAgentsClosed": [
+    {
+      "agent": "01a1f731-1ad8-7f50-9dee-0a87845eeeab",
+      "previousStatus": "completed",
+      "contributorIneligibleForFinalSign": true
+    },
+    {
+      "agent": "01a1f731-1b48-7272-a7ac-186b6eff136e",
+      "previousStatus": "completed",
+      "contributorIneligibleForFinalSign": true
+    }
+  ],
+  "initialNativeSpawnRefused": "agent_thread_limit_reached",
+  "capacityResolution": "closed_only_completed_read_only_design_agents_then_started_fresh_noncontributors",
+  "claude429ObservedInThisReviewDispatch": false,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "behaviorPassClaimed": false
+}

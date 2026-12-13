@@ -96,6 +96,39 @@ test("the redactor replaces a UNC path and keeps a public route", () => {
   assert.ok(redacted.includes("/v1/media/x"), "a public route stays readable");
 });
 
+test("redaction preserves JSON delimiters and text boundaries", () => {
+  const input = { path: "/tmp/owned-proof", windows: "C:\\Owned\\proof.json",
+    forward: "C:/Owned/proof.json", share: "\\\\owned-host\\share\\proof.json",
+    text: "before /tmp/owned-proof after", route: "/v1/media/tasks" };
+  const redacted = redactAbsolutePaths(JSON.stringify(input));
+  const output = JSON.parse(redacted);
+  for (const name of ["path", "windows", "forward", "share"]) {
+    assert.match(output[name], /^path-ref:[a-f0-9]{32}$/);
+  }
+  assert.match(output.text, /^before path-ref:[a-f0-9]{32} after$/);
+  assert.equal(output.route, input.route);
+  assert.deepEqual(detectAbsolutePaths(redacted), []);
+  for (const boundary of [" ", "\n", "'", "\"", "(", "<", "|"]) {
+    assert.equal(redactAbsolutePaths(boundary + "/tmp/owned-proof"),
+      boundary + pathReference("/tmp/owned-proof"));
+  }
+});
+
+test("privacy never drops paths from duplicate JSON keys or overwrites colliding redacted keys", () => {
+  const duplicate = '{"path":"/tmp/earlier-proof","path":"ordinary"}';
+  assert.throws(() => detectAbsolutePaths(duplicate), /non-strict JSON/);
+  assert.throws(() => redactAbsolutePaths(duplicate), /non-strict JSON/);
+  const escaped = '{"path":"\\\\\\\\owned-host\\\\share\\\\earlier-proof","path":"ordinary"}';
+  assert.throws(() => detectAbsolutePaths(escaped), /non-strict JSON/);
+  assert.throws(() => redactAbsolutePaths(escaped), /non-strict JSON/);
+  const unicode = '{"path":"\\u002ftmp\\u002fprivate-source","path":"ordinary"}';
+  assert.throws(() => detectAbsolutePaths(unicode), /non-strict JSON/);
+  assert.throws(() => redactAbsolutePaths(unicode), /non-strict JSON/);
+  const key = "/tmp/earlier-proof";
+  assert.throws(() => redactAbsolutePaths(JSON.stringify({ [key]: "first",
+    [pathReference(key)]: "second" })), /keys collide/);
+});
+
 test("a file reference is a hash, never a path", () => {
   const reference = safeFileReference("b5-source-receipt.json");
   assert.match(reference, /^file-ref:[0-9a-f]{32}$/);

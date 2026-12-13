@@ -16,6 +16,23 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { classifyPreviewMediaTask, validatePreviewMediaTaskTerminal } from "../lib/stage_a_diagnostics.mjs";
+
+test("preview-only terminal classification is bound and never retains raw codes", () => {
+  const task_id = "media_task_" + "a".repeat(32);
+  for (const [state, terminal_failure_code, reason] of [
+    ["blocked", "private raw value", "unknown"],
+    ["failed", "TASK_RECOVERY_UNCERTAIN", "recovery_uncertain"],
+    ["cancelled", "TASK_CANCELLED", "cancelled"],
+    ["failed", "TASK_CANCELLED", "unknown"],
+  ]) {
+    const pair = classifyPreviewMediaTask({ task_id, state, terminal_failure_code }, task_id);
+    assert.deepEqual(pair, { state, reason });
+    assert.equal(validatePreviewMediaTaskTerminal(pair).ok, true);
+  }
+  assert.equal(classifyPreviewMediaTask({ task_id, state: "blocked" }, "foreign"), null);
+  assert.equal(validatePreviewMediaTaskTerminal({ state: "failed", reason: "cancelled" }).ok, false);
+});
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -34,8 +51,49 @@ import {
   STAGE_A_CODE,
   STAGE_A_DIAGNOSTIC_KEYS,
   newStageADiagnostic,
+  observeBlockedAcquisition,
   validateStageADiagnostic,
+  derivePermissionObservation,
 } from "../lib/stage_a_diagnostics.mjs";
+
+test("blocked authority diagnostics read once and retain only exact-bound typed facts", async () => {
+  const taskId = "media_task_" + "a".repeat(32);
+  const sourceIdentity = "portal:bilibili:BV1HTbi6LERi:unit:part";
+  const task = { schemaVersion: "media-acquisition-task/v1", taskId, sourceIdentity,
+    state: "failed", failureCode: "V3_MEDIA_PLATFORM_REJECTED", privateText: "never retain" };
+  let calls = 0;
+  const options = { taskId, sourceIdentity, bvid: "BV1HTbi6LERi",
+    read: async (id) => { calls++; assert.equal(id, taskId); return { status: 200,
+      json: async () => ({ data: { task } }) }; } };
+  assert.deepEqual(await observeBlockedAcquisition(options), { httpStatus: 200,
+    identityMatched: true, state: "failed", failureCode: "V3_MEDIA_PLATFORM_REJECTED" });
+  assert.equal(calls, 1);
+  for (const changed of [{ taskId: "foreign" }, { sourceIdentity: "foreign" }, { schemaVersion: "foreign" }]) {
+    const value = await observeBlockedAcquisition({ ...options, read: async () => ({ status: 200,
+      json: async () => ({ data: { task: { ...task, ...changed } } }) }) });
+    assert.deepEqual(value, { httpStatus: 200, identityMatched: false, state: "unavailable", failureCode: null });
+  }
+  assert.deepEqual(await observeBlockedAcquisition({ ...options, read: async () => ({ status: 200,
+    json: async () => ({ data: { task: { ...task, state: "private state", failureCode: "private code" } } }) }) }),
+  { httpStatus: 200, identityMatched: true, state: "unknown", failureCode: "unknown" });
+  for (const read of [async () => { throw Error("private failure"); },
+    async () => ({ status: 403, json: async () => { throw Error("must not parse"); } }),
+    async () => ({ status: 200, json: async () => { throw Error("private body"); } })]) {
+    const value = await observeBlockedAcquisition({ ...options, read });
+    assert.equal(value.identityMatched, false);
+    assert.equal(value.state, "unavailable");
+    assert.equal(JSON.stringify(value).includes("private"), false);
+  }
+  for (const changed of [{ taskId: "foreign" }, { bvid: "foreign" }, { signal: AbortSignal.abort() }]) {
+    let entered = 0;
+    await observeBlockedAcquisition({ ...options, ...changed, read: async () => { entered++; throw Error("must not read"); } });
+    assert.equal(entered, 0);
+  }
+  const controller = new AbortController();
+  const value = await observeBlockedAcquisition({ ...options, signal: controller.signal,
+    read: async () => ({ status: 200, json: async () => { controller.abort(); return { data: { task } }; } }) });
+  assert.equal(value.identityMatched, false);
+});
 
 function validObservation(overrides = {}) {
   return {
@@ -151,6 +209,7 @@ test("the Stage A diagnostic carries the product observation facts", () => {
   for (const key of ["productPhase", "productFailureCode", "observationState"]) {
     assert.ok(STAGE_A_DIAGNOSTIC_KEYS.includes(key), `${key} must be part of the exact key set`);
   }
+  assert.ok(STAGE_A_DIAGNOSTIC_KEYS.includes("permissionFieldDiagnostics"));
   assert.equal(diagnostic.productPhase, null);
   assert.equal(diagnostic.productFailureCode, null);
   assert.equal(diagnostic.observationState, "absent");
@@ -162,6 +221,55 @@ test("the Stage A diagnostic carries the product observation facts", () => {
   assert.equal(validateStageADiagnostic(observed).ok, true);
   observed.productPhase = "not_a_phase";
   assert.equal(validateStageADiagnostic(observed).ok, false, "an unknown phase must fail closed");
+});
+
+test("permission attributes are compared with the validated typed observation and never infer a grant", () => {
+  const matched = derivePermissionObservation({
+    domPermissionNamed: "true",
+    domPermissionHost: "false",
+    observation: { permissionNamed: true, permissionHost: false },
+  });
+  assert.equal(matched.permissionState, "denied");
+  assert.deepEqual(matched.permissionFieldDiagnostics, [
+    { field: "permissionNamed", outcome: "match" },
+    { field: "permissionHost", outcome: "match" },
+  ]);
+
+  const mismatch = derivePermissionObservation({
+    domPermissionNamed: "true",
+    domPermissionHost: "true",
+    observation: { permissionNamed: true, permissionHost: false },
+  });
+  assert.equal(mismatch.permissionState, "unknown");
+  assert.deepEqual(mismatch.permissionFieldDiagnostics, [
+    { field: "permissionNamed", outcome: "match" },
+    { field: "permissionHost", outcome: "mismatch" },
+  ]);
+
+  for (const [domPermissionNamed, observation, expected] of [
+    ["", { permissionNamed: true, permissionHost: true }, "unavailable"],
+    ["absent", { permissionNamed: true, permissionHost: true }, "unavailable"],
+    [null, { permissionNamed: true, permissionHost: true }, "unavailable"],
+    ["TRUE", { permissionNamed: true, permissionHost: true }, "mismatch"],
+    ["granted", null, "mismatch"],
+    ["false", null, "unavailable"],
+  ]) {
+    const result = derivePermissionObservation({
+      domPermissionNamed,
+      domPermissionHost: "true",
+      observation,
+    });
+    assert.equal(result.permissionFieldDiagnostics[0].outcome, expected);
+    assert.equal(result.permissionState, "unknown");
+    assert.deepEqual(Object.keys(result.permissionFieldDiagnostics[0]).sort(), ["field", "outcome"]);
+  }
+});
+
+test("permission diagnostic exact shape is enforced by the Stage A validator", () => {
+  const diagnostic = newStageADiagnostic();
+  assert.equal(validateStageADiagnostic(diagnostic).ok, true);
+  diagnostic.permissionFieldDiagnostics[0].raw = "true";
+  assert.equal(validateStageADiagnostic(diagnostic).ok, false);
 });
 
 test("the sanitizer ACCEPTS the exact ATTACHED and PUBLISHED observations", () => {

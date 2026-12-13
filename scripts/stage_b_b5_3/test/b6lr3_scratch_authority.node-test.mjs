@@ -27,6 +27,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -59,7 +60,6 @@ import {
   CANDIDATE_FLOW_FAILURE,
   runOfficialCandidateFlow,
   settleChildProcess,
-  spawnProductionPreflight,
   validatePreflightReceipt,
 } from "../lib/candidate_flow.mjs";
 import {
@@ -70,6 +70,8 @@ import {
 import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } from "../lib/registry.mjs";
 import { makeTempRoot } from "../lib/temp_roots.mjs";
 import { createOwnedPrerequisiteState } from "./_fixtures/sealed_v2_handoff.mjs";
+import { BENIGN_RUNTIME_CHILD_PROGRAM } from "./_fixtures/b6_runtime_double.mjs";
+import { runProductionPreflightProcess as runOwnedPreflightFixture } from "./_fixtures/b6lr4_preflight_harness.mjs";
 import {
   SCRATCH_TEST_SYSTEM,
   SCRATCH_TEST_USER,
@@ -788,62 +790,15 @@ function makeSyntheticCookieFile(root) {
 }
 
 /** Run the REAL production preflight in its own process. */
-async function runProductionPreflightProcess({
-  batch,
-  runId = RUN_ID,
-  registrySha256 = ACTIVE_REGISTRY_SHA256,
-  childId = "preflight",
-  cleanupFault = false,
-  metadataBaseUrl = null,
-  extraEnvironment = {},
-} = {}) {
-  const ownedRoot = makeTempRoot("navia-b6lr3-preflight-");
-  const evidenceRoot = path.join(ownedRoot, "evidence");
-  fs.mkdirSync(evidenceRoot, { recursive: true, mode: 0o700 });
-  const cookieFile = makeSyntheticCookieFile(ownedRoot);
-  const browserEnvironment = {
-    NAVIA_BROWSER_EXECUTABLE: "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe",
-  };
-  const browserAuthority = resolveBrowserTransportAuthority({
-    environment: browserEnvironment,
-    platform: "linux",
-  }).authority;
-  const child = spawn(process.execPath, [
-    preflightPath,
-    `--evidence-root=${evidenceRoot}`,
-    `--run-id=${runId}`,
-    `--registry-sha256=${registrySha256}`,
-  ], {
-    cwd: repoRoot,
-    env: {
-      ...process.env,
-      ...browserEnvironment,
-      [BROWSER_AUTHORITY_ENV]: serializeBrowserTransportAuthority(browserAuthority),
-      NAVIA_B6_BROWSER_SCRATCH: batch.root,
-      NAVIA_B6_BROWSER_SCRATCH_DIGEST: batch.pathDigest,
-      NAVIA_B6_BROWSER_SCRATCH_CHILD: childId,
-      NAVIA_B6_RUN_ID: runId,
-      NAVIA_B6_REGISTRY_SHA256: registrySha256,
-      NAVIA_B5_TEST_SCRATCH_ADAPTERS: scratchAdaptersPath,
-      NAVIA_B5_TEST_NO_RUNTIME: "1",
-      NAVIA_BILIBILI_COOKIE_FILE: cookieFile,
-      ...(metadataBaseUrl ? { NAVIA_B5_TEST_METADATA_BASE_URL: metadataBaseUrl } : {}),
-      ...(cleanupFault ? { NAVIA_B5_TEST_SCRATCH_CLEANUP_FAULT: "1" } : {}),
-      ...extraEnvironment,
-    },
-    stdio: ["ignore", "pipe", "pipe"],
+async function runProductionPreflightProcess(options = {}) {
+  return runOwnedPreflightFixture({
+    runId: RUN_ID,
+    registrySha256: ACTIVE_REGISTRY_SHA256,
+    withPrerequisites: true,
+    noRuntime: false,
+    benignRuntime: true,
+    ...options,
   });
-  let stdout = "";
-  child.stdout.on("data", (chunk) => { stdout += String(chunk); });
-  const exitCode = await new Promise((resolve) => child.on("exit", (code) => resolve(code)));
-  let receipt = null;
-  try {
-    receipt = JSON.parse(fs.readFileSync(
-      path.join(evidenceRoot, "production-preflight-receipt.json"),
-      "utf8",
-    ));
-  } catch { /* the receipt is absent */ }
-  return { exitCode, receipt, stdout, ownedRoot, evidenceRoot };
 }
 
 test("R3.5: the production preflight refuses a marker of another run", async () => {
@@ -963,9 +918,17 @@ test("R3.5: the OFFICIAL flow is non-positive when the production preflight is n
         browserAuthority: WINDOWS_AUTHORITY,
         batch,
       }),
-      runPreflight: (options) => spawnProductionPreflight({
-        ...options,
-        scriptPath: preflightPath,
+      // Fail the cleanup check AFTER a real benign Runtime child was reaped;
+      // an absent terminal would instead require retaining custody.
+      runPreflight: () => runOwnedPreflightFixture({
+        batch,
+        runId: RUN_ID,
+        registrySha256: ACTIVE_REGISTRY_SHA256,
+        metadataBaseUrl: metadata.url,
+        withPrerequisites: true,
+        noRuntime: false,
+        benignRuntime: true,
+        cleanupFault: true,
       }),
       launchSequencer: () => {
         throw new Error("the sequencer may never run after a failed preflight");
@@ -1003,6 +966,7 @@ test("R3.5: the receipt validator requires the EXACT browser scratch shape", () 
     },
     browserTransportAuthority: WINDOWS_AUTHORITY,
     browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+    runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
   };
   assert.equal(validatePreflightReceipt({ receipt: base }).ok, true);
   // An ABSENT browser scratch shape.
@@ -1112,6 +1076,7 @@ test("R3.6: a real asynchronous spawn error is owned by the settle-once machine"
           },
           browserTransportAuthority: WINDOWS_AUTHORITY,
           browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+          runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
         },
       }),
       nodeExecutable: "/nonexistent/navia-b6lr3-node",
@@ -1129,6 +1094,28 @@ test("R3.6: a real asynchronous spawn error is owned by the settle-once machine"
     process.removeListener("unhandledRejection", onUnhandled);
     removeScratchBatch({ batch });
   }
+});
+
+test("R3.6: a post-spawn error remains owned until the actual exit event", async () => {
+  const child = new EventEmitter();
+  child.pid = 424242;
+  child.kill = () => true;
+  const settledPromise = settleChildProcess({ child, startupDeadlineMs: 1000 });
+  child.emit("spawn");
+  child.emit("error", Object.assign(new Error("signal_failed"), { name: "Error" }));
+
+  const resultBeforeExit = await Promise.race([
+    settledPromise.then(() => "settled"),
+    new Promise((resolve) => setTimeout(() => resolve("waiting"), 20)),
+  ]);
+  assert.equal(resultBeforeExit, "waiting", "scratch cleanup must not race an unconfirmed child exit");
+
+  child.emit("exit", null, "SIGTERM");
+  const settled = await settledPromise;
+  assert.equal(settled.spawnFailed, false);
+  assert.equal(settled.spawnError, true);
+  assert.equal(settled.exitObserved, true);
+  assert.equal(settled.signal, "SIGTERM");
 });
 
 test("R3.6: a non-zero sequencer exit and a signal are preserved", async () => {
@@ -1179,6 +1166,7 @@ test("R3.6: a non-zero sequencer exit and a signal are preserved", async () => {
         },
         browserTransportAuthority: WINDOWS_AUTHORITY,
         browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+        runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
       },
     }),
     launchSequencer: () => ({
@@ -1198,6 +1186,8 @@ test("R3.6: a non-zero sequencer exit and a signal are preserved", async () => {
 // ---------------------------------------------------------------------------
 
 test("R3.7: the OFFICIAL entrypoint drives the production prepare and preflight", async () => {
+  const base = path.join(repoRoot, ".navia", "owned-browser-scratch");
+  const previousRoots = new Set(fs.existsSync(base) ? fs.readdirSync(base) : []);
   const privateRoot = makeTempRoot("navia-b6lr3-private-");
   const prerequisites = createOwnedPrerequisiteState({ repoRoot });
   const evidenceRoot = makeTempRoot("navia-b6lr3-evidence-");
@@ -1217,7 +1207,9 @@ test("R3.7: the OFFICIAL entrypoint drives the production prepare and preflight"
         ...process.env,
         ...prerequisites.environment,
         NAVIA_B5_TEST_SCRATCH_ADAPTERS: scratchAdaptersPath,
-        NAVIA_B5_TEST_NO_RUNTIME: "1",
+        NAVIA_B5_TEST_NO_RUNTIME: "0",
+        NAVIA_B5_TEST_RUNTIME_COMMAND: process.execPath,
+        NAVIA_B5_TEST_RUNTIME_ARGS: JSON.stringify(["-e", BENIGN_RUNTIME_CHILD_PROGRAM]),
         NAVIA_B5_TEST_METADATA_BASE_URL: metadata.url,
         NAVIA_BILIBILI_COOKIE_FILE: cookieFile,
         NAVIA_BROWSER_EXECUTABLE: "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe",
@@ -1241,9 +1233,8 @@ test("R3.7: the OFFICIAL entrypoint drives the production prepare and preflight"
     const projection = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
     assert.equal(projection.passed, true, `the preflight must be green: ${stdout}${stderr}`);
     // The batch root is closed by its owner.
-    const base = path.join(repoRoot, ".navia", "owned-browser-scratch");
     const leftovers = fs.existsSync(base)
-      ? fs.readdirSync(base).filter((entry) => entry.startsWith(`${RUN_ID}-`))
+      ? fs.readdirSync(base).filter((entry) => entry.startsWith(`${RUN_ID}-`) && !previousRoots.has(entry))
       : [];
     assert.deepEqual(leftovers, [], "the batch root must be closed");
     assert.equal(exitCode, 0, `the prepare-only entrypoint must exit zero: ${stdout}${stderr}`);
@@ -1343,6 +1334,7 @@ test("R3.6: a cleanup failure is STRONGER than the preceding terminal state", as
         },
         browserTransportAuthority: WINDOWS_AUTHORITY,
         browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+        runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
       },
     }),
     launchSequencer: () => ({

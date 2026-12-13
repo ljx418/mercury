@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "navia-preview-consolidated-impacted-matrix/v1",
+  "atUtc": "2026-11-24T12:36:07.330Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/223-current-source-and-guard-freeze.json",
+  "sourceFreezeSha256": "79ce474be85cd7a6362e14a80abf0a96c09efd4ad42e8107925d300e6ebdbe77",
+  "status": "ADMITTED_CONSOLIDATED_IMPACTED_REQUALIFICATION",
+  "oneHeavyLane": true,
+  "prerequisites": [
+    "Actual224 whole-file/asset-verify direct0 and no owned leak; prior exec session81920 terminal",
+    "All effective2085 source/tool/build pins in223 matched",
+    "No product/test/guard edits while this batch runs"
+  ],
+  "root": "/tmp/navia-s5-current-20261124T123006-10eeedf0",
+  "logRoot": "/tmp/navia-s5-current-20261124T123006-10eeedf0/impacted-logs",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "ordinaryEnvironment": "205 clean environment template, each row rebinds all owned HOME/XDG/TMP/DB/model/tool roots below224.root/ordinary/<row>, no guard markers or credentials; prepared native interpreter explicit",
+  "readinessEnvironment": {
+    "PATH": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/home",
+    "XDG_CACHE_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/cache",
+    "XDG_CONFIG_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/config",
+    "XDG_DATA_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/data",
+    "TMPDIR": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/tmp",
+    "NAVIA_DB_PATH": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/navia.sqlite3",
+    "NAVIA_VISION_PROVIDER_DB_PATH": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/vision-provider.sqlite3",
+    "NAVIA_MEDIA_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-tasks",
+    "NAVIA_MEDIA_ASR_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-asr-tasks",
+    "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-downloads",
+    "NAVIA_ASR_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-asr-tasks",
+    "NAVIA_ASR_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/models/asr",
+    "NAVIA_BUNDLED_ASR_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/models/bundled-asr",
+    "NAVIA_MEDIA_TOOL_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/managed-tools",
+    "NAVIA_VALIDATION_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned",
+    "NAVIA_VALIDATION_RUN_ID": "s5-current-20261124T123006-10eeedf0",
+    "NAVIA_VALIDATION_NETWORK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/network",
+    "NAVIA_VALIDATION_GUARD_SOURCE_SHA256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+    "NAVIA_VALIDATION_TRAMPOLINE_SHA256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "NAVIA_VALIDATION_GUARD_ROOT": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb",
+    "PYTHONPATH": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "NAVIA_RUNTIME_PYTHON": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+    "NAVIA_OPERATOR_NODE_BINDING": "{\"python\":\"/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python\",\"pythonSha256\":\"3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f\",\"ownedRoot\":\"/tmp/navia-s5-current-20261124T123006-10eeedf0/owned\",\"runId\":\"s5-current-20261124T123006-10eeedf0\",\"rootNames\":[\"HOME\",\"XDG_CACHE_HOME\",\"XDG_CONFIG_HOME\",\"XDG_DATA_HOME\",\"TMPDIR\",\"NAVIA_DB_PATH\",\"NAVIA_VISION_PROVIDER_DB_PATH\",\"NAVIA_MEDIA_TASK_ROOT\",\"NAVIA_MEDIA_ASR_TASK_ROOT\",\"NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT\",\"NAVIA_ASR_TASK_ROOT\",\"NAVIA_ASR_ROOT\",\"NAVIA_BUNDLED_ASR_ROOT\",\"NAVIA_MEDIA_TOOL_ROOT\",\"NAVIA_VALIDATION_NETWORK_ROOT\"],\"carrier\":\"/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py\",\"carrierSha256\":\"c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949\",\"guard\":\"/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py\",\"guardSha256\":\"ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e\",\"runtimeRoot\":\"/mnt/c/workspace/navia/services/local-runtime\",\"appSha256\":\"9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f\",\"preflightEntry\":\"/mnt/c/workspace/navia/scripts/stage_b_b5_3/production_preflight.mjs\",\"preflightSha256\":\"9336666d0578c50cda110f3a450fb6ae3b4d343dad16e6cca129ec874c647046\",\"probeNode\":\"/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_probe.mjs\",\"probeNodeSha256\":\"04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108\",\"probePython\":\"/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_probe.py\",\"probePythonSha256\":\"eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1\",\"preflightOwner\":\"/mnt/c/workspace/navia/scripts/stage_b_b5_3/lib/preflight_runtime.mjs\",\"preflightOwnerSha256\":\"814a6a54c695dbcc08c74b68940804c2434b00c31248954014199c39a8b36fe1\",\"launchLog\":\"/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/node-python-launches.jsonl\"}",
+    "NAVIA_TEST_PREFLIGHT_ASR_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/stageb-readiness-asr",
+    "NAVIA_OPERATOR_NODE_GUARD_SHA256": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09",
+    "NODE_OPTIONS": "--import=file:///home/administrator/navia-private/b6ae-c/wrappers/stageb_node_guard.mjs"
+  },
+  "readinessTools": [
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_guard.mjs",
+      "sha256": "f1e816a72c673cd1713b9d34a66b97a17840147f48e6f9687689427ba7d06d09"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_probe.mjs",
+      "sha256": "04714781fbd7f2291c88135c12e87e7159dd02b5824e23c7d184bccbe6fdb108"
+    }
+  ],
+  "windowsBridge": {
+    "onlyForRow": "wsl_acl_host_lane",
+    "powershellDirectory": "/mnt/c/Windows/System32/WindowsPowerShell/v1.0",
+    "allowedInheritedNames": [
+      "WSL_INTEROP",
+      "WSL_DISTRO_NAME",
+      "WSLENV",
+      "SYSTEMROOT",
+      "WINDIR"
+    ],
+    "scope": "Existing actual ACL test only on its exact freshly owned directory; no browser/vault/credentials, fixed production applier/inspector unchanged"
+  },
+  "rows": [
+    {
+      "id": "readiness_node_carrier_probe",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "/home/administrator/navia-private/b6ae-c/wrappers/stageb_node_probe.mjs"
+      ],
+      "deadlineSeconds": 180,
+      "environmentKind": "guarded_current_readiness",
+      "status": "NOT_RUN",
+      "scope": "Unchanged existing no-app named-spawn probe before actual R8 Runtime integration; original process/guard facts required."
+    },
+    {
+      "id": "runtime_affected",
+      "cwd": "/mnt/c/workspace/navia/services/local-runtime",
+      "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "argv": [
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_v3_asr_provider.py",
+        "tests/test_v3_b6b_binding_acquisition_diagnosis.py",
+        "tests/test_v3_b6b_semantic_binding_diagnostic.py",
+        "tests/test_v3_b6b_source_producer_closure.py",
+        "tests/test_v3_b6b_subtitle_source_proof.py",
+        "tests/test_v3_concept_graph.py",
+        "tests/test_v3_gc_b5r_corrective_authority.py",
+        "tests/test_asr_sandbox_abi.py",
+        "tests/test_provider_http_fixture_contract.py",
+        "-q",
+        "-r",
+        "s"
+      ],
+      "scope": "Nine complete affected modules. Includes actual C3 predecessor before corrective-authority module; native ABI integration plus actual four publication consumers. Not a new full Runtime claim.",
+      "deadlineSeconds": 3600,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "stageB_affected_ordinary",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6_lifecycle.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6lr4_scratch_composition.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6lr7_sealed_preflight_runtime.node-test.mjs",
+        "scripts/stage_b_b5_3/test/b6u_browser_authority.node-test.mjs",
+        "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+        "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs"
+      ],
+      "scope": "Complete affected modules and shared-double/preflight consumers. Existing display qualification bindings needed by applicable fixture commands; not yet admitted.",
+      "deadlineSeconds": 3600,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "extension_node_cleanup",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "--test",
+        "apps/chrome-extension/e2e/lib/v3WpBVisibleSession.node-test.mjs"
+      ],
+      "scope": "Complete actual consumer, no historical PX6 alteration.",
+      "deadlineSeconds": 1200,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "frontend_affected_and_corrected_runner",
+      "cwd": "/mnt/c/workspace/navia/apps/chrome-extension",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--pool=forks",
+        "--maxWorkers=1",
+        "src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+        "e2e/validate-v2-external-brain-productization-report.test.mjs"
+      ],
+      "scope": "Both complete files through their declared Vitest runner and standard config. No custom config, source edits or validator changes; old node --test error retained.",
+      "deadlineSeconds": 1200,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "other_python_repository",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "argv": [
+        "-B",
+        "-m",
+        "pytest",
+        "scripts/test_verify_gc_b6ae_contracts.py",
+        "scripts/test_verify_gc_b6b_source_proof_policy.py",
+        "scripts/test_verify_v3_active_execution_control.py",
+        "scripts/test_verify_v3_delivery_plan.py",
+        "scripts/test_verify_v3_execution_control.py",
+        "scripts/tests/test_verify_v3_stage_packet.py",
+        "-q",
+        "-r",
+        "s"
+      ],
+      "scope": "Six repository script modules from normal repository cwd, fixing actual205 collection routing. No PYTHONPATH/site/module stripping.",
+      "deadlineSeconds": 1200,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "other_python_runtime",
+      "cwd": "/mnt/c/workspace/navia/services/local-runtime",
+      "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "argv": [
+        "-B",
+        "-m",
+        "pytest",
+        "navia_runtime/modules/agent_loop/tests/test_agent_loop.py",
+        "navia_runtime/modules/mindmap/tests/test_mindmap.py",
+        "navia_runtime/modules/page_reading/tests/test_a_v1_1_contract_freeze.py",
+        "navia_runtime/modules/page_reading/tests/test_a_v1_2_contract_freeze.py",
+        "navia_runtime/modules/page_reading/tests/test_a_v1_2_corpus_evidence.py",
+        "navia_runtime/modules/page_reading/tests/test_a_v1_2_eval_corpus.py",
+        "navia_runtime/modules/page_reading/tests/test_high_signal_page.py",
+        "navia_runtime/modules/page_reading/tests/test_structured_page.py",
+        "-q",
+        "-r",
+        "s"
+      ],
+      "scope": "Eight Runtime-internal modules from normal project cwd; no guard bypass.",
+      "deadlineSeconds": 1200,
+      "environmentKind": "isolated_ordinary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "real_runtime_preflight_assets",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6lr8_runtime_environment.node-test.mjs"
+      ],
+      "scope": "Separate real readiness prerequisites from USER213 lawful assets; no browser/Provider/user media. Actual guard/custody/input binding still due.",
+      "deadlineSeconds": 1200,
+      "environmentKind": "guarded_current_readiness",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "wsl_acl_host_lane",
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6lr6_wsl_acl_bridge.node-test.mjs"
+      ],
+      "scope": "Existing real-host ACL case needs explicitly bound normal Windows OS bridge environment, currently missing from205 PATH. Preserve fixed real applier/inspector and exact owned root; no mocked real-host PASS.",
+      "deadlineSeconds": 180,
+      "environmentKind": "isolated_ordinary_with_explicit_local_windows_bridge",
+      "status": "NOT_RUN"
+    }
+  ],
+  "reuse": {
+    "S5": "Actual224 COMPLETE same current file including normal/stop/earlyexit, never rerun merely for this matrix",
+    "unchangedFullEvidence": {
+      "evidence": "docs/active/project/design/gc-stage-c-visual-workspace/212-preview-full-final-batch-actual-results.json",
+      "rule": "Reuse only unaffected module results with explicit unchanged source/config/dependency/transitive consumer binding; retain original full rows as negative, never sum selected results into a new full run. Independent final adjudication required.",
+      "frontendProductionUnchanged": true,
+      "build99FilesFrom214": "Candidate may reuse actual source/config/dependency-bound build only if all bound frontend production and artifact bytes still match; not automatically accepted.",
+      "legacyPx6AndC7": "Explicit independent scoped NA only; original failures/skips remain, not PASS/release waiver."
+    },
+    "limitations": "Original full212 remains negative; this is impacted requalification with explicit unchanged-evidence reuse, not a new full-run claim. All inventoried modules must reconcile and independent final acceptance is required."
+  },
+  "failurePolicy": "Keep every actual negative/UNKNOWN. Finish independent rows safely on same frozen package, consolidate ordinary causes; no per-bug full-suite restart or new USER microgate.",
+  "sourceWritesAllowed": false,
+  "realOperationsAllowed": false,
+  "stagePass": false,
+  "actualS5Prerequisite": "docs/active/project/design/gc-stage-c-visual-workspace/226-actual-current-s5-qualification-results.json",
+  "prerequisiteDriverTerminalExit": 0
+}

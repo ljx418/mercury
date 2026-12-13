@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import type { ExtractedPageContext } from "../../src/pageContext";
@@ -70,6 +70,21 @@ import {
   getSessionDisplayTitle,
   shouldReuseActiveSessionForNewChat
 } from "../../src/sessionHistory";
+import {
+  SOURCE_RETURN_MESSAGE_TYPE,
+  parseSourceReturnOutcome,
+  type SourceReturnOutcome,
+  type SourceReturnStatus
+} from "../../src/pageSourceReturn";
+import {
+  createSourceReturnRequestState,
+  executeSourceReturnRequest,
+  resolveVisibleSessionBinding,
+  syncSourceReturnBinding,
+  type SourceReturnBinding,
+  type SourceReturnRequestIdentity,
+  type SourceReturnRequestState
+} from "../../src/pageSourceReturnRequestState";
 import { SessionHistoryOverlay } from "../../src/sessionHistoryOverlay";
 import { deriveConversationTurns, groupMessagesByTurn, shouldShowTurnNavigator } from "../../src/turnNavigator";
 import {
@@ -125,7 +140,6 @@ import {
   submitRuntimePageContext,
   testProvider,
   type ChatSession,
-  type ChatIntent,
   type ChatProviderConfig,
   type CoreProviderId,
   type KnowledgeOperation,
@@ -147,6 +161,7 @@ import {
   type V3KnowledgeDraft,
   type V3KnowledgeItem
 } from "../../src/runtimeClient";
+import { detectChatIntent, intentRequiresPageContext, isDeferredIntent } from "../../src/chatIntent";
 import { createTaskSingleFlight } from "../../src/modules/media_companion/session/taskSingleFlight";
 
 declare const __NAVIA_E2E_BRIDGE__: boolean;
@@ -471,6 +486,7 @@ function App() {
   const [chatTurnState, setChatTurnState] = useState<ChatTurnState>("idle");
   const [pageSubmitted, setPageSubmitted] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<string>("未提交页面上下文");
+  const [sourceReturnState, setSourceReturnState] = useState<SourceReturnRequestState>(createSourceReturnRequestState());
   const [modeState, setModeState] = useState<ModeState>("chat");
   const [input, setInput] = useState("");
   const [settings, setSettings] = useState<MercurySettings | null>(null);
@@ -518,6 +534,35 @@ function App() {
   const canSubmitCurrentInput = canSubmitChatInput({ value: input, canChat, isSubmitting: isSubmittingChat, isStreamingOrExecuting });
   const sessionId = sessionState.currentSessionId ?? null;
   const currentSession = sessionState.sessions.find((session) => session.id === sessionState.currentSessionId) ?? null;
+  const sourceReturnStateRef = useRef<SourceReturnRequestState>(createSourceReturnRequestState());
+  // The ACTUAL binding the visible session owns: the session id and the
+  // page the Runtime bound to it. It has exactly ONE owner, the visible
+  // session commit below, so a late refresh of an OLD session can never
+  // write the binding of the session that is on screen.
+  const sourceReturnBindingRef = useRef<SourceReturnBinding | null>(null);
+  const sourceReturnOutcome = sourceReturnState.outcome;
+  const sourceReturnBusy = sourceReturnState.busy;
+  const applySourceReturnState = (next: SourceReturnRequestState) => {
+    sourceReturnStateRef.current = next;
+    setSourceReturnState(next);
+  };
+  // The bound source of the CURRENT session. It is the page the Runtime
+  // bound to THIS session. It is never a link taken from a model answer.
+  const sessionSource = useMemo(() => {
+    const pageRef = currentSession?.pageRef;
+    if (!pageRef || typeof pageRef.url !== "string" || !pageRef.url) return null;
+    return { url: pageRef.url, title: pageRef.title ?? "", domain: pageRef.domain ?? "" };
+  }, [currentSession]);
+  // The ONE binding owner. The binding is derived from the session the user
+  // actually selected, so every other callback only updates the session
+  // state and never writes a binding of its own.
+  useLayoutEffect(() => {
+    const binding = resolveVisibleSessionBinding(currentSession);
+    sourceReturnBindingRef.current = binding;
+    const next = syncSourceReturnBinding(sourceReturnStateRef.current, binding);
+    if (next !== sourceReturnStateRef.current) applySourceReturnState(next);
+  }, [currentSession?.id, currentSession?.pageRef?.url]);
+
   const visibleSessionMenuSessions = getHistorySessions(sessionState.sessions);
   const turnAnchors = useMemo(() => deriveConversationTurns(chatView.messages), [chatView.messages]);
   const messageGroups = useMemo(() => groupMessagesByTurn(chatView.messages), [chatView.messages]);
@@ -1459,7 +1504,9 @@ function App() {
         loadingSessions: false,
         creatingSession: false
       }));
+
       setInput("");
+
       setPageSubmitted(false);
       setSubmitStatus(pageContext ? "新会话尚未提交页面上下文" : "未提交页面上下文");
       setPageContextState(pageContext ? "capture_ready" : "unknown");
@@ -1473,7 +1520,7 @@ function App() {
   }
 
   async function startNewSession(): Promise<ChatSession | null> {
-    if (shouldReuseActiveSessionForNewChat(currentSession, chatView.messages.length)) {
+    if (shouldReuseActiveSessionForNewChat(currentSession, chatView.messages.length, pageSubmitted)) {
       setSessionMenuOpen(false);
       setSessionSwitchError(null);
       setInput("");
@@ -1600,12 +1647,21 @@ function App() {
     setSubmitStatus(`已恢复：${session.pageRef.title}`);
   }
 
-  async function refreshChatSessions() {
+  /**
+   * Refresh the session list.
+   *
+   * It updates the session state ONLY. It never writes a source return
+   * binding, so a refresh of an OLD session that returns late can never
+   * change the binding of the session that is on screen.
+   */
+  async function refreshChatSessions(): Promise<ChatSession[] | null> {
     try {
       const sessions = await listChatSessions();
       setSessionState((current) => ({ ...current, sessions }));
+      return sessions;
     } catch {
       // Session refresh is non-critical after a completed stream.
+      return null;
     }
   }
 
@@ -1635,12 +1691,49 @@ function App() {
       setPageSubmitted(result.ok);
       setPageContextState(result.ok ? "captured" : "failed");
       setSubmitStatus(result.ok ? `已提交：${result.pageId}` : result.message ?? "提交失败");
+      // A newly submitted page is a NEW bound source for this session.
       if (result.ok) await refreshChatSessions();
     } catch {
       setPageSubmitted(false);
       setPageContextState("failed");
       setSubmitStatus("Runtime 不可用，无法提交页面上下文");
     }
+  }
+  /**
+   * The explicit user action that returns the browser to the page this
+   * session was bound to.
+   *
+   * It is a WHOLE-PAGE return: the Background activates the tab that already
+   * shows that page, or opens a new tab at that page. It never reuses the
+   * current tab, never jumps to a different page and never modifies the
+   * third-party page. The Mindmap source-card jumpback keeps its own
+   * evidence-paragraph behaviour and its own frozen messages.
+   */
+  async function performSourceReturn(): Promise<SourceReturnOutcome> {
+    // The request belongs to the ACTUAL binding of the visible session, not
+    // to a value that a render captured earlier.
+    const binding = sourceReturnBindingRef.current;
+    const identity: SourceReturnRequestIdentity = {
+      requestId: crypto.randomUUID(),
+      sessionId: binding?.sessionId ?? "",
+      sourceUrl: binding?.sourceUrl ?? ""
+    };
+    return executeSourceReturnRequest({
+      identity,
+      readState: () => sourceReturnStateRef.current,
+      writeState: applySourceReturnState,
+      readBinding: () => sourceReturnBindingRef.current,
+      perform: async () => {
+        if (!binding || !binding.sessionId || !binding.sourceUrl) {
+          return { status: "refused_source_not_bound", tabId: null, windowId: null, url: null };
+        }
+        const response = await chrome.runtime.sendMessage({
+          type: SOURCE_RETURN_MESSAGE_TYPE,
+          request: { sessionId: binding.sessionId, url: binding.sourceUrl }
+        });
+        return parseSourceReturnOutcome(response);
+      }
+    });
   }
 
   async function saveProvider() {
@@ -1828,7 +1921,7 @@ function App() {
     void submitMessage();
   }
 
-  async function sendChat(message: string, intentHint?: ChatIntent, retriedAfterCapture = false) {
+  async function sendChat(message: string, retriedAfterCapture = false) {
     const trimmed = message.trim();
     if (!trimmed) return;
     if (runtimeStatus !== "online") {
@@ -1836,7 +1929,9 @@ function App() {
       return;
     }
     setChatTurnState("intent_detecting");
-    const intent = intentHint ?? detectChatIntent(trimmed);
+    // ONE classifier for every entry: the ordinary input, the quick actions
+    // and the e2e bridges. A caller cannot force an intent any more.
+    const intent = detectChatIntent(trimmed);
     const turnId = createClientTurnId();
     followConversationRef.current = true;
     dispatchChatView({ type: "start_turn", turnId, text: trimmed, intentHint: intent });
@@ -2175,15 +2270,15 @@ function App() {
       return { action: command.action };
     }
     if (command.action === "summarize") {
-      await handlers.sendChat?.("总结当前页面", "summarize_page");
+      await handlers.sendChat?.("总结当前页面");
       return { action: command.action };
     }
     if (command.action === "question") {
-      await handlers.sendChat?.(command.message ?? "这个页面的核心目标是什么？", "page_qa");
+      await handlers.sendChat?.(command.message ?? "这个页面的核心目标是什么？");
       return { action: command.action };
     }
     if (command.action === "mindmap") {
-      await handlers.sendChat?.("生成当前页面的思维导图", "mindmap_page");
+      await handlers.sendChat?.("生成当前页面的思维导图");
       return { action: command.action };
     }
     if (command.action === "source_cards_snapshot") {
@@ -2208,6 +2303,58 @@ function App() {
     }
     if (command.action === "jumpback_source_card") {
       return await jumpbackSourceCard(command.index ?? 0);
+    }
+    if (command.action === "return_to_source") {
+      // The bridge drives the SAME explicit user action as the visible
+      // button and reports only a verifiable status. The operator confirms
+      // the real browser tab and URL identity on its own.
+      const button = document.querySelector<HTMLButtonElement>("[data-testid='return-to-source']");
+      if (!button) {
+        return {
+          action: command.action,
+          status: "refused_source_not_bound",
+          tabId: null,
+          windowId: null,
+          url: null,
+          boundSourcePresent: false
+        };
+      }
+      if (button.disabled) {
+        return {
+          action: command.action,
+          status: "failed_source_tab_unavailable",
+          tabId: null,
+          windowId: null,
+          url: null,
+          boundSourcePresent: true
+        };
+      }
+      const before = sourceReturnStateRef.current.identity;
+      button.click();
+      const deadline = Date.now() + 20_000;
+      while (Date.now() < deadline) {
+        const current = sourceReturnStateRef.current;
+        if (current.identity !== before && !current.busy) {
+          const outcome = current.outcome;
+          return {
+            action: command.action,
+            status: outcome?.status ?? "failed_source_tab_unavailable",
+            tabId: outcome?.tabId ?? null,
+            windowId: outcome?.windowId ?? null,
+            url: outcome?.url ?? null,
+            boundSourcePresent: true
+          };
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+      }
+      return {
+        action: command.action,
+        status: "failed_source_tab_unavailable",
+        tabId: null,
+        windowId: null,
+        url: null,
+        boundSourcePresent: true
+      };
     }
     if (command.action === "t01_dom") {
       return executeT01DomCommand(command);
@@ -2547,6 +2694,23 @@ function App() {
                 <span className="current-page-kicker">当前上下文</span>
                 <strong title={pageContext?.title ?? undefined}>{pageContext?.title ?? "等待读取当前网页"}</strong>
                 <span>{pageSubmitted ? submitStatus : pageContext ? "页面已读取；提问时会自动更新并提交上下文。" : "总结或提问时会自动读取当前页面。"}</span>
+                {sessionSource ? (
+                  <div className="current-page-source-return">
+                    <button
+                      className="ghost-button"
+                      data-testid="return-to-source"
+                      disabled={sourceReturnBusy}
+                      onClick={() => void performSourceReturn()}
+                      title="回到本会话绑定的来源页面（整页返回，不定位到具体段落）"
+                      type="button"
+                    >
+                      {sourceReturnBusy ? "正在返回…" : "返回来源页"}
+                    </button>
+                    <small data-testid="return-to-source-status">
+                      {sourceReturnOutcome ? sourceReturnStatusLabel(sourceReturnOutcome.status) : `来源：${sessionSource.domain || sessionSource.url}`}
+                    </small>
+                  </div>
+                ) : null}
               </div>
               <div className="current-page-status">
                 <span className={`context-state context-state-${pageContextState}`}>{pageStateLabel(pageContextState)}</span>
@@ -2677,9 +2841,9 @@ function App() {
                 aria-label="Navia quick actions"
                 tabIndex={0}
               >
-                <button className="primary-quick-action" data-testid="summarize-page" disabled={!canStartChatAction} onClick={() => sendChat("总结当前页面", "summarize_page")} type="button">总结当前页</button>
-                <button data-testid="mindmap-page" disabled={!canStartChatAction} onClick={() => sendChat("生成当前页面的思维导图", "mindmap_page")} type="button">生成导图</button>
-                <button data-testid="explain-selection" disabled={!canStartChatAction} onClick={() => sendChat("解释选中内容", "explain_selection")} type="button">解释选区</button>
+                <button className="primary-quick-action" data-testid="summarize-page" disabled={!canStartChatAction} onClick={() => sendChat("总结当前页面")} type="button">总结当前页</button>
+                <button data-testid="mindmap-page" disabled={!canStartChatAction} onClick={() => sendChat("生成当前页面的思维导图")} type="button">生成导图</button>
+                <button data-testid="explain-selection" disabled={!canStartChatAction} onClick={() => sendChat("解释选中内容")} type="button">解释选区</button>
               </div>
 
               <form
@@ -3122,6 +3286,14 @@ function pageStateLabel(state: PageContextState): string {
   if (state === "failed") return "失败";
   return "未解析";
 }
+function sourceReturnStatusLabel(status: SourceReturnStatus): string {
+  if (status === "returned_to_existing_source_tab") return "已返回来源页。";
+  if (status === "reopened_bound_source_tab") return "来源标签页已关闭，已在新标签页打开来源。";
+  if (status === "refused_source_url_invalid") return "该会话的来源不是合法网页地址，无法返回。";
+  if (status === "refused_source_not_bound") return "此会话没有绑定来源页面。";
+  return "返回来源失败。";
+}
+
 
 function renderChatMessage(message: ChatMessageView): React.ReactNode {
   if (message.role === "user") return <UserMessage message={message} key={message.id} />;
@@ -3150,6 +3322,7 @@ type E2ECommand =
   | { action: "mindmap" }
   | { action: "source_cards_snapshot" }
   | { action: "jumpback_source_card"; index?: number }
+  | { action: "return_to_source" }
   | { action: "t01_dom"; operation: "click" | "fill" | "text" | "count"; testId: string; value?: string }
   | { action: "t01_secret_scan"; secret: string };
 
@@ -3158,7 +3331,7 @@ type E2EHandlers = {
   newSession?: () => Promise<ChatSession | null>;
   captureCurrentPage?: () => Promise<void>;
   submitPageContext?: () => Promise<void>;
-  sendChat?: (message: string, intentHint?: ChatIntent, retriedAfterCapture?: boolean) => Promise<void>;
+  sendChat?: (message: string, retriedAfterCapture?: boolean) => Promise<void>;
   syncView?: (nextView: SideView) => void;
 };
 
@@ -3194,6 +3367,7 @@ function isE2ECommand(value: unknown): value is E2ECommand {
     action === "question" ||
     action === "mindmap" ||
     action === "source_cards_snapshot" ||
+    action === "return_to_source" ||
     (action === "jumpback_source_card" && (record.index === undefined || typeof record.index === "number"))
   );
 }
@@ -3450,33 +3624,6 @@ async function resolveReadableTab(): Promise<chrome.tabs.Tab> {
   return tab;
 }
 
-function detectChatIntent(message: string): ChatIntent {
-  const normalized = message.trim().toLowerCase();
-  if (/(天气|weather|气温)/i.test(normalized)) return "weather_lookup";
-  if (/(搜索|search|查一下|google|联网)/i.test(normalized)) return "web_search";
-  if (/(新闻|news|资讯|实时)/i.test(normalized)) return "realtime_news";
-  if (/(deep research|深度研究|深入研究)/i.test(normalized)) return "deep_research";
-  if (/(ppt|幻灯片|演示文稿)/i.test(normalized)) return "slide_generation";
-  if (/(code task|代码任务|改代码|写代码)/i.test(normalized)) return "code_task";
-  if (/(mindmap|mermaid|思维导图|脑图)/i.test(normalized)) return "mindmap_page";
-  if (/(总结|summary|summarize)/i.test(normalized)) return "summarize_page";
-  if (/(解释选区|解释选中|selection|selected text)/i.test(normalized)) return "explain_selection";
-  if (/(当前页面|这个页面|这页|这篇|这篇文章|这段|上面内容|文章)/i.test(normalized)) return "page_qa";
-  if (/(改写|rewrite|润色)/i.test(normalized)) return "rewrite";
-  return "general_chat";
-}
-
-function isDeferredIntent(intent: ChatIntent): boolean {
-  return (
-    intent === "weather_lookup" ||
-    intent === "web_search" ||
-    intent === "realtime_news" ||
-    intent === "deep_research" ||
-    intent === "slide_generation" ||
-    intent === "code_task"
-  );
-}
-
 function createClientTurnId(): string {
   return `turn_ui_${crypto.randomUUID().replaceAll("-", "")}`;
 }
@@ -3489,11 +3636,6 @@ function syntheticEvent(type: string, turnId: string, data: Record<string, unkno
     type,
     data
   };
-}
-
-function intentRequiresPageContext(intent: ChatIntent, message: string): boolean {
-  if (intent === "page_qa" || intent === "summarize_page" || intent === "mindmap_page" || intent === "explain_selection") return true;
-  return /(当前页面|这个页面|这页|这篇|这篇文章|这段|上面内容)/i.test(message);
 }
 
 function extractPageContextInTab(): ExtractedPageContext {

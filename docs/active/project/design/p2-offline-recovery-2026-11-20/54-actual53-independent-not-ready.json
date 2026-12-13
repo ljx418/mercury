@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "navia-p2-actual53-independent-review/v1",
+  "atUtc": "2026-11-21T10:47:14.409Z",
+  "sourceSnapshot": "docs/active/project/design/p2-offline-recovery-2026-11-20/53-actual-restored-mandatory-return-held.json",
+  "sourceSha256": "369f6c131f3a0d8b3f65614c2ac4ae8ab3d018927ab65f2b441dc4359325a853",
+  "reviewMethod": "concentrated_noncontributor_static_source_and_written_oracle_review_no_execution",
+  "private": {
+    "agent": "01a1f977-133a-74e3-b039-5d2c5e6be574",
+    "submission": "01a1fd9d-7332-7503-a53b-12930958baf0",
+    "decision": "NOT_READY",
+    "actual2AfterMatched": true,
+    "reportDigestModeOwnerMatched": true,
+    "blockers": [
+      {
+        "sites": [
+          "recorder_test.py:400"
+        ],
+        "issue": "Group kill uses undefined session; no post-KILL observation."
+      },
+      {
+        "sites": [
+          "recorder_test.py:867",
+          "recorder_test.py:1462",
+          "recorder_test.py:1675",
+          "recorder_test.py:1703"
+        ],
+        "issue": "Raw/direct/finalizer signals still bypass retained birth and established-session checks."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1079",
+          "recorder_test.py:1149",
+          "recorder_test.py:1191"
+        ],
+        "issue": "Stale acquisition session, discarded cleanup refusal, suppressed/invalid custody can disappear from oracle; controller publication failure can leave acquired recorder."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1112",
+          "recorder_test.py:1676",
+          "recorder_test.py:1704",
+          "run_once.py:992"
+        ],
+        "issue": "Normal waits consume cleanup reserve, fixed waits remain, TERM can use entire wall before KILL, watchdog can be swallowed by BaseException."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1275"
+        ],
+        "issue": "First outer cleanup exception can skip other resources; negative helper outcomes discarded."
+      }
+    ],
+    "closedStaticPreserved": [
+      "actual Popen boundary count",
+      "required pre-spawn publication gates",
+      "four separate nonshadowed refusal controls",
+      "finalization stop-write refusal",
+      "prior session refusal/paired main durable facts/one-use/default refusal"
+    ],
+    "guardUnchanged": true
+  },
+  "repository": {
+    "agent": "01a1f977-139b-73e0-8e50-e088ada3b133",
+    "submission": "01a1fd9d-735b-7283-a219-3e727566d7ca",
+    "decision": "NOT_READY",
+    "actual14AfterMatched": true,
+    "reportDigestModeOwnerMatched": true,
+    "blockers": [
+      {
+        "sites": [
+          "run_one_bvid.mjs:3227"
+        ],
+        "issue": "Undefined testRuntimeCommand outside its local declaration blocks intended runner producers."
+      },
+      {
+        "sites": [
+          "b6_runtime_double.mjs:279",
+          "run_one_bvid.mjs:4344",
+          "display_v2.mjs:743"
+        ],
+        "issue": "Display journal absent; required green cannot complete and later errors obscure initiating negative cause."
+      },
+      {
+        "sites": [
+          "run_one_bvid.mjs:4758",
+          "real_branches.node-test.mjs:2326"
+        ],
+        "issue": "Finalizer cleanup code overwrites initiating capture failure required by paired refusal oracle."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:138",
+          "real_branches.node-test.mjs:706"
+        ],
+        "issue": "Dependency response id differs from production dependencyId; batch close is counter-only substitute, UNKNOWN custody not filesystem proof; missing-receipt resource case absent."
+      },
+      {
+        "sites": [
+          "preflight_runtime.mjs:236"
+        ],
+        "issue": "Fresh15s request wall can exceed remaining180s startup; stop cases do not assert4s total and finalizers miss independently retained children."
+      },
+      {
+        "sites": [
+          "run_one_bvid.mjs:724",
+          "run_one_bvid.mjs:690"
+        ],
+        "issue": "Null task wildcard/incomplete resource comparison; callback refusal triggers before intended acceptance window, lacks exact initially-successful custody then failed-publication oracle."
+      },
+      {
+        "sites": [
+          "browser_launch.mjs:853",
+          "chrome.mjs:364"
+        ],
+        "issue": "Linux late-close failure swallowed and startup rejection loses accumulated Chrome cleanup facts; established-handle failure case is narrower."
+      },
+      {
+        "sites": [
+          "schema_validator.mjs:397",
+          "display_capture.mjs:1496"
+        ],
+        "issue": "Multiple terminal exceptions lose childTerminal; ordinary UNKNOWN may lose staging; tempting valid-close case absent; timeout cleanup not in finally."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:384",
+          "real_branches.node-test.mjs:437"
+        ],
+        "issue": "Watchdog disarm never called and async throw can contaminate next test; waits consume reserve, KILL lacks observed terminal, failures discarded."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:989"
+        ],
+        "issue": "Adjacent identical signals/active-at-spawn instead of stop/SQLite media-task identity gaps and missing successful same-runner cleanup control."
+      }
+    ],
+    "staticProgressPreserved": [
+      "inner shared acquired-browser close",
+      "actual bootstrap check",
+      "callback persistence ordering",
+      "schema deadline settlement",
+      "preflight cancellation/health-body/deadline improvements"
+    ],
+    "noBehaviorPass": true
+  },
+  "overallDecision": "BOTH_NOT_READY",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "noHumanAcceptancePending": true,
+  "noNewUserScopeDecisionIdentified": true,
+  "prior26MethodNoncomplianceSeparate": true,
+  "prior50QuotaFailureRetained": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "nextAction": "Consolidate SAME16 consumer and fixture correctness fixes; preserve accepted static scopes, no per-bug full suite or stage promotion."
+}

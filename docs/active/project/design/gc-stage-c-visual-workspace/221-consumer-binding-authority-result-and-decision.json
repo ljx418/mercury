@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "navia-consumer-binding-authority-result/v1",
+  "atUtc": "2026-11-24T11:36:50.854Z",
+  "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/220-s5-consumer-digest-binding-proposal.json",
+  "actualReview": {
+    "messageId": "msg_de9cb53f0a90",
+    "taskId": "task_512def340a98",
+    "dispatchId": "ctx_8b9bf851e6b7",
+    "outcome": "succeeded",
+    "verdict": "NOT_READY_CONSUMER_BINDING_AUTHORITY",
+    "receivedAtUtc": "2026-11-24T11:36:50.854Z",
+    "technicalFacts": "Both exact candidate file hashes/bytes and location-inclusive AST restoration independently reproduced; fixed exact verification preserved.",
+    "authorityGap": "USER216/217 covers guard-internal two digest constants only; 218 holds22 source paths and211 freezes consumer constant. Explicit USER permission needed for exact two consumer literals and named211 exception.",
+    "candidateHashes": {
+      "fixture": "faf33384eaf30553e40d754b8a8428a5f4d3cdfe7dd0f204758792c002d6098d",
+      "sourceClosureTest": "677131db3f6abf38781f1e6418896c3a0e09cef5d8d997b00a8113ea313916af"
+    }
+  },
+  "status": "SUPERSEDED_AUTHORITY_RESOLVED_BY_LATEST_USER222",
+  "actualUserAnswer": "后续不要再找我要授权 并且claudeCode额度已经耗尽，我希望你继续推进项目收口",
+  "request": "Two fixed consumer digest literals only and named211 constant exception; no runtime-derived authority or validation logic change",
+  "census": {
+    "scope": [
+      "services/local-runtime Python sources/tests",
+      "scripts/stage_b_b5_3 harness sources/tests",
+      "Existing lawful b6ae-c wrapper code only; no old DATA inspected"
+    ],
+    "guardInternalBindings": 2,
+    "guardInternalBindingsImplementedAndIndependentlyReviewed": true,
+    "oldGuardFixedConsumerReferences": 2,
+    "oldGuardReferenceFiles": [
+      "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py"
+    ],
+    "noOtherExactOldGuardDigestCodeReferencesFound": true
+  },
+  "processCorrection": {
+    "cause": "Coordinator initial digest migration scope omitted the transitive fixed consumers; NOT a runtime or quality failure.",
+    "rule": "Before any future identity/pin migration, enumerate producer, verification consumers and assertion references in one closure; one metadata-only proposal with all affected constants, preserve immutability and explicit exceptions.",
+    "avoid": "Do not trial-run a known incompatible binding, add dynamic self-signing, remove assertions, lower thresholds, change guard logic or ask per symptom."
+  },
+  "twoSeparatePendingDecisions": [
+    {
+      "id": "fixed_consumer_refs",
+      "actualUserAnswer": null,
+      "scope": "Exact220 substitutions and211 named constant exception only"
+    },
+    {
+      "id": "real_preview206",
+      "actualUserAnswer": null,
+      "request": "docs/active/project/design/gc-stage-c-visual-workspace/206-h-preview-real-authorization-request.json",
+      "scope": "One order5 noncandidate preview, isolated owned resources, shared synthesis/graph max8, one graph completion, no retry/substitute/six-source/blind review; maximum2h owned session"
+    }
+  ],
+  "offline213": {
+    "granted": true,
+    "activated": false,
+    "consumed": false
+  },
+  "newGuard219Preserved": true,
+  "source22Unchanged": true,
+  "S5Executed": false,
+  "externalActions": 0,
+  "stagePass": false,
+  "latestUserContinuation": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json"
+}

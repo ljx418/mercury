@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-hpreview-preflight-failure/v1",
+  "runId": "gc-b6b-20261207T042000Z",
+  "planSha256": "e6e2c57ca6ef3995a6eeffb8f1ae43d1cdea9e7cf3ccf0e66d4ec6e55707db8d",
+  "diagnostic": {
+    "receiptStatus": "failed_checks",
+    "phase": "prerequisites",
+    "failedCheckIds": [
+      "metadata.previewScope",
+      "preflight.unhandled"
+    ],
+    "childExitObserved": true,
+    "exitCode": 1,
+    "exitSignal": null
+  },
+  "cleanup": {
+    "scratchRemoved": true,
+    "rootRemoved": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-observation-semantic-correction/v1",
+  "runId": "web-core-20261130T061913Z",
+  "reason": "runtime_local_deferred_response_misclassified_as_model_stream_complete",
+  "rawTerminalAndAvailabilityPreserved": true,
+  "rawParserReadyEverIsNotSemanticAcceptance": true,
+  "chatStreamAdmissions": 4,
+  "providerHttpAttempts": "UNKNOWN",
+  "affectedObservation": { "sample": "news", "sequence": 4 },
+  "evidence": [
+    "Actual owned-window UI showed frozen DEFERRED_MESSAGE rather than an answer",
+    "Original runtime_profile.detect_deferred_intent reproduces realtime_news for the planned news question even with page_qa hint",
+    "Original app deferred route emits intent.detected status=deferred followed by response.delta/response.done without a fallback field",
+    "Current observer ignores the deferred status, so done/nonempty/no fallback field alone falsely became model_stream_complete"
+  ],
+  "conclusion": "Not four proven model successes; news QA is not a qualified model answer. Model HTTP count is not reconstructed from admissions.",
+  "action": "Paid allowance already closed; ended owned readback on causal finding, no retry, no further model requests",
+  "cleanup": { "removed": true, "withinOriginalCap": true, "atUtc": "2026-11-30T06:36:24.158Z", "operatorExitConfirmed": true },
+  "completeWebpageAcceptance": false,
+  "stagePass": false,
+  "humanSignoff": false,
+  "futureCorrection": "Page-bound question routing must distinguish topic from external capability; the observer must fail closed on the existing structured deferred event without scanning answer text"
+}

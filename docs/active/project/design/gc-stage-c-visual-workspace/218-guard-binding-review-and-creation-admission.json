@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "navia-guard-binding-creation-admission/v1",
+  "atUtc": "2026-11-24T11:30:16.315Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/216-user-s5-guard-binding-approval.json",
+  "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/217-s5-guard-binding-proposal.json",
+  "actualIndependentReview": {
+    "messageId": "msg_770e1346e323",
+    "taskId": "task_151c8c9f8851",
+    "dispatchId": "ctx_ecb3e1ced8a8",
+    "outcome": "succeeded",
+    "verdict": "READY_FOR_BINDING_ONLY_VERSION",
+    "receivedAtUtc": "2026-11-24T11:30:16.315Z"
+  },
+  "scope": {
+    "writer": "Codex sole writer",
+    "allowedFiles": [
+      "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py",
+      "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py"
+    ],
+    "oldFilesMustRemainUnchanged": true,
+    "exactCandidate": {
+      "guardSha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+      "guardBytes": 28918,
+      "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+      "carrierBytes": 6069
+    },
+    "twoDigestReplacementsOnly": [
+      {
+        "owner": "native ASR launcher",
+        "source": "services/local-runtime/navia_runtime/modules/media_companion/asr/asr_sandbox_launcher.py",
+        "before": "2bac71d82baaa16d3388083e175c9b19c12f3a086148512745ee03c486297212",
+        "after": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06"
+      },
+      {
+        "owner": "display sandbox package Python chain",
+        "source": "services/local-runtime/navia_runtime/modules/media_companion/display_representation",
+        "before": "93c81166fce1fd7c62716f64da1f3e15efec46dddc08a3d6d6ec02b6983ef86d",
+        "after": "4193a119c35aab0b68014f913f25a20438f15448fdb255949a94265c3b32e267"
+      }
+    ],
+    "mode": "0700 root,0600 files",
+    "guardExecutionAllowed": false,
+    "assetPreparationAllowed": false,
+    "S5ExecutionAllowed": false
+  },
+  "source22RemainHeld": true,
+  "stagePass": false
+}

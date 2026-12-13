@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph/journal-continuity/v1",
+  "title": "PROPOSED coordinator-v3 C3 continuity",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "APPROVED",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "lineageId",
+    "rootSha256",
+    "phase",
+    "device",
+    "inode",
+    "byteLength",
+    "prefixSha256",
+    "count",
+    "pendingSequence",
+    "lastIntentId",
+    "pendingIntentId"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-provider-attempt-continuity/v1"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/TaskId"
+    },
+    "lineageId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+    },
+    "rootSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "phase": {
+      "enum": [
+        "initializing",
+        "ready",
+        "pending",
+        "blocked"
+      ]
+    },
+    "device": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      ]
+    },
+    "inode": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      ]
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65536
+    },
+    "prefixSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "pendingSequence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      ]
+    },
+    "lastIntentId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+        }
+      ]
+    },
+    "pendingIntentId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "ready",
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "inode": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "ready"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pendingSequence": {
+            "type": "null"
+          },
+          "pendingIntentId": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pendingSequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "pendingIntentId": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lastIntentId": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Uuid4"
+          }
+        }
+      }
+    }
+  ]
+}

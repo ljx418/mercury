@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "navia-bounded-preview-run-facts/v1",
+  "runs": [
+    {
+      "runId": "h-preview-B4-20261127T093959803Z-fc9371c649",
+      "startedAtUtc": "2026-11-27T09:57:58.271Z",
+      "finishedAtUtc": "2026-11-27T09:59:19.364Z",
+      "everReady": false,
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+      "sourceStages": {
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "refused",
+          "refusal": "qualification_source_authority_mismatch"
+        },
+        "write_completion": {
+          "outcome": "unreached",
+          "refusal": "none"
+        }
+      },
+      "sourceBinding": {
+        "taskIdMatched": true,
+        "sourceIdentityMatched": true,
+        "acquisitionMatched": true
+      },
+      "semanticBindingBranch": null,
+      "providerHttpAttempts": null,
+      "synthesisAttempts": 0,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "totals": {
+        "stage": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 0,
+          "providerCall": 0,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidate": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 0,
+          "providerCall": 0,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidateRunIds": [
+          "h-preview-B4-20261127T093959803Z-fc9371c649"
+        ],
+        "eventCount": 8,
+        "malformedLines": 0,
+        "integrityOk": true
+      },
+      "receiptSha256": "ec9b999834600a96465a32e80fab48bfd28557a39ecdf7379ec2ecc6f936d011"
+    },
+    {
+      "runId": "h-preview-B5-20261127T101131740Z-e2931450e789",
+      "startedAtUtc": "2026-11-27T10:28:37.723Z",
+      "finishedAtUtc": "2026-11-27T10:30:43.101Z",
+      "everReady": false,
+      "disposition": "failed",
+      "failureCode": "DISPLAY_DECODE_FAILED",
+      "sourceStages": {
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "reached",
+          "refusal": "none"
+        }
+      },
+      "sourceBinding": {
+        "taskIdMatched": true,
+        "sourceIdentityMatched": true,
+        "acquisitionMatched": true
+      },
+      "semanticBindingBranch": "bound",
+      "providerHttpAttempts": 2,
+      "synthesisAttempts": 1,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "totals": {
+        "stage": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 1,
+          "providerCall": 2,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidate": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 1,
+          "providerCall": 2,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidateRunIds": [
+          "h-preview-B5-20261127T101131740Z-e2931450e789"
+        ],
+        "eventCount": 10,
+        "malformedLines": 0,
+        "integrityOk": true
+      },
+      "receiptSha256": "3db652ecdb93d2965de6cc049c61bfe9ed758a87389a176f10abe2af9d951e57"
+    },
+    {
+      "runId": "h-preview-B7-20261127T112343484Z-d5754912d959",
+      "startedAtUtc": "2026-11-27T11:27:58.037Z",
+      "finishedAtUtc": "2026-11-27T11:30:00.785Z",
+      "everReady": false,
+      "disposition": "failed",
+      "failureCode": "DISPLAY_DECODE_FAILED",
+      "sourceStages": {
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "reached",
+          "refusal": "none"
+        }
+      },
+      "sourceBinding": {
+        "taskIdMatched": true,
+        "sourceIdentityMatched": true,
+        "acquisitionMatched": true
+      },
+      "semanticBindingBranch": "bound",
+      "providerHttpAttempts": 4,
+      "synthesisAttempts": 1,
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "totals": {
+        "stage": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 1,
+          "providerCall": 4,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidate": {
+          "sourceAttempt": 1,
+          "browserLaunchAttempt": 1,
+          "chromeLaunch": 1,
+          "visibleWindow": 1,
+          "runtimeStart": 1,
+          "cookieInjection": 28,
+          "focusEvent": 1,
+          "mediaTask": 1,
+          "runtimeSynthesize": 1,
+          "providerCall": 4,
+          "download": 0,
+          "import": 0,
+          "audioOutput": 0,
+          "tabCaptureAction": 0,
+          "sourceCompletion": 0,
+          "displayOperation": 0,
+          "decodeAttempt": 0,
+          "pngPublished": 0
+        },
+        "candidateRunIds": [
+          "h-preview-B7-20261127T112343484Z-d5754912d959"
+        ],
+        "eventCount": 10,
+        "malformedLines": 0,
+        "integrityOk": true
+      },
+      "receiptSha256": "d6a996d71af8b0609bfc22b96bccbc4240a7efe1997318d79b2a7ae10634cc86"
+    }
+  ],
+  "unstarted": {
+    "v6": "NOT_STARTED_UNCONSUMED_WINDOW_CLOSED",
+    "v8": "NOT_ACTIVATED_WINDOW_CLOSED"
+  },
+  "everReady": false,
+  "humanAcceptance": false,
+  "stagePass": false
+}

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import sqlite3
+import uuid
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +17,7 @@ from jsonschema import Draft202012Validator
 
 from navia_runtime.contracts import utc_now
 from navia_runtime.runtime_profile import default_profiles, normalize_profile
+from navia_runtime.modules.media_companion.task_store import process_start_token
 
 
 DEFAULT_DEEPSEEK_BASE_URL = "https://api.deepseek.com"
@@ -292,6 +295,21 @@ class SettingsStore:
             )
             """
         )
+        self._conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS llm_credential_generations (
+                reference TEXT PRIMARY KEY,
+                provider_id TEXT NOT NULL,
+                metadata_sha256 TEXT NOT NULL,
+                state TEXT NOT NULL,
+                trust_state TEXT NOT NULL,
+                owner_pid INTEGER,
+                owner_start TEXT,
+                created_at TEXT NOT NULL,
+                retired_at TEXT
+            )
+            """
+        )
 
     def get_settings(self) -> dict[str, Any]:
         settings = self._settings_row()
@@ -434,38 +452,173 @@ class SettingsStore:
         if default_model not in models:
             raise ProviderSettingsError("defaultModel must belong to provider models.", code="model_invalid")
         now = utc_now()
-        secret_ref = self._secret_ref(provider_id)
+        with self._lock:
+            previous = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ?", (provider_id,)
+            ).fetchone()
+        previous_reference = str(previous["api_key_ref"]) if previous is not None else None
+        # The EXPECTED PRIOR STATE of the row: a deliberate reimport of a
+        # DELETED provider id is admitted, and an in-flight save that
+        # read a LIVE row never resurrects the deletion.
+        previous_enabled = int(previous["enabled"]) if previous is not None else None
+        # The COMPLETE lifecycle identity of the provider is captured AT
+        # THE OWNER before the secret side effects: it is the row itself
+        # and the RETAINED history of its generations, and the publication
+        # proves it under its own write transaction.
+        captured = self._lifecycle_witness(provider_id)
+        # The digest of the RECIPIENT DEFINING metadata of the OLD owner:
+        # a legacy or a stable reference that never had a generation row
+        # of its own receives the SAME durable retired row.
+        previous_metadata_sha256 = (
+            self._credential_metadata_sha256(
+                provider_id,
+                provider_type=str(previous["type"]),
+                base_url=str(previous["base_url"]),
+                default_model=str(previous["default_model"]),
+                models=_from_json(previous["models_json"], []),
+            )
+            if previous is not None
+            else ""
+        )
+        # The reference that the OWNING transaction retired: the key of it
+        # is collected AFTER the metadata commit.
+        retired_reference: str | None = None
+        secret_ref, _metadata_sha256, _created_at = self._allocate_generation(
+            provider_id,
+            provider_type=provider_type,
+            base_url=str(
+                body.get("baseUrl")
+                or (DEFAULT_MINIMAX_BASE_URL if provider_type == "minimax" else DEFAULT_DEEPSEEK_BASE_URL)
+            ),
+            models=models,
+            default_model=default_model,
+        )
+        name = str(
+            body.get("name") or body.get("displayName")
+            or ("MiniMax" if provider_type == "minimax" else "DeepSeek")
+        )
+        base_url = str(
+            body.get("baseUrl")
+            or (DEFAULT_MINIMAX_BASE_URL if provider_type == "minimax" else DEFAULT_DEEPSEEK_BASE_URL)
+        )
         try:
             self.secret_store.set(secret_ref, api_key)
+            # The VERIFIED vault readback: the owner row never points at a
+            # key that the credential store does not hold.
+            self._verify_vault_readback(secret_ref, api_key)
             with self._lock, self._conn:
-                self._conn.execute(
-                    """
-                    INSERT OR REPLACE INTO llm_providers(
-                        id, type, name, base_url, models_json, default_model, api_key,
-                        secret_storage, api_key_ref, api_key_masked, test_status_json,
-                        enabled, created_at, updated_at
+                # The RETAINED HISTORY of the generations is proved under
+                # the OWNING write transaction: the membership of the
+                # captured identities is compared with the current one
+                # and ONLY the exact newly allocated generation of THIS
+                # writer is excluded.  A foreign allocation and an
+                # absent ABA of the same id are refusals and never a
+                # republication.
+                if self._generation_references(provider_id) != (
+                    set(captured["history"]) | {secret_ref}
+                ):
+                    raise ProviderSettingsError(
+                        "The provider credential history changed before the publication.",
+                        code="provider_conflict",
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, 1, ?, ?)
-                    """,
-                    (
-                        provider_id,
-                        provider_type,
-                        str(body.get("name") or body.get("displayName") or ("MiniMax" if provider_type == "minimax" else "DeepSeek")),
-                        str(body.get("baseUrl") or (DEFAULT_MINIMAX_BASE_URL if provider_type == "minimax" else DEFAULT_DEEPSEEK_BASE_URL)),
-                        _to_json(models),
-                        default_model,
-                        self.secret_store.storage_kind,
-                        secret_ref,
-                        mask_api_key(api_key),
-                        _to_json({"status": "untested", "message": "Not tested yet."}),
-                        now,
-                        now,
-                    ),
+                if previous is None:
+                    self._conn.execute(
+                        """
+                        INSERT INTO llm_providers(
+                            id, type, name, base_url, models_json, default_model, api_key,
+                            secret_storage, api_key_ref, api_key_masked, test_status_json,
+                            enabled, created_at, updated_at
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, 1, ?, ?)
+                        """,
+                        (
+                            provider_id,
+                            provider_type,
+                            name,
+                            base_url,
+                            _to_json(models),
+                            default_model,
+                            self.secret_store.storage_kind,
+                            secret_ref,
+                            mask_api_key(api_key),
+                            _to_json({"status": "untested", "message": "Not tested yet."}),
+                            now,
+                            now,
+                        ),
+                    )
+                else:
+                    # The EXPECTED PRIOR compare and swap: the row only moves
+                    # onto the new generation when it still carries the
+                    # reference that was read before the write.
+                    updated = self._conn.execute(
+                        """
+                        UPDATE llm_providers
+                        SET type = ?, name = ?, base_url = ?, models_json = ?,
+                            default_model = ?, api_key = '', secret_storage = ?,
+                            api_key_ref = ?, api_key_masked = ?, enabled = 1, updated_at = ?
+                        WHERE id = ? AND api_key_ref IS ? AND enabled = ?
+                        """,
+                        (
+                            provider_type,
+                            name,
+                            base_url,
+                            _to_json(models),
+                            default_model,
+                            self.secret_store.storage_kind,
+                            secret_ref,
+                            mask_api_key(api_key),
+                            now,
+                            provider_id,
+                            previous_reference,
+                            previous_enabled,
+                        ),
+                    )
+                    if updated.rowcount != 1:
+                        raise ProviderSettingsError(
+                            "The provider changed before the credential was published.",
+                            code="provider_conflict",
+                        )
+                # The generation becomes published in the SAME transaction
+                # as the row that points at it.
+                self._conn.execute(
+                    "UPDATE llm_credential_generations SET state='published'"
+                    " WHERE reference=? AND state='allocated'",
+                    (secret_ref,),
                 )
+                # The RETIREMENT of the OLD reference joins THIS
+                # transaction: the metadata mutation and the durable
+                # retirement of the owned, the legacy and the stable
+                # generation are ONE committed fact, so an interruption
+                # never strands an old key without an owner.
+                if previous_reference and previous_reference != secret_ref:
+                    still_referenced = self._conn.execute(
+                        "SELECT 1 FROM llm_providers WHERE api_key_ref = ?",
+                        (previous_reference,),
+                    ).fetchone()
+                    if still_referenced is None:
+                        self._retire_reference_in_transaction(
+                            reference=previous_reference,
+                            provider_id=provider_id,
+                            metadata_sha256=previous_metadata_sha256,
+                            now=now,
+                        )
+                        retired_reference = previous_reference
         except ProviderSettingsError:
-            raise
+            if not self._reconcile_failed_publication(provider_id, secret_ref):
+                raise
         except Exception as exc:
-            raise ProviderSettingsError("无法将 Provider 密钥保存到系统凭据库。", code="provider_secret_unavailable") from exc
+            if not self._reconcile_failed_publication(provider_id, secret_ref):
+                raise ProviderSettingsError(
+                    "无法将 Provider 密钥保存到系统凭据库。", code="provider_secret_unavailable"
+                ) from exc
+        if retired_reference is not None:
+            # The KEY of the retired reference is collected AFTER the
+            # metadata commit: the durable retirement is already the
+            # committed fact and a failed collection stays an OWNED
+            # pending cleanup that the real retry hook collects.  A
+            # referenced generation is never deleted.
+            self._delete_secret(retired_reference)
+            self._record_secret_deletion(retired_reference)
         # Saving credentials never changes the active Chat provider. MiniMax may
         # initialize an otherwise empty default; every non-default provider
         # requires an explicit Settings selection before it is used.
@@ -480,29 +633,133 @@ class SettingsStore:
         return self.import_provider({**body, "type": "deepseek"}, provider_id)
 
     def patch_provider(self, provider_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        provider = self.get_provider(provider_id, include_secret=True)
-        if provider is None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)
+            ).fetchone()
+        if row is None:
             raise ProviderMissingError()
-        models = self._read_models(body.get("models", provider["models"]))
-        default_model = str(body.get("defaultModel") or provider["defaultModel"])
+        models = self._read_models(body.get("models", _from_json(row["models_json"], [])))
+        default_model = str(body.get("defaultModel") or row["default_model"])
         if default_model not in models:
             raise ProviderSettingsError("defaultModel must belong to provider models.", code="model_invalid")
-        api_key = str(body.get("apiKey") or provider["apiKey"])
+        previous_reference = str(row["api_key_ref"])
+        supplied = body.get("apiKey")
+        name = str(body.get("name") or row["name"])
+        base_url = str(body.get("baseUrl") or row["base_url"])
+        fresh = supplied is not None and bool(str(supplied).strip())
+        generation = self._generation_row(previous_reference)
+        verified = (
+            generation is not None
+            and str(generation["state"]) == "published"
+            and str(generation["trust_state"]) == "explicit_save"
+            and str(generation["provider_id"]) == provider_id
+            and str(generation["metadata_sha256"]) == self._credential_metadata_sha256(
+                provider_id,
+                provider_type=str(row["type"]),
+                base_url=str(row["base_url"]),
+                default_model=str(row["default_model"]),
+                models=_from_json(row["models_json"], []),
+            )
+        )
+        # The COMMIT time of the metadata: the METADATA ONLY branch
+        # writes it as well, so it is known before the first write.
         now = utc_now()
-        secret_ref = self._secret_ref(provider_id)
+        if fresh:
+            # A FRESH key never reads the old reference first: the missing
+            # or unreadable old key cannot block the repair.
+            api_key = str(supplied).strip()
+        elif verified:
+            # The VERIFIED snapshot of the SAME identity is copied into the
+            # NEW generation: the old reference is never overwritten and
+            # the metadata change keeps the provider usable.
+            try:
+                api_key = self.secret_store.get(previous_reference) or ""
+            except Exception as exc:
+                raise ProviderSettingsError(
+                    "系统凭据库不可用。", code="provider_secret_unavailable"
+                ) from exc
+            if not api_key:
+                raise ProviderSettingsError(
+                    "Provider 密钥在系统凭据库中不存在。", code="provider_secret_missing"
+                )
+        else:
+            # A METADATA ONLY patch of an UNVERIFIED row keeps its legacy
+            # reference: it never certifies it and it never copies its
+            # value into a trusted generation.
+            with self._lock, self._conn:
+                updated = self._conn.execute(
+                    "UPDATE llm_providers"
+                    " SET name=?, base_url=?, models_json=?, default_model=?, updated_at=?"
+                    " WHERE id=? AND api_key_ref IS ? AND enabled = 1",
+                    (name, base_url, _to_json(models), default_model, now,
+                     provider_id, previous_reference),
+                )
+                if updated.rowcount != 1:
+                    raise ProviderSettingsError(
+                        "The provider changed before the metadata was saved.",
+                        code="provider_conflict",
+                    )
+            settings = self._settings_row()
+            if settings.get("defaultProviderId") == provider_id:
+                self.patch_settings(
+                    {"defaultProviderId": provider_id, "defaultModel": default_model}
+                )
+            updated_provider = self.get_provider(provider_id, include_secret=False)
+            if updated_provider is None:
+                raise ProviderMissingError()
+            return updated_provider
+        # The DERIVED lifecycle identity of the provider is captured AT
+        # THE OWNER before the secret side effects: it is the row itself
+        # and the RETAINED history of its generations, and the
+        # publication proves it under its own write transaction.
+        captured = self._lifecycle_witness(provider_id)
+        previous_metadata_sha256 = self._credential_metadata_sha256(
+            provider_id,
+            provider_type=str(row["type"]),
+            base_url=str(row["base_url"]),
+            default_model=str(row["default_model"]),
+            models=_from_json(row["models_json"], []),
+        )
+        # The reference that the OWNING transaction retired: the key of it
+        # is collected AFTER the metadata commit.
+        retired_reference: str | None = None
+        secret_ref, _metadata_sha256, _created_at = self._allocate_generation(
+            provider_id,
+            provider_type=str(row["type"]),
+            base_url=str(body.get("baseUrl") or row["base_url"]),
+            models=models,
+            default_model=default_model,
+        )
         try:
             self.secret_store.set(secret_ref, api_key)
+            self._verify_vault_readback(secret_ref, api_key)
             with self._lock, self._conn:
-                self._conn.execute(
+                # The RETAINED HISTORY of the generations is proved under
+                # the OWNING write transaction: the membership of the
+                # captured identities is compared with the current one
+                # and ONLY the exact newly allocated generation of THIS
+                # writer is excluded.
+                if self._generation_references(provider_id) != (
+                    set(captured["history"]) | {secret_ref}
+                ):
+                    raise ProviderSettingsError(
+                        "The provider credential history changed before the publication.",
+                        code="provider_conflict",
+                    )
+                # The EXPECTED PRIOR compare and swap: the row only moves
+                # onto the new generation when it still carries the
+                # reference that was read before the write.
+                updated = self._conn.execute(
                     """
                     UPDATE llm_providers
                     SET name = ?, base_url = ?, models_json = ?, default_model = ?, api_key = '',
                         secret_storage = ?, api_key_ref = ?, api_key_masked = ?, updated_at = ?
-                    WHERE id = ?
+                    WHERE id = ? AND api_key_ref IS ? AND enabled = 1
                     """,
                     (
-                        str(body.get("name") or provider["name"]),
-                        str(body.get("baseUrl") or provider["baseUrl"]),
+                        str(body.get("name") or row["name"]),
+                        str(body.get("baseUrl") or row["base_url"]),
                         _to_json(models),
                         default_model,
                         self.secret_store.storage_kind,
@@ -510,10 +767,55 @@ class SettingsStore:
                         mask_api_key(api_key),
                         now,
                         provider_id,
+                        previous_reference,
                     ),
                 )
+                if updated.rowcount != 1:
+                    raise ProviderSettingsError(
+                        "The provider changed before the credential was published.",
+                        code="provider_conflict",
+                    )
+                # The generation becomes published in the SAME transaction
+                # as the row that points at it.
+                self._conn.execute(
+                    "UPDATE llm_credential_generations SET state='published'"
+                    " WHERE reference=? AND state='allocated'",
+                    (secret_ref,),
+                )
+                # The RETIREMENT of the OLD reference joins THIS
+                # transaction: the metadata mutation and the durable
+                # retirement of the owned, the legacy and the stable
+                # generation are ONE committed fact, so an interruption
+                # never strands an old key without an owner.
+                if previous_reference and previous_reference != secret_ref:
+                    still_referenced = self._conn.execute(
+                        "SELECT 1 FROM llm_providers WHERE api_key_ref = ?",
+                        (previous_reference,),
+                    ).fetchone()
+                    if still_referenced is None:
+                        self._retire_reference_in_transaction(
+                            reference=previous_reference,
+                            provider_id=provider_id,
+                            metadata_sha256=previous_metadata_sha256,
+                            now=now,
+                        )
+                        retired_reference = previous_reference
+        except ProviderSettingsError:
+            if not self._reconcile_failed_publication(provider_id, secret_ref):
+                raise
         except Exception as exc:
-            raise ProviderSettingsError("无法更新系统凭据库中的 Provider 密钥。", code="provider_secret_unavailable") from exc
+            if not self._reconcile_failed_publication(provider_id, secret_ref):
+                raise ProviderSettingsError(
+                    "无法更新系统凭据库中的 Provider 密钥。", code="provider_secret_unavailable"
+                ) from exc
+        if retired_reference is not None:
+            # The KEY of the retired reference is collected AFTER the
+            # metadata commit: the durable retirement is already the
+            # committed fact and a failed collection stays an OWNED
+            # pending cleanup that the real retry hook collects.  A
+            # referenced generation is never deleted.
+            self._delete_secret(retired_reference)
+            self._record_secret_deletion(retired_reference)
         settings = self._settings_row()
         if settings.get("defaultProviderId") == provider_id:
             self.patch_settings({"defaultProviderId": provider_id, "defaultModel": default_model})
@@ -523,15 +825,61 @@ class SettingsStore:
         return updated
 
     def delete_provider(self, provider_id: str) -> dict[str, Any]:
+        # The METADATA commit comes FIRST: the retired generation and the
+        # disabled provider are the durable facts, and the key is collected
+        # only after them.  The CURRENT reference is selected INSIDE that
+        # transaction: a stale selection can never strand the key that the
+        # row owns.
         with self._lock:
-            row = self._conn.execute("SELECT api_key_ref FROM llm_providers WHERE id = ?", (provider_id,)).fetchone()
-        if row:
+            # The OWNING write transaction is opened BEFORE the reference
+            # is selected: the current reference of the row and its
+            # retirement are ONE committed fact.
+            self._conn.execute("BEGIN IMMEDIATE")
             try:
-                self.secret_store.delete(str(row["api_key_ref"]))
+                row = self._conn.execute(
+                    "SELECT * FROM llm_providers WHERE id = ?", (provider_id,)
+                ).fetchone()
+                reference = str(row["api_key_ref"]) if row is not None else None
+                metadata_sha256 = (
+                    self._credential_metadata_sha256(
+                        provider_id,
+                        provider_type=str(row["type"]),
+                        base_url=str(row["base_url"]),
+                        default_model=str(row["default_model"]),
+                        models=_from_json(row["models_json"], []),
+                    )
+                    if row is not None
+                    else ""
+                )
+                self._conn.execute("UPDATE llm_providers SET enabled = 0, updated_at = ? WHERE id = ?", (utc_now(), provider_id))
+                if reference:
+                    # The deleted provider loses its own reference: its
+                    # owned generation is retired with the complete
+                    # protocol and a LEGACY or a STABLE reference receives
+                    # the SAME durable retired row, so the existing retry
+                    # hook owns its collection.
+                    self._retire_reference_in_transaction(
+                        reference=reference,
+                        provider_id=provider_id,
+                        metadata_sha256=metadata_sha256,
+                        now=utc_now(),
+                    )
+                self._conn.execute("COMMIT")
+            except Exception:
+                self._conn.execute("ROLLBACK")
+                raise
+        if reference:
+            try:
+                self.secret_store.delete(reference)
             except Exception as exc:
                 raise ProviderSettingsError("无法删除系统凭据库中的 Provider 密钥。", code="provider_secret_unavailable") from exc
-        with self._lock, self._conn:
-            self._conn.execute("UPDATE llm_providers SET enabled = 0, updated_at = ? WHERE id = ?", (utc_now(), provider_id))
+            with self._lock, self._conn:
+                # The key is gone: the generation records the exact cleanup.
+                self._conn.execute(
+                    "UPDATE llm_credential_generations SET state='deleted',retired_at=?"
+                    " WHERE reference=? AND state='retired'",
+                    (utc_now(), reference),
+                )
         settings = self._settings_row()
         settings_patch: dict[str, Any] = {}
         chat_provider = settings.get("chatProvider")
@@ -560,15 +908,65 @@ class SettingsStore:
 
     def clear(self) -> None:
         with self._lock:
-            references = [str(row["api_key_ref"]) for row in self._conn.execute("SELECT api_key_ref FROM llm_providers").fetchall()]
+            # The OWNING write transaction is opened BEFORE the references
+            # are read: the current references of the rows and their
+            # retirement are ONE committed fact, so a clear never collects
+            # the key of a row that it did not actually remove.
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                owners = [
+                    (
+                        str(row["id"]),
+                        str(row["api_key_ref"]),
+                        self._credential_metadata_sha256(
+                            str(row["id"]),
+                            provider_type=str(row["type"]),
+                            base_url=str(row["base_url"]),
+                            default_model=str(row["default_model"]),
+                            models=_from_json(row["models_json"], []),
+                        ),
+                    )
+                    for row in self._conn.execute(
+                        "SELECT id,api_key_ref,type,base_url,default_model,models_json"
+                        " FROM llm_providers"
+                    ).fetchall()
+                ]
+                self._conn.execute("DELETE FROM llm_settings")
+                self._conn.execute("DELETE FROM llm_providers")
+                # Every owned generation of the cleared providers is retired:
+                # a cleared provider never keeps a usable credential.
+                self._conn.execute(
+                    "UPDATE llm_credential_generations SET state='retired',retired_at=?"
+                    " WHERE state='published'",
+                    (utc_now(),),
+                )
+                # A LEGACY or a STABLE reference has no generation row of
+                # its own: it receives the SAME durable retired row, so
+                # the existing retry hook owns its collection.
+                for owner_id, reference, digest in owners:
+                    self._retire_reference_in_transaction(
+                        reference=reference,
+                        provider_id=owner_id,
+                        metadata_sha256=digest,
+                        now=utc_now(),
+                    )
+                self._conn.execute("COMMIT")
+            except Exception:
+                self._conn.execute("ROLLBACK")
+                raise
+        references = [reference for _owner_id, reference, _digest in owners]
         for reference in references:
             try:
                 self.secret_store.delete(reference)
             except Exception as exc:
                 raise ProviderSettingsError("无法清理系统凭据库中的 Provider 密钥。", code="provider_secret_unavailable") from exc
-        with self._lock, self._conn:
-            self._conn.execute("DELETE FROM llm_settings")
-            self._conn.execute("DELETE FROM llm_providers")
+            with self._lock, self._conn:
+                # The key is gone: the generation records the exact cleanup.
+                self._conn.execute(
+                    "UPDATE llm_credential_generations SET state='deleted',retired_at=?"
+                    " WHERE reference=? AND state='retired'",
+                    (utc_now(), reference),
+                )
 
     def _settings_row(self) -> dict[str, Any]:
         with self._lock:
@@ -638,6 +1036,355 @@ class SettingsStore:
     def _secret_ref(provider_id: str) -> str:
         return f"llm:{provider_id}:api-key"
 
+    def _generation_ref(self, provider_id: str) -> str:
+        """A RANDOM, EXCLUSIVE generation reference of ONE provider."""
+
+        return f"{self._secret_ref(provider_id)}:gen:{uuid.uuid4().hex}"
+
+    def _generation_references(self, provider_id: str) -> set[str]:
+        """The RETAINED identities of the generations of ONE provider.
+
+        The MEMBERSHIP of this set is the deterministic part of the
+        lifecycle identity: an id that is inserted and deleted again
+        leaves a retained identity behind, so an absent ABA of the same
+        id is visible to the next writer.
+        """
+
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT reference FROM llm_credential_generations WHERE provider_id = ?",
+                (provider_id,),
+            ).fetchall()
+        return {str(row["reference"]) for row in rows}
+
+    def _lifecycle_witness(self, provider_id: str) -> dict[str, Any]:
+        """The DERIVED lifecycle identity of ONE provider.
+
+        It is the row itself and the RETAINED history of its generation
+        identities.  The comparison of that history is a MEMBERSHIP
+        comparison: never the latest reference, never a timestamp, never
+        a wall clock and never the presence of a row alone.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT api_key_ref,enabled FROM llm_providers WHERE id = ?", (provider_id,)
+            ).fetchone()
+        return {
+            "row": (
+                None
+                if row is None
+                else {"secretRef": str(row["api_key_ref"]), "enabled": int(row["enabled"])}
+            ),
+            "history": tuple(sorted(self._generation_references(provider_id))),
+        }
+
+    def _retire_reference_in_transaction(
+        self,
+        *,
+        reference: str,
+        provider_id: str,
+        metadata_sha256: str,
+        now: str,
+    ) -> None:
+        """Retire ONE reference inside the OWNING metadata transaction.
+
+        A LEGACY or a STABLE reference has no generation row of its own:
+        it receives the SAME durable retired row, so the existing retry
+        hook owns its collection and the audit of the retirement
+        survives an interruption of the owner.
+        """
+
+        existing = self._conn.execute(
+            "SELECT reference FROM llm_credential_generations WHERE reference = ?",
+            (reference,),
+        ).fetchone()
+        if existing is None:
+            self._conn.execute(
+                "INSERT INTO llm_credential_generations"
+                "(reference,provider_id,metadata_sha256,state,trust_state,owner_pid,owner_start,"
+                "created_at,retired_at) VALUES (?,?,?,'retired','legacy_unverified',?,?,?,?)",
+                (
+                    reference, provider_id, metadata_sha256, os.getpid(),
+                    process_start_token(os.getpid()), now, now,
+                ),
+            )
+            return
+        self._conn.execute(
+            "UPDATE llm_credential_generations SET state='retired',retired_at=?"
+            " WHERE reference=? AND state IN ('published','allocated')",
+            (now, reference),
+        )
+
+    @staticmethod
+    def _credential_metadata_sha256(
+        provider_id: str,
+        *,
+        provider_type: str,
+        base_url: str,
+        default_model: str,
+        models: list[str],
+    ) -> str:
+        """The digest of the RECIPIENT DEFINING metadata of ONE provider.
+
+        The SAME function computes the digest that the generation stores
+        and the digest that the reader recomputes: a snapshot that does
+        not reproduce it is NOT a verified credential.
+        """
+
+        return hashlib.sha256(
+            json.dumps(
+                {
+                    "domain": "navia-settings-credential/v1",
+                    "providerId": provider_id,
+                    "type": provider_type,
+                    "baseUrl": base_url,
+                    "defaultModel": default_model,
+                    "models": sorted({str(model) for model in models}),
+                },
+                ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+
+    def _allocate_generation(
+        self,
+        provider_id: str,
+        *,
+        provider_type: str,
+        base_url: str,
+        models: list[str],
+        default_model: str,
+        trust_state: str = "explicit_save",
+    ) -> tuple[str, str, str]:
+        """Allocate ONE immutable generation of ONE provider.
+
+        The generation row is committed BEFORE the vault set, so an
+        interrupted write leaves a discoverable owned row instead of a
+        silent overwrite.
+        """
+
+        reference = self._generation_ref(provider_id)
+        metadata_sha256 = self._credential_metadata_sha256(
+            provider_id,
+            provider_type=provider_type,
+            base_url=base_url,
+            default_model=default_model,
+            models=models,
+        )
+        now = utc_now()
+        with self._lock, self._conn:
+            self._conn.execute(
+                "INSERT INTO llm_credential_generations"
+                "(reference,provider_id,metadata_sha256,state,trust_state,owner_pid,owner_start,"
+                "created_at,retired_at) VALUES (?,?,?,'allocated',?,?,?,?,NULL)",
+                (reference, provider_id, metadata_sha256, trust_state, os.getpid(),
+                 process_start_token(os.getpid()), now),
+            )
+        return reference, metadata_sha256, now
+
+    def _publish_generation(self, reference: str) -> None:
+        """Publish ONE allocated generation after its vault set."""
+
+        with self._lock, self._conn:
+            self._conn.execute(
+                "UPDATE llm_credential_generations SET state='published'"
+                " WHERE reference=? AND state='allocated'",
+                (reference,),
+            )
+
+    def _retire_allocated_generation(self, reference: str) -> None:
+        """Retire ONE generation that never became the published one.
+
+        The row is RETIRED, never erased: an ambiguous publication stays
+        discoverable for the owner of the credential.
+        """
+
+        with self._lock, self._conn:
+            self._conn.execute(
+                "UPDATE llm_credential_generations SET state='retired',retired_at=?"
+                " WHERE reference=? AND state='allocated'",
+                (utc_now(), reference),
+            )
+
+    def _row_carries_reference(self, provider_id: str, reference: str) -> bool:
+        """Whether the owner row already carries ONE reference.
+
+        It is the ONLY way to decide an unknown commit: the owner row is
+        the authority of the binding, so a lost commit is reconciled by
+        reading it and never by guessing.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT api_key_ref FROM llm_providers WHERE id = ?", (provider_id,)
+            ).fetchone()
+        return row is not None and str(row["api_key_ref"]) == str(reference)
+
+    def _generation_row(self, reference: str | None) -> sqlite3.Row | None:
+        """The owned generation row of ONE reference, when it exists."""
+
+        if not reference:
+            return None
+        with self._lock:
+            return self._conn.execute(
+                "SELECT * FROM llm_credential_generations WHERE reference = ?",
+                (reference,),
+            ).fetchone()
+
+    def provider_credential_state(self, provider_id: str) -> str:
+        """The CREDENTIAL STATE of ONE provider.
+
+        The three facts are DISTINCT: a 'legacy' row keeps the behaviour
+        of its own purpose, a 'drift' is a refusal that never falls back
+        and only a 'verified' row may become an outbound grant.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)
+            ).fetchone()
+            if row is None:
+                return "missing"
+            locator = str(row["api_key_ref"] or "")
+            if ":gen:" not in locator:
+                return "legacy"
+            generation = self._conn.execute(
+                "SELECT * FROM llm_credential_generations WHERE reference = ?",
+                (locator,),
+            ).fetchone()
+        if generation is None:
+            return "drift"
+        if str(generation["state"]) != "published":
+            return "drift"
+        if str(generation["trust_state"]) != "explicit_save":
+            return "drift"
+        if str(generation["provider_id"]) != str(row["id"]):
+            return "drift"
+        if str(generation["metadata_sha256"]) != self._credential_metadata_sha256(
+            str(row["id"]),
+            provider_type=str(row["type"]),
+            base_url=str(row["base_url"]),
+            default_model=str(row["default_model"]),
+            models=_from_json(row["models_json"], []),
+        ):
+            return "drift"
+        return "verified"
+
+    def _verify_vault_readback(self, reference: str, secret: str) -> None:
+        """Prove that the credential store holds the key that was written.
+
+        The proof happens BEFORE the owner row points at the reference: a
+        row that points at a key the store does not hold is a broken
+        binding, never a published credential.
+        """
+
+        try:
+            stored = self.secret_store.get(reference)
+        except Exception as exc:  # noqa: BLE001 - one unreadable key is one refusal
+            raise ProviderSettingsError(
+                "无法校验系统凭据库中的 Provider 密钥。", code="provider_secret_unavailable"
+            ) from exc
+        if not stored or stored != secret:
+            raise ProviderSettingsError(
+                "系统凭据库中的 Provider 密钥校验失败。", code="provider_secret_unavailable"
+            )
+
+    def _record_secret_deletion(self, reference: str) -> None:
+        """Record the ACTUAL deletion of ONE owned secret.
+
+        The generation row keeps the exact cleanup fact: a collected key is
+        'deleted' and a pending one stays 'retired' and discoverable.
+        """
+
+        with self._lock, self._conn:
+            self._conn.execute(
+                "UPDATE llm_credential_generations SET state='deleted',retired_at=?"
+                " WHERE reference=? AND state='retired'",
+                (utc_now(), reference),
+            )
+
+    def retry_pending_credential_cleanup(self) -> list[dict[str, Any]]:
+        """Retry the OWNED credential cleanups that are still pending.
+
+        A generation that is retired but whose key was not collected yet
+        is an owned cleanup: it is retried at the existing startup point
+        and it never enumerates the credential store.
+        """
+
+        pending: list[dict[str, Any]] = []
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT reference FROM llm_credential_generations WHERE state='retired'"
+            ).fetchall()
+        for row in rows:
+            reference = str(row["reference"])
+            with self._lock:
+                referenced = self._conn.execute(
+                    "SELECT 1 FROM llm_providers WHERE api_key_ref = ? AND enabled = 1",
+                    (reference,),
+                ).fetchone()
+            if referenced is not None:
+                # A LIVE row still owns the reference: the key stays.  A
+                # DISABLED row owns it no more: the credential of a
+                # deleted provider is collected by this retry.
+                continue
+            try:
+                self.secret_store.delete(reference)
+            except Exception:  # noqa: BLE001 - the retired row stays the evidence
+                continue
+            self._record_secret_deletion(reference)
+            pending.append({"reference": reference, "deleted": True})
+        return pending
+
+    def _delete_secret(self, reference: str) -> None:
+        """Delete ONE owned secret of a generation that LOST its publication."""
+
+        try:
+            self.secret_store.delete(reference)
+        except Exception as exc:  # noqa: BLE001 - the retired row stays discoverable
+            raise ProviderSettingsError(
+                "无法回收旧的 Provider 密钥。", code="provider_secret_unavailable"
+            ) from exc
+
+    def _reconcile_failed_publication(self, provider_id: str, reference: str) -> bool:
+        """Reconcile ONE publication whose commit outcome is unknown.
+
+        The owner row is the authority of the binding: when it already
+        carries the reference, the commit landed and the generation is
+        published.  Otherwise the generation LOST the publication: it is
+        retired and its own key is collected, and the WINNER is never
+        touched.
+        """
+
+        if self._row_carries_reference(provider_id, reference):
+            self._publish_generation(reference)
+            return True
+        self._retire_allocated_generation(reference)
+        try:
+            self.secret_store.delete(reference)
+        except Exception:  # noqa: BLE001 - the retired row stays the evidence
+            pass
+        else:
+            # The key is gone: the LOSER records the exact cleanup and its
+            # retained row stays the audit of the aborted publication.
+            self._record_secret_deletion(reference)
+        return False
+
+    def _retire_generation(self, reference: str) -> bool:
+        """Retire ONE generation when no live row references it."""
+
+        with self._lock:
+            still_referenced = self._conn.execute(
+                "SELECT 1 FROM llm_providers WHERE api_key_ref = ?", (reference,)
+            ).fetchone()
+            if still_referenced is not None:
+                return False
+            self._conn.execute(
+                "UPDATE llm_credential_generations SET state='retired',retired_at=? WHERE reference=?",
+                (utc_now(), reference),
+            )
+        return True
+
     def _migrate_plaintext_provider_secrets(self) -> None:
         with self._lock:
             rows = self._conn.execute(
@@ -646,23 +1393,57 @@ class SettingsStore:
         for row in rows:
             provider_id = str(row["id"])
             secret = str(row["api_key"])
-            secret_ref = self._secret_ref(provider_id)
+            with self._lock:
+                owned = self._conn.execute(
+                    "SELECT * FROM llm_providers WHERE id = ?", (provider_id,)
+                ).fetchone()
+            secret_ref, _metadata_sha256, _created_at = self._allocate_generation(
+                provider_id,
+                provider_type=str(owned["type"]) if owned is not None else "",
+                base_url=str(owned["base_url"]) if owned is not None else "",
+                models=_from_json(owned["models_json"], []) if owned is not None else [],
+                default_model=str(owned["default_model"]) if owned is not None else "",
+                # A migrated plaintext secret keeps the LEGACY purpose: it
+                # is never certified as an explicit save.
+                trust_state="legacy_unverified",
+            )
             try:
                 self.secret_store.set(secret_ref, secret)
+                self._verify_vault_readback(secret_ref, secret)
                 with self._lock, self._conn:
-                    self._conn.execute(
+                    migrated = self._conn.execute(
                         """
                         UPDATE llm_providers
                         SET api_key = '', secret_storage = ?, api_key_ref = ?, api_key_masked = ?
-                        WHERE id = ? AND api_key = ?
+                        WHERE id = ? AND api_key = ? AND api_key_ref IS ?
                         """,
-                        (self.secret_store.storage_kind, secret_ref, mask_api_key(secret), provider_id, secret),
+                        (
+                            self.secret_store.storage_kind, secret_ref, mask_api_key(secret),
+                            provider_id, secret, str(owned["api_key_ref"]) if owned is not None else None,
+                        ),
                     )
+                    if migrated.rowcount != 1:
+                        # The provider row moved while the plaintext secret
+                        # was migrated: the migration refuses instead of
+                        # publishing over another writer's row.
+                        raise ProviderSettingsError(
+                            "The provider changed during the secret migration.",
+                            code="provider_conflict",
+                        )
+                    self._conn.execute(
+                        "UPDATE llm_credential_generations SET state='published'"
+                        " WHERE reference=? AND state='allocated'",
+                        (secret_ref,),
+                    )
+            except ProviderSettingsError:
+                if not self._reconcile_failed_publication(provider_id, secret_ref):
+                    raise
             except Exception as exc:
-                raise ProviderSettingsError(
-                    "检测到历史明文 Provider 密钥，但系统凭据库迁移失败。",
-                    code="provider_secret_migration_failed",
-                ) from exc
+                if not self._reconcile_failed_publication(provider_id, secret_ref):
+                    raise ProviderSettingsError(
+                        "检测到历史明文 Provider 密钥，但系统凭据库迁移失败。",
+                        code="provider_secret_migration_failed",
+                    ) from exc
 
     def _read_models(self, value: Any) -> list[str]:
         if isinstance(value, list):
@@ -829,4 +1610,140 @@ class SettingsStore:
             "profiles": profiles,
             "settingsMigration": settings_migration,
             "updatedAt": updated_at,
+        }
+    def provider_metadata(self, provider_id: str) -> dict[str, Any] | None:
+        """The METADATA ONLY read of ONE LLM provider.
+
+        It never touches the credential store: the native vault is not read
+        for a metadata question.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)
+            ).fetchone()
+        if row is None:
+            return None
+        settings = self._settings_row()
+        return self._present_provider(
+            row, is_default=row["id"] == settings.get("defaultProviderId")
+        )
+
+    def verified_configuration(self, provider_id: str) -> dict[str, Any] | None:
+        """The METADATA ONLY CONFIGURATION of a VERIFIED credential.
+
+        It never touches the credential store: the state of the owned
+        generation and the digest of the RECIPIENT DEFINING metadata are
+        the facts.  A legacy locator, an unpublished generation or a
+        drifted row is NOT verified and it never becomes a grant.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)
+            ).fetchone()
+            if row is None:
+                return None
+            locator = str(row["api_key_ref"] or "")
+            if ":gen:" not in locator:
+                return None
+            generation = self._conn.execute(
+                "SELECT * FROM llm_credential_generations WHERE reference = ?",
+                (locator,),
+            ).fetchone()
+        if generation is None:
+            return None
+        if str(generation["state"]) != "published":
+            return None
+        if str(generation["trust_state"]) != "explicit_save":
+            return None
+        if str(generation["provider_id"]) != str(row["id"]):
+            return None
+        if str(generation["metadata_sha256"]) != self._credential_metadata_sha256(
+            str(row["id"]),
+            provider_type=str(row["type"]),
+            base_url=str(row["base_url"]),
+            default_model=str(row["default_model"]),
+            models=_from_json(row["models_json"], []),
+        ):
+            return None
+        return self._metadata_of(row)
+
+    def provider_credential_snapshot(self, provider_id: str) -> dict[str, Any] | None:
+        """The COHERENT credential snapshot of ONE LLM provider.
+
+        The metadata and the secret come from the SAME owned row and the
+        secret is resolved from its OWN locator, never by re-looking-up the
+        public identifier.  A legacy row whose locator is the stable
+        identifier is UNVERIFIED for the concept graph: it never becomes an
+        outbound grant.
+        """
+
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)
+            ).fetchone()
+            if row is None:
+                return None
+            locator = str(row["api_key_ref"] or "")
+            if ":gen:" not in locator:
+                # A legacy or an unverified locator: the credential is never
+                # resolved for the concept graph.
+                return None
+            generation = self._conn.execute(
+                "SELECT * FROM llm_credential_generations WHERE reference = ?",
+                (locator,),
+            ).fetchone()
+        if generation is None:
+            return None
+        if str(generation["state"]) != "published":
+            # Only a PUBLISHED generation is a verified credential.
+            return None
+        if str(generation["trust_state"]) != "explicit_save":
+            return None
+        if str(generation["provider_id"]) != str(row["id"]):
+            return None
+        # The RECIPIENT DEFINING metadata of the row is recomputed and
+        # compared with the digest that the generation carries: a drifted
+        # row is NOT a verified credential and it never becomes a grant.
+        if str(generation["metadata_sha256"]) != self._credential_metadata_sha256(
+            str(row["id"]),
+            provider_type=str(row["type"]),
+            base_url=str(row["base_url"]),
+            default_model=str(row["default_model"]),
+            models=_from_json(row["models_json"], []),
+        ):
+            return None
+        try:
+            secret = self.secret_store.get(locator)
+        except Exception as exc:
+            raise ProviderSettingsError(
+                "系统凭据库不可用。", code="provider_secret_unavailable"
+            ) from exc
+        if not secret:
+            return None
+        # The metadata comes from the SAME row as the key.
+        snapshot = self._metadata_of(row)
+        snapshot["apiKey"] = secret
+        snapshot["credentialLocator"] = locator
+        snapshot["credentialTrustState"] = "explicit_save"
+        return snapshot
+
+    def _metadata_of(self, row: sqlite3.Row) -> dict[str, Any]:
+        """The METADATA of ONE owned provider row, including its MODEL."""
+
+        settings = self._settings_row()
+        return {
+            "id": row["id"],
+            "type": row["type"],
+            "name": row["name"],
+            "baseUrl": row["base_url"],
+            "models": _from_json(row["models_json"], []),
+            "defaultModel": row["default_model"],
+            "isDefault": row["id"] == settings.get("defaultProviderId"),
+            "apiKeyMasked": row["api_key_masked"] or mask_api_key(row["api_key"]),
+            "secretStorage": row["secret_storage"],
+            "testStatus": _from_json(row["test_status_json"], None),
+            "createdAt": row["created_at"],
+            "updatedAt": row["updated_at"],
         }

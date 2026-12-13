@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-route-a-once-offline-closeout/v1",
+  "atUtc": "2026-12-06T07:31:27Z",
+  "result": "SOURCE_READY",
+  "proposalSha256": "ca8f1dc6cf42ae886c58c224fa5e0e96575062788de8a5413a3de2b6735d175d",
+  "decisionSha256": "bf87ca331576d5923ee120218fb60d3497e7847b72f6da22e57199c353989761",
+  "independentReview": {
+    "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+    "role": "independent_noncontributor",
+    "result": "READY",
+    "sourceOnly": true,
+    "liveActivationAuthorized": false
+  },
+  "verification": {
+    "governanceTestsPassed": 85,
+    "finalFocusedDelegateTestsPassed": 3,
+    "formalSnapshotCliPassed": true,
+    "previewRedirectTargetRequests": 0,
+    "formalRedirectTargetRequests": 1,
+    "executionControlVerified": true,
+    "stagePacketVerified": true,
+    "staticClosure": {
+      "fileCount": 763,
+      "filesSha256": "b0b595fcd70a76e50a0281a8d4573a84a8ce934385a65e98db0c04692e6ddd20",
+      "unresolvedCount": 0
+    },
+    "externalActions": 0
+  },
+  "reviewedSourcePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "4f1009ab56e22daba6c540f69e7aef0e0899eb240719d9421e0e12efd6cae126",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "bd300b3ed693fe83f5ac6c6292d3586678034f97073ff6fdfd5be28cfdbf593e",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "15b822ab301292834ce84552fea86eb6c4aacf2488cd7efe0328a4ed91215fa5",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "e8f111c2a6006eec1e4d56b5273655005e5203df907bb777ed2e6c7fc9325830",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "6acab966247b3c783c891f0afbc65d9bd8883770435e3b3cc45290b683915052",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "6727a39cabc0c6b23e1608807549fd8c0c3cee5f33728c7ae7a70f0b4c4e2e0a",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "657bb196ea13bbd842ddf29b6e00b8537a5e60e9fb152a4463ae84fbeec9f756",
+    "scripts/verify_v3_execution_control.py": "72867319929a767cf727eb85a7831a36f3730dd4db43955b9ab53a361f9ae650",
+    "scripts/verify_v3_stage_packet.py": "9c42dc8bcfeb149cf220ea73133a32490affbc37b4c8f0b1212330c21ec61ab5",
+    "scripts/test_verify_v3_execution_control.py": "96452e6f8eb28c9d38e423c96cf9df62e16e08c9e1cc8f724605843aec830abb",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9fe58aa291bfe27896033f6e7bb7620f672d1ab135cb0f44e6e6bd562c08c55c"
+  },
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-06-r15.json",
+  "activationApplied": false,
+  "stagePass": false
+}

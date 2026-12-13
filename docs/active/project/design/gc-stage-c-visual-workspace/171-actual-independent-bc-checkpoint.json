@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "navia-c3-actual-independent-checkpoint/v1",
+  "atUtc": "2026-11-24T05:01:18.992Z",
+  "messageId": "msg_51e1f227b3cf",
+  "taskId": "task_b3613484f2cf",
+  "dispatchId": "ctx_38cc539852b0",
+  "actualWorkerDone": true,
+  "workerTaskOutcome": "succeeded",
+  "productVerdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/168-bc-caller-completion-actual-source-hold.json",
+  "source24GuardsAndReportMatched": true,
+  "acceptedScopeByReview": [
+    "B prepared/setup failure audit",
+    "B exact interrupted prepared recovery",
+    "A exact identity binding",
+    "C2 same-byte collision handling",
+    "C2 planned UNKNOWN custody",
+    "live changed-old-byte retry"
+  ],
+  "residual": {
+    "severity": "HIGH",
+    "family": "C3 layout retirement",
+    "cause": "cleanup helper treats absent file as matching; committed winner needs positive present-byte proof before old retirement; final response rebuild drops exact retirement facts and can complete missing winner",
+    "references": [
+      "concept_graph.py:3339-3382",
+      "concept_graph.py:3389-3404",
+      "concept_graph.py:3183-3249",
+      "concept_graph.py:3723-3737",
+      "concept_graph.py:3202-3215",
+      "task_store.py:5632-5637"
+    ]
+  },
+  "scopedEvidence": {
+    "pythonPassed": 149,
+    "directExit": 0,
+    "typescriptUnchangedReuse": 22,
+    "fullAccepted": false
+  },
+  "requestedCheckpointStop": "Active USER goal explicitly says receive actual independent result, report and stop at checkpoint",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "nextPlan": "docs/active/project/design/gc-stage-c-visual-workspace/172-layout-retirement-positive-winner-gap.md",
+  "historyRetained": true
+}

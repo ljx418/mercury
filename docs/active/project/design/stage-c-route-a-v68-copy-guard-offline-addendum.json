@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-hpreview-v68-copy-guard-offline-addendum/v1",
+  "status": "proposal_requires_independent_scope_review",
+  "baseScopeSha256": "6b61df7a9349b5a18ffd3e0bc56428cd207f02984ba7e885a2378be5bc741796",
+  "consumedRunId": "gc-b6b-20261206T165407Z",
+  "activeRealRunsAllowed": false,
+  "addedHarnessBaselinePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs": "0eba2736d31536b8e00828a8cf852b05614c05d9e23c48d9f4da8b3ee550cd06"
+  },
+  "addedProductFiles": [],
+  "behavior": [
+    "Only the v68 launch sets an expected metadata SHA-256 bound to the consumed positive neutral diagnostic.",
+    "The existing metadata-copy helper checks the exact destination bytes before returning them to the runner. A mismatch refuses with a fixed error and removes only its own destination.",
+    "Legacy callers without the new binding retain existing behavior. Runner, Runtime, allocation, browser executable, extension build, qualification, product contracts and real budgets are unchanged."
+  ],
+  "requiredOfflineControls": [
+    "A valid synthetic copy with the expected hash reaches the returned metadata path.",
+    "Modify the as-yet-unconsumed snapshot after launch validation, then drive the real copy helper. It refuses before the metadata is returned to the Runtime caller.",
+    "An unbound historical caller still copies metadata, and an invalid expected digest fails without invoking the copy.",
+    "No credential, Provider call, browser, media, Cookie, reserve, or repeated real operation."
+  ],
+  "retainsEveryExistingOfflineBudgetAtZero": true
+}

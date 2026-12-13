@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-bounded-audio-independent-review/v1",
+  "atUtc": "2026-11-27T06:09:08.584Z",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_FREEZE",
+  "artifacts": [
+    {
+      "file": "mapping-receipt.schema.json",
+      "sha256": "e13e317898805c5ec86b32a7e452741d89ced3383962df0c02a23c3d034c9ce8"
+    },
+    {
+      "file": "policy.json",
+      "sha256": "a94a6453ee2e06724d533c970a86ae5c9b7f28c26bad01f21bdaf63c91ce71c2"
+    },
+    {
+      "file": "semantics.md",
+      "sha256": "a5d0b88257a604ff0c01294274745b81193e72665e696f11207338ac126129f1"
+    }
+  ],
+  "priorNotReady": [
+    "Digest preimages unspecified",
+    "Internalversion coupling unspecified"
+  ],
+  "corrected": "ExplicitPCM/WAV/sequence/recipepreimages and old/new config->observation->mappingversionpairs",
+  "implementationOrNativePass": false,
+  "liveAllowed": false
+}

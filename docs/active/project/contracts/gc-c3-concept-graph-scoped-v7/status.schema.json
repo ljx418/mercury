@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph/status/v1",
+  "title": "PROPOSED coordinator-v4 C3 status",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "APPROVED",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "policyId",
+    "state",
+    "expectedInput",
+    "recipient",
+    "availability",
+    "operation",
+    "graph",
+    "layout",
+    "confirmationInputSha256"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-status/v1"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/TaskId"
+    },
+    "policyId": {
+      "const": "concept-graph-grounded-v1"
+    },
+    "state": {
+      "enum": [
+        "absent",
+        "pending",
+        "published",
+        "failed",
+        "cancelled",
+        "revoked"
+      ]
+    },
+    "expectedInput": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/ExpectedInput"
+        }
+      ]
+    },
+    "recipient": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+        }
+      ]
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canGenerate",
+        "failureCode"
+      ],
+      "properties": {
+        "canGenerate": {
+          "type": "boolean"
+        },
+        "failureCode": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph/error/v1#/$defs/FailureCode"
+            }
+          ]
+        }
+      }
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/operation/v1"
+        }
+      ]
+    },
+    "graph": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/GraphRef"
+        }
+      ]
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/LayoutRef"
+        }
+      ]
+    },
+    "confirmationInputSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "absent"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "type": "null"
+          },
+          "graph": {
+            "type": "null"
+          },
+          "layout": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/operation/v1"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "reserved",
+                      "generating",
+                      "validated"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "graph": {
+            "type": "null"
+          },
+          "layout": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expectedInput": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/ExpectedInput"
+          },
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/operation/v1"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "const": "published"
+                  }
+                }
+              }
+            ]
+          },
+          "graph": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/GraphRef"
+          },
+          "recipient": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+          },
+          "confirmationInputSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/operation/v1"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "const": "failed"
+                  }
+                }
+              }
+            ]
+          },
+          "graph": {
+            "type": "null"
+          },
+          "layout": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "cancelled"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "https://navia.local/contracts/gc-c3-concept-graph/operation/v1"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "const": "cancelled"
+                  }
+                }
+              }
+            ]
+          },
+          "graph": {
+            "type": "null"
+          },
+          "layout": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "revoked"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "type": "null"
+          },
+          "graph": {
+            "type": "null"
+          },
+          "layout": {
+            "type": "null"
+          },
+          "availability": {
+            "properties": {
+              "canGenerate": {
+                "const": false
+              },
+              "failureCode": {
+                "const": "CONCEPT_GRAPH_REVOKED"
+              }
+            }
+          },
+          "expectedInput": {
+            "type": "null"
+          },
+          "recipient": {
+            "type": "null"
+          },
+          "confirmationInputSha256": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "availability": {
+            "properties": {
+              "canGenerate": {
+                "const": true
+              }
+            },
+            "required": [
+              "canGenerate"
+            ]
+          }
+        },
+        "required": [
+          "availability"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "absent"
+          },
+          "expectedInput": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/ExpectedInput"
+          },
+          "recipient": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+          },
+          "availability": {
+            "properties": {
+              "failureCode": {
+                "type": "null"
+              }
+            }
+          },
+          "confirmationInputSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expectedInput": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/ExpectedInput"
+          },
+          "recipient": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+          },
+          "confirmationInputSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "cancelled"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expectedInput": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/ExpectedInput"
+          },
+          "recipient": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Recipient"
+          },
+          "confirmationInputSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "expectedInput": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "expectedInput"
+        ]
+      },
+      "then": {
+        "properties": {
+          "recipient": {
+            "type": "null"
+          },
+          "confirmationInputSha256": {
+            "type": "null"
+          },
+          "availability": {
+            "properties": {
+              "canGenerate": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

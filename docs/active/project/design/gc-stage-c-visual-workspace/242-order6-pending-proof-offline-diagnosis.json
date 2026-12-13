@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "navia-order6-pending-proof-offline-diagnosis/v1",
+  "analysisMode": "offline_read_only",
+  "liveActionsPerformed": false,
+  "providerCalls": 0,
+  "browserLaunches": 0,
+  "networkRequests": 0,
+  "evidenceRead": [
+    {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T114235Z/order6-refusal.json",
+      "sha256": "ee13d7943643bbbc238fbf019a1f67db704568c3596f7751f9f5989073223a4c"
+    },
+    {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T114235Z/preview-terminal.json",
+      "sha256": "8ea59f403af5a23cfca263d7a60a740548eb7d3af3c5f62f2db8cf415e52067d"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+      "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-11-r108.json",
+      "sha256": "e112fdb84c6424efc44ffb90cf674d743d606e015920f54b0e467810610a72b6"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-source-proof-offline-result.md",
+      "sha256": "75db88905f805463f6f90ef0f9a000abaff02b440f788889adbfb6a120a57dea"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-evidence-decision.md",
+      "sha256": "3a574aff49e92d6709c79a9805bc151827c74630f2117b364f18e6947d85beeb"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-transport-result.md",
+      "sha256": "46eb9b438c0496356800299d844f809ca87be2ef1b9590c0e10f4fd30ccf887d"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-selection-handoff-result.md",
+      "sha256": "cdde4d81d648054946faa6f978ada0e2e2b55a9dd4b17cac674f9162697382c0"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-01-live-result.json",
+      "sha256": "a3e8e66cfcc7a97817a63f7cdb1ac54235c6e703f3b969d40ffe81bcff19e759"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-result.json",
+      "sha256": "cf5589cbf7aac8f8819f2a4c175b9275c8fb7804f24463faa9f62222b07b4202"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-live-result.json",
+      "sha256": "2d543aa3a0773aee6bf9a9e100a341353adacc2e21f40da2e3ed5eaef7e63d20"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-slot03-http-failure-trace.md",
+      "sha256": "21bfada64f4e6ad40a7a295a21a9bae005979ec0dbe85f85ec97764bab5517f5"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-browser-tree-offline-observation.md",
+      "sha256": "e7deaf54e457a998af1ac8f1343fd78d3f60cd419fb88da967f4de4db92a5c4b"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-workcard.md",
+      "sha256": "e757175120f7a898afbbdf54960fbf5cf038e07e910e20e6fef05a81b8243d94"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-workspace-workcard.md",
+      "sha256": "a4ac81a56ceed9cc9e89244ad9d10b710cd78a3d34c717e237c76a6dd11d3731"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-browser-tree-workcard.md",
+      "sha256": "9b703cb2d1462afa13487244b256e78f6b9551e7eec5878e1a649ac490c727cd"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-workcard.md",
+      "sha256": "ed15f1019437e5f55b88b52182d1c276221d7835abe18b230e47113ead2782f4"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-claim-workcard.md",
+      "sha256": "6b3a504f1e0dca9bc60d2b596f93f3b90173e2b684c53a183bede0a458fe9bb5"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-result.json",
+      "sha256": "19008652c202b4c245e849aefa0537d5016bd552a89efee1775298f97b74d3f1"
+    }
+  ],
+  "codeRead": [
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "lines": "2575-2929 (product download, observation, refusal emission); 2613-2632; 2665-2712; 2725-2850; 2871-2926; 2994-3035 (child env whitelist)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "lines": "396-460 (exception family/cause classifiers); 1507-1560 (_selected_format_documents); 1744-1783 (_observation_budget_refusal); 1785-1823 (_postprocessor_mode); 1824-1885 (_selected_representations)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "lines": "2440-2545 (_order6_remux_observation / _order6_observation, diagnostic-only)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "lines": "423-455 (run_selected_download, PRODUCT path); 830-930 (_TransportGuard, fail/refuse/classify/send); 929-1025 (physical_open, GatedHTTPSConnection, status handling); 1127-1170 (_transport_params, --proxy=); 1201-1230 (_transport_classes, redirect override); 1311-1415 (run_selected_transport, facts marker)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "lines": "43-60; 100-115 (REFUSAL_PENDING_PROOF_OBSERVATION_ABSENT at 104); 160-180 (stage vocabulary); 260-300 (observation vocabularies); 594-640 (encode_premux_failure); 1135-1180 (observation_fact / snapshot)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/coordinator.py",
+      "lines": "852-1008 (acquire_input / _acquire_input)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/order6_diagnostic.py",
+      "lines": "55-75 (observation vocabulary); 860-905 (_classify: pre_permit_transport_refused at 894)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "lines": "113-129 (ObserverLimits: wall_clock_milliseconds 15000, metadata_bytes 16777216); 187-196 (observation causes); 363-370 (start_observation_budget)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "lines": "295-350 (failure envelope write with operation + cause class)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "lines": "1149-1160 (assertAdditionalCoreSource); 1321-1420 (prepareAdditionalCoreTab: 1351 new page, 1356 goto, 1359-1362 launcher, 1365-1380 task creation, 1386-1397 media_ready, 1399-1400 source_qualification); 1940-1975 (additionalViewFailureStage capture)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+      "lines": "8-33 (projectSourceProducerDiagnostic, keeps observation); 35-46 (qualify); 61-72 (projectSecondaryProducerRefusal DROPS the observation); 74-83 (assertSecondaryQualification)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+      "lines": "17-61 (isOrder6Refusal / projectOrder6Refusal); 125-170 (projectPreviewMachine keeps the order-5 observation); 360-430"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/source_observation.mjs",
+      "lines": "16-225 (observation key set and closed vocabularies; sanitizeProducerTransport 120-185; sanitizeProducerObservation 188-220)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+      "lines": "1-53 (pending_proof refusal vocabulary at 9-21)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+      "lines": "3235-3300 (order6-refusal.json publication; field copy 3269-3274)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "lines": "690-700 (additionalCoreSource); 2258-2312 (startIsolatedRuntime env); 3195-3220 (browser launch plan from process.env); 4819-4840 (qualifyAdditionalSource)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs",
+      "lines": "60-90 (transport/observation vocabularies); 205-260 (receipt validation); 375-425 (startOrder6Runtime spawn); 1415-1435 (runtimeEnv whitelist); 1481-1520 (real env + --no-proxy-server)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+      "lines": "264-270; 616-620 (browser child inherits the given environment; no proxy flag)"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/native_entry_control.mjs",
+      "lines": "120-130 (local 403 blocking proxy fixture; NOT the preview path)"
+    },
+    {
+      "path": ".navia/managed-tools/versions/yt-dlp/2026.08.19/1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6/yt-dlp",
+      "lines": "zip member yt_dlp/YoutubeDL.py:4206-4220 (proxies resolution); zip member yt_dlp/utils/networking.py:169-199 (clean_proxies)"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "lines": "whole file (shared refusal catalog; canonical sha256 73f2c68c93dfbb0efbbcebe3baf54e5ea94202e753becf0bc4821f78c9006f95 matches source_observation.mjs:71-72)"
+    }
+  ],
+  "answers": {
+    "Q1_pendingProofObservation": "【合同】pending_proof 是「到达」而不是「拒绝」：yt_dlp.py:2042 producer_trace.reach(STAGE_PENDING_PROOF)（在 _finalize_mapping 内）。它可达的前提是 pending proof 已入库（yt_dlp.py:1985-1989）且其 lineage 同时带有 selectedRepresentations 与 transport（yt_dlp.py:2879-2892），且 selected 非空（yt_dlp.py:2034-2040）。这些 lineage 由 _download_video_file（yt_dlp.py:2575-2929）在一次授权下载内产生，需要四个可观测通道：\n(1) 选流打印 NAVIA_FORMATS / NAVIA_SINGLE（命令参数 yt_dlp.py:2678-2680），由 _selected_format_documents（2733，定义 1507-1560）解析，并要求身份一致 _selected_source_agrees（2752-2754）或 v2 profile（2744-2749）；否则拒绝 pending_proof_observation_source_mismatch（2748/2753）。\n(2) 后处理进度模板 NAVIA_PP 加下载标识打印 NAVIA_DOWNLOAD_ID / NAVIA_DOWNLOAD_COMPLETE（命令参数 yt_dlp.py:2676-2682），由 _postprocessor_mode（2756-2759，定义 1785-1823）解析：必须恰好一个 NAVIA_DOWNLOAD_ID 与一个 NAVIA_DOWNLOAD_COMPLETE 且都等于 '{bvid}_p{part}'，并且 PP 事件序列恰为 [MoveFiles started, MoveFiles finished]（identity）或 [Merger started, Merger finished, MoveFiles started, MoveFiles finished]（affine_remux）；否则拒绝 pending_proof_observation_postprocessor_absent（2758）。\n(3) memfd 传输封套：描述符在下载前创建（yt_dlp.py:2613-2632），remux wrapper 把事实写入描述符（remux_observer.py:300-350），父侧在 yt_dlp.py:2768-2800 读出并在 2812-2828 导入预算；失败时分别拒绝 pending_proof_observation_transform_unproved（2773/2832）、pending_proof_observation_invalid（2776/2807/2810/2835）、pending_proof_observation_budget_exhausted（2805）。\n(4) 下载子进程自身必须以 0 退出：self._run 在 yt_dlp.py:2704；非 0 退出抛 CalledProcessError，被 2925-2926 转成 MediaAcquisitionError(\"V3_MEDIA_PLATFORM_REJECTED\")，此时根本不记录 pending_proof 拒绝（阶段保持 unreached）。\n【pending_proof_observation_absent 是什么】它是 pending_proof 词表里的「无标签兜底」（该阶段共 12 个不同拒绝串，scripts/stage_b_b5_3/lib/source_producer_stages.mjs:9-21）。在当前代码树中它只有三个产生点：yt_dlp.py:2911-2914（观察区抛异常且原因无法归类）、yt_dlp.py:2918-2921（else 分支）、以及 _observation_budget_refusal 的默认返回 yt_dlp.py:1782（没有 cause 属性的异常）。凡是可归类的观察失败都有各自独立的字符串，因此 absent 的含义是：观察区（yt_dlp.py:2725-2847）内逸出了异常且无法附上原因。\n【order 6 与 order 5 的差别不是下载路径】两个 order 用的是同一个 Runtime 原生产者 YtDlpMediaDownloader._download_video_file（yt_dlp.py:2575），同一条命令（2665-2683）、同一个 memfd 观察（2613-2632）、同一处封套读取（2768-2811）。浏览器从不搬运媒体字节：order 6 由 harness 新开页面（scripts/stage_b_b5_3/lib/human_preview.mjs:1351）、导航到规范视频页（1356）、点击 Navia launcher（1359-1362），然后等 Runtime 创建权威获取任务（1340-1347、1365-1378），下载由 Runtime 生产者完成。V108 的 order-5 收据证明同一机制成功过（preview-terminal.json 的 primarySourceAttribution.diagnostic.observation：descriptorState ready、lastObservationPhase complete、exceptionFamily none、causeClass none、enteredCount 1、completedCount 1、transport{readState read, byteCount 6788737, payloadClass success_envelope, wrapperFailure null}）。\n因此 order 6 缺失的可观测项是观察本身（封套及其原因类），而不是选流打印、也不是后处理打印：选流缺失或不匹配会得到 pending_proof_observation_source_mismatch，后处理缺失会得到 pending_proof_observation_postprocessor_absent，下载子进程失败则 pending_proof 应为 unreached（V108 记录的是 refused）。真正不同的是：源本身（第二个独立视频 BV1qM9fB8Eb2 对 BV1HTbi6LERi）、时机（order 6 的获取在 preview 打开新页时才启动，此时 Runtime 仍在服务 order 5）、以及 order 6 任务的身份与创建路径（human_preview.mjs:1365-1380）。而 order 6 的媒体事实（时长、所选格式集合、remux 耗时、封套字节数）没有任何存续收据绑定：order-6 任务在资格判定前已到达 ready 或 degraded（记录的失败阶段是 source_qualification，即 human_preview.mjs:1386-1397 的 media_ready 检查已通过），即获取已使任务降级，资格判定随后按任务绑定的生产者诊断拒绝（secondary_qualification.mjs:74-83）。",
+    "Q2_httpFailedCauses": "【作用域】http_failed 只存在于 order-6 诊断传输路径（selected_download.py 的 _TransportGuard）。V108 的产品路径（yt_dlp.py:2704 到 selected_download.run_selected_download，423-455）根本没有这个字符串，它的失败是 MediaAcquisitionError 码（V3_MEDIA_PLATFORM_REJECTED）。两份收据描述的是不同代码路径，不得合并。\n(a) 代理：没有任何一行会因代理产生 http_failed。诊断路径钉死 --proxy=（selected_download.py:1133）并断言 params['proxy'] == ''（1167）；yt-dlp 把空串变成 __noproxy__（固定 YoutubeDL.py:4209-4213），clean_proxies 再把它映射为 None（固定 yt_dlp/utils/networking.py:174-176），故 proxies 为空；若真有代理，_transport_classes 会拒绝 configuration_refused（1210-1212），physical_open 在 request.has_proxy() 为真时拒绝 request_refused（933）。代理假设被「代码」排除，而不是被收据排除。产品路径同理：yt-dlp 子进程用 4 键白名单环境（yt_dlp.py:3019：PATH、HOME、XDG_CONFIG_HOME、PYTHONNOUSERSITE），既无代理变量也无 --proxy 参数，yt-dlp 遂走 urllib.request.getproxies()（固定 YoutubeDL.py:4215）在无代理环境上求值，结果为空集，即直连。\n(b) 302 重定向：selected_download.py:1222（redirect.redirect_request = lambda *_args: guard.refuse(http_failed)）是把重定向变成 http_failed 的唯一一行。与观测字符串相容，但没有任何收据能把它与 (c)(d) 区分开。\n(c) 非 200：selected_download.py:975-981。状态 416 或 503 且无 Content-Encoding 则 fail(http_failed)（976-980）；任何不小于 300 的其他状态则 refuse(http_failed)（981）；小于 300 且非 200 则 response_invalid（981）。相容，收据不可区分。\n(d) DNS/TCP/TLS：前置连接失败不可能是第一次请求的失败。GatedHTTPSConnection.send 在任何计数之前先 self.connect()（selected_download.py:952-954）；失败会从 do_open（967）逸出并在 968-973 被捕获为 fail(http_failed)（972），但 metadata_count 只在 961-962（连接成功之后）自增。收据绑定 metadataSends = 1（242-hpreview-order6-supplement-03-live-result.json），故该第一次请求的套接字已经建立：前置 DNS/TCP/TLS 失败对第一次请求被排除。连接之后的错误（写失败 924、读或响应失败 971-973）仍产生 http_failed，相容。\n【仍不可区分的部分】在排除 (a) 与 (d) 的前置部分后，http_failed 仍可能是重定向（1222）、不小于 300 的状态（981）、416 或 503（979）、连接后写失败（924）或连接后读失败（972）。守卫不记录响应是否存在、状态码、异常类别、是否重定向中的任何一项，字符串本身就是全部事实；Codex 自己的取证笔记即如此陈述（242-hpreview-order6-slot03-http-failure-trace.md:9）。\n【另一处混淆】fail() 与 refuse()（selected_download.py:851-857）产出同一个字符串，因此收据甚至分不出「软失败」与「抛出的拒绝」。",
+    "Q3_runtimeChildEnvironment": "【order-6 诊断 Runtime】spawn 在 startOrder6Runtime（scripts/stage_b_b5_3/order6_transport_diagnostic.mjs:381-388：spawn(pythonPath, [\"-I\",\"-B\",...args], {cwd: REPO, env, stdio: [...], detached: true})），它拿到的 env 是 1421-1426 的白名单：PATH=/usr/bin:/bin、HOME=browserRoot、TMPDIR=browserRoot、LC_ALL=C，加上 NAVIA_ORDER6_LOCAL_PLAN_PATH、NAVIA_ORDER6_LOCAL_PLAN_SHA256、NAVIA_ORDER6_LOCAL_KEEPER_PID、NAVIA_ORDER6_LOCAL_RUNTIME_ROOT、NAVIA_ORDER6_LOCAL_LISTENER_COOKIE、NAVIA_ORDER6_LOCAL_SOURCE_ROOT 与 outerWitness。没有 http_proxy/https_proxy/no_proxy。real 模式只额外加 NAVIA_ORDER6_REAL_BOOT_BINDING（1481-1484）。诊断 Runtime 不继承环境代理；它的浏览器也被显式去代理：启动参数追加 --no-proxy-server（1516）。\n【生产双预览 Runtime】startIsolatedRuntime（scripts/stage_b_b5_3/run_one_bvid.mjs:2258-2311）以 env 为 {...process.env, NAVIA_* 若干, PYTHONPATH:\".\"} spawn（2274-2302）。生产 Runtime 进程确实继承环境，包括操作者 shell 里可能存在的 http_proxy/https_proxy/no_proxy。\n【但媒体下载在两条路径上都看不到环境代理】yt-dlp 子进程由 _run 以 env = {PATH: os.environ.get(\"PATH\",\"\"), HOME:\"\", XDG_CONFIG_HOME:\"\", PYTHONNOUSERSITE:\"1\"}（yt_dlp.py:3019）拉起，无代理变量、无 --proxy；yt-dlp 因此在无代理环境上求 urllib.request.getproxies()（固定 YoutubeDL.py:4215），结果为空集，即直连；诊断路径则钉死 --proxy=（selected_download.py:1133）。生产浏览器按 process.env 解析启动计划（run_one_bvid.mjs:3202-3216）且不加任何代理参数，因此使用系统代理设置；仓库中唯一的 --proxy-server= 出现在 native-entry 控制的本地 403 阻断夹具（native_entry_control.mjs:127），不属于 preview 路径。",
+    "Q4_order5VsOrder6": "【路径不是差别所在】两个 order 都由同一个 Runtime 原生产者获取：扩展向 Runtime 发起获取解析，真正下载的是 Runtime 的 YtDlpMediaDownloader._download_video_file（yt_dlp.py:2575），命令（2665-2683）、memfd 观察（2613-2632）与封套读取（2768-2811）完全相同。浏览器只是页面与身份证人：导航到规范页（human_preview.mjs:1356）并点击 launcher（1359-1362），它从不承载媒体字节。V108 的 order-5 归属正是同一机制的成功封套（preview-terminal.json：descriptorState ready、lastObservationPhase complete、transport.payloadClass success_envelope、byteCount 6788737、wrapperFailure null）。\n【真正的差别】(i) 源不同：order 6 是 BV1qM9fB8Eb2，order 5 是 BV1HTbi6LERi（run_one_bvid.mjs:690-691；secondary_qualification.mjs:42）；(ii) 获取时机不同：order 6 的获取在 preview 新开页面时才启动（human_preview.mjs:1351-1364），此时 Runtime 仍在服务 order 5，二者在下载与 remux 上竞争；(iii) order 6 是在 preview 期间由扩展新建的权威任务（1340-1347、1365-1380），身份来自一次新的 Stage-A，且 harness 用另一次读取任务绑定的生产者诊断来做资格判定（run_one_bvid.mjs:4819-4827），而 order 5 走源收据（preview_closeout.mjs:131-164）。\n【为什么这个差别无法从现有收据得出】那块能判别的块（order-6 生产者观察）确实存在且可被净化：qualificationEvidence 为 valid 只在 observationAvailability 为 valid 时才产生（preview_closeout.mjs:57 配合 secondary_qualification.mjs:23-31），但它的值被 projectSecondaryProducerRefusal 丢掉（secondary_qualification.mjs:61-72 只返回 stage、outcome、refusal 三项），并在发布字段拷贝处再次丢掉（bounded_human_preview_operation.mjs:3269-3274）。V108 私有根已处置（242-hpreview-v108-execution-closeout.json disposal.rootAbsent = true），该块不可恢复。UNDETERMINED：究竟是 {源的时长与格式集合、remux 成本相对 15 秒观察墙钟（timeline_provenance.py:113-129：wall_clock_milliseconds = 15000、metadata_bytes = 16777216）、与 order-5 获取的并发、封套可解析性} 中的哪一项把 order 5 与 order 6 分开。\n【另一条排除】order 6 元数据请求的 HTTP 层失败不可能是 V108 的原因：产品路径中这类失败会让 yt-dlp 子进程非 0 退出，self._run（yt_dlp.py:2704）抛 CalledProcessError，外层在 2925-2926 抛 MediaAcquisitionError(\"V3_MEDIA_PLATFORM_REJECTED\") 且不记录任何 pending_proof 拒绝；而 V108 记录 pending_proof 为 refused。order 6 的下载子进程以 0 退出，失败发生在观察区之内。",
+    "Q5_candidateCorrections": "【直说】原因未能确立（causeEstablished = false）。现有冻结证据无法区分剩余原因：判别所需的块（order-6 生产者观察：descriptorState、lastObservationPhase、exceptionFamily、causeClass、enteredCount 与 completedCount、transport{readState, byteCount, payloadClass, wrapperFailure}）在 V108 时已经产生并已被 harness 净化（qualificationEvidence 为 valid），却在公开投影与发布字段拷贝两处被丢弃；V108 私有根已处置，该块不可恢复。\n【按优先级给出的三个有界修正，均可离线验证】\nC1（第一位，唯一能让 V109 可归因的修正，纯 harness，无产品入口、流水线或生成器变更）：把已经产生的 order-6 生产者观察投影进公开 order-6 拒绝收据。改动点：scripts/stage_b_b5_3/lib/secondary_qualification.mjs:61-72（projectSecondaryProducerRefusal 目前只返回 stage、outcome、refusal，改为同时返回已净化的 observation）、scripts/stage_b_b5_3/lib/preview_closeout.mjs:38-61（isOrder6Refusal 的精确键集与 projectOrder6Refusal 需接受并校验该字段）、scripts/stage_b_b5_3/bounded_human_preview_operation.mjs:3269-3274（字段拷贝与 schema 版本 v2 到 v3）。有界性：只重投影既有事实，不新增入口、不改产品路径、不改任何阈值；观察字段已是闭集枚举加整数加摘要（source_observation.mjs:17-56、188-220），不含 URL、请求头、响应体或凭据。离线测试：给 projectSecondaryProducerRefusal 与 projectOrder6Refusal 喂入合成的 v6 诊断（causeClass 分别取 time_exhausted、size_exhausted、invalid、untagged；lastObservationPhase 分别取 transport_read、budget_import、video_observation 等），断言发布的拒绝收据能逐一区分这些原因；同时保持现有 preview_closeout 与 secondary_qualification 断言全绿。风险：公开收据 schema 变更与严格键校验需同步；任何投影放宽都必须仍受 source_observation.mjs 的闭集与目录摘要校验约束。\nC2（第二位，Runtime 侧不再丢失已归类原因）：当前树已能在 failure_envelope 上取出 causeClass（yt_dlp.py:2800-2808）并对预算异常归类（yt_dlp.py:2822、2827、2870 到 _observation_budget_refusal 1744-1782），但仍有两处把可归类原因压成 absent：yt_dlp.py:2911-2914 的兜底，以及 1782 的默认返回。修正应只在 trace 已记录非 none 的 causeClass 或 exceptionFamily 时选用既有字符串（time 或 size 对应 REFUSAL_PENDING_PROOF_OBSERVATION_BUDGET_EXHAUSTED，invalid 对应 REFUSAL_PENDING_PROOF_OBSERVATION_INVALID，source_producer_diagnostics.py:104-109），不新增词表项（词表由 scripts/stage_b_b5_3/lib/source_producer_stages.mjs:9-21 与 Runtime 共享）。有界性：单一分支，不改入口、不改阈值、不改媒体选择。离线测试：扩展既有 scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs 与其夹具（242-hpreview-post-v108-source-proof-offline-result.md 记录的 11 例），加入 wrapper 失败封套 causeClass 为 time_exhausted，以及 causeClass 为 untagged 但 exceptionFamily 非 none 两例，断言拒绝串不同。风险：Runtime 拒绝语义变更，且 Runtime 与 harness 词表必须同版本；V108 时期的 yt_dlp.py 字节已不可得（见 notes），该修正只能基于当前树重新推导。\nC3（第三位，有界但不能保证通过）：不扩大观察预算、不改选流的前提下，让 order-6 的第二次获取不再与 order-5 的获取在同一 Runtime 内竞争。可行形态是排程约束，即 order-6 的 authoritative task 创建与下载在 order-5 的观察封套完成之后才开始；改动点限于 harness 的 order-6 准备时序（scripts/stage_b_b5_3/lib/human_preview.mjs:1351-1380 与 run_one_bvid.mjs:4819-4827 的调用顺序），不触碰 Runtime、产品路径或任何预算。有界性：时序而非新功能，离线可验证（顺序断言加现有 preview 状态机测试）。风险：证据并未证明并发就是原因，没有任何收据绑定并发或耗时，因此这是排除性而非证实性修正，可能白改一轮；并且会延后 order-6 起始时间，需要复核 HUMAN_PREVIEW_MAX_MS 与各阶段 deadline 是否仍然成立。\n【需要补充的观测，不是再买一次真实或付费运行】\nO1：order-6 任务的私有生产者观察块本身，即六个观察键加 transport{payloadClass, wrapperFailure{operation, exceptionFamily, causeClass, ownerCode, predicateCode, catalogSha256, wrappedExceptionFamily}}。Runtime 已经产生（source_producer_diagnostics.py:1135-1172），harness 已经能净化（source_observation.mjs:188-220），只是被投影丢弃。C1 落地后，下一次 V109 的公开收据就会直接携带它，无需任何额外外部动作。\nO2：一条离线、零凭据的代理解析探针：在无网络的本地 fixture 主机上，用 yt_dlp.py:3019 的白名单环境加 selected_download.py:1133 的 --proxy= 启动 Runtime 侧 urllib，断言 urllib.request.getproxies() 为空且 request.has_proxy() 为假。该探针只证明代理不成立（代码已排除），不解释 V108。\nO3：一次离线夹具重放：用固定的 order-6 身份（BV1qM9fB8Eb2，part 1）与合成的 yt-dlp stdout（NAVIA_FORMATS、NAVIA_SINGLE、NAVIA_DOWNLOAD_ID、NAVIA_PP 行）以及合成 memfd 封套，驱动 _download_video_file 的观察区，逐个断言 failure_envelope(time_exhausted)、failure_envelope(size_exhausted)、success_envelope 但预算导入失败、strict_json_loads 失败这四种情形在当前字节上分别落到哪个拒绝串。这能回答「若 V108 时期的字节与当前一致，则 absent 只可能来自哪几条路径」，但不能重建 V108 当时的字节。\nO4：一次只读的历史字节回收尝试，不是运行：查是否存在任何归档或备份保存 V108 时期的 services/.../yt_dlp.py（pin e1c06090…）。本树没有：git cat-file 对 e1c06090… 与 f8d21690… 均返回 Not a valid object name。",
+    "Q6_receiptGaps": "【公开收据层】\nG1 order6-refusal.json 只保留 stage、category、qualificationEvidence 与 producerRefusal{stage,outcome,refusal}：判别块在 secondary_qualification.mjs:61-72（projectSecondaryProducerRefusal 只返回三个字段，丢弃已净化的 observation）与 bounded_human_preview_operation.mjs:3269-3274（producerRefusal 的键集硬编码为 stage、outcome、refusal）两处丢失。对照：order 5 的同一块由 preview_closeout.mjs:141 内的 projectSourceProducerDiagnostic 保留，并出现在 preview-terminal.json 的 primarySourceAttribution.diagnostic.observation。最小补法：在 producerRefusal 内新增 observation 字段（内容为 sanitizeProducerObservation 的输出），并把 isOrder6Refusal（preview_closeout.mjs:38-48）的允许键集从两组扩为三组。\nG2 qualificationEvidence 只说 valid、unavailable、missing 或 invalid（preview_closeout.mjs:57；secondary_qualification.mjs:23-31），它证明观察存在且可净化，但不说明观察内容，无法区分 causeClass 取 none、time_exhausted、size_exhausted、invalid 还是 untagged（source_observation.mjs:33-35）。\nG3 pending_proof_observation_absent 本身把六类不同失败折叠成一个串：yt_dlp.py:2911-2914（观察异常未归类）、2918-2921（else 分支）、1782（_observation_budget_refusal 的默认），以及所有「已归类却未被提取」的历史情形。V108 之前的父侧不会从失败封套提取 causeClass（242-hpreview-post-v108-source-proof-offline-result.md 明确记载已知时间与空间、非法预算不再丢失），因此一个已证明的 15 秒或 16 MiB 预算耗尽在 V108 会显示为 absent。最小补法：把 observation.causeClass 与 observation.exceptionFamily 直接写进公开拒绝收据（它们已是闭集枚举），并让 Runtime 的拒绝串在 causeClass 可用时优先取既有具名串（即 C2）。\nG4 order6-refusal.json 不绑定 order-6 任务身份的任何媒体事实：sourceIdentity、时长、所选格式集合、remux 耗时、封套字节数都没有字段。最小补法：加入 sourceIdentityDigest（Runtime 已有 source_producer_diagnostics.py:1163）、durationSeconds、所选 formatId 数量与观察封套 byteCount（后者已在 observation.transport.byteCount 内）。\nG5 order6-refusal.json 不绑定 order-6 任务的状态事实（ready 或 degraded）与失败的相对位置。最小补法：加入 taskState 与 failureStage（harness 已有 additionalViewFailureStage，preview_closeout.mjs:51）。\n【诊断收据层，即 Codex 的 order-6 诊断】\nG6 supplement-03 的 diagnostic 只有 parentSelection、requestFacts 五项、transport、observation、childExitObserved 与 leaseCredentialsReleased（order6_transport_diagnostic.mjs:211-235 强制精确键集）。http_failed 是终态字符串，守卫不记录响应是否存在、状态码、异常类别、是否发生重定向（selected_download.py:914-1025 的 fail 与 refuse 都只写一个串）。Codex 自己的结论一致（242-hpreview-order6-slot03-http-failure-trace.md:9）。最小补法：在 _TransportGuard 上增加三个闭集字段并原样透出：responseStatus（整数或 null）、failureKind（send_exception、connect_exception、non_200_status、redirect_refused、response_read_exception 之一）、failurePhase（metadata 或 media）；同时把 requestFacts 扩一个 metadataResponseReceived（布尔）。必须先证明这有可验证的区分价值，且不得输出 URL、请求头、响应体、Cookie 或底层异常文本（242-hpreview-order6-slot03-http-failure-trace.md:15）。\nG7 requestFacts 的 metadataSends 计数粒度不足：selected_download.py:958-962 在 send 阶段自增，既不区分「已建立连接」与「已写完字节」，也不区分「已收到响应头」。因此 metadataSends 为 1 只证明连接成功（前置 DNS、TCP、TLS 被排除），不能证明收到过任何 HTTP 响应。最小补法：把计数拆成 metadataConnects、metadataWrites 与 metadataResponses 三个。\nG8 诊断收据的 observation 只有 not_entered 这一个粗档（order6_diagnostic.py:59-64；order6_transport_diagnostic.mjs:76-82），无法区分「未进入观察」与「进入了但未完成」。最小补法：复用生产侧已有的观察阶段词表（source_observation.mjs:25-29 的 not_entered、selection、postprocessor、transport_read、budget_import、video_observation、audio_observation、serialization、complete）。\nG9 诊断与产品两条路径的事实没有并置：诊断事实来自 run_selected_transport 加 _TransportGuard（selected_download.py:1311-1415），产品事实来自 run_selected_download（423-455），两者都叫传输但不是同一件事实。V108 的 pending_proof_observation_absent 与 supplement-03 的 http_failed 因此不能互相解释。最小补法：在诊断收据里显式标注 pathOwner 为 diagnostic_guard 或 product_downloader，并禁止跨路径归因。\n【源码与冻结层】\nG10 V108 时期的 yt_dlp.py 字节不可得：V108 pin 为 e1c060908c87c735f70726b5bdf79f6b9097917c0abf6a62646e4153b18d7359、Dec-12 复核版为 f8d216900652c2b34f9ab74449acb64670370856a9a34d855d23954015b352d8、当前树为 189d42fd82422c17eed1b20f4bcb84871bd2f00aa0e3fbf17fe41f5ccebead7f、git HEAD 为 7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2，四者互不相同；git cat-file 对前两者均返回 Not a valid object name。selected_download.py 也已多次漂移（5b0bff31、2d7c7616、当前 c049831c…），且它根本不在 V108 的 64 项 pin 内。因此所有关于 V108 当时该分支行为的判断都不能由源码直接证明，只能由 242-hpreview-post-v108-source-proof-offline-result.md 的行为记载间接支持。最小补法：每次候选运行都留存被冻结字节的源码快照（至少 yt_dlp.py、selected_download.py、source_producer_diagnostics.py），与运行根一起在处置前归档。\nG11 相反，harness 侧被 pin 且逐字节相同的文件（scripts/stage_b_b5_3/lib/human_preview.mjs、preview_closeout.mjs、secondary_qualification.mjs、source_observation.mjs、source_producer_stages.mjs、run_one_bvid.mjs、bounded_human_preview_operation.mjs 等）与 64 项 pin 逐一比对为 MATCH，所以 G1、G2、G3 的投影缺口在 V108 当日就成立，不是后加的。"
+  },
+  "causeEstablished": false,
+  "causeCandidates": [
+    {
+      "id": "observation-budget-exhaustion-lost-by-pre-fix-parent",
+      "signature": "Runtime 观察区读出的 transport.payloadClass 为 failure_envelope 且 wrapperFailure.causeClass 属于 time_exhausted 或 size_exhausted，operation 属于 merge_observation、encoding、final_budget_check、video_observation 等；V108 的父侧未提取 cause，于是拒绝串退化为 pending_proof_observation_absent。",
+      "compatibleWithEvidence": true,
+      "discriminatingObservation": "order-6 任务的私有生产者观察块（causeClass、exceptionFamily、lastObservationPhase、transport.payloadClass、transport.wrapperFailure）。冻结边界为 15 秒墙钟与 16 MiB 元数据（timeline_provenance.py:119-120），而 order 5 的成功封套为 6788737 字节（preview-terminal.json）；order 6 的封套大小与耗时没有任何收据绑定。支持性但非证明性的记载：242-hpreview-post-v108-source-proof-offline-result.md 记载已知时间与空间、非法预算不再丢失，无标签仍为 absent，并明确写明 V108 的实际 order 6 原因仍未知。"
+    },
+    {
+      "id": "untagged-observation-exception",
+      "signature": "观察区逸出异常且无可归类 cause：lastObservationPhase 属于 transport_read、budget_import、video_observation、audio_observation 或 serialization，exceptionFamily 属于 attribute、os、value、other，causeClass 为 untagged，transport.readState 为 read_failed 或 payloadClass 为 invalid_json（yt_dlp.py:2781-2791）。",
+      "compatibleWithEvidence": true,
+      "discriminatingObservation": "同上观察块；仅 lastObservationPhase 与 exceptionFamily、causeClass 三项即可与候选一和候选三区分。"
+    },
+    {
+      "id": "invalid-payload-class",
+      "signature": "transport.payloadClass 为 invalid_envelope（非 success 非 failure）：在当前字节上会被 yt_dlp.py:2809-2811 记为 pending_proof_observation_invalid；V108 记录的是 absent，故只有当 V108 字节缺少该分支时才相容。",
+      "compatibleWithEvidence": false,
+      "discriminatingObservation": "V108 时期的 yt_dlp.py 字节（pin e1c06090…），本树不可得；或公开收据里的 refusal 串与 observation.payloadClass 的一致性（补 G1 与 G3 后由下一次运行给出）。"
+    },
+    {
+      "id": "descriptor-never-created",
+      "signature": "observation.descriptorState 属于 create_failed、permission_failed、recorder_unconfigured 或 owner_unavailable（yt_dlp.py:2638-2641）：在当前字节上会跳过整个观察区，formats 保持 None，于是 selected 为 None，拒绝串会是 pending_proof_selected_representations_missing（yt_dlp.py:2915-2916），不是 absent。",
+      "compatibleWithEvidence": false,
+      "discriminatingObservation": "order-6 观察块的 descriptorState（补 G1 后由下一次运行给出）；另需确认 V108 字节在描述符缺失分支上是否与当前树一致。"
+    },
+    {
+      "id": "http-level-failure-of-the-order-6-metadata-request",
+      "signature": "yt-dlp 子进程非 0 退出（元数据或页面请求失败），self._run 抛 CalledProcessError（yt_dlp.py:2704），随后 MediaAcquisitionError 的 V3_MEDIA_PLATFORM_REJECTED（2925-2926），pending_proof 阶段不记录拒绝而保持 unreached。",
+      "compatibleWithEvidence": false,
+      "discriminatingObservation": "已由冻结证据排除：V108 公开收据记录 pending_proof 为 refused（order6-refusal.json 的 producerRefusal.outcome 为 refused）而非 unreached。因此 order 6 的下载子进程以 0 退出，失败发生在观察区之内。"
+    },
+    {
+      "id": "ambient-proxy-applied-to-the-media-download",
+      "signature": "媒体请求带上代理：诊断路径会得到 request_refused（selected_download.py:933）或 configuration_refused（1210-1212），产品路径根本不会代理（yt_dlp.py:3019 的白名单环境加无 --proxy，于是 getproxies() 为空）。",
+      "compatibleWithEvidence": false,
+      "discriminatingObservation": "已由代码排除，不需要新的观测：代理永远产生不了 http_failed，也进不了产品下载的 urllib。"
+    },
+    {
+      "id": "codex-diagnostic-http_failed-shares-the-v108-cause",
+      "signature": "把 supplement-03 的 http_failed（诊断守卫路径 run_selected_transport）当成 V108 的 pending_proof_observation_absent（产品路径 run_selected_download）的同一原因。",
+      "compatibleWithEvidence": false,
+      "discriminatingObservation": "已由代码路径分离排除：两者的产生点、词表与失败位置不同；V108 侧还存在下载子进程 0 退出但观察缺失这一独立约束。"
+    }
+  ],
+  "recommendedNextStep": "按顺序执行，且都不需要新的真实或付费运行：(1) 先落 C1（harness 侧把已产生的 order-6 生产者观察投影进公开 order-6 拒绝收据：secondary_qualification.mjs:61-72、preview_closeout.mjs:38-61、bounded_human_preview_operation.mjs:3269-3274，新增 schema v3 与相应断言），并落 C2（Runtime 侧在 causeClass 可用时优先使用既有具名拒绝串，yt_dlp.py:2911-2914 与 1782），两者都必须先有离线定向测试与独立非贡献者复核；(2) 冻结新候选的源码字节快照（yt_dlp.py、selected_download.py、source_producer_diagnostics.py），使下一次运行的归因可回溯到确切字节（对应 G10）；(3) 在下一次 V109 双预览之前，先做 O3 的离线夹具重放，用合成的 order-6 封套在当前字节上枚举 absent 的全部可达路径，确认 C1 与 C2 之后各路径落到不同拒绝串；(4) 只有在 (1) 到 (3) 完成后，才启动一次 V109 双预览：其成功判据是 order 6 的公开收据带出 observation，若仍失败，至少能读出 causeClass、lastObservationPhase 与 transport.payloadClass。在 (1) 落地前不要再消耗 order-6 真实诊断额度，现有诊断路径的 http_failed 与 V108 的 absent 不是同一件事实，且二者都不足以说明原因。",
+  "openQuestions": [
+    "V108 时期的 services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py 与 selected_download.py 字节不可得：pin e1c06090…、Dec-12 版 f8d21690…、当前 189d42fd…、HEAD 7a109d20… 四者互不相同，git 对象库中均无。因此 V108 当时失败封套会被记为 invalid 还是 absent 只能由 242-hpreview-post-v108-source-proof-offline-result.md 的行为记载间接支持，不能由源码证明。",
+    "order-6 源（BV1qM9fB8Eb2）的时长、所选格式集合、remux 耗时与封套字节数在 V108 没有被任何收据绑定；这正是它与 order 5 唯一可能的可观测差别。",
+    "没有任何收据绑定 order-6 获取与 order-5 获取在 Runtime 内是否并发；并发假设（C3）目前无证据支持也无证据排除。",
+    "order-6 任务在资格判定前的状态是 ready 还是 degraded：V108 只记录了失败阶段 source_qualification（human_preview.mjs:1386-1400），没有记录任务状态本身。",
+    "supplement-03 的 http_failed 究竟是重定向（selected_download.py:1222）、不小于 300 的状态（981）、416 或 503（979）还是连接后的 I/O 错误（924 或 972），现有收据无法区分；这需要 G6 的字段补充，而不是新的真实运行。",
+    "V108 的私有 secondary-source-qualification.json（内含已净化的 observation）随根处置而消失（closeout disposal.rootAbsent 为 true），不可回收。"
+  ],
+  "notes": "本报告为离线只读诊断：未运行任何 live、network、browser 或 Provider 动作，未发起任何网络请求，providerCalls、browserLaunches、networkRequests 均为 0；除本文件外未修改任何文件，未编辑产品或 harness 源码。所有代码论断均带 file:line，源码为当前工作树字节。重要字节事实：V108 的 64 项 source freeze pin 与当前树逐一比对，harness 侧文件（scripts/stage_b_b5_3/lib/human_preview.mjs、preview_closeout.mjs、secondary_qualification.mjs、source_observation.mjs、source_producer_stages.mjs、run_one_bvid.mjs、bounded_human_preview_operation.mjs 等）为 MATCH，而 acquisition/downloaders/yt_dlp.py 为 DRIFT（pin e1c06090… 对当前 189d42fd…），且 selected_download.py、source_producer_diagnostics.py、coordinator.py、timeline_provenance.py、remux_observer.py 根本不在该 pin 内；coordinator.py 与 timeline_provenance.py 的当前字节分别与 242-hpreview-post-v108-order6-selection-handoff-result.md 与 pin 一致。故本文对 Runtime 侧行为的描述是当前字节的描述，V108 字节不可复核。不得据此宣称 H-PREVIEW、Stage B/B6/B7、Stage C 或 V3 PASS；不得把 Codex 诊断路径的 http_failed 与 V108 产品路径的 pending_proof_observation_absent 互相解释；不得把 UNDETERMINED 写成已证明的因果。"
+}

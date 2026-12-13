@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "navia-preview-full-batch-results/v1",
+  "atUtc": "2026-11-24T07:25:13.244Z",
+  "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/194-preview-full-admitted-matrix.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/193-preview-full-source-freeze.json",
+  "results": [
+    {
+      "id": "typescript",
+      "attempt": 1,
+      "directExit": 0,
+      "sourceFreezeMatched": true,
+      "startedAt": "2026-11-24T05:52:30.423Z",
+      "finishedAt": "2026-11-24T05:52:59.295Z"
+    },
+    {
+      "id": "runtime",
+      "attempt": 1,
+      "directExit": 2,
+      "sourceFreezeMatched": true,
+      "startedAt": "2026-11-24T05:53:19.233Z",
+      "finishedAt": "2026-11-24T05:53:38.054Z",
+      "stdoutSha256": "29981369ab9310e41c71a45f5fe947bba4b1cbcdcd3a2064d1bc69cc829a04ff",
+      "result": "COLLECTION_FAILED_7_MODULES_WEBSOCKETS_MISSING_NOT_PASS"
+    },
+    {
+      "id": "runtime",
+      "attempt": 2,
+      "directExit": 1,
+      "startedAt": "2026-11-24T05:54:56.307Z",
+      "finishedAt": "2026-11-24T06:33:34.693Z",
+      "sourceFreezeMatched": true,
+      "stdoutSha256": "bb862d007f4a73ca2c21f1a491bb864a974025c248eeaeacdec4b6d910860fba",
+      "passed": 2399,
+      "failed": 310,
+      "skipped": 4,
+      "warnings": 57,
+      "durationSeconds": 2209.03,
+      "result": "FAIL_NOT_PASS",
+      "observedCauses": [
+        "Standalone3.13 and3.11 both lack os.memfd_create; production3.12 has it;51 direct AttributeErrors plus downstream media failures",
+        "Provider migration tests expect legacy secret references but actual references are generation-scoped",
+        "One attempt observer test signature does not match positional caller"
+      ],
+      "skipReasons": [
+        "S5 readiness domain not activated, not S5 PASS",
+        "3 WP-B real-media tests lack explicitly authorized NAVIA_WP_B_SEED_MEDIA, not PASS"
+      ]
+    },
+    {
+      "id": "vitest",
+      "attempt": 1,
+      "directExit": 143,
+      "error": "ETIMEDOUT",
+      "startedAt": "2026-11-24T06:36:44.600Z",
+      "finishedAt": "2026-11-24T06:47:21.316Z",
+      "stdoutSha256": "17a29f25daf8a0c6b0a9d966351ebb8cd5d03a646886c8ba2bd2980f45aa453d",
+      "stderrSha256": "560ed818ddcf5d68793ee25bf18bba32d13cb2dc48791dc162ab3b0c579c51c4",
+      "sourceFreezeMatched": true,
+      "result": "INCOMPLETE_TIMEOUT_NOT_PASS",
+      "methodGap": "Coordinator default600s was insufficient for96-file serial full frontend; source unchanged. Next full deadline explicitly7200s, not a product threshold/request-budget change."
+    }
+  ],
+  "environmentAmendment": {
+    "reason": "Complete Runtime tests import websockets; original13 root requirements omitted this test dependency",
+    "package": "websockets",
+    "version": "17.2",
+    "versionAuthority": "docs/active/project/design/gc-stage-c-visual-workspace/188-preview-production-constraints.txt",
+    "binaryOnly": true,
+    "sameOwnedVenv": true,
+    "sourceChanges": false,
+    "guardChanges": false,
+    "installDirectExit": 0
+  },
+  "remaining": [
+    "Complete final offline376 matrix under native197/source204",
+    "Real same-build C0-C4 operator and independent H-PREVIEW"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "lookahead": {
+    "readOnly": true,
+    "sourceWritesAllowed": false,
+    "targetTestsAllowed": false,
+    "dispatchId": "ctx_61d1cc79d067",
+    "taskId": "task_0acca89ded8c",
+    "terminal": "term_c6741595f87f0ef49487a4a7c906a6ba",
+    "role": "Existing-owner actual H-PREVIEW operator feasibility; not final independent acceptance",
+    "state": "succeeded",
+    "actualMessageId": "msg_55171a3068f7",
+    "result": "Existing product owners suffice; one fresh preview lifecycle composition and exact L3 card remain, no identified product change",
+    "existingOwners": [
+      "browser_launch.mjs resolveBrowserLaunchPlan/launchOwnedBrowser/resolveLiveBrowserFacts",
+      "preflight_runtime.mjs startOwnedPreflightRuntime/stopOwnedPreflightRuntime",
+      "MediaAcquisitionClient normal consent/owner/execute",
+      "workspace.html#/media/tasks/<taskId>",
+      "normal synthesize and concept request with shared allowance"
+    ],
+    "requiredBeforeL3": [
+      "Immutable actual194 build and source193",
+      "One frozen primary plus exact unit/part eligibility",
+      "Standing authority applicability and bounded request counts, stop429",
+      "Normal Cookie/consent/session binding, no spent child reuse",
+      "Foreground retained browser/Runtime/task owner and expiry",
+      "Cancel/reconcile while Runtime alive, session revoke then close and exact cleanup"
+    ],
+    "legacyDriversNotReused": [
+      "run_one_bvid/sequencer six-source grant-bound cleanup",
+      "preexisting-candidate/shared-DB deep acceptance",
+      "intercepted Stage-A fresh",
+      "synthetic local-import fixtures"
+    ],
+    "acceptanceCredit": false
+  },
+  "environmentCapabilityGap": {
+    "interpreter": "3.13.13",
+    "memfdCreate": false,
+    "production312MemfdCreate": true,
+    "ordinaryFullEnvironmentQualified": false,
+    "versionParityDoesNotProveNativeCapability": true,
+    "guardFilesStillUnchanged": true
+  },
+  "causalTriage": {
+    "actualMessageId": "msg_3e186ee368bd",
+    "result": "Environment and fixture premises before product attribution",
+    "next": "docs/active/project/design/gc-stage-c-visual-workspace/196-native312-environment-remediation.json",
+    "sourceWritesStillHeld": true
+  },
+  "vitestCleanup": {
+    "exactOwnedEnvironmentProcesses": [],
+    "knownVitestRootExists": false,
+    "knownCapturedChildExists": false
+  },
+  "nativeCapabilityPilot": {
+    "admission": "docs/active/project/design/gc-stage-c-visual-workspace/198-native312-capability-pilot-admission.json",
+    "directExit": 0,
+    "passed": 16,
+    "pytestSeconds": 8.9,
+    "startedAt": "2026-11-24T06:54:36.517Z",
+    "finishedAt": "2026-11-24T06:54:50.133Z",
+    "stdoutSha256": "3a62e5ec26d30f67f2db6103f7201e71e271f6b5228c685eaaefecd8ba5a57b6",
+    "source193Matched": true,
+    "fullAcceptance": false
+  },
+  "nextFixturePackage": "docs/active/project/design/gc-stage-c-visual-workspace/199-preview-fixture-maintenance-workcard.md",
+  "fixtureWholePackageQualified": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/203-preview-fixture-owner-qualification.json",
+    "directExit": 0,
+    "passed": 180,
+    "warnings": 1,
+    "pytestSeconds": 97.02,
+    "startedAt": "2026-11-24T07:13:54.899Z",
+    "finishedAt": "2026-11-24T07:15:44.573Z",
+    "stdoutSha256": "76f06adad0e19a9d9eb9e04b2b9edcc897a424855d211f42662ca900e14eb211"
+  },
+  "finalMatrix": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json"
+}

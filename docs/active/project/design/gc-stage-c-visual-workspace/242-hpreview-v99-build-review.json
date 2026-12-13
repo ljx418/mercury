@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "navia-hpreview-v98-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v98-layout-offline-closeout.json",
+    "sha256": "f420b4fb5a8398e84b43c2504908ced355cffeb3f428a413e146049239635548"
+  },
+  "independent": true,
+  "reviewerAgentId": "01a25e9d-f3bf-7dd3-9e86-fe9887a064f6",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "cba463aef9e7cbd80c148b56fe39907029a6bce714af51be5c0129bdfc90d1e5",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "2d845f2778aa9a9318877878201932cab48f83d94ad4b23e54184e5a6450ef2c",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "5eaa89561c0f3bbe6f6d4ac5bbb3ef14daa21e0767c64c6df9aadb441b8c1054",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "b5cb7816e6b4319f1799e4ada58ee92945207a7bd5ce352c89b27610d202765b",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "e1912cb08f833f021e4814c903a7bc46f656c8818a691719f1a1e296e7b8d608",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "81572fbf4955f1a70b5d5025972c28eff6133db0195ea9c1c5561e6a11f66416",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "dfa022cdfb98b8bed1b6fd29bc175d784f59826f2e44332bd685290b3c1ea030",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "099e33f60ec125bd02ca8e2036f91eff35f7591d9cdfeb99aa7139d5208b976e",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "216b4297a3b649205f694e3806d4f0ab99eca387c37228bc8669db2ddefa55c7",
+    "scripts/verify_v3_execution_control.py": "449e7b06b233aa6435913c0188b4d135b558705d33b0916ff9e2fa7bee41380c",
+    "scripts/verify_v3_stage_packet.py": "58d114d30199079242f95039e42a41b9effb545a81dea7964a47f70936b3120c",
+    "services/local-runtime/navia_runtime/app.py": "cc5c1e9c98d42be10043d23fc75b4fa482eca0d4c0e8570a00c1a98cb9e03b27",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "f087e7c54618ebe565bad030894dca5eb1d97ec286a3809d80d510792a340e6a",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "85d841067e33a81607c658fd0dbd83ae92748f9bcbec8ba5dc63475a19aba990",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/strict_graph_preview.py": "45fe9826022ecb304fdd0a830fd2224bb36df767b9260e01dd517218cddc96de",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "5c523cf83082bcf1aee39b88892378b2470311626003ec605629c6ee3ae5a5dc",
+    "services/local-runtime/navia_runtime/modules/media_companion/task_store.py": "3d793273613160928a9b7268900e62824c1253afa686a95c9ac0779905a0e160"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "b7fd6cbef5e5c6ac9a945fc19e3a25fb926ba39fbce1534cff8afc4cd312d38c",
+    "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "dev": 64,
+        "ino": 755,
+        "uid": 1000
+      }
+    }
+  }
+}

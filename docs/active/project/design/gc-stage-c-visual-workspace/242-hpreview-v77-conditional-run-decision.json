@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "navia-hpreview-v77-conditional-decision-proposal/v1",
+  "status": "proposed_not_approved",
+  "coordinate": "V3 / Stage C / H-PREVIEW / V77 fresh admission",
+  "basis": {
+    "spentRunId": "gc-b6b-20261207T152810Z",
+    "sharedStartsUsed": 18,
+    "offlineResult": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-offline-implementation-result.json",
+      "sha256": "44d83007ee34f344618a0677babba876a26989cb0fe777d10abdfc51e1afaa2d"
+    },
+    "admissionDelta": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-admission-delta.md",
+      "sha256": "da253b18411236f881edb38a3783aaaca47517afa62a8320e78757c279655de8"
+    }
+  },
+  "activation": {
+    "currentExternalBudget": 0,
+    "explicitFreshUserDecisionRequired": true,
+    "finalPlansMustBindFreshIdentitiesAndOriginalCutoffs": true,
+    "staticNodePythonRehearsalRequired": true,
+    "independentAdmissionReviewRequired": true,
+    "ifQualificationFails": "stop_without_real_preview"
+  },
+  "localQualification": {
+    "ownedMutedChromiumMaximum": 1,
+    "cookieReadsMaximum": 0,
+    "providerRequestsMaximum": 0,
+    "realMediaTasksMaximum": 0,
+    "realSiteVisitsMaximum": 0,
+    "requireObservedExitAndOwnedCleanup": true
+  },
+  "realPreview": {
+    "attemptsMaximum": 1,
+    "ownedRunnerMaximum": 1,
+    "ownedBrowserMaximum": 1,
+    "cookieFileReadsMaximum": 1,
+    "orders": [
+      {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "mode": "full",
+        "synthesisAndGraphRequestsMaximum": 8,
+        "graphOperationsMaximum": 1
+      },
+      {
+        "order": 6,
+        "bvid": "BV1qM9fB8Eb2",
+        "mode": "core",
+        "synthesisRequestsMaximum": 8,
+        "graphOperationsMaximum": 0
+      }
+    ],
+    "order6RequiresPrimaryComplete": true,
+    "retriesMaximum": 0,
+    "replacementsMaximum": 0,
+    "reservesMaximum": 0,
+    "maximumSessionMilliseconds": 1800000,
+    "requireOwnedCleanup": true
+  },
+  "handoff": {
+    "locale": "zh-CN",
+    "required": [
+      "same-run HTML",
+      "C0-C4 results",
+      "redacted screenshots",
+      "cleanup receipt"
+    ],
+    "stagePass": false
+  }
+}

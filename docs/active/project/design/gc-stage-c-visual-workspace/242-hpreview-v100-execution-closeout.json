@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "navia-hpreview-v100-execution-closeout/v1",
+  "runId": "gc-b6b-20261210T085210Z",
+  "status": "closed_consumed_prepared_hook_no_go",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v100-reviewed.json",
+    "sha256": "d01cf8b8d26320ba26d01147bcaa994b5b87d128ec1f558d3887d9a216d1973b"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v100-independent-review.json",
+    "sha256": "93fd2d2bc50e02040192afbe6c95e8d56b79823e935f8ec58ce15539811a3232"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261210T085210Z/controller-exit.json",
+    "sha256": "23c241678356da35a7411dcc5e8adc320008396423a0d9a70e973be5aa33ba53"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v100-standing-local-plan.json",
+      "sha256": "1f78f9ae58e4442f2873a5a48cc1497e5d4e7d8b60a24765f29062d209dc5f64"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v100-standing-local-review.json",
+      "sha256": "d3b7072c6dfb930a767c7924f74e3c1120c258f612d97c44ab0f0c692397cd5c"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261210T084450Z/qualification.json",
+      "sha256": "bd1aae30c9205e3aa1d052ac840cc0765e67418358d114721cda20d0c8696ec0"
+    }
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "actual": {
+    "candidatePrepared": true,
+    "preparedHookPassed": false,
+    "preflightStarted": false,
+    "runnerStarted": false,
+    "order5Started": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "desktopDelivery": false,
+    "publicProductTerminal": false
+  },
+  "failureCode": "B6_CANDIDATE_PREPARE_FAILED",
+  "diagnosis": {
+    "reproduction": "production_closure_resolver_and_snapshot_validator_no_disposed_inputs",
+    "testPin": "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py",
+    "frozenAsExecutable": true,
+    "presentInExecutionClosure": false,
+    "testPinOnlyCounterfactualAccepted": true,
+    "closureUnresolved": 0,
+    "liveHookExceptionCaptured": false
+  },
+  "disposal": {
+    "rootAbsent": true,
+    "stagingAbsent": true,
+    "stagedCredentialAbsent": true,
+    "hostMountAbsent": true,
+    "hostBuildUnchanged": true,
+    "verifiedAtUtc": "2026-12-10T09:01:30.594Z",
+    "withinOriginalCutoff": true
+  },
+  "finishedAtUtc": "2026-12-10T08:58:05.535Z",
+  "operationSlotSpent": true,
+  "retryAllowed": false,
+  "stagePass": false
+}

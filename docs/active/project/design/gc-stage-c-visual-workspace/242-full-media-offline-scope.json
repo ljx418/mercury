@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-stage-c-offline-scope/v1",
+  "stage": "Stage C",
+  "purpose": "full_primary_core_secondary_integration",
+  "owner": "ClaudeCode",
+  "userDirection": "持续推进到完整人工验收窗口；已选择B单次主任务图谱，当前仅离线集成",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-media-integration-implementation.md",
+  "liveAllowed": false,
+  "contractChangeAllowed": false,
+  "providerRequestsMaximum": 0,
+  "graphRequestsMaximum": 0,
+  "cookieReadsMaximum": 0,
+  "mediaTasksMaximum": 0,
+  "allowedRoots": [],
+  "allowedFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/primary_failure_attribution.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-primary-diagnostic-forward-successor-media-v3.json"
+  ],
+  "scopeRule": "Only the explicit internal full_primary_core_secondary profile, genuine layout interaction, existing shared budget/admission wiring and strict private projection. Existing core/full defaults, contracts, UI product semantics and budget owners unchanged. The new forward successor is an offline unreviewed compatibility candidate, never a live authority or a rewrite of the historical forward patch. No other product writer or live action."
+}

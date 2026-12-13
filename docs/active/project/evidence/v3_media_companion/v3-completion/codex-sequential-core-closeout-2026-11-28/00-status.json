@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "navia-sequential-core-batch-status/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW-CORE / route A",
+  "runId": "gc-b6b-20261128T132500Z",
+  "result": "SEQUENTIAL_PAIR_NOT_READY",
+  "candidate": false,
+  "stagePass": false,
+  "humanAcceptanceReady": false,
+  "observations": {
+    "sourceAttempts": 2,
+    "mediaTasks": 2,
+    "ownedBrowsers": 1,
+    "ownedRuntimes": 1,
+    "runtimeSynthesize": 1,
+    "providerHttpAttempts": 3,
+    "primaryPartialOutlineImageSeekObserved": true,
+    "primaryPartialObservationIsFormalPublicationProof": false,
+    "pairEverReady": false,
+    "switchVerification": "NOT_COMPLETED",
+    "runnerExit": 1,
+    "runnerExitCause": "UNKNOWN",
+    "upstreamStatus": "UNKNOWN"
+  },
+  "terminal": {
+    "file": "codex-sequential-core-gc-b6b-20261128T132500Z-terminal.json",
+    "sha256": "9d1e0362e688619223f54201f18661be1b156c3cb93be1b6337e0773f90ed04f",
+    "immutable": true,
+    "projectionGapConfirmed": true,
+    "retrospectiveReconstruction": false
+  },
+  "cleanup": {
+    "exactOwnedRootRemoved": true,
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0,
+    "withinOriginalCap": true
+  },
+  "offlineCorrection": {
+    "affectedTestsPassed": 16,
+    "actualExitCode": 0,
+    "source": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "sourceSha256": "3bc6c301e96f9e1be6264ada0d71b40b3d7817a9ce885a396150b915805f191e",
+    "integration": "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-closeout-correction.json",
+    "newLiveExecution": false,
+    "automaticRetry": false
+  },
+  "deferred": [
+    "product_task_queue",
+    "concurrency",
+    "full_graph_layout",
+    "formal_B6_B7",
+    "Stage_C_exit",
+    "V3_closeout"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "navia-hpreview-preflight-failure/v2",
+  "runId": "gc-b6b-20261209T002729Z",
+  "planSha256": "0000ee10e90f27187bbb267865bde3f8822b3e8df30df90fd3efc59ce00831dc",
+  "diagnostic": {
+    "receiptStatus": "failed_checks",
+    "phase": "prerequisites",
+    "failedCheckIds": [
+      "preflight.factsReceiverTimeout",
+      "preflight.factsSenderSendFailed"
+    ],
+    "childExitObserved": true,
+    "exitCode": 1,
+    "exitSignal": null,
+    "scopeHandshake": {
+      "parent": "sent",
+      "child": "accepted",
+      "scopeCheck": "passed"
+    }
+  },
+  "cleanup": {
+    "scratchRemoved": true,
+    "rootRemoved": true
+  }
+}

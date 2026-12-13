@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 import re
+from itertools import islice
 from typing import Any
 
 from .quality import (
@@ -29,6 +30,88 @@ from .quality import (
     chapter_balance_requirements,
     substantive_region_count,
 )
+
+
+_CONCEPT_FAILURE_MESSAGES = {
+    "The provider response is not strict JSON.": "envelope_json",
+    "The provider response is not an object.": "envelope_type",
+    "The provider answer has not exactly one choice.": "choice_count",
+    "The provider choice is malformed.": "choice_type",
+    "The provider answer has no finish reason.": "finish_absent",
+    "The provider answer is truncated.": "finish_incomplete",
+    "The provider message is malformed.": "message_type",
+    "The provider answer has not exactly one tool call.": "tool_count",
+    "The provider called another tool.": "tool_name",
+    "The provider tool arguments are malformed.": "tool_arguments_type",
+    "The provider tool arguments are not strict JSON.": "tool_arguments_json",
+    "The provider answered with a tool call.": "unexpected_tool",
+    "The provider content is absent.": "content_absent",
+    "The provider content is not strict JSON.": "content_json",
+    "The provider content is not an object.": "content_type",
+    "the candidate is not an object": "candidate_type",
+    "the candidate is not the approved shape": "candidate_schema",
+    "a candidate key is duplicated": "node_key_duplicate",
+    "a node cites an evidence that does not exist": "node_reference",
+    "a node time is outside its cited evidence": "node_seek",
+    "a derived node identity collides": "node_identity_duplicate",
+    "an edge endpoint does not exist": "edge_endpoint",
+    "a self edge is refused": "edge_self",
+    "an edge relation is unknown": "edge_relation",
+    "an edge cites an evidence that does not exist": "edge_reference",
+    "an edge does not cite evidence of both of its endpoints": "edge_witness",
+    "a derived edge identity collides": "edge_identity_duplicate",
+    "the graph exceeds the bounded size": "graph_size",
+}
+CONCEPT_FAILURE_CLASSES = (*_CONCEPT_FAILURE_MESSAGES.values(), "unknown")
+CONCEPT_VALIDATION_STAGES = (
+    "response_unpack", "wire_validation", "scope_expansion", "final_candidate", "publication_validation", "unknown"
+)
+_CONCEPT_FINISH_CATEGORIES = {
+    "length": "output_limit",
+    "content_filter": "filtered",
+    "insufficient_system_resource": "provider_capacity",
+    "aborted": "aborted",
+}
+_CONCEPT_FINISH_CATEGORY_VALUES = (*_CONCEPT_FINISH_CATEGORIES.values(), "unknown")
+_CONCEPT_FIELDS = frozenset({"schemaVersion", "status", "assertions", "nodes", "edges", "candidateKey",
+    "label", "kind", "evidenceIds", "seekMs", "sourceKey", "targetKey", "relation"})
+_CONCEPT_KEYWORDS = frozenset({"type", "const", "enum", "required", "additionalProperties",
+    "minLength", "maxLength", "pattern", "minItems", "maxItems", "uniqueItems",
+    "minimum", "maximum", "oneOf", "anyOf", "allOf"})
+
+
+def classify_incomplete_concept_finish(reason: str) -> str:
+    return _CONCEPT_FINISH_CATEGORIES.get(reason, "unknown")
+
+
+def build_concept_failure_diagnostic(
+    error: BaseException, candidate: Any = None, validator: Any = None, *,
+    validation_stage: str | None = None,
+) -> dict[str, Any]:
+    """Classify a refusal, never its dynamic message, candidate text or unknown keys."""
+    result: dict[str, Any] = {
+        "failureClass": _CONCEPT_FAILURE_MESSAGES.get(str(error), "unknown"),
+        "nodeCount": len(candidate["nodes"]) if isinstance(candidate, dict) and isinstance(candidate.get("nodes"), list) else None,
+        "edgeCount": len(candidate["edges"]) if isinstance(candidate, dict) and isinstance(candidate.get("edges"), list) else None,
+        "violations": [],
+    }
+    finish_category = getattr(error, "concept_finish_category", None)
+    if (validation_stage == "response_unpack" and result["failureClass"] == "finish_incomplete"
+            and candidate is None and isinstance(finish_category, str)
+            and finish_category in _CONCEPT_FINISH_CATEGORY_VALUES):
+        result["finishCategory"] = finish_category
+    if validator is not None and candidate is not None:
+        for violation in islice(validator.iter_errors(candidate), 8):
+            # oneOf contexts are already produced by jsonschema; inspect at most eight.
+            for entry in islice(iter((violation, *islice(violation.context, 7))), 8 - len(result["violations"])):
+                result["violations"].append({
+                    "keyword": entry.validator if entry.validator in _CONCEPT_KEYWORDS else "unknown",
+                    "location": ["item" if isinstance(value, int) else value if value in _CONCEPT_FIELDS else "unknown"
+                        for value in islice(entry.absolute_path, 8)],
+                })
+            if len(result["violations"]) == 8:
+                break
+    return result
 
 # --- the PRIVATE Provider transport record --------------------------------
 

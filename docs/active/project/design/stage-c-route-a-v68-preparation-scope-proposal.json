@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "navia-hpreview-v68-preparation-scope-proposal/v1",
+  "status": "proposed_offline_only",
+  "activeRealRunsAllowed": false,
+  "consumedRunId": "gc-b6b-20261206T165407Z",
+  "consumedAuthorizationId": "authorization-hpreview-c3b-20261206T165407Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100,
+    "actualStartsUsed": 7
+  },
+  "priorEvidence": {
+    "terminalSha256": "03f733c485b900ba35fa55a3fe2e6184c1e5b26cce275827c9991db90778fd93",
+    "controllerSha256": "9b6509ef2b9d0dfe681c9bb58c07dab3b614c93ab214dc96c633182a7450d63a",
+    "planSha256": "3a98f23f3ff37e834ddf2129ac2f248ffa30181e202633a6b0c033eff190c867",
+    "closeoutSha256": "dad8dc2917bfad279b69a837ae67c167466c30cdc1d645bb32571037abf71da6",
+    "upstreamHttpStatus": "UNKNOWN"
+  },
+  "offlineBudget": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "publicMetadataRequestsMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "allowedProductFiles": [],
+  "proposedHarnessBaselinePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "559743a238bb437da907e5eba609138ba1e8e644ec530d7f1c6ee36d1ac65818",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "5a963557f85ca2b37fe69c1ee4adce3fbb1b9bbeecc5f568c40779962b12f930",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "1d2e0b9c6e94dadf9d811bacfcb8084b0a83d4bdb15960c33765c168f3ad4b76"
+  },
+  "proposedGovernanceBaselinePins": {
+    "scripts/verify_v3_execution_control.py": "62ed98465082a1be6e89bda20cfcd0005bc8fd60c5add76d6911a25c4cce6c4c",
+    "scripts/verify_v3_stage_packet.py": "51be9ff717252ae7f05aa581515cc0d0ed27d40cfbf011496cb4cb41a43d7463",
+    "scripts/test_verify_v3_execution_control.py": "58b626165762c84ba42d6763b5d9c7351b08280852d1bca08b97a403a34d624f",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9fe58aa291bfe27896033f6e7bb7620f672d1ab135cb0f44e6e6bd562c08c55c",
+    "docs/active/project/design/v3-execution-control.json": "914324650f23c3819f89a61d425d4a1f9ab07e45316b1944c084c23936f6969d",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "7c312939a3d202fd10fa1d76d3515d94819e7e07d313c43acf9987ebb1f5efcb",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "b41d4542570950f9cc65ac31c5698569b544e8339b0122cba27ec4c76592bee5"
+  },
+  "proposedDiagnosticFilesRequiredAbsentAtBaseline": [
+    "scripts/stage_b_b5_3/provider_synthesis_neutral_diagnostic.mjs",
+    "scripts/stage_b_b5_3/test/provider_synthesis_neutral_diagnostic.node-test.mjs",
+    "services/local-runtime/scripts/v3_grounded_synthesis_neutral_child.py",
+    "services/local-runtime/tests/test_v3_grounded_synthesis_neutral_child.py"
+  ],
+  "prospectiveSingleSuccessor": {
+    "dualOrdinal": 7,
+    "diagnosticSharedStartNumber": 8,
+    "candidateSharedStartNumber": 9,
+    "receiptMaximumAgeSecondsAtDispatch": 1800,
+    "maximumUsesPerReceipt": 1,
+    "bindReceiptToExactSuccessorRunIdBeforeDiagnosticDispatch": true,
+    "requireCurrentRecipientRecheck": true,
+    "runtimeFailureObserved": "V3510B_PROVIDER_UNAVAILABLE",
+    "historicalMachineClassifierRetained": "B6_CANDIDATE_SEQUENCER_FAILED",
+    "v66ExtensionQualificationUnchanged": true,
+    "liveAdmissionGranted": false
+  },
+  "diagnosticCodeWriteAuthorizedByThisRecord": false,
+  "requiresIndependentReviewBeforeScopeActivation": true
+}

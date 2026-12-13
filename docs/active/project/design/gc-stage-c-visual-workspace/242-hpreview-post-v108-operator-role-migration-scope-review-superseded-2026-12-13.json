@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-operator-role-migration-review/v1",
+  "independent": true,
+  "reviewerAgentId": "review-agent-20261213-post-v108-migration",
+  "reviewerRole": "independent_noncontributor",
+  "reviewedMigrationSha256": "08f038524f0039b04d61b3a2fea7fe0a98caca4a8a688a1b9f26cac7821d2358",
+  "reviewedScope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+    "sha256": "1d752dc93292776c07ec9969b960ca738a9ec26283a00985ddb7a63dfcc075d0"
+  },
+  "reviewedCombinedApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+    "sha256": "273c6f9dacad899cffd3f6ea4fbfd0b89f9b25b9daf81c7758c264480a39d586"
+  },
+  "reviewedOfflineRegistration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-successor-offline-registration.json",
+    "sha256": "4dde1de3b8eccbca8e4d1f98440e093b2bf7a37476761929c74baaa46743aae5"
+  },
+  "registrationRecommended": false,
+  "liveActions": false,
+  "stagePass": false,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "check": 5,
+      "finding": "The four artifacts this review is hash-pinned to no longer exist on disk. Observed sha256 at review time: migration 11c83fac8e28b055eb29d5326b4a25ba91b78ca18531368120c8ddaffe7c856b, scope 038b4fa3a89d052f912dd68ac57e0d0b1493bafb13069df42424ed2e21ca12bc, combined approval 948831cecb4f2359a291cd22aa4d4ca86e2bac786cfcee016640a492fb66d8d8, registration a4497f6f2a2648fe78ddda59a309a304ba5638dad55961736f4cc9f435244898. The reviewed bytes (08f03852..., 1d752dc9..., 273c6f9d..., 4dde1de3...) were superseded in place during the review; byte-exact reconstruction of the reviewed migration was possible only by deleting the added line \"scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs\", and of the reviewed approval and registration only by reverting their scope/migration shas and removing the same added harness line. A hash-pinned independent review cannot be extended to bytes that were not reviewed, and the reviewed generation is not recoverable from the current tree."
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "check": 3,
+      "finding": "Harness-file list drift between the migration record and the Python validator. scripts/verify_v3_execution_control.py defines V108_HARNESS_FILES as 3 files (scripts/stage_b_b5_3/lib/preview_v79_successor.mjs, scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs, scripts/stage_b_b5_3/bounded_human_preview_operation.mjs), while the on-disk migration record and successor registration declare 4 allowedHarnessFiles (the three above plus scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs). read_v108_operator_role_migration requires decisions[\"allowedHarnessFiles\"] == list(V108_HARNESS_FILES) and raises \"post-V108 registration decisions drift from the frozen offline scope\"; empirically that requirement currently fails. The same 4-vs-3 split is mirrored in the JavaScript harness (V108_ALLOWED_HARNESS_FILES, 4 entries) versus the Python validator (3 entries), so the two gates disagree about the same declared list."
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "check": 2,
+      "finding": "The JavaScript harness migration gate can never be satisfied. scripts/stage_b_b5_3/lib/preview_v79_successor.mjs:552 defines exact(value, keys) with the guard \"!Array.isArray(value)\", so exact() always returns false when given an array. Line 2692 calls exact(decisions.allowedHarnessFiles, V108_ALLOWED_HARNESS_FILES), i.e. an array argument, so that conjunct is unconditionally false for every possible migration record; v108OperatorMigrationMatches (line 2667) therefore always returns false, and readV108Successor (line 2758) returns null for ordinal 45. Verified by evaluating the file's own exact() on an array: it returns false. The list comparison must use an ordered deep comparison instead of the object-only helper."
+    },
+    {
+      "id": "F4",
+      "severity": "blocking",
+      "check": 3,
+      "finding": "The two gates require mutually exclusive schemas for the same review file path. scripts/verify_v3_execution_control.py:8033-8037 requires schemaVersion \"navia-hpreview-post-v108-operator-role-migration-review/v1\" with keys reviewedMigrationSha256, registrationRecommended, liveActions, stagePass; scripts/stage_b_b5_3/lib/preview_v79_successor.mjs:2700-2702 requires the review at docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration-scope-review.json to have EXACTLY the key set [schemaVersion, reviewed, scope, independent, reviewerAgentId, result, liveActions, externalActions, stagePass, checks, conclusion] with schemaVersion \"navia-hpreview-operator-role-migration-scope-review/v1\". The schema mandated for this review satisfies neither: it uses the Python schema version and Python key set, so the JavaScript gate would reject it, and it omits the JavaScript-required result/externalActions/checks/conclusion fields."
+    },
+    {
+      "id": "F5",
+      "severity": "blocking",
+      "check": 3,
+      "finding": "The JavaScript review pin is an unreplaceable placeholder. V108_OPERATOR_MIGRATION_REVIEW at preview_v79_successor.mjs:477 pins sha256 \"0000000000000000000000000000000000000000000000000000000000000000\", and readExact (line 562-567) throws \"Successor byte mismatch\" for any file whose bytes do not hash to that value; v108ControlMatches (line 2717) additionally requires the control to record exactly that zero-sha reference. The placeholder must be replaced by the real review sha256 after a schema-conformant review exists, otherwise the ordinal-45 successor path is unreachable."
+    },
+    {
+      "id": "F6",
+      "severity": "blocking",
+      "check": 1,
+      "finding": "The migration record declares frozenRecordsUnchanged == true and frozenRecordsNote \"V79 至 V108 的全部冻结记录 ... 本包不改写、不重签、不补写\", yet the 19:20 revision added scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs to allowedHarnessFiles and that file has already been modified in the working tree (current sha256 79b1ad7a9878990c3fc1cf12da5c60016d83fe377fcf61a5f950569b95afc9ce, mtime 19:26, now carrying operatorKeys = [\"operatorRole\",\"operatorRoleMigration\"] at line 24 and the both-or-neither validation at lines 36-39). 77 records under docs/active/project/design/gc-stage-c-visual-workspace/ still pin that file at e6613c46d4db1d9ad08950f26e2610743881a6f1e1958cf142cb1c72253d0a5a, including 39 standing-local qualification plans (242-hpreview-v79-standing-local-plan.json, 242-hpreview-v108-standing-local-plan.json, 242-hpreview-post-v108-order6-local-qualification-plan.json, 242-hpreview-order6-supplement-03-live-plan.json and the V80-V108 series). The JavaScript successor gate re-reads those pinned files and requires hash(bytes) === pin (preview_v79_successor.mjs:2774-2775), so the current working-tree bytes already contradict the legacy pins; and validate_standing_local_gate (verify_v3_execution_control.py:640) compares plan.sourcePins to working-tree bytes with the message \"standing local qualification source pin drift\", which would reject re-activation of any standing-local gate while this drift stands. Admitting a file that legacy frozen records pin by hash as a writable target is a boundary extension, not an additive no-op, and it contradicts the record's own frozenRecordsUnchanged invariant."
+    },
+    {
+      "id": "F7",
+      "severity": "pass",
+      "check": 1,
+      "finding": "Frozen historical records keep their original operator attribution; no rewriting or impersonation of Codex was found. docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-dual-static-projection.json still contains owner \"Codex\" and \"Codex host operator\". A grep for \"operatorRole\" across docs/active/project/design/gc-stage-c-visual-workspace/*.json matches only the four new package artifacts plus the older, separate file 242-hpreview-post-v108-operator-role-migration-review.json (sha 5373af91..., a stale review of a previous generation); no frozen V79-V108 record carries an operatorRole field. git status --porcelain over the whole gc-stage-c-visual-workspace directory reports zero modified tracked records (all entries are untracked)."
+    },
+    {
+      "id": "F8",
+      "severity": "pass",
+      "check": 1,
+      "finding": "The two still-live USER authorizations are byte-identical to their control-bound digests. docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json hashes to 73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c, matching v3-execution-control.json line 5; docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json hashes to 6218e944b7b54d075969ce78d38d14d2dc1701a6cbb241fee11613d1d1375a42, matching v3-execution-control.json line 33. Both still read \"realOperator\": \"Codex\", carry no operatorRole key, and were not modified. The reviewed migration record's operatorAttributionBinding.frozenUserAuthorizationsUnchanged lists exactly these two paths."
+    },
+    {
+      "id": "F9",
+      "severity": "pass",
+      "check": 2,
+      "finding": "The declared invariants are exactly satisfied by the record's own content and the invariants array is byte-identical to the validator constant. The migration record declares externalActionsAllowed == false, stagePass == false, formalStagePassClaimed == false, frozenRecordsUnchanged == true, requiresIndependentReview == true, approvedBy == \"user\", migrationKind == \"explicit_role_migration\"; the file's invariants array lists exactly those seven strings in that order and equals V108_MIGRATION_INVARIANTS in scripts/verify_v3_execution_control.py. The record also sets stagePass false and formalStagePassClaimed false, matching validate_v108_operator_migration_record's assertions."
+    },
+    {
+      "id": "F10",
+      "severity": "pass",
+      "check": 4,
+      "finding": "The package does not expand external authority. The reviewed registration declares externalActionsMaximum 0, activatesAnyOperation false, contractPolicy \"none\", allowedProductFiles [] and productSourceChangesAllowed false; the combined approval declares offlineExternalActionsAllowed false and activatesAnyOperation false; the migration record sets externalActionsAllowed false and notAuthorized explicitly excludes public release, deployment, private upload, human signoff by agent, credential/Cookie/key/Provider/recipient/model substitution, extension of authorization or budget expansion, concurrency and retry, and replay of V108 or any consumed identity, root, debit and receipt. consumedOperationUnchanged pins runId gc-b6b-20261211T114235Z, authorizationId authorization-hpreview-c3b-20261211T114235Z, retryAllowed false, and spentOperationPlanSha256Unchanged 4b6d6b63167ea72ab868b3d0ad68badb7ccceae4a19f58398cb9e1726cca095f. No credential, cookie, provider, model, retry, deployment, public release, agent-signed human signoff, or replay of a consumed identity/root/debit/receipt is authorized anywhere in the four reviewed artifacts."
+    },
+    {
+      "id": "F11",
+      "severity": "pass",
+      "check": 5,
+      "finding": "For the reviewed generation the three documents were mutually consistent. The reviewed registration's scope, combinedApproval and operatorRoleMigration references carry the shas of the reviewed scope (1d752dc9...), combined approval (273c6f9d...) and migration (08f03852...), and the reviewed combined approval's scope and operatorRoleMigration references carry the same two shas; the registration's predecessorCloseout references 242-hpreview-v108-execution-closeout.json at 2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5 and its strictSyntheticQualification references hpreview-v107-strict-synthetic-20261211T074157Z/qualification.json at 5a5c6bb2ff4c903d416a6805e44af4ad9aa544b118b461839ba41889a7baa911, both of which exist. The reviewed migration record's scope and notAuthorized content is consistent with the reviewed request document's scope, and the reviewed request's byte table is explicitly disclaimed as non-frozen (\"不得拿本表当冻结事实\"). The referenced inherited source is factually accurate: 242-hpreview-order6-supplement-03-live-plan.json hashes to e3c04605a6e2d3530b614b966b2634101d515471ec2f9cd754c36dbb21969cd3, equal to V108_INHERITED_SOURCE_PLAN, and its pins for yt_dlp.py (189d42fd...) and extension_fixture.mjs (976b4f15...) equal the current disk bytes."
+    },
+    {
+      "id": "F12",
+      "severity": "major",
+      "check": 5,
+      "finding": "The reviewed request document's section 三 byte-snapshot table is stale for 6 of its 10 rows relative to the reviewed generation's own artifacts (for example it lists the migration, scope, approval and registration digests that the review itself contradicts, and the validator/harness digests). The table is disclaimed in the text, so this is not a false fact claim, but a reader who diffs it against the pinned review values will see mismatches that the disclaimer does not enumerate."
+    },
+    {
+      "id": "F13",
+      "severity": "major",
+      "check": 1,
+      "finding": "The migration record's operatorAttributionBinding.frozenUserAuthorizationsUnchanged lists only two live USER authorizations, but a third USER authorization from the same date is bound in the control: docs/active/project/design/v3-order6-ten-further-diagnostics-2026-12-13.json at sha256 ba9ab82879457333429c8180a609caf37ec98990b521741f4960eb14f997ba4b (v3-execution-control.json line 37), with additionalStarts 10. That file is byte-intact and carries neither realOperator nor operatorRole, so nothing was rewritten, but the migration record's frozen list is incomplete relative to the set of live USER authorizations actually bound in the control, and the omission weakens the guarantee the field is meant to give."
+    },
+    {
+      "id": "F14",
+      "severity": "minor",
+      "check": 2,
+      "finding": "Two provenance fields are placeholders rather than verifiable facts. decidedAtUtc is \"2026-12-13T00:00:00Z\", an exact-midnight value, which cannot be the actual moment of the handover; and authorityBasis.verbatimSource is \"user_turn_in_current_session_transcript\", a reference to a carrier that does not exist in the repository (grep for \"Navia-ClaudeCode主控\" matches only this package's own artifacts; docs/active/project/design/v3-next-goal.md and docs/active/project/design/agent-continuity-memory.md contain zero occurrences). Neither is a false claim, but neither can be independently re-checked by a later reader."
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "R1",
+      "risk": "The USER handover itself has no in-repo carrier. The authorityBasis block points at the session transcript only, so the migration's authority basis cannot be re-verified from repository state by any later reviewer or auditor. Consider recording a hashed USER decision record (as the other USER authorizations do) instead of a transcript reference."
+    },
+    {
+      "id": "R2",
+      "risk": "decidedAtUtc \"2026-12-13T00:00:00Z\" is a midnight placeholder, not the actual decision time; if any downstream ordering or window check depends on that timestamp, it will order the migration incorrectly relative to the V108 closeout and the 2026-12-13 authorizations."
+    },
+    {
+      "id": "R3",
+      "risk": "A third live USER authorization (v3-order6-ten-further-diagnostics-2026-12-13.json, additionalStarts 10, no realOperator field) is omitted from frozenUserAuthorizationsUnchanged, so the record's own completeness guarantee does not cover every live USER authorization bound in the control."
+    },
+    {
+      "id": "R4",
+      "risk": "Repository governance text still designates Codex as the sole real operator (AGENTS.md, Execution Rules: \"Codex is the integration owner and sole real operator.\"). AGENTS.md is outside the declared writable set, so after this migration the repository's own standing instructions contradict the migrated operator role. The migration record explicitly forbids rewriting frozen records and does not claim to amend AGENTS.md, so the contradiction persists until an authorized separate edit."
+    },
+    {
+      "id": "R5",
+      "risk": "The reviewed request document's section 二 plan of one local browser qualification has no named USER authorization package carrying the migrated operatorRole. The 2026-12-13 standing acceptance authorization's dualHumanPreview block is bound to realOperator \"Codex\" and covers dualHumanPreview / order6TransportDiagnostic / formalV3, but the browser-1 local-qualification effect is not visibly owned by any operator-migrated authorization."
+    },
+    {
+      "id": "R6",
+      "risk": "The scope document, combined approval and successor registration reference one another only by sha256, with no forward-anchored immutable source record. Combined with the mid-review rewrite documented in F1, this circular hash pinning lets one artifact be edited to match another's new digest without any independent artifact breaking the cycle."
+    },
+    {
+      "id": "R7",
+      "risk": "The V108 gate in v3-execution-control.json still carries browserQualificationAdmission with status \"consumed_qualified\" (planSha256 10c56a333b6d81ea3502fcd57d5d7c05333ad6c0aeeee94c1a6e489426f1c8a5, maximumAttempts 1). The successor package must not be able to reuse this consumed admission, and nothing in the reviewed artifacts explicitly forbids that reuse."
+    },
+    {
+      "id": "R8",
+      "risk": "Both offline validators currently exit 0 (verify_v3_execution_control.py: \"V3 execution control OK: 13 roadmap items, current=Stage C/H-PREVIEW / order-6 slot 03 real diagnostic closed\"; verify_v3_stage_packet.py: \"V3 stage packet OK: 3 workpacks, status=offline_design_required\") only because neither control contains the successor keys: postV108OperatorRoleMigration / postV108AdmissionApproval appear 0 times in v3-execution-control.json and postV108OperatorRoleMigration appears 0 times in stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json. A green validator result at this coordinate is therefore not evidence that the successor scope validates."
+    },
+    {
+      "id": "R9",
+      "risk": "39 standing-local qualification plans and 77 records in total still pin preview_authority_envelope.mjs at e6613c46d4db1d9ad08950f26e2610743881a6f1e1958cf142cb1c72253d0a5a while the working-tree bytes are 79b1ad7a9878990c3fc1cf12da5c60016d83fe377fcf61a5f950569b95afc9ce. validate_standing_local_gate compares plan.sourcePins to working-tree bytes and would fail with \"standing local qualification source pin drift\" if a standing-local gate were re-activated, and the JavaScript successor gate re-reads pinned bytes for the same files. This drift must be reconciled (re-declare the file as inherited, or restore its bytes) before any real run."
+    },
+    {
+      "id": "R10",
+      "risk": "Residual impersonation risk: the migration binds operatorRole only on the two new-generation schemas (navia-preview-standing-user-decision/v1 and navia-preview-authority-envelope/v1), while the standing USER authorizations and the existing legacy records keep the literal operator name \"Codex\". A future record produced under the migrated role but written against a schema outside requiredOn would carry no operatorRole field at all and would therefore not be distinguishable from a Codex-authored record by machine check."
+    },
+    {
+      "id": "R11",
+      "risk": "The gate-owner acceptance is bounded only for the exact string \"ClaudeCode\" and only when the control binds postV108OperatorRoleMigration by path + sha256 with all seven invariants holding; gateOwnerFallback remains \"Codex\". Any later legitimate change of operator (or of the migration record's own bytes) silently reverts acceptance to the Codex fallback rather than failing closed, which could let a post-migration artifact be accepted without the migrated operator ever being bound."
+    }
+  ],
+  "reviewedAtUtc": "2026-12-13T00:00:00Z"
+}

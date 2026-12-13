@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "navia-hpreview-post-v102-observed-offline-result/v1",
+  "status": "reviewed_offline_ready",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-observed-approval.json",
+    "sha256": "de33ac7be75111e5e847e4802641193e074000a3d576984fee3f024cf4247e56"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-closeout.json",
+    "sha256": "950d5ac3f631ef4d432225ad883c8e15b80333bf981195e2219c039fce6f7eee"
+  },
+  "nextAdmissionRequest": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v102-admission-request.md",
+    "sha256": "08de567531eb14f4eecde7e25156e97ae1d0af84b99a02233a6ba7482ff544b6"
+  },
+  "acceptedSourcePins": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "24bf147e2e5fd6c0f01651c40454246a2dddbcc9c7db26e59fbc59e819541ceb",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "c885f1e998ae5f9d5f2ab0980d3e8e3b54244376860232551855f6af359512eb",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "0f197259f4cf1789146ae703353a37af3782a7cb089a3fac8573ceb6721cbbe1",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "181a2b7c7eda5c6c420166cf8bb3a018adc78082e6f81d6061547c2e18ebc574",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "1d94164e36cf5613bcb358b7bb22ba34956054d1b484f3ed4dfe0b60946a6dab",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "43d1428f2533f27250a86c9e6da681da7e6448911c7a7b63423c003b88fda330",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "0921d8c47a40181d16fad8a290a0ef6dd30f3b37e2a38ffd4dc0657700547511",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "54964667f550fc342a0661e12066bbe6ff51191b1c59cf794984c2be870b2a37",
+    "scripts/verify_v3_execution_control.py": "11c6248b02b69fb1faf61815bca3ff34b4f483b8e89c941a45a7211df413dcfd",
+    "scripts/verify_v3_stage_packet.py": "073832b0c2a940e0e6de8d46d53f5ce88cdf5f58306990219ae9ddb9c983e4e6"
+  },
+  "executionPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-pin-proof.json",
+    "sha256": "4c227c2192372a105ea6f83c0cd2f8fc0c6fc9e0db808843a5ec512352d24fc1"
+  },
+  "checks": {
+    "focusedDisconnectedNodePassed": 36,
+    "focusedDisconnectedNodeFailed": 0,
+    "fullSuiteRun": false,
+    "governanceValidated": true,
+    "observedSourceDriftRejected": true,
+    "executedSnapshotContainsTests": false,
+    "oldLineageCannotBeReused": true,
+    "offlineClosureMemoryErrorFollowedBySuccessfulIsolatedReadback": true
+  },
+  "review": {
+    "independent": true,
+    "agentId": "01a26056-c6db-7823-b60b-0afc23749284",
+    "result": "OFFLINE_READY",
+    "observations": [
+      "runner_frame_not_guard_tab",
+      "refresh_after_worker_detail",
+      "unchanged_extension_identity_and_fresh_mount",
+      "historical_test_fixture_drift"
+    ]
+  },
+  "historicalTrigger": "unknown",
+  "ownedStagedBuildRemoved": true,
+  "realOperationActivated": false,
+  "externalActions": {
+    "browser": 0,
+    "provider": 0,
+    "cookie": 0,
+    "runtimeServer": 0,
+    "realMedia": 0,
+    "publicMetadata": 0
+  },
+  "stagePass": false
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-p2-concentrated-correction-before/v1",
+  "atUtc": "2026-11-20T04:26:41.827Z",
+  "beforePins": {
+    "run_once.py": "1b178841ddb8f2210d2d5a83fdacdf10a8e94d507a76da5b4273799fecd002d1",
+    "recorder_test.py": "6e824b5909e11125c015e75e446f820c475de9c019b0b8969549351d63801c94",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "7a5ef5180b34e55528cc11bfb24d869cfa384118513162561ae25e305d3292e3",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "9a1f41a3eee52a640eee24a3252d57e30e6599588793a24b36a68526258df923",
+    "scripts/stage_b_b5_3/sequencer.mjs": "dbf8dc570f804a5284a7e8e6ce5c2d485ac95a805f99f30bbba45b289fdcbf61",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "fc58f5a87ebf9c68e781cb12c6416cf1acd99f1f1b7394dd54256854d13ef170",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8dda1cc2c5d90bbe334ed1124db78319c0ba316e5ecafe2eeeaa4a4d02326839",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "a02afab73317c03f7176d77e64e0ce79e0c16cfc60d444feb41014863ef8786a",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "cf87bcbe537f232d9f50f30ffde6acd946a5ecfc8c7a39d198f0a4c51c0df4a2",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "34dad33fbc84050c5019053404e18ae797e2c83ba1cbd17bcce6dcda6de9f990"
+  },
+  "allTenActuallyMatched": true,
+  "originalStaticReturn": "msg_1ebd75ec18ca",
+  "independentPrivateDecision": "NOT_READY",
+  "independentRepoDecision": "NOT_READY",
+  "findingDocument": "docs/active/project/design/p2-offline-recovery-2026-11-20/11-consolidated-static-findings.md",
+  "findingsSha256": "fa602d78b99a2add9e51c91c42ae99ab1c81ca65d758ffe3e5a6cba745ca77d5",
+  "minimumOwnerExtension": "scripts/stage_b_b5_3/production_preflight.mjs",
+  "extensionReason": "Actual preflight Runtime cleanup cannot be proved by signaling only parent PID.",
+  "sourceCopiesUnexecuted": true,
+  "newSyntheticRetentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "sourceEdits": "same_ClaudeCode_dispatch_only_after_official_followup",
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "methodDeviationRetained": true
+}

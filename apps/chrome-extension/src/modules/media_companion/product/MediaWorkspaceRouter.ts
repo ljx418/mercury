@@ -53,8 +53,49 @@ export function mediaChapterPath(taskId: string, chapterId: string): string {
   return `${mediaTaskPath(taskId, "outline")}?chapter=${encodeURIComponent(chapterId)}`;
 }
 
+/**
+ * The VIEW MODE of the mindmap surface.
+ *
+ * The default and every unknown value is the unchanged chapter TREE.  The
+ * concept graph is ONE explicit alternative of the SAME surface: the mode
+ * is a query of the existing path, so it never refetches the task and it
+ * never creates an operation by itself.
+ */
+export type MediaWorkspaceMode = "tree" | "concept";
+
+export function selectedMediaWorkspaceMode(hash: string): MediaWorkspaceMode {
+  const query = hash.split("?", 2)[1];
+  const value = query ? new URLSearchParams(query).get("mode") : null;
+  return value === "concept" ? "concept" : "tree";
+}
+
+export function mediaConceptPath(taskId: string): string {
+  return `${mediaTaskPath(taskId, "mindmap")}?mode=concept`;
+}
+
 export function selectedMediaChapter(hash: string): string | null {
   const query = hash.split("?", 2)[1];
   const value = query ? new URLSearchParams(query).get("chapter") : null;
   return value && /^chapter_[a-f0-9]{16}$/.test(value) ? value : null;
+}
+
+/**
+ * The CURRENT selection of the media workspace.
+ *
+ * The ROUTER owns the URL and its query: the task identity and the selected
+ * chapter are read here and nowhere else.  A view never parses the hash
+ * itself, so a query only navigation, a Back and a reload all resolve to the
+ * same selection.
+ */
+export type MediaWorkspaceSelection = {
+  hash: string;
+  taskId: string | null;
+  chapterId: string | null;
+};
+
+export function mediaWorkspaceSelection(hash: string): MediaWorkspaceSelection {
+  const resolution = resolveMediaWorkspaceRoute(hash);
+  const route = resolution?.ok ? resolution.route : null;
+  const taskId = route && "taskId" in route ? route.taskId : null;
+  return { hash, taskId, chapterId: selectedMediaChapter(hash) };
 }

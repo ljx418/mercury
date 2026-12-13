@@ -105,35 +105,34 @@ class FunAsrLlamaCppProviderAdapter:
                 "--srt",
             ),
         )
-        try:
-            result = self._host.run(spec, timeout=timeout, cancel_event=cancel_event)
-            vad_segment_count = 0
-            if self.model_id == "funasr-sensevoice-small-q8":
-                ready = VAD_READY_RE.findall(result.stderr)
-                terminal = VAD_TERMINAL_RE.findall(result.stderr)
-                if (
-                    len(ready) != 1
-                    or len(terminal) != 1
-                    or ready[0] != terminal[0]
-                    or (require_positive_vad and int(ready[0]) <= 0)
-                ):
-                    raise AsrProviderError(
-                        "V3_ASR_VAD_RECEIPT_INVALID",
-                        "Native ASR did not emit one consistent FSMN-VAD count receipt.",
-                    )
-                vad_segment_count = int(ready[0])
-            return RawAsrTranscript(
-                provider_id=self.provider_id,
-                model_id=self.model_id,
-                task_id=audio.task_id,
-                format="srt",
-                text=result.stdout,
-                elapsed_seconds=result.elapsed_seconds,
-                vad_segment_count=vad_segment_count,
-                peak_rss_bytes=result.peak_rss_bytes,
-            )
-        finally:
-            self._host.cleanup_task(audio.task_id)
+        # The caller owns the staged input and must validate its bytes AFTER
+        # inference, then clean it. This host owns/reaps the process only.
+        result = self._host.run(spec, timeout=timeout, cancel_event=cancel_event)
+        vad_segment_count = 0
+        if self.model_id == "funasr-sensevoice-small-q8":
+            ready = VAD_READY_RE.findall(result.stderr)
+            terminal = VAD_TERMINAL_RE.findall(result.stderr)
+            if (
+                len(ready) != 1
+                or len(terminal) != 1
+                or ready[0] != terminal[0]
+                or (require_positive_vad and int(ready[0]) <= 0)
+            ):
+                raise AsrProviderError(
+                    "V3_ASR_VAD_RECEIPT_INVALID",
+                    "Native ASR did not emit one consistent FSMN-VAD count receipt.",
+                )
+            vad_segment_count = int(ready[0])
+        return RawAsrTranscript(
+            provider_id=self.provider_id,
+            model_id=self.model_id,
+            task_id=audio.task_id,
+            format="srt",
+            text=result.stdout,
+            elapsed_seconds=result.elapsed_seconds,
+            vad_segment_count=vad_segment_count,
+            peak_rss_bytes=result.peak_rss_bytes,
+        )
 
     def close(self) -> None:
         if self._closed:

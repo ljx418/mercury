@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "navia-preview-fixture-before/v1",
+  "atUtc": "2026-11-24T07:05:00.871Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "owner": "Codex",
+  "scope": [
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_corrective_authority.py",
+      "exists": true,
+      "sha256": "8ffeb185ab8124a3a51dd515ac2a86b23f6425a3ef6b0b4b90583af5cfa573d5"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_input_authority.py",
+      "exists": true,
+      "sha256": "a792c37e9e9b6571f39240fa8419a54c2d118985c3116f5cf8fbb8bda32bd35c"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6x_conflict_resolution.py",
+      "exists": true,
+      "sha256": "3132ec457cc03d5317b97d65dab7b150cc5966c0c8e303b74e0584567f133f05"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_grounded_comprehension_b5_1.py",
+      "exists": true,
+      "sha256": "2b96cb497893435130e4e1e93465efa765d1281577ed78a45e4625a942716b1d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_grounded_comprehension_b5_2.py",
+      "exists": true,
+      "sha256": "72191bee5627f3088d10834ebc8fc09aba39527a0c99b0ac10323f27c8c36628"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_media_comprehension.py",
+      "exists": true,
+      "sha256": "de2596d4fa70bacf697c0bd1ed9ad57a47c73f43cfa8654504690172affbb589"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b6qr_durable_attempt_authority.py",
+      "exists": true,
+      "sha256": "00488e88780e09d1fa4b45baa0e0990e232fcea6e5c6550a68416a4d02320b6f"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_acquisition_lineage.py",
+      "exists": true,
+      "sha256": "23c1ebc8724ba51294ce2c01820236fc45b642a147ab87a38efe7a225a8634f4"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "exists": true,
+      "sha256": "d5d82a2158107c3892e7758aab939945eafd3b6035c079eaf78f76624b1538c9"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v1_0_llm_provider_settings.py",
+      "exists": true,
+      "sha256": "4511720670dabaf170a5a93a8a29eac4c2d036906e45cd19de36ee830b2564e6"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v1_3_chat_provider_selection.py",
+      "exists": true,
+      "sha256": "36cd7e23d1a6c76e774b4c753122e2a18ec75604559996efe523069ab159dd44"
+    },
+    {
+      "file": "services/local-runtime/tests/test_agentic_turn_runner_mock.py",
+      "exists": true,
+      "sha256": "435675b96b4ec28bf65bfc2fefb51e71835a3ee3a438e5ef892f5cf61170b1f9"
+    },
+    {
+      "file": "services/local-runtime/tests/synthesis_provider_fixtures.py",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_synthesis_fixture_contract.py",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "exists": true,
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "exists": true,
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774"
+    }
+  ],
+  "productSourceHeld": "docs/active/project/design/gc-stage-c-visual-workspace/193-preview-full-source-freeze.json",
+  "guardsHeld": "docs/active/project/design/gc-stage-c-visual-workspace/197-native312-actual-environment.json",
+  "noProductSourceChangesAllowed": true
+}

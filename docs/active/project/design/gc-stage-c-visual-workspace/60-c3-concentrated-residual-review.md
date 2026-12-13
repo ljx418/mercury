@@ -1,0 +1,15 @@
+# C3 Concentrated Actual Residual Return Review
+
+You are the noncontributor reviewer of51 (actual msg_528782b2b64d, ctx_8dd0ef5e1d49). Read execution-control,59 held actual24 hashes,54 delivered report,56 BEFORE (partial55 preserved),51 findings,53/57 mandatory scope and approved contracts/gc-c3-concept-graph especially exact section3 B/C. Review all51 groups against CURRENT full implementation, including carried partial55 code; nine new changed paths alone cannot discharge unchanged partial code. One concentrated impacted review, no redesign/new extreme platform matrix/per-bug full suites.
+
+READ ONLY: source/tests HOLD. No writes including DATA reports/helpers/memory, target imports/tests/native/live/key/Cookie/Provider/Git. Return worker_done with concrete file:line evidence and ordinary-oracle gaps IN MESSAGE; coordinator records DATA. Do not accept by54 green counts.
+
+59 independently validates all24 hashes:9 changed vs56/15 unchanged; guard/conftest/env42receipt unchanged.54 reports Python54/TS21/typecheck0. Actual bounded transcript final PY_EXIT/TS_EXIT/TC_EXIT from PIPESTATUS[0]=0: exits observed but pipeline method deviation retained. Temp patch staging violates57 direct rule. Actual rm -f /tmp/patch*.diff broad cleanup has no exact ownership inventory; do not infer safe ownership/harmlessness or retroactive approval. Report guard hash typo is metadata discrepancy, real guard matches56. Technical readiness and method/custody compliance are separate.
+
+54 section6 explicitly leaves FIVE mandatory ORDINARY assertions of53 section8 unproved: DB commit failure after durable append/no later send; save-v-delete credential race/cleanup; cancellation of ADMITTED send with stable charged outcome; installed failed final CAS retaining charge until actual bytes absent; postpurge404 rather than410. Not automatically L2. Determine whether owner code satisfies each with tests missing, or real source defect remains. Give exact producer/caller/control and smallest coherent SAME24 completion, not eight vague repeated groups.
+
+Also inspect remaining51 core: revoked replay consent/claim/served immutable snapshot fence; cap8 journal full marker+witness+wire-once; explicit-save vs legacy trust and retirement retry; admitted/dispatching/terminal finality; serialized published response through files/cleanup; exact recovery and UNKNOWN; atomic layout prior-pair/409/charge cleanup; both served-catalog seeks/conflict viewport; fixture app/DB/owner isolation. No helper-name/comment credit. Distinguish proven54, missing mandatory assertion, actual residual defect and exhaustive deferred L2/L3; no lowered requirements/new purpose.
+
+Verdict READY_FOR_PREVIEW_FULL only if ALL ordinary mandatory obligations closed; otherwise PARTIAL/NOT_READY with consolidated minimal owner/case repair order and line refs. PREVIEW-FULL is separate, not run now. No B6/B7/Stage C/B/V3 or human PASS, no automatic writer. New429 STOP/no retry/reroute/takeover; Nov27 and all history unchanged.
+
+Placement: this machine (local), current Navia workspace, read-only review.

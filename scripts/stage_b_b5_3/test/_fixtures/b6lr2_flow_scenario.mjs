@@ -38,6 +38,8 @@ function GREEN_RECEIPT() {
     checks: [{ id: "chrome.launchPlan", ok: true }],
     browserTransportAuthority,
     browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+    // This injected preflight models an already reaped Runtime.
+    runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
     actions: {
       chromeLaunchCount: 0,
       visibleWindowCount: 0,

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-exact-owner-disposal/v1",
+  "atUtc": "2026-11-27T17:17:51.329Z",
+  "originalDeleteByUtc": "2026-11-27T18:00:00Z",
+  "withinOriginalCap": true,
+  "roots": [
+    {
+      "rootRef": "ff7b51dffcda26d0abf92d11ff0efa0a7f859244b61754d5f1c90828a340ae7d",
+      "ownerReceiptSha256": "a0f3f82dbcf2a72907ef44b0f3a0e7e6a4ffe3bebbc48053551615b2843a57e3",
+      "removed": true
+    },
+    {
+      "rootRef": "a13973a5b3eab54db33539bca2499cc1c8e9ef35d55c4d47a9a5a81ebcc955d5",
+      "ownerReceiptSha256": "0cf6ed13139bad02fd343c195b2b090ca292e5262020e90c0fa2f16b18430555",
+      "removed": true
+    }
+  ],
+  "remainingOwnedProcessCount": 0,
+  "processAuditScope": "original_owned_tracker_and_readable_proc_cwd_exe_argv_no_global_environment_reads",
+  "runtimePortFree": true,
+  "allRootsAbsent": true,
+  "originalInstalledSoftwareUntouched": true,
+  "persistentUserCredentialUntouched": true,
+  "noPrefixCleanup": true,
+  "noUnrelatedProcessSignal": true
+}

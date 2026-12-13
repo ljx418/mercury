@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-hpreview-synthesis-neutral-closeout/v1",
+  "diagnosticId": "hpreview-synthesis-neutral-20261207T041500Z",
+  "basisRunId": "gc-b6b-20261206T165407Z",
+  "successorRunId": "gc-b6b-20261207T042000Z",
+  "planSha256": "f5a565dbe404aa8b2d9b64cf7b5531a575d55febb8cabf6405da8f7fffcf722a",
+  "sharedStartNumber": 9,
+  "finishedAtUtc": "2026-12-07T04:18:23.122Z",
+  "providerMetadataSha256": "346013e8985a34b9bbc2d13a267724efa2bb58c08254853dc4e548f7979a7c24",
+  "observed": {
+    "requestCount": 1,
+    "upstreamHttpStatus": 200,
+    "recipientMatched": true,
+    "neutralResponseValid": true,
+    "failureClass": "none"
+  },
+  "resource": {
+    "started": true,
+    "exitObserved": true,
+    "exitCode": 0,
+    "signal": null,
+    "processGroupClosed": true,
+    "rootAbsent": true
+  },
+  "available": true,
+  "candidate": false,
+  "stagePass": false
+}

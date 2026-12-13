@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "navia-human-preview-preparation-admission/v1",
+  "atUtc": "2026-11-24T13:51:28.051Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "purpose": "docs/active/project/design/gc-stage-c-visual-workspace/206-h-preview-real-authorization-request.json",
+  "independent": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "actualResult": "READY for bounded H-PREVIEW preparation, subject to prelaunch bindings. Both findings closed, no remaining blocker in delta.",
+    "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/232-preview-review-correction-source-and-qualification.json",
+    "sourceFreezeSha256": "afc340015375ee550fbec44fd79b5a882f5418512a03b332873670b70fb92301",
+    "actualAffected29Direct0": true,
+    "originalNotReadyRetained": "docs/active/project/design/gc-stage-c-visual-workspace/231-preview-operator-qualified-independent-review.json"
+  },
+  "status": "ACTUAL_BLOCKED_TERMINAL_CLEANED",
+  "owner": "Codex",
+  "runId": "h-preview-20261124T135128Z-5d1c5ba2",
+  "authorizationId": "authorization-h-preview-20261124T135128Z-5d1c5ba2",
+  "root": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156",
+  "paths": {
+    "composition": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/composition",
+    "private": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/private",
+    "evidence": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/evidence",
+    "stage": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/stage",
+    "home": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/home",
+    "tmp": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/tmp"
+  },
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "nonCandidate": true
+  },
+  "tools": {
+    "python": {
+      "path": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "sha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f"
+    },
+    "browser": {
+      "path": "/home/administrator/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+      "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f"
+    },
+    "node": {
+      "path": "/usr/bin/node",
+      "sha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d"
+    }
+  },
+  "build": {
+    "path": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/extension-build",
+    "authority": "docs/active/project/design/gc-stage-c-visual-workspace/214-residual-source-admission-and-before.json",
+    "artifacts": 99,
+    "artifactSetSha256": "39288c86d166612d338409b0321e0876ae4bddf146d5dc9ad2df13399a0cc58a"
+  },
+  "composition": "Existing materializeExecutionSnapshot copies source232 into fresh composition; replace only own extensionBuild subtree with exact99. A composition-only excluded .venv link to original toolRoot supplies legacy tool identity metadata; final snapshot carries no .venv, and actual Runtime uses separately pinned prepared native312 venv through dependency authority.",
+  "preparation": "Existing prepareCandidate utility: final new manifest, snapshot-native Node contract probe, dependency binding. No official six-source sequencer/preflight candidate claim; real offline Runtime readiness9 retained229, actual runner own health still required. No Cookie/key/browser/Provider/real media during preparation.",
+  "livePreconditions": [
+    "Actual source232 all2090 and exact build99 hash checks",
+    "Prepared snapshot/contract probe/dependency parity all true",
+    "Exact qualified native312 path preserved, no realpath launch alias",
+    "Pinned Linux Chromium, owned muted browser",
+    "Fresh marker by existing consumeAuthorization owner; only order5 child consumed",
+    "No test-only environment boundaries, borrowed resources or stale roots"
+  ],
+  "limits": {
+    "sources": 1,
+    "graphCompletions": 1,
+    "synthesisAndGraphRequests": 8,
+    "sessionMaxMilliseconds": 7200000,
+    "retries": 0,
+    "reserves": false,
+    "sequencer": false,
+    "blindReview": false,
+    "stagePass": false
+  },
+  "cleanup": "Existing runner sole browser/Runtime/profile/scratch finalizer; exact owned composition/snapshot/transients after end or failure, retain only compliant private products/receipts until Nov27, no prefix deletes.",
+  "liveActivated": false,
+  "externalActionsSoFar": 0,
+  "actualPreparation": {
+    "file": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/preparation-result.json",
+    "sha256": "6dafd54255725cfc27693381085e52a3bde3bacd72c6395bc1c6e6ce12c092f3",
+    "directExit": 0,
+    "snapshotFiles": 642,
+    "sourceFiles": 2090,
+    "buildFiles": 99,
+    "contractProbeOk": true,
+    "externalActions": 0,
+    "authorizationConsumed": false
+  },
+  "actualPrelaunchBindings": {
+    "file": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/prelaunch-bindings.json",
+    "sha256": "4c1dfdce8cd33b8ee9e98b84a740213f1050a3f989ac1842392409db7a24bf8e",
+    "directExit": 0,
+    "sourceFiles": 2090,
+    "snapshotFiles": 642,
+    "buildFiles": 99,
+    "dependencyParity": true,
+    "runtimePortFree": true,
+    "stageFresh": true,
+    "unboundExecutableInputs": 0
+  },
+  "liveAdmittedAtUtc": "2026-11-24T13:59:49.419Z",
+  "liveOperator": "Existing runner from prepared sealed snapshot, exact --human-preview=1 --order=5 --bvid=BV1HTbi6LERi --display-mode=v2; existing parent authorization owner, no sequencer",
+  "actualLive": {
+    "execSessionId": 74837,
+    "status": "TERMINAL_BLOCKED_NOT_READY",
+    "startedAtUtc": "2026-11-24T14:01:15.073Z",
+    "controlFile": "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156/live-control.json",
+    "controlSha256": "d8252a44a238d135c7e1a654b523d873a8f58c9eaf6604b3e125fab885c35316",
+    "parentPid": 1579951,
+    "runnerPid": 1579958,
+    "runnerStart": "12284942",
+    "authorizationConsumed": true,
+    "grantsIssued": 6,
+    "onlyOrder5Admitted": true,
+    "sourceWritesAllowed": false,
+    "result": "docs/active/project/design/gc-stage-c-visual-workspace/234-human-preview-actual-blocked-causal-status.json",
+    "readyObserved": false,
+    "ownedLeakSightings": 0,
+    "allOwnedTransientsRemoved": true
+  }
+}

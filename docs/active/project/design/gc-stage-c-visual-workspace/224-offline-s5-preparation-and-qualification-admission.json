@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "navia-offline-s5-qualification-admission/v1",
+  "atUtc": "2026-11-24T12:30:06.377Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "offlineGrant": "docs/active/project/design/gc-stage-c-visual-workspace/213-user-offline-s5-qualification-approval.json",
+  "freeze": "docs/active/project/design/gc-stage-c-visual-workspace/223-current-source-and-guard-freeze.json",
+  "freezeSha256": "79ce474be85cd7a6362e14a80abf0a96c09efd4ad42e8107925d300e6ebdbe77",
+  "status": "TERMINAL_CURRENT_S5_QUALIFIED",
+  "runId": "s5-current-20261124T123006-10eeedf0",
+  "root": "/tmp/navia-s5-current-20261124T123006-10eeedf0",
+  "ownedRoot": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned",
+  "rootMustBeFresh": true,
+  "owner": "Codex sole operator",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "noHistoricalRetentionExtension": true,
+  "deadlineSeconds": 1800,
+  "environment": {
+    "PATH": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/home",
+    "XDG_CACHE_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/cache",
+    "XDG_CONFIG_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/config",
+    "XDG_DATA_HOME": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/data",
+    "TMPDIR": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/tmp",
+    "NAVIA_DB_PATH": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/navia.sqlite3",
+    "NAVIA_VISION_PROVIDER_DB_PATH": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/vision-provider.sqlite3",
+    "NAVIA_MEDIA_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-tasks",
+    "NAVIA_MEDIA_ASR_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-asr-tasks",
+    "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-downloads",
+    "NAVIA_ASR_TASK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/runtime/media-asr-tasks",
+    "NAVIA_ASR_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/models/asr",
+    "NAVIA_BUNDLED_ASR_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/models/bundled-asr",
+    "NAVIA_MEDIA_TOOL_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/managed-tools",
+    "NAVIA_VALIDATION_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned",
+    "NAVIA_VALIDATION_RUN_ID": "s5-current-20261124T123006-10eeedf0",
+    "NAVIA_VALIDATION_NETWORK_ROOT": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/network",
+    "NAVIA_VALIDATION_GUARD_SOURCE_SHA256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+    "NAVIA_VALIDATION_TRAMPOLINE_SHA256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "NAVIA_VALIDATION_GUARD_ROOT": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb",
+    "PYTHONPATH": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "NAVIA_RUNTIME_PYTHON": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+    "NAVIA_OPERATOR_NODE_BINDING": "{\"python\":\"/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python\",\"pythonSha256\":\"3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f\",\"ownedRoot\":\"/tmp/navia-s5-current-20261124T123006-10eeedf0/owned\",\"runId\":\"s5-current-20261124T123006-10eeedf0\",\"rootNames\":[\"HOME\",\"XDG_CACHE_HOME\",\"XDG_CONFIG_HOME\",\"XDG_DATA_HOME\",\"TMPDIR\",\"NAVIA_DB_PATH\",\"NAVIA_VISION_PROVIDER_DB_PATH\",\"NAVIA_MEDIA_TASK_ROOT\",\"NAVIA_MEDIA_ASR_TASK_ROOT\",\"NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT\",\"NAVIA_ASR_TASK_ROOT\",\"NAVIA_ASR_ROOT\",\"NAVIA_BUNDLED_ASR_ROOT\",\"NAVIA_MEDIA_TOOL_ROOT\",\"NAVIA_VALIDATION_NETWORK_ROOT\"],\"carrier\":\"/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py\",\"carrierSha256\":\"c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949\",\"guard\":\"/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py\",\"guardSha256\":\"ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e\",\"runtimeRoot\":\"/mnt/c/workspace/navia/services/local-runtime\",\"appSha256\":\"9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f\"}"
+  },
+  "binding": {
+    "python": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+    "pythonSha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f",
+    "ownedRoot": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned",
+    "runId": "s5-current-20261124T123006-10eeedf0",
+    "rootNames": [
+      "HOME",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME",
+      "XDG_DATA_HOME",
+      "TMPDIR",
+      "NAVIA_DB_PATH",
+      "NAVIA_VISION_PROVIDER_DB_PATH",
+      "NAVIA_MEDIA_TASK_ROOT",
+      "NAVIA_MEDIA_ASR_TASK_ROOT",
+      "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT",
+      "NAVIA_ASR_TASK_ROOT",
+      "NAVIA_ASR_ROOT",
+      "NAVIA_BUNDLED_ASR_ROOT",
+      "NAVIA_MEDIA_TOOL_ROOT",
+      "NAVIA_VALIDATION_NETWORK_ROOT"
+    ],
+    "carrier": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py",
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "guard": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py",
+    "guardSha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+    "runtimeRoot": "/mnt/c/workspace/navia/services/local-runtime",
+    "appSha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f"
+  },
+  "tools": [
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py",
+      "sha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py",
+      "sha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/stageb_assets.py",
+      "sha256": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_probe.py",
+      "sha256": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1"
+    },
+    {
+      "file": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "sha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f"
+    },
+    {
+      "file": "/usr/bin/node",
+      "sha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d"
+    }
+  ],
+  "assetConfiguration": {
+    "sourceAsrRoot": "/mnt/c/workspace/navia/.navia/asr",
+    "ownedAsrRoot": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/stageb-readiness-asr",
+    "browserRoot": "/home/administrator/.cache/ms-playwright",
+    "browserExecutable": "/home/administrator/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+    "runtimeRoot": "/mnt/c/workspace/navia/services/local-runtime",
+    "receiptPath": "/tmp/navia-s5-current-20261124T123006-10eeedf0/owned/stageb-assets.json"
+  },
+  "installedDownloader": {
+    "source": "/mnt/c/workspace/navia/.navia/managed-tools/versions/yt-dlp/2026.08.19/1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6/yt-dlp",
+    "version": "2026.08.19",
+    "bytes": 3072469,
+    "sha256": "1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6",
+    "mode": "Copy existing verified bytes only, fresh normal active manifest; no download/install/upgrade"
+  },
+  "steps": [
+    "Fresh0700 DATA roots and receipt marker",
+    "Exact tool/source checks; no ambient credentials or configuration",
+    "Existing unchanged isolation probe through exact new carrier/guard, no-app/inert guards/owned loopback only",
+    "Existing unchanged stageb_assets prepare through exact new carrier/guard; real catalog byte/hash checks and fresh ordinary selection",
+    "One complete b6b_semantic_binding_diagnostic Node file with explicit pinned S5 carrier binding, no automatic Node interception claim",
+    "Verify owned asset identities/source/tool bindings after run; capture original exits/custody/cleanup",
+    "Remove exact newly copied model assets and fresh mutable roots after preserving receipts; retain only compliant new diagnostic DATA until fixed deadline"
+  ],
+  "commands": {
+    "guardProbe": {
+      "kind": "script",
+      "payload": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_probe.py",
+      "tail": []
+    },
+    "assetPrepare": {
+      "kind": "script",
+      "payload": "/home/administrator/navia-private/b6ae-c/wrappers/stageb_assets.py",
+      "mode": "prepare"
+    },
+    "S5": {
+      "cwd": "/mnt/c/workspace/navia",
+      "executable": "/usr/bin/node",
+      "argv": [
+        "--test",
+        "--test-concurrency=1",
+        "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+      ]
+    }
+  },
+  "S5Activated": true,
+  "S5Consumed": true,
+  "externalActionsAllowed": false,
+  "noCookieKeysBrowserProviderRealMedia": true,
+  "stagePass": false,
+  "actualExecSessionId": 81920,
+  "startedReceipt": "/tmp/navia-s5-current-20261124T123006-10eeedf0/s5-start.json",
+  "actualPreparationExits": {
+    "guardProbe": 0,
+    "assetPrepare": 0
+  },
+  "assetRetentionDuringBatch": "Fresh owned copies may remain within this fixed-deadline qualification root for the planned same-build readiness consumer; remove on failure or after the complete admitted readiness lane, never extend retention.",
+  "actualResult": "docs/active/project/design/gc-stage-c-visual-workspace/226-actual-current-s5-qualification-results.json"
+}

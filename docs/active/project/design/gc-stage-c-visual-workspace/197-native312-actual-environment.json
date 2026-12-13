@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "navia-preview-native-environment-actual/v1",
+  "atUtc": "2026-11-24T06:54:14.367Z",
+  "admission": "docs/active/project/design/gc-stage-c-visual-workspace/196-native312-environment-remediation.json",
+  "root": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312",
+  "venv": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv",
+  "source": {
+    "version": "3.12.3",
+    "matchesProductionVersion": true,
+    "url": "https://www.python.org/ftp/python/3.12.3/Python-3.12.3.tar.xz",
+    "sha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+    "digestProvenance": "Official HTTPS published .sigstore messageDigest fetched2026-11-24; artifact digest must match. Full Sigstore signature verification not claimed.",
+    "releasePage": "https://www.python.org/downloads/release/python-3123/"
+  },
+  "interpreter": {
+    "file": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/python/bin/python3.12",
+    "sha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f",
+    "version": "3.12.3",
+    "productionMinorAndPatchMatched": true
+  },
+  "packages": {
+    "packages": [
+      {
+        "file": "libsqlite3-0_3.45.1-1ubuntu2.8_amd64.deb",
+        "bytes": 701602,
+        "sha512": "40bff7812a9ee0064bc00efc8740755f1a75ce6f72dd22a2737a948c015b368f4befbe80a106eeae496df4b4105e787a775535fa7b29a20dddc09cd746ff2eb1"
+      },
+      {
+        "file": "libsqlite3-dev_3.45.1-1ubuntu2.8_amd64.deb",
+        "bytes": 910716,
+        "sha512": "9fffb8af16ce14a6e4085dc0e1e6d2a87ec82c053b7406941892a0f83a3e02a900c357d576002536cc025c5c155b12d8f1eb77963d206f2b32c640c2ef85aac2"
+      },
+      {
+        "file": "libffi-dev_3.4.6-1build1_amd64.deb",
+        "bytes": 62802,
+        "sha512": "76b4324621eb585901eb47c9a9de7bf0e9cc23ce9b853f8d02941ce819970c5d1383ab1afa7e36d233152d3c96f681eeeebc8d1114917d28a7d26cdb44307a17"
+      },
+      {
+        "file": "libffi8_3.4.6-1build1_amd64.deb",
+        "bytes": 24718,
+        "sha512": "097908fb2ca434aee69d7267ad55936d8a7ffe565b9772cef58a90c7c921befe7bc32b8e8b1341283bb402f1b1f81f787fa408195be7e5b96a5c33bdae34eae4"
+      },
+      {
+        "file": "libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb",
+        "bytes": 34562,
+        "sha512": "be14cf558039f16504c5c147611a382df885bac634c971dd128ba6589bf711df17cda10ba11587cd751c81e9e92454acdf8baf43a85210190529b5a52bcd7aee"
+      },
+      {
+        "file": "libbz2-dev_1.0.8-5.1ubuntu0.1_amd64.deb",
+        "bytes": 33608,
+        "sha512": "41201c54bdbae5566c447add93fe8be6a46cf50f5fea483ea22a39cf86bd64a3c4dcae030524e765031caa15e5b3aaa0e0011398f4d72e9ae825a714af0b3260"
+      },
+      {
+        "file": "liblzma-dev_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+        "bytes": 176184,
+        "sha512": "98fee00e94c803497aaad8c58adba08d8bfb2638da6b19eacd02181d4ec7962fe5f76b3f7d4b0b3d66cd1ea7786ec85e1aae4d5c9e996c2f30c1699d7cbf1d2d"
+      },
+      {
+        "file": "liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb",
+        "bytes": 127704,
+        "sha512": "701019e34b47296112be054e821335f5b0670d017b9e1306bf0cfee1f7b73141f16f9c9bdc1f5d6801396b43c3043ba6b4dbf1251178fb7ea3e7057cc3739219"
+      }
+    ],
+    "extractedToOwnedSysrootOnly": true,
+    "systemPackagesChanged": false
+  },
+  "actual": {
+    "configureExit": 0,
+    "makeExit": 0,
+    "altinstallExit": 0,
+    "venvExit": 0,
+    "pureAntlrInstallExit": 0,
+    "otherBinaryDependencyInstallExit": 0,
+    "dependencyCheckExit": 0,
+    "coldProbeExit": 0,
+    "realMemfdCloexecSealProbeExit": 0,
+    "version": "3.12.3",
+    "coldPassed": true,
+    "memfdCreate": true,
+    "avVersion": "19.0.1",
+    "avWheel": "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: false\nTag: cp312-abi3-manylinux_2_28_x86_64\n\n",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "antlr4-python3-runtime",
+        "version": "4.9.3"
+      },
+      {
+        "name": "anyio",
+        "version": "4.15.1"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "av",
+        "version": "19.0.1"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.7.22"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.2"
+      },
+      {
+        "name": "click",
+        "version": "8.5.0"
+      },
+      {
+        "name": "colorlog",
+        "version": "6.12.0"
+      },
+      {
+        "name": "cryptography",
+        "version": "50.0.2"
+      },
+      {
+        "name": "ctranslate2",
+        "version": "4.8.2"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.142.4"
+      },
+      {
+        "name": "faster-whisper",
+        "version": "1.2.1"
+      },
+      {
+        "name": "filelock",
+        "version": "4.0.12"
+      },
+      {
+        "name": "flatbuffers",
+        "version": "25.12.19"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.7.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1"
+      },
+      {
+        "name": "huggingface_hub",
+        "version": "1.33.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "jaraco.classes",
+        "version": "3.4.0"
+      },
+      {
+        "name": "jaraco.context",
+        "version": "6.1.2"
+      },
+      {
+        "name": "jaraco.functools",
+        "version": "4.6.0"
+      },
+      {
+        "name": "jeepney",
+        "version": "0.9.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "keyring",
+        "version": "25.7.0"
+      },
+      {
+        "name": "more-itertools",
+        "version": "11.1.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.3"
+      },
+      {
+        "name": "omegaconf",
+        "version": "2.3.1"
+      },
+      {
+        "name": "onnxruntime",
+        "version": "1.28.0"
+      },
+      {
+        "name": "opencv-python",
+        "version": "5.0.0.93"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pillow",
+        "version": "12.3.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "protobuf",
+        "version": "7.36.2"
+      },
+      {
+        "name": "pyclipper",
+        "version": "1.4.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.5"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.3"
+      },
+      {
+        "name": "rapidocr",
+        "version": "3.9.2"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1"
+      },
+      {
+        "name": "SecretStorage",
+        "version": "3.5.0"
+      },
+      {
+        "name": "shapely",
+        "version": "2.2.0"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.7.0"
+      },
+      {
+        "name": "tokenizers",
+        "version": "0.23.2"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0"
+      },
+      {
+        "name": "websockets",
+        "version": "17.2"
+      }
+    ]
+  },
+  "guards": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true
+    }
+  ],
+  "systemFilesChanged": false,
+  "sourceAndNativeCapabilityValid": true,
+  "fullNativeDecodeStillUnverified": true,
+  "targetTestsRun": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "administrativeAttemptsRetained": [
+    {
+      "kind": "initial apt URI query in already-downloaded directory returned no rows",
+      "exit": 1,
+      "packageExtractionStarted": false
+    },
+    {
+      "kind": "read-only process audit inline syntax error",
+      "exit": 1,
+      "signalsSent": 0,
+      "filesWritten": 0
+    }
+  ],
+  "fullPassed": false,
+  "stagePass": false
+}

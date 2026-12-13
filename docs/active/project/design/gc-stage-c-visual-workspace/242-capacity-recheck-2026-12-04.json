@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-hpreview-capacity-recheck/v1",
+  "checkedAtUtc": "2026-12-04T04:12:23.262Z",
+  "measurement": {
+    "method": "production checkDiskReserve on designated temporary filesystem",
+    "filesystemClass": "WSL ext4 temporary filesystem",
+    "availableBytes": 22574030848,
+    "prelaunchMinimumBytes": 8589934592,
+    "duringOperationMinimumBytes": 8589934592,
+    "passedAtMeasurementTime": true,
+    "ownedOperationRootCreated": false
+  },
+  "limits": {
+    "headlessShellSigtrap": "L2_ENVIRONMENTAL_NOT_QUALIFIED; consumed one-shot is not repeated",
+    "liveActions": false,
+    "capacityIsAuthorization": false,
+    "capacityGuaranteesFutureAvailability": false
+  },
+  "runtimeRequirement": "Recheck immediately before any future operation and enforce the existing five-second watchdog; stop if free space falls below 8 GiB."
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-route-a-preflight-offline-closeout/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "result": "OFFLINE_PREFLIGHT_READY_ONLY",
+  "scopeReview": "docs/active/project/design/stage-c-route-a-offline-scope-review.json",
+  "finalIndependentReview": {
+    "agentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+    "result": "READY on static review for the Route A preflight-only source delta",
+    "productionSourceChangedAfterReview": false,
+    "postReviewTestOnlyChange": "Synthetic bridge forwards SIGTERM and awaits its operator",
+    "delegatedLaunchQualified": false,
+    "liveActions": false
+  },
+  "finalPins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "46184604f59a44d6e2a2e4972b03b44892ac3671378021247f876e534a4c1e76",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "2433ef227d30e65efbc3b321050ea67d61db5b1155ea03672c4d14180ea87874",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "87edefb0ddbac6c50f9e5c461596d5d2f0125b1e3d38f24120ab8ac9af23b5b0",
+    "scripts/stage_b_b5_3/prepare_candidate.mjs": "b4173e2b1576c1a53cd66f8242ea4706498785e79dc1f1f908f3062119525760",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "e8cb6437f4ea671ccebfe554432e0bc595418fa60166c6ad2415b1f8d7bd2876",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "a138a04b6acd831474b1ef6e7d5b9b4ba590c849dac8966fdc840881a9d8245a"
+  },
+  "verification": {
+    "governancePytest": { "passed": 85, "exitCode": 0 },
+    "loopbackOnlyNodeConsolidated": { "passed": 7, "exitCode": 0 },
+    "postReviewAdmittedFixtureRetest": { "passed": 1, "exitCode": 0 },
+    "admittedBoundedEntry": {
+      "syntheticAdmissionAndAttemptStore": true,
+      "bridgeAndPreparationAreFixtures": true,
+      "productionPreflightRequestedOrders": [5, 6],
+      "childExitCode": 1,
+      "publishedFailureCheck": "metadata.binding",
+      "normalTerminalCollisionPreserved": true,
+      "runnerDispatched": false,
+      "ownedRootRemoved": true
+    },
+    "formalPrepareOnlyCliRequestedOrders": [1, 2, 3, 4, 5, 6]
+  },
+  "consumedRunPreserved": "gc-b6b-20261206T051016Z",
+  "externalActions": { "realCookieReads": 0, "realBrowser": 0, "realRuntime": 0, "realProvider": 0, "realMedia": 0, "realGrantConsumption": 0 },
+  "needsFreshDelegatedAdmission": true,
+  "hPreviewReady": false,
+  "stagePass": false
+}

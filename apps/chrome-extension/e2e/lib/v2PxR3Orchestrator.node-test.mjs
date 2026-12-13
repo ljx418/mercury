@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { ensureFreshOutputRoot, portableArgv } from "../run-v2-px-r3-validation.mjs";
 
@@ -12,7 +13,9 @@ test("requires an empty output root and emits only portable argv", () => {
   fs.writeFileSync(path.join(output, "occupied"), "x");
   assert.throws(() => ensureFreshOutputRoot(output), /must be empty/);
   const runRoot = "/private/source/run";
-  const args = portableArgv(["node", "/mnt/c/workspace/navia/apps/chrome-extension/e2e/tool.mjs", "--run-root", runRoot, "--output-root", output], runRoot, output);
+  const repoRoot = fileURLToPath(new URL("../../../../", import.meta.url));
+  const sourceTool = path.join(repoRoot, "apps/chrome-extension/e2e/tool.mjs");
+  const args = portableArgv(["node", sourceTool, "--run-root", runRoot, "--output-root", output], runRoot, output);
   assert.equal(args.join(" ").includes(runRoot), false);
   assert.equal(args.join(" ").includes(output), false);
   assert.equal(args.join(" ").includes("/mnt/c/workspace/navia"), false);

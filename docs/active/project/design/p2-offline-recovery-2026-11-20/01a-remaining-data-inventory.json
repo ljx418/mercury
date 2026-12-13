@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "navia-expired-data-metadata-inventory/v1",
+  "atUtc": "2026-11-20T03:36:43.508Z",
+  "deadlineUtc": "2026-11-18T08:09:59.689Z",
+  "late": true,
+  "rows": [
+    {
+      "rootId": "b6-method-custody-20261115T091308Z",
+      "policyReference": "291/294 retained41 archive",
+      "state": "already_absent",
+      "rootReference": "3ef41d0606179c6e34a19dca85e9b1fe4303054156f4507b5b9d447364159f40"
+    },
+    {
+      "rootId": "b6b-20261115T133115Z",
+      "policyReference": "309/313 current interrupted operation",
+      "state": "already_absent",
+      "rootReference": "3f96fdcafbc43dd83758a1cc699527d0079bcdd19b93463714fc27e1d2c3f8a8"
+    },
+    {
+      "rootId": "b6b-r3-authority-20261115T145647Z",
+      "policyReference": "309/312 authority receipt",
+      "state": "already_absent",
+      "rootReference": "88406e96ecf904e617e124c0d4f773771f2249a309c87545ab0d4aae73ea70ce"
+    },
+    {
+      "rootId": "b6b-20261114T025715Z",
+      "policyReference": "137/139/141 spent six-source DATA",
+      "state": "already_absent",
+      "rootReference": "3caac666ea252cbfec83e6e168a255fff3c92e5dfe9378fbea1f7717dd3fcb79"
+    },
+    {
+      "rootId": "b6b-r3-authority-20261114T034716Z",
+      "policyReference": "137/139/141 authority DATA",
+      "state": "already_absent",
+      "rootReference": "b23958da3f5d2ddcc611e675c8b84f4ce0b8260ee8876acc056cbe16b80b980a"
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T084100Z",
+      "policyReference": "control.previousT107Q0NegativeVerification",
+      "state": "already_absent",
+      "rootReference": "f07b5dd7d37087f7d72fc32f92f0377eddb14236f4ffefb82148e98e84b309ef"
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T125116Z",
+      "policyReference": "control.previousT107Q002NegativeVerification",
+      "state": "already_absent",
+      "rootReference": "08cdfdad6ea96ffaa137e5609345827eb02e9dc3f324f4c9d5f47183552e5cc1"
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T131508Z",
+      "policyReference": "control.completedT107Q003Verification / Runtime03",
+      "state": "present_owned",
+      "rootReference": "bc858a7f4bbd2cb80a515df07a8a737cbf1914a7d08fd7edd68a7d8b3375ce34",
+      "identity": {
+        "dev": 2112,
+        "ino": 815853,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1795145335531.882,
+        "ctimeMs": 1795145335531.882
+      },
+      "counts": {
+        "file": 6199,
+        "directory": 6666,
+        "symlink": 817,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 7935736284,
+      "metadataInventorySha256": "a33d196f6acf4856d4605a009088f7c1400c5ff47f65e8e118ecd9305f62c109",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-causal-qualification-20261115T025449Z",
+      "policyReference": "control.previousT107Causal01NegativeVerification",
+      "state": "present_owned",
+      "rootReference": "9e422f3dcf5d756ee9b3740c1f982f587aeb33293c7775d1cee775911919fdb5",
+      "identity": {
+        "dev": 2112,
+        "ino": 3064642,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794711869689.492,
+        "ctimeMs": 1794711869689.492
+      },
+      "counts": {
+        "file": 47,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 4407083,
+      "metadataInventorySha256": "e87fe12eda96b142821314f1386a3b9ad9b2052a0dbf3ee407a8b6718948e887",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-attribution-qualification-20261115T032256Z",
+      "policyReference": "control.previousAttribution02Verification",
+      "state": "present_owned",
+      "rootReference": "6697d7aa5107aa52efb78a613621d427a54661314f1c1906ec74e185311718e3",
+      "identity": {
+        "dev": 2112,
+        "ino": 3065334,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794713442706.9067,
+        "ctimeMs": 1794713442706.9067
+      },
+      "counts": {
+        "file": 47,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 4409152,
+      "metadataInventorySha256": "f9e4929f52c06edb6634c772f4b23d13347b330ea4f929502d1cc67e9e547170",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-census-qualification-20261115T054306Z",
+      "policyReference": "control.previousCensus01Verification",
+      "state": "present_owned",
+      "rootReference": "58e7e3cc2e8f519b6ce066d22330e7879a7a36b5cdce3915f87e9a5719e42cce",
+      "identity": {
+        "dev": 2112,
+        "ino": 3069699,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794721767257.0417,
+        "ctimeMs": 1794721767257.0417
+      },
+      "counts": {
+        "file": 48,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 4426149,
+      "metadataInventorySha256": "5868f7274dcd4f82483b218ea5d16b3922c099a7595a3adb3b8e28b11ec5ae5e",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-v6-qualification-20261115T061708Z",
+      "policyReference": "control.previousV6ContractVerification",
+      "state": "present_owned",
+      "rootReference": "60159e7f38e4c3c703e8a39a6a4625e24a32366e5aa8caa70838c74b82817cc5",
+      "identity": {
+        "dev": 2112,
+        "ino": 3073775,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794723783922.0068,
+        "ctimeMs": 1794723783922.0068
+      },
+      "counts": {
+        "file": 48,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 4400307,
+      "metadataInventorySha256": "cb549f74f17c0dfd367cf23a7c9cd5387cc1fa2513ac754d6616ab4d3b7a5ede",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-v6-full-runtime-20261115T062436Z",
+      "policyReference": "control.previousV6FullRuntimeVerification",
+      "state": "present_owned",
+      "rootReference": "bb835c41fb49218eafe84ce9e344fdb1cdb5c77deb678a7241e5daee2a0e4fdb",
+      "identity": {
+        "dev": 2112,
+        "ino": 2297265,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794728931136.697,
+        "ctimeMs": 1794728931136.697
+      },
+      "counts": {
+        "file": 8670,
+        "directory": 8655,
+        "symlink": 1024,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 8044300438,
+      "metadataInventorySha256": "977631b04f6c2c56ee8194d6e6dc3f277f4d8b548cca1f7af3405516dd2cf6e4",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-t107-v6-readiness-20261115T075049Z",
+      "policyReference": "control.codexVerification P1 Node actual",
+      "state": "present_owned",
+      "rootReference": "063b86931564013d4153605b13fda0db808c82b01537d1f2bd56e47715d048af",
+      "identity": {
+        "dev": 2112,
+        "ino": 3073804,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794729761961.9397,
+        "ctimeMs": 1794729761961.9397
+      },
+      "counts": {
+        "file": 55,
+        "directory": 41,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 4169598,
+      "metadataInventorySha256": "8df33661d18b6a6bc83ad9214c05c93fbbf77457c52933c619f30c0e569a2d87",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-signal-finality-qualification-20261113T155148Z",
+      "policyReference": "control.previousCodexVerificationBeforeT107",
+      "state": "present_owned",
+      "rootReference": "e409fbff855c019cff4d041e34169205632f68f896afae439071ac36c0e29fc8",
+      "identity": {
+        "dev": 2112,
+        "ino": 2913061,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794590918602.9563,
+        "ctimeMs": 1794590918602.9563
+      },
+      "counts": {
+        "file": 205,
+        "directory": 74,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 7763723,
+      "metadataInventorySha256": "7cf10c7261ded645bbb79c3c309c58d88f65fdbfa3928a694d8ecfaf79558c68",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-f0",
+      "policyReference": "control.evidenceFirstWitness",
+      "state": "present_owned",
+      "rootReference": "29bb2855b49a4b230f5a01c2cc70f9d0466ac462136364dd9fe16c3d70329b9c",
+      "identity": {
+        "dev": 2112,
+        "ino": 2224748,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794455639303.88,
+        "ctimeMs": 1794455639303.88
+      },
+      "counts": {
+        "file": 53,
+        "directory": 58,
+        "symlink": 4,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 5248347,
+      "metadataInventorySha256": "389b251e70b5b5227a879cc6cfb489676c213cb726c521ea66336e4ca96fe464",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-codex28",
+      "policyReference": "control.codexVerificationHistory / privateQualification",
+      "state": "present_owned",
+      "rootReference": "8e386306994d525fb153b03a71fa7baa45f5795246818ef2a41f3eac4f26eff4",
+      "identity": {
+        "dev": 2112,
+        "ino": 1041132,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794503524602.1172,
+        "ctimeMs": 1794503524602.1172
+      },
+      "counts": {
+        "file": 28693,
+        "directory": 29997,
+        "symlink": 3401,
+        "fifo": 6,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 24875121227,
+      "metadataInventorySha256": "f6ad476c89003f2692f47e4cc5698939dedda4c866319287f9caf6740ca16c57",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-final18",
+      "policyReference": "control.consolidatedOffWitness",
+      "state": "present_owned",
+      "rootReference": "8bb5b5364b7e6eb8a1b3df8a97fb84716930bbbdfcf0186b7245bd5a15a273dd",
+      "identity": {
+        "dev": 2112,
+        "ino": 2298029,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794458532653.6672,
+        "ctimeMs": 1794458532653.6672
+      },
+      "counts": {
+        "file": 120,
+        "directory": 298,
+        "symlink": 21,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 16072654,
+      "metadataInventorySha256": "ca29bac6c7433667167fdd27dd7784dab659eac993af6beb882d7841dd9f63fe",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-final22",
+      "policyReference": "control.serialVerification",
+      "state": "present_owned",
+      "rootReference": "b5e640a8ad81a91877e7e27213f36e07ab8c0a1b3ad75bd2356c29d01c4a3bcd",
+      "identity": {
+        "dev": 2112,
+        "ino": 2224774,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794459455321.9634,
+        "ctimeMs": 1794459455321.9634
+      },
+      "counts": {
+        "file": 21,
+        "directory": 16,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 1818346,
+      "metadataInventorySha256": "911c0ce90e820822f895ac63b6e0dd95302c878ad22edee96127d6b95a5c2b97",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z-metadata02",
+      "policyReference": "control.codexVerificationHistory24",
+      "state": "present_owned",
+      "rootReference": "0ba11c6817159bc88afe65d903528d1b032295598e5bcab9660fac3aa0ef90c7",
+      "identity": {
+        "dev": 2112,
+        "ino": 2833726,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794563254716.1946,
+        "ctimeMs": 1794563254716.1946
+      },
+      "counts": {
+        "file": 9533,
+        "directory": 10024,
+        "symlink": 1178,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 8107525941,
+      "metadataInventorySha256": "502168c9fe8af72fd1698a81b387f5507b4e37525a4b9cb4eab588dcf71af4ee",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z-bridge03",
+      "policyReference": "control.codexVerificationHistory30",
+      "state": "present_owned",
+      "rootReference": "766ea277a098356f11b555596d8c5346167fd22dda8e1321f750379b667cbd74",
+      "identity": {
+        "dev": 2112,
+        "ino": 2871670,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794568935476.488,
+        "ctimeMs": 1794568935476.488
+      },
+      "counts": {
+        "file": 205,
+        "directory": 74,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 7759048,
+      "metadataInventorySha256": "9b8c4ed837eeb1fa89303d8f20466bc820a4d57e27479f4750e50983d7d1f7aa",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z",
+      "policyReference": "control.orcaStageCProgression qualification original cap",
+      "state": "present_owned",
+      "rootReference": "73b86c590457ba021e2284e72b82e159787fd6088e16408992e226c22d3313bc",
+      "identity": {
+        "dev": 2112,
+        "ino": 2833388,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794541060333.5264,
+        "ctimeMs": 1794541060333.5264
+      },
+      "counts": {
+        "file": 8,
+        "directory": 1,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 936114,
+      "metadataInventorySha256": "76061eb91500aa3f9f7016a0d03aad0c97534589a69f8cbac5e29abae8161857",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-order2-v5-observation-20261112T171839Z",
+      "policyReference": "control.dataPreparation",
+      "state": "present_owned",
+      "rootReference": "9186a402f5d1323e8db135cc4c26a12bebb346fe170ab06aa0e965af571502c2",
+      "identity": {
+        "dev": 2112,
+        "ino": 2826612,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794505825556.5938,
+        "ctimeMs": 1794505825556.5938
+      },
+      "counts": {
+        "file": 36,
+        "directory": 12,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 986934,
+      "metadataInventorySha256": "0c18f3b3a0bc923b82c52213169e23b7e11de07a783c78a2d440b7c4238ab4c7",
+      "payloadBytesRead": false
+    },
+    {
+      "rootId": "b6-order2-causal-observation-20261112T112526Z",
+      "policyReference": "control.dataPreparationHistory0",
+      "state": "present_owned",
+      "rootReference": "3cbb90f77a7c2dca06e5fb7d70c907381a62bea5256486d7cf53cda05c18a1e4",
+      "identity": {
+        "dev": 2112,
+        "ino": 2561785,
+        "uid": 1000,
+        "mode": 448,
+        "mtimeMs": 1794484024773.4238,
+        "ctimeMs": 1794484024773.4238
+      },
+      "counts": {
+        "file": 36,
+        "directory": 12,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "logicalBytes": 976854,
+      "metadataInventorySha256": "db9fa2e2e512fc2fd9d6656dd8513ad9e2077ece1901b1292a07c0a97ecf7bf3",
+      "payloadBytesRead": false
+    }
+  ],
+  "activeReferences": [],
+  "expiredPayloadRead": false,
+  "privateCodeRootsExcluded": true
+}

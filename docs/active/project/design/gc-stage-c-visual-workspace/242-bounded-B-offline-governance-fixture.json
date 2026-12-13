@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "navia-v3-execution-control/v1",
+  "authority": {
+    "prd": "docs/active/project/01-prd.md",
+    "stageGate": "docs/active/project/stage-gates/v3-media-companion.md",
+    "workflow": "docs/active/project/design/development-workflow.spec.md",
+    "continuousPlan": "docs/active/project/design/v3-delivery-plan-2026-11-20.md",
+    "stagePacket": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "currentAuthorization": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/309-p2-r3-r4-single-candidate-admission.md",
+    "currentCheckpoint": "docs/active/project/design/gc-stage-c-visual-workspace/242-source-timeline-causal-workpack.json",
+    "standingRetryAuthorization": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+    "continuityMemory": "docs/active/project/design/agent-continuity-memory.md"
+  },
+  "coordinate": {
+    "version": "V3",
+    "program": "V3-5.10 Media Experience Repair",
+    "stage": "Stage C",
+    "workpack": "H-PREVIEW / selected B bounded audio implementation",
+    "checkpoint": "Actual USER selectedB total10ms/local1ms; exactversionedcontract preparation->independentfreeze->coherentimplementation. No oldfreeze edits or liveactivation.",
+    "state": "offline_package_implementation",
+    "actualExecutionStatus": "bounded_B_contract_frozen_coherent_implementation_active"
+  },
+  "nextClaudeCodeGate": {
+    "id": "H-PREVIEW-SOURCE-CLOCK-DESIGN-20261127",
+    "kind": "codex_user_delivery",
+    "owner": "Codex",
+    "status": "offline_package_implementation",
+    "requiresExplicitUserAuthorization": false,
+    "requiresNewUserAuthorization": false,
+    "entrypoint": "docs/active/project/design/gc-stage-c-visual-workspace/242-source-timeline-causal-workpack.json",
+    "resumePrompt": "docs/active/project/design/v3-next-goal.md",
+    "implementationAllowed": true,
+    "productSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "fullGatesAllowed": false,
+    "designDocumentationAllowed": true,
+    "designDocumentationOwner": "Codex",
+    "allowedDesignFiles": [
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-source-timeline-causal-workpack.json",
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-audio-compatibility.spec.md",
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-audio-test-vectors.json",
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2-proposal.md",
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2",
+      "docs/active/project/design/v3-next-goal.md"
+    ],
+    "scope": "ActualUSERselectedB +independentexactfreeze. Codex sole offlinewriter complete allowners/affectedL0L1. Nativeproof aftercoherentstage; no live/CLI/newProvideraction.",
+    "claudeDispatchAllowed": false,
+    "resumePromptSha256": "02c337c152a66f48bc75e743c0a8380e2415592eee6cc607c4d740975e94dbea",
+    "phaseCompletion": "B_selected_exact_contract_preparation",
+    "materialContractDecisionRequired": false,
+    "materialContractDecisionGiven": true,
+    "contractRoot": "docs/active/project/contracts/gc-audio-timing-bounded-v3",
+    "contractManifestSha256": "72ce50fa4548c8eab0686dfe546cb6df43e9b3a556e068f63bf438a2f44c534f",
+    "implementationScopeManifest": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-implementation.json"
+  },
+  "currentAuthorization": {
+    "authorizationId": "authorization-gc-b6b-20261115T133115Z",
+    "consumed": true,
+    "runId": "gc-b6b-20261115T133115Z",
+    "plannedRunId": "gc-b6b-20261115T133115Z",
+    "kind": "fresh_sealed_six_source_candidate",
+    "privateReceiptPath": "/home/administrator/navia-private/b6b-r3-authority-20261115T145647Z/run-authorization.json",
+    "privateReceiptSha256": "261d254f75f12897121d0c23941b0cbed34a2648580c5087c3edccdabd46c0f8",
+    "cookiePathReferenceSha256": "cefd70cbe7e00765dacd78e02d401b1947a8585ee58b51a5345d84ca4e8798ab",
+    "standingUserScope": true,
+    "candidateAllowed": false,
+    "semanticReviewAllowed": false,
+    "priorAuthorityArchive": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/310-r3-prior-authority.json",
+    "issuedAtUtc": "2026-11-15T14:56:47.984Z",
+    "retentionDeadlineUtc": "2026-11-18T08:09:59.689Z",
+    "observedNormalMarkerCount": 1
+  },
+  "roadmap": [
+    {
+      "id": "WP0",
+      "status": "passed",
+      "next": "regression_only"
+    },
+    {
+      "id": "WP-A",
+      "status": "passed",
+      "next": "regression_only"
+    },
+    {
+      "id": "WP-B",
+      "status": "passed",
+      "next": "regression_only"
+    },
+    {
+      "id": "Stage-A",
+      "status": "limited_preserved",
+      "next": "stage_e_recheck"
+    },
+    {
+      "id": "Stage-B-B5",
+      "status": "passed",
+      "next": "preserve"
+    },
+    {
+      "id": "Stage-B-B6",
+      "status": "unverified",
+      "next": "Formal machine/host/B7 remains open, not Stage C coding prerequisite.",
+      "previousNextBeforeP1P2": "Independent I1 passed; fresh sealed child-07 candidate -> independent host review/sentinel -> B7"
+    },
+    {
+      "id": "Stage-B-B7",
+      "status": "blocked",
+      "blockedBy": [
+        "Stage-B-B6"
+      ]
+    },
+    {
+      "id": "Stage-C",
+      "status": "current",
+      "blockedBy": [],
+      "implementationBlockedBy": [],
+      "formalAcceptanceBlockedBy": [
+        "Stage-B-B7"
+      ],
+      "next": "docs/active/project/design/v3-next-goal.md"
+    },
+    {
+      "id": "Stage-D",
+      "status": "blocked",
+      "blockedBy": [
+        "Stage-C"
+      ]
+    },
+    {
+      "id": "Stage-E",
+      "status": "blocked",
+      "blockedBy": [
+        "Stage-D",
+        "Stage-B-B7"
+      ]
+    },
+    {
+      "id": "V3-6",
+      "status": "blocked",
+      "blockedBy": [
+        "Stage-E",
+        "human-H01-H10"
+      ]
+    },
+    {
+      "id": "V3-7",
+      "status": "blocked",
+      "blockedBy": [
+        "V3-6"
+      ]
+    },
+    {
+      "id": "V3-CLOSEOUT-R",
+      "status": "blocked",
+      "blockedBy": [
+        "V3-7"
+      ]
+    }
+  ],
+  "continuousExecution": {
+    "unit": "stage_batch",
+    "allowsMultipleWorkpacks": true,
+    "requiresFrozenWorkpacks": true,
+    "checkpointAtEveryWorkpack": false,
+    "mandatoryStops": [
+      "stage_boundary",
+      "fatal_or_major",
+      "public_contract_or_security_boundary_change",
+      "new_external_or_private_action",
+      "human_signoff",
+      "independent_review",
+      "working_tree_or_authority_drift"
+    ],
+    "internalBarriersRequireUserHandback": false,
+    "mandatoryStopInterpretation": "Required action barriers remain; they are not automatic final-response or USER-reapproval gates. Latest outcome-delivery policy controls handbacks."
+  },
+  "statusReportRequiredFields": [
+    "coordinate",
+    "completedInThisBatch",
+    "lastPassedGate",
+    "currentBlockingGate",
+    "roadmapPosition",
+    "remainingWork",
+    "nextOwner",
+    "nextAuthorization",
+    "evidence",
+    "fullDevelopmentOutline",
+    "substageCompletion",
+    "nextHumanGate"
+  ]
+}

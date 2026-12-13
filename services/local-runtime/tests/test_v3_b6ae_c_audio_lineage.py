@@ -251,6 +251,68 @@ def _record_finalized(fixture, mapping, **changes):
     return fixture.authority.record_portal_consumption(**{**arguments, **changes})
 
 
+@pytest.mark.parametrize("index", range(8))
+def test_portal_authority_first_predicate_is_precise_and_short_circuited(index):
+    from navia_runtime.modules.media_companion import source_producer_diagnostics as diagnostic
+
+    source = SOURCE_IDENTITY if index != 2 else SOURCE_IDENTITY.replace("bilibili", "other")
+    facts = {"route": "automatic_acquisition", "sourceIdentity": source}
+    row = {"task_id": TASK_ID, "source_identity": source, "consent_policy_revision": 2, "state": "active"}
+    if index == 0:
+        facts["route"] = "explicit_local_media_asr"
+        facts["sourceIdentity"] = "malformed-later-predicate-must-not-run"
+    elif index == 1:
+        facts["sourceIdentity"] = "foreign"
+    elif index == 3:
+        row = None
+    elif index == 4:
+        row["task_id"] = "foreign"
+    elif index == 5:
+        row["source_identity"] = "foreign"
+    elif index == 6:
+        row["consent_policy_revision"] = 1
+    elif index == 7:
+        row["state"] = "cancelled"
+    refusal = MediaInputAuthority._portal_authority_refusal(facts, row, TASK_ID, source, 2)
+    assert refusal == diagnostic.QUALIFICATION_AUTHORITY_REFUSALS[index]
+    trace = diagnostic.ProducerTrace(task_id=TASK_ID)
+    trace.refuse(diagnostic.STAGE_MAPPING_FINALIZATION, refusal)
+    assert trace.stage_fact(diagnostic.STAGE_MAPPING_FINALIZATION)["outcome"] == "unreached"
+    trace.refuse(diagnostic.STAGE_QUALIFICATION, refusal)
+    trace.refuse(diagnostic.STAGE_QUALIFICATION, diagnostic.REFUSAL_QUALIFICATION_AUTHORITY)
+    assert trace.stage_fact(diagnostic.STAGE_QUALIFICATION)["refusal"] == refusal
+
+
+@pytest.mark.parametrize("change", [None, "missing", "task", "consent", "state"])
+def test_real_store_revision_two_portal_callback_and_authority_refusals(lineage, change):
+    from navia_runtime.modules.media_companion import source_producer_diagnostics as diagnostic
+
+    mapping = _strict_mapping(lineage)
+    context = dict(content_sha256=lineage.entry["contentSha256"],
+        cache_entry_generation=lineage.entry["cacheEntryGeneration"], byte_length=lineage.entry["byteLength"],
+        task_id=TASK_ID, acquisition_record_id=ACQUISITION,
+        dependency_generation="depgen_" + "c" * 64, consent_revision=2)
+    lineage.authority._generation_resolver = lambda _: context["dependency_generation"]
+    assert lineage.cache.bind_acquisition_receipt(SOURCE_IDENTITY, receipt=mapping, **context)
+    if change != "missing":
+        lineage.store.reserve_source_authority(SOURCE_IDENTITY,
+            "media_task_" + "f" * 32 if change == "task" else TASK_ID,
+            "bilibili", "owned-revision-two", 1 if change == "consent" else 2)
+    if change == "state":
+        lineage.store.mark_source_authority(TASK_ID, "cancelled")
+    lineage.authority.record_audio_extraction(**lineage.facts)
+    trace = diagnostic.ProducerTrace(task_id=TASK_ID)
+    result = _record_finalized(lineage, mapping, consent_revision=2, producer_trace=trace)
+    if change is None:
+        assert result is not None
+        assert result["consentRevision"] == 2
+        assert trace.stage_fact(diagnostic.STAGE_QUALIFICATION)["outcome"] == "reached"
+    else:
+        assert result is None
+        assert trace.stage_fact(diagnostic.STAGE_QUALIFICATION)["refusal"] == "qualification_authority_" + change
+        assert lineage.authority.load_source_consumption(TASK_ID) is None
+
+
 def _materializer(fixture, *, route="credentialed_media_asr"):
     class Projection:
         def get(self, task_id):

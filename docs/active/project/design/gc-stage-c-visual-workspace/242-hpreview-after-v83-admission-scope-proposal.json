@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "navia-hpreview-after-v83-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T053631Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v83-reviewed.json",
+      "sha256": "0b0ca03c9568e760e82da0ea657aaa91576b1473c9018b3b418239accaf02d3e"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v83-independent-review.json",
+      "sha256": "8cc973d39f300d3a891d08f2a571259060bf0841c166c8a0a3759ceb2a47471f"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T052131Z/qualification.json",
+      "sha256": "6ace99cd71dfc247b62b6961969cb154dd4caf3b3cf414c4656bf66870de4c0a"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T053631Z/controller-exit.json",
+      "sha256": "89a16a1bbc4c4e2ce665fa29314e900749f0e53204d949fe957760de06ab0107"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T053631Z/preview-terminal.json",
+      "sha256": "d68aedd89e0b5017f0e7525f9827600f2f021796c7425a9a2c6917b84fd76ba8"
+    },
+    "stop": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T053631Z/runner-stop-observation.json",
+      "sha256": "d20e0d6cbe2eb5911af2d6c9848fb70891fe29dc310127f3e39c16a0fdb69f9d"
+    },
+    "terminalManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T053631Z/PAYLOAD_MANIFEST.sha256",
+      "sha256": "4ce89a652f15f13505c7a09c3d6a7f7dab5ace649405060f8c9f21609ba53656"
+    },
+    "stopManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T053631Z/RUNNER_STOP_OBSERVATION.sha256",
+      "sha256": "c2f9e02b545b0bf89e76d0bb7b470b232f0cf7d5d5200e081e2353976b82ebc6"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v83-execution-closeout.json",
+      "sha256": "758b70ad9e83f57d4621e7d21cb9bd35d598a3c0a1ca27c7825fbfd23a48c9f6"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "e6efe145cde45993589b1ea067f37eeac11a90dc03b0f1f9a6435dca5121bb93",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "c58f3a93f389da3e8d0dcfe1d56cbfe4af3a710b4dd60a4d45620e3a199965ab",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "aaa4927c593fb8b5d1fda0484c88fb23d89ca1810af170b9212b1293d46baf1f",
+    "scripts/verify_v3_execution_control.py": "b7e2ea5ef185abf4d4cf7d4dd6c7d8ad32ac6ef68f8c5f4f83934e7522835ae6",
+    "scripts/verify_v3_stage_packet.py": "75f43fce15d9e2106b4de6e9eef67f6424d9b0eb6f979fad9b8a6a143a7d4b74",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "a1060a0435b0bffce2a52050204a5c5539529bd2af343aab3a9c948bd960f2e8",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "22dd52cccd3b16acff93e6d3b87fd3892ae7854f7dd36806f5522eca96a00286",
+    "scripts/test_verify_v3_execution_control.py": "0252626214441db810fe527ba4b66421a760b1af29b199fa6bd025c934e1b23e",
+    "scripts/tests/test_verify_v3_stage_packet.py": "61a1cff0c9a93803539822ce6e42bb763ffa19a1cc463149b9c21678b9f459da"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

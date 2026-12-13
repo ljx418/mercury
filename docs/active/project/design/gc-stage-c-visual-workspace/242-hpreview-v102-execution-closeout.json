@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "navia-hpreview-v102-execution-closeout/v1",
+  "status": "closed_consumed_order5_source_changed_no_go",
+  "runId": "gc-b6b-20261210T105215Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v102-reviewed.json",
+    "sha256": "ae8332c07b1fd1680290e3f3e03a2eb319ee81b8d2aab4473589ab8bbb86f321"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v102-independent-review.json",
+    "sha256": "5531f70957786e5fb69c251fab90756c1048386d696a9fd075bfd8e91e778fc5"
+  },
+  "proof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-pin-proof.json",
+    "sha256": "84a16bc9ec41b635cde4441234398990b38cbbfc2766e31ae859c3c56b7d3c8e"
+  },
+  "sourceFreeze": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-10-r102.json",
+    "sha256": "111d41bac5ea34a4f33baa7ec98a3a8057daa4a527cdf1701471a889ab74e847"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-standing-local-plan.json",
+      "sha256": "71ec744ec30747ee5a28d4012ad7a1897dd08b68c7a8fccbb57ab937ff375a14"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-standing-local-review.json",
+      "sha256": "73bc1f4d2ae099547215689ea361803e99a2d61a51e92356480d28626dd9ddd3"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261210T104555Z/qualification.json",
+      "sha256": "375cd51b369f4f319201631a9614b80655c0938a9211a1cb6c586218667dfe5f"
+    }
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261210T105215Z/controller-exit.json",
+    "sha256": "b50adfad929ae5a3e66273f75f6e010a497cef5d557b700855e33ab67ebb77bb"
+  },
+  "previewTerminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T105215Z/preview-terminal.json",
+    "sha256": "61225462aedff209ccb2073455edd5b04caa975ed7a591ab9a1658be9c86a69d"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T105215Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "b7e4fcf5f68582dbddb61e09d29163c5b536cec552fb56c4f35fdb300ac83b8e"
+  },
+  "cancellationObservation": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T105215Z/cancellation-observation.json",
+    "sha256": "60e93bec30bd723880c1736829ae725b921f32a91d879968e10e4e397f963233"
+  },
+  "cancellationManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T105215Z/CANCELLATION_OBSERVATION.sha256",
+    "sha256": "80a392f4908eda829b8ea311bbbf4fff3945c1b9eb8f35a1e2f1438977c20d3e"
+  },
+  "disposal": {
+    "rootAbsent": true,
+    "stagingAbsent": true,
+    "stagedCredentialAbsent": true,
+    "hostMountAbsent": true,
+    "hostBuildUnchanged": true,
+    "ownedBrowserScratchRemoved": true,
+    "verifiedAtUtc": "2026-12-10T10:55:57.087Z",
+    "withinOriginalCutoff": true
+  },
+  "offlineVerification": {
+    "focusedNodePassed": 23,
+    "focusedNodeFailed": 0,
+    "exactMountedAdmissionAndAuthorityAccepted": true,
+    "proofPassed": true,
+    "independentReviewer": "01a25f8a-5926-7a33-b8e0-da9656749168",
+    "fullSuiteRun": false
+  },
+  "actual": {
+    "candidatePrepared": true,
+    "preparedHookPassed": true,
+    "preflightPassed": true,
+    "runnerStarted": true,
+    "order5Started": true,
+    "order5SourceQualified": true,
+    "order5ArtifactBound": false,
+    "order5DisplayCaptured": false,
+    "order5FullReady": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "desktopDelivery": false,
+    "publicProductTerminalRecordPresent": true,
+    "controllerClaimsProductTerminal": false
+  },
+  "order5FailureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+  "cancellation": {
+    "initiator": "source-changed",
+    "sourceChange": "different-video",
+    "observedRequest": {
+      "route": "projection",
+      "actor": "worker",
+      "http2xxObserved": false
+    },
+    "trigger": "unknown"
+  },
+  "remainingEvidence": {
+    "C0": "not_verified",
+    "C1": "not_verified",
+    "C2": "not_verified",
+    "C3": "not_verified",
+    "C4": "not_verified"
+  },
+  "finishedAtUtc": "2026-12-10T10:55:08.167Z",
+  "operationSlotSpent": true,
+  "localSlotSpent": true,
+  "retryAllowed": false,
+  "stagePass": false
+}

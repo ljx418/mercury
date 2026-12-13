@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "navia-preview-runtime-causal-triage/v1",
+  "atUtc": "2026-11-24T08:27:07.631Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/204-preview-full-final-source-freeze.json",
+  "actualRuntime": {
+    "session": 27041,
+    "start": "2026-11-24T07:35:33.929Z",
+    "finish": "2026-11-24T08:13:09.931Z",
+    "directExit": 1,
+    "signal": null,
+    "error": null,
+    "passed": 2666,
+    "failed": 48,
+    "skipped": 4,
+    "warnings": 60,
+    "pytestSeconds": 2142.82,
+    "stdoutBytes": 129163,
+    "stdoutSha256": "bec5f2471d9d3f2e571c8d5cddbba88affe3a8f9b80bafc1f8c48a2290a9c91e",
+    "stderrBytes": 0,
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source204AndToolsMatched": true,
+    "result": "FAIL_NOT_PASS"
+  },
+  "actualAdvisory": {
+    "messageId": "msg_7a2ea501e886",
+    "taskId": "task_d6962b0ef69a",
+    "dispatchId": "ctx_3e3f22a8375f",
+    "outcome": "succeeded",
+    "kind": "READ_ONLY_CAUSAL_TRIAGE_NOT_FINAL_ACCEPTANCE",
+    "groups": [
+      {
+        "owner": "asr/asr_sandbox_launcher.py",
+        "finding": "seccomp_init returns a pointer but rule_add/load/release lack pointer-width signatures. Potential native crash before authored worker; capture actual private child exit before accepting causal proof.",
+        "reportedFailures": 12,
+        "repair": "Declare true libseccomp signatures, fixed prefix only for variadic rule_add. Preserve syscall deny/limits/thread/timeout/output/VAD oracles."
+      },
+      {
+        "owner": "tests/binding_acquisition_fixture.py::install_provider_http_boundary",
+        "finding": "Reads json= only; current synthesis adapters transmit content= exact JSON bytes. Shared fixture response therefore misinterprets the actual request.",
+        "reportedPublicationFailures": 31,
+        "repair": "Bounded decode exact owned request bytes, verify admitted SHA identity, preserve vision json handling; unknown requests fail closed, never fall through to real HTTP."
+      },
+      {
+        "owner": "tests/binding_acquisition_fixture.py::_bind_native_observation",
+        "finding": "Requires NAVIA_VALIDATION_ROOT absent on ordinary all-four-absent route.",
+        "reportedOtherSourceFailures": 4,
+        "repair": "Explicit fresh caller-owned observation root with canonical ownership/descriptor/real PID/report checks retained; no private marker injection."
+      },
+      {
+        "owner": "tests/test_v3_gc_b5r_corrective_authority.py",
+        "finding": "Deterministic task ID collides with C3 predecessor in shared owned test store.",
+        "reportedFailures": 1,
+        "repair": "Fresh coherent task/source/import/projection identities, preserve source-mismatch refusal; reproduce with actual predecessor."
+      }
+    ]
+  },
+  "scopeReconciliation": {
+    "status": "READ_ONLY_REVIEW_PENDING_NOT_ADMITTED",
+    "followUpTask": "task_41256af26cf4",
+    "followUpDispatch": "ctx_44ab6694e2c8",
+    "protectedFixtureSha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+    "conftestSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+    "question": "Functional support helpers share a file with bootstrap verifiers. No change is admitted until exact protected/function scope is reconciled. Any whole-file qualification binding becoming stale must be disclosed; no forged requalification."
+  },
+  "transportSafetyInspection": {
+    "guardSource": "tests/binding_acquisition_fixture.py::install_external_guards",
+    "observed": "Socket create_connection/getaddrinfo/socket.connect/connect_ex are replaced with refusal before composition. HTTP fallback still exists and must be replaced by refusal for unknown owned test requests.",
+    "claim": "Static evidence only; not a packet audit or proof of every historical external action."
+  },
+  "retainedNegativeEvidence": [
+    "docs/active/project/design/gc-stage-c-visual-workspace/195-preview-full-batch-results.json",
+    "S5 not activated; three WP-B real-media seed skips are not PASS",
+    "Frontend first timeout143/ETIMEDOUT retained",
+    "All historical UNKNOWN, method deviations and retention duties retained"
+  ],
+  "next": "Finish existing frozen serial batch, hold all source/test writes; then one coherent admitted correction and impacted qualification. Reuse only unchanged evidence with explicit source/build binding.",
+  "sourceWritesAllowed": false,
+  "newTargetExecutionAllowed": false,
+  "realOperationsAllowed": false,
+  "stagePass": false
+}

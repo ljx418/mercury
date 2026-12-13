@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "navia-c3-quota-stop/v1",
+  "atUtc": "2026-11-22T14:40:13.938Z",
+  "messageId": "msg_rest_11088c0af7f980fae1542e16",
+  "taskId": "task_9a34eebffbb5",
+  "dispatchId": "ctx_b69eee736dec",
+  "terminal": "term_a068a7af3eaa1a6467c9b7c6cfac700f",
+  "error": {
+    "httpStatus": 429,
+    "providerCode": 2056,
+    "class": "Token Plan quota exhausted",
+    "actualTranscriptObserved": true
+  },
+  "workerDoneReceived": false,
+  "actualPlanReturned": false,
+  "admittedReport": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/35-c3-causal-plan-actual.md",
+    "exists": false,
+    "sha256": null,
+    "accepted": false
+  },
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before33Sha256": "47664ccdfdb1ef83b3310c705b322eec494bab40cce9200dd55fdfb8f5076a3a",
+      "sha256": "47664ccdfdb1ef83b3310c705b322eec494bab40cce9200dd55fdfb8f5076a3a",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before33Sha256": "9cef4052eb1da6d02483e965797bc0275d741be9b0dbc5643cfcefe70ece9037",
+      "sha256": "9cef4052eb1da6d02483e965797bc0275d741be9b0dbc5643cfcefe70ece9037",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before33Sha256": "224906c50c19c45d5fb14f4add5e72ebc01f429525d10caac122b5492c0a8bb0",
+      "sha256": "224906c50c19c45d5fb14f4add5e72ebc01f429525d10caac122b5492c0a8bb0",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before33Sha256": "8df0ed5744f52c22c694c51c4b0287d17065073135871a4b859f3334d611d2d5",
+      "sha256": "8df0ed5744f52c22c694c51c4b0287d17065073135871a4b859f3334d611d2d5",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before33Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before33Sha256": "310a8b5e750d08c6029e49c2149850b5f4e66ea214ff6dd4f49b5c742b419d4b",
+      "sha256": "310a8b5e750d08c6029e49c2149850b5f4e66ea214ff6dd4f49b5c742b419d4b",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before33Sha256": "0578c52e2bc475b8786322ac54fb8d49e2a4bd9f82b5e85ee041a659ea4213b8",
+      "sha256": "0578c52e2bc475b8786322ac54fb8d49e2a4bd9f82b5e85ee041a659ea4213b8",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before33Sha256": "f57ee58e3d5f34f10cead959c772b8423c80fd10dd68455cf263c1a1f1997e3b",
+      "sha256": "f57ee58e3d5f34f10cead959c772b8423c80fd10dd68455cf263c1a1f1997e3b",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before33Sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before33Sha256": "13b49e774ae98ef1ba2a602d72c92e51fb8a4ce4a825f8cd8f40d639f86134f2",
+      "sha256": "13b49e774ae98ef1ba2a602d72c92e51fb8a4ce4a825f8cd8f40d639f86134f2",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before33Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before33Sha256": "6131f0833310950685ac1a1422a709ca6898251392b6a12bf78444a0083b46b9",
+      "sha256": "6131f0833310950685ac1a1422a709ca6898251392b6a12bf78444a0083b46b9",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before33Sha256": "f39cdbd79336be32a7a23a0825a63ef21c60aebaaaa5fd9a44d6d8b1142845b0",
+      "sha256": "f39cdbd79336be32a7a23a0825a63ef21c60aebaaaa5fd9a44d6d8b1142845b0",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before33Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before33Sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before33Sha256": "8be05fe253afcb5c436b5c8002937c93e44bc442dab98cbc67c3a63531abd020",
+      "sha256": "8be05fe253afcb5c436b5c8002937c93e44bc442dab98cbc67c3a63531abd020",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before33Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before33Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before33Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before33Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before33Sha256": "bb57d770d696fcaa6d197b4d18ffd71af86813435b4a2d680c4c366db36a4312",
+      "sha256": "bb57d770d696fcaa6d197b4d18ffd71af86813435b4a2d680c4c366db36a4312",
+      "unchanged": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before33Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "unchanged": true
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before33Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "unchanged": true
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before33Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "unchanged": true
+    }
+  ],
+  "all24Unchanged": true,
+  "stop": {
+    "command": "orca-ide orchestration worker-stop --dispatch ctx_b69eee736dec",
+    "state": "stopped",
+    "alreadySettled": false,
+    "processAction": "closed_agent_terminal",
+    "ptyKilled": true,
+    "requestId": "9e01c3c8-d8ff-4e88-8a00-a6f32969b478"
+  },
+  "actualPostStopShow": {
+    "state": "stopped",
+    "stage": "process_stopped",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "release": {
+    "state": "already_released",
+    "processAction": "none",
+    "archive": "transcript [captured]"
+  },
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "dispatchAllowed": false,
+  "automaticRetryAllowed": false,
+  "rerouteAllowed": false,
+  "codexTakeoverAllowed": false,
+  "visibleActionAllowed": false,
+  "requiresActualUserSameTaskRestoration": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "stagePass": false,
+  "v3Pass": false
+}

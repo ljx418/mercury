@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-c3-whole-consumer-independent-start-failure/v1",
+  "atUtc": "2026-11-24T01:28:20.724Z",
+  "delivery": "reopened",
+  "followUpOf": "ctx_dac0910aa479",
+  "dispatchId": "ctx_35b22183de7d",
+  "taskId": "task_d08356ab8bf1",
+  "runId": "run_1ea7a478c234",
+  "state": "failed",
+  "failedStage": "agent_readiness",
+  "lastError": "Agent startup blocked: agent-update-prompt",
+  "agent": "codex",
+  "terminal": "term_5ab7fcc89b0511fc991ddfe9a0809ace",
+  "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/134-c3-whole-current-consumer-independent-acceptance.md",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/133-c3-actual-consumer-whole-source-hold.json",
+  "noncontributor": true,
+  "readOnly": true,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "actualWorkerDoneReceived": false,
+  "escalationMessageId": "msg_rest_c3809fa626710f7abc263b63",
+  "reviewActuallyStarted": false,
+  "release": {
+    "state": "released",
+    "processAction": "closed_agent_terminal",
+    "archive": "terminal [unavailable]"
+  },
+  "retryAttempted": false,
+  "recovery": "Clear Codex CLI agent-update-prompt before ONE sameTask worker-start retry-of ctx35b; same local placement/agent, no newTask or code writer",
+  "stagePass": false
+}

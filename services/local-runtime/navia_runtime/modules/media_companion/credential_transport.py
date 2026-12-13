@@ -5,11 +5,12 @@ import hmac
 import os
 import re
 import secrets
+import time
 from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from threading import RLock, Timer
+from threading import Event, RLock, Timer
 from typing import Any, Callable, Iterator
 
 
@@ -152,6 +153,26 @@ class _LeaseEntry:
     credentials: list[dict[str, Any]]
     revocation_token: str
     cancel_expiry: Callable[[], None]
+
+
+class _Order6LeaseStop:
+    """A temporary callback with observable ownership transfer to revoke."""
+
+    def __init__(self, owner: CredentialLeaseStore, lease_id: str, task_id: str, callback: Callable[[], None]) -> None:
+        self.owner = owner
+        self.lease_id = lease_id
+        self.task_id = task_id
+        self.callback = callback
+        self.taken = False
+        self.delivered = False
+        self.finished = Event()
+
+    def __call__(self) -> None:
+        try:
+            self.callback()
+            self.delivered = True
+        finally:
+            self.finished.set()
 
 
 def schedule_expiry(delay_seconds: float, callback: Callable[[], None]) -> Callable[[], None]:
@@ -343,10 +364,16 @@ class CredentialAccessOwner:
 
         if context.mode == "task_lease" and context.lease_id:
             try:
-                self._leases.release_credentials(context.lease_id, context.task_id)
+                self._release_task_lease_credentials(context)
             except Exception:
                 return
         return None
+
+    def _release_task_lease_credentials(self, context: AcquisitionAccessContext) -> bool:
+        """Report container release only, not task, handoff or lease teardown."""
+        if context.mode != "task_lease" or not context.lease_id:
+            return False
+        return self._leases.release_credentials(context.lease_id, context.task_id) is True
 
 
 class CredentialChannelStore:
@@ -687,10 +714,56 @@ class CredentialLeaseStore:
 
         with self._lock:
             entry = self._leases.get(lease_id)
-            if entry is None or entry.public["taskId"] != task_id:
+            if (entry is None or entry.public["taskId"] != task_id
+                    or isinstance(self._handoff_stops.get(lease_id), _Order6LeaseStop)):
                 return False
             self._handoff_stops[lease_id] = stop
             return True
+
+    def _register_order6_stop(
+        self, lease_id: str, task_id: str, callback: Callable[[], None],
+    ) -> _Order6LeaseStop | None:
+        """Keep the exact active unconsumed lease, without replacing any stop."""
+        if not callable(callback):
+            return None
+        with self.commit_guard(lease_id, task_id):
+            if lease_id in self._handoff_stops or lease_id in self._consumed_handoffs:
+                return None
+            registration = _Order6LeaseStop(self, lease_id, task_id, callback)
+            self._handoff_stops[lease_id] = registration
+            return registration
+
+    def _order6_stop_matches(self, registration: _Order6LeaseStop) -> bool:
+        if type(registration) is not _Order6LeaseStop or registration.owner is not self:
+            return False
+        with self.commit_guard(registration.lease_id, registration.task_id):
+            return (self._handoff_stops.get(registration.lease_id) is registration
+                    and registration.lease_id not in self._consumed_handoffs)
+
+    def _withdraw_order6_stop(self, registration: _Order6LeaseStop, *, deadline: float) -> bool:
+        """Remove an exact registration or join its exact already-taken delivery."""
+        if type(registration) is not _Order6LeaseStop or registration.owner is not self:
+            return False
+        with self._lock:
+            lease_id = registration.lease_id
+            entry = self._leases.get(lease_id)
+            if entry is None or entry.public["taskId"] != registration.task_id:
+                return False
+            current = self._handoff_stops.get(lease_id)
+            if current is registration:
+                del self._handoff_stops[lease_id]
+                return True
+            if current is not None or not registration.taken:
+                return False
+        # revoke() must be free to invoke a callback that acquires the task gate.
+        return registration.finished.wait(timeout=max(0.0, deadline - time.monotonic())) and registration.delivered
+
+    def _take_handoff_stop(self, lease_id: str) -> Callable[[], None] | None:
+        """Transfer under the lease lock, before revoke releases it to signal."""
+        stop = self._handoff_stops.pop(lease_id, None)
+        if isinstance(stop, _Order6LeaseStop):
+            stop.taken = True
+        return stop
 
     def mark_handoff_consumed(
         self, lease_id: str, task_id: str, *, stop: Callable[[], None] | None = None
@@ -705,6 +778,8 @@ class CredentialLeaseStore:
         with self._lock:
             entry = self._leases.get(lease_id)
             if entry is None or entry.public["taskId"] != task_id:
+                raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
+            if isinstance(self._handoff_stops.get(lease_id), _Order6LeaseStop):
                 raise MediaCredentialFailure("V3_MEDIA_LEASE_TASK_MISMATCH", 403)
             self._consumed_handoffs.add(lease_id)
             if stop is not None:
@@ -848,7 +923,7 @@ class CredentialLeaseStore:
                 entry.credentials.clear()
                 entry.revocation_token = ""
                 entry.public.update(state="revoked", failureCode="V3_MEDIA_LEASE_REVOKED")
-                stop = self._handoff_stops.pop(lease_id, None)
+                stop = self._take_handoff_stop(lease_id)
                 result = deepcopy(entry.public)
             else:
                 if not hmac.compare_digest(entry.revocation_token.encode("utf-8"), revocation_token.encode("utf-8")):
@@ -859,7 +934,7 @@ class CredentialLeaseStore:
                 entry.public.update(state="revoked", failureCode="V3_MEDIA_LEASE_REVOKED")
                 # An ACTIVE revocation stops the local work that consumed
                 # this authority exactly like the revoked-after-expiry one.
-                stop = self._handoff_stops.pop(lease_id, None)
+                stop = self._take_handoff_stop(lease_id)
                 result = deepcopy(entry.public)
         if stop is not None:
             # The stop is latched OUTSIDE the owner lock.

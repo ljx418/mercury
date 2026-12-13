@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-bounded-B-governance-compatibility/v1",
+  "atUtc": "2026-11-27T06:47:39.216Z",
+  "oldFreeze": {
+    "file": "docs/active/project/contracts/gc-b6ae/freeze.json",
+    "sha256": "b503a0a69a7715b5ea67ce62be83692f1bfc0b801580f783f0181748fbc69784"
+  },
+  "oldManifest": {
+    "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+    "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+    "actualSha256sumExit": 0
+  },
+  "originalTests": {
+    "file": "scripts/test_verify_v3_execution_control.py",
+    "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+    "modified": false
+  },
+  "currentValidator": {
+    "file": "scripts/verify_v3_execution_control.py",
+    "sha256": "2a3b8cd92f57e74317cf233d3eeb90caccbb403880ae7fcedef18ba892ad1275"
+  },
+  "adapter": {
+    "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+    "sha256": "ca0d5f8b25de7d325e4b8a600ff7ab68a7bc632b80123048bf05608b54146daa",
+    "singleHistoricalPositiveOverride": "MUST reject freeze reference drift; originalbody unchangedinoriginalfile. No claimhistoricalPASS."
+  },
+  "priorActual": {
+    "passed": 28,
+    "failed": 1,
+    "directExit": 1,
+    "preserved": true
+  },
+  "disposition": "HistoricalStageB authority pins former validator; exactreference drift stillrefused, currentBauthority separatelyverified. No oldhash replacement/exemption/skip.",
+  "independentProposal": {
+    "agentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+    "result": "ACCEPTABLE_ONLY_EXACT_REFUSAL_CONTROL"
+  },
+  "stagePass": false,
+  "currentAdapterActual": {
+    "passed": 29,
+    "subtests": 70,
+    "directExit": 0,
+    "priorNegativeNotRewritten": true
+  },
+  "stageValidator": {
+    "file": "scripts/verify_v3_stage_packet.py",
+    "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409",
+    "originalFrozenReferenceNotRewritten": true
+  },
+  "previewActivationPhase": "Explicitseparatephase, nooffline waiver; exactactualreviewedsnapshotfefbound, sourceorder5/budget/phase/consumption/deadline checks; currentactualphase stilloffline pendingreview"
+}

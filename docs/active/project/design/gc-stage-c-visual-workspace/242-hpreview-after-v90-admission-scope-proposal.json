@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "navia-hpreview-after-v90-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T073502Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v90-reviewed.json",
+      "sha256": "886ddd7811a9f247d7053e587a44e045409c7e04373faad93a53b2d2f7d6e66a"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v90-independent-review.json",
+      "sha256": "39f592320ce87d23eda4078ccadab46929f0a5cbfb64619c62f05193a74f6687"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T073502Z/controller-exit.json",
+      "sha256": "84080f6d52aee6cbc79aa532a39a5e608f5fec68c6a0e19325de1828c7c36bfe"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/preview-terminal.json",
+      "sha256": "207d7da61511ce53c765e099ef8c087e9dbff808cfd9822be97ab50b901fb9ad"
+    },
+    "terminalManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2eeb18464625e865a4856a54082ef2ef9d52b4be9cde0c0894af021d66532964"
+    },
+    "stop": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/runner-stop-observation.json",
+      "sha256": "4a4a5a16f6cacb40b64f144c408e335ddcab70b14366968ebe45b732a560ceba"
+    },
+    "stopManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/RUNNER_STOP_OBSERVATION.sha256",
+      "sha256": "f8f9d58839b544578c737e94f849873d913cc1a67e612f72767c3a3c1520a69b"
+    },
+    "cancellationObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/cancellation-observation.json",
+      "sha256": "43113b47513712ea319c464c88eb97edfe007b029b8f54930d67ef7b636951af"
+    },
+    "cancellationManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T073502Z/CANCELLATION_OBSERVATION.sha256",
+      "sha256": "fe03eed53e6f9ab3071632e3aa735fd9a579202c1266ffb1b65e190521d501bc"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T072002Z/qualification.json",
+      "sha256": "4587459b8449d6dcd19be218764f387229fb9f7e6222135401eb03d1188d2c4b"
+    },
+    "browserObserver": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T072002Z/browser-observer.json",
+      "sha256": "8ba614d520eb58fe16f757a0293282c67ca845c62bce8ba9eaacea0b6b386364"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v90-execution-closeout.json",
+      "sha256": "3e1af1f1af3a3d116795b1f59c2f606b80f2a48fef89cbd555f575a19945cc73"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "6704c36e1ef84ae63b91e6629d648eedac803bf2247d6c6486d8372aa773b362",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "198ab93ff85c246f0be409ba0b7ce5ee2cee1af2b46b898c34f609d03fc56f4c",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "847fb3bd96b758618c1059301111c60bc637a8a540c5154babd623397f66541a",
+    "scripts/verify_v3_execution_control.py": "9c76ca459236418aac61f08a2cf971882f22153ffad73c08b6d6ea3ba84b738d",
+    "scripts/verify_v3_stage_packet.py": "bf457336733904f6157c25cbf5c254f2f0b97e8b6d00ddf76a1ab84db41b4eb9",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "7f0cdf7179fea2318bddf9b74d96f3b54a638ab063cbf9dccd3f75d150529eba",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "d73ccf8328204f327cd1e2377d9246d8bcc418667cfb82745c8e6e5de8c1d34b",
+    "scripts/test_verify_v3_execution_control.py": "3ed86dbd40008f9069864a519d76b0f64985e9f7ceff46f85b8702c2b79d16a8",
+    "scripts/tests/test_verify_v3_stage_packet.py": "26042e475a900df439f530a1622780f8f1d6aff113ea90cea7045eb032f148ec",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "5209775e3e51d6cbb09df9e58ae8d419b0c152be98a5e9e27ab209f06f722be3",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "4f1f3a93320352ee5859e8e3ecceff9c26771f8c47079caca774385d612557bc",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "d90f8d4129ab1fbdae7eb7d9e097228f61c99530eb734730140fa75ab22db6f1",
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "07eddd271b22f71d1ecb6be5b5aaf8cfb2cf9ef3ccd73eda0e509764c029c7fe",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "3f6b96eec3c31172e7f6b03e920925d815acc6c894311ce99c95e594f6d8a919"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

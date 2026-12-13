@@ -24,9 +24,11 @@ export function hasVisibleHistory(session: ChatSession): boolean {
 
 export function shouldReuseActiveSessionForNewChat(
   session: ChatSession | null | undefined,
-  renderedMessageCount = 0
+  renderedMessageCount = 0,
+  hasSubmittedPage = false
 ): boolean {
-  return Boolean(session && session.archived !== true && renderedMessageCount === 0 && !hasVisibleHistory(session));
+  return Boolean(session && session.archived !== true && renderedMessageCount === 0
+    && !session.pageRef && !hasSubmittedPage && !hasVisibleHistory(session));
 }
 
 export function getHistorySessions(sessions: ChatSession[]): ChatSession[] {

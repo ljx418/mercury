@@ -182,6 +182,7 @@ export function prepareCandidate({
   applyAcl = null,
   inspectAcl = null,
   probeOptions = null,
+  includeNodeRows = false,
 } = {}) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const tools = path.resolve(toolRoot ?? root);
@@ -217,7 +218,7 @@ export function prepareCandidate({
   }
   const browserAuthority = browserAuthorityVerdict.authority;
 
-  const manifest = buildExecutionClosureManifest({ repoRoot: root, runId });
+  const manifest = buildExecutionClosureManifest({ repoRoot: root, runId, includeNodeRows });
   const manifestVerdict = executionClosureManifestDefects(manifest);
   if (!manifestVerdict.ok) {
     return {
@@ -517,6 +518,7 @@ export function launchSequencerFromSnapshot({
   environment = process.env,
   args = [],
   stdio = "inherit",
+  onChild = null,
   onExit = null,
   nodeExecutable = null,
 } = {}) {
@@ -529,6 +531,7 @@ export function launchSequencerFromSnapshot({
     env: environment,
     stdio,
   });
+  if (typeof onChild === "function") onChild(child);
   if (onExit) {
     child.on("exit", (code, signal) => onExit({ code, signal }));
   }

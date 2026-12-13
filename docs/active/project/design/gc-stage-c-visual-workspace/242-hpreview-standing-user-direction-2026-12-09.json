@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-hpreview-user-standing-direction/v1",
+  "recordedAtUtc": "2026-12-09T05:11:03Z",
+  "startsAtUtc": "2026-12-09T05:11:03Z",
+  "expiresAtUtc": "2026-12-09T17:11:03Z",
+  "scope": "Stage C H-PREVIEW corrections, retries and verification in the existing product scope",
+  "userDecision": "后续12h不要再设置权限阻挡你进行重试。我批准你继续不限次数、不限资源用于纠偏/重试/验证。",
+  "userAddedAggregateAttemptCeiling": null,
+  "userAddedAggregateResourceCeiling": null,
+  "perAttemptUserConfirmationRequired": false,
+  "newEnvelopeIsNotNewUserApproval": true,
+  "requiresFreshRunIdentity": true,
+  "requiresPriorOwnedCleanup": true,
+  "preservesProductContractsAndPerOperationSafetyBounds": true,
+  "activatesAnyOperation": false,
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-local-only-closeout.json",
+    "sha256": "3d27b085236a8f884408c22e35d310d8abdb8cdead70fcd20f6a390ec7645690"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "navia-p2-core-return/v1",
+  "atUtc": "2026-11-21T15:26:02.742Z",
+  "taskId": "task_5aa92c73e046",
+  "dispatchId": "ctx_853183873bc4",
+  "workerDone": "msg_bdc679561115",
+  "actualWorkerState": "succeeded/settled",
+  "rawReportSha256": "a5cee5ada21ca0700eb4a0f3bfe54a8df100a82f2d6311b7b70d19a5dbe79d0e",
+  "reportMode": "0600",
+  "reportUid": 1000,
+  "sourcePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "8df73ae23b6a8b4536fb96cfc3eda2e225a96cff8b1107d03d927eef61a6254d",
+    "recorder_test.py": "63c0b5de88dfb68ceadd7dc90788b694888848c8f7b5291a9a9f0b85eb002777",
+    "run_once.py": "affda99157700b7f084da250cca16d5ee75e05138d1a029754b58c2c3a280c95",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "c5825948b57f37c3f6c82c1d11f82fe5664d5d5ffa7e9b3874e8e30eded1d849",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "814a6a54c695dbcc08c74b68940804c2434b00c31248954014199c39a8b36fe1",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "dd7c2cd4d9953b742316247b324bbb97929e335a6b462ce6fa9f42d89edc9e95",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "d21ceada147ccfd3f22dbcd7245cb60d9dadc6131e6c6a86489de119fc224fb2",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "3aced5e3330f5c411058aaf323d7932b506f32a941f601fb99c654d979640b3c",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e3a0353edf8c1e4c0453ebf19df30dd0b7af2f61982c8857d7c32a165efc9ed1",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "ec9d1106bb37fae0df84b5746b3102ba5acc6f1b6b72b4999ad2d9db87c4cff9"
+  },
+  "all16Matched": true,
+  "protectedActual": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "matched": true
+    }
+  ],
+  "changedFiles": [
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+    "recorder_test.py",
+    "run_once.py",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+  ],
+  "reportedCore": "written/static",
+  "behaviourAcceptance": false,
+  "existing39BaselineCoversChangedModules": false,
+  "nextAction": "Same-package tiny pure L1 production-owner tests with injected in-memory adapters; no full/native/private qualification",
+  "newHumanGate": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "followup": {
+    "atUtc": "2026-11-21T15:26:36.875Z",
+    "delivery": "reopened",
+    "followUpOf": "ctx_853183873bc4",
+    "dispatchId": "ctx_11ef8794509b",
+    "taskId": "task_07222f8754c5",
+    "runId": "run_1ea7a478c234",
+    "terminal": "term_ce67dd4bb00691dc9671a7e05d727586",
+    "actualState": "ready",
+    "scope": "Same package minimal production-owner pure L1 coverage, no full/private/native/live",
+    "reportBasename": "claudecode-core-l1-return.json",
+    "workerDoneObserved": false
+  }
+}

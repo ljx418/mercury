@@ -1,21 +1,428 @@
 {
   "schemaVersion": "navia-v3-stage-packet/v1",
-  "status": "blocked_until_explicit_authorization",
+  "v3StandingAcceptanceAuthorization": {
+    "path": "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+    "sha256": "73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c"
+  },
+  "order6PublicViewProjectionLiveCloseout": {
+    "runId": "hpreview-o6-public-view-projection-live-20261213T062034Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-plan.json",
+      "sha256": "0e751b4dfe34be69a0ab6ce27364bdd8516353be979b67eb76b34f2537aeb190"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-review.json",
+      "sha256": "ca01b823d1e36f7335e24825fcd0784ddbd2c6d4684aa4868ddcd51f0f5dd7f0"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-debit.json",
+      "sha256": "1d2ee48a3bc96669674474f1ab5b1ee08b6db157448603f955a0ab057b167e28"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-result.json",
+      "sha256": "811a928b69a30e4884cdb6ebb851a247f1c3c09f2c22d67c7a5bd70af9704154"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6RuntimeClaimOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-claim-offline-result.json",
+    "sha256": "c564cf179ba6aff27b74ad99743b566efdbffadd62d5402a1781c11412548223"
+  },
+  "order6SupplementAuthorization": {
+    "path": "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+    "sha256": "6218e944b7b54d075969ce78d38d14d2dc1701a6cbb241fee11613d1d1375a42"
+  },
+  "order6SupplementExtensionAuthorization": {
+    "path": "docs/active/project/design/v3-order6-ten-further-diagnostics-2026-12-13.json",
+    "sha256": "ba9ab82879457333429c8180a609caf37ec98990b521741f4960eb14f997ba4b"
+  },
+  "order6Supplement01LiveCloseout": {
+    "runId": "hpreview-o6-supplement-01-20261213T075553Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-01-live-plan.json",
+      "sha256": "725b96896d758dea53c67011ab20e153e5430b79dae88a06420660ced30218cf"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-01-live-review.json",
+      "sha256": "3ab189254dc10fa3c965a0e2de80cabebceb4c1e8e6280a09ac756364acb6c0e"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-01-live-debit.json",
+      "sha256": "aa5b18060f55dc3ed47255730660694d8ac3e2bc593b1bfbf1bdc13c821891ca"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-01-live-result.json",
+      "sha256": "a3e8e66cfcc7a97817a63f7cdb1ac54235c6e703f3b969d40ffe81bcff19e759"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6Supplement02LiveCloseout": {
+    "runId": "hpreview-o6-supplement-02-20261213T082229Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-plan.json",
+      "sha256": "d03b4ee1d0aa9c32c8c788c8a8b0952b3c1285f41aec9b6c31abb02910d833fc"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-review.json",
+      "sha256": "9d4f85ede170daef133f2cbbbdf95f5c4a894199814d09f7a473a5ecb979de34"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-debit.json",
+      "sha256": "b57d326bcc7851b87eec42df7e2c153fd9155fcea0af1f35937d2fc7d7030826"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-result.json",
+      "sha256": "cf5589cbf7aac8f8819f2a4c175b9275c8fb7804f24463faa9f62222b07b4202"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6Supplement03LiveCloseout": {
+    "runId": "hpreview-o6-supplement-03-20261213T085115Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-live-plan.json",
+      "sha256": "e3c04605a6e2d3530b614b966b2634101d515471ec2f9cd754c36dbb21969cd3"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-live-review.json",
+      "sha256": "1a265074870dbdd22670410d359b57a4856c6ee9e52e4958b8dabe3febb71ae9"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-live-debit.json",
+      "sha256": "bc39584283f55903596bd1d5d619c5fb14a8f9451ce552ccd50bd81d5630bc48"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-live-result.json",
+      "sha256": "2d543aa3a0773aee6bf9a9e100a341353adacc2e21f40da2e3ed5eaef7e63d20"
+    },
+    "activatesAnyOperation": false
+  },
+  "v99PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v99-execution-closeout.json",
+    "sha256": "3e6a2e02c8a1bead953235ccf6eb683c4b9c7ba5caeb53d9eda813788756fb99"
+  },
+  "v98PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v98-execution-closeout.json",
+    "sha256": "de988d45392e8450d6a0f8994fc2103f61c3e67c4f3c14ef698d31ce2435677a"
+  },
+  "v97PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v97-execution-closeout.json",
+    "sha256": "3008ec6371f6890a2b3b66094b53053fda4eff03b1d77373bd9a079562a2128c"
+  },
+  "v96PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v96-execution-closeout.json",
+    "sha256": "84ba93247ae3a7a088c842597e059f7ce348796c0ea44c55b59dd74983ea66e4"
+  },
+  "v95PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v95-execution-closeout.json",
+    "sha256": "78d0fccb2eb71f11a54abc179db22aff50a3b653861ae5acc64d9cfae1059a86"
+  },
+  "v94PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-execution-closeout.json",
+    "sha256": "9f221c7c8e88513b973deb8a462cd1ffb3a8adab7f744a96c5643b0faf6e48bb"
+  },
+  "v93PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v93-execution-closeout.json",
+    "sha256": "0da273221f568664fcd51a818c8a67d5ec524907331e7f6b0a819b382d497104"
+  },
+  "v92PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v92-execution-closeout.json",
+    "sha256": "9db7909b41c66ad86003c07e3da2b6b573d7ac8c1c9c8678f7a5f7eb4505e96c"
+  },
+  "v91PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v91-execution-closeout.json",
+    "sha256": "41f8efa03d1af31efda35f92a95d14c65c0a05d8eb8786381d9f0ad33cdb7cb5"
+  },
+  "v90PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v90-execution-closeout.json",
+    "sha256": "3e1af1f1af3a3d116795b1f59c2f606b80f2a48fef89cbd555f575a19945cc73"
+  },
+  "v89PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v89-execution-closeout.json",
+    "sha256": "2944a2ba45aa725d122c635fee20a1e0491ebf8efe222ac2ceb025ad9f3c647d"
+  },
+  "v88PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v88-local-observer-closeout.json",
+    "sha256": "58b2bc04ef01cc494a636c0a5b656a913b9babfb18776f1391480f7fb586777a"
+  },
+  "v87PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87r1-local-observer-closeout.json",
+    "sha256": "fad0f9bde95b13ed42adecf8ab69d53c09ac7309d0c732ea1493e940d63b7a80"
+  },
+  "v86PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v86-execution-closeout.json",
+    "sha256": "4e5308c66d4f62c7ecf919547eccc3475b3edcd3910bd80711b36488073abac5"
+  },
+  "v85PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v85-execution-closeout.json",
+    "sha256": "4e48e7ecb360aef775ae746ac06f09018a7af8205aa6a224407a6dda0834914c"
+  },
+  "v84PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v84-execution-closeout.json",
+    "sha256": "3b7bc2e181d1ca45ed549c8269a6ed8d09c2dffb2f242d95336c9c369024dd74"
+  },
+  "v83PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v83-execution-closeout.json",
+    "sha256": "758b70ad9e83f57d4621e7d21cb9bd35d598a3c0a1ca27c7825fbfd23a48c9f6"
+  },
+  "hpreviewStandingUserDirection": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-standing-user-direction-2026-12-09.json",
+    "sha256": "00a81eed4d704cb688cdcf7773aee5636f72720b003d5cadb29aac7df89aad43"
+  },
+  "v82LocalOnlyPreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-local-only-closeout.json",
+    "sha256": "3d27b085236a8f884408c22e35d310d8abdb8cdead70fcd20f6a390ec7645690"
+  },
+  "afterV80OfflineImplementation": {
+    "status": "approved_exact_offline",
+    "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v80-admission-scope-proposal.json",
+    "scopeSha256": "5892992f89e0d9ab34592e87ef7510c82d910d947dd91835faacaa00c61a4131",
+    "owner": "Codex",
+    "userDecision": "Approve registration and implementation of the nine-file offline scope; subsequent external operations allowed after reviewed admission under the agreed bounds.",
+    "externalActionsAllowed": false
+  },
+  "v80PreflightOfflineImplementation": {
+    "status": "approved_exact_offline",
+    "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v80-preflight-offline-scope.json",
+    "scopeSha256": "7f24950a6de1d4eee2bdb2e3c41f3b3f16747fc662176b6af31f31dbc2e92689",
+    "independentReview": "01a25605-4486-7562-b83a-2992e818d989",
+    "owner": "Codex",
+    "userDecision": "Proceed with B, falling back to the independently reviewed minimal A when substantial pre-acceptance risk remains.",
+    "externalActionsAllowed": false
+  },
+  "postV79OfflineImplementation": {
+    "status": "approved_exact_offline",
+    "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v79-offline-scope.json",
+    "scopeSha256": "dc65f28d2c44aa2573eea8eaa7902e2690655bafd7b969ca2bec4233a8f4c933",
+    "independentReview": "01a2555b-3eab-7b13-b8ac-f400d0bd5436",
+    "owner": "Codex",
+    "userDecision": "Register and implement the independently reviewed combined A/B offline scope; all external effects remain zero.",
+    "externalActionsAllowed": false
+  },
+  "v79SeekOfflineImplementation": {
+    "status": "approved_exact_offline",
+    "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v79-seek-offline-scope.json",
+    "scopeSha256": "20f33cf9b1096772802742c00c9ac7471edc3892c9adf3b005e04a15de64ea6e",
+    "scopeReviewMessage": "msg_51819b190e49",
+    "userDecision": "Approve Codex registration and implementation of the independently reviewed four-file offline scope; all external actions remain zero.",
+    "owner": "Codex",
+    "externalActionsAllowed": false
+  },
+  "browserQualificationAdmission": {
+    "status": "consumed_qualified",
+    "planSha256": "10c56a333b6d81ea3502fcd57d5d7c05333ad6c0aeeee94c1a6e489426f1c8a5",
+    "approvalSha256": "d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34",
+    "reviewSha256": "951317f7662b62d438c1bf79848a3e52017a051e9d2094c434cd0ca5eb17bd40",
+    "maximumAttempts": 1,
+    "dualVideoAllowed": false,
+    "receiptPath": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-chromium-supervisor-d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34/qualification.json",
+    "receiptSha256": "38944d399022bac2d819ce60d2ddb6fb59a8fc73f01287e1716256cbc2237a84"
+  },
+  "status": "offline_scoped_correction",
+  "metadataCopyGuardAddendum": {
+    "path": "docs/active/project/design/stage-c-route-a-v68-copy-guard-offline-addendum.json",
+    "sha256": "de5f5de9924e44c1f68e1358cf67979d4be089da1528ffb7b6fcec927d10317e",
+    "reviewPath": "docs/active/project/design/stage-c-route-a-v68-copy-guard-offline-review.json",
+    "reviewSha256": "8c5740ab68347cae9b475dbfe341c6fe516efd5f757b44569d553f366ebf2d14"
+  },
+  "standingWindow": {
+    "startsAtUtc": "2026-12-07T15:28:10.000Z",
+    "endsAtUtc": "2026-12-07T15:58:10.000Z",
+    "maximumRealRuns": 100
+  },
+  "standingRunStartsUsed": 18,
+  "spentOperationPlanSha256": "4b6d6b63167ea72ab868b3d0ad68badb7ccceae4a19f58398cb9e1726cca095f",
+  "postV107AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v107-combined-approval.json",
+    "sha256": "0843544c751d77a789729d96f107edd96c031efc6b2b4b3781a11490c7634b1b"
+  },
   "coordinate": {
     "version": "V3",
     "program": "V3-5.10 Media Experience Repair",
-    "stage": "Stage B",
-    "workpack": "B-6 semantic review and B-7 exit",
-    "checkpoint": "P2 paused313 / maintenance plan2026-11-20",
-    "state": "blocked_until_explicit_authorization"
+    "stage": "Stage C",
+    "workpack": "H-PREVIEW / post-V108 successor offline registration (ordinal 45)",
+    "checkpoint": "Ordinal-45 successor offline scope registered against the frozen post-V108 combined admission request; the independent operator-role-migration scope review is OFFLINE_SCOPE_READY; all external budgets are zero and no operation is activated.",
+    "state": "offline_scoped_correction",
+    "actualExecutionStatus": "HPREVIEW_V109_OFFLINE_REGISTRATION"
   },
+  "v78DualPreviewCloseout": {
+    "status": "closed_consumed_product_no_go",
+    "runId": "gc-b6b-20261208T070808Z",
+    "authorizationId": "authorization-hpreview-c3b-20261208T070808Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v78-reviewed.json",
+      "sha256": "ce0c4fd46d19a65f95ef2578f30a0123fc7bd5785ca90e2cfef75a84e062dfa8"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v78-independent-review.json",
+      "sha256": "442ae3873fc5f82eadb839fd69f78c1aaa17f5606edbbdfd427a063523be903b"
+    },
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T070808Z/preview-terminal.json",
+      "sha256": "b016fd71d5ba150a7b9edc895ad27e4195bf3ad4a3d834154e0ec8423766e48c"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261208T070808Z/controller-exit.json",
+      "sha256": "111e4bc548b80528849ac4b67e05021015822bde4cfce9f270cfd6e842460eb1"
+    },
+    "runnerStopObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T070808Z/runner-stop-observation.json",
+      "sha256": "7c00693ad286929ef0294f206ece494814c26975c9ccc88fba211c8e780309b9"
+    },
+    "ledger": {
+      "totalSlot": 2,
+      "dualEffectSlot": 1,
+      "localConsumed": 1,
+      "dualConsumed": 1
+    },
+    "primaryFailure": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "mappingEvidence": "mapping_finalization/mapping_proof_failed",
+    "underlyingPredicate": "unknown",
+    "runnerStopReason": "browser_proc_entry_missing",
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "rootAbsent": true,
+    "hostMountAbsent": true,
+    "desktopReportPublished": false,
+    "retryUnchangedAllowed": false,
+    "stagePass": false,
+    "finishedAtUtc": "2026-12-08T07:23:29.613Z"
+  },
+  "postV74ConditionalDecisionDraft": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-conditional-decision-draft.json",
+    "sha256": "54bb86b416aab01cd621c57f30a418c353786cdd4a7c0e29431b7f4602c8a405",
+    "authorizesExecution": false
+  },
+  "renewedDualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T042000Z",
+    "planSha256": "e6e2c57ca6ef3995a6eeffb8f1ae43d1cdea9e7cf3ccf0e66d4ec6e55707db8d",
+    "sharedStartNumber": 10,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "preflight_no_go",
+    "failedCheckIds": [
+      "metadata.previewScope",
+      "preflight.unhandled"
+    ],
+    "videoSourcesStarted": 0,
+    "productTerminal": false,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "preflightReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T042000Z/preflight-failure.json",
+      "sha256": "d3a4ba537a550a555bd2acee7bec4f434d47b1fffb3201932f37a0ac07b06617"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T042000Z/controller-exit.json",
+      "sha256": "47bd4637b0d2b2342b9d892bd07c77d78fc7cdc823bc9273b346d305e934d3bd"
+    },
+    "neutralDiagnostic": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-synthesis-neutral-20261207T041500Z.json",
+      "sha256": "74aa9c14b9196ccd72f944861c4f815f1bcaf0f79581c8b07416aabb1ffe9069"
+    }
+  },
+  "v70DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T085513Z",
+    "planSha256": "041ecdcb75abcfe316717b3b9dc06ee05c1a21d2662e6aaf89a556ea2e4909f1",
+    "sharedStartNumber": 11,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "preflight_no_go",
+    "failedCheckIds": [
+      "metadata.previewScope",
+      "preflight.unhandled"
+    ],
+    "scopeHandshake": {
+      "parent": "guard_refused",
+      "child": "ipc_disconnected",
+      "scopeCheck": "failed"
+    },
+    "videoSourcesStarted": 0,
+    "productTerminal": false,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "preflightReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T085513Z/preflight-failure.json",
+      "sha256": "bb51f39f0334dc5d22a37e63f93449c9d8b0607330ab30d1bfd967c957a86ded"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T085513Z/controller-exit.json",
+      "sha256": "3c0e0a5d936514d637e073bfeca42c1e969d59cd274197e9edaf5d9f8ab5eb11"
+    }
+  },
+  "v71DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T092058Z",
+    "planSha256": "7d9ebcdba78831146111b99d362560348d207c75455930766c0503175ed615d4",
+    "sharedStartNumber": 12,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "source_qualification_no_go",
+    "preflightPassed": true,
+    "videoSourcesStarted": 1,
+    "primaryTaskReady": true,
+    "primarySourceQualified": false,
+    "primaryMappingRefusal": "mapping_proof_failed",
+    "primaryCallbackRefusal": "callback_no_cache_provenance",
+    "primarySynthesisStarted": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "browserIdentityVerified": true,
+    "reportedOperationFailureCode": "HPREVIEW_OPERATION_BROWSER_IDENTITY_INVALID",
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T092058Z/preview-terminal.json",
+      "sha256": "b7c188d60303cdbf3b6c87e0359835ee82830ef97bf21ac2e562d386101384a2"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T092058Z/controller-exit.json",
+      "sha256": "6468d78ed8fd974a8c9ac6505b4b18442b2fe369d2e7447011549940eb172148"
+    }
+  },
+  "v72DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T101227Z",
+    "planSha256": "4a9bc7901d959534a9ab74576c11bdb1cd63648bef0cfe98113caabccaddd8f5",
+    "sharedStartNumber": 13,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "stage_a_media_task_cancelled",
+    "preflightPassed": true,
+    "videoSourcesStarted": 1,
+    "primaryTaskTerminal": {
+      "state": "cancelled",
+      "reason": "cancelled"
+    },
+    "cancellationInitiatorKnown": false,
+    "primarySourceQualified": false,
+    "primarySynthesisStarted": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "browserIdentityVerified": true,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T101227Z/preview-terminal.json",
+      "sha256": "16587de31109a6359c962741a767ca113013d8c1ce8940107ccdc6b4fed0e8bf"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T101227Z/controller-exit.json",
+      "sha256": "fee3cd72122105f6d2fe7722f0d7329410a6f82a0a9333bcaf4b8298ef869a17"
+    }
+  },
+  "routeAPreflightCloseout": "docs/active/project/design/stage-c-route-a-preflight-closeout.json",
   "authority": {
     "executionControl": "docs/active/project/design/v3-execution-control.json",
     "prd": "docs/active/project/01-prd.md",
     "stageGate": "docs/active/project/stage-gates/v3-media-companion.md",
     "workflow": "docs/active/project/design/development-workflow.spec.md",
     "rebaseline": "docs/active/project/design/v3-post-wp-b-completion-rebaseline.md",
-    "checkpoint": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/309-p2-r3-r4-single-candidate-admission.md"
+    "checkpoint": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json"
   },
   "denominator": [
     {
@@ -83,9 +490,16 @@
     "scripts/stage_b_b5_3/sequencer.mjs",
     "scripts/stage_b_b5_3/run_one_bvid.mjs"
   ],
-  "contractPolicy": "explicit_versioned_product_and_acceptance_changes",
+  "contractPolicy": "none",
+  "qualificationManifestSha256": "ca117f3fca6621897680dcc666111ce7a883a0883312ca5687d7faa206981722",
+  "fullGatesAllowed": false,
+  "qualificationExecutor": "Codex",
+  "completedCorrectionScope": "docs/active/project/design/gc-stage-c-visual-workspace/242-snapshot-predicate-correction-2026-12-02.json",
+  "completedCorrectionScopeSha256": "2272d99a68190bc93c81694a8e952a14a642996ca94efe2e28de3015d4f17c42",
   "externalActionBudget": {
+    "appliesTo": "Historical GC-B6B candidate workpack only; not an active permission under the current H-PREVIEW offline qualification gate",
     "candidateRuns": 1,
+    "candidateRunsStatus": "historical_inactive_not_current_authorization",
     "primarySources": 6,
     "retries": 0,
     "reserveSources": 0,
@@ -109,7 +523,7 @@
   "commands": {
     "executionControl": "python3 scripts/verify_v3_execution_control.py",
     "packet": "python3 scripts/verify_v3_stage_packet.py",
-    "offline": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+    "offline": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs --phase=preview",
     "preflight": "internal production preflight owned by scripts/stage_b_b5_3/prepare_candidate.mjs",
     "candidate": "node scripts/stage_b_b5_3/prepare_candidate.mjs --run-id=$RUN_ID --display-mode=v2 --private-root=$PRIVATE_ROOT --evidence-root=$EVIDENCE_ROOT --stage-root=$STAGE_ROOT",
     "publisher": "node scripts/stage_b_b5_3/publish_public_evidence.mjs --run-id=$RUN_ID --evidence-root=$EVIDENCE_ROOT --private-root=$NAVIA_B6_PRIVATE_ROOT --output-root=$PUBLIC_ROOT --stage-root=$STAGE_ROOT"
@@ -267,8 +681,25 @@
       "sourceFailureCode": "B6_RUNNER_UNEXPECTED_FAILURE"
     }
   ],
-  "currentBlocker": "Separate R3 actual authority/immediate-parent admission required, not source correction or repeated R1/R2.",
-  "activeImplementation": null,
+  "currentBlocker": {
+    "kind": "local_worker_qualification",
+    "owner": "Codex",
+    "requiresUserDecision": false,
+    "requiresRepeatedAuthorization": false,
+    "reason": "Only the isolated no-Cookie local phase is active."
+  },
+  "activeImplementation": {
+    "owner": "Codex",
+    "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/242-risk-based-human-preview-admission-2026-12-02.md",
+    "sourceHeld": true,
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "targetTestsAllowed": true,
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
+  },
   "freshAuthorizationDataIssuance": {
     "enabled": false,
     "completed": true,
@@ -309,17 +740,143 @@
     "externalActions": false,
     "stopAt": "consolidated_source_delta_and_guarded_verification_before_independent_I1"
   },
-  "implementationAllowed": false,
+  "implementationAllowed": true,
+  "harnessSourceChangesAllowed": true,
+  "productSourceChangesAllowed": false,
+  "testFixtureChangesAllowed": true,
+  "entrypoint": "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs",
+  "installationAllowed": false,
+  "claudeDispatchAllowed": false,
+  "semanticReviewAllowed": false,
   "privateToolImplementationAllowed": false,
   "visibleActionAllowed": false,
+  "latestRouteAV61Closeout": "docs/active/project/design/stage-c-route-a-v61-execution-no-go.json",
+  "latestRouteAV60Closeout": "docs/active/project/design/stage-c-route-a-v60-execution-no-go.json",
+  "latestRouteAV59Closeout": "docs/active/project/design/stage-c-route-a-v59-execution-no-go.json",
+  "routeAV59OfflineCustodyCloseout": "docs/active/project/design/stage-c-route-a-v59-browser-custody-offline-closeout.json",
+  "routeAV59FreshAdmissionProposal": "docs/active/project/design/stage-c-route-a-v59-followup-admission.md",
+  "riskAdmissionRecordSha256": "532c607af20402c5c9187b39b65d4f2a070cffc31e929fbff5c718ef0854c196",
+  "consumedPreviewOperationBinding": {
+    "operationProfile": "risk_v1",
+    "operationPlanPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-reviewed.json",
+    "operationPlanSha256": "0000ee10e90f27187bbb267865bde3f8822b3e8df30df90fd3efc59ce00831dc",
+    "operationReviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-independent-review.json",
+    "operationRunId": "gc-b6b-20261209T002729Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261209T002729Z",
+    "operationReviewSha256": "0d0e0a99bda8ef6055a1d9a83c2d9e0f0c80fbfa7db13e55ce0b0d530a3a969b"
+  },
+  "previousConsumedPreviewOperationBinding": {
+    "operationProfile": "risk_v1",
+    "operationPlanPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-reviewed.json",
+    "operationPlanSha256": "b54ad745a5a86444e830a7661c8622b42140b170636b9163f1dd051254118b46",
+    "operationReviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-independent-review.json",
+    "operationReviewSha256": "8fd0f59bc511ec86fe0ab0896ff6a540ba7dd6c800df601ebe8d351611f2763f",
+    "operationRunId": "gc-b6b-20261204T054336Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261204T054336Z"
+  },
+  "previousPreviewOperationResult": {
+    "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261204T054336Z/preview-terminal.json",
+    "terminalSha256": "568cbb1fbfc6105a122af83f46731bfe8508dabea93766155b0bb1b73049497b",
+    "machineGate": "no_go_source_failed_after_one_primary_task",
+    "failedStep": "order5-source-run",
+    "failureCode": "B6_EXECUTION_CLOSURE_INVALID",
+    "sourceFailureCode": "EXECUTION_CLOSURE_TOOL_IDENTITY_DRIFT",
+    "primaryRequestCount": 5,
+    "primaryAttemptCount": 1,
+    "actionLedgerIntegrityKnown": true,
+    "order5": "failed_after_one_task",
+    "providerCall": 5,
+    "graphRequests": 0,
+    "order6": "not_started",
+    "requestTotalsKnown": false,
+    "ownedBrowserScratchRemoved": true,
+    "ownedRootRemoved": true,
+    "retryOfThisRunAllowed": false
+  },
+  "latestPreviewOperationResult": {
+    "schemaVersion": "navia-route-a-standing-execution-closeout/v1",
+    "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+    "ordinal": 4,
+    "realStartsUsed": 4,
+    "runId": "gc-b6b-20261206T150309Z",
+    "authorizationId": "authorization-hpreview-c3b-20261206T150309Z",
+    "result": "PREVIEW_NO_GO",
+    "planPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v65-reviewed.json",
+    "planSha256": "499073658ed982098ad62f62168f11ad30c09de3a274257a2f5742c2e0557879",
+    "reviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v65-independent-review.json",
+    "reviewSha256": "3b9120af0a63cd345ead076d6c80ad78aa28ce7dc79b8734a1103f4bc5b52ce6",
+    "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261206T150309Z/preview-terminal.json",
+    "terminalSha256": "499319578705f456e27095df503cc7adcb9f67da4712aae1f77d53b52ba88618",
+    "controllerReceipt": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261206T150309Z/controller-exit.json",
+    "controllerReceiptSha256": "93ee292d3a1e0f233d10ab2896ad6291b93a49c8beee4701ca90b8fb2b089a5d",
+    "authorizationConsumed": true,
+    "operatorExitCode": 1,
+    "preflightPassed": true,
+    "primary": {
+      "order": 5,
+      "publicDisposition": "unknown",
+      "publicFailureCode": null,
+      "sourceObservation": "unavailable",
+      "consoleObservedPhase": "authority-blocked",
+      "consoleObservedTaskState": "cancelled",
+      "consoleFailureClass": "stage_a_authority_blocked",
+      "consoleAcquisitionState": "failed",
+      "concretePredicate": "UNKNOWN",
+      "mediaTaskEntered": false,
+      "displayReached": false
+    },
+    "order6Entered": false,
+    "providerCallsInActionLedger": 0,
+    "requestTotalsKnown": false,
+    "graphReached": false,
+    "desktopDelivery": false,
+    "stagePass": false,
+    "ownedBrowserScratchRemoved": true,
+    "ownedRootRemoved": true,
+    "cleanupOk": true,
+    "port17861Free": true,
+    "finishedAtUtc": "2026-12-06T15:06:53.660Z",
+    "retryUnchangedAllowed": false,
+    "recordPath": "docs/active/project/design/stage-c-route-a-v65-execution-no-go.json"
+  },
+  "previewOperationBudget": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 0,
+    "publicMetadataRequestsMaximum": 0
+  },
+  "consumedPreviewOperationBudget": {
+    "providerRequestsMaximum": 16,
+    "graphRequestsMaximum": 1,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 2,
+    "downloadsMaximum": 2,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
   "designProposal": {
     "id": "GC-B6AE-D1",
     "entrypoint": "docs/active/project/design/gc-b6ae-d1-contract-freeze/03-claudecode-prompt.md",
     "contractChangeProposed": true,
     "contractChangeApproved": true
   },
-  "contractManifestSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
-  "localSyntheticTestsAllowed": false,
+  "contractManifestSha256": "72ce50fa4548c8eab0686dfe546cb6df43e9b3a556e068f63bf438a2f44c534f",
+  "localSyntheticTestsAllowed": true,
   "privateVerification": {
     "attempt": "fresh-recorder-qualification02",
     "mode": "off",
@@ -352,22 +909,7 @@
     "archiveCompared": true,
     "originalOwnedRootRemoved": true
   },
-  "activeCandidate": {
-    "runId": "gc-b6b-20261109T130305Z",
-    "authorizationId": "authorization-stageb-20261109T130305Z-10",
-    "displayMode": "v2",
-    "operatorPrompt": "docs/active/project/design/gc-b6b-child10-readiness.md",
-    "operatorInvocationBudget": 1,
-    "operatorInvocationSpent": true,
-    "authorizationConsumed": true,
-    "reviewPerformed": false,
-    "terminal": true,
-    "readinessReview": "01a1c068-977f-7000-9733-98f1c1f9f861",
-    "machineGatePositive": false,
-    "officialOriginalExit": 1,
-    "publisherOriginalExit": 0,
-    "actualResultReview": "01a1c081-b8d5-7ff0-9a45-fbcb91f840fd"
-  },
+  "activeCandidate": null,
   "lastCompletedOfflineBatch": {
     "id": "GC-B6B-SOURCE-READINESS-REPAIR-I1",
     "kind": "independent_offline_product_implementation_review",
@@ -444,7 +986,6 @@
     "state": "terminal_machine_negative",
     "authorizationConsumed": true
   },
-  "productSourceChangesAllowed": false,
   "completedOfflineDiagnostic": {
     "id": "GC-B6B-BINDING-DIAGNOSIS",
     "owner": "ClaudeCode",
@@ -472,17 +1013,18 @@
   "partialImplementationCheckpoint": "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b6b-p1p2-freeze-partial-checkpoint-2026-11-08/00-checkpoint.md",
   "deliveryExecutionRoute": "docs/active/project/design/v3-delivery-plan-2026-11-05/07-stage-c-fast-path.md",
   "validationOperationsDocument": "docs/active/project/design/gc-b6b-p1p2-validation-operations.md",
-  "testFixtureChangesAllowed": false,
   "fixtureCorrectionTask": "docs/active/project/design/gc-b6b-p1p2-owned-prerequisite-correction.md",
   "fixtureCorrectionTaskSha256": "759804daafdaad3f857fecb72f6ecd137802ac8c41299d497523fc6213108533",
   "allowedTestFixtureFiles": [
-    "services/local-runtime/tests/binding_acquisition_fixture.py",
-    "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
-    "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
-    "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
   ],
   "fixtureCorrectionOwner": "ClaudeCode",
-  "nextReadinessTask": "docs/active/project/design/gc-b6b-semantic-binding-diagnosis-final-delta.md",
+  "nextReadinessTask": "docs/active/project/design/v3-next-goal.md",
   "completedCandidateCheckpoint": "docs/active/project/design/gc-b6b-child10-semantic-binding-checkpoint.md",
   "diagnosticResult": {
     "id": "provider-business-diagnostic-20261109T085119Z",
@@ -558,10 +1100,15 @@
     "actualWrapperExit": 0,
     "actualS5Cases": 3
   },
-  "activeScope": "306 goal checkpoint only; all source/test/DATA/native/live OFF",
-  "updatedAt": "2026-11-13T01:14:58.205Z",
+  "activeScope": {
+    "owner": "Codex",
+    "sourceImmutable": true,
+    "implementationAllowed": false,
+    "noVisibleRun": true
+  },
+  "updatedAt": "2026-12-04T12:10:00Z",
   "batchContractDelta": "N2 private producer-v6/failure-v2 only; existing frozen public D1/SourceProof unchanged",
-  "staticOnly": true,
+  "staticOnly": false,
   "previewTakeoverReference": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/238-shortest-route-to-human-preview.md",
   "previousBlockerBeforeP1TechnicalI1": "233 common census-only proposal, source226 held, no test.",
   "p1TechnicalI1": {
@@ -578,5 +1125,868 @@
     "scope": "input_bytes_and_launcher_plan_only",
     "R3Allowed": false
   },
-  "semanticReviewAllowed": false
+  "blocker": "Complete the exact offline V98 layout-proof correction and independent final review; fresh admission remains inactive",
+  "privateWriterActivated": false,
+  "harnessImplementationAllowed": false,
+  "currentBlockingGate": "Post-V98 exact two-file offline correction; V98 remains spent and no local or dual run is active.",
+  "acceptancePolicy": {
+    "schemaVersion": "navia-development-preview-policy/v1",
+    "authority": "docs/active/project/design/v3-preview-acceptance.spec.md",
+    "policyFile": "docs/active/project/design/v3-test-policy.json",
+    "inventoryFile": "docs/active/project/design/v3-test-inventory.json",
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullAcceptanceBeforeHumanPreview": false,
+    "humanPreviewAdmissionAmendment": "docs/active/project/design/gc-stage-c-visual-workspace/242-risk-based-human-preview-admission-2026-12-02.md",
+    "riskAdmissionRecordSha256": "532c607af20402c5c9187b39b65d4f2a070cffc31e929fbff5c718ef0854c196",
+    "humanPreviewAdmissionAmendmentStatus": "USER_APPROVED_SCOPE_CHANGE_NOT_TEST_PASS",
+    "minimumCoreAdmissionRequired": true,
+    "formalReleaseStillRequiresFullAcceptance": true,
+    "legacyNegativeEvidenceRetained": true,
+    "fullGatePerBug": false,
+    "stageCImplementationRequiresFormalB7": false,
+    "formalB6B7RequiredForRelease": true,
+    "classificationGrantsExecutionPermission": false
+  },
+  "contractChange": "explicit_versioned_product_and_acceptance_changes",
+  "previousActiveImplementationBefore161": {
+    "owner": "Codex",
+    "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/159-same24-three-family-completion.md",
+    "before": "docs/active/project/design/gc-stage-c-visual-workspace/155-codex-repair-actual-source-hold.json",
+    "allowedFiles": [
+      "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "services/local-runtime/navia_runtime/app.py",
+      "services/local-runtime/navia_runtime/provider_settings.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "services/local-runtime/tests/test_v3_concept_graph.py",
+      "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "apps/chrome-extension/src/runtimeClient.ts",
+      "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "apps/chrome-extension/entrypoints/workspace/style.css",
+      "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "docs/active/project/design/v3-test-policy.json",
+      "docs/active/project/design/v3-test-inventory.json"
+    ],
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
+  },
+  "outcomeDeliveryPolicyRef": "docs/active/project/design/v3-execution-control.json",
+  "continuityMemory": "docs/active/project/design/agent-continuity-memory.md",
+  "contractRoot": "docs/active/project/contracts/gc-audio-timing-bounded-v3",
+  "historicalProjectionBeforeSelectedB": {
+    "currentBlocker": "Actual USER restore SAME task3c3f required",
+    "activeImplementation": {
+      "owner": "Codex",
+      "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/174-positive-winner-completion-workcard.md",
+      "before": "docs/active/project/design/gc-stage-c-visual-workspace/168-bc-caller-completion-actual-source-hold.json",
+      "allowedFiles": [
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+        "services/local-runtime/navia_runtime/app.py",
+        "services/local-runtime/navia_runtime/provider_settings.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+        "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+        "services/local-runtime/tests/test_v3_concept_graph.py",
+        "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+        "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+        "apps/chrome-extension/src/runtimeClient.ts",
+        "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+        "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+        "apps/chrome-extension/entrypoints/workspace/style.css",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+        "docs/active/project/design/v3-test-policy.json",
+        "docs/active/project/design/v3-test-inventory.json"
+      ],
+      "developmentLevels": [
+        0,
+        1
+      ],
+      "fullGatesAllowed": false,
+      "visibleActionAllowed": false,
+      "additionalContractRoot": "docs/active/project/contracts/gc-c3-concept-graph",
+      "additionalContractManifestSha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+      "sourceHeld": true,
+      "targetTestsAllowed": false,
+      "pythonTargetTestsAllowed": false,
+      "ordinaryL1Environment": "docs/active/project/design/gc-stage-c-visual-workspace/42-c3-l1-environment-receipt.json"
+    },
+    "activeCandidate": {
+      "runId": "gc-b6b-20261109T130305Z",
+      "authorizationId": "authorization-stageb-20261109T130305Z-10",
+      "displayMode": "v2",
+      "operatorPrompt": "docs/active/project/design/gc-b6b-child10-readiness.md",
+      "operatorInvocationBudget": 1,
+      "operatorInvocationSpent": true,
+      "authorizationConsumed": true,
+      "reviewPerformed": false,
+      "terminal": true,
+      "readinessReview": "01a1c068-977f-7000-9733-98f1c1f9f861",
+      "machineGatePositive": false,
+      "officialOriginalExit": 1,
+      "publisherOriginalExit": 0,
+      "actualResultReview": "01a1c081-b8d5-7ff0-9a45-fbcb91f840fd"
+    },
+    "activeScope": "Source183 HOLD; internal184 and full environment DATA preparation",
+    "allowedTestFixtureFiles": [
+      "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "services/local-runtime/tests/test_v3_b6b_subtitle_source_proof.py",
+      "services/local-runtime/tests/test_v3_b6b_semantic_binding_diagnostic.py",
+      "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs"
+    ]
+  },
+  "previousActiveScopeBeforeB21Closeout": "SameB bounded source/consumer correctness+serialization cost repair, unchangedbudgets",
+  "previousCloseoutBeforeB23": {
+    "atUtc": "2026-11-27T19:16:02.191Z",
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-bounded-B-guided-v3-offline-ready-429-2026-11-28/",
+    "fullHumanPreviewReady": false,
+    "temporaryRootsDisposed": true
+  },
+  "currentCloseout": {
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261204T083500Z/preview-terminal.json",
+    "temporaryRootsDisposed": true,
+    "fullHumanPreviewReady": false,
+    "nextOwner": "Codex",
+    "currentOutcome": "v52 consumed no-go; order5 Stage A media task blocked, Provider calls 0, order6 not started, public terminal valid and owned cleanup complete. Offline causal diagnosis only."
+  },
+  "correctionPlanPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v47-reviewed.json",
+  "correctionPlanSha256": "0860d2a1bf6cb4afeb65b69238c13cbc2783842815a7ca5ddccbd5b772884123",
+  "correctionReviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v47-independent-review.json",
+  "correctionReviewSha256": "628c68553ebf61f7d8b77327a2b42cd0290e6f706c573e5205bbb7f9542e71ac",
+  "correctionRunId": "gc-b6b-20261203T133002Z",
+  "liveRunAuthorizationPath": null,
+  "liveRunAuthorizationSha256": null,
+  "liveRunAuthorizationStatus": "V80 local qualified; dual consumed and closed preflight no-go. No live operation.",
+  "latestIndependentActivationReview": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v52-independent-review.json",
+    "sha256": "afa5e482324354ee8057fd37c305b5cfff15d21c396ed945be5b3475731ae48e",
+    "reviewerAgentId": "01a24032-0733-7943-a0ec-9d7091fcbc87",
+    "result": "IMPLEMENTATION_REVIEW_PASS",
+    "activationAuthorized": false,
+    "liveActions": false,
+    "stagePass": false,
+    "userApprovedGate": true
+  },
+  "v73DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T111504Z",
+    "planSha256": "125b6d64f03f65af97bb47c5eafac1df194548bbf2801a0f6740ba4b2879a734",
+    "sharedStartNumber": 14,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "graph_interrupted_no_go",
+    "preflightPassed": true,
+    "videoSourcesStarted": 1,
+    "primarySourceQualified": true,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "graphAdmissionObserved": 1,
+    "graphTerminalKnown": false,
+    "graphCleanupKnown": false,
+    "stopInitiatorKnown": false,
+    "order6Started": false,
+    "providerCallsRecorded": 2,
+    "requestTotalsKnown": false,
+    "browserIdentityVerified": true,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "originalControllerRootAbsent": false,
+    "ownedRootAbsent": true,
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T111504Z/preview-terminal.json",
+      "sha256": "f7a2871d1bf1e6f5dbe4cd2747b0bdeb4ceff092c38eece32800254093bc3002"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T111504Z/controller-exit.json",
+      "sha256": "6422d2de85791f014f195168fab67aff144734e4cfefcf95282532dd175b8ae1"
+    },
+    "ownedRootPurge": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T111504Z/post-exit-owned-root-purge.json",
+      "sha256": "36197c6eb1d75a9422f3e5bd9b664876a8665fe86ebe3845c72b65bfa2dcf751"
+    }
+  },
+  "v74DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "planSha256": "eaaafb567908aea03a62f488c41f11a73fd5e5f815bab44d7ac3de60ac86647e",
+    "sharedStartNumber": 15,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "stage_a_media_task_cancelled_with_worker_observation",
+    "preflightPassed": true,
+    "videoSourcesStarted": 1,
+    "primaryTaskTerminal": {
+      "state": "cancelled",
+      "reason": "cancelled"
+    },
+    "primarySourceQualified": false,
+    "primaryQualificationRefusal": "qualification_authority_state",
+    "primarySynthesisStarted": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "browserIdentityVerified": true,
+    "cancellationRequestObserved": true,
+    "cancellationInitiatorKnown": false,
+    "operatorSignalSent": false,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/preview-terminal.json",
+      "sha256": "1d8001dff418d350ed7dfb3afc7989faf5b949d9b3e491d2ccf05ba0cd4ddc88"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T122230Z/controller-exit.json",
+      "sha256": "adbe4b79bcf7438b32798c2fa0a2402bc9e1c87590c199b55b349c22adab501e"
+    },
+    "cancellationObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/cancellation-observation.json",
+      "sha256": "bae7caaf5dd2e234ab04b95179f2b88addae700773e3be9457cff514bab1013d"
+    }
+  },
+  "postV74LocalCloseout": {
+    "sharedStart": 16,
+    "qualificationPassed": true,
+    "previewStarted": false,
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v74-chromium-215220320a7891dec0abee4db3d262e7ba5b3914b8bb51911aa7b1e0fbac426d/qualification.json",
+      "sha256": "45217e97a9577a72a7eb5925119c843743f520f9ede8a625719cc4a76df70d15"
+    },
+    "stopReason": "live_timestamp_contract_disagreement"
+  },
+  "automaticTakeoverAllowed": false,
+  "v76DualPreviewCloseout": {
+    "runId": "gc-b6b-20261207T152810Z",
+    "planSha256": "deff235362ce9c60017ad2a81fcddaa5d9f9a8e0d4dd7fb5b0cf6d9d289a6444",
+    "sharedStartNumber": 18,
+    "operationSlotSpent": true,
+    "retryAllowed": false,
+    "status": "graph_refusal_no_go",
+    "preflightPassed": true,
+    "videoSourcesStarted": 1,
+    "primarySourceQualified": true,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "graphOutcome": {
+      "terminal": "failed",
+      "failureCode": "CONCEPT_GRAPH_INVALID",
+      "cleanupState": "complete"
+    },
+    "order6Started": false,
+    "graphRefusalDiagnosticAvailable": false,
+    "providerCallsRecorded": 3,
+    "requestTotalsKnown": false,
+    "browserIdentityVerified": true,
+    "supervisorStopReason": "browser_proc_entry_missing",
+    "operatorSignalSent": true,
+    "desktopEvidenceDelivered": false,
+    "controllerExit": 1,
+    "ownedRootAbsent": true,
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T152810Z/preview-terminal.json",
+      "sha256": "52f0910f2714b53f3f81f7f6efd71a37793130b4dd5b922645f67298824834c6"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T152810Z/controller-exit.json",
+      "sha256": "81a6e233f85c1fc5a61ed82fb42738fbfc8b29b9ac2c5cf2cc4f927415a7e080"
+    },
+    "runnerStopObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T152810Z/runner-stop-observation.json",
+      "sha256": "668a354562f939bb45737270d4b7c91d1fb5577fdc4f343f683d0659b813e978"
+    }
+  },
+  "requiresExplicitUserAuthorization": false,
+  "requiresNewUserAuthorization": false,
+  "v77OfflineCorrectionCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-offline-implementation-result.json",
+    "sha256": "44d83007ee34f344618a0677babba876a26989cb0fe777d10abdfc51e1afaa2d",
+    "status": "OFFLINE_IMPLEMENTATION_AND_INDEPENDENT_REVIEW_PASS"
+  },
+  "v81DualPreviewCloseout": {
+    "status": "closed_consumed_preflight_no_go",
+    "runId": "gc-b6b-20261209T002729Z",
+    "authorizationId": "authorization-hpreview-c3b-20261209T002729Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-reviewed.json",
+      "sha256": "0000ee10e90f27187bbb267865bde3f8822b3e8df30df90fd3efc59ce00831dc"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-independent-review.json",
+      "sha256": "0d0e0a99bda8ef6055a1d9a83c2d9e0f0c80fbfa7db13e55ce0b0d530a3a969b"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T001929Z/qualification.json",
+      "sha256": "ed6651df7c16e9c51942d707e65ee678f1aa6ba7f67b02a45d1a0aa83f515310"
+    },
+    "preflightFailure": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T002729Z/preflight-failure.json",
+      "sha256": "f4884a29aaaf2fe672f957d6d48cca0d5329bf75dc5775573d929589706864de"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T002729Z/controller-exit.json",
+      "sha256": "af706af941321033ade53a3fc6cd54284b58b5efd6911497bcee312673a3c52b"
+    },
+    "localDebit": true,
+    "dualDebit": true,
+    "order5Started": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "rootAbsent": true,
+    "hostMountAbsent": true,
+    "hostBuildUnchanged": true,
+    "stagedBuildRemoved": true,
+    "desktopReportPublished": false,
+    "retryUnchangedAllowed": false,
+    "stagePass": false,
+    "finishedAtUtc": "2026-12-09T00:27:46.456Z"
+  },
+  "v80DualPreviewCloseout": {
+    "status": "closed_consumed_preflight_no_go",
+    "runId": "gc-b6b-20261208T141234Z",
+    "authorizationId": "authorization-hpreview-c3b-20261208T141234Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v80-reviewed.json",
+      "sha256": "f0a9a5f3a9c957949bc0289fd9bf54e38287d653018c5a33eb67fa5e8e9e380a"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v80-independent-review.json",
+      "sha256": "7024d04566c6515606365f844aa0d46421ef2eff556f0b86131b39ff2b3a12fa"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261208T134634Z/qualification.json",
+      "sha256": "6fee1757b78ef87297c928e216279f5e96a0c1ab0aa17e73b1591a5d9327f7ec"
+    },
+    "preflightFailure": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T141234Z/preflight-failure.json",
+      "sha256": "e1667a886d2f0d71095c8e94a625ea09541e0f2dab525fd1de62ab8267f14c3d"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261208T141234Z/controller-exit.json",
+      "sha256": "56b9249f9ef8843f25bea99107a977499ddaf935aa9b4e1e5626d1682e3c6e97"
+    },
+    "localDebit": true,
+    "dualDebit": true,
+    "order5Started": false,
+    "order6Started": false,
+    "providerCallsRecorded": 0,
+    "requestTotalsKnown": false,
+    "rootAbsent": true,
+    "hostMountAbsent": true,
+    "hostBuildUnchanged": true,
+    "stagedBuildRemoved": true,
+    "desktopReportPublished": false,
+    "retryUnchangedAllowed": false,
+    "stagePass": false,
+    "finishedAtUtc": "2026-12-08T14:08:09.355Z"
+  },
+  "v79DualPreviewCloseout": {
+    "status": "closed_consumed_preview_seek_no_go",
+    "runId": "gc-b6b-20261208T092838Z",
+    "authorizationId": "authorization-hpreview-c3b-20261208T092838Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v79-reviewed.json",
+      "sha256": "e3d9deae4380a2ab4240cf28be28db33fa8e0358128f62a4afadd9ab54e17c4e"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v79-independent-review.json",
+      "sha256": "24fe93e1d4bbaa5a67b20a9f8416a248a3e0030ef1f52f4d1476fe58928bb649"
+    },
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T092838Z/preview-terminal.json",
+      "sha256": "ccaf3a3417a8876ada49ba73b7329b0868d5ff596b29b1b79f264a587c830235"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261208T092838Z/controller-exit.json",
+      "sha256": "cfbfcb3dfe6a1a555c9bfe66ccac1745bc0272f16f93186482fd5637b9d91fa0"
+    },
+    "ledger": {
+      "totalSlot": 4,
+      "dualEffectSlot": 2,
+      "localConsumed": 2,
+      "dualConsumed": 2
+    },
+    "mappingAndSourceQualified": true,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "primaryFailure": "B6_PREVIEW_SEEK_BLOCKED",
+    "underlyingSeekFailure": "unknown",
+    "order6Started": false,
+    "providerCallsRecorded": 3,
+    "requestTotalsKnown": false,
+    "desktopReportPublished": false,
+    "rootAbsent": true,
+    "hostMountAbsent": true,
+    "retryUnchangedAllowed": false,
+    "stagePass": false,
+    "finishedAtUtc": "2026-12-08T09:39:08.835Z"
+  },
+  "v99FinishCorrectionResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v99-finish-correction-result.md",
+    "sha256": "b18192798b1c3d9307f8222ab52b3324b19b7d17242d3ebecb841c515c0ef5f6"
+  },
+  "v99StrictQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "v99SyntheticCloseout": {
+    "qualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+      "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/controller-closeout.json",
+      "sha256": "3f294cd3818d97838e7e20a5fb8b9aa5efcdc32fcff0379033de8b52ca091c60"
+    }
+  },
+  "v100PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v100-execution-closeout.json",
+    "sha256": "f40590e816384118bca14af9c805b1be35c8bd45dceb89fb6dd3a9ffbd8b3135"
+  },
+  "v100SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-execution-pin-proof.json",
+    "sha256": "f755e92eba870768092d19c7083640d5fbdc847f5f660ae1c7efdba8f2d59d2c"
+  },
+  "postV101OfflineApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v101-offline-approval.json",
+    "sha256": "159f0c162db23f6bf16517dc7f0d44e95a9805aadf12a286dca93b84ed13165b"
+  },
+  "v101PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-execution-closeout.json",
+    "sha256": "09b178e86441ddcb8ed53416c91c77cb95896009c224d275fb7be9888f87cfe7"
+  },
+  "postV101OfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v101-offline-result.json",
+    "sha256": "fc151352fa1a7f6ee674e3775b6c9cf711c568a5f3e829ce86f039159b31768f"
+  },
+  "postV101ConditionalApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v101-conditional-approval.json",
+    "sha256": "a2389710cdc891155b0223a8e281d80042b31925d54ca313d9993f883901891f"
+  },
+  "v101SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-pin-proof.json",
+    "sha256": "84a16bc9ec41b635cde4441234398990b38cbbfc2766e31ae859c3c56b7d3c8e"
+  },
+  "v102PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-closeout.json",
+    "sha256": "950d5ac3f631ef4d432225ad883c8e15b80333bf981195e2219c039fce6f7eee"
+  },
+  "postV102CausalApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-causal-approval.json",
+    "sha256": "cb4bb6ca47473542d00442391b67a639e55ca534ca01ca19d1a5e1a1b1a92132"
+  },
+  "postV102CausalResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-causal-result.json",
+    "sha256": "c831fcee9b4a8f2e023f18c9c648e1fcc848181deb2574a0f0f1ccaa6323966d"
+  },
+  "postV102ObservedApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-observed-approval.json",
+    "sha256": "de33ac7be75111e5e847e4802641193e074000a3d576984fee3f024cf4247e56"
+  },
+  "postV102ObservedOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-observed-offline-result.json",
+    "sha256": "e84c6512055731c071aca9b0c240146ab9017b590115068777263edae43a7fdf"
+  },
+  "v102SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-pin-proof.json",
+    "sha256": "4c227c2192372a105ea6f83c0cd2f8fc0c6fc9e0db808843a5ec512352d24fc1"
+  },
+  "v103PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-closeout.json",
+    "sha256": "3a6a06dadfd7bd991dae2effada7ecec33f0a9ed6251a8d2cb645e9ff8522c9e"
+  },
+  "postV103SecondaryOfflineApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-secondary-approval.json",
+    "sha256": "952ff7fd42806ee97a8187e937431d54bec5ba72f5524ccff018d5d730e35dbd"
+  },
+  "postV103SecondaryOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-secondary-offline-result.json",
+    "sha256": "77c7505ce478f1b670b026dd3ac756a1fdc4d21da49deb600f09ae4c9b29e022"
+  },
+  "v103SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-pin-proof.json",
+    "sha256": "7e12c101d7eafc273f879a62cb5db9454dbe16863c398ffb946fc9a24801022b"
+  },
+  "postV103AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-admission-approval.json",
+    "sha256": "88b8894ed82c67f33d6ebda6d7d6ff252cedf3f1dfcc1405bd3401c4183fb8f2"
+  },
+  "postV103UnusedV104LocalDraft": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-plan.json",
+      "sha256": "42a07a541ae7da1b8cf6a77b0d395486b4ea76e4823f824e62f61405a1c2f8f3"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-review.json",
+      "sha256": "3cc852f480b67c31b1899a46a9cf11bdae71791c4b61255d590126cf8c97e2d9"
+    },
+    "retiredBeforeDebit": true,
+    "reason": "retained_predecessor_debit_time_fix"
+  },
+  "v104PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-closeout.json",
+    "sha256": "702294e930fbe4392f6deded6582390842771b34c3c6119d5826ed5c0c9b43c9"
+  },
+  "postV104QualificationOfflineApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-qualification-approval.json",
+    "sha256": "5531a69aa14be5b04f57a36d22dd797c900b1aea434e602c550234b413008812"
+  },
+  "postV104ReuseOfflineApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-reuse-approval.json",
+    "sha256": "0b30197e3889fd6cef3bf571613d085d575782facce6fd7511911562c733ffca"
+  },
+  "postV104AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-admission-approval.json",
+    "sha256": "f73f4958618423c7a3de9191f15dbea3f5c6ab4a1b189d7da9f873af7578ea2a"
+  },
+  "postV104QualificationOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-qualification-offline-result.json",
+    "sha256": "d644b66f55e3999bd3b67895e9669f33fa9e2cec3f553d2d04892a6a6f28277f"
+  },
+  "v104SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v105-execution-pin-proof.json",
+    "sha256": "db5f5f46a86dc68f1c216d0551f46b443ac6a4c0fd1fb6f3ba355e3092402c84"
+  },
+  "postV105AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v105-admission-approval.json",
+    "sha256": "4e665e89c0db1bfcf764baf1481e2a620037c64e9232522acff4a38023503b38"
+  },
+  "v105LocalOnlyCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v105-local-only-closeout.json",
+    "sha256": "998e5025210f47c01e8b2af5eb1e0fb70566544c5ea24fa1e7a5c745a18c2744"
+  },
+  "v105SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-execution-pin-proof.json",
+    "sha256": "6d4a0224433245311293c856a0be5c8094ec1d591b393e6690d94e574a049127"
+  },
+  "postV106EndpointApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v106-endpoint-approval.json",
+    "sha256": "ca5c293ffff70d856f4663fbf2703de8bb0fae9ccac8818237f9190bb8dcc692"
+  },
+  "v106PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-execution-closeout.json",
+    "sha256": "ba68d5846c20720ffaf873c4c89afbdcfbb731ebc1ed2f51c293a8cea0579f4a"
+  },
+  "v107StrictSyntheticCloseout": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-v107-strict-synthetic-20261211T074157Z/controller-closeout.json",
+    "sha256": "b03a1c36fecf2b61809d6a74e09d39bd92c2afccb09e975d188ea7d793594d94"
+  },
+  "v107StrictQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-v107-strict-synthetic-20261211T074157Z/qualification.json",
+    "sha256": "5a5c6bb2ff4c903d416a6805e44af4ad9aa544b118b461839ba41889a7baa911"
+  },
+  "v106SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v107-execution-pin-proof.json",
+    "sha256": "8899c5467e22098607adf0b43d8d14952e805a8f9c2857967736e3fea416e2df"
+  },
+  "postV106AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v106-admission-approval.json",
+    "sha256": "2fc8fb4c614b03737e84feda6beeae7d4658aca1409d6009643c24a39634c5e8"
+  },
+  "v107PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v107-execution-closeout.json",
+    "sha256": "270bc478a26b8030ca459a503659a28a59fc50779518d8e7f89809a1201caafc"
+  },
+  "v107SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-pin-proof.json",
+    "sha256": "59a0ebdea81f429ecc51799a4d04bf06b8aab4c24130cff50eaa97680daa8ac5"
+  },
+  "order6PublicIdentityLiveCloseout": {
+    "status": "consumed_real_diagnostic_json_refused",
+    "runId": "hpreview-o6-public-identity-live-20261213T045734Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-plan.json",
+      "sha256": "6f511ab4134f83ab8e68dbcb082ff9fe1b6e1df61913d34cf3948b088a291f09"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-review.json",
+      "sha256": "f381531296d0d60a9923c96d813d66af7a0bb4b7af423e4c7b30f08c4ad648fb"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-debit.json",
+      "sha256": "604947a50968a59d1713e5a31f5943bf4ae39812e06141af9656a5340064c6d0"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-result.json",
+      "sha256": "19008652c202b4c245e849aefa0537d5016bd552a89efee1775298f97b74d3f1"
+    },
+    "ownedRootRemoved": true,
+    "realTransportReached": false,
+    "retryAllowed": false,
+    "activatesAnyOperation": false
+  },
+  "order6SharedEgressLiveCloseout": {
+    "status": "consumed_real_diagnostic_identity_refused",
+    "runId": "hpreview-o6-shared-egress-live-20261213T043444Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-live-plan.json",
+      "sha256": "9d699856ddf8cc425bb3e3bc4d89f64369ce19f1492a6d52b5161e4bba842de0"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-live-review.json",
+      "sha256": "bc1d1a6b92b4297f0612b576dca932f61380531990449c3c285ffbc021b7b1d4"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-live-debit.json",
+      "sha256": "d8b95fce5785742980ed2e1a01f2c0f078b3b242421536ebafb69d9e85fa6523"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-live-result.json",
+      "sha256": "e41e5cb2f97cf28fd4820bdbb8a873788e98f33b6fa8f45f99515f9bd17e2af3"
+    },
+    "ownedRootRemoved": true,
+    "realTransportReached": false,
+    "retryAllowed": false,
+    "activatesAnyOperation": false
+  },
+  "order6SharedEgressOfflineCloseout": {
+    "status": "offline_verified_real_admission_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-registration.json",
+      "sha256": "6ef391e3a5e215800cacae5ff4d8408ac31b478f8aa05fa921f8f370fe2b43ee"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-offline-result.json",
+      "sha256": "524d233bd0e0a723f31b99afad31eef9fa9767dcb1fb2ed3a1c84db15612c589"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6RealTransportOfflineCloseout": {
+    "status": "offline_composition_verified_egress_and_credential_authority_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-real-transport-offline-registration.json",
+      "sha256": "0816a61a9e785d6241443f20651cc1b1036e8a0169bb102b6c56f31fcec87235"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-real-transport-offline-result.json",
+      "sha256": "0e224c3c313d5f709d1ea8a36e33eb78f2cf7df7e7e17534b538b52bb5cad9bb"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6RuntimeReadyQualificationCloseout": {
+    "status": "consumed_local_synthetic_qualification_passed",
+    "runId": "hpreview-o6-runtime-ready-20261212T151307Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-plan.json",
+      "sha256": "38fe7adfc81f1dd600a6624120147364c6ab931f39f7119dc5027732385cff71"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-review.json",
+      "sha256": "45693b27eeeedb1c95d6440a54c28e87ee67544da6b9cd9f85977b13c8c8fb31"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+      "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+      "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+    },
+    "qualificationPassed": true,
+    "ownedRootRemoved": true,
+    "retryAllowed": false,
+    "activatesAnyOperation": false
+  },
+  "order6RuntimeStartupOfflineCloseout": {
+    "status": "offline_verified_new_chromium_qualification_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-startup-registration.json",
+      "sha256": "c94a6c312db30a16e248a5ec9b520cc40fe3536349945e5086563772991b51db"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-startup-result.json",
+      "sha256": "6bb63d6a0de8fc0ce38d12ce7ae6c2a6bce139201851c54984a3f5e4e428e7b7"
+    },
+    "activatesAnyOperation": false
+  },
+  "order6ReadonlyFixtureQualificationCloseout": {
+    "status": "consumed_local_qualification_refused_runtime",
+    "runId": "hpreview-o6-readonly-fixture-20261212T130051Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-plan.json",
+      "sha256": "4011aa8d474b230310ab7fe2ce0f75cf7ad8b45873700a913bcbb8cbeaaebdf8"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-review.json",
+      "sha256": "ca61d716f6a06d3475d5fa10cbe1d03cb09cb3bc2c5d7f4a92aa922980e62c1b"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-debit.json",
+      "sha256": "fca534d53ad770d410bdc03f969146fef86e7d8e2c95a1f12afbe23f775a07ee"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-result.json",
+      "sha256": "9b00dfb1b42377668306796b5be19c7d500de9ed258aedc58261d60b7ddc783e"
+    },
+    "qualificationPassed": false,
+    "ownedRootRemoved": true,
+    "retryAllowed": false,
+    "activatesAnyOperation": false
+  },
+  "postV108Order6LocalQualificationCloseout": {
+    "status": "consumed_local_qualification_refused",
+    "runId": "hpreview-o6-local-20261212T121051Z",
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-plan.json",
+      "sha256": "d7088f80b32be7ace958a9792e6fd9066b52a832dce9868da54397362027aed9"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-review.json",
+      "sha256": "733bd5b71782fe0920dae6d6c450ea02bd4223ba832f27d3b0c4fdf40ecb321e"
+    },
+    "debit": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-debit.json",
+      "sha256": "934d976ce0c281130593e9b950de3985590f717899adc9edbb0d5df4bd43b2ec"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-result.json",
+      "sha256": "f802b5b9661387452972c330dc6fc64fc640a301a155381eb24883edf91ee0f5"
+    },
+    "qualificationPassed": false,
+    "ownedRootRemoved": false,
+    "retryAllowed": false,
+    "activatesAnyOperation": false
+  },
+  "postV108Order6ControllerOfflineCloseout": {
+    "status": "offline_verified_native_browser_qualification_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-controller-registration.json",
+      "sha256": "4086002af0e64aa956df36fd153dc44688974ae5cac0a380deca15da09419892"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-controller-offline-result.md",
+      "sha256": "f2efa8ff658c0c84ebb48d56137010682988aaa6eca75fbdc239b1750514298c"
+    },
+    "activatesAnyOperation": false
+  },
+  "postV108Order6DiagnosticOfflineCloseout": {
+    "status": "offline_verified_real_controller_and_admission_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-diagnostic-admission-registration.json",
+      "sha256": "b93dbbcfdc3e5620df731ab0469864c444ef65dfeef315999464510ae29d0ff6"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-diagnostic-offline-result.md",
+      "sha256": "936550dc2fe6fc4d01fd6abeab837c881fce662d38a1fe0a7c5be5d17cdb69e4"
+    },
+    "activatesAnyOperation": false
+  },
+  "postV108Order6SelectionHandoffCloseout": {
+    "status": "offline_verified_operator_entry_and_real_evidence_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-selection-handoff-registration.json",
+      "sha256": "8765ecd38620d992c8545f8e56d0a88cefafe2d208e92a4d720befa9108459ab"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-selection-handoff-result.md",
+      "sha256": "cdde4d81d648054946faa6f978ada0e2e2b55a9dd4b17cac674f9162697382c0"
+    },
+    "activatesAnyOperation": false
+  },
+  "postV108Order6FormalBindingCloseout": {
+    "status": "offline_verified_trusted_format_pin_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-formal-binding-registration.json",
+      "sha256": "ae1623613dc5398c7c0ce320de764b0a30d4a47b91ae66cbd9f453c2995fb8da"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-formal-binding-result.md",
+      "sha256": "7edcc50488ac1633802ccbfa4c419aee6120a77ee3e71b3d28212919448d6849"
+    },
+    "activatesAnyOperation": false
+  },
+  "postV108Order6TransportCloseout": {
+    "status": "offline_verified_formal_binding_missing",
+    "registration": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-transport-registration.json",
+      "sha256": "ade7e1965696f92e00026b9c7bed5bb881b8d7bed3878911b29a19351bbe2365"
+    },
+    "result": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-transport-result.md",
+      "sha256": "46eb9b438c0496356800299d844f809ca87be2ef1b9590c0e10f4fd30ccf887d"
+    },
+    "activatesAnyOperation": false
+  },
+  "v108PreviewCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261211T114235Z",
+    "authorizationId": "authorization-hpreview-c3b-20261211T114235Z",
+    "retryAllowed": false
+  },
+  "correctionScope": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+  "correctionScopeSha256": "038b4fa3a89d052f912dd68ac57e0d0b1493bafb13069df42424ed2e21ca12bc",
+  "userDecisionPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-successor-offline-registration.json",
+  "userDecisionSha256": "a4497f6f2a2648fe78ddda59a309a304ba5638dad55961736f4cc9f435244898",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/tests/test_verify_v3_stage_packet.py"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-successor-offline-registration.json"
+  ],
+  "postV108AdmissionApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+    "sha256": "948831cecb4f2359a291cd22aa4d4ca86e2bac786cfcee016640a492fb66d8d8"
+  },
+  "postV108OperatorRoleMigration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+    "sha256": "11c83fac8e28b055eb29d5326b4a25ba91b78ca18531368120c8ddaffe7c856b"
+  },
+  "postV108OperatorRoleMigrationReview": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration-scope-review.json",
+    "sha256": "f5a6cb3e4a8eeafbcc47d9579bc5153c405219c34c039af4addba578e556d6d6"
+  },
+  "v108StrictQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-v107-strict-synthetic-20261211T074157Z/qualification.json",
+    "sha256": "5a5c6bb2ff4c903d416a6805e44af4ad9aa544b118b461839ba41889a7baa911"
+  },
+  "v108SnapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-execution-pin-proof.json",
+    "sha256": "9feb529e61a1813650f40710f254a3611b67e3c2455a4a68a2cdf5655c9a0d64"
+  },
+  "postV108DualPreviewSuccessorOfflineRegistration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-successor-offline-registration.json",
+    "sha256": "a4497f6f2a2648fe78ddda59a309a304ba5638dad55961736f4cc9f435244898"
+  }
 }

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "navia-hpreview-activation-control-review/v1",
+  "reviewedAtUtc": "2026-12-04T05:57:27Z",
+  "result": "NOT_READY",
+  "reviewer": {
+    "identity": "OpenAI Codex (current assistant)",
+    "role": "self_authored_read_only_control_reviewer",
+    "independentNoncontributor": false,
+    "qualification": "This is a truthful self-authored review, not an independent-agent sign-off."
+  },
+  "scope": {
+    "readOnly": true,
+    "liveActionExecuted": false,
+    "credentialsOrCookiesRead": false,
+    "privateOrDisposedDataRead": false,
+    "headlessShellExecuted": false
+  },
+  "reviewedFiles": {
+    "executionControl": {
+      "path": "docs/active/project/design/v3-execution-control.json",
+      "sha256": "768a9788ec93510c44c80903670abd822a26f20f69dd524994b13fc4b69668bb"
+    },
+    "stageControl": {
+      "path": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+      "sha256": "2e0af61f7928e5096a603dc8a5227e07a7e2f9d8ecc1f0ca956e47367af6fbc3"
+    },
+    "stagePacketManifest": {
+      "path": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+      "sha256": "65559d6a03670dcebf9f448e2d0df7ea2c734f70592bc05812892036b9e14111",
+      "stageControlEntryVerified": true,
+      "manifestEntriesVerified": 9
+    },
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-reviewed.json",
+      "sha256": "b54ad745a5a86444e830a7661c8622b42140b170636b9163f1dd051254118b46"
+    },
+    "planReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-independent-review.json",
+      "sha256": "8fd0f59bc511ec86fe0ab0896ff6a540ba7dd6c800df601ebe8d351611f2763f"
+    },
+    "priorActivationReviewSuspect": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-v51-operation-activation-independent-review.json",
+      "sha256": "c24a311f3d79777ab471d85bc0e9dc88f86d8a32522cdc7ad1747a38a3a2757e"
+    },
+    "executionControlValidator": {
+      "path": "scripts/verify_v3_execution_control.py",
+      "sha256": "4913a7d9e78efd0ffd0d08543055d91713f6d53364f1e623251ac785ad65472b"
+    },
+    "stagePacketValidator": {
+      "path": "scripts/verify_v3_stage_packet.py",
+      "sha256": "ec1e06f43abd464bab47f134cb2a356f580d3fa8fa52d8c288f50ca4d2de00f1"
+    },
+    "operationGuard": {
+      "path": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+      "sha256": "fa1afee468da7be5031ef9f097bc69763a3f5cdaa5d2e2745851537ae699bbd1"
+    }
+  },
+  "checks": {
+    "executionControlValidator": "PASS",
+    "stagePacketValidator": "PASS",
+    "stagePacketManifest": "PASS_9_OF_9",
+    "v51PlanControlAndPacketBindings": "MATCH",
+    "v51PlanReviewDigest": "MATCH",
+    "pureOperationAdmissionGuard": {
+      "result": "OK",
+      "liveAction": false,
+      "note": "validatePreviewOperationAdmission only; no operation executor or root creation was invoked. This guard does not validate the separate activation-review artifact."
+    },
+    "planWindowAtReviewTime": "CURRENT",
+    "headlessShellCrashAssessment": "NON_BLOCKING_TEST_CARRIER_ONLY"
+  },
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "code": "INDEPENDENT_REVIEW_NOT_ESTABLISHED",
+      "detail": "The existing activation review says reviewerAgentId=Codex and independent=true. This current reviewer is also OpenAI Codex, so this self-authored artifact cannot truthfully satisfy the independent noncontributor review required by the Stage Packet. The prior artifact was not modified."
+    },
+    {
+      "severity": "BLOCKING",
+      "code": "CONTROL_STATUS_TEXT_CONFLICT",
+      "detail": "Execution Control binds the v51 plan/review and sets visibleActionAllowed=true, while liveRunAuthorizationStatus still says there is no active live authorization and that any future operation requires a fresh plan and authorization. Stage Packet also says independent activation review and launch-time guards remain pending. Resolve this stale/conflicting status through the governed control owner before execution."
+    },
+    {
+      "severity": "REVIEW_GAP",
+      "code": "ACTIVATION_REVIEW_NOT_CHECKED_BY_OPERATION_ADMISSION_FUNCTION",
+      "detail": "The pure operation admission function validates the v51 plan, plan review, and control bindings and returned ok=true, but does not consume or verify the separate activation-review artifact. Therefore its positive result does not cure the independent-review gap."
+    },
+    {
+      "severity": "NON_BLOCKING",
+      "code": "HEADLESS_SHELL_TEST_CARRIER",
+      "detail": "The reported WSL browser_headless_shell SIGTRAP is not itself a user-path blocker. The plan separately pins the headed chromium-1228 Chrome executable by size and SHA-256. This assessment is conditional on launch-time validation of that pinned headed binary; the crash-prone headless shell was not run."
+    }
+  ],
+  "activation": {
+    "ready": false,
+    "authorized": false,
+    "active": false
+  },
+  "actions": {
+    "browser": false,
+    "cookie": false,
+    "provider": false,
+    "runtime": false,
+    "media": false,
+    "grant": false,
+    "root": false,
+    "otherLiveAction": false,
+    "actionCount": 0
+  },
+  "stagePass": false,
+  "liveActions": false
+}

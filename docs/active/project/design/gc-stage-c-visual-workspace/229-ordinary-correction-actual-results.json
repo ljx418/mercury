@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "navia-ordinary-correction-actual/v1",
+  "atUtc": "2026-11-24T13:23:43.423Z",
+  "admission": "docs/active/project/design/gc-stage-c-visual-workspace/228-ordinary-correction-source-and-qualification.json",
+  "execSession": 28511,
+  "directDriverExit": 1,
+  "actualResult": {
+    "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-result.json",
+    "sha256": "694e92ad3c3457e1ec77a2eafe81d5e86c3117b291c578b655b79cd929b60cbb"
+  },
+  "actual": {
+    "schemaVersion": "navia-consolidated-impacted-actual/v1",
+    "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/228-ordinary-correction-source-and-qualification.json",
+    "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/223-current-source-and-guard-freeze.json",
+    "startedAtUtc": "2026-11-24T13:11:49.003Z",
+    "steps": [
+      {
+        "id": "stageB_affected_ordinary",
+        "startedAtUtc": "2026-11-24T13:11:49.005Z",
+        "finishedAtUtc": "2026-11-24T13:20:57.254Z",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/preflight_runtime_clock.node-test.mjs",
+          "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr4_scratch_composition.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6lr7_sealed_preflight_runtime.node-test.mjs",
+          "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6h_offline_correction.node-test.mjs",
+          "scripts/stage_b_b5_3/test/b6hr_offline_corrective.node-test.mjs"
+        ],
+        "cwd": "/mnt/c/workspace/navia",
+        "directExit": 0,
+        "signal": null,
+        "spawnError": null,
+        "timedOut": false,
+        "closed": true,
+        "ownedLeaks": [],
+        "logs": {
+          "stdout": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/stageB_affected_ordinary.stdout.log",
+            "bytes": 56023,
+            "sha256": "b775fbb05546584038651b632fa3286c9617b26bc1bba5e9bcefe8299eb4b27a"
+          },
+          "stderr": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/stageB_affected_ordinary.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "id": "other_python_repository",
+        "startedAtUtc": "2026-11-24T13:20:57.256Z",
+        "finishedAtUtc": "2026-11-24T13:21:45.197Z",
+        "executable": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+        "argv": [
+          "-B",
+          "-m",
+          "pytest",
+          "scripts/test_verify_gc_b6ae_contracts.py",
+          "scripts/test_verify_gc_b6b_source_proof_policy.py",
+          "scripts/test_verify_v3_active_execution_control.py",
+          "scripts/test_verify_v3_delivery_plan.py",
+          "scripts/test_verify_v3_execution_control.py",
+          "scripts/tests/test_verify_v3_stage_packet.py",
+          "-q",
+          "-r",
+          "s"
+        ],
+        "cwd": "/mnt/c/workspace/navia",
+        "directExit": 1,
+        "signal": null,
+        "spawnError": null,
+        "timedOut": false,
+        "closed": true,
+        "ownedLeaks": [],
+        "logs": {
+          "stdout": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/other_python_repository.stdout.log",
+            "bytes": 3785,
+            "sha256": "454106cf807e1bd15896db3b4b1d43452fcc4aec88fdab70f083c891b8c41748"
+          },
+          "stderr": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/other_python_repository.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "id": "real_runtime_preflight_assets",
+        "startedAtUtc": "2026-11-24T13:21:45.198Z",
+        "finishedAtUtc": "2026-11-24T13:22:11.040Z",
+        "executable": "/usr/bin/node",
+        "argv": [
+          "--test",
+          "--test-concurrency=1",
+          "scripts/stage_b_b5_3/test/b6lr8_runtime_environment.node-test.mjs"
+        ],
+        "cwd": "/mnt/c/workspace/navia",
+        "directExit": 0,
+        "signal": null,
+        "spawnError": null,
+        "timedOut": false,
+        "closed": true,
+        "ownedLeaks": [],
+        "logs": {
+          "stdout": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/real_runtime_preflight_assets.stdout.log",
+            "bytes": 2038,
+            "sha256": "b803542ffa5386d473a7db011411489f55380f44f513706736fea52d4050911c"
+          },
+          "stderr": {
+            "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/correction-logs/real_runtime_preflight_assets.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    ],
+    "failedRows": [
+      {
+        "id": "other_python_repository",
+        "message": "step refused other_python_repository"
+      }
+    ],
+    "ownedLeaks": [],
+    "sourceBefore": {
+      "files": 2087,
+      "tools": 8,
+      "allMatched": true
+    },
+    "sourceAfter": {
+      "files": 2087,
+      "tools": 8,
+      "allMatched": true
+    },
+    "realBrowserProviderCookieUserMediaActions": 0,
+    "localWindowsAclRowExecuted": false,
+    "finishedAtUtc": "2026-11-24T13:22:16.137Z",
+    "allRowsFinished": true,
+    "success": false
+  },
+  "outcomes": {
+    "harness": {
+      "passed": 263,
+      "failed": 0,
+      "skipped": 0,
+      "directExit": 0
+    },
+    "sealedRealRuntime": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "directExit": 0
+    },
+    "governance": {
+      "passed": 175,
+      "failed": 3,
+      "subtestsPassed": 70,
+      "directExit": 1
+    }
+  },
+  "driverMetadataErrata": {
+    "sourceFreezeLabel": "Driver actual loaded228.freeze and verified2087 sources/tools8; result.sourceFreeze inherited old223 label. Original receipt unchanged.",
+    "orderedSetDigest": "228.freeze inherited old223 aggregate digest field; per-file pins and effectiveFiles2087 are actual authoritative comparison. Correct current ordered set digest below.",
+    "actualOrderedSetSha256": "4038d1364f3cbb4980ec04aba29957ae6f9830dfb771f3470d24966b4daa32d8"
+  },
+  "freezeReferenceFinding": {
+    "file": "scripts/test_verify_v3_execution_control.py",
+    "expectedSha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+    "cause": "Coordinator227 fixture-stage edit changed a freeze-referenced historical test. Exact original bytes must be restored; no contract refreeze or validator relaxation.",
+    "remaining": "Current StageC data invalidates legacy before-StageC fixture. Add explicit current-baseline adapter reusing all original test bodies; original failure remains negative and applicability needs independent agreement."
+  },
+  "next": "Minimal real preview operator integration and one concentrated independent review; original frozen historical fixture applicability must be explicitly evaluated, never relabelled PASS",
+  "stagePass": false,
+  "historicalFixtureCorrection": {
+    "originalRestoredSha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+    "restoresFrozenReference": true,
+    "adapter": {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "5e84fa8f635e5bcd260e8123104579146cb371194c87462005f9c5e36af8c060"
+    },
+    "sourceWritesHeld": true,
+    "plannedValidation": "Four complete governance/contract files, actual inherited case count compared to original; no product source or guard change",
+    "qualificationBefore": [
+      {
+        "file": "scripts/test_verify_v3_execution_control.py",
+        "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+        "bytes": 19825
+      },
+      {
+        "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+        "sha256": "5e84fa8f635e5bcd260e8123104579146cb371194c87462005f9c5e36af8c060",
+        "bytes": 688
+      },
+      {
+        "file": "docs/active/project/design/v3-test-inventory.json",
+        "sha256": "c130e82120e58b78340d9dc0e9c68520c942c9af9484cbe6fcdab9859acaec73",
+        "bytes": 91843
+      }
+    ],
+    "argv": [
+      "-B",
+      "-m",
+      "pytest",
+      "scripts/test_verify_gc_b6ae_contracts.py",
+      "scripts/test_verify_v3_delivery_plan.py",
+      "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "scripts/test_verify_v3_active_execution_control.py",
+      "-q",
+      "-r",
+      "s"
+    ],
+    "actual": {
+      "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/current-governance-result.json",
+      "sha256": "ecf538cf8760b47bbbe00033c7c4f71a42886cf36a8e253603f1466da41aceda",
+      "directDriverExit": 0,
+      "passed": 87,
+      "failed": 0,
+      "subtestsPassed": 70,
+      "sourceFilesMatched": 2088,
+      "toolsMatched": 8
+    },
+    "status": "CURRENT_ADAPTED_WHOLE_CASE_BODIES_QUALIFIED_ORIGINAL_FAILURES_RETAINED"
+  }
+}

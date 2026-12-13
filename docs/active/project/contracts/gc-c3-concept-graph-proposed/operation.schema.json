@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph-proposed/operation/v1",
+  "title": "PROPOSED coordinator-v2 C3 operation",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "PROPOSED_NOT_APPROVED_NOT_FROZEN",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "taskId",
+    "policyId",
+    "idempotencyKey",
+    "requestSha256",
+    "semanticGenerationId",
+    "state",
+    "failureCode",
+    "graphGenerationId",
+    "graphPayloadSha256",
+    "graphBytesSha256",
+    "cleanupState",
+    "counters",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-operation/v1"
+    },
+    "operationId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+    },
+    "policyId": {
+      "const": "concept-graph-grounded-v1"
+    },
+    "idempotencyKey": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+    },
+    "requestSha256": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+    },
+    "semanticGenerationId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+    },
+    "state": {
+      "enum": [
+        "reserved",
+        "generating",
+        "validated",
+        "published",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "failureCode": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/error/v1#/$defs/FailureCode"
+        }
+      ]
+    },
+    "graphGenerationId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+        }
+      ]
+    },
+    "graphPayloadSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "graphBytesSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "cleanupState": {
+      "enum": [
+        "pending",
+        "complete",
+        "incomplete"
+      ]
+    },
+    "counters": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Counters"
+    },
+    "createdAt": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+    },
+    "updatedAt": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/UtcTimestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failureCode": {
+            "type": "null"
+          },
+          "cleanupState": {
+            "const": "complete"
+          },
+          "graphGenerationId": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+          },
+          "graphPayloadSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+          },
+          "graphBytesSha256": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+          },
+          "counters": {
+            "properties": {
+              "durableAdmissions": {
+                "const": 1
+              },
+              "httpAttempts": {
+                "const": 1
+              },
+              "taskAdmissions": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "nodesPublished": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "edgesPublished": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "graphGenerationId": {
+            "type": "null"
+          },
+          "graphPayloadSha256": {
+            "type": "null"
+          },
+          "graphBytesSha256": {
+            "type": "null"
+          },
+          "counters": {
+            "properties": {
+              "nodesPublished": {
+                "const": 0
+              },
+              "edgesPublished": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failureCode": {
+            "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/error/v1#/$defs/FailureCode"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "failureCode": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-build-custody-offline-scope/v1",
+  "status": "proposal_not_an_execution_grant",
+  "consumedRunId": "gc-b6b-20261206T150309Z",
+  "activeRealRunsAllowed": false,
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "candidateExtension": {
+    "files": 99,
+    "manifestSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+    "backgroundSha256": "90de9bec4ecb3c8cd6a9f9ce8a8d8d4dc939902046c04aa327f4f0eaec156797",
+    "backgroundBytes": 91053,
+    "originalManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/qualify_route_a_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_standing_window.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md",
+    "docs/active/project/design/stage-c-route-a-v66-build-custody-offline-scope.json",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/qualify_route_a_chromium.mjs": "1a90f913be544eba8a2722a093b9a0a5aed086d4dc28682a014a266cafb1a6ba",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3be8ac6c21723c579f25633ab5359e896ad28a58fccac23c470966e9382bf291",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "b52af9d7fce050f6a9b2b7660f62924ce32488edc9ec8c723d002c012cf83597",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "8de11c3f9e1c48f0dd353872af3cd908397c8634e431e1a788bf6f5199658212",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "c08168185f871822843c67cf95fbe8f75b351c866ea6ffd7bc17bc5051cbe06a",
+    "scripts/stage_b_b5_3/test/preview_standing_window.node-test.mjs": "de05b2e6c3ea6bdf8e8e034daecb470a7032d721c3770478abfd9d13ea59283d",
+    "scripts/verify_v3_execution_control.py": "f055d364a6f490bbbbf1a81ad6834071f368dfdbff81546344655f3080c6415a",
+    "scripts/verify_v3_stage_packet.py": "762d0dccf8c1dfba4062243198ec78a783c348f6925189396612fb8982f13b6f"
+  }
+}

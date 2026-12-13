@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "navia-p2-same-package-before/v1",
+  "atUtc": "2026-11-21T07:29:51.231Z",
+  "actualUserApproval": "docs/active/project/design/p2-offline-recovery-2026-11-20/32-user-sixteen-file-approval.md",
+  "samePackage": true,
+  "scopeCount": 16,
+  "beforePins": {
+    "run_once.py": "05c73fa067812b7b8be8144e2c84c14a9276c73bab5f49ac807ac2ded3e37ea4",
+    "recorder_test.py": "806b6fe8a500dc57c6e2c6532ff4fdc208fe34ee3f773683cb00021e6c12d220",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "f038269fccd810b5f2718c4ac52726a63c683a84d052e6d0bac9e3c28335af40",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "87650f1a51800e7f3f34ff066305f7e4a6330414afc78882c341bea7c3aa64fd",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "488d86f0a92be69ee43ccb28c151b3994bf713f1561d3bd74051d9631d6eb70e",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "2f9642bd92ba18d956d099e8ecce209723d92e56184e6cea3b43e297eb7c9659",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "de2582a12963bd700c5a45bd3f4e8f3031f19025ef819c01f9b9e76866666739",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "28a956ffec1eb2b7e1dc6c168a3e0716ee83c8c0b55d665e5f3dca6a5fc6ab94",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "b6bd4a29f66eebc7cca25356074ebe6de907cb46a5ec232c791a4e4b803f00f9",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "3c5f4b684c1c1ac8ae34cf311014e8883bfa4b494af61b68f8230681aafc3182",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "ace90a54ff02be10846b1199c18ed77677feff8dfd38e06257e8a07faf3ac374",
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "e38c204546f1b351aa0e39c577989f005eae50f8be035ea68081cb18943e7cfa",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386"
+  },
+  "all16ActualPinsMatched": true,
+  "protectedPins": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    }
+  ],
+  "protected8ActuallyMatched": true,
+  "priorTask": "task_daa0e2ee36e5",
+  "priorDispatch": "ctx_1c275d511064",
+  "priorActualState": "succeeded/settled/exited/released",
+  "priorWorkerDone": "msg_10083b3e1b9e",
+  "actualReview": "docs/active/project/design/p2-offline-recovery-2026-11-20/42-concentrated-correction-review.json",
+  "reviewSha256": "7804312405017cb4bc5afd65c587f04abab788a882a23f5121688d6fb9d8cdcf",
+  "bothNotReady": true,
+  "concentratedCausalReviewIncluded": true,
+  "prompt": "docs/active/project/design/p2-offline-recovery-2026-11-20/43-same-package-complete-callsite-correction.md",
+  "promptSha256": "8fea79596b8ecc644d481b91564cbf2d2c244bfcf23cdaa41345682b4e84cf04",
+  "applyPatchExecutable": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0KzHVrt/apply_patch",
+  "applyPatchActuallyExecutable": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "staticOnly": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "temporaryHelpersAllowed": false,
+  "noNewOwnerOrContract": true
+}

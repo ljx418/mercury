@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "navia-p2-restored-mandatory-return-held/v1",
+  "atUtc": "2026-11-21T10:18:04.986Z",
+  "taskId": "task_518ed4dd2435",
+  "dispatchId": "ctx_6d1a81780940",
+  "workerDone": "msg_f42c8ed27e0f",
+  "sameTaskPreserved": true,
+  "reportedOutcome": "succeeded_STATIC_only",
+  "before": "docs/active/project/design/p2-offline-recovery-2026-11-20/51-user-restoration-same-task-before.json",
+  "afterPins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "a6fd5050689b2eabe1867dd374fca28c30308e9d6213757c4325c3d6f8dac517",
+    "recorder_test.py": "052f487e41fe657df50e8266fc74fedbe45442ae4ff6e5c964fd9b5aa96b078e",
+    "run_once.py": "f044b9c4471d75bac05bc85446fe443c34a7d339f22e3354bc31095530ecf6c4",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "4571a8e3966e0dbfafb55f1cc1000a57a0edd24a22be9682e934440608dbfc4e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "1c826628ec19cd360a33164d52610af0f3b452b41a0370f4fd9ed3034df1f85e",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "1f06581b76328601de7774db81db7ceae5a466185e0116f7399d3df7c631c1f3",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "fcbf2b3a9b76b477681fe8b85b732b29f5a5ced611e772aafed8b4dd9d70f8c4",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "50729029a45436718d6b52282ce23750f7e3d90c3e65a9a33bb0d5f74f4d7e5b",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "5455840f0a9803d804d5d9edbfed03db91c55431d45458185809ea15e6cde950",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "7918b61a1cf3397660962cdf02dbf41aa80c437dbafa7c20698adfd0fa980f60",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "14e72118ea30473a8e672e72ec8bf8fe2f80687e41dc3a48c410b91be249f5ca"
+  },
+  "all16ActualBeforeAfterMatched": true,
+  "protected8ActuallyMatched": true,
+  "changedPathCount": 6,
+  "privateReportSha256": "0789effaf0e1c942f6b872f419a0f782bd6be8bb73f325dcc2c17537793b82ac",
+  "reportModeVerified": "0600",
+  "reportOwnerVerified": 1000,
+  "reportRootModeVerified": "0700",
+  "staticChecksReported": {
+    "gitActions": 0,
+    "liveWindowsChromeRuntimeProviderNetworkMediaCookieKeyModel": 0,
+    "nodeCheck": {
+      "allExits": [
+        0
+      ],
+      "command": "node --check <path>",
+      "paths": [
+        "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+        "scripts/stage_b_b5_3/sequencer.mjs",
+        "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "scripts/stage_b_b5_3/lib/review_capture.mjs",
+        "scripts/stage_b_b5_3/production_preflight.mjs",
+        "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+        "scripts/stage_b_b5_3/lib/schema_validator.mjs",
+        "scripts/stage_b_b5_3/lib/display_v2.mjs",
+        "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+        "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+        "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs",
+        "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/run_once.py (ast.parse)",
+        "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py (ast.parse)"
+      ],
+      "total": 16
+    },
+    "privateMainGuardWrapperPreparePreflightRunnerSequencer": 0,
+    "pythonAst": {
+      "command": "ast.parse(source) without target import and without bytecode",
+      "exits": [
+        0,
+        0
+      ],
+      "paths": [
+        "run_once.py",
+        "recorder_test.py"
+      ]
+    },
+    "scopedDiffCheck": {
+      "command": "git diff --check -- scripts/stage_b_b5_3/ apps/chrome-extension/e2e/",
+      "exit": 0
+    },
+    "targetImports": 0,
+    "targetTests": 0
+  },
+  "payloadsReported": {
+    "BENIGN_CHILD_PROGRAM": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+    "BENIGN_RUNNER_RUNTIME_PROGRAM": "5f70596c3ca51425e32748cd052bf830823a092423927a6a239ed9ce8c44900f",
+    "BENIGN_RUNTIME_CHILD_PROGRAM": "38e266515dd11ab4a126e659d42dd4a79cef2f00a4ed7d942179e3565380b281",
+    "FLOW_SCENARIO_PROGRAM": "fa70c1cbc05595a66ef2838e32afbc3e6c06f7189692d644c379743b5465b7f2",
+    "convention": "sha256 of the exact literal string value, no trailing newline"
+  },
+  "requiredCaseMapReported": [
+    {
+      "assertedConsumer": "receipt.runtimeTerminal.spawned==true and observed==true; the receipt check runtime.healthy is FALSE; the sequencer was never launched; the flow exit is non-zero",
+      "barrier": "the owned child really entered /v1/health (the route counter of the owned child); the stop is delivered INSIDE the pending request",
+      "case": "the preflight held response headers settle the startup and never launch the sequencer",
+      "cleanup": "the 4 s TOTAL stop bound: SIGINT then the OBSERVED actual close of the owned child; the owned roots are removed only because the terminal was observed",
+      "entry": "REAL production_preflight.mjs + REAL preflight_runtime.mjs helper + REAL candidate_flow.mjs official flow; only OS/network/metadata/ACL boundaries doubled",
+      "prerequisites": "the benign owned Runtime child (node -e BENIGN_RUNTIME_CHILD_PROGRAM) spawned by the REAL helper; mode held_headers: the health response HEADERS are never written",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "the production health await reads the BODY inside the SAME 15 s request wall (preflight_runtime.mjs), so the owner waits INSIDE the body; the receipt check runtime.healthy is FALSE; only the health route was entered; the sequencer was never launched; the exit is non-zero",
+      "barrier": "/v1/health#body-held, published by the owned child AFTER the headers were written",
+      "case": "the preflight held response body settles the startup and never launch the sequencer",
+      "cleanup": "the owned child's actual close is observed inside the 4 s TOTAL bound",
+      "entry": "same REAL preflight/helper/receipt/official flow",
+      "prerequisites": "mode held_body: the health HEADERS are written and the BODY is never completed",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "receipt.runtimeTerminal.observed==false (an EXPLICIT UNKNOWN after the 4 s TOTAL stop); the batch custody is RETAINED (batchRemoved==false); the sequencer was never launched; the exit is non-zero",
+      "barrier": "/v1/health entered by the owned child",
+      "case": "the preflight child that ignores SIGINT ends with an explicit UNKNOWN terminal and the retained custody",
+      "cleanup": "the owner escalated the owned child (SIGINT then SIGKILL) after the 4 s bound; the case asserts the owned child is gone (its published pid) and that an UNRELATED process survived",
+      "entry": "same REAL preflight/helper/receipt/official flow",
+      "prerequisites": "mode held_headers,ignore_sigint: the health answer is held AND the owned child ignores SIGINT",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "the preflight waits inside the dependency body; the stop aborts it; the FRESH stop check before the Provider metadata refuses; the Provider metadata route count is 0; the receipt check preflight.stopped is an explicit failed check; the sequencer was never launched; the exit is non-zero",
+      "barrier": "/v1/media/dependencies#body-held, published after the dependency headers were written",
+      "case": "no metadata request of the preflight follows the stop",
+      "cleanup": "the owned child's actual close is observed inside the 4 s TOTAL bound",
+      "entry": "same REAL preflight/helper/receipt/official flow",
+      "prerequisites": "mode held_dependencies: health and session answer, the dependency answer's BODY is never completed",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "the cleanup receipt retains runtimeScratchDeleted==false (the possibly used resources are RETAINED) and a cleanup failure; sourceCompletion==0; the exit is non-zero",
+      "barrier": "the runner's OWN owned child handle and its awaited health",
+      "case": "an unobserved Runtime terminal stays negative and retains the possibly used resources",
+      "cleanup": "the runner's finalizer escalates the owned child; the test-owned finalizer attempts a PRECISE cleanup of exactly that pid (never a group) and asserts an unrelated sibling survived",
+      "entry": "the REAL runner spawns its OWN benign owned child (BENIGN_RUNNER_RUNTIME_PROGRAM) on its OWN free port; the API of the composition is the shared double (the TEST_RUNTIME_URL bypass is NOT the cleanup proof)",
+      "prerequisites": "the runner-owned child answered the health route on its own port; the declared OS observation boundary reports an UNOBSERVED terminal (NAVIA_B5_TEST_RUNTIME_TERMINAL_UNOBSERVED)",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "the bundle is installed under display-<order>-<bvid>; no .display-staging- residue; the cleanup receipt carries no cleanup failure; the machine receipt reviewDisplay.status=='captured' and disposition=='complete'; the exit is 0; sourceCompletion==1",
+      "barrier": "the accepted display operation is bound DURABLY (recoverable-<order>-<bvid>.json carries the authored operation id) before the first poll",
+      "case": "the green v2 runner capture publishes the authored bundle and removes its own staging",
+      "cleanup": "the capture's own cleanup owner removes the owned staging; the unrelated sibling survives",
+      "entry": "the SAME REAL runner capture consumer with the coherent frozen v2 bundle",
+      "prerequisites": "the double publishes the AUTHORED frozen bundle of complete_display_capture_fixture (binding, semantic projection, manifest, operation, frames, derivative, evidence text); the database rows carry the AUTHORED task id; the sealed prepared dependency object carries the interpreter",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs, scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs"
+    },
+    {
+      "assertedConsumer": "the machine receipt failureCode=='B6_DISPLAY_CAPTURE_WRITE_FAILED' (the INITIATING cause) and disposition=='failed'; the cleanup receipt cleanupFailure=='owned_capture_staging_cleanup_failed'; exactly ONE .display-staging- residue is retained; NO bundle is installed; sourceCompletion==0; the exit is non-zero; the unrelated sibling survives",
+      "barrier": "the owned staging exists with the payload written",
+      "case": "the exact v2 staging removal refusal reaches the runner finalizer through the same capture",
+      "cleanup": "the finalizer RETAINS the cleanup failure and never installs the bundle",
+      "entry": "the SAME REAL runner capture consumer and finalizer with the SAME coherent frozen v2 bundle",
+      "prerequisites": "NAVIA_B5_TEST_CAPTURE_INTERRUPT_AT=after_payload_write (the interruption happens WHILE the owned staging exists) and NAVIA_B5_TEST_CAPTURE_REMOVAL_REFUSAL=1 (the EXACT owned removal is the only refused action)",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "ZERO GET polls of the display operation; EXACTLY ONE owned DELETE cancellation of the authored operation id; the request is NOT an acknowledgement; the durable identity was never published; the machine receipt disposition=='failed' with a stable code; sourceCompletion==0; the exit is non-zero",
+      "barrier": "the display-representations POST was really issued exactly once",
+      "case": "a refused durable acceptance cancels the owned operation with ZERO polls and exactly ONE request",
+      "cleanup": "the single shutdown owner reconciles the owned cancellation; the custody failure is ABSORBING and is reapplied AFTER the quality and the cleanup and BEFORE the final evidence",
+      "entry": "the SAME REAL runner display owner with the coherent frozen v2 bundle",
+      "prerequisites": "NAVIA_B5_TEST_CUSTODY_PERSISTENCE_REFUSAL=1 (the durable binding of the accepted operation is refused)",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs, scripts/stage_b_b5_3/run_one_bvid.mjs"
+    },
+    {
+      "assertedConsumer": "the refusal code is B6_SCHEMA_VALIDATOR_TIMEOUT; childTerminal.observed==false (a close that never arrived stays UNKNOWN) with no exit code and no signal; no second window after the deadline",
+      "barrier": "the wall deadline",
+      "case": "the schema validator wall settles a negative verdict when the close never arrives",
+      "cleanup": "the test-owned finalizer terminates exactly that child",
+      "entry": "the REAL schema_validator transport with a bounded synthetic child that never answers",
+      "prerequisites": "the owned child never closes; the REAL 20 s validator wall",
+      "source": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+    },
+    {
+      "assertedConsumer": "popenAttempts==0 and popenReturnedChild==False; no child_started, child_terminal or spawn_intent event; the terminal severity is RECORDER_CLEANUP_FAILED; the re-entry refuses with RECORDER_ALREADY_SPENT",
+      "barrier": "the refused write is EXPLICIT (lifecycleWriteFailure) and the invocation is spent",
+      "case": "a refused required pre-spawn write prevents the child acquisition (private2)",
+      "cleanup": "the owned worker and the owned resources are terminated inside the case wall",
+      "entry": "the REAL recorder owner with the four named pre-spawn durable facts",
+      "prerequisites": "the deterministic refusal of ONE required pre-spawn durable write (owner_started, owner_session, invocation_spent, spawn_intent)",
+      "source": "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py"
+    },
+    {
+      "assertedConsumer": "the refusal is negative; the named fact is ABSENT from the lifecycle; the actual terminal of the owned child is still reported",
+      "barrier": "the refused write is EXPLICIT and the FIRST cause is retained beside the terminal severity",
+      "case": "a refused required write is negative and fabricates nothing (private2)",
+      "cleanup": "the owned worker and the owned resources are terminated inside the case wall",
+      "entry": "the REAL recorder owner with the three named post-spawn durable facts",
+      "prerequisites": "the deterministic refusal of child_terminal, cleanup_result or stop_intent",
+      "source": "/home/administrator/navia-private/b6-fresh-six-recorder-20261112/recorder_test.py"
+    }
+  ],
+  "limitations": [
+    "EVERYTHING HERE IS WRITTEN, NOT EXECUTED. No target test ran, no target module was imported, no bytecode was produced, no private main, guard, wrapper, prepare, preflight, runner, sequencer, native, Windows, Chrome, real Runtime, network, Provider, media, Cookie, key, model or live action happened. No candidate was admitted, no visible candidate, host, sentinel, B7 or Stage C happened.",
+    "There is NO behavior PASS, NO stage PASS and NO V3 PASS. The v2 green expectations (exit 0, sourceCompletion 1, reviewDisplay.status captured) are STATIC expectations derived from the frozen fixture, the double, the runner and the capture closure predicates; they are NOT observed facts.",
+    "The preflight 'held body' control depends on the NEW production behaviour of preflight_runtime.mjs (the health body is read inside the same 15 s request wall). The wall, the 180 s startup budget, the 4 s TOTAL preflight stop, the 20 s validator wall, the 30 s whole-case budget and every quality/privacy/byte limit are unchanged.",
+    "The new schema validator no-close control exercises the REAL 20 s wall and therefore consumes about 21 s of the 30 s whole-case budget of its case.",
+    "The green v2 case and the v2 refusal case share the SAME real runner capture consumer and finalizer; the refusal case does not re-use the v1 helper green, and the green case does not exercise the failure.",
+    "The 26 unapproved temporary helpers of the earlier chain remain NONCOMPLIANT: they were neither executed nor used as proof or source, no prefix cleanup was performed, and no new helper was created in this chain.",
+    "The four pre-existing generated extension edits and every already dirty document were left alone; no public contract, schema, threshold, budget, registry, protocol, default bound, model, key, configuration or Git state was changed.",
+    "The USER exact scope stays the sixteen approved paths of 32/31; no new owner, contract, file, stage or user decision was introduced.",
+    "Method custody stays separate from the technical qualification: every manual source edit of this chain used the admitted apply_patch executable, and the earlier Edit-method deviation of the prior chain is retained as history.",
+    "The prior 429 stop of 50, the two refused attempts, the spent operation 313 and its UNKNOWN original exit, the old lateness, the NONCOMPLIANT records, the negative and UNKNOWN records, the skipped/never-executed qualifications and the Nov-27 deadline are unchanged.",
+    "Qualification still requires an actual concentrated NONCONTRIBUTOR readiness and the actual current source, module, literal and guard binding before any affected stage qualification; no per-bug full Runtime, StageB or relay gate is authorized from this handover."
+  ],
+  "sourceHeld": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "behaviorPass": false,
+  "independentReady": false,
+  "backendReturnedForThisAttempt": true,
+  "priorQuotaFailureRetained": true,
+  "prior26HelperNoncomplianceRetained": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

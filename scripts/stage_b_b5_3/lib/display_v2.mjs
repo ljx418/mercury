@@ -468,8 +468,33 @@ export async function runDisplayGeneration({
   waitMilliseconds = DISPLAY_WAIT_MILLISECONDS,
   now = () => Date.now(),
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-  order = null
+  order = null,
+  onOperationAccepted = null
 } = {}) {
+  // The ACCEPTED IDENTITY of the operation.
+  //
+  // It is derived from the STRICTLY PARSED accepted response of this
+  // producer: a caller never reparses a response and never guesses an
+  // operation identity.  A response without an exact binding is NOT an
+  // acceptance and it is never notified.
+  const acceptedIdentity = (operation) => {
+    if (!operation || typeof operation !== "object") return null;
+    const operationId = operation.operationId;
+    if (typeof operationId !== "string" || operationId.length === 0) return null;
+    const operationBinding = operation.binding;
+    if (!operationBinding || typeof operationBinding !== "object") return null;
+    if (operationBinding.taskId !== taskId) return null;
+    if (canonicalJson(operationBinding) !== canonicalJson(binding)) return null;
+    return Object.freeze({
+      operationId,
+      taskId: operationBinding.taskId,
+      taskRevision: operationBinding.taskRevision ?? null,
+      sourceIdentity: operationBinding.sourceIdentity ?? null,
+      bindingSha256: canonicalSha256(operationBinding),
+      policyId: typeof operation.policyId === "string" ? operation.policyId : null,
+      state: typeof operation.state === "string" ? operation.state : null,
+    });
+  };
   const deadlineAt = now() + waitMilliseconds;
   // The operation identity is RETAINED on every failure: an accepted
   // operation is never lost by a transport error.
@@ -514,6 +539,36 @@ export async function runDisplayGeneration({
         failureCode: posted?.error?.code ?? "B6_DISPLAY_REQUEST_REFUSED",
         operation
       };
+    }
+    // The ACCEPTANCE is published HERE: before the first poll and before
+    // the first sleep.  The caller binds the exact identity durably
+    // through the optional callback and it keeps it for the owned
+    // cancellation of the operation.
+    if (typeof onOperationAccepted === "function") {
+      const accepted = acceptedIdentity(operation);
+      if (!accepted) {
+        // An UNKNOWN or FOREIGN identity is never notified: the
+        // acceptance is refused and the work stops.
+        return {
+          ok: false,
+          stage: "request",
+          failureCode: "B6_DISPLAY_REQUEST_REFUSED",
+          operation
+        };
+      }
+      try {
+        await onOperationAccepted(accepted);
+      } catch {
+        // The notification failure is NEVER swallowed into a successful
+        // generation: the operation is not owned and it is not polled.
+        return {
+          ok: false,
+          stage: "request",
+          failureCode: "B6_DISPLAY_OPERATION_NOT_COMMITTED",
+          operation,
+          acceptedOperation: accepted
+        };
+      }
     }
     let current = operation;
     while (!["committed", "failed", "cancelled", "stale"].includes(current.state)) {

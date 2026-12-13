@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "navia-p2-concentrated59-held/v1",
+  "atUtc": "2026-11-21T12:18:36.690Z",
+  "workerDone": "msg_dc2cc028d304",
+  "taskId": "task_c550e962d36f",
+  "dispatchId": "ctx_fb58d275fad9",
+  "reportedOutcome": "succeeded",
+  "coordinatorDisposition": "SOURCE_HELD_NOT_ACCEPTED",
+  "reportPath": "/home/administrator/navia-private/p2-offline-recovery-20261120T033718Z/claudecode-concentrated59-source-return-20261121T114143663Z.json",
+  "reportSha256": "4c6dcecdc6935d184116749cbd06768d9d80d9bd74df27032953669849b45022",
+  "reportMode": "0600",
+  "reportOwner": 1000,
+  "reportRootMode": "0700",
+  "beforeDocument": "docs/active/project/design/p2-offline-recovery-2026-11-20/61-concentrated59-before-admission.json",
+  "beforePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "8a169f7dd0ccfaa2ffda2beccbbc19d1d1511f3357442ff737696d8cdb901e33",
+    "recorder_test.py": "26e25c24d6d4aa2a6fd63ef18694d6614eb6476716daa3e3671aa3a37d500ad5",
+    "run_once.py": "91e4368f3c1fec14eaec457a8c397583b114c5286697a350b6f9ae90b6e87011",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "138e07aefa635f22e1fbc937fcc1b6e7c68929b4d6095b611050a0170fe1419e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "c824cc1370dbf78e078b1fcd35ad68ddb2a5ed40785f286f9e55f729c1317f1a",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "87e91554a7e1dde5e9329c3be852db84dcfd1a95a5fe96f3c85002872352fd93",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "2a96db2047f3e544ab62acaecb97d5d9ba7e9d04efbea0e3e020596d22ec4756",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "67bb27a776ba43a4090e53a389e16d07f2225df0fe19b6427af7af2b4b29b454",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "6f686adb53bf66b74e784159db80b06085f935217d9bb8e0e66d379dbac1a527"
+  },
+  "afterPins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "65cd9dbb557f80122618d47857e281d155c0a1fd999e092ffd0e8f246bdeec28",
+    "recorder_test.py": "db777347dcec9efbcc1ce5f45a56f1d2029f62ca070b622f716e704e8684c307",
+    "run_once.py": "4ddbbb98ca37cafa315ea98b29ec45e3c2cf16d05bc36eeb9832e623e3e7d696",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "138e07aefa635f22e1fbc937fcc1b6e7c68929b4d6095b611050a0170fe1419e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "814a6a54c695dbcc08c74b68940804c2434b00c31248954014199c39a8b36fe1",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "dd7c2cd4d9953b742316247b324bbb97929e335a6b462ce6fa9f42d89edc9e95",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "d21ceada147ccfd3f22dbcd7245cb60d9dadc6131e6c6a86489de119fc224fb2",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "36c6493cebccd049049fa1d1e860cba940a23b419fab9d83b7a3405b7e6e7eeb",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "cb7ac30967ef169cf5d2f498e5ffa4f8bfe8efaa6612cef880880edd6c61e6c7",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "dd55a9f0afd289edb90c085ea69434a5dd9f1ddc74c1c9832b3e1332062d0c20"
+  },
+  "all16BeforeAfterMatched": true,
+  "changedPathCount": 9,
+  "protectedPins": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    }
+  ],
+  "protected8Matched": true,
+  "declaredAuditCounts": {
+    "embedded": 15,
+    "embeddedNames": 4,
+    "js": 164,
+    "outer": 110
+  },
+  "reportLimitations": [
+    "EVERYTHING HERE IS WRITTEN, NOT EXECUTED. No target test ran, no target module was imported, no bytecode was produced, no private main, guard, wrapper, prepare, preflight, runner, sequencer, native, Windows, Chrome, real Runtime, network, Provider, media, Cookie, key, model or live action happened. No candidate was admitted, no visible candidate, host, sentinel, B7 or Stage C happened.",
+    "There is NO behaviour PASS, NO stage PASS and NO V3 PASS. Every barrier, acknowledgement, receipt, ledger row, cleanup result and exit is a STATIC expectation over the actual production admission, prerequisite, barrier, consumer and finalizer paths.",
+    "The await of the production preflight harness (test/_fixtures/b6lr4_preflight_harness.mjs) keeps the internal bound of that fixture: the fixture is OUTSIDE the approved sixteen and it was not edited, so that one await is not bound by the waitable remainder of the case. It is the single known uncovered wait of the suite.",
+    "The v1 green completion of the runner is still not proven: the review capture of the v1 family is driven directly by its own case and never through the runner.",
+    "The case lifecycle of the three instantaneous syntax check cases is armed but it never expires: they have no wait and no child.",
+    "The afterEach hook of the Node suite asserts the collected cleanup failures of a case. When the body of a case already failed, the cleanup assertion is reported in addition to the original failure.",
+    "The upper bound of the shutdown of the ignored signal case allows a 250 ms scheduling jitter on the measurement of the owner; the LOWER bound is not a tolerance but the FACT of the owner that the bound was exhausted.",
+    "The 26 unapproved temporary helpers of the earlier chain remain NONCOMPLIANT: they were neither executed nor used as proof or source, no prefix cleanup was performed and no new helper was created in this chain.",
+    "The USER exact scope stays the sixteen approved paths of 32/31: nine paths changed, seven are byte-identical and no new owner, contract, file, stage, threshold, registry or protocol was introduced.",
+    "The pre-existing generated extension edits and every already dirty document were left alone; no public contract, quality threshold, task8/request/byte limit, fixed registry or review protocol was mutated.",
+    "Method custody stays separate from the technical qualification: every manual source edit of this chain used the admitted apply_patch executable and the earlier Edit-method deviation of the prior chain is retained as history.",
+    "The prior 429 stop, the two refused attempts, the spent operation 313 and its UNKNOWN original exit, the old lateness, the NONCOMPLIANT records, the negative and UNKNOWN records, the skipped qualifications and the Nov-27 deadline are unchanged.",
+    "Qualification still requires an actual concentrated NONCONTRIBUTOR readiness and the actual current source, module, literal and unchanged-guard binding before any affected-stage qualification; no per-bug full Runtime, StageB or relay gate is authorized from this handover."
+  ],
+  "explicitReviewQuestions": [
+    "One production preflight harness await remains outside case waitable deadline: determine existing obligation gap and SAME16 remedy, not waiver",
+    "250ms shutdown timing upper tolerance is disclosed but not approved: distinguish raw scheduler observation from unchanged total owner bound and case deadline",
+    "v1 runner green not proved; assess only required same-family existing pair, do not create new platform matrix",
+    "Mechanically derived audit coverage including embedded programs must match actual current source, classification is not behavior proof"
+  ],
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "behaviorPass": false,
+  "stagePass": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

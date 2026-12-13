@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-independent-review-dispatch/v1",
+  "atUtc": "2026-11-24T04:58:56.191Z",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/168-bc-caller-completion-actual-source-hold.json",
+  "sourceHoldSha256": "69940e8df46e1a4d3473d5db5307e46399d0514a99f05ef1467267bff4bd8207",
+  "reviewCard": "docs/active/project/design/gc-stage-c-visual-workspace/169-bc-caller-completion-independent-acceptance.md",
+  "reviewCardSha256": "f1d5b21e8505d88f308ebbdad71b8df80982bb4df819227380328dec558a666f",
+  "reviewerNoncontributor": true,
+  "actualDelivery": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_ec59a2c93496",
+    "dispatchId": "ctx_38cc539852b0",
+    "taskId": "task_b3613484f2cf",
+    "runId": "run_1ea7a478c234",
+    "state": "ready",
+    "agent": "codex",
+    "terminal": "term_47af938c093ce12496824cb7c435c9cc",
+    "commandExit": 0
+  },
+  "checks": {
+    "source24GuardsAndReportMatched": true,
+    "executionControl": {
+      "exit": 0,
+      "scope": "source-HOLD independent phase, not retroactive implementation admission"
+    },
+    "stagePacket": {
+      "exit": 0
+    },
+    "deliveryPlan": {
+      "exit": 0
+    },
+    "diffCheck": {
+      "exit": 0
+    }
+  },
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "workerDoneReceived": false,
+  "independentlyAccepted": false,
+  "stagePass": false,
+  "v3Pass": false
+}

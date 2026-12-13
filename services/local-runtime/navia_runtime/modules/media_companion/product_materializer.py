@@ -67,6 +67,7 @@ class MediaProductMaterializer:
         vision_providers: VisionProviderStore | None = None,
         vision_adapters: VisionProviderAdapterRegistry | None = None,
         audio_origin_resolver: Callable[[str], int | None] | None = None,
+        audio_interval_validator: Callable[[str, list[dict[str, Any]]], bool | None] | None = None,
         handoff_owner: Any | None = None,
     ) -> None:
         self._store = store
@@ -99,6 +100,7 @@ class MediaProductMaterializer:
         # before the catalog is published.  An unproved offset is ``None``
         # and the legacy times are kept unchanged.
         self._audio_origin_resolver = audio_origin_resolver
+        self._audio_interval_validator = audio_interval_validator
         self._vision_adapters = vision_adapters
         # R6: the local processing owner.  Its stop is latched BEFORE any
         # task lock is taken, so a busy lock never keeps the native work
@@ -574,6 +576,9 @@ class MediaProductMaterializer:
         # proved offset, exactly once, before the immutable catalog.
         if not self._selected_route_is_wav_local(task_id):
             return segments
+        if self._audio_interval_validator is not None:
+            if self._audio_interval_validator(task_id, segments) is False:
+                raise MediaTaskStoreError("OUTLINE_EVIDENCE_REQUIRED", "Transcript timing is outside the proved source domain.", status=409)
         try:
             offset_ms = self._audio_origin_resolver(task_id)
         except Exception:  # noqa: BLE001 - an unprovable offset keeps the legacy times

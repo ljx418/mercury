@@ -15,6 +15,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createOwnedPrerequisiteState } from "./sealed_v2_handoff.mjs";
+import { BENIGN_RUNTIME_CHILD_PROGRAM } from "./b6_runtime_double.mjs";
 import { makeTempRoot } from "../../lib/temp_roots.mjs";
 import { stopOwnedPreflightRuntime } from "../../lib/preflight_runtime.mjs";
 
@@ -105,7 +106,8 @@ export async function runProductionPreflightProcess({
   ownedRoot = null,
   extraEnvironment = {},
   extraArgs = [],
-  noRuntime = true,
+  noRuntime = null,
+  benignRuntime = false,
   withPrerequisites = false,
   browserTransport = "windows",
   startupTimeoutMs = 180_000,
@@ -137,7 +139,13 @@ export async function runProductionPreflightProcess({
       NAVIA_B6_RUN_ID: effectiveRunId ?? "",
       NAVIA_B6_REGISTRY_SHA256: effectiveRegistrySha256 ?? "",
       NAVIA_B5_TEST_SCRATCH_ADAPTERS: scratchAdaptersPath ?? "",
-      ...(noRuntime ? { NAVIA_B5_TEST_NO_RUNTIME: "1" } : {}),
+      NAVIA_B5_TEST_NO_RUNTIME: (noRuntime ?? !withPrerequisites) ? "1" : "0",
+      NAVIA_B5_TEST_RUNTIME_COMMAND: "",
+      NAVIA_B5_TEST_RUNTIME_ARGS: "",
+      ...((benignRuntime || (noRuntime === null && withPrerequisites)) ? {
+        NAVIA_B5_TEST_RUNTIME_COMMAND: process.execPath,
+        NAVIA_B5_TEST_RUNTIME_ARGS: JSON.stringify(["-e", BENIGN_RUNTIME_CHILD_PROGRAM]),
+      } : {}),
       NAVIA_BILIBILI_COOKIE_FILE: cookieFile,
       ...(metadataBaseUrl ? { NAVIA_B5_TEST_METADATA_BASE_URL: metadataBaseUrl } : {}),
       ...(cleanupFault ? { NAVIA_B5_TEST_SCRATCH_CLEANUP_FAULT: "1" } : {}),

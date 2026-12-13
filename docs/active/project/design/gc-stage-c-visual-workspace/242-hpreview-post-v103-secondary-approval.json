@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-hpreview-post-v103-secondary-offline-scope/v1",
+  "decision": "Active user goal: solve order 6 and preserve the first closed refusal.",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-secondary-scope.md",
+    "sha256": "7e254d7f004d7b47ecd743a97a126ae485fab45f2a6df36aa3209bcbb3effdd0"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-closeout.json",
+    "sha256": "3a6a06dadfd7bd991dae2effada7ecec33f0a9ed6251a8d2cb645e9ff8522c9e"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "2dd7135c06d627d929e462729ce1a40f631869f8475fd1c84f19bcf81c86e409",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "70b0cc8edf47fb237f8b8df557dec5d882a6cd30988f2c4c22d484d9a02554eb",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "0f197259f4cf1789146ae703353a37af3782a7cb089a3fac8573ceb6721cbbe1",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "1621ac1c0c167c3bdcc40bc8566afc18f7abd2e2c7099ae69397b76cbc0768f1",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "0921d8c47a40181d16fad8a290a0ef6dd30f3b37e2a38ffd4dc0657700547511",
+    "scripts/verify_v3_execution_control.py": "11c6248b02b69fb1faf61815bca3ff34b4f483b8e89c941a45a7211df413dcfd",
+    "scripts/verify_v3_stage_packet.py": "073832b0c2a940e0e6de8d46d53f5ce88cdf5f58306990219ae9ddb9c983e4e6",
+    "docs/active/project/design/v3-execution-control.json": "999dc190d320735059e68cb7511ef3f26f5da49b56a81ea660bb4c09143212ec",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "a964c94073218e7b3aa4cf215d3ae99c351bada99ffb5b0737613c03a8f6a8db",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "2c8734cfaf1763c299ea3d3271f3272fa021b19df546cf9d56d4feb7abf13eb3"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v6",
+  "runId": "gc-b6b-20261211T075930Z",
+  "authorizationId": "authorization-hpreview-c3b-20261211T075930Z",
+  "planSha256": "30973eba2105ee2b806cd18f1efb7d50321d5c18cfc4befabbbd83fba10e682e",
+  "reviewSha256": "dcda13eb93803454770d02426a87c620770cad828095cc61b92f5a7441759300",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "unknown",
+      "failureCode": null,
+      "requestCount": null,
+      "attemptCount": null
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": false,
+    "observationAvailability": "unavailable",
+    "diagnostic": null
+  },
+  "toolIdentityDiagnostics": [],
+  "permissionFieldDiagnostics": [
+    {
+      "field": "permissionNamed",
+      "outcome": "unavailable"
+    },
+    {
+      "field": "permissionHost",
+      "outcome": "unavailable"
+    }
+  ],
+  "mediaTaskTerminal": null,
+  "graphOutboundRequests": null,
+  "negativeAuthorityAcquisition": {
+    "schemaVersion": "navia-b6-negative-authority-acquisition-observation/v1",
+    "observationClass": "negative_authority_acquisition",
+    "taskIdentityBound": false,
+    "sourceQualified": false,
+    "identityMatched": true,
+    "acquisitionState": "unknown",
+    "acquisitionFailureCode": null,
+    "observationStatusClass": "2xx"
+  },
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "runtimeSynthesize": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "mediaTask": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0,
+    "displayOperation": 0,
+    "decodeAttempt": 0,
+    "pngPublished": 0
+  },
+  "actionLedgerIntegrityKnown": true,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": false,
+    "primaryDisplayCaptured": false,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": null,
+    "graphCleanupKnown": false,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "graphOutcome": {
+    "terminal": null,
+    "failureCode": null,
+    "cleanupState": "unknown"
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": "HPREVIEW_OPERATION_CLEANUP_FAILED",
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": false,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 19,
+    "initialAvailableBytes": 13784850432,
+    "minimumAvailableBytes": 13636009984,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": false,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": false,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-11T08:02:31.326Z"
+}

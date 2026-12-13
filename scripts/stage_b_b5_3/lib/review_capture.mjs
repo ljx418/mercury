@@ -74,6 +74,13 @@ export const CAPTURE_INTERRUPT_POINTS = Object.freeze([
   "before_rename",
 ]);
 
+// The TEST-ONLY refusal of the OWNED staging removal.
+//
+// It is NOT an interruption boundary: the capture fails at the same place,
+// but the EXACT owned removal is the only action that fails, so the
+// cleanup failure of the owner is observable and no other root is touched.
+export const CAPTURE_CLEANUP_REFUSAL_POINT = "owned_staging_removal_refused";
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 /** The repository root: the capture root may NEVER live inside it. */
 export const REPO_ROOT = path.resolve(here, "../../..");
@@ -479,7 +486,7 @@ export function sanitizeWorkspace(workspace) {
  * @param {string} input.privateRootDirectory the PRIVATE root the bundle is written into
  * @param {string|null} input.interruptAt a TEST seam: a simulated interruption point
  */
-export async function captureReviewBundle({
+async function captureReviewBundleOwned({
   source,
   artifactBytes,
   workspace,
@@ -487,7 +494,8 @@ export async function captureReviewBundle({
   fetchThumbnail,
   privateRootDirectory,
   interruptAt = null,
-}) {
+  signal = null,
+} = {}, owned = { staging: null, owned: false }) {
   const fail = (code, detail, diagnosticCodes = [code], diagnostic = null) => ({
     ok: false,
     code,
@@ -710,6 +718,10 @@ export async function captureReviewBundle({
     // refusal, never a reuse.
     fs.mkdirSync(staging, { mode: 0o700 });
     stagingOwned = true;
+    // The EXACT owned staging of THIS capture: it is published only after
+    // the directory was created by this run.
+    owned.staging = staging;
+    owned.owned = true;
     fs.chmodSync(staging, 0o700);
     const thumbnailDirectory = path.join(staging, REVIEW_BUNDLE_THUMBNAIL_DIR);
     fs.mkdirSync(thumbnailDirectory, { mode: 0o700 });
@@ -723,6 +735,13 @@ export async function captureReviewBundle({
     }
     syncDirectory(thumbnailDirectory);
     syncDirectory(staging);
+    if (interruptAt === CAPTURE_CLEANUP_REFUSAL_POINT) {
+      // The EXACT owned removal is the only action that fails: the capture
+      // root is made unwritable, so the removal of the owned staging is
+      // refused and no other root is touched.
+      try { fs.chmodSync(root.path, 0o500); } catch { /* the refusal is the fact */ }
+      throw new Error(`the simulated interruption at ${interruptAt}`);
+    }
     if (interruptAt === "after_payload_write") {
       throw new Error(`the simulated interruption at ${interruptAt}`);
     }
@@ -731,6 +750,12 @@ export async function captureReviewBundle({
     syncDirectory(staging);
     if (interruptAt === "after_manifest_write") {
       throw new Error(`the simulated interruption at ${interruptAt}`);
+    }
+
+    // The CANCELLATION is checked before the VALIDATION work: a stopped
+    // capture never spends the validation of the bundle.
+    if (signal?.aborted) {
+      return fail(CAPTURE_FAILURE.WRITE, "the capture was stopped before the bundle validation");
     }
 
     // The STAGING bundle is re-read and re-validated before it is published.
@@ -751,19 +776,19 @@ export async function captureReviewBundle({
     if (lstatOrNull(finalDirectory)) {
       return fail(CAPTURE_FAILURE.DESTINATION, `the destination ${directoryName} already exists`);
     }
+    // The CANCELLATION is checked IMMEDIATELY BEFORE the installation: a
+    // bundle is never installed and never published after an administrative
+    // stop.  The owned staging directory is removed by the owner.
+    if (signal?.aborted) {
+      return fail(CAPTURE_FAILURE.WRITE, "the capture was stopped before the bundle installation");
+    }
     fs.renameSync(staging, finalDirectory);
     stagingOwned = false;
+    // The staging is INSTALLED: it is not owned staging any more and it is
+    // never removed by the cleanup owner.
+    owned.owned = false;
     syncDirectory(root.path);
   } catch (error) {
-    if (stagingOwned) {
-      // ONLY the OWNED staging directory is removed.
-      try {
-        fs.rmSync(staging, { recursive: true, force: true });
-      } catch {
-        // The cleanup of the owned staging directory failed: the failure is
-        // reported with the original error.
-      }
-    }
     if (stagedValidationFailure) {
       return fail(
         CAPTURE_FAILURE.VALIDATION,
@@ -804,6 +829,45 @@ export async function captureReviewBundle({
 }
 
 /**
+ * The COMPLETE v1 capture of one review bundle.
+ *
+ * The wrapper owns the SINGLE cleanup of the EXACT owned staging
+ * directory: a removal failure is EXPLICIT and it is never swallowed.
+ */
+export async function captureReviewBundle(options = {}) {
+  const owned = { staging: null, owned: false };
+  const outcome = await captureReviewBundleOwned(options, owned);
+  const cleanup = { removed: true, reason: null };
+  if (owned.owned && owned.staging) {
+    try {
+      // The TEST-ONLY refusal of the EXACT owned removal.  It is
+      // deterministic and it never depends on the permission of a parent
+      // directory, and it touches no other root.
+      if (process.env.NAVIA_B5_TEST_CAPTURE_REMOVAL_REFUSAL === "1") {
+        throw new Error("the synthetic refusal of the owned staging removal");
+      }
+      fs.rmSync(owned.staging, { recursive: true, force: true });
+      owned.owned = false;
+    } catch (error) {
+      cleanup.removed = false;
+      cleanup.reason = String(error?.message ?? error).slice(0, 200);
+    }
+  }
+  if (cleanup.removed) return { ...outcome, stagingCleanup: cleanup };
+  // The cleanup failure is EXPLICIT: the initiating cause of the refusal is
+  // retained and the cleanup fact is published beside it.
+  return {
+    ...outcome,
+    ok: false,
+    code: outcome.code ?? CAPTURE_FAILURE.WRITE,
+    detail: `${outcome.detail ?? "the capture failed"}; the owned staging could not be removed`,
+    bundle: null,
+    receipt: null,
+    stagingCleanup: cleanup,
+  };
+}
+
+/**
  * Capture a bundle against the RUNNING product.
  *
  * The workspace metadata comes from the PUBLIC workspace route and the PNG
@@ -820,6 +884,7 @@ export async function captureFromRuntime({
   privateEvidenceRoot,
   privateRootDirectory,
   interruptAt = null,
+  signal = null,
 }) {
   const fail = (code, detail) => ({
     ok: false,
@@ -833,7 +898,7 @@ export async function captureFromRuntime({
   try {
     const response = await harnessFetch(
       `http://127.0.0.1:${runtimePort}/v1/media/tasks/${taskId}/comprehension`,
-      { headers: companionHeaders },
+      { headers: companionHeaders, signal: signal ?? undefined },
     );
     if (!response.ok) {
       return fail(CAPTURE_FAILURE.WORKSPACE, `the workspace route answered ${response.status}`);
@@ -853,7 +918,7 @@ export async function captureFromRuntime({
     try {
       const response = await harnessFetch(
         `http://127.0.0.1:${runtimePort}/v1/media/tasks/${taskId}/evidence/${evidenceId}/thumbnail`,
-        { headers: companionHeaders },
+        { headers: companionHeaders, signal: signal ?? undefined },
       );
       if (!response.ok) return null;
       return Buffer.from(await response.arrayBuffer());
@@ -869,6 +934,7 @@ export async function captureFromRuntime({
     fetchThumbnail,
     privateRootDirectory,
     interruptAt,
+    signal,
   });
 }
 

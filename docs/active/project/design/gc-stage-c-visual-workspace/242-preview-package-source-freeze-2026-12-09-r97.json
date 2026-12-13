@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "navia-preview-package-source-freeze/v1",
+  "recordedAtUtc": "2026-12-09T12:57:40Z",
+  "status": "V97_SOURCE_READY",
+  "independent": true,
+  "qaSourceReady": true,
+  "mediaSourceReady": true,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": "790fe5caf7e86baeecfd5260522a40ee3166ebe57dbbc765e0359d004f08ed57",
+    "apps/chrome-extension/src/chatIntent.ts": "1a26aec58fa7767a4037208bd99feeed7e7b0232b92d4fd2db1f4c8cabf798b1",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-v5-user-scope-approval-2026-12-03.md": "de409851e9b534c14b6a2a8e60738873f021c378d8ef06ee23f8d8f09620831e",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "92107fa2bba54583117c73ab6067f350d4fae46697195fd6fbc53b8b7d2923bc",
+    "scripts/stage_b_b5_3/lib/blind_projection_v2.mjs": "9efdf01ae3a6f1950569ccf19dbd146f089dddc112b610b28cd2be158a57bf11",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "abef720775c88b0393192d405e62e37cf4f09d3ba90454f09345c873031b42d3",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "2d845f2778aa9a9318877878201932cab48f83d94ad4b23e54184e5a6450ef2c",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "30543dbe04a6cda6429ff4e1961a51db587471da0875d9449b6bf110e8b1c4c7",
+    "scripts/stage_b_b5_3/lib/post_v74_qualification.mjs": "84263e566d21f305ec6abb03c34f3ac664f05f879be8a55012d48044eac26b04",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "4f1c79998af67f064cd1c479e33e92cd46aa43e46c748143f8aa13e31a64e8f0",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs": "e6613c46d4db1d9ad08950f26e2610743881a6f1e1958cf142cb1c72253d0a5a",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "e1912cb08f833f021e4814c903a7bc46f656c8818a691719f1a1e296e7b8d608",
+    "scripts/stage_b_b5_3/lib/preview_desktop_delivery.mjs": "7d3da48a20d83b37eb6e110415f2a279d300d0d177b453bfc2baceee95d13c1e",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "5209775e3e51d6cbb09df9e58ae8d419b0c152be98a5e9e27ab209f06f722be3",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/lib/preview_standing_window.mjs": "2067e9f3dca02d60412e38701c038a0573768207ae1b7da3b9033282672e24c1",
+    "scripts/stage_b_b5_3/lib/preview_v78_successor.mjs": "93cf9994467af8be8477c203818ade12cd9efe43de71f6d1758845e54f2c8057",
+    "scripts/stage_b_b5_3/lib/source_producer_stages.mjs": "50785f223e1acf96285ef722a8490303ba2c6d1db1e7dae9d743b7cbfbd0aa26",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "07eddd271b22f71d1ecb6be5b5aaf8cfb2cf9ef3ccd73eda0e509764c029c7fe",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "cb0414273f23ed8f0478616b7581c5e3d60f7fc6f47c539df9d3d1e212cf4879",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "d16d2bb2a192896201cae34a5abb61d953b98f5737f88c41d0736bdbb05c9411",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "1f816b3dd5ad7bda72c9f5c7b346824603e6fe422afdd7c07a1919c55c4f858a",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "fc1b810024765fa06c22fc767a5169635a27e40cdf54ba45018255e169bf6eae",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "fd56d342e1538630f8c2ba17a8b9765fa082f3f3d8974db2c3a420b09985b71a",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs": "7942b368a4a7684135bcd16911542d3afb1e3e4a861d6e35e3136a0a3eb17cbf",
+    "scripts/stage_b_b5_3/test/preview_authority_envelope.node-test.mjs": "66e86219c6728aed90f33f5d0549fc99b3033e229bcc58546f2a009751e666a5",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py": "dd408e7da2f6ed303135056da8fde90cc60fc73d4fe956ab7065c043a2305b4f",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "48964b808925caa2eb3b02c134ace85b6b4e3295c29955feabe21fe9265a0a7e",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "e3dead280403d2825abbeb16c7d4857aaa9e7670c4ee619c951818ae012d5419",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "331f3d7dd331c594619a1af7a13e746f9158be05b57df01c9f23e86fd67ce8bf",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/video_codec.py": "db410c331936421a6a18e5b636c6ea3482783eceb7bac0782291a216d7d3a6c4",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "7644ad2c94636916c6d43340eabf428809c0ea89a80a05aea71e37e4b4a18183",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py": "3f340b5efed07ffb0c8ce6a5970560142e04eec4785f2c8dd324d83d4c688c10",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "c988d203ff5fb9a054809355de44ab4b8f629e700996bcd07da0eeb9d278e315",
+    "services/local-runtime/navia_runtime/runtime_profile.py": "26e3acf4529adeea0c3843dbb5a19cad4b37c9a7d44e170681c4e6ac8ad7cb31",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "636ebcacd722626a4da77774a9b4afce69bd94212db492ccac8e441d8315cad0",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "e8b29cbbf7c32125a053873027335813a2af5bd79080bae7898895ef2b9d7437",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "786d157a1af29c09f35b7a1213d24676ea649ebbb5f5305087922a66da4be883",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "e13793f60ba4518e3b987879fe3e871b8ab6a4f26d719d80150bb0ff51878b33",
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/freeze.json": "9c23c9452791d7fa0ccefd32ab8e37626eaad9f4ca80cd1c4abcc5e88a062dbd",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/PAYLOAD_MANIFEST.sha256": "311afb5fd28658d3764bc82d8a918a94e6ceb29a9b053526eda9f9a73dcdd535",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/operation-scope.json": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "8a2a638901afb94bb5dbcb4bad5ce93d95cd04d78facd1332e694516429da457",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6/policy.json": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6/freeze.json": "ab7929c11f7c1629f2b88ebdd4d673153897b051c7786414225aaf16ed4e6864",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6/PAYLOAD_MANIFEST.sha256": "819eed5da5b473984a69dff15193a2366e68099792cd7e446b59452bb8b5676d",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/policy.json": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "3e1243da6537180d24d24e904353d5bea0f6a6c009ff09634e6d93d187c11123",
+    "scripts/stage_b_b5_3/lib/candidate_dependencies.mjs": "42753d7095b0e6d398808c8e3c577ebe08bf8b58b72bcff6c517ba3ac0a27b80",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/freeze.json": "7b5d9f352022753b98b91be5c97053ab85112780426880d484526f2128b76b1c",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/PAYLOAD_MANIFEST.sha256": "d1cdda63de2639db93a65cbca96aba5025ee2abcb2038fa4cfb6e69ca2d9ee3c",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8/policy.json": "3a42bac292092f92e2cb15f0c864cbb93d09d2991f783c22c6439bcc58f3e634"
+  },
+  "pinCount": 58,
+  "operationAuthority": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json",
+    "sha256": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "decision": "B_single_fresh_order5_full_C3",
+    "graphCompletionsMaximum": 1,
+    "sharedSynthesisFamilyRequestsMaximum": 8,
+    "automaticRetries": 0,
+    "transportRetries": 0,
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi"
+    },
+    "appliesTo": "One future fresh full-C3 order5 operation only; not repeated graph runs or formal six-source authorization",
+    "failurePolicy": "Stop on failure, insufficient budget, 429 or unknown accounting; no replacement or local semantic repair"
+  },
+  "approvedContracts": [
+    {
+      "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7",
+      "freezePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/freeze.json",
+      "freezeSha256": "9c23c9452791d7fa0ccefd32ab8e37626eaad9f4ca80cd1c4abcc5e88a062dbd",
+      "manifestPath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/PAYLOAD_MANIFEST.sha256",
+      "manifestSha256": "311afb5fd28658d3764bc82d8a918a94e6ceb29a9b053526eda9f9a73dcdd535",
+      "status": "approved",
+      "implementationAllowed": true,
+      "visibleActionAllowed": true,
+      "semanticReviewAllowed": false,
+      "fullGatesAllowed": false,
+      "operationScopePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/operation-scope.json",
+      "operationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e"
+    }
+  ],
+  "qualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v97-standing-local-plan.json",
+      "sha256": "3b1460f4326a87e537050a165cca5e07d33edcb1f24e8683493217a19448ec3f"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v97-standing-local-review.json",
+      "sha256": "af400d9b30e07ec4ffbdbf287afb25fb3423e22bc7302605cb80fb7766b8b3a6"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T125416Z/qualification.json",
+      "sha256": "e97321cd22a35aa83586d18f0d10336e45672386401b7d57d3360ab6c124e298"
+    }
+  },
+  "build": {
+    "manifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+    "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+    "offlineRebuilt": true
+  },
+  "executionClosureVerification": {
+    "sourcePins": 58,
+    "extensionFiles": 99,
+    "contractFiles": 39,
+    "unresolved": 0
+  },
+  "stagePass": false,
+  "fullQualificationPassed": false,
+  "realModelOrBrowserPreviewPassed": false,
+  "s5AssetStatus": "asset_identity_only_inference_unqualified",
+  "refreshBasis": {
+    "previousSourceReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-09-r96.json",
+      "sha256": "610f8c20d313d9b7c148011a22fd41a188e670d76273a35a4eaa64e7bf522051"
+    },
+    "postV79Admission": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v97-execution-intent.json",
+      "sha256": "e254f04e442c2326915d0f9993d7939b5650f86e3810b59983a32843e1efdf96"
+    },
+    "browserObserver": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T125416Z/browser-observer.json",
+      "sha256": "9748ed7b4134a462b08e33ae22c8afb2a77df2b34b34aa5f08370ecd99213e16"
+    }
+  },
+  "qualificationLimitations": [
+    "Local network-isolated qualification only; no real videos or Provider work in the qualification."
+  ],
+  "liveAdmissionGranted": false,
+  "reviewerAgentId": "01a25ab1-9f93-7462-b5d3-e9bb30ec8406",
+  "independentReview": {
+    "result": "SOURCE_READY",
+    "reviewerAgentId": "01a25ab1-9f93-7462-b5d3-e9bb30ec8406",
+    "liveActions": false,
+    "stagePass": false,
+    "scope": "V97 exact admission delta; v7 effect ceiling, opt-in v8 Runtime wire, fresh equivalent build"
+  },
+  "nodeRowInterpreter": {
+    "binarySha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "distributionsSha256": "aeb509756db1698d221127f01fa48221a36a671877a7bcace0655f7d9c1a2877",
+    "version": "3.12.3"
+  }
+}

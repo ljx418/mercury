@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-qualification-test-correction/v1",
+  "owner": "Codex",
+  "allowedFiles": [
+    "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+    "scripts/test_verify_gc_b6b_source_proof_policy.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control_current_fixture.py",
+    "scripts/qualification_historical_d1_fixture.py",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-qualification-test-isolation-correction.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-test-isolation-source-ready-corrective-2026-12-01.json"
+  ],
+  "productSourceChangesAllowed": false,
+  "guardOrConftestChangesAllowed": false,
+  "fullGatesAllowed": false,
+  "providerRequestsMaximum": 0,
+  "cookieReadsMaximum": 0,
+  "browserMaximum": 0,
+  "mediaTasksMaximum": 0,
+  "sourceFreezeMustRemainUnchanged": true,
+  "reason": "Correct only failures causally reproduced in the 2026-12-01 consolidated qualification: supply the missing action-ledger lexical context; align governance fixture expectations with the current validator while retaining negative assertions; and use a controlled historical-source view for source-proof checks without refreshing historical pins. Include only the control/packet metadata required to activate and validate this test-only scope. Product sources, guards, budgets, contracts and historical evidence remain frozen."
+}

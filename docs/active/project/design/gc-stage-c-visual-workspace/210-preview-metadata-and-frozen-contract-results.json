@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "navia-preview-metadata-results/v1",
+  "atUtc": "2026-11-24T08:29:36.321Z",
+  "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/204-preview-full-final-source-freeze.json",
+  "auxiliary": "docs/active/project/design/gc-stage-c-visual-workspace/207-preview-full-auxiliary-input-pins.json",
+  "initial": {
+    "start": "2026-11-24T08:28:32.294Z",
+    "finish": "2026-11-24T08:28:42.050Z",
+    "rows": [
+      {
+        "command": "node scripts/v3_test_plan.mjs --check",
+        "directExit": 0,
+        "result": "379 modules, L0 2/L1 14/L2 360/L3 3",
+        "stdoutSha256": "afc04cfb0f7e4b813b1cf17a8eb8e455d891b763e34e4efe3f8a68e952e3bb56"
+      },
+      {
+        "command": "python3 -B scripts/verify_v3_execution_control.py",
+        "directExit": 0,
+        "stdoutSha256": "0b52d4f5bf8fb1664a752ada915f67fda1288d1cc8046ce20c63f65377b65915"
+      },
+      {
+        "command": "python3 -B scripts/verify_v3_stage_packet.py",
+        "directExit": 0,
+        "stdoutSha256": "1b7ff80dbadb184a30e95dbbabd8a822b8b06944afc92cfed4fa6da867097df5"
+      },
+      {
+        "command": "python3 -B scripts/verify_v3_delivery_plan.py",
+        "directExit": 0,
+        "stdoutSha256": "a1577f72e2df9c19ea02cf4e949fc54c5e4df1a82248ae063324cb297c0f9bc3"
+      },
+      {
+        "command": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+        "directExit": 1,
+        "error": "Host Python missing referencing, script import failure, not contract failure",
+        "stderrSha256": "e6e11ff572e1b35967247e243eb3a98543216d2d9c314b3881dd471c343623c7"
+      },
+      {
+        "command": "git diff --check",
+        "directExit": 0
+      }
+    ],
+    "allStderrEmptyExceptMissingDependency": true
+  },
+  "boundCorrection": {
+    "reason": "Use already admitted native197 interpreter with exact production dependencies for the SAME frozen script; no system install, source/guard edit or new environment",
+    "runtimeEnvironment": "205 exact clean environment",
+    "rows": [
+      {
+        "id": "gcB6ae-bound",
+        "start": "2026-11-24T08:29:03.096Z",
+        "finish": "2026-11-24T08:29:07.967Z",
+        "directExit": 0,
+        "signal": null,
+        "error": null,
+        "stdoutSha256": "c4a477bc5f744388bb69c18ef1ccb70e8a9650c166551e8a879646a0f6a9d67c",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}\n",
+        "stderr": ""
+      },
+      {
+        "id": "gc-c3-concept-graph-manifest",
+        "start": "2026-11-24T08:29:07.968Z",
+        "finish": "2026-11-24T08:29:07.993Z",
+        "directExit": 0,
+        "signal": null,
+        "error": null,
+        "stdoutSha256": "d776a7e96fda4e2b92bb46ea2d35c71e2d1d01717910192237a73d2df03b4907",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "candidate.schema.json: OK\ncontract.md: OK\ndefinitions.schema.json: OK\nerror.schema.json: OK\nfreeze.json: OK\ngraph.schema.json: OK\nindependent-review.json: OK\njournal-continuity.schema.json: OK\nlayout-request.schema.json: OK\nlayout.schema.json: OK\noperation.schema.json: OK\npolicy.json: OK\nREADME.md: OK\nreceipt.schema.json: OK\nrequest.schema.json: OK\nstatus.schema.json: OK\ntransport.schema.json: OK\nwire.schema.json: OK\n",
+        "stderr": ""
+      },
+      {
+        "id": "gc-b6ae-manifest",
+        "start": "2026-11-24T08:29:07.994Z",
+        "finish": "2026-11-24T08:29:08.061Z",
+        "directExit": 0,
+        "signal": null,
+        "error": null,
+        "stdoutSha256": "c1f7744c43fb4e78da5b97d93c0744e547ea283313f1010ded579896167d9200",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "ADJUDICATION.md: OK\nacceptance/ENCODING.md: OK\nacceptance/README.md: OK\nacceptance/action-ledger.v3.schema.json: OK\nacceptance/authority.v2.schema.json: OK\nacceptance/blind-projection.v2.schema.json: OK\nacceptance/capture-manifest.v2.schema.json: OK\nacceptance/capture-receipt.v2.schema.json: OK\nacceptance/cases.json: OK\nacceptance/coordinator-only.v2.md: OK\nacceptance/definitions.v2.schema.json: OK\nacceptance/public-display-projection.v2.schema.json: OK\nacceptance/review-binding.v2.schema.json: OK\nacceptance/review-bundle.v2.schema.json: OK\nacceptance/review-prompt.v2.md: OK\nacceptance/review-rubric.v2.md: OK\nacceptance/seek-map.v2.schema.json: OK\nacceptance/semantic-obligations.json: OK\nfreeze.json: OK\nindependent-review.json: OK\npolicy.json: OK\nproduct/README.md: OK\nproduct/binding.schema.json: OK\nproduct/cases.json: OK\nproduct/chapter.schema.json: OK\nproduct/counters.schema.json: OK\nproduct/definitions.schema.json: OK\nproduct/display-error.schema.json: OK\nproduct/frame.schema.json: OK\nproduct/manifest.schema.json: OK\nproduct/mapping-receipt.schema.json: OK\nproduct/operation.schema.json: OK\nproduct/rational.schema.json: OK\nproduct/request.schema.json: OK\nproduct/seek-receipt.schema.json: OK\nproduct/semantic-obligations.json: OK\nproduct/semantic-projection.schema.json: OK\nproduct/source-consumption-receipt.schema.json: OK\nproduct/timeline-mapping.schema.json: OK\nproduct/workspace.schema.json: OK\n",
+        "stderr": ""
+      },
+      {
+        "id": "gc-b6b-source-proof-manifest",
+        "start": "2026-11-24T08:29:08.061Z",
+        "finish": "2026-11-24T08:29:08.076Z",
+        "directExit": 0,
+        "signal": null,
+        "error": null,
+        "stdoutSha256": "9c5574df18510ce29e4ddece5b7c59a67d2c5e15c6dfcc580ca9e612ab470636",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "ADJUDICATION.md: OK\nbaseline-source-inputs.json: OK\nfreeze.json: OK\nindependent-review.json: OK\nlocal-processing-handoff.schema.json: OK\npolicy.json: OK\nprocessing-owner-message.schema.json: OK\nreview-inputs.json: OK\nshape-fixtures.json: OK\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "auxiliary207MatchedBefore": true,
+  "auxiliaryPostFullVerificationDue": true,
+  "acceptanceScope": "Metadata consistency and exact frozen contracts/fixtures only, not product behavior or full PREVIEW PASS",
+  "realOperations": false,
+  "stagePass": false
+}

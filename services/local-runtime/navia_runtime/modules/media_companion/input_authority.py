@@ -466,7 +466,9 @@ class MediaInputAuthority:
             return None, "invalid"
         try:
             mapping = self._read_private_record(self._receipt_path(task_id, binding).with_suffix(".mapping.json"))
-            package().validate(CONTRACT_SCHEMA_IDS["mappingReceipt"], mapping)
+            from .display_representation.contracts import validate_mapping_receipt
+
+            validate_mapping_receipt(mapping)
             if ((mapping["acquisitionRecordId"], mapping["sourceIdentity"], mapping["outputVideoSha256"])
                     != (source["acquisitionRecordId"], source["sourceIdentity"], source["sourceMediaSha256"])
                     or canonical_hash(mapping) != source["timelineMapping"]["mappingReceiptSha256"]
@@ -515,11 +517,35 @@ class MediaInputAuthority:
         except (TypeError, ValueError):
             self._record_source_fact("sourceAudioOrigin", "invalid")
             return None
+        if mapping.get("schemaVersion") == "navia-mapping-receipt/bounded-audio-v3":
+            from .acquisition.audio_timing import round_milliseconds, validate_summary
+
+            origin = to_fraction(extraction["audioOutputOrigin"])
+            validate_summary(mapping["audioTiming"], origin)
+            self._record_source_fact("sourceAudioOrigin", "present")
+            return round_milliseconds(origin)
         if milliseconds.denominator != 1:
             self._record_source_fact("sourceAudioOrigin", "invalid")
             return None
         self._record_source_fact("sourceAudioOrigin", "present")
         return int(milliseconds)
+
+    def validate_audio_intervals(self, task_id: str, segments: list[dict[str, Any]]) -> bool | None:
+        """Bounded WAV-local endpoints are checked before immutable catalog commit."""
+        mapping = self.load_mapping_receipt(task_id)
+        if mapping is None:
+            return None
+        if mapping.get("schemaVersion") != "navia-mapping-receipt/bounded-audio-v3":
+            return True
+        from .acquisition.audio_timing import intervals_supported, validate_summary
+        from .display_representation.rational import to_fraction
+
+        offset = self.audio_origin_milliseconds(task_id)
+        if offset is None:
+            return False
+        duration = validate_summary(mapping["audioTiming"], to_fraction(mapping["audioOutputOrigin"]))
+        return intervals_supported(segments, duration=duration, offset_ms=offset,
+                                   movie_duration=to_fraction(mapping["movieDuration"]))
 
     def record_portal_consumption(
         self,
@@ -546,7 +572,6 @@ class MediaInputAuthority:
         from .display_representation.identity import derive_uuid
         from .acquisition.timeline_provenance import timeline_mapping_from_receipt
         from .source_producer_diagnostics import (
-            REFUSAL_QUALIFICATION_AUTHORITY,
             REFUSAL_QUALIFICATION_CACHE,
             REFUSAL_QUALIFICATION_CONTEXT,
             REFUSAL_QUALIFICATION_EXTRACTION,
@@ -593,16 +618,14 @@ class MediaInputAuthority:
             if not isinstance(mapping_receipt, dict) or type(consent_revision) is not int:
                 _refuse(REFUSAL_QUALIFICATION_MAPPING)
                 return None
-            package().validate(CONTRACT_SCHEMA_IDS["mappingReceipt"], mapping_receipt)
+            from .display_representation.contracts import validate_mapping_receipt
+
+            validate_mapping_receipt(mapping_receipt)
             facts, _ = self._resolve(task_id)
             authority = self._task_store.source_authority(source_identity)
-            if (facts["route"] == ROUTE_LOCAL or facts["sourceIdentity"] != source_identity
-                    or source_identity_parts(source_identity)[0] != "bilibili"
-                    or authority is None or authority["task_id"] != task_id
-                    or authority["source_identity"] != source_identity
-                    or authority["consent_policy_revision"] != consent_revision
-                    or authority["state"] not in {"active", "published"}):
-                _refuse(REFUSAL_QUALIFICATION_AUTHORITY)
+            refusal = self._portal_authority_refusal(facts, authority, task_id, source_identity, consent_revision)
+            if refusal is not None:
+                _refuse(refusal)
                 return None
             context = self._coordinator.acquisition_context(task_id) if self._coordinator is not None else None
             if context is not None and (
@@ -670,6 +693,26 @@ class MediaInputAuthority:
             mapping_receipt=proved,
             producer_trace=producer_trace,
         )
+
+    @staticmethod
+    def _portal_authority_refusal(facts, authority, task_id, source_identity, consent_revision):
+        from .source_producer_diagnostics import QUALIFICATION_AUTHORITY_REFUSALS
+
+        # Preserve the original short-circuit order and single authority read.
+        checks = (
+            lambda: facts["route"] == ROUTE_LOCAL,
+            lambda: facts["sourceIdentity"] != source_identity,
+            lambda: source_identity_parts(source_identity)[0] != "bilibili",
+            lambda: authority is None,
+            lambda: authority["task_id"] != task_id,
+            lambda: authority["source_identity"] != source_identity,
+            lambda: authority["consent_policy_revision"] != consent_revision,
+            lambda: authority["state"] not in {"active", "published"},
+        )
+        for check, refusal in zip(checks, QUALIFICATION_AUTHORITY_REFUSALS, strict=True):
+            if check():
+                return refusal
+        return None
 
     @staticmethod
     def _source_fact_values() -> tuple[str, ...]:

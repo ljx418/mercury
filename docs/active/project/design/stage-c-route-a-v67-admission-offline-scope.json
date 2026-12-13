@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-hpreview-v67-admission-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T162728Z",
+  "activeRealRunsAllowed": false,
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "materialWitness": {
+    "path": "docs/active/project/design/stage-c-route-a-v67-audio-proof-material-witness.json",
+    "sha256": "a62a81b6b10ea0002511fbc4bba4a6d4cd6e489269b43bfc9a1133616548539a"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/stage-c-route-a-v67-admission-offline-scope.json",
+    "docs/active/project/design/stage-c-route-a-v67-audio-proof-material-witness.json",
+    "docs/active/project/design/stage-c-route-a-v66-source-proof-diagnosis.md",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "scope": "Match one fresh dual ordinal 6 against the exact consumed v66 terminal and proven audio timing source delta. Do not change user budgets, runner/browser/artifact or qualification receipt. No live permission."
+}

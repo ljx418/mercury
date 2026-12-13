@@ -7,6 +7,8 @@ import { getMediaDisplayWorkspace, type MediaDisplayWorkspace } from "../../../r
 vi.mock("../../../runtimeClient", () => ({ getMediaDisplayWorkspace: vi.fn() }));
 
 const SOURCE = "portal:bilibili:BV1ZpYd66ELP:41828944992:p1";
+const TOKEN = "a".repeat(32);
+const OBSERVATION = { observeSeek: true, seekToken: TOKEN };
 
 const BINDING: MediaDisplayBinding = {
   taskId: "media_task_" + "1".repeat(32),
@@ -51,10 +53,15 @@ function stubDisplayPortal(onMessage?: (type: string) => void) {
     if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
       mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
     } };
-    return { ok: true, value: {
-      currentTimeSeconds: 0.7, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:00Z",
-    } };
+    return playbackReply(message);
   });
+}
+
+function playbackReply(message: { type: string }, currentTimeSeconds = 0.7) {
+  return { ok: true, value: {
+    currentTimeSeconds, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:00Z",
+    ...(message.type === "navia.media.seek" ? { seekToken: TOKEN } : {}),
+  } };
 }
 
 function stubPortal(sendMessage: (message: { type: string }) => unknown) {
@@ -78,7 +85,7 @@ describe("MediaJumpbackController", () => {
       if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
         mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
       } };
-      if (message.type === "navia.media.seek") return { ok: true, value: { currentTimeSeconds: 30, durationSeconds: 792, paused: false, observedAt: "2026-10-08T00:00:00Z" } };
+      if (message.type === "navia.media.seek") return playbackReply(message, 30);
       return { ok: true, value: { currentTimeSeconds: 30.12, durationSeconds: 792, paused: false, observedAt: "2026-10-08T00:00:01Z" } };
     });
     vi.stubGlobal("chrome", { tabs: { query: vi.fn(async () => [{ id: 7, url: "https://www.bilibili.com/video/BV1ZpYd66ELP" }]), sendMessage } });
@@ -87,9 +94,121 @@ describe("MediaJumpbackController", () => {
 
     expect(receipt).toMatchObject({ outcome: "located", requestedMs: 30_000, observedMs: 30_120, deltaMs: 120, pageIdentityMatched: true });
     expect(sendMessage).toHaveBeenCalledTimes(3);
-    expect(sendMessage).toHaveBeenNthCalledWith(2, 7, { type: "navia.media.seek", seconds: 30 });
-    expect(sendMessage).toHaveBeenNthCalledWith(3, 7, { type: "navia.media.readPlayback" });
+    expect(sendMessage).toHaveBeenNthCalledWith(2, 7, { type: "navia.media.seek", seconds: 30, expectedSourceIdentity: SOURCE });
+    expect(sendMessage).toHaveBeenNthCalledWith(3, 7, { type: "navia.media.readPlayback", expectedSourceIdentity: SOURCE, ...OBSERVATION });
+    expect(JSON.stringify(receipt)).not.toContain(TOKEN);
     expect(getMediaDisplayWorkspace).not.toHaveBeenCalled();
+  });
+
+  it("observes delayed player settlement without issuing a second seek", async () => {
+    const samples = [0.7, 12, 30.12];
+    const sendMessage = vi.fn(async (_tabId: number, message: { type: string }) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      if (message.type === "navia.media.seek") return playbackReply(message);
+      expect(message).toMatchObject(OBSERVATION);
+      const currentTimeSeconds = samples.shift() ?? 30.12;
+      return { ok: true, value: {
+        currentTimeSeconds, durationSeconds: 792, paused: true,
+        observedAt: `2026-10-08T00:00:0${3 - samples.length}Z`,
+      } };
+    });
+    vi.stubGlobal("chrome", { tabs: { query: vi.fn(async () => [{ id: 7,
+      url: "https://www.bilibili.com/video/BV1ZpYd66ELP" }]), sendMessage } });
+
+    const receipt = await new MediaJumpbackController().seek(SOURCE, 30_000, "outline");
+
+    expect(receipt).toMatchObject({ outcome: "located", requestedMs: 30_000,
+      observedMs: 30_120, deltaMs: 120, pageIdentityMatched: true });
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.seek")).toHaveLength(1);
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.readPlayback")).toHaveLength(3);
+  });
+
+  it("keeps the frozen tolerance and returns fallback after the bounded observation window", async () => {
+    const sendMessage = vi.fn(async (_tabId: number, message: { type: string }) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      return playbackReply(message, 1);
+    });
+    vi.stubGlobal("chrome", { tabs: { query: vi.fn(async () => [{ id: 7,
+      url: "https://www.bilibili.com/video/BV1ZpYd66ELP" }]), sendMessage } });
+
+    const receipt = await new MediaJumpbackController().seek(SOURCE, 30_000, "outline");
+
+    expect(receipt).toMatchObject({ outcome: "fallback", requestedMs: 30_000,
+      observedMs: 1_000, deltaMs: 29_000, failureCode: "V3_MEDIA_SEEK_DELTA_EXCEEDED" });
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.seek")).toHaveLength(1);
+  });
+
+  it("bounds a hung playback read and cannot accept a located sample after the deadline", async () => {
+    const sendMessage = vi.fn(async (_tabId: number, message: { type: string }) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      if (message.type === "navia.media.seek") return playbackReply(message);
+      return new Promise(resolve => setTimeout(() => resolve({ ok: true, value: {
+        currentTimeSeconds: 30.12, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:04Z",
+      } }), 3_200));
+    });
+    vi.stubGlobal("chrome", { tabs: { query: vi.fn(async () => [{ id: 7,
+      url: "https://www.bilibili.com/video/BV1ZpYd66ELP" }]), sendMessage } });
+
+    const receipt = await new MediaJumpbackController().seek(SOURCE, 30_000, "outline");
+
+    expect(receipt).toMatchObject({ outcome: "blocked", pageIdentityMatched: true,
+      failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE" });
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.seek")).toHaveLength(1);
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.readPlayback")).toHaveLength(1);
+  });
+
+  it("returns fallback from the last on-time sample when the next playback read hangs", async () => {
+    let reads = 0;
+    const sendMessage = vi.fn(async (_tabId: number, message: { type: string }) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      if (message.type === "navia.media.seek") return playbackReply(message);
+      reads += 1;
+      if (reads === 1) return { ok: true, value: {
+        currentTimeSeconds: 12, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:01Z",
+      } };
+      return new Promise(resolve => setTimeout(() => resolve({ ok: true, value: {
+        currentTimeSeconds: 30.12, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:04Z",
+      } }), 3_200));
+    });
+    vi.stubGlobal("chrome", { tabs: { query: vi.fn(async () => [{ id: 7,
+      url: "https://www.bilibili.com/video/BV1ZpYd66ELP" }]), sendMessage } });
+
+    const receipt = await new MediaJumpbackController().seek(SOURCE, 30_000, "outline");
+
+    expect(receipt).toMatchObject({ outcome: "fallback", requestedMs: 30_000,
+      observedMs: 12_000, deltaMs: 18_000, observedAt: "2026-10-08T00:00:01Z",
+      failureCode: "V3_MEDIA_SEEK_DELTA_EXCEEDED" });
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.seek")).toHaveLength(1);
+    expect(sendMessage.mock.calls.filter(([, message]) => message.type === "navia.media.readPlayback")).toHaveLength(2);
+  });
+
+  it("blocks a proven continuity refusal at the deadline even with a prior sample", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(10_000);
+    let reads = 0;
+    stubPortal((message) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      if (message.type === "navia.media.seek" || ++reads === 1) return playbackReply(message);
+      now.mockReturnValue(13_000);
+      return { ok: false, failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE" };
+    });
+    try {
+      const receipt = await new MediaJumpbackController().seek(SOURCE, 30_000, "outline");
+      expect(receipt).toMatchObject({ outcome: "blocked", failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE" });
+      expect(reads).toBe(2);
+      expect(chrome.tabs.sendMessage).toHaveBeenCalledTimes(4);
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it("blocks a different playback unit before sending seek", async () => {
@@ -119,8 +238,30 @@ describe("the exact display seek", () => {
       type: "navia.media.seek", seconds: 0.9996, expectedSourceIdentity: SOURCE,
     });
     expect(chrome.tabs.sendMessage).toHaveBeenNthCalledWith(3, 7, {
-      type: "navia.media.readPlayback", expectedSourceIdentity: SOURCE,
+      type: "navia.media.readPlayback", expectedSourceIdentity: SOURCE, ...OBSERVATION,
     });
+    expect(JSON.stringify(receipt)).not.toContain(TOKEN);
+  });
+
+  it.each([undefined, "not-a-token"])("blocks both commands when their acknowledgement token is %s", async (seekToken) => {
+    stubPortal((message) => {
+      if (message.type === "navia.media.collectPageContext") return { ok: true, value: {
+        mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
+      } };
+      return { ok: true, value: { ...playbackReply(message).value, seekToken } };
+    });
+    const controller = new MediaJumpbackController();
+    expect(await controller.seek(SOURCE, 700, "chapter")).toMatchObject({
+      outcome: "blocked", failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE",
+    });
+    const receipt = await controller.seekToDisplayTarget(
+      SOURCE, { numerator: "7", denominator: "10" }, { startMs: 0, endMs: 1000 }, "frame", IDENTITY
+    );
+    expect(receipt).toMatchObject({
+      commandAccepted: false, observedTimeAvailable: false, failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE",
+    });
+    expect(chrome.tabs.sendMessage).toHaveBeenCalledTimes(4);
+    expect(chrome.tabs.sendMessage).not.toHaveBeenCalledWith(7, expect.objectContaining({ type: "navia.media.readPlayback" }));
   });
 
   it.each(["navia.media.seek", "navia.media.readPlayback"])("refuses a source change detected by the %s receiver", async (refusedType) => {
@@ -130,9 +271,7 @@ describe("the exact display seek", () => {
       } };
       expect(message).toHaveProperty("expectedSourceIdentity", SOURCE);
       if (message.type === refusedType) return { ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE" };
-      return { ok: true, value: {
-        currentTimeSeconds: 0.7, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:00Z",
-      } };
+      return playbackReply(message);
     });
     const receipt = await new MediaJumpbackController().seekToDisplayTarget(
       SOURCE, { numerator: "7", denominator: "10" }, { startMs: 0, endMs: 1000 }, "frame", IDENTITY
@@ -252,9 +391,7 @@ describe("the exact display seek", () => {
         mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
       } };
       if (message.type === "navia.media.readPlayback") return { ok: false, failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE" };
-      return { ok: true, value: {
-        currentTimeSeconds: 0.7, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:00Z",
-      } };
+      return playbackReply(message);
     });
     let reads = 0;
     const readWorkspace = vi.fn(async () => {
@@ -308,9 +445,7 @@ describe("the exact display seek", () => {
         mediaId: "BV1ZpYd66ELP", playbackUnitId: "41828944992", part: { index: 1 }, durationSeconds: 792,
       } };
       if (message.type === "navia.media.readPlayback") identity.binding.authorityEpoch += 1;
-      return { ok: true, value: {
-        currentTimeSeconds: 0.7, durationSeconds: 792, paused: true, observedAt: "2026-10-08T00:00:00Z",
-      } };
+      return playbackReply(message);
     });
     const receipt = await new MediaJumpbackController().seekToDisplayTarget(
       SOURCE, target, { startMs: 0, endMs: 1000 }, "frame", identity
@@ -331,7 +466,7 @@ describe("the exact display seek", () => {
       if (message.type === "navia.media.seek") {
         const payload = message as unknown as { seconds: number };
         seen.push(payload.seconds);
-        return { ok: true, value: { currentTimeSeconds: 30, durationSeconds: 792, paused: false, observedAt: "2026-10-08T00:00:00Z" } };
+        return playbackReply(message, 30);
       }
       return { ok: true, value: { currentTimeSeconds: 30.001, durationSeconds: 792, paused: false, observedAt: "2026-10-08T00:00:01Z" } };
     });

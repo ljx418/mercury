@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "navia-c3-actual-independent-result/v1",
+  "atUtc": "2026-11-24T04:25:09.188Z",
+  "messageId": "msg_5f557ba6d160",
+  "taskId": "task_21d7455b0535",
+  "dispatchId": "ctx_ec59a2c93496",
+  "actualWorkerDone": true,
+  "workerTaskOutcome": "succeeded",
+  "productVerdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/161-same24-completion-actual-source-hold.json",
+  "source24AndGuardsMatched": true,
+  "scopedEvidence": {
+    "pythonPassed": 143,
+    "directExit": 0,
+    "typescriptUnchangedReuse": 22,
+    "fullAccepted": false
+  },
+  "preservedImprovements": [
+    "shared layout identity predicate",
+    "admitted failure atomicity",
+    "captured cancellation worker token",
+    "quota next-PATCH usability",
+    "pre-CAS revoke retry",
+    "exact stage/install and blocked unlink proofs",
+    "genuine UNKNOWN custody"
+  ],
+  "residuals": [
+    {
+      "severity": "HIGH",
+      "family": "B",
+      "cause": "prepared intent excluded from failure atomic settlement and recovery SQL; observer refusal before admission still depends on secondary close",
+      "references": [
+        "concept_graph.py:1967-1976",
+        "concept_graph.py:2018-2029",
+        "concept_graph.py:2099-2129",
+        "task_store.py:4424-4438",
+        "task_store.py:5193-5220",
+        "synthesis.py:392"
+      ]
+    },
+    {
+      "severity": "HIGH",
+      "family": "C",
+      "cause": "healthy retirement bypasses exact old-save/raw-byte fence; final ownership declared before link, same-byte EEXIST treated as owned without positive installation fact",
+      "references": [
+        "concept_graph.py:3065-3073",
+        "concept_graph.py:3124-3134",
+        "concept_graph.py:3173-3224",
+        "concept_graph.py:3323-3357",
+        "task_store.py:5684-5696"
+      ]
+    }
+  ],
+  "twoSameFamilyRuleTriggered": true,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "newWriterAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "nextAction": "docs/active/project/design/gc-stage-c-visual-workspace/165-bc-remaining-callers-causal-plan.md",
+  "historyRetained": true
+}

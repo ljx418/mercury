@@ -1,0 +1,168 @@
+{
+  "atUtc": "2026-11-27T14:56:41.573Z",
+  "stage": "Stage C",
+  "previewReady": false,
+  "stagePass": false,
+  "runs": [
+    {
+      "runId": "h-preview-B9-20261127T123000903Z-3e80cdd851",
+      "exitCode": 1,
+      "everReady": false,
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "disposition": "failed",
+      "failureCode": "B6_BUNDLE_MANIFEST_DRIFT",
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null,
+      "preview": null
+    },
+    {
+      "runId": "gc-b6b-20261127T125644Z",
+      "exitCode": 1,
+      "everReady": false,
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "disposition": "failed",
+      "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null,
+      "preview": {
+        "graphPostsAdmitted": 0,
+        "graphTerminal": null,
+        "graphCleanupKnown": true,
+        "seekLocated": true,
+        "layoutReopened": false,
+        "ready": false,
+        "conceptEntry": null
+      }
+    },
+    {
+      "runId": "gc-b6b-20261127T132442Z",
+      "exitCode": 1,
+      "everReady": false,
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "disposition": "failed",
+      "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null,
+      "preview": {
+        "graphPostsAdmitted": 0,
+        "graphTerminal": null,
+        "graphCleanupKnown": true,
+        "seekLocated": true,
+        "layoutReopened": false,
+        "ready": false,
+        "conceptEntry": {
+          "httpStatus": 200,
+          "state": "absent",
+          "canGenerate": false,
+          "failureCode": "CONCEPT_PROVIDER_UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "runId": "gc-b6b-20261127T142219Z",
+      "exitCode": 1,
+      "everReady": false,
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "disposition": "failed",
+      "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": "human_preview_graph_cleanup_unknown",
+      "preview": {
+        "graphPostsAdmitted": 1,
+        "graphTerminal": null,
+        "graphCleanupKnown": false,
+        "seekLocated": true,
+        "layoutReopened": false,
+        "ready": false,
+        "conceptEntry": {
+          "httpStatus": 200,
+          "state": "pending",
+          "canGenerate": false,
+          "failureCode": null
+        }
+      }
+    },
+    {
+      "runId": "gc-b6b-20261127T144544Z",
+      "exitCode": 0,
+      "everReady": false,
+      "ownedLeakSightings": 0,
+      "stillAliveAtCloseout": 0,
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_AUTHORITY_BLOCKED",
+      "cleanup": {
+        "runtimeScratchDeleted": true,
+        "profileRootDeleted": true,
+        "cleanupFailure": null
+      },
+      "stageADiagnostic": {
+        "code": "B6_STAGE_A_AUTHORITY_BLOCKED",
+        "phase": "authority-blocked",
+        "controlState": "clicked",
+        "permissionState": "unknown",
+        "policyState": "granted",
+        "capabilityState": "available",
+        "runtimeState": "connected",
+        "credentialState": "idle",
+        "contextState": "absent",
+        "acquisitionState": "failed",
+        "resolveStatusClass": "absent",
+        "authorityPollCount": 1,
+        "authorityRowCount": 1,
+        "exactIdentityMatchCount": 1,
+        "authorityStateClass": "blocked",
+        "mediaTaskPollCount": 0,
+        "mediaTaskRowCount": 0,
+        "mediaTaskStateClass": "absent",
+        "elapsedBucket": "under-1m",
+        "productPhase": null,
+        "productFailureCode": null,
+        "observationState": "absent"
+      },
+      "providerAttemptCount": 0,
+      "providerRequestCount": null
+    }
+  ],
+  "credentialCorrection": {
+    "sameKeyProductSave": true,
+    "neutralRequests": 1,
+    "retries": 0,
+    "httpStatus": 200,
+    "productCapabilityPassed": true,
+    "copiedMetadataVerified": true,
+    "metadataSecretCalls": 0,
+    "persistentConfigurationRetained": true
+  },
+  "ledgerCorrection": {
+    "productionLinesChanged": 2,
+    "existingVocabulary": true,
+    "schemaChanged": false,
+    "testsPassed": 32,
+    "testsFailed": 0,
+    "independentSourceReady": true,
+    "actualLaterGraphNotReached": true
+  },
+  "governance": {
+    "passed": 55,
+    "subtestsPassed": 85
+  },
+  "cleanup": {
+    "deleteByUtc": "2026-11-27T15:00:00Z",
+    "finishedAtUtc": "2026-11-27T14:56:41.573Z",
+    "ownedRoots": 6,
+    "removed": 6,
+    "ownedProcessesAtDelete": 0,
+    "allRemoved": true,
+    "deadlineMet": true,
+    "persistentUserConfigurationDeleted": false
+  },
+  "remaining": "No human preview. B13 source authority blocked; acquisition failed/context absent, exact product cause UNKNOWN. No Provider attempt in B13. No formal B6/B7/StageC/V3 PASS."
+}

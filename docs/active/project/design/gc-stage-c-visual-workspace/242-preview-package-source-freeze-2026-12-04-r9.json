@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "navia-preview-package-source-freeze/v1",
+  "recordedAtUtc": "2026-12-04T08:30:38Z",
+  "status": "SOURCE_READY",
+  "independent": true,
+  "reviewerAgentId": "01a2402e-2d11-73f0-8b9e-2338638c525d",
+  "qaSourceReady": true,
+  "mediaSourceReady": true,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": "790fe5caf7e86baeecfd5260522a40ee3166ebe57dbbc765e0359d004f08ed57",
+    "apps/chrome-extension/src/chatIntent.ts": "1a26aec58fa7767a4037208bd99feeed7e7b0232b92d4fd2db1f4c8cabf798b1",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "f4cbde3f21ce5ff0a08c5c42b8788f1dafe83b0b2985dfd242171d380237f6b6",
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts": "168080780ebb0d105d15661cfb739a5323c16bbd43818c6e758733317d1566f3",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/PAYLOAD_MANIFEST.sha256": "85e143f10bb9733fed5cb7d1d1b014b1bc69feaa62887e027199e5cbec4ad1fb",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/freeze.json": "9098ffe52a564aa42f093e9fd1378d0db00ed2d77879b06e6ce193f0720d0a7c",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/operation-scope.json": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-v5-user-scope-approval-2026-12-03.md": "de409851e9b534c14b6a2a8e60738873f021c378d8ef06ee23f8d8f09620831e",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "1f1fcc1bac8fd59bc58ceb5dd462f3d97b8ca6a4590f79df08f99a8fc76d38bb",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4e2c63ed5e04d8aec48d95d8407ad0a4deaefca53c1258bcd8366bc411637058",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "28287a406084ffcb04647a198c55b229cc90fdb2cf03b39bd765b41fffefc261",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "011b69e1441e49093891792b375ae94b0864aa6dc1ad0f98d0948531308d1939",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "72d4d59712c19d32088be7e7d22a34d74c77f7748f5bfa62205d3d1f797e7b41",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "20aafcb85784997e0f7d37badc3fcc81ee67685e5fcd15d6b09b1ac0a4893c08",
+    "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs": "ed360104b2ee4de8dc2e59122977c9b58dac0219f0d62cc039f09abf25386274",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "5fe058db9fb0bbe3674fea72fb25a9abf1feeb2a92e9cf4cdf4118f688b958ee",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "a242d8344f01a0a2235d4446f840476a261f5ef8a33b17cce44e1d6d16b38bb5",
+    "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs": "b8d126e2fe1ea4b2ef246136e9c93516dbc2212fa7f9e2531c76202c2352296f",
+    "scripts/stage_b_b5_3/web_preview_runtime.py": "143d935df70bb3f0cdb40d3d10a72bfe93af1472e08572fa634554565827f471",
+    "scripts/stage_b_b5_3/webpage_preview.mjs": "28e5edcca8f33b05c1d4c693d1d09adacdc0fbef51f5469223d21f6a60c9bfad",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "services/local-runtime/navia_runtime/runtime_profile.py": "26e3acf4529adeea0c3843dbb5a19cad4b37c9a7d44e170681c4e6ac8ad7cb31"
+  },
+  "pinCount": 23,
+  "operationAuthority": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json",
+    "sha256": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "decision": "B_single_fresh_order5_full_C3",
+    "graphCompletionsMaximum": 1,
+    "sharedSynthesisFamilyRequestsMaximum": 8,
+    "automaticRetries": 0,
+    "transportRetries": 0,
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi"
+    },
+    "appliesTo": "One future fresh full-C3 order5 operation only; not repeated graph runs or formal six-source authorization",
+    "failurePolicy": "Stop on failure, insufficient budget, 429 or unknown accounting; no replacement or local semantic repair"
+  },
+  "approvedContracts": [
+    {
+      "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5",
+      "freezePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/freeze.json",
+      "freezeSha256": "9098ffe52a564aa42f093e9fd1378d0db00ed2d77879b06e6ce193f0720d0a7c",
+      "manifestPath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/PAYLOAD_MANIFEST.sha256",
+      "manifestSha256": "85e143f10bb9733fed5cb7d1d1b014b1bc69feaa62887e027199e5cbec4ad1fb",
+      "status": "approved",
+      "implementationAllowed": true,
+      "visibleActionAllowed": true,
+      "semanticReviewAllowed": false,
+      "fullGatesAllowed": false,
+      "operationScopePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/operation-scope.json",
+      "operationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e"
+    }
+  ],
+  "qualification": {
+    "fullQualificationPassed": false,
+    "realModelOrBrowserPreviewPassed": false,
+    "s5AssetStatus": "asset_identity_only_inference_unqualified"
+  },
+  "build": {
+    "command": "npm run build:e2e",
+    "exitCode": 0,
+    "extensionFileCount": 99,
+    "extensionByteCount": 4762689,
+    "extensionManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+    "backgroundJsSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+    "typecheckExitCode": 0,
+    "focusedFrontendCommand": "pnpm run typecheck && pnpm exec vitest run src/modules/media_companion/product/MediaWorkspaceCore.test.tsx src/modules/media_companion/product/MediaWorkspaceShell.test.tsx src/modules/media_companion/product/MediaWorkspaceRouter.test.ts src/modules/media_companion/product/MediaConceptGraphCore.test.tsx src/modules/media_companion/product/MediaDisplayGeneration.test.tsx src/modules/media_companion/product/MediaTranscriptProduct.test.tsx src/modules/media_companion/tests/MediaJumpbackController.test.ts src/modules/media_companion/product/MediaTimelineCore.test.tsx src/runtimeClient.test.ts src/sessionHistoryOverlay.test.tsx",
+    "focusedFrontendTestsPassed": 190,
+    "focusedFrontendTestsFailed": 0,
+    "focusedFrontendEvidence": {
+      "scope": "Current pre-preview user-path focus. Typecheck exit 0; Vitest exit 0, 9 reported test files, 190 passed, 0 failed. Ten explicit path filters were supplied; the receipt records the actual Vitest summary.",
+      "typecheckExitCode": 0,
+      "vitestExitCode": 0,
+      "vitestReportedFiles": 9,
+      "testsPassed": 190,
+      "testsFailed": 0,
+      "requestedFilters": [
+        "src/modules/media_companion/product/MediaWorkspaceCore.test.tsx",
+        "src/modules/media_companion/product/MediaWorkspaceShell.test.tsx",
+        "src/modules/media_companion/product/MediaWorkspaceRouter.test.ts",
+        "src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+        "src/modules/media_companion/product/MediaDisplayGeneration.test.tsx",
+        "src/modules/media_companion/product/MediaTranscriptProduct.test.tsx",
+        "src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+        "src/modules/media_companion/product/MediaTimelineCore.test.tsx",
+        "src/runtimeClient.test.ts",
+        "src/sessionHistoryOverlay.test.tsx"
+      ]
+    },
+    "focusedHarnessCommand": "node --test scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs",
+    "focusedHarnessTestsPassed": 154,
+    "focusedHarnessTestsFailed": 0,
+    "buildWarnings": "Existing large-chunk advisory only; build exit 0.",
+    "focusedHarnessFiles": 3,
+    "focusedHarnessEvidence": {
+      "scope": "Current tool identity safe-diagnostic, preview closeout and operation-closure focused suites; external actions disabled.",
+      "command": "node --test scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs",
+      "exitCode": 0,
+      "testsPassed": 154,
+      "testsFailed": 0,
+      "testFileSha256": {
+        "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "316d1e80d5c2e364880763ba3d316e4d70abf24a44742e3834587baa286e6426",
+        "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "5fe058db9fb0bbe3674fea72fb25a9abf1feeb2a92e9cf4cdf4118f688b958ee",
+        "scripts/stage_b_b5_3/test/b6o_runtime_contract_closure.node-test.mjs": "ed360104b2ee4de8dc2e59122977c9b58dac0219f0d62cc039f09abf25386274"
+      },
+      "additionalCoveredTest": "preview_closeout.node-test.mjs is separately digest-bound here; it is not added beyond the frozen source-pin ceiling.",
+      "l2CoverageDebt": "No single runner-child-to-public-terminal diagnostic mismatch E2E; failure remains fail-closed and this observability-only gap does not qualify product success.",
+      "headlessShellDisposition": "L2_ENVIRONMENTAL_NOT_QUALIFIED; the consumed one-shot SIGTRAP is not retried."
+    },
+    "executionTreeManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+    "executionTreeRelativePath": "apps/chrome-extension/chrome-mv3-unpacked",
+    "executionTreeMatchesFreshIsolatedBuild": true,
+    "freshIsolatedBuildDetails": "Current source rebuilt in an owned temporary output using production WXT config and E2E define; canonical production-relative manifest, 99-file count, byte count and background digest matched the existing execution tree file-for-file. Temporary output removed; worktree build files were not overwritten.",
+    "isolatedBuildReceipt": {
+      "startedAtUtc": "2026-12-04T03:59:07.784Z",
+      "finishedAtUtc": "2026-12-04T03:59:13.948Z",
+      "exitCode": 0,
+      "outputDirectoryClass": "owned-temporary-directory-outside-repository",
+      "outputFileCount": 99,
+      "outputByteCount": 4762689,
+      "canonicalProductionLocationManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+      "backgroundJsSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+      "existingExecutionTreeMatches": true,
+      "temporaryOutputRemoved": true,
+      "worktreeGeneratedFilesOverwritten": false
+    },
+    "previewOperationSha256": "1f1fcc1bac8fd59bc58ceb5dd462f3d97b8ca6a4590f79df08f99a8fc76d38bb",
+    "previewOperationTestSha256": "5fe058db9fb0bbe3674fea72fb25a9abf1feeb2a92e9cf4cdf4118f688b958ee"
+  },
+  "executionClosureVerification": {
+    "status": "NOT_RECOMPUTED_FOR_R9",
+    "previousR8Record": {
+      "verifiedAtUtc": "2026-12-04T04:04:21.571Z",
+      "sourcePinCount": 23,
+      "sourcePinMismatches": 0,
+      "closureFileCount": 761,
+      "closureBytes": 14063033,
+      "unresolvedImportCount": 0,
+      "liveActions": false
+    },
+    "activationRequirement": "Recompute source pins, materialize and verify a fresh execution snapshot from the approved v52 plan before any grant, Cookie read, browser, Runtime, or media action."
+  },
+  "stagePass": false,
+  "independentReview": {
+    "result": "SOURCE_READY",
+    "reviewerAgentId": "01a2402e-2d11-73f0-8b9e-2338638c525d",
+    "reviewedAtUtc": "2026-12-04T08:33:37Z",
+    "scope": "Read-only review of the three post-r8 diagnostic-only file deltas, all 23 current pins, current 154/154 focused harness evidence, and unchanged frozen operation limits. No live action.",
+    "testsRerunByReviewer": false,
+    "buildRerunByReviewer": false,
+    "liveActions": false,
+    "fullQualificationPassed": false,
+    "s5AssetStatus": "asset_identity_only_inference_unqualified",
+    "stagePass": false,
+    "reviewedCandidateSha256": "96633cd4d7ad464cf54133e9f330ed0b0cda3d19a40b9210ffbf57c13e3519ca",
+    "findings": [
+      "All 23 source pins match current file bytes; mismatch count 0/23. Exactly three pins changed from r8 and are listed in refreshBasis.changedFiles.",
+      "The diagnostic path retains only eight allowlisted tool-field labels and match/mismatch/unavailable outcomes. Fail-closed identity comparison remains; positive preview requires all eight facts present and matching. No raw identity values, credentials, environment values or paths are projected.",
+      "Focused harness record is 154 passed, 0 failed, exit 0; all three current test-file hashes match. The reviewer did not rerun tests; test execution is recorded from the coordinator run.",
+      "r9 execution closure is explicitly NOT_RECOMPUTED_FOR_R9. r8 closure facts are retained only as historical evidence; activation requires fresh closure and snapshot verification.",
+      "No real preview, S5 qualification, or Stage C PASS is claimed. L2 observability debt remains."
+    ]
+  },
+  "fullQualificationPassed": false,
+  "realModelOrBrowserPreviewPassed": false,
+  "s5AssetStatus": "asset_identity_only_inference_unqualified",
+  "refreshBasis": {
+    "baseFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-04-r8.json",
+    "baseFreezeSha256": "255a1227f9c1be3270964a7b197fdb6f7a7434590c9a9cfeb7376a0373ca7f7d",
+    "stalePinCountAtDiscovery": 3,
+    "totalPinCount": 23,
+    "changedFiles": [
+      {
+        "path": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+        "previousSha256": "fa1afee468da7be5031ef9f097bc69763a3f5cdaa5d2e2745851537ae699bbd1",
+        "currentSha256": "1f1fcc1bac8fd59bc58ceb5dd462f3d97b8ca6a4590f79df08f99a8fc76d38bb"
+      },
+      {
+        "path": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+        "previousSha256": "a89e8734b4a2ef9bc460d70ecccbd71deaf4f9f737c559627d9b987f71ed90fc",
+        "currentSha256": "72d4d59712c19d32088be7e7d22a34d74c77f7748f5bfa62205d3d1f797e7b41"
+      },
+      {
+        "path": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+        "previousSha256": "b8d052a72319af8c4a2a0c945728db52db2b588dcb64fcf82bc508a1b2f115b2",
+        "currentSha256": "5fe058db9fb0bbe3674fea72fb25a9abf1feeb2a92e9cf4cdf4118f688b958ee"
+      }
+    ],
+    "reviewStatus": "SOURCE_READY",
+    "humanPreviewPassed": false,
+    "stagePass": false,
+    "independentReviewerAgentId": "01a2402e-2d11-73f0-8b9e-2338638c525d",
+    "reviewedCandidateSha256": "96633cd4d7ad464cf54133e9f330ed0b0cda3d19a40b9210ffbf57c13e3519ca"
+  }
+}

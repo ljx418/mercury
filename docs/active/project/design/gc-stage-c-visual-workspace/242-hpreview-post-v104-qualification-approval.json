@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-hpreview-post-v104-qualification-offline-scope/v1",
+  "decision": "Active user goal: fix the order 6 qualification refusal and retain closed producer facts.",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-qualification-scope.md",
+    "sha256": "7014d32f82280d31a71622680fd66d53c969c2e4a81bf0804e303f6b9a18cf21"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-closeout.json",
+    "sha256": "702294e930fbe4392f6deded6582390842771b34c3c6119d5826ed5c0c9b43c9"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs": "bd6fa89f6c9791e3a930bb712fb7fda56bd1e8e50c0cba006455fb6635dc8e56",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "ce456a5cc76e00f019e4e297446ec99b8661568381f3f593392624ac92e5e489",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "df6d11c2ad464a71f4fb23df6d4bda4e7f4f8a8db2a1e6d8c891065dfebb5aa5",
+    "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs": "f6bd08608990e3b00e2a97ce06753d54df80bd8baff503a4a1cc96cdf57ff990",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "5eb8f947223b179a4a7d1c053e666d2f3a1a6b4a70be2e60cc102f55078e7aee",
+    "scripts/verify_v3_execution_control.py": "64df2974d63969d91bf0550adc434580f9fee52d75343bdb70a7065e69fbe098",
+    "scripts/verify_v3_stage_packet.py": "9df930a46338dcace7204a5a5232c795c162b3a26563452c632be57000093260"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ]
+}

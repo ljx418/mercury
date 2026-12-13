@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-test-isolation-source-review/v2",
+  "reviewedAtUtc": "2026-12-01T12:52:10Z",
+  "independent": true,
+  "reviewerAgentId": "01a231a4-eb0c-74d0-ab1e-cfb942e76836",
+  "verdict": "SOURCE_READY_FOR_CONSOLIDATED_QUALIFICATION",
+  "reviewScope": "The previously frozen three test-isolation pins plus exact bounded-audio remux observation fixture compatibility. This is qualification readiness only; no behavior PASS or Stage C decision.",
+  "fixturePins": {
+    "services/local-runtime/tests/runtime_test_isolation.py": "b3e2428a95672f21f98acd2d4b518b89a0153d61b742cf7e3f63b5126f07cf4b",
+    "services/local-runtime/tests/test_v1_5_runtime_profile.py": "fe7153e3f8eaf5cce3c08dfaef5d37bd462fbf7d4498301bbc25172643c9b379",
+    "scripts/stage_b_b5_3/test/test_web_preview_runtime.py": "90af187b3d930273acd56bdddf0d882527b0a3304c2cdba883570ef907e43416",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "53619d6eaf9ce1f5c09b53ef381430c6567909d279fde8b2772fd0e1edb2bdc2"
+  },
+  "independentTestsRerun": false,
+  "focusedImplementerResult": {
+    "test": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py::test_actual_copy_remux_observation_extraction_final_receipt_chain",
+    "passed": 1,
+    "failed": 0,
+    "exitCode": 0,
+    "guarded": true,
+    "originalCarrier": true,
+    "freshOwnedRoot": true
+  },
+  "fullQualificationPassed": false,
+  "humanPreviewReady": false,
+  "stagePass": false
+}

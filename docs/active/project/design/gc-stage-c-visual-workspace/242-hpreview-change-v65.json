@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "navia-hpreview-material-change/v1",
+  "basisRunId": "gc-b6b-20261206T143604Z",
+  "priorRefusal": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+  "basis": "verified_code_change",
+  "verification": [
+    "Native generated-media tests: valid missing-audio declaration on the single-container profile retains the original declaration, validates the corrected receipt, and proves the mapped WAV identity. Conflicting explicit declarations and invalid codecs stay refused.",
+    "Existing cache-bound local control validates the resulting receipt through cache and portal consumption. Node v64 two and Python v64/v63/F1 eight scoped admission regressions passed independently.",
+    "Existing six-minute stereo non-profile timing test exhausted its unchanged ten-second budget in the broader native file. Full-suite qualification is not claimed. v64 inner refusal remains UNKNOWN."
+  ],
+  "sourceDelta": [
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "beforeSha256": "b467e96805194d5025c16480a4fa600e19b992f3b328968257808a14569ea584",
+      "afterSha256": "a0fce65f9baeeeae6d8a0bd03751c99e85001d945056607a406935e0f33680a2"
+    }
+  ]
+}

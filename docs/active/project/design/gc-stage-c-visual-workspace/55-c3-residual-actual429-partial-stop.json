@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "navia-c3-residual-quota-stop/v1",
+  "atUtc": "2026-11-23T05:33:11.835Z",
+  "messageId": "msg_rest_2a56281a986c82d48224d150",
+  "taskId": "task_3c3f09845ed6",
+  "dispatchId": "ctx_c4a0861890b5",
+  "terminal": "term_21007168fa910f3072ea5844a9a3f38f",
+  "error": {
+    "httpStatus": 429,
+    "providerCode": 2056,
+    "class": "Token Plan quota exhausted",
+    "actualArchivedTranscriptObserved": true
+  },
+  "workerDoneReceived": false,
+  "completion": "PARTIAL_UNACCEPTED",
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before52Sha256": "be29b2dbd2d563b9e2d980a09fd26ff9f1be5d423a9cc7296414500ca858113a",
+      "sha256": "cd64f778fac7eb0cdc3071624213073ba5c6ae5fdd3d871752f80887f64eae77",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before52Sha256": "aff0e343a771e3dd37353067122f9fc94e60d3b2c8998732a57ae217f5921647",
+      "sha256": "c5b7972e6717e24a324fdcfab612853ce9618503afb246af07ac621663fb763c",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before52Sha256": "ae86196a3b429f010771d918dca1c59268014785e6055e3acf00efed0e558f7d",
+      "sha256": "acdd2f8ebe5696299c42f6a84ad6b3a48c41ad314ce4b08fd5dff0302498b568",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before52Sha256": "004914ccd6eea44948f973a82e590243e2cb7cc1d0303843089604dad66d04af",
+      "sha256": "d55a9fd7ced905b18ddcb869eb7086bb17717fa4b5e17ecd6682f0c15e2f45fe",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before52Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince52": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before52Sha256": "afa2c47377031f38847bc062615c2ea27fc27e621aa6cbcaaf421d57ff0b473a",
+      "sha256": "b193740fa094df13be98c0fb1b4f453e0f76d81a6435ad2bbcfa5d069810787c",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before52Sha256": "2791b3dc4130c6ad8ebfc2c13d2894dafb0e3eb5dee9b336da926cc91c5eabfb",
+      "sha256": "31e75fa28bff957a469b761d15c7ea2a7912538c447e99951642c0fbe5f88100",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before52Sha256": "8cd20a15f63afc5668334c2633be3b017d8193a6f12fec642d3dc1c17f4a78ca",
+      "sha256": "421b2510dd246af5a89ba0dc2c21bcea87ef2f1bf206ecd40e4c1e3d44ca426c",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before52Sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "changedSince52": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before52Sha256": "474ab37fda87b951ab7955c904137e32fad03f2c07321f877e59789e4014590b",
+      "sha256": "51f7efa8306ff24e8c5e724f783e194663f444b5945e5dfd558e52ff7e4049d7",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before52Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince52": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before52Sha256": "b9cef6b4cb85509e725cd4675fa814299383673cf8c1d8a02397194e6e4d9599",
+      "sha256": "23b068e6bfdaf5b0f42b96dddb9c35f8c32a9ca081d76b244d3552294c015d3c",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before52Sha256": "800966a8b5599f0038beaaed2d3fc1407ccaa83b1f547a01ffacac90283cae05",
+      "sha256": "5b837437ae98078038cc27f6ce49c648720d4c7e5d45cbe03a56915c3b672ba2",
+      "changedSince52": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before52Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before52Sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before52Sha256": "ec64c87d701f8ab9b31f0054fc730ca27d618f84344741376d48e56b8bd32c72",
+      "sha256": "ec64c87d701f8ab9b31f0054fc730ca27d618f84344741376d48e56b8bd32c72",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before52Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before52Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before52Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before52Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before52Sha256": "7b3cf27ec0db61f89d26aaefbef5549e6732ea9579d36a4555ed15eaedf5e2dd",
+      "sha256": "7b3cf27ec0db61f89d26aaefbef5549e6732ea9579d36a4555ed15eaedf5e2dd",
+      "changedSince52": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before52Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince52": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before52Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince52": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before52Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince52": false
+    }
+  ],
+  "changedSince52": 10,
+  "report": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/54-c3-residual-delivery.md",
+    "exists": false,
+    "sha256": null,
+    "accepted": false
+  },
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true
+    }
+  ],
+  "environmentReceiptUnchanged": true,
+  "environmentRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954",
+  "environmentOwner": "Codex",
+  "environmentRetainedUntilActualSafeCleanup": true,
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "observedLatestTargetFailure": {
+    "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+    "method": "begin_concept_layout_save",
+    "line": 3983,
+    "errorClass": "sqlite3.ProgrammingError",
+    "message": "Incorrect number of bindings supplied. The current statement uses 15, and there are 16 supplied.",
+    "meaning": "Actual failed ordinary layout path in partial source; not fixed/accepted by coordinator",
+    "directTestExit": "UNKNOWN in bounded transcript excerpt"
+  },
+  "testHistory": "Prior45 Python/TS19 results retained only against their old source; no new pass inferred for changed partial source.",
+  "stop": {
+    "state": "stopped",
+    "alreadySettled": false,
+    "processAction": "closed_agent_terminal",
+    "ptyKilled": true,
+    "requestId": "67aa1d0a-27eb-4696-a4f1-00224133b3b3"
+  },
+  "postStopShow": {
+    "state": "stopped",
+    "stage": "process_stopped",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "release": {
+    "state": "already_released",
+    "processAction": "none",
+    "archive": "transcript [captured]"
+  },
+  "workerRead": {
+    "firstRead": "source_changed during stop/archive",
+    "followedPrintedAction": "fresh no-cursor read",
+    "freshReadExit": 0,
+    "sourceExact": true,
+    "contentComplete": false,
+    "archived": true
+  },
+  "allDescendantAndTestJobFinality": "Not independently asserted beyond exact agent terminal exited; last test tool returned failure output",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "dispatchAllowed": false,
+  "retryAllowed": false,
+  "rerouteAllowed": false,
+  "codexTakeoverAllowed": false,
+  "visibleActionAllowed": false,
+  "requiresActualUserRestorationOfSameTask": true,
+  "stagePass": false,
+  "v3Pass": false
+}

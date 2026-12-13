@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "navia-webpage-diagnostic-forward-patch/v1",
+  "status": "OFFLINE_READY",
+  "qualification": {
+    "newAttributionTests": 13,
+    "initialRelatedCombinedPassed": 73,
+    "freshAfterPrivacyCorrections": 31,
+    "unchangedChecksReused": 42,
+    "exitCode": 0
+  },
+  "independentReview": {
+    "agentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+    "result": "OFFLINE_READY",
+    "noncontributor": true,
+    "testsIndependentlyRerun": false,
+    "actualUserPathPass": false
+  },
+  "liveActionAllowed": false,
+  "baselineFile": "docs/active/project/design/gc-stage-c-visual-workspace/242-webpage-prelaunch-w1.json",
+  "baselineFileSha256": "58c6b4745e9021f79b2ff5e787d3898df39048b412b00c5fa221b1357693cfbf",
+  "baselineControllerSha256": "f27a6b974e626c2ba2ca7e19ad1341f560f5e21e586ba273ef6ea3fc7e8d9156",
+  "projectedControllerSha256": "5d72402551ea4a40a7fac195216ff011bd8cc543c4e7332e6b56253e24b8a824",
+  "owner": {
+    "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "sha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f"
+  },
+  "replacements": [
+    {
+      "label": "shared_projection",
+      "old": "import {detectAbsolutePaths} from \"./scripts/stage_b_b5_3/lib/privacy.mjs\";",
+      "new": "import {detectAbsolutePaths} from \"./scripts/stage_b_b5_3/lib/privacy.mjs\";\nimport {projectWebpageFailure} from \"./scripts/stage_b_b5_3/lib/preview_closeout.mjs\";"
+    },
+    {
+      "label": "initial_unknown_facts",
+      "old": "  rows.push(row);state.phase=\"page-\"+sample.kind;persist();",
+      "new": "  row.nativeEntry={actionInvocations:null,nativeOpen:null,tabMatched:null,bridgeRoot:null};\n  let attemptedPhase=\"unknown\";\n  rows.push(row);state.phase=\"page-\"+sample.kind;persist();"
+    },
+    {
+      "label": "navigation_phase",
+      "old": "   await page.goto(sample.url,",
+      "new": "   attemptedPhase=\"navigation\";\n   await page.goto(sample.url,"
+    },
+    {
+      "label": "action_phase",
+      "old": "   await page.bringToFront();",
+      "new": "   attemptedPhase=\"action_request\";\n   await page.bringToFront();"
+    },
+    {
+      "label": "native_phase",
+      "old": "   const panelEnd=Date.now()+remaining();let native=false;",
+      "new": "   attemptedPhase=\"native_panel\";\n   const panelEnd=Date.now()+remaining();let native=false;"
+    },
+    {
+      "label": "native_observation",
+      "old": "if(x.count>target.count&&x.fact?.ok===true&&x.fact.tabId===target.tabId){native=true;break;}",
+      "new": "const delta=x.count-target.count;row.nativeEntry.actionInvocations=Number.isSafeInteger(delta)&&delta>=0&&delta<=1000000?delta:null;row.nativeEntry.nativeOpen=typeof x.fact?.ok===\"boolean\"?x.fact.ok:null;row.nativeEntry.tabMatched=Number.isSafeInteger(x.fact?.tabId)?x.fact.tabId===target.tabId:null;if(x.count>target.count&&x.fact?.ok===true&&x.fact.tabId===target.tabId){native=true;break;}"
+    },
+    {
+      "label": "panel_phase",
+      "old": "   let connected=false;const bridgeEnd=",
+      "new": "   attemptedPhase=\"panel_identity\";\n   let connected=false;const bridgeEnd="
+    },
+    {
+      "label": "bridge_observation",
+      "old": "const identity=await command({action:\"panel_identity\"});if(identity.hasNaviaRoot===true)",
+      "new": "const identity=await command({action:\"panel_identity\"});row.nativeEntry.bridgeRoot=typeof identity.hasNaviaRoot===\"boolean\"?identity.hasNaviaRoot:null;if(identity.hasNaviaRoot===true)"
+    },
+    {
+      "label": "session_phase",
+      "old": "   await command({action:\"check_runtime\"});",
+      "new": "   attemptedPhase=\"session_setup\";\n   await command({action:\"check_runtime\"});"
+    },
+    {
+      "label": "capture_phase",
+      "old": "   await command({action:\"capture\"});",
+      "new": "   attemptedPhase=\"capture\";\n   await command({action:\"capture\"});"
+    },
+    {
+      "label": "submit_phase",
+      "old": "   await command({action:\"submit\"});",
+      "new": "   attemptedPhase=\"submit\";\n   await command({action:\"submit\"});"
+    },
+    {
+      "label": "binding_phase",
+      "old": "   if(row.submitted&&typeof row.sessionId===\"string\"){",
+      "new": "   attemptedPhase=\"source_binding\";\n   if(row.submitted&&typeof row.sessionId===\"string\"){"
+    },
+    {
+      "label": "turn_phase",
+      "old": "     if(paidStopped)break;const before=sends;",
+      "new": "     if(paidStopped)break;attemptedPhase=action===\"summarize\"?\"summary\":\"question\";const before=sends;"
+    },
+    {
+      "label": "jumpback_phase",
+      "old": "   const cards=await command({action:\"source_cards_snapshot\"});",
+      "new": "   attemptedPhase=\"source_jumpback\";\n   const cards=await command({action:\"source_cards_snapshot\"});"
+    },
+    {
+      "label": "screenshot_phase",
+      "old": "   await page.screenshot({path:",
+      "new": "   attemptedPhase=\"screenshot\";\n   await page.screenshot({path:"
+    },
+    {
+      "label": "closed_failure",
+      "old": "  }catch{row.failureClass=\"page_flow_refused\";if(sends>0)paidStopped=true;}",
+      "new": "  }catch(error){row.failureClass=\"page_flow_refused\";row.failureObservation=projectWebpageFailure(attemptedPhase,error);if(sends>0)paidStopped=true;}"
+    }
+  ],
+  "semantics": {
+    "phase": "last attempted effect, not successful completion",
+    "nativeFacts": "bounded observed counts and booleans only; null is unobserved, not false or zero",
+    "unknownError": "unknown without message/stack/body/URL/path",
+    "qualification": "no success or eligibility inferred",
+    "historicalW1": "immutable negative, cause UNKNOWN"
+  },
+  "noExecutionRoots": true,
+  "budgetOrExecutionChange": false,
+  "spentBaselineMustNotExecute": true,
+  "futureAdmission": "A future independently reviewed operation must bind the transformed complete controller and actual transitive source/contract inputs; this patch does not activate a root, grant or new operation"
+}

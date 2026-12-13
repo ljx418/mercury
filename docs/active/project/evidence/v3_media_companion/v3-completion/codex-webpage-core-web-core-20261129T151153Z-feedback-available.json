@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "navia-webpage-feedback-availability/v1",
+  "runId": "web-core-20261129T151153Z",
+  "observedAtUtc": "2026-11-29T15:20:23.682Z",
+  "observationOnly": true,
+  "candidate": false,
+  "stagePass": false,
+  "humanSignoff": false,
+  "operatorAliveAtObservation": true,
+  "phase": "awaiting-human-summary-qa-partial",
+  "feedbackReady": true,
+  "fullReady": false,
+  "paidAllowanceClosed": true,
+  "chatStreamRequests": 2,
+  "providerHttpAttempts": "UNKNOWN",
+  "sessionStopAtUtc": "2026-11-29T15:51:24.155Z",
+  "rows": [
+    {
+      "kind": "bilibili-page",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "isolation": true,
+      "sourceJumpback": "no_source_card"
+    },
+    {
+      "kind": "technical",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "model_stream_complete",
+      "question": "model_stream_complete",
+      "isolation": true,
+      "sourceJumpback": "no_source_card"
+    },
+    {
+      "kind": "news",
+      "loaded": true,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "isolation": false,
+      "sourceJumpback": "not_exercised",
+      "failureObservation": {
+        "schemaVersion": "navia-webpage-failure-observation/v1",
+        "phase": "action_request",
+        "localCode": "web_deadline",
+        "exceptionFamily": "error"
+      }
+    }
+  ],
+  "chatObservations": [
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261129T151153Z",
+      "sequence": 1,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 1066,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    },
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261129T151153Z",
+      "sequence": 2,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 539,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    }
+  ],
+  "feedbackLimitations": [
+    "paid_allowance_closed",
+    "video_and_formal_stage_c_not_verified",
+    "source_jumpback_not_verified"
+  ],
+  "cleanupPending": true,
+  "rawStateSha256": "3a2469eb30129f3953b6a6e48849674982724a970b81506f52070b1decf82d39"
+}

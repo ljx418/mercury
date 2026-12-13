@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "navia-c3-late-finality-actual429-partial/v1",
+  "atUtc": "2026-11-24T00:23:51.366Z",
+  "taskId": "task_5ff7bb629f30",
+  "dispatchId": "ctx_95819d177e70",
+  "actual429": {
+    "httpStatus": 429,
+    "code": 2056,
+    "source": "exact worker-read transcript",
+    "contentComplete": false
+  },
+  "workerDoneReceived": false,
+  "stop": {
+    "requestId": "0b303c57-d3d9-4140-afa6-e6122b6ba2d6",
+    "state": "stopped",
+    "ptyKilled": true,
+    "subsequentLiveness": "exited",
+    "terminalState": "released"
+  },
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before119Sha256": "28191e59eca40c75d89525d63117969a560fb771d488e84932dff1adf850aa09",
+      "sha256": "28191e59eca40c75d89525d63117969a560fb771d488e84932dff1adf850aa09",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before119Sha256": "3e0b92c74c81d98435b68c71f0e191f45e4f2a8050af5fa8980ec84690ff65ad",
+      "sha256": "def8bbb6b43579f1a32f7b24a6d583fd164bb7ee333170150def577199f0ce29",
+      "changedSince119": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before119Sha256": "6bd586bb9d15ff1b3743a14db9898141755ecd71ee441c75e85a053d256aca06",
+      "sha256": "6bd586bb9d15ff1b3743a14db9898141755ecd71ee441c75e85a053d256aca06",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before119Sha256": "5f74a619d86a4ba7be93a4874cb20cd7a43665a18b02eb49ae3f7642bbea7728",
+      "sha256": "9b45dbc42763ba5bd0221233e6a9440945e3bdc93fc728d487a1701b488ec13b",
+      "changedSince119": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before119Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before119Sha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f",
+      "sha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before119Sha256": "97364e38956df271480b74bfa50953fb011ceb27aeae42b0215326e603dcd698",
+      "sha256": "97364e38956df271480b74bfa50953fb011ceb27aeae42b0215326e603dcd698",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before119Sha256": "9b4a29663be9e3e7ba9dcbfeec00bd62a2be26da449a6e102f0dfb9ed312959a",
+      "sha256": "9b4a29663be9e3e7ba9dcbfeec00bd62a2be26da449a6e102f0dfb9ed312959a",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before119Sha256": "e8f28c954a4ab3f46b735e8ed226a87f761d8c0fc9d9a014d608652b6d1ecbfd",
+      "sha256": "e8f28c954a4ab3f46b735e8ed226a87f761d8c0fc9d9a014d608652b6d1ecbfd",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before119Sha256": "4697954c5f99411b7deb6f357b7e6edd1d44abdf93793f0022b157b6d0eef4b2",
+      "sha256": "a2e4a2c3d0c4483f83ebf22ed6a6f062fb457d05c5af623eabad1a221a99b4c3",
+      "changedSince119": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before119Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before119Sha256": "f17870dd309006d6afbe1fe69bb717a781a3c5241e0ee861102f64f787205de2",
+      "sha256": "7d43b78b7b8c8530e87a0be73d182d3cb252477845d673ba7be3a055287a116f",
+      "changedSince119": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before119Sha256": "8c5076b08862c71f90990ebd75cbe828059238c3f6cdb5403e10bf09e6b3dec0",
+      "sha256": "8c5076b08862c71f90990ebd75cbe828059238c3f6cdb5403e10bf09e6b3dec0",
+      "changedSince119": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before119Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before119Sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789",
+      "sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before119Sha256": "eadd008507c7ff0193761ef5ea2fdcf4a8e6ed1c4c84b5501dae7187e9647b0e",
+      "sha256": "eadd008507c7ff0193761ef5ea2fdcf4a8e6ed1c4c84b5501dae7187e9647b0e",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before119Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before119Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before119Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before119Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before119Sha256": "eff5c604b922ace9326f055bd72446473f55f3fcf8b8090aec722bbac3ac438e",
+      "sha256": "eff5c604b922ace9326f055bd72446473f55f3fcf8b8090aec722bbac3ac438e",
+      "changedSince119": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before119Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince119": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before119Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince119": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before119Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince119": false
+    }
+  ],
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true,
+      "actualSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true,
+      "actualSha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a"
+    }
+  ],
+  "changedSince119": 4,
+  "finalReportExists": false,
+  "reportedPartialSingleFilePassed": 77,
+  "finalTwoFileQualification": "NOT_OBSERVED",
+  "methodLimits": "Bounded transcript clipped; trailing echo EXIT masks tool exit, explicit printed pytest status separate; earlier reds retained, no complete method audit",
+  "userRestoration": "ClaudeCode额度已经恢复 你尝试接续进行",
+  "oneSameTaskRestorationAuthorized": true,
+  "backendRecoveryProven": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

@@ -1,0 +1,715 @@
+{
+  "schemaVersion": "navia-audio-clock-static-owner-census/v1",
+  "status": "READ_ONLY_DESIGN_NOT_EXECUTION_OR_COMPLETENESS_PROOF_FOR_DYNAMIC_CALLS",
+  "sourceFilesParsed": 92,
+  "matchingFiles": 13,
+  "method": "stdlib AST parse only; named definitions/calls/exact contract field constants, production media_companion plus app.py. No target imports/tests/native/live; dynamic getattr/aliases require manual review.",
+  "symbols": [
+    "_compact_segments",
+    "_encode_acquisition_receipt",
+    "_evidence",
+    "_extract_audio",
+    "_load_source_consumption_document",
+    "_matched_audio_extraction",
+    "_persist_private_evidence",
+    "_record_audio_extraction",
+    "_staging_consumption",
+    "_translated_segments",
+    "audio_origin_milliseconds",
+    "build_mapping_receipt",
+    "commit_terminal",
+    "compare_audio_observations",
+    "deserialize_audio_observation",
+    "finalize_acquisition_proof",
+    "load_audio_extraction",
+    "load_mapping_receipt",
+    "observe_audio_container",
+    "private_audio_consumption",
+    "private_segments",
+    "record_audio_extraction",
+    "record_portal_consumption",
+    "record_source_consumption",
+    "serialize_audio_observation",
+    "timeline_mapping_from_receipt"
+  ],
+  "files": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "_extract_audio",
+          "line": 385
+        },
+        {
+          "kind": "call",
+          "name": "_record_audio_extraction",
+          "line": 393
+        },
+        {
+          "kind": "definition",
+          "name": "_extract_audio",
+          "line": 426
+        },
+        {
+          "kind": "definition",
+          "name": "_record_audio_extraction",
+          "line": 543
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 560
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 562
+        },
+        {
+          "kind": "call",
+          "name": "_record_audio_extraction",
+          "line": 653
+        },
+        {
+          "kind": "call",
+          "name": "_extract_audio",
+          "line": 694
+        },
+        {
+          "kind": "call",
+          "name": "finalize_acquisition_proof",
+          "line": 1706
+        },
+        {
+          "kind": "call",
+          "name": "observe_audio_container",
+          "line": 2003
+        },
+        {
+          "kind": "call",
+          "name": "serialize_audio_observation",
+          "line": 2003
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "ac7bb3321c19dfd1478679bbf797cb3b68af1461dfbeeca865b79456bd996c9c",
+      "sites": [
+        {
+          "kind": "definition",
+          "name": "finalize_acquisition_proof",
+          "line": 12
+        },
+        {
+          "kind": "call",
+          "name": "deserialize_audio_observation",
+          "line": 51
+        },
+        {
+          "kind": "call",
+          "name": "observe_audio_container",
+          "line": 52
+        },
+        {
+          "kind": "call",
+          "name": "compare_audio_observations",
+          "line": 63
+        },
+        {
+          "kind": "call",
+          "name": "build_mapping_receipt",
+          "line": 101
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "mappingReceipt",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "observe_audio_container",
+          "line": 166
+        },
+        {
+          "kind": "call",
+          "name": "serialize_audio_observation",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7",
+      "sites": [
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 1635
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1635
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 1691
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1692
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 1770
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1772
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1773
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 1774
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1774
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1777
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 1791
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 1791
+        },
+        {
+          "kind": "definition",
+          "name": "observe_audio_container",
+          "line": 1879
+        },
+        {
+          "kind": "call",
+          "name": "serialize_audio_observation",
+          "line": 2009
+        },
+        {
+          "kind": "definition",
+          "name": "serialize_audio_observation",
+          "line": 2028
+        },
+        {
+          "kind": "call",
+          "name": "deserialize_audio_observation",
+          "line": 2040
+        },
+        {
+          "kind": "definition",
+          "name": "deserialize_audio_observation",
+          "line": 2079
+        },
+        {
+          "kind": "definition",
+          "name": "compare_audio_observations",
+          "line": 2126
+        },
+        {
+          "kind": "call",
+          "name": "serialize_audio_observation",
+          "line": 2130
+        },
+        {
+          "kind": "call",
+          "name": "serialize_audio_observation",
+          "line": 2131
+        },
+        {
+          "kind": "definition",
+          "name": "build_mapping_receipt",
+          "line": 2161
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 2230
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 2231
+        },
+        {
+          "kind": "definition",
+          "name": "timeline_mapping_from_receipt",
+          "line": 2239
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/transcript_service.py",
+      "sha256": "9365c40ea8c13e27924621ea076aeac90e13d3b8aea5eb2a1d28e19dcb6179bb",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "_staging_consumption",
+          "line": 254
+        },
+        {
+          "kind": "call",
+          "name": "_staging_consumption",
+          "line": 426
+        },
+        {
+          "kind": "definition",
+          "name": "private_segments",
+          "line": 657
+        },
+        {
+          "kind": "definition",
+          "name": "private_audio_consumption",
+          "line": 672
+        },
+        {
+          "kind": "definition",
+          "name": "_staging_consumption",
+          "line": 685
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "6e9772c4dce73132fb58ac6dae2d51c2766c5af3dfde95d8e1128fefbae28c61",
+      "sites": [
+        {
+          "kind": "contract_field_reference",
+          "name": "mappingReceipt",
+          "line": 53
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "sourceConsumptionReceipt",
+          "line": 59
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/service.py",
+      "sha256": "1535339e6ef6ae5711a27225b9bd87c30890f992ab45556e6bbcdd096c986cf9",
+      "sites": [
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 644
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 1858
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "a923c86f2164ca73596c01743c52a93dd3bddbfd3e9223b170fcf719479ebfbb",
+      "sites": [
+        {
+          "kind": "definition",
+          "name": "record_source_consumption",
+          "line": 121
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 182
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "sourceConsumptionReceipt",
+          "line": 187
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 279
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 279
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 290
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 298
+        },
+        {
+          "kind": "definition",
+          "name": "record_audio_extraction",
+          "line": 300
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 316
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 316
+        },
+        {
+          "kind": "definition",
+          "name": "load_audio_extraction",
+          "line": 348
+        },
+        {
+          "kind": "definition",
+          "name": "_matched_audio_extraction",
+          "line": 358
+        },
+        {
+          "kind": "call",
+          "name": "load_audio_extraction",
+          "line": 380
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 425
+        },
+        {
+          "kind": "definition",
+          "name": "load_mapping_receipt",
+          "line": 443
+        },
+        {
+          "kind": "call",
+          "name": "_load_source_consumption_document",
+          "line": 459
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "mappingReceipt",
+          "line": 469
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 472
+        },
+        {
+          "kind": "call",
+          "name": "timeline_mapping_from_receipt",
+          "line": 473
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "timelineMapping",
+          "line": 473
+        },
+        {
+          "kind": "definition",
+          "name": "audio_origin_milliseconds",
+          "line": 482
+        },
+        {
+          "kind": "call",
+          "name": "_load_source_consumption_document",
+          "line": 490
+        },
+        {
+          "kind": "call",
+          "name": "load_mapping_receipt",
+          "line": 491
+        },
+        {
+          "kind": "call",
+          "name": "_matched_audio_extraction",
+          "line": 499
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 507
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 507
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 508
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 508
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 514
+        },
+        {
+          "kind": "definition",
+          "name": "record_portal_consumption",
+          "line": 524
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "mappingReceipt",
+          "line": 596
+        },
+        {
+          "kind": "call",
+          "name": "load_audio_extraction",
+          "line": 638
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 641
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 641
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputOrigin",
+          "line": 644
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "audioOutputSha256",
+          "line": 644
+        },
+        {
+          "kind": "call",
+          "name": "timeline_mapping_from_receipt",
+          "line": 651
+        },
+        {
+          "kind": "call",
+          "name": "record_source_consumption",
+          "line": 654
+        },
+        {
+          "kind": "definition",
+          "name": "_load_source_consumption_document",
+          "line": 712
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "sourceConsumptionReceipt",
+          "line": 749
+        },
+        {
+          "kind": "call",
+          "name": "load_mapping_receipt",
+          "line": 790
+        },
+        {
+          "kind": "call",
+          "name": "audio_origin_milliseconds",
+          "line": 797
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "06319b4ab75b27281f6038ce27b2a74a1cc1e601fe8a8170e4c8660e4f3becca",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "_encode_acquisition_receipt",
+          "line": 946
+        },
+        {
+          "kind": "definition",
+          "name": "_encode_acquisition_receipt",
+          "line": 950
+        },
+        {
+          "kind": "contract_field_reference",
+          "name": "mappingReceipt",
+          "line": 958
+        },
+        {
+          "kind": "call",
+          "name": "_encode_acquisition_receipt",
+          "line": 970
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "_compact_segments",
+          "line": 224
+        },
+        {
+          "kind": "call",
+          "name": "_translated_segments",
+          "line": 224
+        },
+        {
+          "kind": "call",
+          "name": "_persist_private_evidence",
+          "line": 225
+        },
+        {
+          "kind": "call",
+          "name": "commit_terminal",
+          "line": 237
+        },
+        {
+          "kind": "call",
+          "name": "_compact_segments",
+          "line": 380
+        },
+        {
+          "kind": "call",
+          "name": "_translated_segments",
+          "line": 380
+        },
+        {
+          "kind": "call",
+          "name": "_persist_private_evidence",
+          "line": 453
+        },
+        {
+          "kind": "call",
+          "name": "commit_terminal",
+          "line": 465
+        },
+        {
+          "kind": "definition",
+          "name": "_translated_segments",
+          "line": 561
+        },
+        {
+          "kind": "definition",
+          "name": "_compact_segments",
+          "line": 594
+        },
+        {
+          "kind": "call",
+          "name": "_evidence",
+          "line": 609
+        },
+        {
+          "kind": "call",
+          "name": "_evidence",
+          "line": 612
+        },
+        {
+          "kind": "definition",
+          "name": "_evidence",
+          "line": 618
+        },
+        {
+          "kind": "definition",
+          "name": "_persist_private_evidence",
+          "line": 665
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "sha256": "11d9e75357625c9e6dbb4069bc100bb0a79f24fd01950f7e4c0637a0e6c1f62e",
+      "sites": [
+        {
+          "kind": "definition",
+          "name": "commit_terminal",
+          "line": 827
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/transcript_projection.py",
+      "sha256": "f9d65ce43968f544b2bca7ff7ab7d4deb1fd21ef5fa1c96036337a511d4fd218",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "private_segments",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f",
+      "sites": [
+        {
+          "kind": "call",
+          "name": "record_portal_consumption",
+          "line": 353
+        },
+        {
+          "kind": "call",
+          "name": "record_audio_extraction",
+          "line": 364
+        },
+        {
+          "kind": "call",
+          "name": "private_audio_consumption",
+          "line": 414
+        },
+        {
+          "kind": "call",
+          "name": "audio_origin_milliseconds",
+          "line": 562
+        },
+        {
+          "kind": "call",
+          "name": "private_segments",
+          "line": 2447
+        }
+      ]
+    }
+  ]
+}

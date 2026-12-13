@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "navia-v51-final-activation-review/v1",
+  "reviewedAtUtc": "2026-12-04T06:14:39Z",
+  "decision": "READY",
+  "readinessScope": "READY_FOR_OFFICIAL_PRELAUNCH_ONLY",
+  "reviewer": {
+    "agentId": "01a23fa3-7c3c-7cd2-9f7e-d09b6bba900b",
+    "role": "independent_noncontributor",
+    "independent": true,
+    "authoredOnly": "docs/active/project/design/gc-stage-c-visual-workspace/242-v51-final-activation-review.json",
+    "scopeStatement": "Read-only review of current governance and referenced evidence; no source, control, Stage Packet, plan, or plan-review edits; no live action, root creation, credential/Cookie read, disposed-data read, or headless browser execution."
+  },
+  "reviewedHashes": {
+    "executionControl": {
+      "path": "docs/active/project/design/v3-execution-control.json",
+      "sha256": "19877dfe79b96e7a785fb89594cfdd6cc66e15316620568089a5ee32990d12f8"
+    },
+    "stageControl": {
+      "path": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+      "sha256": "1d6e1adddab12a06432cb55dcdf615d22a9a783cd5dd2ab0061f5844ae5c0997"
+    },
+    "stagePacketManifest": {
+      "path": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+      "sha256": "cd4c7d95c49737217fa92d09c29371a615994f5b588f4d3333c86150d88123b0",
+      "verification": "sha256sum -c: 9/9 entries passed"
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "sha256": "ab613f9cc62b47d44e8e708290d5aac6276aa7eef87c52568e06310bc9f28a80"
+    },
+    "nextGoal": {
+      "path": "docs/active/project/design/v3-next-goal.md",
+      "sha256": "ee1745b57880fe3c2eb43635509766417d3b697e06a559d0d834fd86b2f486f9"
+    },
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-reviewed.json",
+      "sha256": "b54ad745a5a86444e830a7661c8622b42140b170636b9163f1dd051254118b46"
+    },
+    "planReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-independent-review.json",
+      "sha256": "8fd0f59bc511ec86fe0ab0896ff6a540ba7dd6c800df601ebe8d351611f2763f"
+    }
+  },
+  "priorReviewDisposition": {
+    "invalidSuspectReadyReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-v51-operation-activation-independent-review.json",
+      "sha256": "c24a311f3d79777ab471d85bc0e9dc88f86d8a32522cdc7ad1747a38a3a2757e",
+      "disposition": "SUPERSEDED_AND_NOT_ACCEPTED",
+      "reason": "It claimed READY and independent review while naming its reviewer as Codex. It remains preserved and is not used as sign-off."
+    },
+    "latestActualNotReadyReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-v51-independent-governance-review-agent.json",
+      "sha256": "4ca0c2723adfc1bc249b97af763dabaa01d22471f501a98b277afc1a41707bd7",
+      "disposition": "RETAINED_HISTORICAL_NOT_READY",
+      "reason": "It correctly recorded the then-current pre-reconciliation state. Its reviewed hashes predate the current coherent state and it is not overwritten."
+    }
+  },
+  "currentStateAssessment": {
+    "executionControlAndStagePacketCoherent": true,
+    "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW; v51 bounded order-5 full, conditional order-6 core",
+    "operationBindingMatchesPlanAndPlanReview": true,
+    "standingAuthorizationStatusCoherent": true,
+    "stagePacketStatesActivationReviewAndOfficialPrelaunchPending": true,
+    "exactFinalReviewPathAllowlisted": true,
+    "noOperationRootOrExternalActionStarted": true,
+    "officialExecutionControlValidator": "PASS; exit 0, current=Stage C/H-PREVIEW",
+    "officialStagePacketValidator": "PASS; exit 0, status=bounded_preview_operation"
+  },
+  "testEvidenceAndDisposition": {
+    "governancePytestAfterV51Binding": {
+      "reportedResult": "18 failed / 57 passed",
+      "source": "Current v3-next-goal.md and coordinator-provided run result",
+      "reviewerReran": false,
+      "failureCharacterization": "The reported failures are stale assertions hardcoding prior admission/offline-correction states, not reported current operation-guard failures.",
+      "status": "FAILED_RETAINED_NOT_PASS"
+    },
+    "currentFixtureSuite": {
+      "reportedResult": "5 failed / 99 passed",
+      "source": "Coordinator-provided run result",
+      "reviewerReran": false,
+      "failureCharacterization": "Reported to be the same stale state-specific fixture assertions.",
+      "status": "FAILED_RETAINED_NOT_PASS"
+    },
+    "policyDisposition": {
+      "classification": "L2_STATE_ADAPTATION_DEBT",
+      "blocksThisBoundedUserPathOperation": false,
+      "basis": "v3-preview-acceptance.spec.md §4A permits a bounded feedback preview without treating non-core L2/infrastructure qualification failures as PASS; the current v3-next-goal explicitly records these stale-state fixtures as L2 debt. Current official control and Stage Packet validators pass. Any failure affecting the actual core path, source/task binding, authorization, privacy, budget, cancellation, or cleanup remains blocking.",
+      "formalRelease": "Debt remains open and must be dispositioned for PREVIEW-FULL/formal release; no suite-wide PASS is claimed."
+    }
+  },
+  "activationReviewEnforcementAssessment": {
+    "operationGuardReadsThisActivationReview": false,
+    "manualCoordinatorVerificationSufficient": true,
+    "conditions": [
+      "Before invoking the official operation entrypoint, coordinator verifies this review's READY result, actual reviewer identity, and all seven recorded hashes against the current files.",
+      "Coordinator confirms the review file itself is unchanged since authorship and the current control and Stage Packet still identify the same v51 run, authorization, plan and plan-review digests.",
+      "Coordinator then runs only the official prelaunch/operation guard; its headed-Chromium identity, source freeze, time window, disk reserve, fresh-root, consent and runtime checks remain mandatory."
+    ],
+    "blockingGovernanceGap": false,
+    "qualification": "This is an explicit procedural gate in the current Stage Packet, not an automated guarantee of the operation guard. A positive guard result without the coordinator's independent-review verification is insufficient."
+  },
+  "headlessShellAssessment": {
+    "decision": "L2_ENVIRONMENTAL_NOT_QUALIFIED_NON_BLOCKING",
+    "uxBlocking": false,
+    "condition": "The exact pinned headed Chromium binary must pass official launch-time identity and startup validation. This review did not execute any browser binary."
+  },
+  "decisionFields": {
+    "activationAuthorized": false,
+    "liveActions": false,
+    "stagePass": false
+  },
+  "remainingMandatoryPrelaunchChecks": [
+    "Verify this report and all reviewed hashes remain current immediately before launch.",
+    "Run the official v51 prelaunch guard and confirm the pinned headed Chromium identity, fresh plan window, source freeze, at least 8 GiB free-space reserve and owned-root availability.",
+    "Do not start if any prelaunch guard fails, the start window expires, or identity/accounting/cleanup becomes uncertain; do not retry, replace, use reserve sources, or widen scope."
+  ],
+  "signature": {
+    "type": "reviewer-agent-identity-attribution",
+    "agentId": "01a23fa3-7c3c-7cd2-9f7e-d09b6bba900b",
+    "cryptographicSignature": false,
+    "note": "The orchestration-supplied agent identity is recorded; no cryptographic signing key is available in this review interface."
+  }
+}

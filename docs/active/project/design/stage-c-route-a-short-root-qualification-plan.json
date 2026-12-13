@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-route-a-short-root-qualification-plan/v1",
+  "approvalSha256": "b770a9470271a3ed95be522daab036ef39552bd16a6347b6b44245317b5f60f3",
+  "proposalSha256": "4991c5622d354ab04c0e00bdb28e0e2177f43e50e9487c083cc0ba5a0a57978d",
+  "sourcePins": {
+    "scripts/stage_b_b5_3/qualify_route_a_chromium.mjs": "1a90f913be544eba8a2722a093b9a0a5aed086d4dc28682a014a266cafb1a6ba",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "5dd776ac85e38dba4953fb7c094ac80b2c64350470bd8ad01ab14e14f7edcc1a",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "b10838b98a8618aac8262fed4d5cc27aaf351da3d2c27d8cc297f8150562b524"
+  },
+  "extensionManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+  "previewOperation": {
+    "browserIdentity": {
+      "source": "existing_playwright_cache_chromium-1228",
+      "transportClass": "linux_playwright",
+      "headless": false,
+      "playwrightVersion": "1.60.0",
+      "executableBasename": "chrome",
+      "executableBytes": 278568152,
+      "executableSha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+    }
+  },
+  "isolation": {
+    "network": "fresh network namespace without routable interfaces",
+    "process": "fresh PID namespace, init launcher, kill on parent exit",
+    "environment": "empty except HOME PATH display variables and pinned browser",
+    "destination": "about:blank",
+    "timeoutSeconds": 57,
+    "killGraceSeconds": 3
+  },
+  "freshDualVideoActivation": false,
+  "rootBasename": "nhp-68d8fd91b81e6f33",
+  "productionParity": {
+    "phase": "runner",
+    "sameNestedProfile": true,
+    "sameFixturePlacement": true,
+    "temporaryConfiguration": "isolated runner phase",
+    "networkIsolationDifferenceRetained": true,
+    "maxSocketPathBytes": 100
+  }
+}

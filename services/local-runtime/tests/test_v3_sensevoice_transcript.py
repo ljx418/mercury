@@ -271,15 +271,17 @@ def test_transcript_cleanup_uses_failure_path_for_cancel_and_asr_error(tmp_path:
         assert sandbox.active_task_count() == 0
 
 
-def test_transcript_service_cancels_running_provider_and_cleans_once(tmp_path: Path) -> None:
+@pytest.mark.parametrize("cancel_route", ["service", "projection", "outline"])
+def test_transcript_service_cancels_running_provider_and_cleans_once(
+    tmp_path: Path, monkeypatch, request, cancel_route,
+) -> None:
     sandbox, audio = make_audio(tmp_path)
     started = threading.Event()
 
     class BlockingProvider(FakeSenseVoiceProvider):
         def transcribe(self, audio, *, timeout, cancel_event=None):
             started.set()
-            while cancel_event is not None and not cancel_event.wait(0.01):
-                time.sleep(0.001)
+            assert cancel_event is not None and cancel_event.wait(5)
             raise AsrProviderError("V3_ASR_PROCESS_CANCELLED", "cancelled")
 
     service = SenseVoiceTranscriptService(
@@ -289,9 +291,64 @@ def test_transcript_service_cancels_running_provider_and_cleans_once(tmp_path: P
     )
     service.create(TranscriptTask(audio))
     service.start(TASK)
+
+    def cleanup_worker():
+        service.cancel(TASK)
+        service.wait(TASK, 6)
+
+    request.addfinalizer(cleanup_worker)
     assert started.wait(2)
-    in_flight = service.cancel(TASK)
-    assert in_flight["state"] == "transcribing"
+    if cancel_route == "service":
+        assert service.cancel(TASK)["state"] == "transcribing"
+    else:
+        import navia_runtime.app as runtime_app
+        from navia_runtime.modules.media_companion.acquisition import MediaAcquisitionCoordinator, MediaAcquisitionRequest
+        from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
+        from navia_runtime.modules.media_companion.task_store import MediaTaskStore
+        from navia_runtime.modules.media_companion.transcript_projection import MediaTranscriptProjectionService
+
+        store = MediaTaskStore(tmp_path / "product.sqlite3")
+        policy = "bilibili-media-consent/v1"
+        coordinator = MediaAcquisitionCoordinator(TaskArtifactSandbox(tmp_path / "route"), authority_store=store)
+        coordinator.create(MediaAcquisitionRequest(
+            task_id=TASK, source_identity=SOURCE, adapter_id="bilibili",
+            media_id="BV13W41137qV", playback_unit_id="123", part_id="part-1",
+            consent_policy_id=policy, consent_policy_revision=1,
+        ))
+        store.reserve_source_authority(SOURCE, TASK, "bilibili", policy, 1)
+        store.create(TASK, SOURCE)
+        projection = MediaTranscriptProjectionService(coordinator, service, store)
+        monkeypatch.setattr(runtime_app, "media_transcript_service", service)
+        monkeypatch.setattr(runtime_app, "media_transcript_projection_service", projection)
+        monkeypatch.setattr(runtime_app, "media_outline_task_store", store)
+        monkeypatch.setattr(runtime_app, "media_acquisition_coordinator", coordinator)
+        monkeypatch.setattr(runtime_app, "media_product_materializer",
+                            MediaProductMaterializer(store, projection, tmp_path / "evidence"))
+        extension_id = "a" * 32
+        monkeypatch.setenv("NAVIA_LOCAL_FILES_EXTENSION_ID", extension_id)
+        origin = f"chrome-extension://{extension_id}"
+        token = runtime_app.companion_session_broker.issue(origin)["token"]
+        headers = {"Authorization": f"Bearer {token}", "Origin": origin}
+        client = TestClient(runtime_app.app)
+        authority_before = store.source_authority_by_task(TASK)["state"]
+        try:
+            if cancel_route == "projection":
+                route = f"/v1/media/task-projections/{TASK}"
+                assert client.delete(route).status_code == 401
+                response = client.delete(route, headers=headers)
+                assert response.status_code == 200
+                assert store.get(TASK)["state"] == "created"
+                assert coordinator.get(TASK)["state"] == "created"
+            else:
+                response = client.post(f"/v1/media/outline-tasks/{TASK}/cancel",
+                                       headers=headers, json={"expectedRevision": 1})
+                assert response.status_code == 200
+                assert store.get(TASK)["terminalFailureCode"] == "TASK_CANCELLED"
+                assert service.get(TASK)["state"] == "transcribing"
+                assert service.cancel(TASK)["state"] == "transcribing"
+            assert store.source_authority_by_task(TASK)["state"] == authority_before
+        finally:
+            runtime_app.companion_session_broker.revoke(headers["Authorization"], origin)
     terminal = service.wait(TASK, 2)
     assert terminal["state"] == "cancelled"
     assert terminal["result"]["failureCode"] == "V3_MEDIA_TRANSCRIPT_CANCELLED"

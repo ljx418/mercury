@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "navia-primary-diagnostic-forward-patch/v1",
+  "status": "OFFLINE_READY",
+  "qualification": {
+    "actualReportToPersistenceToCleanupTests": 3,
+    "exitCode": 0,
+    "initialFixtureAssemblyNegative": "The first 0/3 fixture concatenation omitted a newline after a line comment; corrected without production changes and the constructor is now inside finally protection"
+  },
+  "independentReview": {
+    "agentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+    "result": "OFFLINE_READY",
+    "noncontributor": true,
+    "testsIndependentlyRerun": false,
+    "actualSourceCauseResolved": false
+  },
+  "liveActionAllowed": false,
+  "baselineFile": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v30-reviewed.json",
+  "baselineFileSha256": "c4b6a15a8002f8fce4b6e97edf9da6d99b017df85d99fc9caa011d0aa8ab6591",
+  "baselineControllerSha256": "c1906ca3816e3f09bcd68c6ad965ee764696341533d3310349323e9477f5b862",
+  "projectedControllerSha256": "c9f7e31c5b873e4c48d86da5fe905603a7fa80b467217b9f344c9ed5ed61912f",
+  "owner": {
+    "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "sha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f"
+  },
+  "replacements": [
+    {
+      "label": "versioned_terminal",
+      "old": "schemaVersion:\"navia-core-preview-terminal/v2\"",
+      "new": "schemaVersion:\"navia-core-preview-terminal/v3\""
+    },
+    {
+      "label": "primary_closed_diagnostic",
+      "old": "providerTransport,sourceResults:null,sequentialSwitchChecks:",
+      "new": "providerTransport,primarySourceDiagnostic:machine?.sourceProducerDiagnostic??null,\nprimarySourceObservationAvailability:machine?.sourceObservationAvailability??\"unavailable\",sourceResults:null,sequentialSwitchChecks:"
+    },
+    {
+      "label": "versioned_attribution",
+      "old": "schemaVersion:\"navia-core-preview-attribution/v1\"",
+      "new": "schemaVersion:\"navia-core-preview-attribution/v2\""
+    }
+  ],
+  "semantics": "Copy only existing task-bound closed machine diagnostic and availability into a versioned noncandidate terminal and attribution before disposal; no inferred source qualification",
+  "noExecutionRoots": true,
+  "budgetOrExecutionChange": false,
+  "spentBaselineMustNotExecute": true,
+  "futureAdmission": "Diagnostic-only template. Rebase into a complete independently reviewed fresh operation with new identities/roots/windows/outputs and current source bindings; never run the spent baseline or treat this patch as permission."
+}

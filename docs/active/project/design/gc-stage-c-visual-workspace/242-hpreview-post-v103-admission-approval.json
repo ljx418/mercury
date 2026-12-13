@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-hpreview-post-v103-admission-approval/v1",
+  "decision": "批准继续",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v103-admission-request.md",
+    "sha256": "7b8f72381b51dabe19358289e57cf1e545f5bc0bc697d229672a0f172e4a5aa8"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-closeout.json",
+    "sha256": "3a6a06dadfd7bd991dae2effada7ecec33f0a9ed6251a8d2cb645e9ff8522c9e"
+  },
+  "reviewedOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-secondary-offline-result.json",
+    "sha256": "77c7505ce478f1b670b026dd3ac756a1fdc4d21da49deb600f09ae4c9b29e022"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "181a2b7c7eda5c6c420166cf8bb3a018adc78082e6f81d6061547c2e18ebc574",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "1d94164e36cf5613bcb358b7bb22ba34956054d1b484f3ed4dfe0b60946a6dab",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "d252ca8e16f4de9881b32ba18cd222892119d13a29fc61b97ecd55fa87744097",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "54964667f550fc342a0661e12066bbe6ff51191b1c59cf794984c2be870b2a37",
+    "scripts/verify_v3_execution_control.py": "28742dff6947c1027233057296d8914e56bcc976f2e1f730beeef342e6f5bc33",
+    "scripts/verify_v3_stage_packet.py": "7d4057435676a737e002903290498c4b7c4f1bdb8982a94a29b9090d61877e89"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ]
+}

@@ -23,6 +23,7 @@ import { CANDIDATE_STOP_CODE } from "./candidate_prepare.mjs";
 import fs from "node:fs";
 import { DISPLAY_FAILURE_CODES } from "./display_v2.mjs";
 import { DISPLAY_CAPTURE_FAILURE } from "./display_capture.mjs";
+import { HUMAN_PREVIEW_FAILURE_CODES } from "./human_preview.mjs";
 
 const displayDefinitions = JSON.parse(fs.readFileSync(new URL(
   "../../../docs/active/project/contracts/gc-b6ae/product/definitions.schema.json", import.meta.url
@@ -64,6 +65,7 @@ export const PUBLIC_FAILURE_CODES = Object.freeze([
   ...Object.values(CONTRACT_PROBE_FAILURE),
   ...Object.values(CAUSAL_OPERATION_CODE),
   ...Object.values(PROVIDER_ACCOUNTING_FAILURE),
+  ...HUMAN_PREVIEW_FAILURE_CODES,
   ...RUNNER_FAILURE_CODES,
 ]);
 

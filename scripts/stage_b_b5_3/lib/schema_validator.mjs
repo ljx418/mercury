@@ -59,6 +59,16 @@ export const SCHEMA_PROBLEM_CATEGORIES = Object.freeze([
 export const SCHEMA_VALIDATOR_SOURCE = path.join(HERE, "python", "schema_validate.py");
 
 /**
+ * The grace of the OPTIONAL cancellation of the validation child.
+ *
+ * The child is asked to stop with SIGTERM and it is escalated to SIGKILL
+ * only when it ignored that request.  The grace belongs to the CANCELLATION
+ * alone: the wall limit, the byte limits, the problem categories and the
+ * default behaviour of the transport are NOT changed by it.
+ */
+export const SCHEMA_CANCEL_GRACE_MS = 2000;
+
+/**
  * The FROZEN schema identifiers of the v2 acceptance family.
  *
  * The identifiers are the `$id` of the sealed schemas: a document is
@@ -150,7 +160,8 @@ export async function validateFrozenDocument({
   preparedPythonPath,
   contractRoot,
   transport = SCHEMA_TRANSPORT,
-  strictReader = null
+  strictReader = null,
+  signal = null,
 } = {}) {
   if (!Buffer.isBuffer(bytes)) {
     throw new SchemaValidationError("B6_SCHEMA_INPUT_INVALID", "the document bytes are absent");
@@ -179,7 +190,8 @@ export async function validateFrozenDocument({
     contractRoot,
     schemaId,
     instance,
-    transport
+    transport,
+    signal,
   });
   return { ...verdict, stage: "schema", instance };
 }
@@ -203,7 +215,8 @@ export async function validateWithPreparedPython({
   measurement = null,
   spawnImpl = spawn,
   transport = SCHEMA_TRANSPORT,
-  timeoutMilliseconds = transport.milliseconds
+  timeoutMilliseconds = transport.milliseconds,
+  signal = null,
 } = {}) {
   if (!pythonPath) throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_MISSING", "the prepared interpreter is missing");
   if (!contractRoot) throw new SchemaValidationError("B6_SCHEMA_CONTRACT_ROOT_MISSING", "the sealed contract root is missing");
@@ -233,6 +246,15 @@ export async function validateWithPreparedPython({
     throw new SchemaValidationError("B6_SCHEMA_INPUT_TOO_LARGE", "the instance exceeds the schema transport limit");
   }
   const payload = typeof rawPayload === "string" ? rawPayload : canonicalBytes({ schemaId, instance });
+  // The OPTIONAL cancellation.  A signal that is ALREADY aborted never
+  // starts a child: the refusal precedes the spawn and the transport stays
+  // negative.  Without a signal the transport behaves EXACTLY as before.
+  if (signal?.aborted) {
+    throw new SchemaValidationError(
+      "B6_SCHEMA_VALIDATOR_FAILED",
+      "the schema validation child was cancelled before the spawn"
+    );
+  }
   const startedAt = Date.now();
   const child = spawnImpl(pythonPath, [SCHEMA_VALIDATOR_SOURCE], {
     env: {
@@ -283,46 +305,135 @@ export async function validateWithPreparedPython({
   const result = await new Promise((resolve) => {
     let timer = null;
     let timeoutFired = false;
+    let cancelled = false;
+    let cancelTimer = null;
+    let errorName = null;
     const settle = (value) => {
       if (settled) return;
       settled = true;
       if (timer !== null) clearTimeout(timer);
+      if (cancelTimer !== null) clearTimeout(cancelTimer);
       resolve(value);
     };
     timer = setTimeout(() => {
       timeoutFired = true;
-      child.kill("SIGKILL");
-      // The child is REAPED before the verdict: the transport never
-      // continues while a killed child is still alive.
-      const reapTimer = setTimeout(() => settle({ timedOut: true, code: null, stdout: "" }), 5000);
-      child.once("close", (code) => {
-        clearTimeout(reapTimer);
-        settle({ timedOut: true, code, stdout: Buffer.concat(stdout).toString("utf8") });
+      // The wall is the ONLY bound: the child is killed and the verdict is
+      // NEGATIVE.  When the close never arrives the terminal stays
+      // UNKNOWN, the transport never waits indefinitely for it and it
+      // never adds a second window after the deadline.
+      try { child.kill("SIGKILL"); } catch { /* the child is already gone */ }
+      settle({
+        timedOut: true, cancelled, code: null, signal: null, closed: false,
+        errorName, stdout: Buffer.concat(stdout).toString("utf8"),
       });
     }, timeoutMilliseconds);
-    child.on("error", () => {
-      settle({ timedOut: timeoutFired, code: null, stdout: Buffer.concat(stdout).toString("utf8") });
+    // The CANCELLATION of the OWNED child: it is asked to stop, it is
+    // escalated when it ignored that request and the verdict is produced
+    // ONLY after the ACTUAL close of the child was observed.
+    const cancel = () => {
+      if (cancelled || settled) return;
+      cancelled = true;
+      try { child.kill("SIGTERM"); } catch { /* the child is already gone */ }
+      cancelTimer = setTimeout(() => {
+        if (settled) return;
+        try { child.kill("SIGKILL"); } catch { /* the child is already gone */ }
+      }, SCHEMA_CANCEL_GRACE_MS);
+    };
+    if (signal) {
+      if (signal.aborted) cancel();
+      else signal.addEventListener("abort", cancel, { once: true });
+    }
+    child.on("error", (error) => {
+      errorName = typeof error?.name === "string" ? error.name : "Error";
+      if (child.pid === undefined) {
+        // The child NEVER STARTED: there is nothing to own and the refusal
+        // is immediate.
+        settle({ timedOut: timeoutFired, cancelled, code: null, signal: null, closed: false, errorName, stdout: Buffer.concat(stdout).toString("utf8") });
+        return;
+      }
+      // The OWNERSHIP of the child is RETAINED: the error never settles the
+      // transport while the child may still be alive.  The child is asked to
+      // stop and its ACTUAL close is awaited; a bound that expires keeps
+      // the terminal UNKNOWN.
+      try { child.kill("SIGTERM"); } catch { /* the child is already gone */ }
     });
-    child.on("close", (code) => {
-      settle({ timedOut: timeoutFired, code, stdout: Buffer.concat(stdout).toString("utf8") });
+    child.on("close", (code, closeSignal) => {
+      settle({ timedOut: timeoutFired, cancelled, code, signal: closeSignal ?? null, closed: true, errorName, stdout: Buffer.concat(stdout).toString("utf8") });
     });
   });
 
   if (result.timedOut) {
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_TIMEOUT", "the schema validation child timed out");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_TIMEOUT", "the schema validation child timed out");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
+  }
+  if (result.errorName) {
+    // A child error is NEGATIVE even when the child later closed with a
+    // zero code and a valid output: the transport never invents a
+    // successful verdict out of a failed child.
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_FAILED", "the schema validation child failed before it closed");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
+  }
+  if (result.cancelled) {
+    // The CANCELLED child is never a success and its categories are never
+    // invented: the refusal is a stable code of the EXISTING vocabulary.
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_FAILED", "the schema validation child was cancelled");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   if (stdinFailed) {
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_INPUT_FAILED", "the schema validation child refused its input");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_INPUT_FAILED", "the schema validation child refused its input");
+    // The TERMINAL of the owned child travels with EVERY refusal: the
+    // input failure of a child that really closed is an OBSERVED terminal
+    // and never an assumed one.
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   if (overOutput) {
-    throw new SchemaValidationError("B6_SCHEMA_OUTPUT_TOO_LARGE", "the schema validation child exceeded its output limit");
+    const error = new SchemaValidationError("B6_SCHEMA_OUTPUT_TOO_LARGE", "the schema validation child exceeded its output limit");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   if (overStderr) {
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_STDERR_TOO_LARGE", "the schema validation child exceeded its stderr limit");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_STDERR_TOO_LARGE", "the schema validation child exceeded its stderr limit");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   if (result.code !== 0) {
     // A NONZERO exit is never a success, whatever the child printed.
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_FAILED", "the schema validation child did not exit cleanly");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_FAILED", "the schema validation child did not exit cleanly");
+    // The TERMINAL of the owned child travels with EVERY refusal.
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   let verdict = null;
   try {
@@ -331,12 +442,26 @@ export async function validateWithPreparedPython({
     verdict = null;
   }
   if (!verdict || typeof verdict.ok !== "boolean" || !Array.isArray(verdict.categories)) {
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_INVALID", "the schema validation child returned no verdict");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_INVALID", "the schema validation child returned no verdict");
+    // An INVALID verdict is a refusal with the ACTUAL terminal of the child:
+    // the verdict itself is never a reason to lose the terminal.
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   const unknown = verdict.categories.filter((category) => !SCHEMA_PROBLEM_CATEGORIES.includes(category));
   if (unknown.length > 0) {
     // An UNKNOWN category is never filtered into a success.
-    throw new SchemaValidationError("B6_SCHEMA_VALIDATOR_UNKNOWN_CATEGORY", "the schema validation child reported an unknown category");
+    const error = new SchemaValidationError("B6_SCHEMA_VALIDATOR_UNKNOWN_CATEGORY", "the schema validation child reported an unknown category");
+    error.childTerminal = {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    };
+    throw error;
   }
   const categories = [...verdict.categories];
   // The TRANSPORT FACTS of the child: its exit code, the bytes that were
@@ -346,6 +471,14 @@ export async function validateWithPreparedPython({
     ok: verdict.ok === true && categories.length === 0,
     categories,
     exitCode: result.code,
+    // The ACTUAL terminal of the owned child.  The verdict is produced only
+    // after the close of the child was observed, and a terminal that was
+    // not observed stays explicitly unknown.
+    childTerminal: {
+      observed: result.closed === true,
+      exitCode: typeof result.code === "number" ? result.code : null,
+      signal: result.signal ?? null,
+    },
     inputBytes: payloadBytes,
     outputBytes,
     stderrBytes,

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "navia-hpreview-closed-run/v1",
+  "status": "closed_consumed_preflight_no_go",
+  "runId": "gc-b6b-20261209T071755Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T071755Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v89-reviewed.json",
+    "sha256": "b008f8b56812ceaa6832b4baf6b79e4482960ef96851960ab742042bb5b24cca"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v89-independent-review.json",
+    "sha256": "030c215acaba9c798d06bae2878f8e82d0aedf01951cfc6210bb0ef174d834a8"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v89-standing-local-plan.json",
+      "sha256": "1a2736e4f73f46ae44cbeb8f7209e823e38f1d33032c5c574273d26a049d16c7"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v89-standing-local-review.json",
+      "sha256": "98f0366077e81729278da83448d6e7d94622af14bc24b820b2d946fb972faeb9"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T070255Z/qualification.json",
+      "sha256": "d7bc9ca424badd15f9a75ff8680826455e0a4fda5da24d39e176cad775a3e2b1"
+    }
+  },
+  "browserObserver": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T070255Z/browser-observer.json",
+    "sha256": "573315e5c301fb75ab2e3a94593bfad4780730c524668e4404d4f217c649f6a8"
+  },
+  "preflightFailure": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T071755Z/preflight-failure.json",
+    "sha256": "098789d584022b3647e600202539a7c1e82234fa17cee25497e1f73284ac4e6c"
+  },
+  "preflightManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T071755Z/PREFLIGHT_FAILURE.sha256",
+    "sha256": "e1eeb3b040d51376d5e24fe258be317925d81c4c429cdc1ac4658c32aa967ea9"
+  },
+  "controllerReceipt": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T071755Z/controller-exit.json",
+    "sha256": "54d118e499ca2a6521bd5f58c91ae25304b115d07b41c493ef9a97d175ef15de"
+  },
+  "localDebit": true,
+  "dualDebit": true,
+  "order5Started": false,
+  "order6Started": false,
+  "primaryFailure": "B6_CANDIDATE_PREFLIGHT_FAILED",
+  "failedChecks": [
+    "preflight.factsReceiverTimeout",
+    "preflight.factsSenderDeadline"
+  ],
+  "scopeHandshakeAccepted": true,
+  "underlyingFactsLatencyCause": "unknown",
+  "providerCallsRecorded": 0,
+  "requestTotalsKnown": false,
+  "rootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "stagedBuildCleanup": {
+    "stagedBuildRemoved": true,
+    "withinOriginalDisposalCutoff": true,
+    "finishedAtUtc": "2026-12-09T07:08:18.364Z"
+  },
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "stagePass": false,
+  "finishedAtUtc": "2026-12-09T07:07:40.389Z"
+}

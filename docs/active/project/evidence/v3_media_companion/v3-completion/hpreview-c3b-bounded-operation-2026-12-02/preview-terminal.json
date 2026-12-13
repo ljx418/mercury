@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v1",
+  "runId": "gc-b6b-20261202T111500Z",
+  "authorizationId": "authorization-hpreview-c3b-20261202T111500Z",
+  "planSha256": "7174d172b36472d3bdb5d2a32cd3babcf50db8b4f942dcdca1a73dba2f824d2b",
+  "reviewSha256": "018da3003d159a78e6d401aefeb023daba3b4e4df82b9500fa2c494472011fb2",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "failed",
+      "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+      "requestCount": null,
+      "attemptCount": null
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": null,
+  "actionLedgerIntegrityKnown": false,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": false,
+    "primaryDisplayCaptured": false,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": null,
+    "graphCleanupKnown": false,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 16,
+    "initialAvailableBytes": 24344649728,
+    "minimumAvailableBytes": 24058355712,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-02T11:12:09.518Z"
+}

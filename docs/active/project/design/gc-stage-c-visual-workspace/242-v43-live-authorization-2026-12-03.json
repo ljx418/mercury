@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-hpreview-live-operation-authorization/v1",
+  "status": "USER_AUTHORIZED_OPERATION_ATTEMPTED_CLOSED",
+  "recordedAtUtc": "2026-12-03T06:31:00Z",
+  "authorizationSource": "USER message: 授权解除相关限制，你继续执行goal目标",
+  "authorizationScope": "Continue the active H-PREVIEW goal under its already frozen scoped-v5 operation ceiling; this grants only the exact fresh v43 plan below and does not expand that ceiling.",
+  "planPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v43-reviewed.json",
+  "planSha256": "4bfab7fab8b17420a8b74317c65f5f697143a7c1cf52865040a95bc2831e3364",
+  "independentReviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v43-independent-review.json",
+  "independentReviewSha256": "ee0a72e310cd3f7163ab74658b6258b4e40e5ab3fbb307d31db0503e9eb6c473",
+  "runId": "gc-b6b-20261203T063029Z",
+  "authorizationId": "authorization-hpreview-c3b-20261203T063029Z",
+  "scope": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "mode": "full"
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "mode": "core",
+      "conditionalOn": "order-5 complete success and publication/cleanup pass"
+    }
+  ],
+  "limits": {
+    "providerRequestsMaximum": 16,
+    "order5SharedSynthesisAndGraphRequestsMaximum": 8,
+    "order5GraphCompletionsMaximum": 1,
+    "order6SynthesisRequestsMaximum": 8,
+    "order6GraphCompletionsMaximum": 0,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "userMediaTasksMaximum": 2,
+    "downloadsMaximum": 2,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0,
+    "concurrency": 0,
+    "queue": 0
+  },
+  "permittedActions": [
+    "start the one plan-bound owned browser and isolated Runtime after all admission checks pass",
+    "resolve and read only the existing explicitly authorized Cookie input through the production resolver",
+    "perform only the scoped order-5 then conditional order-6 media and Provider work within the bound budgets"
+  ],
+  "productConfirmation": {
+    "required": true,
+    "mustBeAuthenticatedAndBoundToRunSourceRecipientAndInputHash": true,
+    "userPerformsConfirmationInProductUi": true,
+    "harnessMayClickOrForgeConfirmation": false
+  },
+  "mandatoryStops": [
+    "source refusal",
+    "HTTP 429",
+    "unknown request accounting",
+    "source identity or build drift",
+    "budget overrun",
+    "privacy or security issue",
+    "available disk below the specified floor",
+    "uncertain cleanup or owned-process termination"
+  ],
+  "stopPolicy": "Preserve the actual result and produce a validated no-go; no retry, provider/key/model/session switch, reserve, substitute, or second run.",
+  "nonAuthorization": [
+    "does not authorize semantic review, B7, Stage D/E, Stage C PASS, Stage B PASS, or V3 PASS",
+    "does not qualify S5",
+    "does not authorize edits to product contracts, frozen scope, budgets, or source/build pins"
+  ],
+  "consumed": true,
+  "consumedAtUtc": "2026-12-03T06:43:19Z",
+  "terminalOutcome": "NO_GO_BEFORE_PREFLIGHT_AND_EXTERNAL_ACTIONS",
+  "terminalEvidence": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261203T063029Z/00-no-go.json",
+  "terminalEvidenceSha256": "b82ef96836146d353e38cd6a7ad90a7f498869cfcaa0b80d16a33f0353e85639",
+  "retryAllowed": false
+}

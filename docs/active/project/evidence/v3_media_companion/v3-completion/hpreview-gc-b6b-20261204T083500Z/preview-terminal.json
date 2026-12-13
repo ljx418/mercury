@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v4",
+  "runId": "gc-b6b-20261204T083500Z",
+  "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+  "planSha256": "b2c14da39c699ffe0ed23d330f332126633348509503c9388d48d9428e2bc800",
+  "reviewSha256": "afa5e482324354ee8057fd37c305b5cfff15d21c396ed945be5b3475731ae48e",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+      "requestCount": null,
+      "attemptCount": 0
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": false,
+    "observationAvailability": "unavailable",
+    "diagnostic": null
+  },
+  "toolIdentityDiagnostics": [],
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0,
+    "displayOperation": 0,
+    "decodeAttempt": 0,
+    "pngPublished": 0
+  },
+  "actionLedgerIntegrityKnown": true,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": false,
+    "primaryDisplayCaptured": false,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": null,
+    "graphCleanupKnown": false,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "graphOutcome": {
+    "terminal": null,
+    "failureCode": null,
+    "cleanupState": "unknown"
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": null,
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 20,
+    "initialAvailableBytes": 16507097088,
+    "minimumAvailableBytes": 16365129728,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-04T11:26:35.783Z"
+}

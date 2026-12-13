@@ -134,7 +134,10 @@ No implementation session may self-grade B-7.
 
 ### 6.2 Stage C Visual Workspace
 
-Prerequisite: B-7 PASS. Proposed workpacks, frozen before implementation:
+Formal Stage C acceptance prerequisite: B-7 PASS. Development scheduling is
+superseded by `v3-preview-acceptance.spec.md`: Stage C coding/H-PREVIEW preparation
+does not wait for formal B-7. This does not relabel B-7 or Stage C passed.
+Proposed workpacks, frozen before implementation:
 
 - `C0`: contract/ownership audit, current UI baseline and real-task fixture
   registry; no product edits.

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-order6-runtime-claim-offline-result/v1",
+  "registration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-claim-registration.json",
+    "sha256": "cf96bfb84a245e7f7c8660804cf51e3a9fe5730d23734341ea6b57636c59aab7"
+  },
+  "spentPredecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-result.json",
+    "sha256": "811a928b69a30e4884cdb6ebb851a247f1c3c09f2c22d67c7a5bd70af9704154"
+  },
+  "sourcePins": {
+    "scripts/stage_b_b5_3/order6_local_qualification.py": "0ad8144e7f6c3276ed3059d65c5a41fbecc0587dca4d3e9112b2b746353bdd7f",
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs": "7ce0bc2f69db2188522c65b317c4775d6bf8adf770e838b49e4fed13f031928e"
+  },
+  "implementation": {
+    "taskId": "task_f04c38fe279c",
+    "reportId": "msg_d245868803a7",
+    "focusedNode": {"passed": 31, "failed": 0, "skippedPhysical": 1},
+    "syntaxPassed": true
+  },
+  "independentReview": {
+    "taskId": "task_e7fee9f138ea",
+    "reportId": "msg_62f041544dd2",
+    "result": "READY"
+  },
+  "externalActions": 0,
+  "realTransportProved": false,
+  "predecessorRootReleaseProved": false,
+  "predecessorDebitRefunded": false,
+  "activatesAnyOperation": false
+}

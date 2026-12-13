@@ -314,6 +314,150 @@ class DisplayStorageAccountant:
                                         scope="display", task_id=task_id)
             self._append({"event": "released", "reservationId": reservation_id, "at": _now()})
 
+    def inspect_reservation(self, reservation_id: str) -> Dict[str, Any] | None:
+        """The durable entry of ONE reservation, when it exists.
+
+        It is an inspection and it never reserves, settles or releases
+        anything.
+        """
+
+        with self._locked():
+            for entry in self._read_entries():
+                if entry["reservationId"] == reservation_id:
+                    return dict(entry)
+        return None
+
+    def was_released(self, reservation_id: str) -> bool:
+        """Whether ONE reservation was RELEASED in the durable history.
+
+        The release of a charge is a durable event of the journal: a
+        repeated cleanup recognises its OWN release and never releases
+        the same charge twice.
+        """
+
+        with self._locked():
+            if not self._journal.is_file():
+                return False
+            try:
+                lines = self._journal.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError):
+                return False
+            for line in lines:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except ValueError:
+                    return False
+                if not isinstance(record, dict):
+                    return False
+                if (
+                    str(record.get("reservationId") or "") == str(reservation_id)
+                    and str(record.get("event") or "") == "released"
+                ):
+                    return True
+            return False
+
+    def settle_owned(
+        self, reservation_id: str, *, task_id: str, scope: str, actual_bytes: int
+    ) -> None:
+        """Settle ONE reservation that THIS owner holds.
+
+        The task, the scope and the identity of the durable entry must
+        match under the existing lock.  A missing or an already released
+        reservation is NOT a settle success: the owner has to reconcile
+        it instead of pretending that the capacity is free.
+        """
+
+        amount = int(actual_bytes)
+        if amount < 0:
+            raise ValueError("a settled charge must not be negative")
+        with self._locked():
+            entries = self._read_entries()
+            current = next(
+                (entry for entry in entries if entry["reservationId"] == reservation_id), None
+            )
+            if current is None:
+                raise StorageQuotaError(
+                    "the owned reservation is missing", scope=scope, task_id=task_id
+                )
+            if current["scope"] != scope or current["taskId"] != task_id:
+                raise StorageQuotaError(
+                    "the owned reservation belongs to another owner",
+                    scope=scope,
+                    task_id=task_id,
+                )
+            if int(current["reservedBytes"]) == 0 and int(current["chargedBytes"]) == amount:
+                return
+            delta = amount - int(current["reservedBytes"]) - int(current["chargedBytes"])
+            if delta > 0:
+                tool_usage = sum(entry["chargedBytes"] + entry["reservedBytes"] for entry in entries)
+                task_usage = sum(
+                    entry["chargedBytes"] + entry["reservedBytes"]
+                    for entry in entries
+                    if entry["taskId"] == task_id
+                )
+                if tool_usage + delta > self._limits.persistent_tool_root_bytes:
+                    raise StorageQuotaError(
+                        "the tool root capacity is exhausted", scope=scope, task_id=task_id
+                    )
+                if task_usage + delta > self._limits.persistent_task_bytes:
+                    raise StorageQuotaError(
+                        "the task capacity is exhausted", scope=scope, task_id=task_id
+                    )
+            self._append(
+                {
+                    "event": "settled",
+                    "reservationId": reservation_id,
+                    "scope": scope,
+                    "taskId": task_id,
+                    "chargedBytes": amount,
+                    "at": _now(),
+                }
+            )
+
+    def release_owned(
+        self, reservation_id: str, *, task_id: str, scope: str, verified_deleted: bool = False
+    ) -> None:
+        """Release ONE reservation that THIS owner holds.
+
+        The task, the scope and the identity of the durable entry must
+        match.  A missing reservation is NOT a release success and a
+        release without a deletion proof is refused.
+        """
+
+        if not verified_deleted:
+            raise StorageQuotaError(
+                "a capacity release requires a verified deletion",
+                scope=scope,
+                task_id=task_id,
+            )
+        with self._locked():
+            entries = self._read_entries()
+            current = next(
+                (entry for entry in entries if entry["reservationId"] == reservation_id), None
+            )
+            if current is None:
+                raise StorageQuotaError(
+                    "the owned reservation is missing", scope=scope, task_id=task_id
+                )
+            if current["scope"] != scope or current["taskId"] != task_id:
+                raise StorageQuotaError(
+                    "the owned reservation belongs to another owner",
+                    scope=scope,
+                    task_id=task_id,
+                )
+            self._append(
+                {
+                    "event": "released",
+                    "reservationId": reservation_id,
+                    "scope": scope,
+                    "taskId": task_id,
+                    "at": _now(),
+                }
+            )
+
     def release_reservations(self, reservation_ids: Iterable[str]) -> int:
         """Release several charges after their deletions were verified."""
 
@@ -346,6 +490,20 @@ class DisplayStorageAccountant:
 
     def task_usage(self, task_id: str) -> int:
         return int(self.usage()["taskBytes"].get(task_id, 0))
+
+    def holds_reservation(self, reservation_id: str) -> bool:
+        """Whether ONE reservation is STILL held by the accountant.
+
+        A reservation that was already released is NOT held: the owner
+        never releases a charge twice and never reports an already
+        released charge as a failure.
+        """
+
+        with self._locked():
+            entries = self._read_entries()
+        return any(
+            str(entry["reservationId"]) == str(reservation_id) for entry in entries
+        )
 
     def reclaim(self, paths: Iterable[Path]) -> Dict[str, Any]:
         """Delete retired or orphaned objects.

@@ -25,6 +25,8 @@ from semantic_head_fixtures import (
     semantic_publication_snapshot,
 )
 
+from synthesis_provider_fixtures import observed_synthesis_double
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.synthesis import GroundedSynthesisReceipt
 from navia_runtime.modules.media_companion.input_authority import MediaInputAuthority
@@ -140,6 +142,7 @@ def grounded_candidate(evidence: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+@observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3')
 class StubProvider:
     """A Provider DOUBLE. Only the network call is faked."""
 
@@ -173,6 +176,7 @@ class StubProvider:
         }
 
 
+@observed_synthesis_double()
 class RepairingStubProvider(StubProvider):
     """A Provider DOUBLE that owns the ONE bounded repair route."""
 

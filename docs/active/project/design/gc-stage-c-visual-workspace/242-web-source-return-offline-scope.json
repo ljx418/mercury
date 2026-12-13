@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "navia-stage-c-offline-scope/v1",
+  "stage": "Stage C",
+  "purpose": "ordinary_webpage_reading_and_source_return",
+  "owner": "ClaudeCode",
+  "userDirection": "ClaudeCode额度已经恢复 你尝试持续推进到完整人工验收窗口",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/242-complete-preview-continuation-2026-11-30.md",
+  "liveAllowed": false,
+  "contractChangeAllowed": false,
+  "providerRequestsMaximum": 0,
+  "graphRequestsMaximum": 0,
+  "cookieReadsMaximum": 0,
+  "mediaTasksMaximum": 0,
+  "allowedRoots": [
+    "apps/chrome-extension/entrypoints/sidepanel/",
+    "apps/chrome-extension/entrypoints/background/",
+    "apps/chrome-extension/src/"
+  ],
+  "allowedFiles": [
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx",
+    "apps/chrome-extension/src/chatIntent.ts",
+    "apps/chrome-extension/src/chatIntent.test.ts",
+    "services/local-runtime/navia_runtime/runtime_profile.py",
+    "services/local-runtime/navia_runtime/app.py",
+    "services/local-runtime/tests/test_v1_5_runtime_profile.py",
+    "scripts/stage_b_b5_3/web_preview_runtime.py",
+    "scripts/stage_b_b5_3/test/test_web_preview_runtime.py",
+    "scripts/stage_b_b5_3/webpage_preview.mjs",
+    "scripts/stage_b_b5_3/test/webpage_preview.node-test.mjs"
+  ],
+  "scopeRule": "Only source-return and page-bound chat intent owner/UI, directly associated tests and consumer wiring. chatIntent.ts is the narrow ordinary-composer classifier; main.tsx includes ordinary input and question bridge parity. Runtime remains capability authority. Root membership alone does not authorize unrelated edits. New paths require coordinator scope maintenance."
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "navia-hpreview-local-only-refusal/v1",
+  "status": "closed_local_qualified_dual_not_admitted",
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-standing-local-plan.json",
+      "sha256": "caf257cff535f307dcfa82553376541c1e739d5fbba9e6c459d2064ddbf392e9"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-standing-local-review.json",
+      "sha256": "5cf43703e447b29ee56740b276bda5b87bc6047027344e99ac28599b8cc11188"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T050345Z/qualification.json",
+      "sha256": "0496bd437a856c87482a7d8ef0c5e4755b5a443c7de0d1c5872cdd4ee61ede1c"
+    }
+  },
+  "runId": "gc-b6b-20261209T050346Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T050346Z",
+  "draftPlan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v82-reviewed.json",
+    "sha256": "c8b316794911046ca5b3c5c1178fd537e6a69cfc930161f3851495256c3f4f4e"
+  },
+  "decision": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-execution-user-decision.json",
+    "sha256": "eb0df7d7f7528823286cd9031f871f2bdd5639341ff83a6f0dee8ed5a2c56258"
+  },
+  "envelope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-execution-envelope.json",
+    "sha256": "0a182a7522f18f502f4c7b5c637abfde68a6e17b930b8624b91565e53b70ac3e"
+  },
+  "intent": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-execution-intent.json",
+    "sha256": "b55fb39c91eb718bd17db5f8cea903f6ab27da861eb2de427533c8b196d19d98"
+  },
+  "localDebit": true,
+  "dualDebit": false,
+  "dualTotalSlotAbsent": true,
+  "dualEffectSlotAbsent": true,
+  "runnerDispatched": false,
+  "order5Started": false,
+  "order6Started": false,
+  "providerCallsRecorded": 0,
+  "cookieContentReads": 0,
+  "localBrowserStarts": 1,
+  "rootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "failureCodes": [
+    "HPREVIEW_DUAL_IDENTITY_PREDATES_LOCAL_QUALIFICATION",
+    "HPREVIEW_OPERATION_SOURCE_FREEZE_INVALID"
+  ],
+  "stagePass": false,
+  "finishedAtUtc": "2026-12-09T05:08:47.076Z"
+}

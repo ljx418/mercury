@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-c3-independent-review/v1",
+  "independent": true,
+  "reviewerAgentId": "01a25ab1-9f93-7462-b5d3-e9bb30ec8406",
+  "result": "READY_FOR_OFFLINE_IMPLEMENTATION",
+  "atUtc": "2026-12-09T12:20:26Z",
+  "userDecision": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v96-node-rows-user-decision.json",
+    "sha256": "230619e70881e06ea4e7ba5521cc7d66de141fb69b6f40c0f2ae24a1fed7e021"
+  },
+  "reviewedBaseline": {
+    "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6",
+    "freezeSha256": "ab7929c11f7c1629f2b88ebdd4d673153897b051c7786414225aaf16ed4e6864",
+    "manifestSha256": "819eed5da5b473984a69dff15193a2366e68099792cd7e446b59452bb8b5676d"
+  },
+  "reviewedPayloads": {
+    "README.md": "fe306c3388eaf5fd1402108cd94cfbbfe258dc0f5ce3c9c53f147c295cd2ae3b",
+    "candidate.schema.json": "ae4ebb6afda64f4a822159de033bbd2d8bd66a54c9de29ccab8ab3c3f5e777df",
+    "contract.md": "96bd1e403b4be4cdacb0775c2d22b7fd48509d1f34fb3a2ccf1dc885fd22bd9f",
+    "definitions.schema.json": "720d0ef70a4313159f62d57a3b739b432212dc016520f0567d670c14a9d55d42",
+    "error.schema.json": "c55bf5a9b307a4b5bb134875af03804a9304ea44c8594116ee6d25016b8acdfb",
+    "graph.schema.json": "fa81927a7e28f2da18a3ec0c681c7fb05d59ae71c4b9d53846cfe509702c7f85",
+    "journal-continuity.schema.json": "dae84f46d0a5e2fad601360541135d340944870c9e9260b8881d2c00b5918225",
+    "layout-request.schema.json": "f8f03725f656ad436f7249c8be1a76dcc8eceefbeff517e34290759943d81895",
+    "layout.schema.json": "8bdf3d760f9a6c7deb0206db4033d00b5691bc4b11c5c9d5a2759c06939272fc",
+    "operation.schema.json": "6c637a9c17368bc28f9fa4093bce61bc75576cb505a62ec4e46828d1078d810b",
+    "policy.json": "3a42bac292092f92e2cb15f0c864cbb93d09d2991f783c22c6439bcc58f3e634",
+    "receipt.schema.json": "e44a6915b3a7300af1c2e51867c28188faf3037cf8a3d918629e8cc2e856e9f9",
+    "request.schema.json": "059b3cef82f3043bc1ba6f380505771b4dd0fcb113cda5d0bd7998957beb0103",
+    "status.schema.json": "d57eb59157db09c95ece89976488af1b3719e9f8cbe2655e9af70405dbda4d98",
+    "transport.schema.json": "178a16824ffd27e41632c10192f92bdd1d43526a62a5fe96a8c45d8d73d2f894",
+    "wire.schema.json": "7d4d2adba4c6f08db40b9b675b603d3d61bca3609f87fd60522366e90081672a"
+  },
+  "reviewScope": "Exact draft payloads only, before freeze and manifest assembly. Twelve non-transport schemas are byte-identical to v6. The model wire changes only node representation and format identity; the four mandatory slot schemas match the v6 member domains exactly. Policy changes only the matching prompt and encoding/version metadata. The README and normative override describe the bounded offline delta.",
+  "implementationBoundary": "The v8 override permits only the locked guided tool route. The inherited DeepSeek declaration is not eligibility for v8 and runtime must refuse it before send. No hosted strict enforcement is claimed. Validate the entire wire before mapping without coercion, then retain the existing candidate, evidence, semantic and publication checks. No partial publication, fallback or retry. Runtime enforcement and assembled freeze are outside this review.",
+  "findings": [],
+  "liveActions": 0,
+  "noLiveAuthorization": true,
+  "currentRunAuthorizationGranted": false,
+  "visibleActionAllowed": false,
+  "semanticReviewAllowed": false,
+  "fullGatesAllowed": false,
+  "stagePass": false
+}

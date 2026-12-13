@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-preview-grant-pruning-proof/v1",
+  "scope": "offline authorization artifact mechanics only",
+  "issuer": "production authorization.mjs::consumeAuthorization",
+  "verifier": "production authorization.mjs::verifyChildGrant",
+  "freshDisposableRoot": true,
+  "frozenSixIdentitySet": true,
+  "markerModified": false,
+  "remainingGrantFiles": 2,
+  "selected": [
+    { "order": "5", "accepted": true },
+    { "order": "6", "accepted": true }
+  ],
+  "unselected": [
+    { "order": "1", "accepted": false, "reason": "child_grant_missing" },
+    { "order": "2", "accepted": false, "reason": "child_grant_missing" },
+    { "order": "3", "accepted": false, "reason": "child_grant_missing" },
+    { "order": "4", "accepted": false, "reason": "child_grant_missing" }
+  ],
+  "temporaryRootRemoved": true,
+  "externalActions": {
+    "cookieRead": 0,
+    "browserLaunch": 0,
+    "providerRequest": 0,
+    "mediaTask": 0
+  },
+  "doesNotProve": [
+    "live authorization",
+    "browser or Runtime behavior",
+    "source/media quality",
+    "human preview readiness"
+  ]
+}

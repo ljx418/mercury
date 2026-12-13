@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-independent-preview-prelaunch-review/v1",
+  "independent": true,
+  "noncontributor": true,
+  "agentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshotSha256": "c4b6a15a8002f8fce4b6e97edf9da6d99b017df85d99fc9caa011d0aa8ab6591",
+  "closureSha256": "dda537d234ff7477fa1ece4b90cd04d74897ee9eb20d1a7985c008a97f1f9e1f",
+  "bootstrapReceiptSha256": "6a875455b46a794a12304e3108ae2d74d9bc43b6d8fb91035867bc1f7f0f4ef5",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "09dfae900405480562a19330fa0acd59bfeca410f338d317c631ce32b59071a6"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "1a4b6d017f85ae8b4ac777be2389c3bebdf4348ffb2774b07b845155adde7345"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "reviewScope": "Read-only actual v30 plan/controllers/current C5 qualification and source pins; final governance reverse-diff recovers previously reviewed v29 policy except precise v30 registration, five revision sets and one same-window test",
+  "conditions": [
+    "Current implementation pins and review bindings refreshed",
+    "Actual governance/direct gates pass before consumption",
+    "Start no later than2026-11-29T03:49:16.354Z; no extension"
+  ],
+  "notClaims": [
+    "No Provider health proof",
+    "No real media or preview PASS",
+    "No global descendant sampling inferred from remainingnull",
+    "No oldDATA reads or contributor writes by reviewer"
+  ],
+  "coordinatorLexicalChecks": {
+    "consumeErrors": 0,
+    "launchErrors": 0,
+    "reviewerReran": false
+  }
+}

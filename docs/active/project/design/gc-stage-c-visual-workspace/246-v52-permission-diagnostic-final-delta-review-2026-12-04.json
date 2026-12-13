@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "navia-stage-c-hpreview-final-delta-review/v1",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/244-v52-permission-diagnostic-scope-2026-12-04.json",
+  "scopeSha256": "d25ea361e5843c2e05dc28a22b4b93c31fd99e5a78430e10df1e7ede2e03f50d",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/243-v52-permission-observation-diagnostic-workcard-2026-12-04.md",
+  "workcardSha256": "47a42a1a8b8ab9b68cd8ec0c26ad2fc667bfa4bef06d21119fccc9dde1ce3b6b",
+  "independent": true,
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "01a2410c-d400-7453-b5f6-69ceac6a8c50"
+  },
+  "result": "READY_WITH_BROAD_SUITE_NOT_RUN_TO_COMPLETION",
+  "reviewFindings": {
+    "priorAbsentClassificationFindingResolved": true,
+    "priorRunnerToTerminalCoverageFindingResolved": true,
+    "permissionStateRemainsUnknownOnMismatch": true,
+    "permissionCannotBeGrantedByDiagnostic": true,
+    "onlyFieldAndOutcomeEnumsAreProjected": true,
+    "terminalV5ExactKeyValidation": true,
+    "terminalV1ToV4Compatibility": true,
+    "externalActionBudgetsRemainZero": true,
+    "v52HistoricalCauseRemainsUnknown": true,
+    "stagePassClaimed": false
+  },
+  "verification": {
+    "focusedNode": {
+      "command": "node --test scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "passed": 131,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "executionControlTests": { "passed": 53, "failed": 0, "exitCode": 0 },
+    "stagePacketTests": { "passed": 25, "failed": 0, "exitCode": 0 },
+    "executionControlValidator": { "passed": true, "exitCode": 0 },
+    "stagePacketValidator": { "passed": true, "exitCode": 0 },
+    "stagePacketManifest": { "verifiedFiles": 9, "failed": 0, "exitCode": 0 },
+    "gitDiffCheck": { "passed": true, "exitCode": 0 },
+    "previewOfflineFullSuite": {
+      "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs --phase=preview",
+      "status": "interrupted_not_passed",
+      "reason": "The serial suite selected 96 files. Its exhaustive public-projection leaf-mutation bundle ran 213 cases for approximately 13.7 minutes; every completed case in that bundle passed. The broader suite was stopped at that test boundary due to disproportionate cost and no failure was observed. This is not a full-suite pass."
+    },
+    "liveActions": false
+  },
+  "syntheticRunnerIntegration": {
+    "realRunnerChildProcess": true,
+    "localRuntimeDoubleOnly": true,
+    "browserProcess": false,
+    "externalProvider": false,
+    "realCookie": false,
+    "realMedia": false,
+    "receiptReadByProductionCloseout": true,
+    "validatedTerminalV5": true,
+    "syntheticLedgerFacts": {
+      "runtimeStart": 1,
+      "mediaTask": 1,
+      "providerCall": 3,
+      "runtimeSynthesize": 1
+    },
+    "zeroFacts": [
+      "browserLaunchAttempt",
+      "chromeLaunch",
+      "visibleWindow",
+      "cookieInjection",
+      "download",
+      "import",
+      "audioOutput",
+      "tabCaptureAction"
+    ]
+  },
+  "restoredGate": {
+    "executionControlStatus": "offline_design_required",
+    "stagePacketStatus": "offline_design_required",
+    "implementationAllowed": false,
+    "productSourceChangesAllowed": false,
+    "harnessSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "allExternalBudgetsZero": true,
+    "v52Consumed": true,
+    "retryAllowed": false
+  },
+  "sourceSha256": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "19616bf5b6fa08c67ffa47c004ec911dea65143c1b5d8c4c997175457be810d7",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "e2b2ba8b62dd6be3f2fea2478c0047679304c1ee1c7faf27b2ee48f4dffb3123",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "d596ecb4c54502557845f4862aeee800b8e78b62310e32ee166c7963fdfa7ccd",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "453cc6a2f73551456b006f68eeb61cfde445490bc8a38e01ae2a5346876c2595",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs": "e4ec0d16c920f2fa06ab1b1a34f02435423112770c2a80f2055011db2da51994",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "ab9de1884a25591efc820007eafffb0bb91353d183cf8aabf53bc23c0df54f5f",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "99ad43ffacfc2f5fef13448b81b89ae17923bcdb8a5a5ee989ca0f42682d6081",
+    "scripts/verify_v3_execution_control.py": "5617fefaffaac35d803b3628c842758b99921b31ed29a8c94504917332e627e3",
+    "scripts/test_verify_v3_execution_control.py": "beaf60d006c673d615a2550f42d3f4b5a5aa763394d0bbd97a83f79f6f0aeb1a",
+    "scripts/verify_v3_stage_packet.py": "cded4fdd3804da870135f009d827d729485ab7072abff13bf38460b8720043b5",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8d42f6518ffd41ecb1cadd9788396f6f84d1a49492c05232311b0eea42f7016a",
+    "docs/active/project/design/v3-execution-control.json": "a323622b5a4fe6b4f91702ad1a255d94a3abe0d9fde868474541db48a1cb42aa",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "354c85b093ea5a26ac8accc184f3bd079d75289b3def1ff8bf038079a0254168",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "68c742ade9a29d0beb132593ccecdbfb1f34fff0606f2d7d2c661da39b5b755a",
+    "docs/active/project/design/gc-stage-c-visual-workspace/243-v52-permission-observation-diagnostic-workcard-2026-12-04.md": "47a42a1a8b8ab9b68cd8ec0c26ad2fc667bfa4bef06d21119fccc9dde1ce3b6b",
+    "docs/active/project/design/gc-stage-c-visual-workspace/244-v52-permission-diagnostic-scope-2026-12-04.json": "d25ea361e5843c2e05dc28a22b4b93c31fd99e5a78430e10df1e7ede2e03f50d",
+    "docs/active/project/design/gc-stage-c-visual-workspace/245-v52-permission-diagnostic-independent-review-2026-12-04.json": "fa18a6d1f1f19ba9de0a607801c95cc81bbaefeb3701e58369b9055733ca43d7"
+  },
+  "recordedAtUtc": "2026-12-04T12:45:00Z",
+  "liveActions": false,
+  "implementationExecuted": true,
+  "stagePass": false,
+  "humanPreviewDelivered": false
+}

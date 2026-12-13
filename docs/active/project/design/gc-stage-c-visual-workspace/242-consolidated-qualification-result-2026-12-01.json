@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "navia-consolidated-qualification-result/v1",
+  "executor": "ClaudeCode",
+  "taskId": "task_1cd34ee84ba9",
+  "dispatchId": "ctx_1c010f455284",
+  "recordedAtUtc": "2026-12-01T00:00:00Z",
+  "sourceWrites": 0,
+  "admission": {
+    "qualificationExecutor": "ClaudeCode",
+    "fullGatesAllowed": true,
+    "claudeDispatchAllowed": true,
+    "testFixtureChangesAllowed": false,
+    "startedBecauseAllGatesSatisfied": true
+  },
+  "frozenInputs": {
+    "productPins": { "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-11-30.json", "allPinsIdentical": true, "count": 9, "refreshed": false },
+    "testOnlyPins": { "allIdentical": true, "count": 3, "refreshed": false }
+  },
+  "guardAssets": {
+    "sourceCodeOnlyRead": true,
+    "sourceModified": false,
+    "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+    "guardBytes": 28918,
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "carrierBytes": 6069,
+    "literalRewrites": 2,
+    "bootstrapProvedVerifiedByOriginalOwner": true,
+    "softwareOrModelInstalled": false,
+    "userSecretsCopied": false
+  },
+  "domains": [
+    {
+      "id": "runtime",
+      "command": "pytest tests/ -x -q --tb=short --durations=15",
+      "entry": "approved carrier, single json envelope",
+      "exit": 1,
+      "counts": { "passed": 193, "failed": 1, "notRun": null },
+      "result": "NOT COMPLETE",
+      "firstFailureClass": "guard network ownership boundary on an in-process loopback fixture",
+      "firstFailureReproducedWithoutRepositoryCode": true,
+      "productDefect": false
+    },
+    {
+      "id": "frontend",
+      "command": "npm run typecheck; npm test; npm run build; npm run build:e2e",
+      "exit": { "typecheck": 0, "vitest": 0, "build": 0, "buildE2e": 0 },
+      "counts": { "vitestFiles": 102, "vitestTests": 1026, "passed": 1026, "failed": 0 },
+      "result": "PASS",
+      "executorEnvironmentCorrections": [
+        { "attempt": 1, "exit": 1, "failedTests": 7, "cause": "executor env: HOME binding removed the legitimate jsonschema toolchain from the spawned python3", "sourceChanged": false },
+        { "attempt": 2, "exit": 1, "failedTests": 7, "cause": "executor env: HOME binding removed the legitimate jsonschema toolchain from the spawned python3", "sourceChanged": false },
+        { "attempt": 3, "exit": 0, "failedTests": 0, "cause": "legitimate venv interpreter resolved on PATH", "sourceChanged": false }
+      ],
+      "buildIdentity": { "production": "exit 0", "e2e": "exit 0", "currentArtifact": "e2e", "e2eBridgeGlobalsPresent": true }
+    },
+    {
+      "id": "harness",
+      "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs --phase=preview",
+      "exit": 1,
+      "counts": { "filesSelected": 95, "filesDeferredNotRun": 1, "tests": 1809, "passed": 1779, "failed": 30 },
+      "result": "NOT COMPLETE",
+      "failureClasses": [
+        { "class": "source and test mismatch", "count": 1, "cause": "extracted runner callback body references a variable declared outside the extracted region; pre-existing" },
+        { "class": "missing prepared qualification environment", "count": 14, "cause": "sealed candidate lock, prepared dependency identities, prepared interpreter and snapshot roots are not created by this batch" },
+        { "class": "machine disk capacity", "count": 15, "cause": "the WSL root filesystem was already full before this batch" }
+      ],
+      "isolatedRuntimeApiChild": "passed",
+      "l3Canary": "not run, not counted as pass"
+    },
+    {
+      "id": "other-offline-modules",
+      "command": "node --test <18 remaining node modules>; pytest <19 remaining python modules> under the approved guard",
+      "exit": { "node": 1, "pythonRuntimeModules": 0, "pythonRepoScripts": 1 },
+      "counts": { "nodeTests": 197, "nodePassed": 191, "nodeFailed": 6, "pythonRuntimeModulesPassed": 68, "pythonRepoScriptsPassed": 302, "pythonRepoScriptsFailed": 26, "pythonRepoScriptsErrors": 2, "pythonSubtestsPassed": 161 },
+      "result": "PARTIAL",
+      "failureClasses": [
+        { "class": "stale before-blob binding against the advanced tree", "count": 9 },
+        { "class": "governance verifier and its test out of sync after a concurrent coordinator update", "count": 14 },
+        { "class": "collection errors in two learning modules", "count": 2 },
+        { "class": "dirty tree snapshot and disk capacity", "count": 6 }
+      ]
+    },
+    {
+      "id": "interaction-and-private-recorder",
+      "command": null,
+      "exit": null,
+      "counts": { "notRun": 1 },
+      "result": "NOT_RUN",
+      "reason": "no native or real action permission in this batch; no visible window and no user media started"
+    }
+  ],
+  "inventory": {
+    "total": 414,
+    "runtimeTests": 175,
+    "harnessNode": 96,
+    "frontendVitest": 101,
+    "otherNode": 23,
+    "otherPython": 19,
+    "coverage": { "runtime": "run, domain not complete", "harness": "run, domain not complete", "frontend": "run, domain pass", "other": "run, partial" }
+  },
+  "roots": {
+    "count": 4,
+    "maximumLifetimeSeconds": 7200,
+    "lifetimeExtended": false,
+    "perDomain": [
+      { "id": "runtime", "declaredDeadlineRule": "start plus 7200 seconds", "ownedExit": 1, "preciseDeletion": true, "residualScan": 0 },
+      { "id": "frontend", "declaredDeadlineRule": "start plus 7200 seconds", "ownedExit": 0, "preciseDeletion": true, "residualScan": 0 },
+      { "id": "harness", "declaredDeadlineRule": "start plus 7200 seconds", "ownedExit": 1, "preciseDeletion": true, "residualScan": 0 },
+      { "id": "other", "declaredDeadlineRule": "start plus 7200 seconds", "ownedExit": 1, "preciseDeletion": true, "residualScan": 0 }
+    ],
+    "liveOwnedDescendantsAtDeletion": 0,
+    "broadKillOrPrefixSweep": false,
+    "rawLogsShared": false
+  },
+  "environmentFacts": {
+    "wslRootFilesystemFreeBytes": 610000000,
+    "wslRootFilesystemFullBeforeBatch": true,
+    "externalRequests": 0,
+    "cookieReads": 0,
+    "realBrowserWindows": 0,
+    "realProviderCalls": 0,
+    "graphRequests": 0,
+    "bGraph1Consumed": false,
+    "mediaTasks": 0
+  },
+  "claims": {
+    "independentPass": false,
+    "humanPass": false,
+    "stageCPass": false,
+    "bPass": false,
+    "v3Pass": false,
+    "sixSourceRun": false,
+    "b7Signed": false,
+    "note": "implementer runs are not independent qualification; only the frontend domain passed"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "navia-preview-package-source-freeze/v1",
+  "recordedAtUtc": "2026-12-06T11:44:18Z",
+  "status": "SOURCE_READY",
+  "independent": true,
+  "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+  "qaSourceReady": true,
+  "mediaSourceReady": true,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": "790fe5caf7e86baeecfd5260522a40ee3166ebe57dbbc765e0359d004f08ed57",
+    "apps/chrome-extension/src/chatIntent.ts": "1a26aec58fa7767a4037208bd99feeed7e7b0232b92d4fd2db1f4c8cabf798b1",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "f4cbde3f21ce5ff0a08c5c42b8788f1dafe83b0b2985dfd242171d380237f6b6",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/PAYLOAD_MANIFEST.sha256": "85e143f10bb9733fed5cb7d1d1b014b1bc69feaa62887e027199e5cbec4ad1fb",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/freeze.json": "9098ffe52a564aa42f093e9fd1378d0db00ed2d77879b06e6ce193f0720d0a7c",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/operation-scope.json": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-v5-user-scope-approval-2026-12-03.md": "de409851e9b534c14b6a2a8e60738873f021c378d8ef06ee23f8d8f09620831e",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "79a2037c43457fd77443b2e9a6e7d5c2b10a2a8f04285af6aeaa6712b37911c7",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "2433ef227d30e65efbc3b321050ea67d61db5b1155ea03672c4d14180ea87874",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "28287a406084ffcb04647a198c55b229cc90fdb2cf03b39bd765b41fffefc261",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "43a2936d99b42f6e362736388759b1113d426aed52ce99665ab9f31e7ef2fff5",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "a6157ef053cc8569523d38adc43af01372a00d01a4784579ac59faf9181a5fcd",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "e8f111c2a6006eec1e4d56b5273655005e5203df907bb777ed2e6c7fc9325830",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "b10838b98a8618aac8262fed4d5cc27aaf351da3d2c27d8cc297f8150562b524",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "843c0993d70fa35ffce44e2b44dfb175c3f313df1aaefca3b80674fe68e7e0e1",
+    "scripts/stage_b_b5_3/web_preview_runtime.py": "143d935df70bb3f0cdb40d3d10a72bfe93af1472e08572fa634554565827f471",
+    "scripts/stage_b_b5_3/webpage_preview.mjs": "28e5edcca8f33b05c1d4c693d1d09adacdc0fbef51f5469223d21f6a60c9bfad",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "services/local-runtime/navia_runtime/runtime_profile.py": "26e3acf4529adeea0c3843dbb5a19cad4b37c9a7d44e170681c4e6ac8ad7cb31"
+  },
+  "pinCount": 23,
+  "operationAuthority": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json",
+    "sha256": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+    "decision": "B_single_fresh_order5_full_C3",
+    "graphCompletionsMaximum": 1,
+    "sharedSynthesisFamilyRequestsMaximum": 8,
+    "automaticRetries": 0,
+    "transportRetries": 0,
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi"
+    },
+    "appliesTo": "One future fresh full-C3 order5 operation only; not repeated graph runs or formal six-source authorization",
+    "failurePolicy": "Stop on failure, insufficient budget, 429 or unknown accounting; no replacement or local semantic repair"
+  },
+  "approvedContracts": [
+    {
+      "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5",
+      "freezePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/freeze.json",
+      "freezeSha256": "9098ffe52a564aa42f093e9fd1378d0db00ed2d77879b06e6ce193f0720d0a7c",
+      "manifestPath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/PAYLOAD_MANIFEST.sha256",
+      "manifestSha256": "85e143f10bb9733fed5cb7d1d1b014b1bc69feaa62887e027199e5cbec4ad1fb",
+      "status": "approved",
+      "implementationAllowed": true,
+      "visibleActionAllowed": true,
+      "semanticReviewAllowed": false,
+      "fullGatesAllowed": false,
+      "operationScopePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/operation-scope.json",
+      "operationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e"
+    }
+  ],
+  "qualification": {
+    "fullQualificationPassed": false,
+    "realModelOrBrowserPreviewPassed": false,
+    "s5AssetStatus": "asset_identity_only_inference_unqualified"
+  },
+  "build": {
+    "fileCount": 99,
+    "manifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+    "backgroundSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+    "reusedUnchangedBuildFrom": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-06-r16.json",
+    "buildRerun": false,
+    "typecheckExitCode": 0,
+    "targetedFrontendTestsPassed": 190,
+    "targetedFrontendTestsFailed": 0
+  },
+  "executionClosureVerification": {
+    "status": "STATIC_RECOMPUTED_NOT_MATERIALIZED",
+    "fileCount": 764,
+    "filesSha256": "b1639c2c5478d7cebe7f7b8f716301bdd2805d9d1193bfc73c08513e8f0ea153",
+    "unresolvedCount": 0,
+    "filesDigestEncoding": "sha256(JSON.stringify(closure.files))",
+    "liveActions": false
+  },
+  "stagePass": false,
+  "fullQualificationPassed": false,
+  "realModelOrBrowserPreviewPassed": false,
+  "s5AssetStatus": "asset_identity_only_inference_unqualified",
+  "independentReview": {
+    "result": "SOURCE_READY",
+    "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+    "liveActions": false,
+    "stagePass": false,
+    "scope": "Independent short-root admission and geometry source binding review; not operation activation."
+  },
+  "refreshBasis": [
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-06-r16.json",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-chromium-supervisor-b770a9470271a3ed95be522daab036ef39552bd16a6347b6b44245317b5f60f3/qualification.json",
+    "docs/active/project/design/stage-c-route-a-v60-launch-parity.md"
+  ]
+}

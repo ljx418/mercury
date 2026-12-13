@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "navia-hpreview-post-v72-offline-admission-proposal/v1",
+  "state": "offline_proposal_only",
+  "liveAllowed": false,
+  "stagePass": false,
+  "predecessor": {
+    "runId": "gc-b6b-20261207T101227Z",
+    "sharedStart": 13,
+    "operationSpent": true,
+    "cancellationInitiator": "unknown",
+    "planSha256": "4a9bc7901d959534a9ab74576c11bdb1cd63648bef0cfe98113caabccaddd8f5",
+    "terminalSha256": "16587de31109a6359c962741a767ca113013d8c1ce8940107ccdc6b4fed0e8bf",
+    "controllerSha256": "fee3cd72122105f6d2fe7722f0d7329410a6f82a0a9333bcaf4b8298ef869a17"
+  },
+  "evidence": {
+    "sourceProof": {
+      "guardedResultSha256": "95a17762d58c684762bf0537fc84781d9c4fd39940aca909d66fe70a6413eb46",
+      "mappingDeadlineMs": 10000,
+      "receiptBytesMaximum": 16777216,
+      "longControlHeadroomMs": [1971, 1678]
+    },
+    "cancellationDeltaManifestSha256": "53c11a672fc96b88478ee7439afc4cd2afe9f9ebe650b880debdcf27ac391f01",
+    "browserEquivalenceContinuation": {
+      "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+      "priorEquivalenceSha256": "4e07945a0042cccd689404cf3c689261dcb68323843b6e849e3d0f7d50e111cb",
+      "qualifiedRunnerSha256": "a7da568cc70501678492fc21a34eba595f40f9e545af894533d6c01466ad06ba",
+      "v72RunnerSha256": "122c8ec22c5da439d4a2d2c62a4b6923dee9758724f8e0b6d08d4c031ffd91b6",
+      "currentRunnerSha256": "4249d20c3dd511f3b5d45caafb5c39a3868c3371f31f28a31f6492d45002d662",
+      "passiveTraceHelperSha256": "26c687b90c4bc6613f72f6059f2500925d1aef3a0556ad5e7922318597db2f68"
+    },
+    "closure": {
+      "status": "static_verified_not_execution_snapshot",
+      "networkNamespaceLoopbackOnly": true,
+      "qualifiedBuildMountedReadOnly": true,
+      "productionMountValidatorPassed": true,
+      "extensionFileCount": 99,
+      "extensionManifestSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+      "backgroundJsSha256": "90de9bec4ecb3c8cd6a9f9ce8a8d8d4dc939902046c04aa327f4f0eaec156797",
+      "executionFileCount": 769,
+      "executionFileManifestSha256": "77022609d40890bdee90f875773d200f4fb6a340de047b20422b688c33be2f6d",
+      "executionFileManifestEncoding": "sha256(JSON.stringify(closure.files))",
+      "unresolvedCount": 0
+    }
+  },
+  "proposedOperation": {
+    "purpose": "deliver_full_preview_or_preserve_new_cancellation_evidence",
+    "cancellationRepairProven": false,
+    "maximumAttempts": 1,
+    "controllerTransport": "owned_pty",
+    "mode": "full_primary_core_secondary",
+    "secondaryEntry": "only_after_reviewed_order5_source_publication_jumpback_graph_accounting_and_owned_graph_cleanup_pass_otherwise_stop",
+    "providerEvidencePolicy": "first_request_inside_candidate_only",
+    "primaryGraphBudgetIncludedInPrimaryProviderCeiling": true,
+    "limits": {
+      "sourceOrder": [5, 6],
+      "providerRequests": [8, 8],
+      "graphRequests": [1, 0],
+      "cookieReads": 1,
+      "metadataRequests": 2,
+      "browsers": 1,
+      "runtimes": 1,
+      "retries": 0,
+      "reserves": 0,
+      "substitutions": 0,
+      "concurrentSources": false,
+      "downloads": 2,
+      "imports": 0,
+      "rawUploads": 0,
+      "audioOutput": 0,
+      "tabCapture": 0,
+      "sessionMs": 1800000,
+      "freeBytes": 8589934592
+    },
+    "requiresFreshExactScopeAndInteractiveEffectsAuthorization": true,
+    "freshRunIdAllocated": false,
+    "ledgerSlotClaimed": false,
+    "activationOrder": [
+      "obtain_scope_decision",
+      "register_new_exact_successor_without_arming",
+      "bind_fresh_identity_and_reviewed_effects_authority",
+      "verify_current_closure_and_admission_in_isolated_read_only_mount",
+      "atomically_activate_execution_control_and_stage_packet",
+      "execute_once_via_owned_pty_bridge"
+    ],
+    "delivery": ["chinese_html", "c0_c4_results", "sanitized_same_run_screenshots", "owned_cleanup_receipt"]
+  },
+  "currentRealEntryResult": "HPREVIEW_OPERATION_GATE_CLOSED"
+}

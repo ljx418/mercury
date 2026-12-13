@@ -15,6 +15,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { parseStrictJson } from "./strict_json.mjs";
 
 /**
  * The narrow, STRUCTURED, NON-PRIVATE allowlist.
@@ -44,8 +45,8 @@ export const NON_PRIVATE_PATH_ALLOWLIST = Object.freeze([
 const POSIX_ABSOLUTE = /(^|[\s"'`(<|])(\/[A-Za-z0-9._@+~-]+(?:\/[A-Za-z0-9._@+~-]*)*)/g;
 const WINDOWS_BACKSLASH = /(^|[\s"'`(<|])([A-Za-z]:\\[^"'`\s<>|]+)/g;
 const WINDOWS_FORWARD = /(^|[\s"'`(<|])([A-Za-z]:\/[^"'`\s<>|]+)/g;
-const UNC_BACKSLASH = /(^|[\s"'`(<|])(\\\\[^\\/\s"'`|<>]+\\[^\\/\s"'`|<>]+)/g;
-const UNC_FORWARD = /(^|[\s"'`(<|])(\/\/[^/\s"'`|<>]+\/[^/\s"'`|<>]+)/g;
+const UNC_BACKSLASH = /(^|[\s"'`(<|])(\\{2,}[^\\/\s"'`|<>]+\\+[^\\/\s"'`|<>]+(?:\\+[^\\/\s"'`|<>]+)*)/g;
+const UNC_FORWARD = /(^|[\s"'`(<|])(\/\/[^/\s"'`|<>]+\/[^/\s"'`|<>]+(?:\/[^/\s"'`|<>]+)*)/g;
 
 /** TRUE when the match is a PUBLIC ROUTE of the product. */
 function isAllowlisted(match) {
@@ -69,22 +70,50 @@ function collect(text, pattern) {
   return values;
 }
 
+function parsedDocument(text) {
+  try { return { value: parseStrictJson(Buffer.from(text, "utf8")) }; }
+  catch {
+    try { JSON.parse(text); return { invalid: true }; }
+    catch { return null; }
+  }
+}
+
+function mapDocumentStrings(value, map) {
+  if (typeof value === "string") return map(value);
+  const pending = value && typeof value === "object" ? [value] : [];
+  while (pending.length) {
+    const current = pending.pop();
+    const mappedKeys = new Set();
+    for (const key of Object.keys(current)) {
+      const item = current[key];
+      const mappedKey = Array.isArray(current) ? key : map(key);
+      if (mappedKeys.has(mappedKey)) throw new Error("privacy redaction keys collide");
+      mappedKeys.add(mappedKey);
+      if (mappedKey !== key) delete current[key];
+      current[mappedKey] = typeof item === "string" ? map(item) : item;
+      if (item && typeof item === "object") pending.push(item);
+    }
+  }
+  return value;
+}
+
 /** The absolute paths of a text, with the non-private allowlist applied. */
 export function detectAbsolutePaths(text) {
   if (typeof text !== "string" || !text) return [];
   const found = [];
-  for (const pattern of [
-    POSIX_ABSOLUTE,
-    WINDOWS_BACKSLASH,
-    WINDOWS_FORWARD,
-    UNC_BACKSLASH,
-    UNC_FORWARD,
-  ]) {
-    for (const value of collect(text, pattern)) {
-      if (isAllowlisted(value)) continue;
-      found.push(value);
+  const inspect = (string) => {
+    for (const pattern of [POSIX_ABSOLUTE, WINDOWS_BACKSLASH, WINDOWS_FORWARD,
+      UNC_BACKSLASH, UNC_FORWARD]) {
+      for (const value of collect(string, pattern)) {
+        if (!isAllowlisted(value)) found.push(value);
+      }
     }
-  }
+    return string;
+  };
+  const document = parsedDocument(text);
+  if (document?.invalid) throw new Error("privacy scan refuses a non-strict JSON document");
+  if (document) mapDocumentStrings(document.value, inspect);
+  else inspect(text);
   return [...new Set(found)];
 }
 
@@ -100,6 +129,16 @@ export function pathReference(value) {
  */
 export function redactAbsolutePaths(text) {
   if (typeof text !== "string" || !text) return text;
+  const document = parsedDocument(text);
+  if (document?.invalid) throw new Error("privacy redaction refuses a non-strict JSON document");
+  if (document) {
+    return JSON.stringify(mapDocumentStrings(document.value, redactPathText), null, 2)
+      + (text.endsWith("\n") ? "\n" : "");
+  }
+  return redactPathText(text);
+}
+
+function redactPathText(text) {
   let result = text;
   for (const pattern of [
     POSIX_ABSOLUTE,
@@ -109,8 +148,8 @@ export function redactAbsolutePaths(text) {
     UNC_FORWARD,
   ]) {
     pattern.lastIndex = 0;
-    result = result.replace(pattern, (whole, _boundary, value) => (
-      isAllowlisted(value) ? whole : pathReference(value)
+    result = result.replace(pattern, (whole, boundary, value) => (
+      isAllowlisted(value) ? whole : boundary + pathReference(value)
     ));
   }
   return result;

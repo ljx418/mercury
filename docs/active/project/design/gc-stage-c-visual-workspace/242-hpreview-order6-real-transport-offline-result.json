@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-order6-real-transport-offline-result/v1",
+  "status": "offline_composition_verified_egress_and_credential_authority_missing",
+  "registrationSha256": "0816a61a9e785d6241443f20651cc1b1036e8a0169bb102b6c56f31fcec87235",
+  "previousLocalQualificationPreserved": true,
+  "verification": {
+    "testsPassed": 18,
+    "testsFailed": 0,
+    "testsSkipped": 1,
+    "physicalCaseExecuted": false,
+    "missingEgressRefusesBeforeDebit": true,
+    "browserIsolationBeforeRuntimeBootstrap": true,
+    "boundReadyBeforeWorkspaceAndBroker": true,
+    "unprovedPostClaimCleanupRetainsRoot": true
+  },
+  "review": {
+    "independent": true,
+    "reviewerAgentId": "01a2683c-9920-74a1-ae7b-3e929b9d6baf",
+    "result": "READY_OFFLINE_ONLY",
+    "reviewedSha256": {
+      "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs": "d4536fa0512ce31efeec1e641c53861c6ae71a95efbc0f970955e210d4166cdd",
+      "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs": "f6e03e0e1358df16b56d5c745bfdcc7e82e994505544fa9c6c914d6ec5596f83"
+    }
+  },
+  "effects": {"browserStarts": 0, "realRuntimeStarts": 0, "userCookieReads": 0, "realWebNavigations": 0,
+              "realMediaTasks": 0, "providerRequests": 0, "graphRequests": 0, "realDebits": 0},
+  "realOperatorStatus": "unarmed",
+  "realOrder6Performed": false,
+  "dualPreviewDelivered": false,
+  "activatesAnyOperation": false
+}

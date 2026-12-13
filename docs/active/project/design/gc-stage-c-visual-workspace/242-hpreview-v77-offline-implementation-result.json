@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "navia-hpreview-v77-offline-implementation/v1",
+  "status": "OFFLINE_IMPLEMENTATION_AND_INDEPENDENT_REVIEW_PASS",
+  "scopeSha256": "a79da64ed1fa76aedd4d9d0414904b352dd96683732d0066784e6661429b7a7b",
+  "scopeReviewDispatch": "ctx_7a45f3b94071",
+  "finalReviewDispatch": "ctx_84d7aa3ef547",
+  "finalReviewMessageId": "msg_8e154141f55f",
+  "finalReviewResult": "IMPLEMENTATION_REVIEW_PASS",
+  "spentRealRun": "gc-b6b-20261207T152810Z",
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b8b7694e94e6890b5cadc6b216c9b23e25573f37fa0a51a1404807329d52e3df",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "9b5dbace334319472142f8c6d941aea4ad1e1e25af5d27375538dda446017af1",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "cd745983b14b31691f117fcb48c84a02a37e43618d0da52143d0ae0077e8b7ff",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "e833de8cd79e3bf1d73945db44a506bdc65262d8777a6883e746e1933b65171c",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "1fefc5cbbf61d10717195672ca521d32712870c0a29e96b5170790b0012ef05b",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "42c6e12f98971bfee69e38fe117e7a073a9a4852f41f821f7ac89fb60d9d0b72",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "4b2220500f079616560ea92d530013dfb11342deb2e094123d7acff9c739d8da"
+  },
+  "verification": {
+    "nodeCombined": {
+      "exitCode": 0,
+      "tests": 280,
+      "passed": 280,
+      "failed": 0
+    },
+    "runnerSyntaxExitCode": 0,
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "gitDiffCheckExitCode": 0
+  },
+  "claims": {
+    "graphFailureAttributionCorrectionImplemented": true,
+    "browserCloseoutCorrectionImplemented": true,
+    "changedCandidatePolicy": false,
+    "v76GraphPredicateKnown": false,
+    "liveAdmission": false,
+    "dualPreviewDelivered": false,
+    "stagePass": false
+  },
+  "initialFinalReviewDispatch": "ctx_7058cc54e848",
+  "reviewCorrections": [
+    "Negative sidecar refuses contradictory graph, layout, order-6 readiness and outbound accounting fields.",
+    "Runner close evidence must predate the first disappearance scan, not appear during the scan or retry.",
+    "Combination-mode DELETE and GET tests use the actual authority and negative closeout projection without an order-6 grant."
+  ]
+}

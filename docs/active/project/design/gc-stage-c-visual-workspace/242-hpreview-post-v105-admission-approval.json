@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "navia-hpreview-post-v105-admission-approval/v1",
+  "decision": "批准继续",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v105-admission-request.md",
+    "sha256": "becd982fd122158844918f4d7d6b50489c77e021cd27f5432dbef5cda2737800"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-closeout.json",
+    "sha256": "702294e930fbe4392f6deded6582390842771b34c3c6119d5826ed5c0c9b43c9"
+  },
+  "reviewedOfflineResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-qualification-offline-result.json",
+    "sha256": "d644b66f55e3999bd3b67895e9669f33fa9e2cec3f553d2d04892a6a6f28277f"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "6f43336780c255c4fb2237df5e3c3fdbb94cbc2951622d0b7d3bac90428af268",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "12b93bf66b07ac4b6d2131ffcfeb15a66b356714a3439e7ebbd86663fefbf50e",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "0365801327f1ba5307c4d218fb63a27977c1337cd2ea7e029c5e5d51d2242845",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "7b03fda9454b594580b4896313963e51e7895717b9eb1df531a6bd97f5ebbde5",
+    "scripts/verify_v3_execution_control.py": "a9f411c74f90d4f6ffa8d881b7c6d9063429a459bbca1d56fc4779dd77f1d9ed",
+    "scripts/verify_v3_stage_packet.py": "e66785a0abe3e5d4fbefdd25e9c3a6740320cd21e91377a2415e44d6aa7fa12d"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "localOnlyCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v105-local-only-closeout.json",
+    "sha256": "998e5025210f47c01e8b2af5eb1e0fb70566544c5ea24fa1e7a5c745a18c2744"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-bounded-audio-freeze/v1",
+  "status": "approved",
+  "atUtc": "2026-11-27T06:09:08.584Z",
+  "approvedBy": "user_selection_and_actual_independent_contract_review",
+  "userSelection": "按方案B继续推进",
+  "profileId": "bounded-audio-10ms/v1",
+  "contractChange": "explicit_versioned_bounded_audio_qualification",
+  "implementationAllowed": true,
+  "visibleActionAllowed": false,
+  "artifacts": [
+    {
+      "file": "mapping-receipt.schema.json",
+      "sha256": "e13e317898805c5ec86b32a7e452741d89ced3383962df0c02a23c3d034c9ce8"
+    },
+    {
+      "file": "policy.json",
+      "sha256": "a94a6453ee2e06724d533c970a86ae5c9b7f28c26bad01f21bdaf63c91ce71c2"
+    },
+    {
+      "file": "semantics.md",
+      "sha256": "a5d0b88257a604ff0c01294274745b81193e72665e696f11207338ac126129f1"
+    }
+  ],
+  "review": {
+    "file": "independent-review.json",
+    "sha256": "ba001e294c041dc7d350171ec4313fb63283ca4869825c7be9db67087bd64518",
+    "result": "READY_FOR_FREEZE",
+    "independent": true
+  },
+  "legacyPackage": "docs/active/project/contracts/gc-b6ae",
+  "legacyModified": false
+}

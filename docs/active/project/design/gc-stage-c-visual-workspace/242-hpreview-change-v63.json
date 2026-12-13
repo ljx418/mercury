@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "navia-hpreview-material-change/v1",
+  "basisRunId": "gc-b6b-20261206T125727Z",
+  "priorRefusal": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+  "basis": "verified_code_change",
+  "verification": [
+    "The independent public v62 source attribution binds the exact task, source and acquisition. The final mapping stage refused with mapping_proof_failed; its concrete predicate is UNKNOWN.",
+    "Pre-edit mapping owner SHA values were reproduced against the exact 766-file v62 execution closure. Admission compares concrete old and new producer bytes, and the current closure includes the shared decoder alias owner.",
+    "Using identical generated H.264+AAC bytes, the old finalizer rejected admitted avc1 and avc3 declarations. Ten remux/extraction/finalization contrasts pass after the shared alias grammar fix. Two prior FFV1 receipt controls also pass. Downloader ingress expression is byte-identical; cache, timing, payload, consent and artifact validation remain mandatory."
+  ],
+  "sourceDelta": [
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "beforeSha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db",
+      "afterSha256": "d753733607354cf358108faf3bfe0387ae6d46c874e23b14e562f326d1f0fbc8"
+    },
+    {
+      "path": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "beforeSha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c",
+      "afterSha256": "b467e96805194d5025c16480a4fa600e19b992f3b328968257808a14569ea584"
+    }
+  ]
+}

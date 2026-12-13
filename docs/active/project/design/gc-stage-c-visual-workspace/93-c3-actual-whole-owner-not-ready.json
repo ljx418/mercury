@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "navia-c3-actual-whole-owner-review/v1",
+  "actualMessageId": "msg_6ae9bf2fa1fd",
+  "taskId": "task_2ad4a0e3da74",
+  "dispatchId": "ctx_15f99c7f3a95",
+  "verdict": "PARTIAL_NOT_READY",
+  "previewFullPlanningReady": false,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "heldSource": "docs/active/project/design/gc-stage-c-visual-workspace/90-c3-final-layout-actual-whole-source-hold.json",
+  "kept": [
+    "Live claim store->journal callback before slot; exact B/C token/consumed/initialized lineage; one wire",
+    "Real same-task synthesis continuation now reaches right service after failed COMMIT",
+    "Vision retained-set ABA prevention/atomic retirement and two-connection cases, generic import history/retirement/explicit delete-clear txn",
+    "Bounded child wait, real HTTP-entry/authenticated DELETE receipt hash, afterBbeforeC HTTP0",
+    "Planned/proven link and unexpected winner refusal, failed final SQL charge and happy verified404 audit",
+    "Final current transaction winning identity/file read, postCAS revoke410/headmove409 and durable historical winner",
+    "Owned credential fixture overlay and Deepseek credential scope"
+  ],
+  "findings": [
+    {
+      "id": "R93-1",
+      "severity": "HIGH",
+      "owner": "service.py/task_store.py synthesis close scope",
+      "refs": [
+        "service.py:711-719",
+        "task_store.py:2674-2691",
+        "test_v3_concept_graph.py:2945-2975"
+      ],
+      "defect": "Synthesis closes intents by entire task+lineage, including active concept/other send and substitutes synthesis receipt; failed-COMMIT next-send test catches any exception",
+      "required": "Close exact current synthesis invocation intentIDs only; real same-lineage concurrent concept remains active and receipt intact; assert specific journal/witness refusal not unrelated setup/authority error"
+    },
+    {
+      "id": "R93-2",
+      "severity": "HIGH",
+      "owner": "generic Provider PATCH and credential trust",
+      "refs": [
+        "app.py:2984,2994",
+        "provider_settings.py:635-664,712-757,766-769",
+        "vision/provider_settings.py:787-795"
+      ],
+      "defect": "Reachable patch_provider trusted/fresh path only ref/enabledCAS then old retirement separate txn; interruption strands oldref, legacy failure has no retryrow; Vision introduces legacy_retirement not frozen trust",
+      "required": "Apply existing generic import lifecycle and same-transaction exact old/legacy retirement to PATCH preserving metadata-only legacy trust/reimport; actual fresh/verifiedPATCH cleanup failure/retry asserts oldretired/deleted and winner; legacy_unverified only"
+    },
+    {
+      "id": "R93-3",
+      "severity": "HIGH",
+      "owner": "adapter error observations and resource finality",
+      "refs": [
+        "synthesis.py:404-412,453-487",
+        "concept_graph.py:1693-1709,1419-1427,1480,1347-1355,2861-2866",
+        "test_v3_concept_graph.py:3410-3415,3438-3445"
+      ],
+      "defect": "4xx/invalid envelope/stream MediaTaskStoreError escapes without observations ->HTTP0; completed raw response digest discarded; workerClosedAt unconditional permits unknown child custody reclaim; active test deltas/replay loose",
+      "required": "Propagate actual entry/bodydigest/close in all adapter failures; handler return distinct from resource finality, UNKNOWN protected; provider4xx/invalidenvelope onecharge/oneHTTP truthfulreceipt; bounded resistantclose; exact beforeafter journal delta/same idempotency key"
+    },
+    {
+      "id": "R93-4",
+      "severity": "HIGH",
+      "owner": "publish reuse and revoked custody",
+      "refs": [
+        "concept_graph.py:2140-2163,3133-3242,2793",
+        "task_store.py:4017,4112-4138,540-567"
+      ],
+      "defect": "Fsync swallowed; reuse reservation release failure suppressed/complete and newmetadata adopted or row inserted if actualwinner vanished; revoke cleanup before workercheck, UNKNOWN falls through, stage absence releases final charge; purge bytask, hooks lackdeferredrevokecleanup",
+      "required": "Proven stage/final/reusedwinner/LIVEUNKNOWN rules allrevocation/restart; exact scoped settlement/charge then exactverifiedrevokedrows/audit; actualownerretry pending410->graph/layout404/replayoperation410, blockedfinalunlink keeps charge, preserve reused/unknown"
+    },
+    {
+      "id": "R93-5",
+      "severity": "HIGH",
+      "owner": "reply caller fences and layout handler cleanup",
+      "refs": [
+        "task_store.py:4358-4460",
+        "app.py:4925-4930",
+        "concept_graph.py:2514-2517,2622,2952-2974,793-797,979,2680-2685,2767-2791,1160-1166"
+      ],
+      "defect": "Final save owner check lacks persisted handler token/finality/exacttasksourceparentgrant; route JSON bytes constructed after txn; stageunlink swallowed, cleanupdependsoldpair only, 503/preFinalIO nevercloseshandler ->sameRuntime blockedforever; discovery/replay/GET/DELETE stillseparatefences and revoked410flattened409",
+      "required": "Actual response construction under owner/current binding andtoken; stage truthful charge/handlerclose/retry; nextsave aftercleanupobstacle cleared in sameRuntime; finish finalreplyfences preserving historic/current distinction/exactcodes/no refs on real reply-boundary revoke"
+    },
+    {
+      "id": "R93-6",
+      "severity": "HIGH",
+      "owner": "fixture partial acquisition and module ownership",
+      "refs": [
+        "test_v3_concept_graph.py:201-208,316-320,263-283,321-337,102-118,477-525"
+      ],
+      "defect": "Globals/root/two stores constructed before teardownregistered ->leak ifsecondconstructionfails; popsysmodules leaves parentpackageapp bound to closedsyntheticmodule; onlydirect_conn attrs enumerated; tests assert Vision factory not parentapp/partialconstruction",
+      "required": "Immediate acquisition-time owned resource registration, restore module ANDpackage binding; exact earlyfailure/firstimport/preexisting normalteardown assertions, no sharedrow mutation/newplatform/guard route"
+    }
+  ],
+  "historyRetained": [
+    "Python72/direct0 and unchangedTS22/typecheck scoped only",
+    "Old redNOTRUN",
+    "Prior memoryEdit/wrongcwd/temp/guard/pipeline/UNKNOWN",
+    "Nov27deadline"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "noAutomaticWriterOrRun": true,
+  "atUtc": "2026-11-23T14:41:51.643Z",
+  "all24GuardAnd80And88ReportPinsStillMatch": true,
+  "oldWriter": {
+    "dispatchId": "ctx_b4871476b6c4",
+    "state": "succeeded",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "coordinatorDecision": "Reuse actual75 causal analysis/78 decisions; SAME24 cross-caller completion94, no repeated architecture/causal-plan or perbug full gate. Exact reachable ordinary bugs, not L2 waiver.",
+  "newUserMaterialDecisionRequired": false
+}

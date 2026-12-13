@@ -41,6 +41,7 @@ export const CURRENT_RUN_FIELDS = Object.freeze([
   "derivativeSha256", "receiptSha256", "evidenceSha256", "chapterDiagnostic",
   // The B-6 review capture receipt: a current-run observation.
   "reviewCapture", "reviewCaptureFailureCodes", "stageADiagnostic", "executionClosure",
+  "sourceProducerDiagnostic",
   "semanticGenerationId", "reviewDisplay", "reviewDisplayAccountingKnown",
   // The GC-B6H-R execution-root identities: WHAT the candidate really
   // executed. A current-run observation.

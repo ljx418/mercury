@@ -250,7 +250,7 @@ export function defaultProviderMetadataProbe(sourceDb, { ownedRoot } = {}) {
  * EXECUTABLE proof is the resolved file. The path itself never enters the
  * public identity.
  */
-function runtimePythonIdentity(interpreterPath) {
+function runtimePythonIdentity(interpreterPath, { isolated = false } = {}) {
   const empty = {
     present: false,
     executable: false,
@@ -286,7 +286,7 @@ function runtimePythonIdentity(interpreterPath) {
   }
   // The ENVIRONMENT identity: the interpreter reports its own implementation,
   // its version and the installed distribution set.
-  const environment = runtimePythonEnvironmentIdentity(interpreterPath);
+  const environment = runtimePythonEnvironmentIdentity(interpreterPath, { isolated });
   return {
     present: true,
     executable,
@@ -307,7 +307,7 @@ function runtimePythonIdentity(interpreterPath) {
  * the result is hashed: the published identity never carries a path, a
  * package location, an environment variable or the command output.
  */
-export function runtimePythonEnvironmentIdentity(interpreterPath) {
+export function runtimePythonEnvironmentIdentity(interpreterPath, { isolated = false } = {}) {
   const failed = {
     implementation: null,
     version: null,
@@ -318,7 +318,8 @@ export function runtimePythonEnvironmentIdentity(interpreterPath) {
   if (typeof interpreterPath !== "string" || !interpreterPath) return failed;
   let result = null;
   try {
-    result = spawnSync(interpreterPath, ["-c", RUNTIME_ENVIRONMENT_PROBE], {
+    result = spawnSync(interpreterPath, [...(isolated ? ["-I", "-B"] : []), "-c", RUNTIME_ENVIRONMENT_PROBE], {
+      ...(isolated ? { env: { PATH: "/usr/bin:/bin", LANG: "C.UTF-8" } } : {}),
       encoding: "utf8",
       timeout: 60_000,
       maxBuffer: 16 * 1024 * 1024,
@@ -360,6 +361,7 @@ export function runtimePythonEnvironmentIdentity(interpreterPath) {
 export function resolveRuntimePython({
   toolRoot = null,
   environment = process.env,
+  isolated = false,
 } = {}) {
   const bound = environment[CANDIDATE_DEPENDENCY_ENV.RUNTIME_PYTHON] ?? null;
   const candidate = bound
@@ -368,7 +370,7 @@ export function resolveRuntimePython({
       path.resolve(toolRoot ?? process.cwd()),
       "services/local-runtime/.venv/bin/python",
     );
-  return { path: candidate, identity: runtimePythonIdentity(candidate) };
+  return { path: candidate, identity: runtimePythonIdentity(candidate, { isolated }) };
 }
 
 /**

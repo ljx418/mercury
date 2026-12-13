@@ -29,6 +29,8 @@ from semantic_head_fixtures import (
     semantic_publication_snapshot,
 )
 
+from synthesis_provider_fixtures import observed_synthesis_double
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.service import _BRIEF_COMPOSER_FAILURES
 from navia_runtime.modules.media_companion.comprehension.synthesis import GroundedSynthesisReceipt
@@ -117,6 +119,7 @@ def test_ar1_composer_recovers_brief_length_invalid_with_two_or_three_claim_subs
     store, private, task, _ = _build(tmp_path)
     calls = {"initial": 0, "repair": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -218,6 +221,7 @@ def test_coverage_only_brief_is_composed_without_another_provider_request(tmp_pa
     store, private, task, _ = _build(tmp_path)
     calls = {"initial": 0, "repair": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -262,6 +266,7 @@ def test_repair_refreshes_v2_1_receipt_extras_before_publication(tmp_path: Path)
     store, private, task, _ = _build(tmp_path)
     state = {"repaired": False}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             suffix = "1" if state["repaired"] else "0"
@@ -317,6 +322,7 @@ def test_ar2_chapter_failure_does_not_enter_composer(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
     calls = {"initial": 0, "repair": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -373,6 +379,7 @@ def test_ar3_repair_called_at_most_once_per_synthesize(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
     calls = {"initial": 0, "repair": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -420,6 +427,7 @@ def test_ar3_no_valid_subset_does_not_invoke_a_second_compose(tmp_path: Path):
     """无闭合 subset 时原 brief 失败保留,且不会触发第二次 compose。"""
     store, private, task, _ = _build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -464,6 +472,7 @@ def test_ar3_no_valid_subset_does_not_invoke_a_second_compose(tmp_path: Path):
 def test_ar4_v2_1_publish_is_0600_atomic_replace(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -500,6 +509,7 @@ def test_ar5_failed_v2_1_attempt_preserves_prior_bytes(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
     state = {"invalid": False}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -546,6 +556,7 @@ def test_ar5_failed_v2_1_attempt_preserves_prior_bytes(tmp_path: Path):
 def test_ar6_status_502_and_ar7_uploads_zero(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return _b5_1_provider_receipt_extras()
@@ -582,6 +593,7 @@ def test_ar6_status_502_and_ar7_uploads_zero(tmp_path: Path):
     assert_no_semantic_publication(store, private, TASK)
 
     # 走一个成功路径,验证六个计数全是 0
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class OkProvider(Provider):
         def synthesize_v2(self, *, title, evidence, style):
             groups = _stage_b_groups(evidence)

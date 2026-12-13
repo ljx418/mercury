@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "navia-stage-a-passive-diagnostic-result/v1",
+  "atUtc": "2026-11-24T14:26:58.168Z",
+  "workpack": "docs/active/project/design/gc-stage-c-visual-workspace/235-stage-a-cancellation-workpack.md",
+  "status": "READY_PASSIVE_DELTA_ALL2092_BOUND",
+  "freeze": {
+    "baseManifest": {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/204-preview-full-final-source-freeze.json",
+      "sha256": "ccd9df045b8dcd34fee0eb46cd69a489cd7a63a10b2dac1007312f2d3de5126e",
+      "sourceFiles": 2083
+    },
+    "overridesAndAdditions": [
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/asr_sandbox_launcher.py",
+        "sha256": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06",
+        "bytes": 2420
+      },
+      {
+        "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+        "sha256": "faf33384eaf30553e40d754b8a8428a5f4d3cdfe7dd0f204758792c002d6098d",
+        "bytes": 397990
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+        "sha256": "677131db3f6abf38781f1e6418896c3a0e09cef5d8d997b00a8113ea313916af",
+        "bytes": 261919
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_gc_b5r_corrective_authority.py",
+        "sha256": "66c8456ea4b4a4537a5ed3f022f9ec07b574d31927716f12cdf0bfa2e39e490c",
+        "bytes": 27819
+      },
+      {
+        "file": "services/local-runtime/tests/test_asr_sandbox_abi.py",
+        "sha256": "aa388ad057b0a67f85445dcaa0b8599dbdad65d5070f1482b99559ce9a22ce49",
+        "bytes": 3296
+      },
+      {
+        "file": "services/local-runtime/tests/test_provider_http_fixture_contract.py",
+        "sha256": "9f45758770a87c9092cfac2268c5656733ef7b89393e2bc653019e05a612712e",
+        "bytes": 4464
+      },
+      {
+        "file": "docs/active/project/design/v3-test-policy.json",
+        "sha256": "ba395dd52caadc1fb8c4bd249c3a7d12b84f096bcea9d7a2fbdfeea7c319a598",
+        "bytes": 6628
+      },
+      {
+        "file": "docs/active/project/design/v3-test-inventory.json",
+        "sha256": "9dc9507a53a35b8132df8740d7a5d1dfc9573d866933c00e3adb62a767c1d57b",
+        "bytes": 92318
+      },
+      {
+        "file": "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+        "sha256": "2abfc31eb9c924bf12c661b0ffa8dc108e5fb48d67c75fc7744b62304ee310b0",
+        "bytes": 21466
+      },
+      {
+        "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/index.mjs",
+        "sha256": "25f7870403b4121b774c5c929bdf8ccc9e369fe016bd90972b54cd6e73a84aad",
+        "bytes": 12993
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs",
+        "sha256": "24d42d4cca9f93ebb400619e9b403b5fe3618ade8ed03350402d533235d02f16",
+        "bytes": 25368
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+        "sha256": "7ee43d27dbb5e743fad42b1f8c3dfba32f8bb28986cf6e52b8f697bbe5b32812",
+        "bytes": 30286
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+        "sha256": "ae5e7c83680108cb7493b367fa512e3803cc670a4665bcd99b4da06e97568d3b",
+        "bytes": 49620
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+        "sha256": "87c7ef5845067ddbe709ec5e10cfaf2956f159c4129625968c11f57688951979",
+        "bytes": 5100
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_runner_driver.mjs",
+        "sha256": "7b52b24c6c4ed3ce832dac10b03e8284f8b388c5864031cee9945c8304cb94cf",
+        "bytes": 6729
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr4_preflight_harness.mjs",
+        "sha256": "7efdbc4815a3a06c06fc27bac2b957713b42510ed1587c4d013f04cb4c92223a",
+        "bytes": 8153
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+        "sha256": "79dd530341e5b766e1fcce3af17456e2b67bb647b9a8c6503510cbced982f45e",
+        "bytes": 50241
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+        "sha256": "f2119088c94ad1da95db65624e048ea6859dd9728613c100e29c4809d64c53f4",
+        "bytes": 15562
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+        "sha256": "9a49489d1925586d13de7e1d3deadcd4761acd2bde83a936306548743632cb20",
+        "bytes": 179108
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs",
+        "sha256": "dc4908010dfbe29e1f6808eccc9f00a1f588843a1c66ab2e1e019979790baa6b",
+        "bytes": 8705
+      },
+      {
+        "file": "scripts/stage_b_b5_3/production_preflight.mjs",
+        "sha256": "9336666d0578c50cda110f3a450fb6ae3b4d343dad16e6cca129ec874c647046",
+        "bytes": 55760
+      },
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "sha256": "fd09f44c93308a120ba5b94f85cfb3dd3b1dfec40885bb818116c36759a0d662",
+        "bytes": 240333
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+        "sha256": "ab2eabd4c4fa4bb25386c354e91b1eef2320a639e76f28ebb0a110e85cabe1d5",
+        "bytes": 13343
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+        "sha256": "6eea9fb5f0435fab677992b28a49331d919c44ebc0d26f4af0df93fea542be3b",
+        "bytes": 52602
+      },
+      {
+        "file": "scripts/test_verify_v3_execution_control.py",
+        "sha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371",
+        "bytes": 19825
+      },
+      {
+        "file": "scripts/test_verify_v3_delivery_plan.py",
+        "sha256": "7bae89819ec772310c35bdbcb93045c782ae8e5ec4377ab299e115655b90d6ea",
+        "bytes": 5515
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/preflight_runtime_clock.node-test.mjs",
+        "sha256": "4771ab46d42dc8193d5f43c1e87bb0b6d56cc43b9149d85c075a4096b5feb75b",
+        "bytes": 2126
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs",
+        "sha256": "da6c592743ee0f20dded34e295a3e35181c06c74936b8b6e29afb16d53eb3dd0",
+        "bytes": 984
+      },
+      {
+        "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+        "sha256": "5e84fa8f635e5bcd260e8123104579146cb371194c87462005f9c5e36af8c060",
+        "bytes": 688
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "sha256": "23fcff6dc484b8a7c6346493b0626e5200754520672a67c415e392e8860a440d",
+        "bytes": 14216
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "sha256": "ff01587ba39a3b760116240e9ec572ffc7210f9bc4431b89a7fd35bdb22da07a",
+        "bytes": 12819
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs",
+        "sha256": "5bec1fe65b2612d7a02735827bbce3a3da322093237871b3f39cdf959a8dfef6",
+        "bytes": 3375
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs",
+        "sha256": "d4595e407f78b9bbafd8f1ce750af1f267add786600907155e455fe4e05ef458",
+        "bytes": 4438
+      }
+    ],
+    "effectiveFiles": 2092,
+    "effectiveOrderedSourceSetSha256": "22910a05245f91f0d3eb7c043c61ce66cb798c9bec408314e5c010a54210d5b5",
+    "priorToolsAndGuards": "docs/active/project/design/gc-stage-c-visual-workspace/232-preview-review-correction-source-and-qualification.json",
+    "allActualBytesMatched": true
+  },
+  "before": {
+    "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "sha256": "acd9569a15246526178dbfc787f4517b917db71c8c1296b2b3381395b8e20a61"
+  },
+  "actualCommands": [
+    {
+      "argv": [
+        "node",
+        "--check",
+        "scripts/stage_b_b5_3/run_one_bvid.mjs"
+      ],
+      "directExit": 0
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs",
+        "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+      ],
+      "directExit": 0,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs"
+      ],
+      "directExit": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "correctedEnvelope": true
+    }
+  ],
+  "qualificationScope": "Pure trace and existing preview helper only; not full-suite or live root-cause proof",
+  "independent": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "status": "ACTUAL_READY_PASSIVE_CODE_DELTA",
+    "findingClosed": "Actual data.projection; old flat envelope rejected",
+    "bindingObservationResolved": "Policy/inventory current pins and aggregate recomputed after applied metadata, all2092 actual bytes matched",
+    "liveAuthority": false
+  },
+  "historicalNegative": "docs/active/project/design/gc-stage-c-visual-workspace/234-human-preview-actual-blocked-causal-status.json",
+  "liveAllowed": false,
+  "stagePass": false,
+  "priorIndependent": {
+    "verdict": "NOT_READY",
+    "finding": "Actual endpoint body.data.projection; original fixture incorrectly body.data. Both corrected; original20 proves only initial helper, not actual envelope."
+  }
+}

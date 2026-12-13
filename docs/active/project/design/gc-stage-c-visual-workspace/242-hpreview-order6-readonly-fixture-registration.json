@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "navia-hpreview-order6-readonly-fixture-registration/v1",
+  "decision": "consolidated_a_b_offline_implementation_and_conditional_local_qualification",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-correction.md",
+    "sha256": "ac868cdce4bb7d12918232de1ee58a2905ec5ac418a7b724d536582e6892e8f9"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-local-qualification-result.json",
+    "sha256": "f802b5b9661387452972c330dc6fc64fc640a301a155381eb24883edf91ee0f5"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs",
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

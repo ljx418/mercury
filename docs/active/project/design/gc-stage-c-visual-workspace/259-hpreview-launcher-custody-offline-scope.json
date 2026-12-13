@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/258-hpreview-launcher-custody-admission.md",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "scripts/stage_b_b5_3/production_preflight.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/258-hpreview-launcher-custody-admission.md": "2ffd4b950dcd9137701e4a8fa7eeed654a3291a92bbea2e568ecc3f1fa8c5db0",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "cf8486a79d9d4483ea8d01f1deae0938fceceba90f880e491180a82c801e31a5",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "858d2da14a107450a267395d09ed685f46f052ec26e39c1f9dafeb70f5410186",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "9336666d0578c50cda110f3a450fb6ae3b4d343dad16e6cca129ec874c647046",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "8990f4c2c69cacf6c68a5851a81a5d6d5f21aa09e15fdbc029ef7dc3ba6f5e38",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "ad5ba1862ca05707ec527f07d8f090cf1eae977c34fb0eefc1218911e0d81ddd",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "6ec60b8062c7f4d232d6abc8cc34be51454fd52583576fb90635ac1f3899edb6",
+    "scripts/verify_v3_execution_control.py": "9c2328e36d098cdf2cce316b573c29d5d285664c52589f9da6d462dad011f15d",
+    "scripts/test_verify_v3_execution_control.py": "cdb80a661a5fc6e6018d173e8001f01a6ba3c1e9c2436ac9e712c56150a026fd",
+    "scripts/verify_v3_stage_packet.py": "1f823048070e1da814f09a456e1e4a5abf06695b33a8a3e3c467b21ea2e51d6e",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2f7e542d8287ff2271975cf7e2d821974d785a97075ef33f47a40d79d51180c2",
+    "docs/active/project/design/v3-execution-control.json": "c299c500049fdfad1c710e4804fc73acc361bbcb9bc687a57c1f14aa6eb2cada",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "a922767ba296b9a91c97df0adb25ba66b2a26d0ca17208af5c837536895ecf50",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "ee972245bd62f7644d749347c2cfcc13bf6b222499e735ceed46a2d9b0ae58f7"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261204T083500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+    "retryAllowed": false
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false,
+  "newFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs"
+  ]
+}

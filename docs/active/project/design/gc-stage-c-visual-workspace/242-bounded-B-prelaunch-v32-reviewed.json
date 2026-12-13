@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "navia-prospective-core-preview-prelaunch/v1",
+  "revision": "risk-v1",
+  "atUtc": "2026-12-02T10:16:00Z",
+  "status": "PREPARED_AWAITING_CONTROL_ACTIVATION",
+  "previewOperation": {
+    "status": "READY_FOR_CONTROL_ACTIVATION",
+    "owner": "Codex",
+    "authority": "USER-approved risk-based H-PREVIEW admission plus the existing full-C3 B selection and standing bounded Stage C scope. This is a fresh operation, not a replay of any consumed run.",
+    "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "nonCandidate": true
+    },
+    "additionalSources": [
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2",
+        "mode": "core"
+      }
+    ],
+    "previewMode": "full_primary_core_secondary",
+    "runId": "gc-b6b-20261202T101500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261202T101500Z",
+    "rootBinding": {
+      "parent": "operating-system-temporary-directory",
+      "basename": "navia-hpreview-c3b-20261202T101500Z",
+      "publicPlanStoresAbsolutePath": false,
+      "freshAndAbsentBeforeCreation": true,
+      "privateRuntimePathReceipt": "store the resolved absolute path only inside the new 0700 private root; public terminal contains only a salted path digest"
+    },
+    "deleteByUtc": "2026-12-02T12:30:00Z",
+    "cookieBinding": {
+      "resolver": "production resolveCookieFile",
+      "source": "existing explicitly authorized desktop cookie input",
+      "contentReadBeforeActivation": false,
+      "pathOrValuePersisted": false
+    },
+    "freshIdentities": true,
+    "consumed": false,
+    "visibleActivated": false,
+    "authorizationMechanism": {
+      "issuer": "production scripts/stage_b_b5_3/lib/authorization.mjs::consumeAuthorization",
+      "markerIdentitySet": "the exact frozen six-source identity set required by the current runner verifier",
+      "issuedGrantOrders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "retainedConsumableGrantOrders": [
+        5,
+        6
+      ],
+      "revokedBeforeRunnerSpawnOrders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "revocation": "after the production issuer returns and before any runner spawn, unlink only the four exact newly-created .grant.json files for orders 1-4; verify each is absent; do not alter the consumption marker or any other file",
+      "postRevocationProof": "verifyChildGrant in an offline disposable fixture accepts exact order 5 and order 6 grants and rejects 1-4 as grant-missing; delete that fixture root",
+      "unusedGrantUseMarkers": 0
+    },
+    "runnerInvocation": {
+      "entrypoint": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "argv": [
+        "--order=5",
+        "--bvid=BV1HTbi6LERi",
+        "--run-id=gc-b6b-20261202T101500Z",
+        "--evidence-root=<fresh-owned-root>/evidence",
+        "--grant-id=<order-5-grant-id>",
+        "--authorization-digest=<run-marker-digest>",
+        "--human-preview=1",
+        "--human-preview-scope=full_primary_core_secondary",
+        "--core-preview-additional-order=6",
+        "--display-mode=v2"
+      ],
+      "order6GrantEnvironment": "NAVIA_CORE_PREVIEW_ADDITIONAL_GRANT contains only the exact order-6 grant id and marker digest; no order 1-4 grant is passed to the child",
+      "sourceOrder": "one runner process executes order 5 full, then order 6 core; the six-source sequencer is not invoked"
+    },
+    "preparationSequence": [
+      {
+        "step": "verify source and build freeze",
+        "owner": "Codex",
+        "checks": "verify all 9 source pins, 99-file extension manifest, background.js digest, typecheck and focused test receipts before allocating operation roots"
+      },
+      {
+        "step": "allocate isolated roots",
+        "owner": "Codex",
+        "roots": "create only the new private, evidence and stage directories under the bound fresh OS-temp basename; mode 0700; reject existing path, symlink, repository containment or wrong owner"
+      },
+      {
+        "step": "prepare sealed candidate",
+        "owner": "production candidate_prepare.mjs::prepareCandidate",
+        "inputs": "repoRoot=current workspace; toolRoot=current workspace; privateRoot=<new private root>; runId=plan runId; sources=FROZEN_SIX; registrySha256=ACTIVE_REGISTRY_SHA256; environment carries the dedicated .navia/owned-browser-scratch base and locked browser transport",
+        "outputs": "fresh execution snapshot, closure manifest, dependency object, browser authority and seven-child scratch batch; verify snapshot and dependencies before continuing"
+      },
+      {
+        "step": "bind and run production preflight",
+        "owner": "production candidateEnvironment + candidate_flow.mjs::spawnProductionPreflight + validatePreflightReceipt",
+        "rules": "use the prepared snapshot/tool/dependency/browser/scratch identities; run the preflight child only; require receipt passed=true, exact run/registry/browser-scratch binding and every external-action counter zero; persist only the sanitized projection"
+      },
+      {
+        "step": "write candidate lock and confirm pristine source children",
+        "owner": "production buildCandidateLock + browser_scratch owner",
+        "rules": "lock is derived from the exact prepared manifest/dependencies/browser authority; select the order-5 scratch child by its verified marker; do not launch a sequencer or any order 1-4 child"
+      },
+      {
+        "step": "issue and narrow child grants",
+        "owner": "production authorization.mjs::consumeAuthorization plus exact owned-file revocation",
+        "rules": "consume once only after all preparation/preflight checks; remove exact 1-4 grant files, verify absent; leave marker unchanged; require 5-6 grant files present and verify marker/identity fields without consuming selected grants"
+      },
+      {
+        "step": "launch only the combined runner",
+        "owner": "Codex supervisor",
+        "rules": "cwd=sealed snapshot; argv/env exactly as runnerInvocation plus candidateEnvironment and order-5 scratch-child binding; parent process owns the detached process group and monotonic deadline"
+      }
+    ],
+    "grantOfflineProof": {
+      "receipt": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-grant-pruning-offline-proof-2026-12-02.json",
+      "receiptSha256": "5892de57f61dbbd24c93a641b561d03993326445fca63d77fbb80df9a743fa19",
+      "method": "fresh disposable temp root; production consumeAuthorization and verifyChildGrant; exact 1-4 grant files unlinked; marker bytes re-read unchanged; order 5 and 6 accepted; orders 1-4 rejected as child_grant_missing; temp root removed",
+      "result": "PASS",
+      "scope": "authorization artifact mechanics only; not an operation authorization, browser, Provider or media result"
+    },
+    "supervision": {
+      "owner": "Codex parent supervisor",
+      "maximumDurationMs": 1800000,
+      "deadline": "monotonic 1800000ms from successful runner spawn, additionally bounded by sessionStopAtUtc",
+      "onDeadline": "send SIGTERM only to the owned runner process group; runner's existing cancellation/finally path must close owned Runtime, Chrome, profile, scratch and media roots",
+      "waitForExitMilliseconds": 90000,
+      "afterExit": "require observed runner exit and privacy-scanned terminal/cleanup receipt; inspect only this operation's exact owned process ledger and roots",
+      "ifNotExitedOrCleanupUnknown": "do not SIGKILL broadly or launch another operation; classify cleanup failure, terminate only positively-owned exact PIDs if available, preserve sanitized failure facts, and keep preview unavailable"
+    },
+    "limits": {
+      "sources": 2,
+      "primaryOrder": 5,
+      "secondaryOrder": 6,
+      "primaryGraphCompletions": 1,
+      "primarySynthesisAndGraphRequests": 8,
+      "secondaryGraphCompletions": 0,
+      "secondarySynthesisRequests": 8,
+      "retryBudget": 0,
+      "reserveSources": 0,
+      "substitutions": 0,
+      "queueOrConcurrency": false,
+      "sessionMaximumMilliseconds": 1800000,
+      "latestAdmissibleStartAtUtc": "2026-12-02T10:40:00Z",
+      "sessionStopAtUtc": "2026-12-02T11:40:00Z",
+      "parentCleanupDeadlineUtc": "2026-12-02T11:50:00Z",
+      "totalSynthesisAndGraphRequests": 16
+    },
+    "sourceBuildBinding": {
+      "sourceReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-11-30.json",
+      "sourceReviewSha256": "a03d709e71a414301aa189324fe8953dc3410c1db697a53ba343ab6c44193cf6",
+      "sourcePinCount": 9,
+      "allSourcePinsVerifiedAtPlanTime": true,
+      "extensionBuildCommand": "npm run build:e2e",
+      "extensionFileCount": 99,
+      "extensionManifestSha256": "b48786b11eea27e8c7b60339f5383092b9c40b905f530b17cfc3652f2bf61b6c",
+      "backgroundJsSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+      "typecheckExitCode": 0,
+      "targetedFrontendFiles": 9,
+      "targetedFrontendTestsPassed": 85,
+      "targetedFrontendTestsFailed": 0,
+      "s5AssetStatus": "asset_identity_only_inference_unqualified"
+    },
+    "capacityEvidence": "Current WSL root has 25,050,742,784 bytes free. Production TaskArtifactStore limits each source task to 2,684,354,560 bytes; two sequential tasks therefore have at most 5,368,709,120 bytes of logical task artifacts. The operation preserves an 8 GiB free-space reserve and checks it at the listed checkpoints; this is a capacity guard, not a browser-crash diagnosis. Provider health remains unknown; first failed request, 429, or unknown ledger stops without retry.",
+    "sequence": [
+      "validate fresh source/build pins and operation controls",
+      "create exact new 0700 operation/private/stage/evidence roots",
+      "issue the one-use run-bound grant set and launch only order 5",
+      "complete order 5 full source, V2.1 publication, same-task display/seek, one graph at most, and real layout save/reopen",
+      "only after primary full closure, process order 6 as an independent core-only task in the same owned browser/runtime",
+      "verify separate publication, display/seek, and A-B-A switching",
+      "bind each raw source receipt to run, registry, order/BVID, task, source identity, task revision, disposition, artifact digest, synthesis attempt count and HTTP request count; reconcile raw counts to projected publication and exact shared ledger",
+      "persist privacy-scanned terminal facts before exact owned cleanup",
+      "emit H_PREVIEW_WINDOW_OPEN as a provisional event only after the complete-media predicate is observed; it is not final READY",
+      "while the human window is open, the supervisor polls both current views every 250ms; loss of either source/workspace binding terminates only the owned process group and forces previewWindowIntact=false",
+      "keep both production source and workspace pages open for the bounded human interaction window; existing waitForHumanEnd checks resource availability and Runtime health until user end, resource loss, stop signal or the fixed 30-minute deadline",
+      "after the user window ends or expires, persist privacy-scanned terminal facts and perform exact owned cleanup",
+      "emit final H_PREVIEW_READY only after successful runner exit, passed preflight, exact source/request accounting, intact dual-view window, and verified browser-scratch plus operation-root cleanup"
+    ],
+    "stopConditions": [
+      "source/build/registry/Provider-lock drift",
+      "primary source or artifact is not qualified and published",
+      "graph exceeds one completion or the primary shared request count is unknown or exceeds eight",
+      "secondary source is not a distinct source/task or attempts graph generation",
+      "retry, reserve, substitution, unexpected source or request",
+      "privacy/authentication/ledger/cancellation/cleanup failure",
+      "new 429 or any failed external request"
+    ],
+    "cleanup": {
+      "owner": "Codex operation supervisor and production run_one_bvid cleanup owner",
+      "exactRootsOnly": true,
+      "scratchBatchOwner": "production browser_scratch.mjs::removeScratchBatch; exact run-bound batch only; verify batch root absent",
+      "closeOwnedBrowserAndRuntime": true,
+      "removeOwnedProfilesScratchAndTemporaryData": true,
+      "preserveSanitizedTerminalAndManifest": true,
+      "retentionDeadlineUtc": "2026-12-02T12:30:00Z",
+      "noPrefixCleanupOrBroadKill": true
+    },
+    "independentPrelaunchStatus": "PENDING",
+    "stagePass": false,
+    "formalB6B7StageCV3Pass": false,
+    "resourceCapacity": {
+      "filesystemRootClass": "wsl-root",
+      "observedAvailableBytes": 25050742784,
+      "observedAtUtc": "2026-12-02T10:13:00Z",
+      "taskArtifactMaximumBytesPerSource": 2684354560,
+      "sourceCountMaximum": 2,
+      "aggregateLogicalArtifactMaximumBytes": 5368709120,
+      "minimumFreeBytesDuringOperation": 8589934592,
+      "preflightExistingMinimumFreeBytes": 4294967296,
+      "checks": [
+        "before owned-root creation",
+        "before order-5 launch",
+        "before order-6 launch",
+        "at every operator status poll while runner is active",
+        "after runner exit before finalization"
+      ],
+      "stopRule": "If free bytes fall below minimumFreeBytesDuringOperation, use only the exact runner process group already owned by the operation supervisor; allow normal cancellation/finally cleanup, preserve failure, and do not retry."
+    }
+  },
+  "reviewScope": {
+    "readOnly": true,
+    "noncontributor": true,
+    "verifyCurrentSourceReviewAndAllNinePins": true,
+    "verifyCurrentBuildManifest": true,
+    "verifyTwoSourceScopeAndAllBudgets": true,
+    "verifyNoSpentIdentityOrDisposedRootReuse": true,
+    "verifyS5InferenceIsNotClaimedQualified": true,
+    "verifyFailureStopsAndExactCleanup": true,
+    "verifyExistingHumanWindowHoldAndFinalReadinessAfterRunnerExit": true,
+    "forbidLiveActionDuringReview": true
+  },
+  "exitConditions": {
+    "previewReadyRequires": [
+      "primaryFullReady",
+      "secondaryCoreReady",
+      "pairReady",
+      "completeMediaFeedbackReady",
+      "knownLedgerWithinBudgets",
+      "cleanupOutcomeKnown"
+    ],
+    "humanWindowIsNotFormalAcceptance": true
+  }
+}

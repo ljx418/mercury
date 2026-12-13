@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "navia-p2-concentrated54-before/v1",
+  "atUtc": "2026-11-21T10:52:05.683Z",
+  "activeUserGoal": "Continue Stage B/B6/P2 SAME approved16 correction and concentrated offline acceptance; no per-bug full suites",
+  "actualScopeApproval": "docs/active/project/design/p2-offline-recovery-2026-11-20/32-user-sixteen-file-approval.md",
+  "sourceSnapshot": "docs/active/project/design/p2-offline-recovery-2026-11-20/53-actual-restored-mandatory-return-held.json",
+  "actualReview": "docs/active/project/design/p2-offline-recovery-2026-11-20/54-actual53-independent-not-ready.json",
+  "actualReviewSha256": "d9648a23028990ea24ef18b1fe98976ccd9e63a4f414c799b4716f995495cd0d",
+  "prompt": "docs/active/project/design/p2-offline-recovery-2026-11-20/55-concentrated54-correction-workpack.md",
+  "promptSha256": "b42cd7a9a48b3f5666a16469e5b18cd8018aa1f081c635d51e7c9d09a2bb1db2",
+  "beforePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "a6fd5050689b2eabe1867dd374fca28c30308e9d6213757c4325c3d6f8dac517",
+    "recorder_test.py": "052f487e41fe657df50e8266fc74fedbe45442ae4ff6e5c964fd9b5aa96b078e",
+    "run_once.py": "f044b9c4471d75bac05bc85446fe443c34a7d339f22e3354bc31095530ecf6c4",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "4571a8e3966e0dbfafb55f1cc1000a57a0edd24a22be9682e934440608dbfc4e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "1c826628ec19cd360a33164d52610af0f3b452b41a0370f4fd9ed3034df1f85e",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "1f06581b76328601de7774db81db7ceae5a466185e0116f7399d3df7c631c1f3",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "fcbf2b3a9b76b477681fe8b85b732b29f5a5ced611e772aafed8b4dd9d70f8c4",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "50729029a45436718d6b52282ce23750f7e3d90c3e65a9a33bb0d5f74f4d7e5b",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "5455840f0a9803d804d5d9edbfed03db91c55431d45458185809ea15e6cde950",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "7918b61a1cf3397660962cdf02dbf41aa80c437dbafa7c20698adfd0fa980f60",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "14e72118ea30473a8e672e72ec8bf8fe2f80687e41dc3a48c410b91be249f5ca"
+  },
+  "all16ActualPinsMatched": true,
+  "protectedPins": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    }
+  ],
+  "protected8ActuallyMatched": true,
+  "priorTask": "task_518ed4dd2435",
+  "priorDispatch": "ctx_6d1a81780940",
+  "priorActuallySettledExitedReleased": true,
+  "priorWorkerDone": "msg_f42c8ed27e0f",
+  "applyPatchExecutable": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0KzHVrt/apply_patch",
+  "applyPatchActuallyExecutable": true,
+  "reportBasename": "claudecode-concentrated54-source-return-20261121T105205683Z.json",
+  "reportRootModeVerified": "0700",
+  "reportRootOwnerVerified": 1000,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "samePackage": true,
+  "newOwnerOrContract": false,
+  "staticOnly": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "new429MustStop": true,
+  "temporaryHelpersAllowed": false
+}

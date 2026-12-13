@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "navia-hpreview-post-v99-strict-synthetic-plan/v1",
+  "operationId": "hpreview-post-v99-strict-synthetic-20261210T083443Z",
+  "authorizationId": "authorization-hpreview-post-v99-strict-aee3655701d60c43549ffec3ee0aa7fa",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v99-conditional-approval.json",
+    "sha256": "aee3655701d60c43549ffec3ee0aa7fa16b7cc75babf94e20a358bab539ee8e6"
+  },
+  "endpoint": "https://api.deepseek.com/beta/chat/completions",
+  "model": "deepseek-flash",
+  "startAtUtc": "2026-12-10T08:34:41Z",
+  "latestStartAtUtc": "2026-12-10T08:45:43Z",
+  "deleteByUtc": "2026-12-10T08:47:43Z",
+  "credentialPathSha256": "0e845c0986e820cb8346a44401242ac97c32fcd1ae87aee407fc2991dcdff4ff",
+  "parentRecipeSha256": "26ca5a9115613764da316dc241a7f81f8eee1980a2f54b2ea64970ac753d45c5",
+  "pythonSha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+  "nodeSha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d",
+  "attemptStoreIdentity": {
+    "dev": 2096,
+    "ino": 106719,
+    "uid": 1000
+  },
+  "requestSha256": "47a0c02c7b792cdfb3729d5b65649310548b063a195eb8b66d9e6b932c7f765a",
+  "requestBytes": 33366,
+  "evidenceCount": 96,
+  "fixtureSha256": "f29c90422b25ed165447b86a56176c81c480bb526f0aef8b960f0715dbcf269d",
+  "recipeSha256": "14d31d0aa4b80ad31eb61be70b40de634a16f92b54efc3289c68619e25d2a990",
+  "sourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "e019031e63d7062a74760df2aa4891d0841a5b893fc7d991a73f88ce6a407776",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "b250a34d0a6bf50e5765d9647377ae62f6ec6ed62c02c92512a921139e0708c7",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "85d841067e33a81607c658fd0dbd83ae92748f9bcbec8ba5dc63475a19aba990",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py": "f7d4432c1a3e908cd5be30f385766c821cb0923d2a3da9bb254f9566362ebff1",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/verify_v3_execution_control.py": "2302370110da09f5e3b427894013e3675aa9c6a85a510dd6505edb226264ecde",
+    "scripts/verify_v3_stage_packet.py": "3cf3e8345c422625b48ccc5b9c9be36ea985dd638e12b3eaf21582021a341c04",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6/PAYLOAD_MANIFEST.sha256": "819eed5da5b473984a69dff15193a2366e68099792cd7e446b59452bb8b5676d"
+  }
+}

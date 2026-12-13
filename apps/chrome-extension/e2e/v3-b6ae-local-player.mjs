@@ -28,8 +28,6 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { chromium } from "playwright";
-
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EXTENSION_ROOT = path.resolve(HERE, "..");
 
@@ -54,6 +52,28 @@ const BVID = "BV1ZpYd66ELP";
 const CID = "41828944992";
 const PORTAL_HREF = `https://www.bilibili.com/video/${BVID}`;
 const SOURCE = `portal:bilibili:${BVID}:${CID}:p1`;
+
+// Used in the fixture document before any diagnostic data crosses to Node.
+export function projectPlayerTrace(message, response = null) {
+  const request = { type: message.type };
+  if (message.seconds !== undefined) request.seconds = message.seconds;
+  if (message.expectedSourceIdentity !== undefined) request.expectedSourceIdentity = message.expectedSourceIdentity;
+  if (!response) return { message: request, response: null };
+  if (!response.ok) {
+    return { message: request, response: { ok: false, failureCode: response.failureCode } };
+  }
+  const { currentTimeSeconds, durationSeconds, paused, observedAt } = response.value;
+  const playback = { currentTimeSeconds, durationSeconds, paused, observedAt };
+  let value = playback;
+  if (message.type === "navia.media.collectPageContext") {
+    const { platform, adapterId, adapterRevision, canonicalUrl, mediaId, playbackUnitId, part, title, author, transcriptAvailability } = response.value;
+    value = {
+      ...playback, platform, adapterId, adapterRevision, canonicalUrl, mediaId, playbackUnitId,
+      part: { id: part.id, index: part.index, count: part.count, label: part.label }, title, author, transcriptAvailability,
+    };
+  }
+  return { message: request, response: { ok: true, adapterId: response.adapterId, value } };
+}
 
 function fail(message) {
   throw new Error(message);
@@ -170,6 +190,7 @@ function buildPlayerPage() {
     }
   })}</script>
 <script>
+const projectPlayerTrace = ${projectPlayerTrace.toString()};
 window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, workspaceAuthority, fault = null }) => {
   const video = document.getElementById("v");
   const DEADLINE = Date.now() + 20000;
@@ -204,14 +225,23 @@ window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, w
     if (fault === "workspace-refused") throw new Error("owned authority refusal");
     return structuredClone(authority);
   };
-  const handler = window.production.createPageContextMessageHandler(document, ${JSON.stringify(PORTAL_HREF)});
-  // Only Chrome transport is supplied by the fixture. Responses and player
-  // mutation come from the unchanged production handler and portal adapter.
+  const portalHref = ${JSON.stringify(PORTAL_HREF)};
+  // Double only the portal URL and Chrome transport: the real player DOM and
+  // media stay on loopback, while the scoped bridge sees an authoritative URL.
+  const portalDocument = new Proxy(document, {
+    get(target, key) {
+      if (key === "location") return { href: portalHref };
+      const value = Reflect.get(target, key, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+  const handler = window.production.createPageContextMessageHandler(portalDocument, portalHref);
+  // Raw capabilities stay on the transport; the trace receives only projected fields.
   window.chrome = { tabs: {
-    query: async () => [{ id: 7, url: ${JSON.stringify(PORTAL_HREF)} }],
+    query: async () => [{ id: 7, url: portalHref }],
     sendMessage: async (tabId, message) => {
       if (tabId !== 7) throw new Error("unexpected owned tab");
-      const entry = { message: structuredClone(message), response: null };
+      const entry = projectPlayerTrace(message);
       trace.push(entry);
       if (fault === "missing-player" && message.type === "navia.media.seek") video.remove();
       if ((fault === "source-changed-before-seek" && message.type === "navia.media.seek")
@@ -221,7 +251,7 @@ window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, w
       }
       return withDeadline(new Promise((resolve, reject) => {
         const handled = handler(message, {}, (response) => {
-          entry.response = structuredClone(response);
+          entry.response = projectPlayerTrace(message, response).response;
           if (fault === "moved-epoch" && message.type === "navia.media.collectPageContext") {
             identity.binding.authorityEpoch += 1;
           }
@@ -283,7 +313,7 @@ window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, w
       sourceIdentity, target, chapter, "frame", identity
     ), remaining(), "the production controller");
     let observationFailure = null;
-    if (receipt.commandAccepted) {
+    if (receipt.commandAccepted && receipt.observedTimeAvailable) {
       try {
         await withDeadline(new Promise((resolve) => {
           const poll = () => {
@@ -299,7 +329,8 @@ window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, w
     return {
       receipt, trace, workspaceReads, presented, before, after: video.currentTime, seeked,
       observationsBeforeCommand, observationFailure,
-      proofComplete: receipt.targetBound && receipt.commandAccepted && seeked && presented !== null && observationFailure === null,
+      proofComplete: receipt.targetBound && receipt.commandAccepted && receipt.observedTimeAvailable
+        && seeked && presented !== null && observationFailure === null,
       unchanged: original === JSON.stringify({ target, identity, chapter, sourceIdentity }),
       targetSha256: await window.production.target.displaySeekTargetSha256({ ...identity, seekTarget: target })
     };
@@ -314,6 +345,7 @@ window.runProductionSeek = async ({ target, identity, chapter, sourceIdentity, w
 }
 
 async function main() {
+  const { chromium } = await import("playwright");
   const ownedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6ae-local-player-"));
   const profileDir = path.join(ownedRoot, "chrome-profile");
   let context = null;
@@ -548,7 +580,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  main().catch((error) => {
+    process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`);
+    process.exitCode = 1;
+  });
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "navia-scoped-qualification/v1",
+  "audioTiming": {
+    "profile": "bounded-audio-10ms/v3",
+    "totalBudgetMs": 10,
+    "localJumpBudgetMs": 1,
+    "observerWallSeconds": 10,
+    "observerByteLimit": 16777216,
+    "priorAffectedChecks": 215,
+    "realSourceObserved": true
+  },
+  "conceptDiagnosticOwner": {
+    "receiptSha256": "679c4c490c3823e8b44b6d3813063d73bb45b2355536d2af1f1b6c35b1c4416a",
+    "testsPassed": 163,
+    "exitCode": 0,
+    "signal": null,
+    "remainingOwnedProcesses": false,
+    "parentInterrupted": false
+  },
+  "closureDiagnosticOwner": {
+    "receiptSha256": "0d5f5529a06ad8c31d3fa1848c014eeb2edb6e211416239e5439c6851cb66c40",
+    "testsPassed": 61,
+    "exitCode": 0,
+    "signal": null,
+    "remainingOwnedProcesses": false,
+    "parentInterrupted": false
+  },
+  "nativeConsumers": {
+    "testsPassed": 54,
+    "scope": "actual native ASR1, whole display-worker52, selected download1"
+  },
+  "runtimeEnvironment": {
+    "testsPassed": 9
+  },
+  "s5": {
+    "freshControls": 2,
+    "unchangedPriorCasesReused": 18,
+    "newWhole20Claimed": false
+  },
+  "prelaunchGovernance": {
+    "testsPassed": 59,
+    "subtestsPassed": 85,
+    "exitCode": 0
+  },
+  "cleanupCorrection": {
+    "testsPassed": 53,
+    "humanPreview": 30,
+    "actionLedger": 11,
+    "stageAObservation": 12,
+    "exitCode": 0,
+    "sourceSha256": "7aa8458b7e1c3a3bc4f1355915fb19f8f66b756c089a3ac483d0563ae9bcd5d5",
+    "testSha256": "e9631e8bfaf78cfc42f02793c7aae6f42f5850b57fb94f523f9cfac810a8e902",
+    "initialNewAssertionFailures": 4,
+    "initialFailureCause": "new test miscounted existing pre-cleanup reconciliation; fixed expectations only",
+    "lateCompletionNegative": true
+  },
+  "wholeProjectPassClaimed": false
+}

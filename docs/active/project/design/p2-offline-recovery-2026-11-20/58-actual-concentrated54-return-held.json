@@ -1,0 +1,404 @@
+{
+  "schemaVersion": "navia-p2-concentrated54-source-held/v1",
+  "atUtc": "2026-11-21T11:31:45.641Z",
+  "taskId": "task_7f43ae07c3de",
+  "dispatchId": "ctx_057d61a87577",
+  "workerDone": "msg_7d8bbcca2dee",
+  "reportedOutcome": "succeeded_STATIC_only",
+  "before": "docs/active/project/design/p2-offline-recovery-2026-11-20/56-concentrated54-before-admission.json",
+  "afterPins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "8a169f7dd0ccfaa2ffda2beccbbc19d1d1511f3357442ff737696d8cdb901e33",
+    "recorder_test.py": "26e25c24d6d4aa2a6fd63ef18694d6614eb6476716daa3e3671aa3a37d500ad5",
+    "run_once.py": "91e4368f3c1fec14eaec457a8c397583b114c5286697a350b6f9ae90b6e87011",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "138e07aefa635f22e1fbc937fcc1b6e7c68929b4d6095b611050a0170fe1419e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "c824cc1370dbf78e078b1fcd35ad68ddb2a5ed40785f286f9e55f729c1317f1a",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "87e91554a7e1dde5e9329c3be852db84dcfd1a95a5fe96f3c85002872352fd93",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "2a96db2047f3e544ab62acaecb97d5d9ba7e9d04efbea0e3e020596d22ec4756",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "67bb27a776ba43a4090e53a389e16d07f2225df0fe19b6427af7af2b4b29b454",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "6f686adb53bf66b74e784159db80b06085f935217d9bb8e0e66d379dbac1a527"
+  },
+  "all16ActualBeforeAfterMatched": true,
+  "protected8ActuallyMatched": true,
+  "changedPathCount": 11,
+  "privateReportSha256": "43ffced045377ba3c66fce8167b1cbaf1ad9bbc048712d96d636ccd8330f1fc8",
+  "reportModeVerified": "0600",
+  "reportOwnerVerified": 1000,
+  "reportRootModeVerified": "0700",
+  "staticChecksReported": {
+    "gitActions": 0,
+    "liveWindowsChromeRuntimeProviderNetworkMediaCookieKeyModel": 0,
+    "nodeCheck": {
+      "command": "node --check <path>",
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "paths": [
+        "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+        "scripts/stage_b_b5_3/sequencer.mjs",
+        "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "scripts/stage_b_b5_3/lib/review_capture.mjs",
+        "scripts/stage_b_b5_3/production_preflight.mjs",
+        "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+        "scripts/stage_b_b5_3/lib/schema_validator.mjs",
+        "scripts/stage_b_b5_3/lib/display_v2.mjs",
+        "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+        "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+        "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs"
+      ]
+    },
+    "nodeTestFrameworkExportProbe": "node --version v22.22.1 and the node:test export surface (afterEach) checked in memory; no target module was imported",
+    "privateMainGuardWrapperPreparePreflightRunnerSequencer": 0,
+    "pythonAst": {
+      "command": "ast.parse(source) without target import and without bytecode",
+      "exits": [
+        0,
+        0
+      ],
+      "paths": [
+        "run_once.py",
+        "recorder_test.py"
+      ]
+    },
+    "scopedDiffCheck": {
+      "command": "git diff --check -- scripts/stage_b_b5_3/ apps/chrome-extension/e2e/",
+      "exit": 0
+    },
+    "targetImports": 0,
+    "targetTests": 0
+  },
+  "payloadsReported": {
+    "BENIGN_CHILD_PROGRAM": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+    "BENIGN_PAYLOAD": "1f0724203b74314344c129bce232607eaef5dd950de050537a50a300b924d48a",
+    "BENIGN_RUNNER_RUNTIME_PROGRAM": "5f70596c3ca51425e32748cd052bf830823a092423927a6a239ed9ce8c44900f",
+    "BENIGN_RUNTIME_CHILD_PROGRAM": "7ef3f350a756b59b676ea4350ee48c482e330f63cb3c06cc1638c9c53c041741",
+    "BENIGN_TEMPTING_VALID_OUTPUT_PROGRAM": "742d9751e733bbb8b6852be6edbbb16cac66107085f57c8b32bbdfb86fdeb582",
+    "CONTROLLER_PAYLOAD": "7b9d764a9dc01fd57f9f34cedcdf9137fb195f11ca0abd62b0fc7ecd0ee7f60e",
+    "FLOW_SCENARIO_PROGRAM": "6d528abec4941d23c2540f20a3e7090d4802da5af5f069556d127e9b2e4d8a04",
+    "RECORDER_WORKER_PAYLOAD": "3d92c89493affe6c97149351b06e70800d161f530af2e50850f2b5853b3839fe",
+    "RELEASE_PAYLOAD": "75a5e8e0bb37d632f600f1902e74cba4b057d13d661f63d8c59fc56bac057701",
+    "convention": "sha256 of the exact literal string value; the python values are the content of the r''' block"
+  },
+  "findingMapReported": [
+    {
+      "callsite": "the two group cases of the private2 suite",
+      "correction": "the undefined session of the group member identity is replaced by the ESTABLISHED session of the live process, the retained controller identity is validated before the group is resolved, the birth and the session of every member are recorded BEFORE it is signalled, the identity is rechecked immediately before every TERM and every KILL, the terminal of every terminated member is observed inside the remaining wall and the result reports the terminated, the refused and the unobserved members",
+      "finding": "54/private1 group control",
+      "owner": "recorder_test.py kill_owned_group_members",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the group cases assert the terminated members and that no member is unobserved; the refusal and the UNKNOWN are explicit negative facts"
+    },
+    {
+      "callsite": "every direct os.kill, Popen terminate/kill and send_signal of the test drivers, the helpers, the controller and the failure finalizers",
+      "correction": "every external signal now goes through a retained identity (the durable owner_session fact after the detachment, the acquisition identity otherwise) and every signal is validated immediately before it is sent; the self-signals of the synchronized barrier inside the worker are the child's own process and carry no external ownership",
+      "finding": "54/private2 all signal sites",
+      "owner": "recorder_test.py owned_stop_signal / terminate_owned_process / terminate_worker / terminate_owned_identities / kill_owned_group_members and the CONTROLLER_PAYLOAD terminate_acquired",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the occurrence table below lists every remaining direct signal with its authority; each case asserts that the owned signal was delivered"
+    },
+    {
+      "callsite": "the custody fallback, the identity refusal and the controller publication failure",
+      "correction": "an absent custody publication is a fact of the case while an unreadable or invalid one is a reported negative fact, a live process whose identity does not match is reported as a refusal instead of being skipped, the controller terminates the ACQUIRED recorder before it exits and both controller consumers assert the ACTUAL exit of the controller",
+      "finding": "54/private3 custody and refusal",
+      "owner": "recorder_test.py terminate_owned_resources / terminate_owned_identities / the CONTROLLER_PAYLOAD write_custody and the controller consumers",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the cleanup failures are asserted by finalize_owned_cleanup and the controller cases assert the non-zero exit"
+    },
+    {
+      "callsite": "every wait and every finalizer of the private2 suite and of the owner",
+      "correction": "the graceful stop never consumes the whole wall (the KILL and the observation keep the reserved budget), the fixed 5/10/15 s waits and the fixed 10 s post-KILL wait of the owner are gone, the post-KILL observation shares the remaining budget of the source and a CONTROL FLOW exception (the watchdog of the case) is never swallowed by a production BaseException handler",
+      "finding": "54/private4 inclusive 30s",
+      "owner": "recorder_test.py CaseDeadline / terminate_worker / terminate_owned_process and run_once.py the bounded owned shutdown and every BaseException handler",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the case watchdog still arms at 30 s and the failure cleanup is inside the same wall; the owner re-raises the control flow exception after the ordinary handling"
+    },
+    {
+      "callsite": "every finally block of the stop, controller, refusal and lifecycle cases",
+      "correction": "the worker, the detached recorder and the candidate children are cleaned INDEPENDENTLY, a raising or a control-flow failure of one cleanup never skips the others, every negative outcome is collected and asserted and the initiating cause of the case is preserved as the cause of the cleanup failure",
+      "finding": "54/private5 all finalizers",
+      "owner": "recorder_test.py finalize_owned_cleanup",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "each case asserts the collected cleanup failures and the pending exception is chained, never erased"
+    },
+    {
+      "callsite": "startIsolatedRuntime and the main flow that asks whether a REAL owned child is configured",
+      "correction": "the configured command and its arguments are bound ONCE at the module level and the local shadowing declaration is removed, so no caller can reference an undefined identifier and the owned-child producer is reachable",
+      "finding": "54/repository1 identifier",
+      "owner": "run_one_bvid.mjs the module level binding of the test Runtime command and arguments",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the runner-owned Runtime cases and the unobserved-terminal case now reach the spawn instead of failing with a ReferenceError"
+    },
+    {
+      "callsite": "the acceptance route and the committed operation route of the double",
+      "correction": "the double writes the durable journal of the task and the operation at the private diagnostic path with the frozen row shape (sequence, event, count, stage, operationId): the acceptance RESERVES the operation and the committed operation publishes the decode attempt and the published PNGs; the reader and the projector are unchanged and never forgive an absent journal",
+      "finding": "54/repository2 durable journal",
+      "owner": "b6_runtime_double.mjs the synthetic producer of the display journal",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the green, the cancellation and the refusal cases read the projected ledger events of the journal; an absent or corrupt journal stays an explicit refusal"
+    },
+    {
+      "callsite": "the cleanup severity of the finalizer and the journal projection of the v2 block",
+      "correction": "the cleanup severity no longer REPLACES the initiating cause (the capture refusal survives beside the failed cleanup) and a journal refusal is retained as an explicit negative fact that never replaces the initiating cause",
+      "finding": "54/repository3 failure precedence",
+      "owner": "run_one_bvid.mjs the finalizer of the source",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the paired refusal case asserts the initiating capture code, the retained cleanup failure and the failed disposition of the same run"
+    },
+    {
+      "callsite": "the dependency status route, the batch closeout of the flow and the custody of the flow",
+      "correction": "the synthetic dependency status carries the EXACT product shape (the four frozen dependency ids, their frozen kinds, modes, scopes and digests, the depgen generation and the route readiness), the batch closeout calls the REAL owned batch removal and the scenario publishes the FILESYSTEM fact of the batch root, and a new missing-receipt scenario terminates the owned preflight child before it publishes its receipt",
+      "finding": "54/repository4 preflight fixture",
+      "owner": "real_branches.node-test.mjs the benign Runtime child and the flow scenario",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the green case asserts that the owned batch is really gone from the disk, the unknown-custody case asserts that it really stays and the new missing-receipt case asserts the absent receipt, the retained batch and the forbidden sequencer"
+    },
+    {
+      "callsite": "the health request wall, the stop owner and the receipt of the preflight",
+      "correction": "the request wall is bounded by BOTH its own bound and the REMAINING 180 s startup (a request never grants a fresh window beyond the deadline it already consumed), the stop owner measures its own TOTAL shutdown and the receipt carries the measured milliseconds with the 4000 ms bound",
+      "finding": "54/repository5 preflight time and finality",
+      "owner": "preflight_runtime.mjs and production_preflight.mjs",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the three stop controls assert the measured shutdown: the observed cases inside the bound and the ignored-signal case with the bound really exhausted and an explicit UNKNOWN terminal"
+    },
+    {
+      "callsite": "the ownership of the durable destination and the publication of the accepted operation",
+      "correction": "the pre-task transition is defined PRECISELY (a destination of an earlier stage carries the exact value of the fields its own stage knew and no value for the fields a later stage learns), a null task is never a wildcard, every persisted task and resource identity is compared once known, a dedicated seam refuses ONLY the acceptance publication after an initially successful custody publication and two dedicated seams publish a same-source foreign task or a foreign resource",
+      "finding": "54/repository6 custody acceptance",
+      "owner": "run_one_bvid.mjs the durable recoverable identity",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "three new cases assert the exact custody cause, the zero polls, the single owned cancellation, the failed disposition and the zero completion, and the foreign destination survives untouched"
+    },
+    {
+      "callsite": "the startup rejection of the browser and the late context close of the Linux transport",
+      "correction": "the Linux late-context close failure is PROPAGATED with the refusal instead of being swallowed, the startup cleanup facts of the acquired chrome travel with the rejection even when no handle was returned and the runner reads the cleanup failure of the rejection into its own cleanup severity",
+      "finding": "54/repository7 startup cleanup",
+      "owner": "chrome.mjs launchOwnedChrome, browser_launch.mjs launchOwnedBrowser and run_one_bvid.mjs the catch of the source",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the retained cleanup facts of the established-handle case and of the startup cases are asserted; the propagation itself is static"
+    },
+    {
+      "callsite": "every refusal of the validator and the ordinary refusals of the capture",
+      "correction": "every refusal of the validator (input, output, stderr, invalid verdict, unknown category, error, nonzero, cancel and timeout) carries the actual or UNKNOWN childTerminal, the ordinary refusals of the capture carry the terminal of the validation child as well and an UNKNOWN validator terminal RETAINS the possibly used owned staging instead of removing it",
+      "finding": "54/repository8 schema finality",
+      "owner": "schema_validator.mjs and display_capture.mjs",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the validator cases assert the terminal of the cancelled, the errored and the never-closed child, and the new tempting case asserts that a child which failed and then answered perfectly with a zero exit is still refused"
+    },
+    {
+      "callsite": "every case of the Node suite",
+      "correction": "the watchdog of a case is DISARMED after EVERY case (a file level afterEach hook and the arming of a new case), a watchdog can never fire inside a later case, the graceful stop of the finalizer reserves the KILL and the observation inside the remaining wall, the terminal is observed after the escalation and every negative cleanup outcome is collected and asserted after the case",
+      "finding": "54/repository9 test watchdog",
+      "owner": "real_branches.node-test.mjs caseDeadline, terminateOwnedChild and the file level afterEach hook",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the afterEach hook asserts the collected cleanup failures of every case"
+    },
+    {
+      "callsite": "the repeated stop of the sequencer and the SQLite poll children of the runner",
+      "correction": "the adjacent identical SIGTERMs are replaced by a MIXED signal chain that follows the ACKNOWLEDGEMENT of the first signal, the runner publishes the ACTIVE state of every owned poll child when the administrative stop is DELIVERED (never at the spawn alone) and the cleanup stop is paired with a genuinely successful control of the SAME runner that is released instead of stopped",
+      "finding": "54/repository10 acknowledgement",
+      "owner": "real_branches.node-test.mjs and run_one_bvid.mjs",
+      "state": "WRITTEN_STATIC_NOT_EXECUTED",
+      "writtenObservableProof": "the sequencer case asserts the acknowledgement chain and that the second signal started no second stop, the authority and media-task poll cases assert that the child active at the stop is the SAME acknowledged child through the actual close and the new control case asserts a zero exit and a completion"
+    }
+  ],
+  "callsiteAuditReported": [
+    {
+      "authority": "the child signals ITS own process at a named durable boundary",
+      "file": "recorder_test.py",
+      "kind": "self signal",
+      "site": "the four synchronized barriers of RECORDER_WORKER_PAYLOAD",
+      "totalBound": "the case wall of 30 s"
+    },
+    {
+      "authority": "the RETAINED identity of the acquired worker (pid, birth, session) captured at the acquisition",
+      "file": "recorder_test.py",
+      "kind": "signal",
+      "site": "CONTROLLER_PAYLOAD terminate_acquired",
+      "totalBound": "2 s observation then one SIGKILL"
+    },
+    {
+      "authority": "a fresh validation of the retained birth AND the established session",
+      "file": "recorder_test.py",
+      "kind": "signal",
+      "site": "signal_owned",
+      "totalBound": "the caller's wall"
+    },
+    {
+      "authority": "the durable owner_session fact after the detachment, the acquisition identity otherwise",
+      "file": "recorder_test.py",
+      "kind": "signal",
+      "site": "owned_stop_signal",
+      "totalBound": "the caller's wall"
+    },
+    {
+      "authority": "the retained identity of the owned process",
+      "file": "recorder_test.py",
+      "kind": "signal and wait",
+      "site": "terminate_owned_process",
+      "totalBound": "the waitable remainder then the remaining wall"
+    },
+    {
+      "authority": "the retained controller identity plus the retained birth and session of every member",
+      "file": "recorder_test.py",
+      "kind": "signal and wait",
+      "site": "kill_owned_group_members",
+      "totalBound": "the waitable remainder, then the remaining wall for the post-KILL observation"
+    },
+    {
+      "authority": "the retained identity of the worker",
+      "file": "recorder_test.py",
+      "kind": "signal and wait",
+      "site": "terminate_worker",
+      "totalBound": "the waitable remainder, then the remaining wall"
+    },
+    {
+      "authority": "the retained identity of every owned process",
+      "file": "recorder_test.py",
+      "kind": "signal and wait",
+      "site": "terminate_owned_identities",
+      "totalBound": "the case wall; the post-KILL observation shares the remaining wall"
+    },
+    {
+      "authority": "the independent cleanups of the worker, the detached recorder and the candidate children",
+      "file": "recorder_test.py",
+      "kind": "finalizer",
+      "site": "finalize_owned_cleanup",
+      "totalBound": "the case wall; a control-flow exception is raised after every attempt"
+    },
+    {
+      "authority": "the OwnedTracker of the child (the only owner of a signal)",
+      "file": "run_once.py",
+      "kind": "signal and wait",
+      "site": "the bounded owned shutdown of the child",
+      "totalBound": "STOP_GRACE_SECONDS and then the REMAINING wall of the source"
+    },
+    {
+      "authority": "the owned child of the poll",
+      "file": "run_one_bvid.mjs",
+      "kind": "signal and wait",
+      "site": "runOwnedSqliteQuery",
+      "totalBound": "the bounded escalation of the poll"
+    },
+    {
+      "authority": "the owned Runtime child",
+      "file": "run_one_bvid.mjs",
+      "kind": "signal and wait",
+      "site": "the owned Runtime cleanup of the finalizer",
+      "totalBound": "4000 ms per attempt inside the case wall"
+    },
+    {
+      "authority": "the accepted operation identity",
+      "file": "run_one_bvid.mjs",
+      "kind": "bounded request",
+      "site": "the display operation cancellation",
+      "totalBound": "the existing bounded deadline of the route"
+    },
+    {
+      "authority": "the owned Runtime child",
+      "file": "preflight_runtime.mjs",
+      "kind": "signal and wait",
+      "site": "stopOwnedPreflightRuntime",
+      "totalBound": "4000 ms TOTAL with one escalation and no second window"
+    },
+    {
+      "authority": "the owner of the child",
+      "file": "preflight_runtime.mjs",
+      "kind": "bounded request",
+      "site": "the health request",
+      "totalBound": "min(15000 ms, the remaining 180 s startup)"
+    },
+    {
+      "authority": "the owned validation child",
+      "file": "schema_validator.mjs",
+      "kind": "signal and wait",
+      "site": "the validation transport",
+      "totalBound": "20 s wall, a 2000 ms cancellation grace inside it and no post-wall grace"
+    },
+    {
+      "authority": "the owned chrome handle",
+      "file": "browser_launch.mjs",
+      "kind": "signal",
+      "site": "the owned tree termination",
+      "totalBound": "the startup of the owner"
+    },
+    {
+      "authority": "the acquired browser and the owned tree",
+      "file": "chrome.mjs",
+      "kind": "signal and wait",
+      "site": "the ONE shared awaited close",
+      "totalBound": "the single memoized promise"
+    },
+    {
+      "authority": "the owned child of the case",
+      "file": "real_branches.node-test.mjs",
+      "kind": "signal and wait",
+      "site": "terminateOwnedChild",
+      "totalBound": "the waitable remainder, then the reserved KILL and observation"
+    },
+    {
+      "authority": "the ACTIVE bound of the case",
+      "file": "real_branches.node-test.mjs",
+      "kind": "wait",
+      "site": "the case watchdog",
+      "totalBound": "30 s TOTAL, disarmed after every case"
+    },
+    {
+      "authority": "the owned preflight child of the scenario (one exact pid)",
+      "file": "real_branches.node-test.mjs",
+      "kind": "signal",
+      "site": "the flow scenarios",
+      "totalBound": "the case wall"
+    },
+    {
+      "authority": "the owned sequencer child of the case",
+      "file": "real_branches.node-test.mjs",
+      "kind": "signal",
+      "site": "the sequencer cases",
+      "totalBound": "the 3 s escalation of the sequencer inside the case wall"
+    }
+  ],
+  "limitations": [
+    "EVERYTHING HERE IS WRITTEN, NOT EXECUTED. No target test ran, no target module was imported, no bytecode was produced, no private main, guard, wrapper, prepare, preflight, runner, sequencer, native, Windows, Chrome, real Runtime, network, Provider, media, Cookie, key, model or live action happened. No candidate was admitted, no visible candidate, host, sentinel, B7 or Stage C happened.",
+    "There is NO behaviour PASS, NO stage PASS and NO V3 PASS. Every barrier, acknowledgement, receipt, ledger row, cleanup result and exit is a STATIC expectation over the actual production admission, prerequisite, barrier, consumer and finalizer paths.",
+    "The successful control of the cleanup-stop case uses the v2 family of the SAME runner: the v1 family of that case is NOT proven to complete successfully and the pairing is therefore over the runner identity and the cleanup owner, not over the display family.",
+    "The v1 green completion of the runner is not proven: the review capture of the v1 family is driven directly by its own case and never through the runner in this package.",
+    "The afterEach hook of the Node suite asserts the collected cleanup failures of a case. When the body of a case already failed, the cleanup assertion is reported in addition to the original failure.",
+    "The measured total shutdown of the ignored-signal case is asserted with a 50 ms tolerance for the granularity of the timer that exhausts the 4000 ms bound.",
+    "The production preflight needs the product ffmpeg and ffprobe on the host: the receipt of the green preflight depends on that external prerequisite and it is not a defect of this package.",
+    "The 26 unapproved temporary helpers of the earlier chain remain NONCOMPLIANT: they were neither executed nor used as proof or source, no prefix cleanup was performed and no new helper was created in this chain.",
+    "The USER exact scope stays the sixteen approved paths of 32/31: eleven paths changed, five are byte-identical and no new owner, contract, file, stage, threshold, registry or protocol was introduced.",
+    "The pre-existing generated extension edits and every already dirty document were left alone; no public contract, quality threshold, task8/request/byte limit, fixed registry or review protocol was mutated.",
+    "Method custody stays separate from the technical qualification: every manual source edit of this chain used the admitted apply_patch executable and the earlier Edit-method deviation of the prior chain is retained as history.",
+    "The prior 429 stop, the two refused attempts, the spent operation 313 and its UNKNOWN original exit, the old lateness, the NONCOMPLIANT records, the negative and UNKNOWN records, the skipped qualifications and the Nov-27 deadline are unchanged.",
+    "Qualification still requires an actual concentrated NONCONTRIBUTOR readiness and the actual current source, module, literal and unchanged-guard binding before any affected-stage qualification; no per-bug full Runtime, StageB or relay gate is authorized from this handover."
+  ],
+  "sourceHeld": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "behaviorPass": false,
+  "independentReady": false,
+  "priorFailuresUnknownAndMethod26Retained": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

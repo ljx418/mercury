@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-hpreview-material-change/v1",
+  "basisRunId": "gc-b6b-20261206T150309Z",
+  "priorRefusal": null,
+  "basis": "verified_code_change",
+  "verification": [
+    "Exact independent product old-fail/new-pass background owner registration regression; 50 owner tests, 39 adjacent tests and extension typecheck passed.",
+    "Fresh isolated WXT build changed only background.js; both product source pins and exact executable build were independently reviewed.",
+    "One separately accounted local Chromium qualification passed with the exact extension worker, observed close, no residual root and the unchanged host build.",
+    "Consumed v65 cancellation actor and stable failure code remain unknown; this is evidence of a reproduced material correction, not retrospective attribution."
+  ],
+  "sourceDelta": [
+    {
+      "path": "apps/chrome-extension/chrome-mv3-unpacked/background.js",
+      "beforeSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+      "afterSha256": "90de9bec4ecb3c8cd6a9f9ce8a8d8d4dc939902046c04aa327f4f0eaec156797"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-hpreview-synthesis-neutral-plan/v1",
+  "diagnosticId": "hpreview-synthesis-neutral-20261206T180800Z",
+  "authorizationId": "authorization-hpreview-synthesis-neutral-20261206T180800Z",
+  "basisRunId": "gc-b6b-20261206T165407Z",
+  "successorRunId": "gc-b6b-20261206T182600Z",
+  "recipientConfigSha256": "9a99fad9a72b7bb81362c876380c4c8f62a429f67644f40dcb32f7dbfdfe9fdc",
+  "notBeforeUtc": "2026-12-06T18:08:00.000Z",
+  "expiresAtUtc": "2026-12-06T18:13:00.000Z",
+  "requestBudget": 1,
+  "retries": 0,
+  "sharedStartNumber": 8,
+  "claimStoreIdentity": {
+    "dev": 2096,
+    "ino": 162489,
+    "uid": 1000
+  },
+  "pythonIdentity": {
+    "present": true,
+    "executable": true,
+    "binarySha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "implementation": "cpython",
+    "version": "3.12.3",
+    "distributionCount": 69,
+    "distributionsSha256": "aeb509756db1698d221127f01fa48221a36a671877a7bcace0655f7d9c1a2877",
+    "requiredMissingCount": 0
+  },
+  "sourcePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs": "617cc577e79f1892980b7366258dc9ca1c94688ec5775ca59376229111a0ac2a",
+    "scripts/stage_b_b5_3/lib/candidate_dependencies.mjs": "bbc92082581240dd832db443b3252f72a964c9e7d605d9b6988077e8e0effc0c",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "6e15e55e7d869dfb15cda805799a83cdfbf831c387c03f11d28e6072d8122b66",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/lib/preview_standing_window.mjs": "7205f947b0528c376b1916c0e6a5bff840cce4b9e02784500a07011529091b7a",
+    "scripts/stage_b_b5_3/lib/strict_json.mjs": "c337978925a82da63f1125d77a00e3f5d14ba39dd595417517943205a1aa65c2",
+    "scripts/stage_b_b5_3/provider_synthesis_neutral_diagnostic.mjs": "26b6dfb96dfcca9752937c34bda325636f519602d93a0a99b6424141bca3f486",
+    "scripts/verify_v3_execution_control.py": "567cf6964cdb3195de667aa326352bc9fe392951893b31c00543f681a49a4559",
+    "scripts/verify_v3_stage_packet.py": "28889a9e53ea9d7c9dbfc53d67259411bbd4e518652e87a48140efa73ebcecaf",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "services/local-runtime/navia_runtime/provider_settings.py": "97364e38956df271480b74bfa50953fb011ceb27aeae42b0215326e603dcd698",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py": "6bd586bb9d15ff1b3743a14db9898141755ecd71ee441c75e85a053d256aca06",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "c988d203ff5fb9a054809355de44ab4b8f629e700996bcd07da0eeb9d278e315",
+    "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py": "671a79d3f3c4f02ceea274d15866664a1b8c55791459b9ecf8aec34dfbb5e1d9",
+    "services/local-runtime/scripts/v3_grounded_synthesis_neutral_child.py": "e26cd4183531a1180fc7b157f9c3ee85ac30b71712b7b6684165e5cc812f74ac"
+  }
+}

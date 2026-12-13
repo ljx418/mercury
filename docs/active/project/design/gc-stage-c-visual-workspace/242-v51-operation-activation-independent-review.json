@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "navia-hpreview-activation-control-independent-review/v1",
+  "result": "READY",
+  "reviewerAgentId": "Codex",
+  "review": {
+    "independent": true,
+    "reviewer": {
+      "agentId": "Codex",
+      "role": "independent_read_only_reviewer"
+    },
+    "executionControl": {
+      "path": "docs/active/project/design/v3-execution-control.json",
+      "sha256": "768a9788ec93510c44c80903670abd822a26f20f69dd524994b13fc4b69668bb"
+    },
+    "stageControl": {
+      "path": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+      "sha256": "2e0af61f7928e5096a603dc8a5227e07a7e2f9d8ecc1f0ca956e47367af6fbc3",
+      "manifest": "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+      "manifestSha256": "65559d6a03670dcebf9f448e2d0df7ea2c734f70592bc05812892036b9e14111",
+      "manifestEntryMatchesStageControl": true
+    },
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-reviewed.json",
+      "sha256": "b54ad745a5a86444e830a7661c8622b42140b170636b9163f1dd051254118b46",
+      "runId": "gc-b6b-20261204T054336Z",
+      "authorizationId": "authorization-hpreview-c3b-20261204T054336Z",
+      "timesCanonicalWholeSecondUtc": true,
+      "scope": {
+        "order5": "full",
+        "order6": "core_conditional",
+        "totalRequestsMaximum": 16,
+        "graphMaximum": 1,
+        "browserMaximum": 1,
+        "cookieReadsMaximum": 1,
+        "mediaTasksMaximum": 2,
+        "downloadsMaximum": 2,
+        "retries": 0,
+        "reserves": 0,
+        "substitutions": 0,
+        "concurrency": 0,
+        "headless": 0,
+        "installation": 0
+      },
+      "trustedGraphConsentRequired": true,
+      "sourceAndContractDigestsMatchControl": true,
+      "stagePass": false
+    },
+    "planReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v51-independent-review.json",
+      "sha256": "8fd0f59bc511ec86fe0ab0896ff6a540ba7dd6c800df601ebe8d351611f2763f",
+      "reviewedPlanDigestMatches": true,
+      "stagePass": false
+    },
+    "oldV47RemainsSpent": true,
+    "stagePacketHistoricalBindingVerified": true,
+    "stagePacketCurrentBindingVerified": true,
+    "budgetsAndOptionBVerified": true,
+    "trustedProductClickRequired": true,
+    "noRetryReserveSubstitutionOrConcurrency": true,
+    "currentBlockerAndNoActionStatusVerified": true,
+    "findings": []
+  },
+  "activation": {
+    "authorized": false,
+    "active": false
+  },
+  "actions": {
+    "browser": false,
+    "cookie": false,
+    "provider": false,
+    "runtime": false,
+    "media": false,
+    "grant": false,
+    "root": false,
+    "otherLiveAction": false,
+    "actionCount": 0
+  },
+  "stagePass": false,
+  "liveActions": false
+}

@@ -147,6 +147,28 @@ describe("the processing owner guard", () => {
     expect(cancelled).toEqual([]);
   });
 
+  it.each([
+    ["https://www.bilibili.com/video/BV11other?p=1", "different-video"],
+    ["https://www.bilibili.com/video/BV11owned?p=2", "different-part"],
+    ["https://www.bilibili.com/video/BV11owned?p=1&p=2", "ambiguous-part"],
+    ["https://www.bilibili.com/video/BV11owned?p=bogus", "invalid-part"],
+    ["https://www.bilibili.com/video/BV11owned?p=bogus%3Ap2", "invalid-part"],
+    ["about:blank", "non-media"],
+  ])("preserves the existing cancellation and records only a category for %s", async (url, kind) => {
+    const onCancellationStart = vi.fn();
+    const cancelTask = vi.fn(async () => ({}));
+    const guard = new PortalProcessingOwnerGuard({
+      resolveTab: async tabId => ({ id: tabId, url: TAB_URL }),
+      verifyRuntimeTask: async () => true,
+      cancelTask, onCancellationStart, verifyTerminalEvidence: async () => false,
+      tabEventEpoch: () => 0,
+    });
+    await expect(guard.register({ taskId: TASK_ID, sourceIdentity: SOURCE_IDENTITY, tabId: 7 })).resolves.toBe(true);
+    expect(guard.onTabUpdated(7, { url })).toBe(true);
+    expect(onCancellationStart).toHaveBeenCalledExactlyOnceWith(TASK_ID, "source-changed", kind);
+    expect(cancelTask).toHaveBeenCalledExactlyOnceWith(TASK_ID);
+  });
+
   it("unregisters only with the actual terminal evidence", async () => {
     const { guard } = harness();
     await guard.register({ taskId: TASK_ID, sourceIdentity: SOURCE_IDENTITY, tabId: 7 });
@@ -187,6 +209,86 @@ describe("the processing owner guard", () => {
     await guard.register({ taskId: TASK_ID, sourceIdentity: SOURCE_IDENTITY, tabId: 7 });
     expect(() => guard.onTabRemoved(7)).not.toThrow();
     expect(cancelled).toEqual([TASK_ID]);
+  });
+});
+
+/**
+ * The SINGLE owner of the "does this tab event invalidate an in-flight
+ * registration" decision.  The Background listener advances the tab event
+ * epoch exactly when this owner says so, so the rule has ONE implementation.
+ */
+describe("the invalidation decision of a tab event", () => {
+  const SAME_MEDIA_URL = "https://www.bilibili.com/video/BV11owned?p=1&t=42";
+  const OTHER_BVID_URL = "https://www.bilibili.com/video/BV11other?p=1";
+  const OTHER_PART_URL = "https://www.bilibili.com/video/BV11owned?p=2";
+  const NONCANONICAL_URL = "https://example.com/video/BV11owned?p=1";
+
+  // The tab is ALREADY OBSERVED at the canonical media by its real page load.
+  function observedGuard() {
+    const created = harness();
+    expect(created.guard.onTabUpdated(7, { status: "loading", url: TAB_URL })).toBe(true);
+    return created.guard;
+  }
+
+  it("invalidates a LOADING event of the SAME canonical media", () => {
+    expect(observedGuard().onTabUpdated(7, { status: "loading", url: TAB_URL })).toBe(true);
+  });
+
+  it("keeps a URL-ONLY event of the SAME canonical media of an already observed tab", () => {
+    expect(observedGuard().onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(false);
+  });
+
+  it("invalidates a URL-ONLY event of a tab that was NEVER observed", () => {
+    // The previous state is MISSING: safety is never inferred.
+    expect(harness().guard.onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(true);
+  });
+
+  it("invalidates a URL-ONLY event of another BVID", () => {
+    expect(observedGuard().onTabUpdated(7, { url: OTHER_BVID_URL })).toBe(true);
+  });
+
+  it("invalidates a URL-ONLY event of another part", () => {
+    expect(observedGuard().onTabUpdated(7, { url: OTHER_PART_URL })).toBe(true);
+  });
+
+  it("invalidates a URL-ONLY event of an UNKNOWN, noncanonical URL", () => {
+    const guard = observedGuard();
+    expect(guard.onTabUpdated(7, { url: NONCANONICAL_URL })).toBe(true);
+    // The unknown URL is now the observed state: the previous canonical media
+    // is no longer provable.
+    expect(guard.onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(true);
+  });
+
+  it("invalidates an event that carries a status with its URL", () => {
+    expect(observedGuard().onTabUpdated(7, { status: "complete", url: SAME_MEDIA_URL })).toBe(true);
+  });
+
+  it("invalidates the A -> B -> A sequence", () => {
+    const guard = observedGuard();
+    expect(guard.onTabUpdated(7, { url: OTHER_BVID_URL })).toBe(true);
+    // The observed state is now B: the return to A is a REAL change.
+    expect(guard.onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(true);
+  });
+
+  it("never invalidates by an event of ANOTHER tab", () => {
+    const guard = observedGuard();
+    expect(guard.onTabUpdated(9, { status: "loading", url: OTHER_BVID_URL })).toBe(true);
+    expect(guard.onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(false);
+  });
+
+  it("never invalidates an event that carries neither a URL nor a loading status", () => {
+    // The guard reads ONLY `status` and `url`; a real event may carry other
+    // cosmetic keys, which never invalidate.
+    const titleOnly = { title: "a title" } as unknown as { status?: string; url?: string };
+    expect(observedGuard().onTabUpdated(7, titleOnly)).toBe(false);
+    expect(observedGuard().onTabUpdated(7, { status: "complete" })).toBe(false);
+  });
+
+  it("invalidates a URL-ONLY event of a tab whose observation was removed", () => {
+    const guard = observedGuard();
+    guard.onTabRemoved(7);
+    // The removal erased the observation: the state is MISSING again.
+    expect(guard.onTabUpdated(7, { url: SAME_MEDIA_URL })).toBe(true);
   });
 });
 
@@ -366,6 +468,7 @@ describe("the ACTUAL Background listeners", () => {
     listeners: Map<string, Listener[]>;
     requests: string[];
     authorityRequests: number;
+    setTabUrl: (url: string) => void;
     cancelGate: { release: () => void; fail: () => void; releaseAuthority: () => void };
     pending: Promise<void>[];
   };
@@ -417,11 +520,13 @@ describe("the ACTUAL Background listeners", () => {
   function createBackgroundHarness(options: {
     deferAuthority?: boolean;
     terminalEvidence?: "complete" | "insufficient";
+    rejectBeforeFirstCancelDispatch?: boolean;
   } = {}): BackgroundHarness {
     const listeners = new Map<string, Listener[]>();
     const requests: string[] = [];
     const pending: Promise<void>[] = [];
     const state = { authorityRequests: 0 };
+    let rejectBeforeCancel = options.rejectBeforeFirstCancelDispatch === true;
     let releaseCancel: () => void = () => undefined;
     let failCancel: () => void = () => undefined;
     let releaseAuthority: () => void = () => undefined;
@@ -443,6 +548,7 @@ describe("the ACTUAL Background listeners", () => {
       hasListener: (listener: Listener) => (listeners.get(name) ?? []).includes(listener)
     });
     let permissionGranted = true;
+    let tabUrl = TAB_URL;
     const chrome: Record<string, any> = {
       runtime: {
         id: RUNTIME_ID,
@@ -480,7 +586,7 @@ describe("the ACTUAL Background listeners", () => {
       },
       tabs: {
         query: async () => [],
-        get: async (tabId: number) => ({ id: tabId, url: TAB_URL }),
+        get: async (tabId: number) => ({ id: tabId, url: tabUrl }),
         create: async () => ({ id: 1 }),
         onRemoved: event("tabs.onRemoved"),
         onUpdated: event("tabs.onUpdated"),
@@ -512,6 +618,10 @@ describe("the ACTUAL Background listeners", () => {
     stubGlobalProperty("fetch", vi.fn(async (input: unknown, init?: { method?: string }) => {
       const url = String(input);
       const method = init?.method ?? "GET";
+      if (rejectBeforeCancel && method === "DELETE" && url === `${RUNTIME_URL}/v1/media/task-projections/${TASK_ID}`) {
+        rejectBeforeCancel = false;
+        throw new Error("synthetic refusal before dispatch");
+      }
       requests.push(`${method} ${url}`);
       const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), {
         status,
@@ -604,6 +714,7 @@ describe("the ACTUAL Background listeners", () => {
       get authorityRequests() {
         return state.authorityRequests;
       },
+      setTabUrl: url => { tabUrl = url; },
       cancelGate,
       pending
     };
@@ -627,6 +738,7 @@ describe("the ACTUAL Background listeners", () => {
     "__naviaE2EExecuteSidePanelCommand",
     "__naviaE2ENativeSidePanelOpen",
     "__naviaE2EDrainR2Observations",
+    "__naviaE2EMediaCancellationInitiator",
     "__naviaE2EMediaSessionDiagnostics"
   ];
 
@@ -772,8 +884,101 @@ describe("the ACTUAL Background listeners", () => {
     // A REAL source change of the ORIGINAL tab stops the accurate task.
     emit(harness, "tabs.onUpdated", 7, { status: "complete", url: "https://www.bilibili.com/video/BV11other?p=1" }, { id: 7, status: "complete", url: "https://www.bilibili.com/video/BV11other?p=1" });
     await vi.waitFor(() => expect(cancellationRequests(harness).length).toBeGreaterThan(0));
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBe("source-changed");
+    expect(globalThis.__naviaE2EMediaCancellationDetail?.(TASK_ID)).toEqual({
+      initiator: "source-changed", sourceChange: "different-video",
+    });
     harness.cancelGate.release();
     await Promise.allSettled(harness.pending);
+  });
+
+  it.each(["tracking", "snapshot-mismatch", "transient-switch", "sustained-switch"] as const)(
+    "V102 background characterizes an already-bound navigation: %s",
+    async scenario => {
+      const harness = createBackgroundHarness();
+      const startup = await importBackground();
+      await startup();
+      expect(await registerThroughTheListener(harness)).toEqual({ ok: true });
+
+      const otherVideo = "https://www.bilibili.com/video/BV11other?p=1";
+      const unrelated = (tabId: number) => emit(harness, "tabs.onUpdated", tabId,
+        { url: otherVideo }, { id: tabId, url: otherVideo });
+      unrelated(9);
+      expect(globalThis.__naviaE2EMediaCancellationDetail?.(TASK_ID)).toBeNull();
+
+      const eventUrl = scenario === "tracking" ? TAB_URL + "&t=42" : otherVideo;
+      const snapshotUrl = scenario === "snapshot-mismatch" ? TAB_URL : eventUrl;
+      harness.setTabUrl(snapshotUrl);
+      emit(harness, "tabs.onUpdated", 7, { url: eventUrl }, { id: 7, url: snapshotUrl });
+
+      if (scenario === "tracking") {
+        expect(globalThis.__naviaE2EMediaCancellationDetail?.(TASK_ID)).toBeNull();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(cancellationRequests(harness)).toHaveLength(0);
+        return;
+      }
+      expect(globalThis.__naviaE2EMediaCancellationDetail?.(TASK_ID)).toEqual({
+        initiator: "source-changed", sourceChange: "different-video",
+      });
+      await vi.waitFor(() => expect(cancellationRequests(harness)).toHaveLength(1));
+      if (scenario === "transient-switch") {
+        harness.setTabUrl(TAB_URL);
+        emit(harness, "tabs.onUpdated", 7, { url: TAB_URL }, { id: 7, url: TAB_URL });
+      } else if (scenario === "sustained-switch") unrelated(7);
+      harness.cancelGate.release();
+      await Promise.allSettled(harness.pending);
+      expect(cancellationRequests(harness)).toHaveLength(1);
+    }
+  );
+
+  it.each(["02", "01&p=2", "1&p=2"])(
+    "preserves bound work for the same part but rejects %s",
+    async (otherPart) => {
+      const harness = createBackgroundHarness();
+      const startup = await importBackground();
+      await startup();
+      expect(await registerThroughTheListener(harness)).toEqual({ ok: true });
+
+      emit(harness, "tabs.onUpdated", 7, { url: TAB_URL.replace("p=1", "p=01") });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(cancellationRequests(harness).length).toBe(0);
+
+      emit(harness, "tabs.onUpdated", 7, { url: TAB_URL.replace("p=1", `p=${otherPart}`) });
+      await vi.waitFor(() => expect(cancellationRequests(harness).length).toBe(1));
+      harness.cancelGate.release();
+    }
+  );
+
+  it("stays fail-closed on relevant cookie changes and joins overlapping cancellation", async () => {
+    const harness = createBackgroundHarness();
+    const startup = await importBackground();
+    await startup();
+    expect(await registerThroughTheListener(harness)).toEqual({ ok: true });
+
+    const cookie = {
+      name: "SESSDATA", domain: ".bilibili.com", path: "/", storeId: "0",
+      value: "synthetic-same-value", hostOnly: false, secure: true,
+      httpOnly: true, sameSite: "lax", session: false,
+      expirationDate: Date.now() / 1000 + 120
+    };
+    emit(harness, "cookies.onChanged", {
+      removed: true, cause: "explicit", cookie: { ...cookie, domain: ".example.invalid" }
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(cancellationRequests(harness).length).toBe(0);
+
+    emit(harness, "cookies.onChanged", { removed: true, cause: "overwrite", cookie });
+    emit(harness, "cookies.onChanged", {
+      removed: false, cause: "explicit",
+      cookie: { ...cookie, expirationDate: cookie.expirationDate + 120 }
+    });
+    await vi.waitFor(() => expect(cancellationRequests(harness).length).toBe(1));
+    emit(harness, "permissions.onRemoved", { permissions: ["cookies"], origins: [] });
+    emit(harness, "tabs.onRemoved", 7);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(cancellationRequests(harness).length).toBe(1);
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBe("cookie-changed");
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(`media_task_${"9".repeat(32)}`)).toBeNull();
   });
 
   it("keeps the sendResponse PENDING until the real cancellation settles", async () => {
@@ -798,6 +1003,7 @@ describe("the ACTUAL Background listeners", () => {
     await vi.waitFor(() => expect(cancellationRequests(harness).length).toBeGreaterThan(0));
     // The cancellation is still DEFERRED: the response is PENDING.
     expect(responded).toBe(false);
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBe("policy-revoked");
     harness.cancelGate.release();
     // The ACTUAL policy response arrives after the cancellation settled.
     expect(await response).toMatchObject({ ok: true });
@@ -814,6 +1020,7 @@ describe("the ACTUAL Background listeners", () => {
     // policy response AWAITS the deferred cancellation.
     emit(harness, "permissions.onRemoved", { permissions: ["cookies"], origins: [] });
     await vi.waitFor(() => expect(cancellationRequests(harness).length).toBeGreaterThan(0));
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBe("permission-revoked");
     // The cancellation FAILS.
     harness.cancelGate.fail();
     await Promise.allSettled(harness.pending);
@@ -828,13 +1035,26 @@ describe("the ACTUAL Background listeners", () => {
     const before = cancellationRequests(harness).length;
     emit(harness, "permissions.onRemoved", { permissions: ["cookies"], origins: [] });
     await vi.waitFor(() => expect(cancellationRequests(harness).length).toBeGreaterThan(before));
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBeNull();
     harness.cancelGate.release();
     // Diagnostics describe the latest round, not a cumulative counter.
-    await vi.waitFor(() => {
-      const diagnostics = (globalThis as any).__naviaE2EMediaSessionDiagnostics?.();
-      expect(diagnostics?.processingOwnerCancellationFailureCount).toBe(0);
-    });
+    await vi.waitFor(() => expect(globalThis.__naviaE2EMediaSessionDiagnostics?.())
+      .toMatchObject({ processingOwnerCancellationFailureCount: 0 }));
     await Promise.allSettled(harness.pending);
+  });
+
+  it("does not attribute a dispatched DELETE to a different listener that previously failed before dispatch", async () => {
+    const harness = createBackgroundHarness({ rejectBeforeFirstCancelDispatch: true });
+    await (await importBackground())();
+    expect(await registerThroughTheListener(harness)).toEqual({ ok: true });
+    emit(harness, "permissions.onRemoved", { permissions: ["cookies"], origins: [] });
+    await vi.waitFor(() => expect(globalThis.__naviaE2EMediaSessionDiagnostics?.())
+      .toMatchObject({ processingOwnerCancellationFailureCount: 1 }));
+    expect(cancellationRequests(harness)).toEqual([]);
+    emit(harness, "tabs.onRemoved", 7);
+    await vi.waitFor(() => expect(cancellationRequests(harness).length).toBe(1));
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBeNull();
+    harness.cancelGate.release();
   });
 
   it("refuses a registration that spans the actual removal of its tab", async () => {
@@ -878,6 +1098,7 @@ describe("the ACTUAL Background listeners", () => {
     // The binding REMAINS: the tab close still stops the accurate task.
     emit(harness, "tabs.onRemoved", 7);
     await vi.waitFor(() => expect(cancellationRequests(harness).length).toBeGreaterThan(0));
+    expect(globalThis.__naviaE2EMediaCancellationInitiator?.(TASK_ID)).toBe("tab-removed");
     harness.cancelGate.release();
     await Promise.allSettled(harness.pending);
   });
@@ -901,5 +1122,142 @@ describe("the ACTUAL Background listeners", () => {
     emit(harness, "tabs.onRemoved", 7);
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(cancellationRequests(harness)).toEqual([]);
+  });
+
+  // ---- the IN-FLIGHT registration across the ACTUAL tab events.
+  //
+  // The registration spans a REAL lookup: the source-authority request of the
+  // Runtime is DEFERRED, so the tab event really happens while the
+  // registration is in flight.
+  const SAME_MEDIA_URL = `${TAB_URL}&t=42`;
+  const OTHER_BVID_URL = "https://www.bilibili.com/video/BV11other?p=1";
+  const OTHER_PART_URL = "https://www.bilibili.com/video/BV11owned?p=2";
+  const NONCANONICAL_URL = "https://example.com/video/BV11owned?p=1";
+
+  /** The tab is ALREADY OBSERVED at the canonical media by its real page load. */
+  function observeTab(harness: BackgroundHarness) {
+    emit(
+      harness,
+      "tabs.onUpdated",
+      7,
+      { status: "loading", url: TAB_URL },
+      { id: 7, status: "loading", url: TAB_URL }
+    );
+  }
+
+  /**
+   * Start a registration and wait until its REAL lookup really entered.
+   *
+   * The registration promise is returned INSIDE an object on purpose: an
+   * `async` function that RETURNS a promise adopts it, which would wait for
+   * the registration to settle before the tab event could be emitted.
+   */
+  async function inFlightRegistration(
+    harness: BackgroundHarness
+  ): Promise<{ registering: Promise<unknown> }> {
+    const registering = registerThroughTheListener(harness);
+    await vi.waitFor(() => expect(harness.authorityRequests).toBeGreaterThan(0));
+    return { registering };
+  }
+
+  function urlOnly(harness: BackgroundHarness, url: string, tabId = 7) {
+    emit(harness, "tabs.onUpdated", tabId, { url }, { id: tabId, url });
+  }
+
+  it("keeps an in-flight registration across a URL-ONLY update of the same canonical media", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    // The EXACT URL-only variant: the SAME canonical media of the SAME
+    // observed tab, and no status at all.
+    urlOnly(harness, SAME_MEDIA_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: true });
+  });
+
+  it("refuses an in-flight registration that spans a LOADING event of the same canonical media", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    // A reload of the SAME canonical media invalidates.
+    observeTab(harness);
+    // A later harmless URL-only event NEVER rescues an invalidating event
+    // that already occurred.
+    urlOnly(harness, SAME_MEDIA_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("refuses an in-flight registration across a URL-ONLY update to another BVID", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, OTHER_BVID_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("refuses an in-flight registration across a URL-ONLY update to another part", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, OTHER_PART_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("refuses an in-flight registration across a URL-ONLY update to an unknown, noncanonical URL", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, NONCANONICAL_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("refuses an in-flight registration across a URL-ONLY update of a tab that was never observed", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    // NO observation: the previous state is MISSING, so safety is never
+    // inferred.
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, SAME_MEDIA_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("refuses the A -> B -> A sequence during the REAL lookup", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, OTHER_BVID_URL);
+    urlOnly(harness, SAME_MEDIA_URL);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: false });
+  });
+
+  it("never invalidates the registration of THIS tab by a URL-ONLY event of ANOTHER tab", async () => {
+    const harness = createBackgroundHarness({ deferAuthority: true });
+    const startup = await importBackground();
+    await startup();
+    observeTab(harness);
+    const { registering } = await inFlightRegistration(harness);
+    urlOnly(harness, SAME_MEDIA_URL, 9);
+    urlOnly(harness, OTHER_BVID_URL, 9);
+    harness.cancelGate.releaseAuthority();
+    expect(await registering).toEqual({ ok: true });
   });
 });

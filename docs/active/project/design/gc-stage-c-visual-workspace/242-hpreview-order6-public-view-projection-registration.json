@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-order6-public-view-projection-offline-registration/v1",
+  "standingAuthorization": {
+    "path": "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+    "sha256": "73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c"
+  },
+  "predecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-result.json",
+    "sha256": "19008652c202b4c245e849aefa0537d5016bd552a89efee1775298f97b74d3f1"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/strict_json.mjs",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs",
+    "scripts/stage_b_b5_3/order6_local_qualification.py"
+  ],
+  "allowedTestFiles": ["scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs"],
+  "activatesAnyOperation": false,
+  "externalActionsMaximum": 0
+}

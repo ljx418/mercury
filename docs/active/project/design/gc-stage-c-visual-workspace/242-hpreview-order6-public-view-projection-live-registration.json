@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "navia-hpreview-order6-public-view-projection-live-registration/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-workcard.md",
+    "sha256": "7df7c479dedec400f9160f0621c79bf007b79d567905d6a9ca51e8a924b3364a"
+  },
+  "standingAuthorization": {
+    "path": "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+    "sha256": "73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c"
+  },
+  "offlinePredecessorRegistration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-registration.json",
+    "sha256": "6dccc4b4088e3ed4f0704f354668d5afa32e3024dea70b10893b1dc73f5bfc4f"
+  },
+  "credentialPredecessorRegistration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-identity-live-registration.json",
+    "sha256": "ed7c2ab8682296960cc6ab72455a0f5c2c0836b03bd8e05c0fd4adceed4e3e55"
+  },
+  "cookieBinding": {
+    "pathSha256": "0fdcbaa8a15aa85ecfe8a2330ae5c4318032c791354a01a18d8867aebe2ca7cb",
+    "fileIdentity": {
+      "dev": "73",
+      "ino": "10977524092271299",
+      "size": "11906",
+      "mtimeNs": "1797135432064825200",
+      "ctimeNs": "1797135454130304800"
+    }
+  },
+  "cookieInputAuthorizedForReviewedRunOnly": true,
+  "egressPolicy": "shared-runtime-downloader-app-only/v1",
+  "syntheticPredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+    "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+  },
+  "syntheticPredecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+    "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+  },
+  "offlinePredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-offline-result.json",
+    "sha256": "524d233bd0e0a723f31b99afad31eef9fa9767dcb1fb2ed3a1c84db15612c589"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/strict_json.mjs",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs",
+    "scripts/stage_b_b5_3/order6_local_qualification.py"
+  ],
+  "futureEffectBudget": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 1,
+    "downloadsMaximum": 1,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 1,
+    "publicMetadataRequestsMaximum": 1
+  },
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "navia-p2-concentrated59-before/v1",
+  "atUtc": "2026-11-21T11:41:43.663Z",
+  "sameStageSamePackage": true,
+  "scopeApproval": "docs/active/project/design/p2-offline-recovery-2026-11-20/32-user-sixteen-file-approval.md",
+  "sourceSnapshot": "docs/active/project/design/p2-offline-recovery-2026-11-20/58-actual-concentrated54-return-held.json",
+  "review": "docs/active/project/design/p2-offline-recovery-2026-11-20/59-actual58-concentrated-review.json",
+  "reviewSha256": "b1f464fcc068d9261fef6c2e6dbdea3a46242b5f41115ad18d25990bc3887267",
+  "bothNotReady": true,
+  "prompt": "docs/active/project/design/p2-offline-recovery-2026-11-20/60-concentrated59-lifecycle-correction.md",
+  "promptSha256": "388abd037e5d068f87ffdddb875309e5025681355237a32e08a2e79d7745291c",
+  "beforePins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "8a169f7dd0ccfaa2ffda2beccbbc19d1d1511f3357442ff737696d8cdb901e33",
+    "recorder_test.py": "26e25c24d6d4aa2a6fd63ef18694d6614eb6476716daa3e3671aa3a37d500ad5",
+    "run_once.py": "91e4368f3c1fec14eaec457a8c397583b114c5286697a350b6f9ae90b6e87011",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "138e07aefa635f22e1fbc937fcc1b6e7c68929b4d6095b611050a0170fe1419e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "c824cc1370dbf78e078b1fcd35ad68ddb2a5ed40785f286f9e55f729c1317f1a",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "87e91554a7e1dde5e9329c3be852db84dcfd1a95a5fe96f3c85002872352fd93",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "2a96db2047f3e544ab62acaecb97d5d9ba7e9d04efbea0e3e020596d22ec4756",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "67bb27a776ba43a4090e53a389e16d07f2225df0fe19b6427af7af2b4b29b454",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "6f686adb53bf66b74e784159db80b06085f935217d9bb8e0e66d379dbac1a527"
+  },
+  "all16ActualMatched": true,
+  "protectedPins": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac"
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e"
+    }
+  ],
+  "protected8ActualMatched": true,
+  "priorTask": "task_7f43ae07c3de",
+  "priorDispatch": "ctx_057d61a87577",
+  "priorActualState": "succeeded/settled/exited/released",
+  "priorWorkerDone": "msg_7d8bbcca2dee",
+  "applyPatchExecutable": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0KzHVrt/apply_patch",
+  "applyPatchActuallyExecutable": true,
+  "reportBasename": "claudecode-concentrated59-source-return-20261121T114143663Z.json",
+  "reportRootModeVerified": "0700",
+  "reportRootOwnerVerified": 1000,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "staticOnly": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "newOwnerOrContract": false,
+  "temporaryHelpersAllowed": false,
+  "new429MustStop": true
+}

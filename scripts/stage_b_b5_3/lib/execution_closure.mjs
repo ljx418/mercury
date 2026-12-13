@@ -67,9 +67,107 @@ export const EXECUTION_CLOSURE_ROOTS = Object.freeze([
   { key: "harness", relative: "scripts/stage_b_b5_3", kind: "harness" },
 ]);
 
+const C3_SCOPED_CONTRACT_PREFIX = "docs/active/project/contracts/gc-c3-concept-graph-scoped-v";
+const NODE_ROWS_CONTRACT_ROOT = `${C3_SCOPED_CONTRACT_PREFIX}8`;
+const c3PromptCorrectionFiles = version => [
+  "candidate.schema.json", "contract.md", "definitions.schema.json", "error.schema.json",
+  "graph.schema.json", "independent-review.json", "journal-continuity.schema.json",
+  "layout-request.schema.json", "layout.schema.json", "operation.schema.json", "policy.json",
+  "README.md", "receipt.schema.json", "request.schema.json", "status.schema.json",
+  "transport.schema.json", "wire.schema.json", "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ...(version === 7 ? ["operation-scope.json"] : []),
+].map(name => ({
+  key: `gcC3PromptCorrectionV${version}:${name}`,
+  relative: `${C3_SCOPED_CONTRACT_PREFIX}${version}/${name}`,
+  kind: "contract",
+}));
+
 /** The executed CONTRACT and CONFIGURATION inputs (files, not trees). */
 export const EXECUTION_CLOSURE_FILES = Object.freeze([
+  // C3 loads this approved DATA package at Runtime startup, outside imports.
+  ...[
+    "candidate.schema.json", "contract.md", "definitions.schema.json",
+    "error.schema.json", "graph.schema.json", "independent-review.json",
+    "journal-continuity.schema.json", "layout-request.schema.json",
+    "layout.schema.json", "operation.schema.json", "policy.json", "README.md",
+    "receipt.schema.json", "request.schema.json", "status.schema.json",
+    "transport.schema.json", "wire.schema.json", "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ].map((name) => ({
+    key: `gcC3ConceptGraph:${name}`,
+    relative: `docs/active/project/contracts/gc-c3-concept-graph/${name}`,
+    kind: "contract",
+  })),
+  // The Runtime prompt profile is versioned; the original schemas remain inputs
+  // of the preview receipt projector and must also stay in the sealed closure.
+  ...[
+    "candidate.schema.json", "contract.md", "definitions.schema.json",
+    "error.schema.json", "graph.schema.json", "independent-review.json",
+    "journal-continuity.schema.json", "layout-request.schema.json",
+    "layout.schema.json", "operation.schema.json", "policy.json", "README.md",
+    "receipt.schema.json", "request.schema.json", "status.schema.json",
+    "transport.schema.json", "wire.schema.json", "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ].map((name) => ({
+    key: `gcC3ConceptGraphPromptV2:${name}`,
+    relative: `docs/active/project/contracts/gc-c3-concept-graph-prompt-v2/${name}`,
+    kind: "contract",
+  })),
+  ...[
+    "candidate.schema.json", "contract.md", "definitions.schema.json",
+    "error.schema.json", "graph.schema.json", "independent-review.json",
+    "journal-continuity.schema.json", "layout-request.schema.json",
+    "layout.schema.json", "operation.schema.json", "policy.json", "README.md",
+    "receipt.schema.json", "request.schema.json", "status.schema.json",
+    "transport.schema.json", "wire.schema.json", "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ].map((name) => ({
+    key: `gcC3ConceptGraphGuidedV3:${name}`,
+    relative: `docs/active/project/contracts/gc-c3-concept-graph-guided-v3/${name}`,
+    kind: "contract",
+  })),
+  ...[
+    "candidate.schema.json", "contract.md", "definitions.schema.json",
+    "error.schema.json", "graph.schema.json", "independent-review.json",
+    "journal-continuity.schema.json", "layout-request.schema.json",
+    "layout.schema.json", "operation.schema.json", "policy.json", "README.md",
+    "receipt.schema.json", "request.schema.json", "status.schema.json",
+    "transport.schema.json", "wire.schema.json", "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ].map((name) => ({
+    key: `gcC3ConceptGraphScopedV4:${name}`,
+    relative: `docs/active/project/contracts/gc-c3-concept-graph-scoped-v4/${name}`,
+    kind: "contract",
+  })),
+  ...[
+    "candidate.schema.json", "contract.md", "definitions.schema.json",
+    "error.schema.json", "graph.schema.json", "independent-review.json",
+    "journal-continuity.schema.json", "layout-request.schema.json",
+    "layout.schema.json", "operation.schema.json", "operation-scope.json",
+    "policy.json", "README.md", "receipt.schema.json", "request.schema.json",
+    "status.schema.json", "transport.schema.json", "wire.schema.json",
+    "freeze.json", "PAYLOAD_MANIFEST.sha256",
+  ].map((name) => ({
+    key: `gcC3ConceptGraphScopedV5:${name}`,
+    relative: `docs/active/project/contracts/gc-c3-concept-graph-scoped-v5/${name}`,
+    kind: "contract",
+  })),
+  { key: "hpreviewV5ScopeApproval", relative: "docs/active/project/design/gc-stage-c-visual-workspace/242-v5-user-scope-approval-2026-12-03.md", kind: "contract" },
+  ...[6, 7].flatMap(c3PromptCorrectionFiles),
+  { key: "hpreviewV5Order5Selection", relative: "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json", kind: "contract" },
+  { key: "hpreviewV5Order6Route", relative: "docs/active/project/design/gc-stage-c-visual-workspace/242-sequential-core-route-A.md", kind: "contract" },
   { key: "registry", relative: "docs/active/project/evidence/v3_media_companion/v3-completion/gc-b5r-source-set-rebaseline-2026-10-24/02-stage-b-six-video-registry-v2.json", kind: "contract" },
+  ...["mapping-receipt.schema.json", "policy.json", "semantics.md", "independent-review.json", "freeze.json", "PAYLOAD_MANIFEST.sha256"].map((name) => ({
+    key: `boundedAudioTiming:${name}`,
+    relative: `docs/active/project/contracts/gc-audio-timing-bounded/${name}`,
+    kind: "contract",
+  })),
+  ...["mapping-receipt.schema.json", "policy.json", "semantics.md", "independent-review.json", "freeze.json", "PAYLOAD_MANIFEST.sha256"].map((name) => ({
+    key: `boundedAudioTimingV2:${name}`,
+    relative: `docs/active/project/contracts/gc-audio-timing-bounded-v2/${name}`,
+    kind: "contract",
+  })),
+  ...["mapping-receipt.schema.json", "policy.json", "semantics.md", "independent-review.json", "freeze.json", "PAYLOAD_MANIFEST.sha256"].map((name) => ({
+    key: `boundedAudioTimingV3:${name}`,
+    relative: `docs/active/project/contracts/gc-audio-timing-bounded-v3/${name}`,
+    kind: "contract",
+  })),
   { key: "extensionPackage", relative: "apps/chrome-extension/package.json", kind: "config" },
   { key: "extensionLock", relative: "apps/chrome-extension/pnpm-lock.yaml", kind: "config" },
   { key: "extensionWxtConfig", relative: "apps/chrome-extension/wxt.config.ts", kind: "config" },
@@ -165,19 +263,27 @@ export const EXECUTION_CLOSURE_DECLARATION_KEYS = Object.freeze(["key", "relativ
  */
 export const EXECUTION_CLOSURE_DECLARATION_KINDS = Object.freeze(["contract", "config", "harness"]);
 
-/**
- * The declaration lists of a manifest, in their contractual order.
- *
- * The order IS contractual: the manifest declares the roots, the contract
- * files and the tool bindings in exactly this sequence. It is built AFTER
- * the three owner constants.
- */
-function declarationLists() {
-  return [
-    ["roots", EXECUTION_CLOSURE_ROOTS],
-    ["contractFiles", EXECUTION_CLOSURE_FILES],
-    ["toolBindings", EXECUTION_CLOSURE_TOOL_BINDINGS],
-  ];
+const EXECUTION_CLOSURE_PROFILES = Object.freeze({
+  legacy: EXECUTION_CLOSURE_FILES,
+  nodeRows: Object.freeze([...EXECUTION_CLOSURE_FILES, ...c3PromptCorrectionFiles(8)]),
+});
+
+function declarationsMatch(declared, expected) {
+  return Array.isArray(declared) && declared.length === expected.length
+    && expected.every((entry, index) => {
+      const value = declared[index];
+      return value && typeof value === "object" && !Array.isArray(value)
+        && Object.keys(value).length === EXECUTION_CLOSURE_DECLARATION_KEYS.length
+        && EXECUTION_CLOSURE_DECLARATION_KEYS.every(key => Object.hasOwn(value, key) && value[key] === entry[key])
+        && isSafeClosureRelative(value.relative);
+    });
+}
+
+function declaredClosureProfile(manifest) {
+  if (!declarationsMatch(manifest?.roots, EXECUTION_CLOSURE_ROOTS)
+      || !declarationsMatch(manifest.toolBindings, EXECUTION_CLOSURE_TOOL_BINDINGS)) return null;
+  return Object.keys(EXECUTION_CLOSURE_PROFILES)
+    .find(key => declarationsMatch(manifest.contractFiles, EXECUTION_CLOSURE_PROFILES[key])) ?? null;
 }
 
 /**
@@ -366,7 +472,7 @@ function localImports(relative, text, root) {
  *
  * @returns {{files: Array<{relative: string, sha256: string, byteCount: number}>, unresolved: string[]}}
  */
-export function resolveExecutionClosure({ repoRoot } = {}) {
+export function resolveExecutionClosure({ repoRoot, includeNodeRows = false } = {}) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const collected = new Map();
   const unresolved = new Set();
@@ -379,7 +485,7 @@ export function resolveExecutionClosure({ repoRoot } = {}) {
     }
     queue.push(entry.relative);
   }
-  for (const entry of EXECUTION_CLOSURE_FILES) {
+  for (const entry of EXECUTION_CLOSURE_PROFILES[includeNodeRows === true ? "nodeRows" : "legacy"]) {
     const absolute = path.join(root, entry.relative);
     if (!fs.existsSync(absolute)) {
       unresolved.add(`${entry.key}:${entry.relative}`);
@@ -467,7 +573,19 @@ export function resolveExecutionClosure({ repoRoot } = {}) {
  */
 const BYTE_TREE_CACHE = new Map();
 
-function byteTreeIdentity({ roots = [], hashContents = () => true } = {}) {
+function reportIdentityDiagnostic(callback, event) {
+  if (typeof callback !== "function") return;
+  try { callback(event); } catch { /* Diagnostics never change the verifier result. */ }
+}
+
+function identityProbeFailure(error) {
+  const exitCode = Number.isInteger(error?.status) && error.status >= 0 && error.status <= 255 ? error.status : null;
+  return { exitCode, errorClass: exitCode !== null ? "process_exit"
+    : ["ENOENT", "EACCES", "EIO", "ENOEXEC"].includes(error?.code) ? error.code : "unknown",
+    signal: ["SIGTERM", "SIGKILL", "SIGINT"].includes(error?.signal) ? error.signal : null };
+}
+
+function byteTreeIdentity({ roots = [], hashContents = () => true, onDiagnostic = null } = {}) {
   const normalizedRoots = roots
     .map(({ key, root }) => ({ key, root: path.resolve(root) }))
     .sort((left, right) => left.key.localeCompare(right.key));
@@ -509,9 +627,11 @@ function byteTreeIdentity({ roots = [], hashContents = () => true } = {}) {
       const real = fs.realpathSync(root);
       visit(real, real, key);
     }
-  } catch {
+  } catch (error) {
+    reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "extension-tree", outcome: "unavailable", ...identityProbeFailure(error) });
     return null;
   }
+  reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "extension-tree", outcome: "complete", exitCode: null, errorClass: null, signal: null });
   BYTE_TREE_CACHE.set(cacheKey, next);
   return {
     fileCount: entries.length,
@@ -519,11 +639,14 @@ function byteTreeIdentity({ roots = [], hashContents = () => true } = {}) {
   };
 }
 
-function extensionDependencyTreeIdentity({ repoRoot }) {
+function extensionDependencyTreeIdentity({ repoRoot, onDiagnostic = null }) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const nodeModules = path.join(root, "apps/chrome-extension/node_modules");
   const playwrightRoot = path.join(nodeModules, "playwright");
-  if (!fs.existsSync(playwrightRoot)) return null;
+  if (!fs.existsSync(playwrightRoot)) {
+    reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "extension-tree", outcome: "unavailable", exitCode: null, errorClass: "unavailable", signal: null });
+    return null;
+  }
   const playwrightReal = fs.realpathSync(playwrightRoot);
   const directCore = path.join(nodeModules, "playwright-core");
   const siblingCore = path.join(path.dirname(playwrightReal), "playwright-core");
@@ -533,10 +656,10 @@ function extensionDependencyTreeIdentity({ repoRoot }) {
     { key: "playwright-core", root: coreRoot },
   ].filter((entry) => fs.existsSync(entry.root));
   if (packageRoots.length !== 2) return null;
-  return byteTreeIdentity({ roots: packageRoots });
+  return byteTreeIdentity({ roots: packageRoots, onDiagnostic });
 }
 
-function metadataTreeIdentity({ roots = [], hashContents = () => false } = {}) {
+function metadataTreeIdentity({ roots = [], hashContents = () => false, onDiagnostic = null } = {}) {
   const entries = [];
   try {
     for (const { key, root } of roots.sort((left, right) => left.key.localeCompare(right.key))) {
@@ -557,11 +680,14 @@ function metadataTreeIdentity({ roots = [], hashContents = () => false } = {}) {
         entries.push(`${relative}\t${type}\t${size}\t${mtime}\t${ctime}\t${link}\t${digest}`);
       }
     }
-  } catch {
+  } catch (error) {
+    reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "runtime-tree", outcome: "unavailable", ...identityProbeFailure(error) });
     return null;
   }
   entries.sort();
-  return { fileCount: entries.length, treeSha256: sha256(entries.join("\n")) };
+  const result = { fileCount: entries.length, treeSha256: sha256(entries.join("\n")) };
+  reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "runtime-tree", outcome: "complete", exitCode: 0, errorClass: null, signal: null });
+  return result;
 }
 
 /**
@@ -570,11 +696,14 @@ function metadataTreeIdentity({ roots = [], hashContents = () => false } = {}) {
  * The installed distributions are read from the virtual environment: the
  * tree stays where it is and the snapshot binds to it.
  */
-function runtimeDependencyTreeIdentity({ repoRoot }) {
+function runtimeDependencyTreeIdentity({ repoRoot, onDiagnostic = null }) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const sitePackages = path.join(root, "services/local-runtime/.venv/lib/python3.12/site-packages");
   const python = path.join(root, "services/local-runtime/.venv/bin/python");
-  if (!fs.existsSync(sitePackages) || !fs.existsSync(python)) return null;
+  if (!fs.existsSync(sitePackages) || !fs.existsSync(python)) {
+    reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "runtime-tree", outcome: "unavailable", exitCode: null, errorClass: "unavailable", signal: null });
+    return null;
+  }
   return metadataTreeIdentity({
     roots: [
       { key: "python", root: path.dirname(python) },
@@ -586,6 +715,7 @@ function runtimeDependencyTreeIdentity({ repoRoot }) {
     // hidden by preserving a package version.
     hashContents: (relative) => relative.startsWith("python/")
       || /\.dist-info\/(?:RECORD|METADATA|WHEEL|entry_points\.txt)$/.test(relative),
+    onDiagnostic,
   });
 }
 
@@ -596,22 +726,28 @@ function runtimeDependencyTreeIdentity({ repoRoot }) {
  * pinned by their lockfile and their resolved versions, and they are not
  * copied into the snapshot.
  */
-export function resolveToolIdentities({ repoRoot } = {}) {
+export function resolveToolIdentities({ repoRoot, onDiagnostic = null } = {}) {
   const root = path.resolve(repoRoot ?? process.cwd());
   const version = (command, args) => {
     try {
-      return execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n")[0] ?? null;
-    } catch {
+      const result = execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n")[0] ?? null;
+      reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "python-version", outcome: "complete", exitCode: 0, errorClass: null, signal: null });
+      return result;
+    } catch (error) {
+      reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "python-version", outcome: "unavailable", ...identityProbeFailure(error) });
       return null;
     }
   };
   const pythonVersion = (() => {
     const venv = path.join(root, "services/local-runtime/.venv/bin/python");
-    if (!fs.existsSync(venv)) return null;
+    if (!fs.existsSync(venv)) {
+      reportIdentityDiagnostic(onDiagnostic, { kind: "probe", probe: "python-version", outcome: "unavailable", exitCode: null, errorClass: "unavailable", signal: null });
+      return null;
+    }
     return version(venv, ["--version"]);
   })();
-  const extensionTree = extensionDependencyTreeIdentity({ repoRoot: root });
-  const runtimeTree = runtimeDependencyTreeIdentity({ repoRoot: root });
+  const extensionTree = extensionDependencyTreeIdentity({ repoRoot: root, onDiagnostic });
+  const runtimeTree = runtimeDependencyTreeIdentity({ repoRoot: root, onDiagnostic });
   return {
     node: process.version,
     python: pythonVersion,
@@ -639,8 +775,12 @@ export const EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS = Object.freeze([
   "runtimeDependencyTreeSha256", "runtimeDependencyCount",
 ]);
 
-function installedToolIdentityDefects(manifest, root) {
-  const observed = resolveToolIdentities({ repoRoot: root });
+function installedToolIdentityDefects(manifest, root, onDiagnostic = null) {
+  const observed = resolveToolIdentities({ repoRoot: root, onDiagnostic });
+  for (const field of EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS) {
+    reportIdentityDiagnostic(onDiagnostic, { kind: "identity-field", field,
+      outcome: manifest.toolIdentities[field] === observed[field] ? "match" : observed[field] == null ? "unavailable" : "mismatch" });
+  }
   return EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS.some((key) => manifest.toolIdentities[key] !== observed[key])
     ? [EXECUTION_CLOSURE_FAILURE.TOOL] : [];
 }
@@ -648,16 +788,17 @@ function installedToolIdentityDefects(manifest, root) {
 /**
  * Build the execution-closure manifest of a candidate.
  */
-export function buildExecutionClosureManifest({ repoRoot, runId = null } = {}) {
+export function buildExecutionClosureManifest({ repoRoot, runId = null, includeNodeRows = false } = {}) {
   const root = path.resolve(repoRoot ?? process.cwd());
-  const closure = resolveExecutionClosure({ repoRoot: root });
+  const closure = resolveExecutionClosure({ repoRoot: root, includeNodeRows });
+  const contractFiles = EXECUTION_CLOSURE_PROFILES[includeNodeRows === true ? "nodeRows" : "legacy"];
   return {
     schemaVersion: EXECUTION_CLOSURE_SCHEMA,
     batch: "GC-B6 CANDIDATE EXECUTION CLOSURE",
     runId: runId ?? null,
     createdAtUtc: new Date().toISOString(),
     roots: EXECUTION_CLOSURE_ROOTS.map((entry) => ({ ...entry })),
-    contractFiles: EXECUTION_CLOSURE_FILES.map((entry) => ({ ...entry })),
+    contractFiles: contractFiles.map((entry) => ({ ...entry })),
     toolBindings: EXECUTION_CLOSURE_TOOL_BINDINGS.map((entry) => ({ ...entry })),
     toolIdentities: resolveToolIdentities({ repoRoot: root }),
     fileCount: closure.files.length,
@@ -690,51 +831,13 @@ export function isSafeClosureRelative(relative) {
  * defect: a caller may never weaken the owner constants.
  */
 export function executionClosureDeclarationDefects(manifest) {
-  const codes = [];
-  if (!manifest || typeof manifest !== "object") {
-    return { ok: false, codes: [EXECUTION_CLOSURE_FAILURE.DECLARATION] };
-  }
-  for (const [field, constant] of declarationLists()) {
-    const declared = manifest[field];
-    if (!Array.isArray(declared)) {
-      codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-      continue;
-    }
-    if (declared.length !== constant.length) {
-      codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-      continue;
-    }
-    for (let index = 0; index < constant.length; index += 1) {
-      const entry = declared[index];
-      const expected = constant[index];
-      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-        continue;
-      }
-      const keys = Object.keys(entry).sort();
-      const expectedKeys = [...EXECUTION_CLOSURE_DECLARATION_KEYS].sort();
-      if (keys.length !== expectedKeys.length || !keys.every((key, position) => key === expectedKeys[position])) {
-        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-        continue;
-      }
-      if (entry.key !== expected.key || entry.relative !== expected.relative || entry.kind !== expected.kind) {
-        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-        continue;
-      }
-      if (!isSafeClosureRelative(entry.relative)) {
-        codes.push(EXECUTION_CLOSURE_FAILURE.OUTSIDE);
-      }
-      if (field === "contractFiles" && !EXECUTION_CLOSURE_DECLARATION_KINDS.includes(entry.kind)) {
-        codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
-      }
-    }
-  }
-  return { ok: codes.length === 0, codes: [...new Set(codes)].sort() };
+  const ok = declaredClosureProfile(manifest) !== null;
+  return { ok, codes: ok ? [] : [EXECUTION_CLOSURE_FAILURE.DECLARATION] };
 }
 
 /**
- * The CONTRACT INPUTS of a manifest: the safe identity of every declared
- * contract and configuration file.
+ * The fixed public CONTRACT INPUTS projection. The optional node-row package
+ * is bound by the full closure manifest and validated separately by the operator.
  *
  * The identity is a KEY, a digest and a byte count. It never carries a path,
  * a byte or a Provider identity.
@@ -770,8 +873,9 @@ export function executionClosureManifestDefects(manifest) {
   if (!manifest || typeof manifest !== "object" || manifest.schemaVersion !== EXECUTION_CLOSURE_SCHEMA) {
     return { ok: false, codes: [EXECUTION_CLOSURE_FAILURE.SCHEMA] };
   }
-  const declarationVerdict = executionClosureDeclarationDefects(manifest);
-  for (const code of declarationVerdict.codes) codes.push(code);
+  const profile = declaredClosureProfile(manifest);
+  if (profile === null) codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
+  const contractFiles = EXECUTION_CLOSURE_PROFILES[profile ?? "legacy"];
   if (!Array.isArray(manifest.files) || manifest.files.length === 0) {
     codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_ROOT);
   }
@@ -799,11 +903,14 @@ export function executionClosureManifestDefects(manifest) {
   // an UNREPRESENTED contract: the manifest may not claim a closure it does
   // not carry.
   const represented = new Map();
+  const selectedContracts = new Set(contractFiles.map(entry => entry.relative));
   for (const entry of manifest.files ?? []) {
     if (typeof entry?.relative !== "string") continue;
+    if ((entry.relative === NODE_ROWS_CONTRACT_ROOT || entry.relative.startsWith(`${NODE_ROWS_CONTRACT_ROOT}/`))
+        && !selectedContracts.has(entry.relative)) codes.push(EXECUTION_CLOSURE_FAILURE.DECLARATION);
     represented.set(entry.relative, (represented.get(entry.relative) ?? 0) + 1);
   }
-  for (const declaration of EXECUTION_CLOSURE_FILES) {
+  for (const declaration of contractFiles) {
     const count = represented.get(declaration.relative) ?? 0;
     if (count !== 1) {
       codes.push(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED);
@@ -853,7 +960,7 @@ export function verifyExecutionClosure({ manifest, repoRoot } = {}) {
     };
   }
   const recorded = new Map((manifest.files ?? []).map((entry) => [entry.relative, entry]));
-  const resolved = resolveExecutionClosure({ repoRoot: root });
+  const resolved = resolveExecutionClosure({ repoRoot: root, includeNodeRows: declaredClosureProfile(manifest) === "nodeRows" });
   const current = new Map(resolved.files.map((entry) => [entry.relative, entry]));
   const missing = [];
   const extra = [];
@@ -919,14 +1026,35 @@ export function materializeExecutionSnapshot({ manifest, repoRoot, snapshotRoot,
   }
   fs.mkdirSync(target, { recursive: true, mode: 0o700 });
   let fileCount = 0;
+  const toolBindingPrefixes = (manifest.toolBindings ?? []).map((binding) => binding.relative);
   for (const entry of manifest.files ?? []) {
     if (entry.symlink === true) {
       codes.push(EXECUTION_CLOSURE_FAILURE.SYMLINK);
       continue;
     }
     const source = path.join(root, entry.relative);
+    const isToolBindingMember = toolBindingPrefixes.some((prefix) =>
+      entry.relative === prefix || entry.relative.startsWith(`${prefix}/`));
     if (!fs.existsSync(source)) {
       codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_FILE);
+      continue;
+    }
+    if (isToolBindingMember) {
+      try {
+        const stat = fs.lstatSync(source);
+        const bytes = fs.readFileSync(source);
+        if (!stat.isFile() || stat.isSymbolicLink()) {
+          codes.push(EXECUTION_CLOSURE_FAILURE.SYMLINK);
+        } else if (bytes.length !== entry.byteCount || sha256(bytes) !== entry.sha256) {
+          codes.push(EXECUTION_CLOSURE_FAILURE.DRIFT);
+        } else {
+          // The enclosing binding is materialized once below. Its declared
+          // descendants remain manifest-checked through that pinned link.
+          fileCount += 1;
+        }
+      } catch {
+        codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_FILE);
+      }
       continue;
     }
     const destination = path.join(target, entry.relative);
@@ -961,7 +1089,7 @@ export function materializeExecutionSnapshot({ manifest, repoRoot, snapshotRoot,
  * check is what makes the snapshot SEALED: a byte that appeared after the
  * materialization is an executed byte that the manifest does not know.
  */
-export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = null } = {}) {
+export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = null, onDiagnostic = null } = {}) {
   const target = path.resolve(snapshotRoot);
   const codes = [];
   const drifted = [];
@@ -1061,7 +1189,7 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
       codes.push(EXECUTION_CLOSURE_FAILURE.TOOL_BINDING);
     }
   }
-  if (tools) codes.push(...installedToolIdentityDefects(manifest, tools));
+  if (tools) codes.push(...installedToolIdentityDefects(manifest, tools, onDiagnostic));
   if (missing.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.MISSING_FILE);
   if (drifted.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.DRIFT);
   if (extra.length > 0) codes.push(EXECUTION_CLOSURE_FAILURE.SNAPSHOT_EXTRA);
@@ -1069,12 +1197,11 @@ export function verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot = nul
   // RELOCATED (an undeclared byte beside the declared contract) or a
   // SYMLINKED contract is reported by its own list, so the causal boundary
   // is visible without a path.
-  const contractDirectories = new Set(
-    EXECUTION_CLOSURE_FILES.map((entry) => path.posix.dirname(entry.relative)),
-  );
+  const contractFiles = EXECUTION_CLOSURE_PROFILES[declaredClosureProfile(manifest)];
+  const contractDirectories = new Set(contractFiles.map((entry) => path.posix.dirname(entry.relative)));
   const contractMissing = [];
   const contractDrifted = [];
-  for (const declaration of EXECUTION_CLOSURE_FILES) {
+  for (const declaration of contractFiles) {
     const file = path.join(target, declaration.relative);
     let stat = null;
     try {

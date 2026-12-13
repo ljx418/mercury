@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-bounded-B-qualified-correction/v1",
+  "atUtc": "2026-11-27T11:49:30.577Z",
+  "audioTiming": {
+    "profile": "bounded-audio-10ms/v3",
+    "totalMilliseconds": 10,
+    "localMilliseconds": 1,
+    "observerSeconds": 10
+  },
+  "asr": {
+    "actualNativeBeforeFailed": true,
+    "actualNativeAfterPassed": true,
+    "affectedCompleteFiles": 6,
+    "passed": 109,
+    "skipped": 0
+  },
+  "authorityDiagnostic": {
+    "pureBranches": 8,
+    "realStoreNegatives": 4,
+    "revisionTwoCallbackPassed": true,
+    "audioLineageWholePassed": 70,
+    "strictPreviewGuardWholePassed": 19
+  },
+  "displayLayout": {
+    "files": 8123,
+    "bytes": 790153274,
+    "treeSha256": "d81bff059615ae1a3490f16e5e72d3a0b904cbcbeeb9f6b7d2d15f3d598d8999",
+    "isolatedBeforeFailed": true,
+    "isolatedAfterPassed": 3
+  },
+  "streaming": {
+    "sourceSha256": "96ccb86d0b95f7a366c0f1d067577168b7d3e438e546f20dc2d1e6d1699c480b",
+    "testSha256": "88f19fdf222dff9f8b3dae59ff0299bde46606cfb047b0a4bc9c412d1166adc4",
+    "originalAddressSpaceBytes": 1073741824,
+    "generatedBeforeFailedAtFrames": 88,
+    "generatedAfterFrames": 240,
+    "completeAffectedFiles": 4,
+    "passed": 52,
+    "seconds": 50.76,
+    "directExit": 0,
+    "scope": "H264 video without AAC; historical live cause not proven from detail"
+  },
+  "runtimeStartup": {
+    "wholePassed": 9,
+    "seconds": 26.03,
+    "directExit": 0
+  },
+  "everReady": false,
+  "humanAcceptance": false,
+  "stagePass": false
+}

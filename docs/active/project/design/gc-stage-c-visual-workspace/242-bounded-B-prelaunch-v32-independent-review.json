@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "navia-bounded-preview-implementation-review/v1",
+  "reviewedAtUtc": "2026-12-02T10:09:00Z",
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agent": "pending",
+    "agentId": "pending"
+  },
+  "independent": true,
+  "result": "PENDING_INDEPENDENT_REVIEW",
+  "implementationReady": false,
+  "stagePass": false,
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v32-reviewed.json",
+  "reviewedPlanSha256": null,
+  "reviewedImplementation": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+  "reviewedImplementationSha256": "4ada607683735ac664e801bb97d9460ca2fc52b3aa6559e37d603e97e405a307",
+  "reviewedTests": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+  "reviewedTestsSha256": "355a38d2f181a6bb24c282bcc7f329d6ab1d8abc81a143166f04ba3d5d01f777",
+  "reviewedSupportingFiles": {
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "1ac29570c2b2f8b3e9e3c070eff429fb51dfb2249ef1edfe7545b48c86ccf89d",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9e14a28ec0e383c183c3830dc3df70cae31a6fce7d805729528d639eeaa465ed",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "91275ff1737f43cf209f69365831135d52ff0bf12b1ea97606c04dcf83bfad03"
+  },
+  "reviewedControlFacts": {
+    "state": "bounded_preview_operation",
+    "visibleActionAllowed": true,
+    "providerRequestsMaximum": 16,
+    "graphRequestsMaximum": 1,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 2,
+    "downloadsMaximum": 2,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "operationRunId": "gc-b6b-20261202T101500Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261202T101500Z",
+    "operationPlanSha256": null,
+    "reviewDoesNotAuthorizeActivation": true
+  },
+  "reviewedGateCode": {
+    "scripts/verify_v3_execution_control.py": "03cac498951bfc04956068f719ea22fb4fbe5296d47ea569edb7d4fedf1dc98e",
+    "scripts/test_verify_v3_execution_control.py": "4ededbeee758e3826150e6bf4564b5539d3696bc661cb19da96310ce7d5f8ac8",
+    "scripts/verify_v3_stage_packet.py": "fab3f1e03f20387fc49f1d451d83d2ad8689ad8d87d8f541557ced7ba13f0f1a",
+    "scripts/tests/test_verify_v3_stage_packet.py": "962cacb3746550053b351ad1b671a382fa558167f82ab734441a570f8dc66c2e"
+  },
+  "findings": [],
+  "reviewSummary": "Pending review of the final plan bytes and WSL capacity bound.",
+  "runtimeAdmissionReview": {
+    "status": "SUPERSEDED_BY_FRESH_OPERATION_REVIEW",
+    "previousReviewSha256": "1b86d60331c105d84c2e0ff7aa1893faaefab88bcf3c8dd5b45f1ebbf8286ae2",
+    "previouslyReviewedImplementationSha256": "ac3517c942420afd83effff28cf5cc35a58d268f4115aaf6407915e99ad995f1",
+    "previouslyReviewedTestsSha256": "fbabf19ea17ccc8c5da881979864592197a7e684569889a99893bb86c885fa36"
+  },
+  "activation": {
+    "authorized": false,
+    "reason": "This review record does not grant authority; only the current execution control may activate the exact hash-bound fresh operation.",
+    "currentGateMustAuthorizeExactPlanAndReviewHashes": true
+  },
+  "limitations": [
+    "This is an implementation review, not a live operation authorization.",
+    "No visible browser, Cookie, Provider, graph, download, or media action was performed.",
+    "This is not product-quality qualification or Stage C/B6/B7/V3 PASS."
+  ]
+}

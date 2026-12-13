@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "navia-bounded-preview-outcome/v1",
+  "atUtc": "2026-11-27T18:25:05.499Z",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW preparation",
+  "runId": "gc-b6b-20261127T174054Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "nonCandidate": true
+  },
+  "status": "NEGATIVE_NOT_PREVIEW_READY",
+  "startedAtUtc": "2026-11-27T17:45:09.515Z",
+  "finishedAtUtc": "2026-11-27T17:48:06.584Z",
+  "profile": "prompt-v2",
+  "receiptSha256": "ae34745a9ecb0ddc21dc96afe6d220eb8fada6ab7b99526e6560d706c0770404",
+  "closureSha256": "88111a38a08d4977237af61a283dfe50ade99b7c24e9417959cc14596ab3da92",
+  "sealedFiles": 682,
+  "sourceAndSummary": {
+    "providerPublished": true,
+    "qualityStatus": "complete",
+    "displayClosure": {
+      "identityClosed": true,
+      "catalogClosed": true,
+      "thumbnailsClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "cleanupClosed": true
+    },
+    "displayCounts": {
+      "evidence": 28,
+      "thumbnails": 5,
+      "chapters": 7,
+      "displayFrames": 7
+    },
+    "displayAccountingKnown": true,
+    "postSourceExecutionClosureOk": true
+  },
+  "preview": {
+    "graphPostsAdmitted": 1,
+    "seekLocated": true,
+    "layoutReopened": false,
+    "everReady": false,
+    "graphCleanupKnown": false,
+    "graphState": "failed",
+    "graphTerminal": "failed",
+    "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+    "graphCleanupState": "pending",
+    "failure": {
+      "failureClass": "candidate_schema",
+      "nodeCount": 26,
+      "edgeCount": 22,
+      "violations": [
+        {
+          "keyword": "oneOf",
+          "location": []
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        },
+        {
+          "keyword": "additionalProperties",
+          "location": [
+            "edges",
+            "item"
+          ]
+        }
+      ]
+    }
+  },
+  "providerRequests": {
+    "runtimeAndGraphTotal": 3,
+    "graphPostsAdmitted": 1,
+    "scope": "Runtime comprehension and graph, not all acquisition or visual Provider traffic"
+  },
+  "ledger": {
+    "stage": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 7,
+      "pngPublished": 7,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidate": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 7,
+      "pngPublished": 7,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidateRunIds": [
+      "gc-b6b-20261127T174054Z"
+    ],
+    "eventCount": 20,
+    "malformedLines": 0,
+    "integrityOk": true
+  },
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "ownedCleanup": {
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "graphCleanupKnown": false,
+    "initiatingCleanupFailure": "human_preview_graph_cleanup_unknown",
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0
+  },
+  "interpretation": {
+    "unknownExtraPropertyNames": true,
+    "notSevenProvenIndependentDefects": true,
+    "noHistoricalCleanupRetag": true,
+    "B14ExactClassStillUnknown": true
+  },
+  "blindReviewPerformed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "paidLaneStopped": true
+}

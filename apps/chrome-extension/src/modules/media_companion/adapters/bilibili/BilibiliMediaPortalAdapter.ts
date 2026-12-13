@@ -1,6 +1,6 @@
 import type { MediaPortalAdapter, MediaPortalEnvironment } from "../../MediaPortalAdapter";
 import type { MediaPageContext, MediaPlaybackSnapshot } from "../../contracts";
-import { collectBilibiliPageState } from "./bilibiliPageState";
+import { collectBilibiliPageState, selectBilibiliPlaybackElement } from "./bilibiliPageState";
 import { parseBilibiliVideoUrl } from "./bilibiliUrl";
 
 export class BilibiliMediaPortalAdapter implements MediaPortalAdapter {
@@ -43,29 +43,51 @@ export class BilibiliMediaPortalAdapter implements MediaPortalAdapter {
   }
 
   readPlayback(environment: MediaPortalEnvironment): MediaPlaybackSnapshot {
-    const video = environment.document.querySelector<HTMLVideoElement>("video");
-    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
-      throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: No finite video duration is available.");
-    }
-    return {
-      currentTimeSeconds: finiteNonNegative(video.currentTime),
-      durationSeconds: video.duration,
-      paused: video.paused,
-      observedAt: (environment.now?.() ?? new Date()).toISOString()
-    };
+    return readSnapshot(requirePlaybackElement(environment.document), environment);
   }
 
   seek(environment: MediaPortalEnvironment, seconds: number): MediaPlaybackSnapshot {
-    const video = environment.document.querySelector<HTMLVideoElement>("video");
-    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
-      throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: No finite video duration is available.");
-    }
+    return this.seekWithPlayer(environment, seconds, () => {}).playback;
+  }
+
+  seekWithPlayer(environment: MediaPortalEnvironment, seconds: number, beforeWrite: (player: HTMLVideoElement) => void) {
+    const video = requirePlaybackElement(environment.document);
     if (!Number.isFinite(seconds) || seconds < 0 || seconds > video.duration) {
       throw new Error("V3_MEDIA_SEEK_INVALID: Seek target is outside the active playback unit.");
     }
+    beforeWrite(video);
     video.currentTime = seconds;
-    return this.readPlayback(environment);
+    return { player: video, playback: readSnapshot(video, environment) };
   }
+
+  readSeekPlayback(environment: MediaPortalEnvironment, player: HTMLVideoElement): MediaPlaybackSnapshot {
+    const video = requirePlaybackElement(environment.document);
+    if (video !== player) {
+      throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: The active player changed after the seek.");
+    }
+    return readSnapshot(video, environment);
+  }
+}
+
+function requirePlaybackElement(documentRef: Document): HTMLVideoElement {
+  const video = selectBilibiliPlaybackElement(documentRef);
+  if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
+    throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: No finite video duration is available.");
+  }
+  return video;
+}
+
+function readSnapshot(video: HTMLVideoElement, environment: MediaPortalEnvironment): MediaPlaybackSnapshot {
+  const duration = video.duration;
+  if (!Number.isFinite(duration) || duration <= 0) {
+    throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: No finite video duration is available.");
+  }
+  return {
+    currentTimeSeconds: finiteNonNegative(video.currentTime),
+    durationSeconds: duration,
+    paused: video.paused,
+    observedAt: (environment.now?.() ?? new Date()).toISOString()
+  };
 }
 
 function finiteNonNegative(value: number): number {

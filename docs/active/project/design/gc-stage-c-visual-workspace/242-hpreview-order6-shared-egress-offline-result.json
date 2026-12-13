@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-order6-shared-egress-offline-result/v1",
+  "status": "offline_verified_real_admission_missing",
+  "registrationSha256": "6ef391e3a5e215800cacae5ff4d8408ac31b478f8aa05fa921f8f370fe2b43ee",
+  "policy": {"name": "shared-runtime-downloader-app-only/v1", "kernelExclusive": false, "browserLoopbackOnly": true},
+  "requestAccounting": {"basis": "guarded_transport_send_attempts", "unknownIsNull": true, "publicIdentityLookupSeparate": true, "provesAllRuntimeEgress": false},
+  "verification": {"testsPassed": 21, "testsFailed": 0, "physicalTestsSkipped": 1},
+  "review": {"independent": true, "reviewerAgentId": "01a2683c-9920-74a1-ae7b-3e929b9d6baf", "result": "READY_OFFLINE_ONLY",
+    "reviewedSha256": {
+      "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs": "f3de3b853ea93b23ef72b79a6d14187a1459a90d06a4451f65baf7702196ab9e",
+      "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs": "02cd5722f127a917cfa0a0bcf33698b29fd4eb531ec2274f883fa407b2246233"
+    }
+  },
+  "effects": {"browserStarts": 0, "realRuntimeStarts": 0, "userCookieReads": 0, "realNetworkRequests": 0, "realMediaTasks": 0, "providerRequests": 0},
+  "realOperatorStatus": "unarmed",
+  "realOrder6Performed": false,
+  "dualPreviewDelivered": false,
+  "activatesAnyOperation": false
+}

@@ -1,0 +1,39 @@
+{
+  "status": "OFFLINE_IMPLEMENTATION_READY",
+  "stage": "Stage C/H-PREVIEW",
+  "scopeSha256": "88f228d70f2583e4dddf8154d7f531543b88f7f1e3881aa552329e9c6d1d1a33",
+  "independentReview": {
+    "result": "IMPLEMENTATION_READY",
+    "reviewerAgentId": "01a241c6-4d18-7c13-b381-5818ca74fb99",
+    "reviewSubmissionId": "01a241d6-45f6-7521-b04a-ec0245cab820",
+    "readOnly": true
+  },
+  "focusedNode": {
+    "passed": 219,
+    "failed": 0,
+    "exitCode": 0,
+    "files": [
+      "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+      "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+    ]
+  },
+  "syntheticHandoffCoverage": "Production preview-state writer and bound reader/watcher, with controlled runner publication inputs; separate runner callback and refusal oracles.",
+  "stagePass": false,
+  "humanPreviewDelivered": false,
+  "newOperationAllowed": false,
+  "liveActions": false,
+  "harnessPins": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "8990f4c2c69cacf6c68a5851a81a5d6d5f21aa09e15fdbc029ef7dc3ba6f5e38",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "e093e4e9495e0f73dde8f808ed86b1fa391924cc4d9728b151c954e3bf6fc7cd",
+    "scripts/stage_b_b5_3/lib/audit_finalizer.mjs": "2554a6b3eb0f3206f26f18d9d43ce3cebc7de734cac415ece6ff57fc38df4c44",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "a6157ef053cc8569523d38adc43af01372a00d01a4784579ac59faf9181a5fcd",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "632ae33ebefc9c2dadb796f08ef0277680549eb23c1b0aa8a2ac701017f84fad",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs": "ed73f9f1c6cb217519856cef168041c96f29b36d4e272f8ad4f13be8059420e3",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "54602ac526ac93a9548bdb7ee143a6d48508daffa50154fba76987294cb3899d",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "99ad43ffacfc2f5fef13448b81b89ae17923bcdb8a5a5ee989ca0f42682d6081",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "e9b4fc4b42ab2871fc10d4671ab152f8983438b8e63fb3ed796afe2e97aa9f9d",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "693478895fbb50fcd6c6dd2a711aa8c3704001361d16dcd81233915745730687"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "navia-order6-real-transport-closeout/v1",
+  "runId": "hpreview-o6-supplement-03-20261213T085115Z",
+  "planSha256": "e3c04605a6e2d3530b614b966b2634101d515471ec2f9cd754c36dbb21969cd3",
+  "reviewSha256": "1a265074870dbdd22670410d359b57a4856c6ee9e52e4958b8dabe3febb71ae9",
+  "debitSha256": "bc39584283f55903596bd1d5d619c5fb14a8f9451ce552ccd50bd81d5630bc48",
+  "supervisorExitCode": 0,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-real-transport-supervisor-result/v1",
+    "runId": "hpreview-o6-supplement-03-20261213T085115Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": true,
+    "ownedNamespaceEmpty": true,
+    "ownedMountUnmounted": true,
+    "failurePhase": null,
+    "operation": {
+      "schemaVersion": "navia-order6-real-transport-worker/v1",
+      "status": "closed",
+      "phase": "observed",
+      "ownedProcessesClosed": true,
+      "browserIsolationProved": true,
+      "brokerRuntimeBound": true,
+      "runtimeResult": {
+        "schemaVersion": "navia-order6-diagnostic/internal-v1",
+        "phase": "pre_permit_transport_refused",
+        "diagnostic": {
+          "parentSelection": "no_candidate",
+          "requestFacts": {
+            "candidateSubmitted": false,
+            "permitAccepted": false,
+            "metadataSends": 1,
+            "mediaSends": 0,
+            "railsCompleted": 0
+          },
+          "transport": "http_failed",
+          "observation": "not_entered",
+          "childExitObserved": true,
+          "leaseCredentialsReleased": true
+        },
+        "taskCleanupProved": true
+      },
+      "effects": {
+        "runtimeStarts": 1,
+        "browserStarts": 1,
+        "publicIdentityRequests": 1,
+        "brokerRequests": 1,
+        "privateClaims": 1,
+        "providerRequests": 0,
+        "graphRequests": 0,
+        "publications": 0,
+        "uploads": 0,
+        "videoNavigations": 0,
+        "ordinaryAcquisitions": 0,
+        "asrRequests": 0,
+        "retries": 0,
+        "cookieReadAttempts": 1
+      },
+      "runtimeStartup": {
+        "spawnObserved": true,
+        "spawnFailed": false,
+        "bootstrapSent": true,
+        "readyAccepted": true,
+        "parentCode": null,
+        "childCode": null,
+        "terminal": {
+          "observed": true,
+          "exitCode": null,
+          "signal": "SIGINT"
+        }
+      },
+      "publicIdentityOutcome": "accepted",
+      "workspaceOutcome": "established",
+      "observedRequests": {
+        "metadataSends": 1,
+        "mediaSends": 0
+      }
+    }
+  },
+  "realTransportReached": true,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false,
+  "activatesAnyOperation": false
+}

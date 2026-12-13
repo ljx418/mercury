@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "navia-hpreview-graph-refusal/v2",
+  "runId": "gc-b6b-20261209T085827Z",
+  "planSha256": "cbe1c461ca95dc6546e85a422740be2f7a597d3bc3ab1eb3a0c3b6b4459c6c69",
+  "diagnostic": {
+    "bindingSha256": "ec689e69048663127f71a897ff1a890e9e03b31354ab19f1764c96a24f1e1cea",
+    "validationStage": "wire_validation",
+    "failureClass": "candidate_schema",
+    "wireViolations": [
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item",
+          "nodes",
+          "item"
+        ]
+      },
+      {
+        "keyword": "additionalProperties",
+        "location": [
+          "assertions",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item"
+        ]
+      },
+      {
+        "keyword": "required",
+        "location": [
+          "assertions",
+          "item"
+        ]
+      },
+      {
+        "keyword": "additionalProperties",
+        "location": [
+          "assertions",
+          "item"
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "scratchRemoved": true,
+    "rootRemoved": true
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph-proposed/wire/v1",
+  "title": "PROPOSED coordinator-v2 C3 wire",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "PROPOSED_NOT_APPROVED_NOT_FROZEN",
+  "$defs": {
+    "Discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "data",
+        "error",
+        "request_id"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/status/v1"
+            }
+          }
+        },
+        "error": {
+          "type": "null"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "Operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "data",
+        "error",
+        "request_id"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/operation/v1"
+            }
+          }
+        },
+        "error": {
+          "type": "null"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "Graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "data",
+        "error",
+        "request_id"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "graph",
+            "graphBytesSha256"
+          ],
+          "properties": {
+            "graph": {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/graph/v1"
+            },
+            "graphBytesSha256": {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+            }
+          }
+        },
+        "error": {
+          "type": "null"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "LayoutRead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "data",
+        "error",
+        "request_id"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layout"
+          ],
+          "properties": {
+            "layout": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/layout/v1"
+                }
+              ]
+            }
+          }
+        },
+        "error": {
+          "type": "null"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "LayoutSaved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "data",
+        "error",
+        "request_id"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layout"
+          ],
+          "properties": {
+            "layout": {
+              "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/layout/v1"
+            }
+          }
+        },
+        "error": {
+          "type": "null"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-hpreview-preflight-successor-approval/v1",
+  "decision": "user_approved_one_full_preview_after_preflight_no_go",
+  "runId": "gc-b6b-20261207T092058Z",
+  "authorizationId": "authorization-hpreview-c3b-20261207T092058Z",
+  "shortRoot": "nhp-a561e00a48744e4a",
+  "ordinal": 9,
+  "previousSharedStart": 11,
+  "notBeforeUtc": "2026-12-07T09:20:58.000Z",
+  "expiresAtUtc": "2026-12-07T09:50:58.000Z",
+  "providerEvidencePolicy": "first_request_inside_candidate_only",
+  "recipientConfigSha256": "9a99fad9a72b7bb81362c876380c4c8f62a429f67644f40dcb32f7dbfdfe9fdc",
+  "providerMetadataSha256": "346013e8985a34b9bbc2d13a267724efa2bb58c08254853dc4e548f7979a7c24",
+  "limits": {
+    "sourceOrder": [
+      5,
+      6
+    ],
+    "providerRequests": [
+      8,
+      8
+    ],
+    "graphRequests": [
+      1,
+      0
+    ],
+    "cookieReads": 1,
+    "metadataRequests": 2,
+    "browsers": 1,
+    "runtimes": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0,
+    "concurrentSources": false,
+    "downloads": 2,
+    "imports": 0,
+    "rawUploads": 0,
+    "audioOutput": 0,
+    "tabCapture": 0,
+    "sessionMs": 1800000,
+    "freeBytes": 8589934592
+  },
+  "controllerTransport": "owned_pty"
+}

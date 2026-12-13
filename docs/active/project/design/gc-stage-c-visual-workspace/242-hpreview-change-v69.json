@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "navia-hpreview-material-change/v1",
+  "basisRunId": "gc-b6b-20261206T165407Z",
+  "priorRefusal": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "basis": "verified_external_condition_change",
+  "verification": [
+    "One exact-recipient neutral synthesis request, upstream HTTP 200 and valid reply, observed child exit and complete owned cleanup. Shared start 9."
+  ],
+  "externalCondition": {
+    "condition": "grounded_synthesis_recipient_availability",
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-synthesis-neutral-20261207T041500Z.json",
+      "sha256": "74aa9c14b9196ccd72f944861c4f815f1bcaf0f79581c8b07416aabb1ffe9069"
+    },
+    "diagnosticPlan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-synthesis-neutral-20261207T041500Z-plan.json",
+      "sha256": "f5a565dbe404aa8b2d9b64cf7b5531a575d55febb8cabf6405da8f7fffcf722a"
+    },
+    "diagnosticReview": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-synthesis-neutral-20261207T041500Z-review.json",
+      "sha256": "315c1cf4cc40074acfe22f25eb279fa02b8b26b6ee99c8e883c553ee1bbf2e69"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "navia-c3-causal-retry-dispatch/v1",
+  "atUtc": "2026-11-23T03:38:18.493Z",
+  "kind": "official_retry_of_the_same_task",
+  "taskId": "task_9a34eebffbb5",
+  "dispatchId": "ctx_e4627058b978",
+  "terminal": "term_2ddfd4d5-e925-412e-a12a-77698a987d07",
+  "retryOf": {
+    "dispatchId": "ctx_b69eee736dec",
+    "terminal": "term_a068a7af3eaa1a6467c9b7c6cfac700f",
+    "stopReceipt": "docs/active/project/design/gc-stage-c-visual-workspace/36-c3-actual429-stop.json",
+    "stopError": "HTTP429 / provider code 2056 / Token Plan quota exhausted",
+    "stopState": "stopped / process_stopped / exited / released (archive captured)",
+    "workerDoneReceived": false,
+    "duplicateOf": false
+  },
+  "runId": "run_1ea7a478c234",
+  "restorationRecord": "docs/active/project/design/gc-stage-c-visual-workspace/37-user-restored-same-causal-task.json",
+  "restorationApprovedBy": "actual_user",
+  "backendRecoveryProven": false,
+  "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/34-c3-bounded-causal-plan-workcard.md",
+  "workCardSha256": "3c22a5ba3d26917146e11559328509f968781cccc6531cdccd6e176b502eb996",
+  "scope": {
+    "kind": "read_only_bounded_causal_planning",
+    "admittedScope": "the SAME 24 held paths, read-only, plus ONE exact DATA-only report",
+    "admittedReport": "docs/active/project/design/gc-stage-c-visual-workspace/35-c3-causal-plan-actual.md",
+    "admittedReportSha256": "1e7bcfdb5a7fda0c58139187251194fc76fad82ffd9d069ba6c4c375a93100f3",
+    "implementationPerformed": false,
+    "sourceWritesAllowed": false,
+    "targetTestsAllowed": false,
+    "environmentInstallAllowed": false,
+    "nativeLiveProviderBrowserMediaAllowed": false,
+    "gitMutationAllowed": false,
+    "agentMemoryWritesAllowed": false,
+    "helperOrTempScriptAllowed": false
+  },
+  "verification": {
+    "all24PinsMatch33And36": true,
+    "contractManifestSha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+    "pythonTargetExecution": "NOT_RUN",
+    "pytestExits": "UNKNOWN",
+    "typescriptExits": "not re-executed in this turn (read-only)",
+    "new429RequiresStop": true
+  },
+  "methodDeviation": {
+    "item": "apply_patch is not available as an executable on this machine",
+    "handling": "the admitted DATA-only report was written as ONE new Markdown file with the harness file-write tool; no helper script, no patch staging file, no whole-file rewrite of any existing source",
+    "productSourceTouched": false
+  },
+  "retained": [
+    "prior actual429 stop 36 and its archived transcript",
+    "review32 NOT_READY (msg_0a5c9114f6c0) and its eight group dispositions",
+    "review25 NOT_READY and correction30 return, unchanged",
+    "Python target NOT RUN and every UNKNOWN pytest exit",
+    "prior method and custody deviations (temp patch staging, temp helpers, memory writes, the earlier conftest bypass observation) as NONCOMPLIANT",
+    "the V6-versus-legacy-L2 future-version fixture debt, outside the 24 paths",
+    "P0/P1 scoped acceptance; P2 and C3 open; Stage C, B6, B7 and V3 not accepted"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

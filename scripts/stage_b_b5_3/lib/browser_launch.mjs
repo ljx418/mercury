@@ -717,7 +717,49 @@ export function assertBrowserHandleShape(handle, { transportClass = null } = {})
  * (`launchOwnedChrome`) and COMPOSES the extension verification after it.
  * The Linux branch uses Playwright's own persistent-context transport.
  */
-export async function launchOwnedBrowser({ plan, clock = null, helpers = null, phaseState = null }) {
+const startupFailures = new WeakMap();
+const linuxStartupCodes = new Set([BROWSER_FAILURE.STARTUP_FAILED, BROWSER_FAILURE.CONTEXT_SHAPE_INVALID]);
+
+export function browserStartupFailureFacts(error) {
+  return startupFailures.get(error) ?? null;
+}
+
+export function writePreviewBrowserStartupFailure({ privateRoot, runId, registrySha256, order, bvid, error }) {
+  const failure = browserStartupFailureFacts(error);
+  if (!failure) return false;
+  try {
+    fs.writeFileSync(path.join(privateRoot, "preview-browser-startup-failure.json"), JSON.stringify({
+      schemaVersion: "navia-preview-browser-startup-failure/v1",
+      runId, registrySha256, order, bvid, runnerPid: process.pid, failure,
+    }), { mode: 0o600, flag: "wx" });
+    return true;
+  } catch { return false; }
+}
+
+export function validBrowserStartupFailureFacts(facts) {
+  return facts !== null && typeof facts === "object" && Object.keys(facts).length === 3
+    && linuxStartupCodes.has(facts.code)
+    && ["not_started", "closed", "unknown"].includes(facts.custody)
+    && (facts.cleanupCode === null || (facts.custody === "unknown"
+      && facts.cleanupCode === BROWSER_FAILURE.CLEANUP_FAILED))
+    && (facts.custody !== "not_started" || facts.code === BROWSER_FAILURE.STARTUP_FAILED);
+}
+
+export function browserStartupCustodyClosed(facts) {
+  return validBrowserStartupFailureFacts(facts) && ["closed", "not_started"].includes(facts.custody);
+}
+
+function linuxStartupRefusal(code, custody, cleanup, cancelled = false) {
+  const refusal = browserPlanError(code, "the owned Linux browser did not reach a usable context");
+  refusal.cancelled = cancelled;
+  refusal.cleanupFailure = cleanup?.failures[0] ?? null;
+  startupFailures.set(refusal, Object.freeze({
+    code, custody, cleanupCode: cleanup?.ok === false ? BROWSER_FAILURE.CLEANUP_FAILED : null,
+  }));
+  return refusal;
+}
+
+export async function launchOwnedBrowser({ plan, clock = null, helpers = null, phaseState = null, signal = null }) {
   const owned = helpers ?? ownedChromeHelpers;
   const state = phaseState ?? createBrowserPhaseState();
 
@@ -747,8 +789,22 @@ export async function launchOwnedBrowser({ plan, clock = null, helpers = null, p
         },
         adapters: plan.adapters,
         clock,
+        signal,
       });
       state.advance(BROWSER_PHASE.TRANSPORT_ESTABLISHED);
+      if (signal?.aborted) {
+        // The LATE acquisition: the handle that arrived after the stop is
+        // CLOSED before the refusal and the cleanup failure is RETAINED.
+        const cleanup = await closeBrowserHandle(null, chrome);
+        closed = true;
+        const refusal = browserPlanError(BROWSER_FAILURE.STARTUP_FAILED, "the owned browser was stopped during its startup");
+        // The ADMINISTRATIVE nature of the refusal is EXPLICIT: a consumer
+        // never reads an administrative stop as a product failure and it
+        // never starts a later action because of it.
+        refusal.cancelled = true;
+        refusal.cleanupFailure = cleanup.ok ? null : (cleanup.failures[0] ?? null);
+        throw refusal;
+      }
       const handle = {
         transportClass: plan.transportClass,
         phase: state.phase,
@@ -771,9 +827,11 @@ export async function launchOwnedBrowser({ plan, clock = null, helpers = null, p
       // control wrapper. The two may never be exchanged.
       const shape = assertBrowserHandleShape(handle, { transportClass: plan.transportClass });
       if (!shape.ok) {
-        await closeBrowserHandle(handle, chrome);
+        const cleanup = await closeBrowserHandle(handle, chrome);
         closed = true;
-        throw browserPlanError(BROWSER_FAILURE.CONTEXT_SHAPE_INVALID, "the established browser context shape is invalid");
+        const refusal = browserPlanError(BROWSER_FAILURE.CONTEXT_SHAPE_INVALID, "the established browser context shape is invalid");
+        refusal.cleanupFailure = cleanup.ok ? null : (cleanup.failures[0] ?? null);
+        throw refusal;
       }
       let extension = null;
       try {
@@ -783,34 +841,89 @@ export async function launchOwnedBrowser({ plan, clock = null, helpers = null, p
           context: chrome.context,
           clock,
           requireSidePanel: false,
+          signal,
         });
       } catch {
         // The extension verification is its OWN step: its failure never
         // collapses into the transport code.
-        await closeBrowserHandle(handle, chrome);
+        const cleanup = await closeBrowserHandle(handle, chrome);
         closed = true;
-        throw browserPlanError(BROWSER_FAILURE.EXTENSION_LOAD_FAILED, "the owned extension could not be loaded");
+        const refusal = browserPlanError(BROWSER_FAILURE.EXTENSION_LOAD_FAILED, "the owned extension could not be loaded");
+        refusal.cleanupFailure = cleanup.ok ? null : (cleanup.failures[0] ?? null);
+        throw refusal;
       }
       handle.extensionId = extension?.extensionId ?? null;
       state.advance(BROWSER_PHASE.EXTENSION_VERIFIED);
+      if (signal?.aborted) {
+        // The RECHECK after the extension acquisition: the owned tree is
+        // closed and the cleanup failure is retained.
+        const cleanup = await closeBrowserHandle(handle, chrome);
+        closed = true;
+        const refusal = browserPlanError(BROWSER_FAILURE.EXTENSION_LOAD_FAILED, "the owned browser was stopped during its extension verification");
+        // The ADMINISTRATIVE nature of the refusal is EXPLICIT.
+        refusal.cancelled = true;
+        refusal.cleanupFailure = cleanup.ok ? null : (cleanup.failures[0] ?? null);
+        throw refusal;
+      }
       state.advance(BROWSER_PHASE.NATIVE_CONTEXT_READY);
-      handle.close = async () => {
-        if (handle.closed) return true;
-        handle.closed = true;
-        handle.phase = BROWSER_PHASE.CLOSED;
-        await closeBrowserHandle(handle, chrome);
-        return true;
+      // The ONE shared AWAITED close: the concurrent callers await the
+      // SAME promise and the owned tree is never closed twice.
+      let closePromise = null;
+      handle.close = () => {
+        if (!closePromise) {
+          closePromise = (async () => {
+            handle.closed = true;
+            handle.phase = BROWSER_PHASE.CLOSED;
+            const cleanup = await closeBrowserHandle(handle, chrome);
+            // The cleanup failure is RETAINED on the handle: it is never
+            // swallowed into a successful close.
+            handle.cleanupFailure = cleanup.ok ? null : (cleanup.failures[0] ?? null);
+            return cleanup;
+          })();
+        }
+        return closePromise;
       };
       return handle;
     } catch (error) {
       // The owned tree is terminated EXACTLY once, whatever failed.
-      if (chrome && !closed) await closeBrowserHandle(null, chrome);
+      if (chrome && !closed) {
+        // The STARTUP CLEANUP FACTS travel with the rejection: a consumer
+        // never infers the cleanup of a browser that never returned a
+        // handle.
+        const cleanup = await closeBrowserHandle(null, chrome);
+        if (!cleanup.ok && error && typeof error === "object") {
+          try {
+            error.cleanupFailure = cleanup.failures[0] ?? null;
+            error.cleanupFailures = cleanup.failures;
+          } catch { /* a frozen error keeps its identity */ }
+        }
+      }
       throw error;
     }
   }
 
+  if (signal?.aborted) throw linuxStartupRefusal(BROWSER_FAILURE.STARTUP_FAILED, "not_started", null, true);
   state.advance(BROWSER_PHASE.ATTEMPTED);
-  const context = await plan.chromium.launchPersistentContext(plan.profileDir, plan.launchOptions);
+  // The Linux persistent-context startup RETAINS its promise: the owner
+  // never races away from a live producer and a LATE result is closed
+  // before the refusal.
+  let context;
+  try {
+    context = await plan.chromium.launchPersistentContext(plan.profileDir, plan.launchOptions);
+  } catch {
+    // A Playwright rejection does not attest that its process or cleanup has terminated.
+    throw linuxStartupRefusal(BROWSER_FAILURE.STARTUP_FAILED, "unknown", null, signal?.aborted === true);
+  }
+  let closePromise;
+  const closeContext = () => closePromise ??= (async () => {
+    try {
+      if (typeof context?.close !== "function") throw new Error("the context has no close operation");
+      await context.close();
+      return { ok: true, failures: [] };
+    } catch (error) {
+      return { ok: false, failures: [String(error?.message ?? error) || "owned context close failed"] };
+    }
+  })();
   state.advance(BROWSER_PHASE.TRANSPORT_ESTABLISHED);
   state.advance(BROWSER_PHASE.EXTENSION_VERIFIED);
   const handle = {
@@ -828,19 +941,33 @@ export async function launchOwnedBrowser({ plan, clock = null, helpers = null, p
     established: true,
     closed: false,
   };
-  const shape = assertBrowserHandleShape(handle, { transportClass: plan.transportClass });
-  if (!shape.ok) {
-    throw browserPlanError(BROWSER_FAILURE.CONTEXT_SHAPE_INVALID, "the established browser context shape is invalid");
+  const cancelled = signal?.aborted === true;
+  let shapeOk = false;
+  if (!cancelled) {
+    try {
+      shapeOk = typeof context?.close === "function"
+        && assertBrowserHandleShape(handle, { transportClass: plan.transportClass }).ok;
+    } catch { /* A throwing shape accessor is also an unusable acquired context. */ }
+  }
+  if (cancelled || !shapeOk) {
+    const cleanup = await closeContext();
+    throw linuxStartupRefusal(cancelled ? BROWSER_FAILURE.STARTUP_FAILED : BROWSER_FAILURE.CONTEXT_SHAPE_INVALID,
+      cleanup.ok ? "closed" : "unknown", cleanup, cancelled);
   }
   state.advance(BROWSER_PHASE.NATIVE_CONTEXT_READY);
   handle.close = async () => {
-    if (handle.closed) return true;
-    handle.closed = true;
-    handle.phase = BROWSER_PHASE.CLOSED;
-    try {
-      await context.close?.();
-    } catch { /* the context may already be gone */ }
-    return true;
+    // The ONE shared AWAITED close of the Linux transport.
+    if (!handle.closePromise) {
+      handle.closePromise = (async () => {
+        handle.closed = true;
+        handle.phase = BROWSER_PHASE.CLOSED;
+        const cleanup = await closeContext();
+        // The Linux late cleanup failure is PROPAGATED on the handle.
+        handle.cleanupFailure = cleanup.failures[0] ?? null;
+        return cleanup;
+      })();
+    }
+    return handle.closePromise;
   };
   return handle;
 }
@@ -851,12 +978,19 @@ export async function launchOwnedBrowser({ plan, clock = null, helpers = null, p
  * It is IDEMPOTENT and it never touches an unrelated process.
  */
 async function closeBrowserHandle(handle, chrome) {
-  try {
-    await chrome?.browser?.close?.();
-  } catch { /* the connection may already be gone */ }
+  const failures = [];
+  // The ONE close of the acquired browser belongs to the chrome owner: the
+  // browser is never closed twice and the acquired connection is never
+  // left behind.
   try {
     await chrome?.close?.();
-  } catch { /* the tree may already be gone */ }
+  } catch (error) {
+    failures.push(String(error?.message ?? error));
+  }
+  for (const failure of chrome?.cleanupFailures ?? []) {
+    if (!failures.includes(failure)) failures.push(failure);
+  }
+  return { ok: failures.length === 0, failures };
 }
 
 /** A browser failure that already carries its stable code. */

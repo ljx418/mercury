@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "navia-test-correction-admission/v1",
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "verdict": "READY_FOR_TEST_FIXTURE_CORRECTION",
+  "scopeSha256": "cf9987a53e7d806b8d6bc8587fcf7f3b522280499be0654667987c1339a63eb4",
+  "scope": "Two existing tests and optional test-only helper only; product, conftest, guard unchanged; all real budgets zero; full gates held; nine source pins matched; spent authorization preserved",
+  "condition": "Activate only after the prior frontend heavy job exits; obtain real collection-order causal proof before resuming consolidated qualification",
+  "priorFrontendJobExitedAtUtc": "2026-11-30T15:16:08.827Z",
+  "priorQualificationRootDisposedAtUtc": "2026-11-30T15:16:56.129Z",
+  "implementationPassed": false,
+  "qualificationPassed": false,
+  "stagePass": false
+}

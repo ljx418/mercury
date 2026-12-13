@@ -281,6 +281,9 @@ export async function runVisibleSession({
             throw new HarnessError("The owned Windows Chrome profile remained after cleanup.");
           }
         }
+        if (chrome.cleanupFailures?.length) {
+          throw new HarnessError("The owned Chrome close retained a cleanup failure.");
+        }
         residue.chrome = true;
       }
     } catch (error) {

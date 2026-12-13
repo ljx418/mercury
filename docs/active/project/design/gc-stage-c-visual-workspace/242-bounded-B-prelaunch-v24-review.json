@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v24-reviewed.json",
+  "snapshotSha256": "0fd381f969883ffb51a4547d3738c5c1ea2cfb3ea77036648090a1c21e0b2507",
+  "closureSha256": "b99901aa6b8408c8e71c202d8d97f007a35fdf56671a8191aa6254682c7c9465",
+  "runId": "gc-b6b-20261128T132500Z",
+  "bootstrapReceiptSha256": "a6a739d192e85eebd12cc4a509115d82cf88f118d3ac8bf1cc93a2ab72d9d259",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "8ad97b2fb56962707d1e2a5f95f2a5afb13e3289cfd7112588bad03ee411d9cd"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "2bdc32df6a70ff27eb67bc7697ee858032ba4b2b003f55d3cd1897448cbeef59"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "controllerSha256": "920d34e354ec6b0c4166154cc6c32757dac0a54d60fc59ea754fa51c86208e2b",
+  "admissionChecksSha256": "016d07860b8ad1e47a946557cd6af2e7c2d5e788864ddfa906c4ee5e81abe707",
+  "atUtc": "2026-11-28T14:04:48.637Z",
+  "executionEvidence": "Actual noncontributor SOURCE/TEST READY65; actual final plan/controller/governance review READY. Reviewer did not rerun, read private data or access network. Reported native54/S5controls2+18reuse/R89/build0/capturefixture9, terminal17/parent14 remain scoped; secondary NOT B6capture9. No live PASS or product capacity guarantee.",
+  "remainingCondition": "Actual53 governance plus13 packet tests, direct and throwing gates, workcard/review/source bindings must pass before one consumption/start and before14:13:00.890Z. Otherwise do not start. Stop14:50, cleanup14:55, asset cap17 unchanged.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

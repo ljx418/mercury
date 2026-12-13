@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navia H-PREVIEW · 本轮执行结果</title>
+<style>
+  :root{color-scheme:light;--ink:#192a28;--line:#d7e0dc;--muted:#50625b;--alert:#873717}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7faf8;color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+  main{max-width:940px;margin:auto;padding:32px 20px 48px}
+  header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+  h1{font-size:28px;line-height:1.25;margin:6px 0 12px}
+  h2{font-size:19px;margin:26px 0 8px}
+  p{max-width:72ch;margin:8px 0}
+  .status{color:var(--alert);font-weight:700}
+  small{color:var(--muted)}
+  code{overflow-wrap:anywhere}
+  table{width:100%;border-collapse:collapse;background:white}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eaf2ed}
+</style>
+<main>
+  <header>
+    <small>V3 / Stage C / H-PREVIEW · 2026-12-07</small>
+    <h1>V70 双视频候选未进入产品流程</h1>
+    <p class="status">预检未通过 · 不能用于人工验收</p>
+    <p>候选 <code>gc-b6b-20261207T085513Z</code>。order 5 与 order 6 均未启动，未生成任何产品截图。</p>
+  </header>
+  <section>
+    <h2>实际执行</h2>
+    <p>本轮只执行一次正式桥接（共享第 11 次启动），没有再发起中性 Provider 探测。</p>
+    <p>父进程收到作用域请求后重验准入，记录 <code>guard_refused</code>；子进程记录 <code>ipc_disconnected</code>。这不是校验响应失败或 IPC 超时。收据没有记录父端哪一项子谓词为假。</p>
+    <p>预检子进程和控制器均已退出，浏览器 scratch 与自有运行根已清理。未重试；未发布产品终态。</p>
+  </section>
+  <section>
+    <h2>C0–C4</h2>
+    <table>
+      <thead><tr><th scope="col">编号</th><th scope="col">体验检查</th><th scope="col">本轮结果</th></tr></thead>
+      <tbody>
+        <tr><td>C0</td><td>双来源切换、任务隔离</td><td>未验证</td></tr>
+        <tr><td>C1</td><td>双视频摘要与证据</td><td>未验证</td></tr>
+        <tr><td>C2</td><td>证据定位及播放器回跳</td><td>未验证</td></tr>
+        <tr><td>C3</td><td>图谱生成、拖动保存与重开</td><td>未验证</td></tr>
+        <tr><td>C4</td><td>窄窗与键盘交互</td><td>未验证</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>证据与下一步</h2>
+    <p>关键收据：本运行的 <code>preflight-failure.json</code>（v2）及 <code>controller-exit.json</code>。未进入公开元数据请求、Runtime、视频处理或 Provider 调用。</p>
+    <p>下一步仅针对父端的二次准入判断做离线因果检查，重点区分控制绑定、Provider 元数据副本、截止和资源保护。没有新的候选准入。Stage C、V3 均未通过。</p>
+  </section>
+</main>
+</html>

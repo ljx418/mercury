@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "navia-independent-operation-review/v1",
+  "independent": true,
+  "reviewer": "Epicurus",
+  "reviewerAgent": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "planSha256": "b17d04ffacc76d4ea689345b8667f86267c122dc34cff07cce5ce622b5aee98f",
+  "pinsVerified": 284,
+  "sourceReview": "OFFLINE_SOURCE_READY",
+  "conditions": [
+    "Final control and stage packet agree; actual direct gates pass",
+    "Latest start 13:24:29.072Z, stop 13:49:29.072Z, DATA cap 14:09:29.072Z never extend",
+    "Maximum six Runtime Chat admissions; actual Provider HTTP total remains UNKNOWN",
+    "First failure, fallback or unknown closes paid; no automatic retry or media"
+  ],
+  "actualReviewStatement": "284 pins, extension tree and executable digests match. Offline-proven Runtime-only proxy input correction is a valid new verification basis under active USER repair goal, not W3 cause or service recovery proof. Closed diagnostics and exact W4 governance map reviewed."
+}

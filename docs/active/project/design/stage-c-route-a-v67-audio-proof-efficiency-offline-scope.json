@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-hpreview-audio-proof-efficiency-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T162728Z",
+  "activeRealRunsAllowed": false,
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "scope": "Same-owner exact rational arithmetic and tests only. Preserve comparison, validation, deadline behavior, stored receipts, public/frozen schema and predicate catalog. No live retry justified by diagnostics alone.",
+  "allowedHarnessFiles": [],
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/stage-c-route-a-v66-source-proof-diagnosis.md",
+    "docs/active/project/design/stage-c-route-a-v67-audio-proof-efficiency-offline-scope.json",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselineSourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing.py": "1c1d4b622aee0c8c6543c7ccbbfe9956b751a11743d62eec8773a2346a11c71a",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py": "accd254f4c49e04d1646c8817abcc553dacc0e3ee127c9ebd440cbaf47dc9f9a"
+  },
+  "protectedOwnerPins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "7a773dfb6814d092cf07411f4795c7e4b31b7b0692c071d665e6407955e25a34",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json": "586a9d0531c4821aabad8fe3013717182867218e49ed465832f27b0ad9a5198a"
+  },
+  "obligations": [
+    "Exact Fraction-reference parity on signed origins, changing denominators, local and total exact thresholds and one-over refusals; no monotonic/count/shape relaxation.",
+    "Original full generated native pipeline and exact receipt equivalence; prove margin on a reproducible near-10-second case without raising 10s or 16MiB.",
+    "Unexplained v66 predicate remains UNKNOWN. Time saving alone without materially improving a representative proof case is not a real-run admission."
+  ]
+}

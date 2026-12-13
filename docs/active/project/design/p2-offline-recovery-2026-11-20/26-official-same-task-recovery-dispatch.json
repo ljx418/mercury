@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-p2-same-task-recovery-dispatch/v1",
+  "atUtc": "2026-11-20T07:34:28.579Z",
+  "taskId": "task_9880bce18bdf",
+  "dispatchId": "ctx_079d5bb846cb",
+  "retryOf": "ctx_0e49f8b98bb0",
+  "runId": "run_1ea7a478c234",
+  "terminal": "term_7cca956f-8096-47e1-ba30-b076bfa16d80",
+  "state": "ready",
+  "agent": "claude",
+  "mode": "terminal",
+  "sameTaskPreserved": true,
+  "newTaskCreated": false,
+  "userRestoration": "docs/active/project/design/p2-offline-recovery-2026-11-20/25-user-quota-restoration-before.json",
+  "scope": "docs/active/project/design/p2-offline-recovery-2026-11-20/21-claudecode-owner-closure-correction.md",
+  "scopeSha256": "19ed14f95ba28eeae287ee41488dac0f1ecfe5bab85636607847f5799080ed34",
+  "fiveValidatorsExitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "backendRecoveryProven": false,
+  "implementationComplete": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false
+}

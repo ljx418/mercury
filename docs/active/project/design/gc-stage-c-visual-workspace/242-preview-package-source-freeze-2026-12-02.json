@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "navia-preview-package-source-freeze/v1",
+  "recordedAtUtc": "2026-12-02T14:15:57Z",
+  "status": "SOURCE_READY",
+  "independent": true,
+  "reviewerAgentId": "01a23705-bc3f-7a21-8d40-165d18a5abc8",
+  "qaSourceReady": true,
+  "mediaSourceReady": true,
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "ac65f5e11eadb0324f6bec7246fdef7ec59a942915cb89a93b6bf1665cfc2445",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "fd501fc8b16afb129cf24583cee085b6646564d1d38aef873758358ec166a6e6",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "e92e5590027a611032a3d133335f4b0bfe815ab4522e6933a3bbf8b3fe202b18",
+    "apps/chrome-extension/src/chatIntent.ts": "1a26aec58fa7767a4037208bd99feeed7e7b0232b92d4fd2db1f4c8cabf798b1",
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": "790fe5caf7e86baeecfd5260522a40ee3166ebe57dbbc765e0359d004f08ed57",
+    "services/local-runtime/navia_runtime/runtime_profile.py": "26e3acf4529adeea0c3843dbb5a19cad4b37c9a7d44e170681c4e6ac8ad7cb31",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "scripts/stage_b_b5_3/web_preview_runtime.py": "143d935df70bb3f0cdb40d3d10a72bfe93af1472e08572fa634554565827f471",
+    "scripts/stage_b_b5_3/webpage_preview.mjs": "28e5edcca8f33b05c1d4c693d1d09adacdc0fbef51f5469223d21f6a60c9bfad",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "f4cbde3f21ce5ff0a08c5c42b8788f1dafe83b0b2985dfd242171d380237f6b6",
+    "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts": "168080780ebb0d105d15661cfb739a5323c16bbd43818c6e758733317d1566f3",
+    "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs": "b8d126e2fe1ea4b2ef246136e9c93516dbc2212fa7f9e2531c76202c2352296f"
+  },
+  "pinCount": 12,
+  "qualification": {
+    "fullQualificationPassed": false,
+    "realModelOrBrowserPreviewPassed": false,
+    "s5AssetStatus": "asset_identity_only_inference_unqualified"
+  },
+  "build": {
+    "command": "npm run build:e2e",
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "50fdbdd3d89f9730ed184995e139650d9b0adba4d22598f129860a8c0f6e6f4c",
+    "backgroundJsSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+    "typecheckExitCode": 0,
+    "focusedFrontendCommand": "npx vitest run src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+    "focusedFrontendTestsPassed": 97,
+    "focusedFrontendTestsFailed": 0,
+    "buildWarnings": "Existing large-chunk advisory only; build exit 0."
+  },
+  "stagePass": false,
+  "independentReview": {
+    "result": "SOURCE_READY",
+    "scope": "Read-only source and build identity review, including the seek timeout and early-signal correction.",
+    "agentId": "01a23705-bc3f-7a21-8d40-165d18a5abc8",
+    "testsRerunByReviewer": false,
+    "buildRerunByReviewer": false,
+    "liveActions": false,
+    "fullQualificationPassed": false,
+    "s5AssetStatus": "asset_identity_only_inference_unqualified",
+    "stagePass": false
+  },
+  "fullQualificationPassed": false,
+  "realModelOrBrowserPreviewPassed": false,
+  "s5AssetStatus": "asset_identity_only_inference_unqualified"
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "navia-decoder-layout-causal-correction/v1",
+  "atUtc": "2026-11-27T10:48:24.212Z",
+  "scope": "Existingisolatedworker generatedcontrols; softwarelayoutonly, no productionworker/sandbox/guardlogic/thresholdchanges",
+  "liveV5": {
+    "sourceFiveStagesReached": true,
+    "semanticStatus": "complete",
+    "providerHttpAttempts": 2,
+    "displayFailureCode": "DISPLAY_DECODE_FAILED",
+    "rootCause": "NOT_PROVEN_FROM_LIVE_DETAIL",
+    "everReady": false,
+    "cleanupClosed": true,
+    "ownedProcessesRemaining": 0
+  },
+  "qualification": {
+    "oldGuardAdmission": {
+      "failed": 1,
+      "scope": "Oldpackagepin, no worker",
+      "notDecoderBefore": true
+    },
+    "guardedBefore": {
+      "failed": 1,
+      "directExit": 1,
+      "seconds": 1.93,
+      "workerExitCode": 4,
+      "countersComplete": false,
+      "detail": "worker result has no matching final private phase",
+      "ownedTestRootRemoved": true
+    },
+    "physicalCopy": {
+      "files": 8123,
+      "bytes": 790153274,
+      "originalAndCopySha256": "d81bff059615ae1a3490f16e5e72d3a0b904cbcbeeb9f6b7d2d15f3d598d8999",
+      "originalStable": true,
+      "noSymlinks": true,
+      "originalSourceOnly": true
+    },
+    "after": {
+      "passed": 3,
+      "directExit": 0,
+      "seconds": 3.09,
+      "wholeOriginalEncodedPTSModule": true,
+      "actualIsolatedDecoder": true,
+      "ownedTestRootRemoved": true
+    },
+    "r8BindingNegative": {
+      "failed": 6,
+      "passed": 3,
+      "cause": "OldguarddirectoryremainedinPYTHONPATHwithnewguardSHA; retainedoperatornegative"
+    },
+    "r8Corrected": {
+      "passed": 9,
+      "directExit": 0,
+      "seconds": 20.85,
+      "normalStartupProbeExit": 0
+    }
+  },
+  "guardMaintenance": {
+    "oldGuardSha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e",
+    "newGuardSha256": "72deb2ff23681ceb47c1fbd8cef761c9a78d753170015cee33c534177d58a71d",
+    "carrierUnchangedSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "singleLiteralOnly": true,
+    "independentActualBytesReview": "READY",
+    "oldKernelSha256": "4193a119c35aab0b68014f913f25a20438f15448fdb255949a94265c3b32e267",
+    "currentKernelSha256": "ed0758d0ad282f2204cd6fdbd23c2714901de1d8e563c4ced99225477586e04f",
+    "onlyChangedKernelMember": "contracts.py previouslyapprovedboundedprofile"
+  },
+  "freshPrepared": {
+    "runId": "h-preview-B6-20261127T104502255Z-6bb3a45ceebd",
+    "fileCount": 662,
+    "contractProbe": true,
+    "snapshotVerified": true,
+    "manifestSha256": "8767ba218889a4827c94b208a658100e73b42755e0ad1765d0ca984bba05c543",
+    "authorized": false
+  },
+  "deleteByUtc": "2026-11-27T12:00:00Z",
+  "stagePass": false
+}

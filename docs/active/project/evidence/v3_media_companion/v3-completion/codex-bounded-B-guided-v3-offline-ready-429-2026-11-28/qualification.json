@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "navia-coherent-scoped-qualification/v1",
+  "pythonCoherentFourFiles": {
+    "actualPassed": 251,
+    "receiptSha256": "81c60be6df0c835caeb8c2cabb3be0daad1d8bd48ebe4fcc9196c5b42e8a9521",
+    "exitCode": 0,
+    "signal": null,
+    "remaining": false,
+    "scope": "actualreportedjob_not_independent_rerun",
+    "seconds": 121.83,
+    "files": [
+      "test_v3_concept_graph.py",
+      "test_v3_concept_graph_budget.py",
+      "test_v3_gc_b6f_candidate_invariants.py",
+      "test_v3_gc_b6d_chapter_balance.py"
+    ],
+    "actualGuardedCarrier": true,
+    "pythonSha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "ownedTestRootRemoved": true
+  },
+  "affectedH1": {
+    "actualPassed": 7,
+    "receiptSha256": "3b96e137147f757df6130c301ebd217ddf21bba1cebbd62965947761eccbbd27",
+    "exitCode": 0,
+    "signal": null,
+    "remaining": false,
+    "scope": "actualreportedjob_not_independent_rerun",
+    "seconds": 104.864,
+    "scopedCompletionDescriptorSha256": "ba5f0ca2c6463234415feab38218bb8a207f94386ec7c9c01659f153422bd0b0",
+    "stdoutSha256": "fd3a5bf01e81b0c80ac8e9163b06c497ac576737adb4afc868319979a8c1820a",
+    "bareReceiptScopeCollisionRetained": true,
+    "descriptorRecordedAfterActualCompletion": true,
+    "noNewWhole61Claim": true
+  },
+  "threePackageDataCases": 3,
+  "actualGuidedRuntimeEnvironment": {
+    "actualPassed": 9,
+    "receiptSha256": "96749198915611a547da38a7f22aa8522385ac4e095844195bbd4cbc266e2fd6",
+    "exitCode": 0,
+    "signal": null,
+    "remaining": false,
+    "scope": "actualreportedjob_not_independent_rerun",
+    "seconds": 18.782
+  },
+  "prelaunchGovernance": {
+    "actualPassed": 61,
+    "subtestsPassed": 85,
+    "exitCode": 0,
+    "directControlExit": 0,
+    "directStagePacketExit": 0
+  },
+  "unchangedValidProofReuse": {
+    "withinOriginalAssetCap": true,
+    "native54": true,
+    "buildExit0": true,
+    "s5FreshControls2AndUnchanged18": true,
+    "notNewWholeS5_20": true,
+    "notNewWholeRuntimeOrProject": true
+  },
+  "focusedChecks": {
+    "guided19": true,
+    "recovery6": true,
+    "cleanupNode53": true
+  },
+  "retainedNegativeHistory": [
+    "initial_cleanup_owner_43_pass_1_fail_old_manual_recovery_assertion",
+    "initial_guided_focus_1_fail_order_dependent_receipt_fixture",
+    "initial_coherent_68_pass_1_fail_manual_retention_assumption",
+    "v19_binding_NOT_READY_bare_receipt_scope_collision"
+  ],
+  "noFailedRunRetagged": true,
+  "realGuidedBehaviorProved": false
+}

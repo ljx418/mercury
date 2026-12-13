@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-v3-scheme-a-user-authority-and-cli-recovery/v1",
+  "atUtc": "2026-11-24T01:39:47.449Z",
+  "actualUserText": "按方案A继续推进 我允许你使用真实环境进行验证",
+  "selectedOption": "A",
+  "reviewTask": "task_d08356ab8bf1",
+  "retryOf": "ctx_35b22183de7d",
+  "failedAttemptRechecked": {
+    "state": "failed",
+    "stage": "agent_readiness",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "heldSource": "docs/active/project/design/gc-stage-c-visual-workspace/133-c3-actual-consumer-whole-source-hold.json",
+  "all24GuardAndReportPinsMatch": true,
+  "cliUpdate": {
+    "command": "npm install --global --prefix /home/administrator/.npm-global @openai/codex@0.172.0",
+    "beforeVersion": "0.171.0",
+    "registryReportedVersion": "0.172.0",
+    "exitCode": 0,
+    "output": "changed 2 packages in 43s",
+    "verifiedVersion": "codex-cli 0.172.0",
+    "projectDependenciesChanged": false,
+    "modelOrCredentialsConfigChanged": false
+  },
+  "toolIdentityChange": {
+    "path": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0zs3Spt/apply_patch",
+    "oldReceipt42Sha256": "b76a027d6b210f9a8da7aaf321dd235c700f0ef7a794d4a5314b9af6c134f0f0",
+    "actualSha256": "ad83b94c093f0cdd8176a6bc8005a461bdf23a759863e157d40f562b8a9d664d",
+    "oldReceiptModified": false,
+    "futureCodePatchMustRebind": true
+  },
+  "authorityInterpretation": "USER permits scheme A real-environment recovery/verification; current same review is read-only134; no implicit freshsixscope/retry/threshold waiver, real product execution requires applicable stage action card.",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "reviewActuallyStarted": false,
+  "stagePass": false
+}

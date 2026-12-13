@@ -2,20 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
+export function parseOwnedChromeArgv(raw) {
+  const nulSeparated = raw.split("\0").filter(Boolean);
+  // Chromium may rewrite its argv into one title with only a terminal NUL.
+  return nulSeparated.length === 1
+    ? nulSeparated[0].trim().split(/\s+/).filter(Boolean)
+    : nulSeparated;
+}
+
 function readArgv(file) {
-  try {
-    const raw = fs.readFileSync(file, "utf8");
-    const nulSeparated = raw.split("\0").filter(Boolean);
-    // Chromium may rewrite its argv memory into one space-delimited title,
-    // leaving only the terminal NUL visible through /proc. Owned profiles are
-    // generated under /tmp and contain no whitespace, so both kernel-visible
-    // representations can be tokenized without weakening the exact match.
-    return nulSeparated.length === 1
-      ? nulSeparated[0].trim().split(/\s+/).filter(Boolean)
-      : nulSeparated;
-  } catch {
-    return null;
-  }
+  try { return parseOwnedChromeArgv(fs.readFileSync(file, "utf8")); }
+  catch { return null; }
 }
 
 /** Find the browser process owned by one exact Playwright profile. */

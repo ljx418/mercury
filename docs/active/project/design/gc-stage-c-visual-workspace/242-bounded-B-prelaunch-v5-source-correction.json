@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-source-correction/v1",
+  "atUtc": "2026-11-27T10:15:02.680Z",
+  "runId": "h-preview-B5-20261127T101131740Z-e2931450e789",
+  "planSha256": "738059f3de23b3645dc8cca2f72f144b844a74dfeb3602c04b3e514cd4c75b46",
+  "reason": "IndependentNOT_READY corrected withinsameunconsumed operation: diagnosticmissing/unknown muststopbeforepaid synthesis",
+  "supersedes": [
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "previousSha256": "0606f00f62103e2d7fa0334a5e8c25799e70d5fc27f55fc8a2567273ff47cf4a",
+      "sha256": "f92f54dda676b391ba869a1e7fef04b69c0f3970dc0294798b3dab31842eb1a0"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "previousSha256": "923fd40b00c12c056c935894da05cc70911366994b4430039e562debb77c12bc",
+      "sha256": "d947478bf697371241f0fa1bed9c324007b9fa434bfa4cd6b7d40e7fcf060991"
+    }
+  ],
+  "adds": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "bf0153648f54cc93c2e461559874e7f585b73b5351a114b775a1f952bffcc89c"
+    }
+  ],
+  "supersededPreparedManifestSha256": "422371f37894517214016833f84baf328e22876f81a20bbdd49f12eb235eedb3",
+  "finalPreparedManifestSha256": "a00a7e604e37994a2d5f9c7bd20c1c0f826200ee5e80c8763752d51058103395",
+  "preparedFileCount": 662,
+  "strictGuardActualWholeTestsPassed": 19,
+  "directExit": 0,
+  "otherPlanPinsUnchanged": true,
+  "noAuthorizationConsumed": true,
+  "stagePass": false
+}

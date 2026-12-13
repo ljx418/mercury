@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "navia-hpreview-cancellation-observation/v3",
+  "runId": "gc-b6b-20261210T105215Z",
+  "planSha256": "ae8332c07b1fd1680290e3f3e03a2eb319ee81b8d2aab4473589ab8bbb86f321",
+  "terminalSha256": "61225462aedff209ccb2073455edd5b04caa975ed7a591ab9a1658be9c86a69d",
+  "observationWindow": "after-outline-binding-through-first-cancelled-poll",
+  "observedRequests": [
+    {
+      "route": "projection",
+      "actor": "worker",
+      "http2xxObserved": false
+    }
+  ],
+  "initiator": "source-changed",
+  "sourceChange": "different-video"
+}

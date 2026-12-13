@@ -22,7 +22,7 @@ def _case_files() -> list:
 
 def test_the_contract_package_is_complete():
     package = contracts.package()
-    assert len(package._schemas) == 26  # noqa: SLF001 - the frozen package size
+    assert len(package._schemas) == 27  # noqa: SLF001 - the frozen package size
     for schema_id in contracts.CONTRACT_SCHEMA_IDS.values():
         assert package.schema(schema_id)["$id"] == schema_id
 

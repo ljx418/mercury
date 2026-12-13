@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "navia-hpreview-async-admission-proposal/v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "owner": "Codex",
+  "design": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/273-hpreview-async-admission.md",
+    "sha256": "7ad133f2c5717bdc8bb5b8f0b1296ec334b1028e394a417bbd9f487ae36a2b07",
+    "independentVerdict": "READY_TO_SUBMIT_AS_DECISION_DECK_ONLY"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "e9b4fc4b42ab2871fc10d4671ab152f8983438b8e63fb3ed796afe2e97aa9f9d",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "693478895fbb50fcd6c6dd2a711aa8c3704001361d16dcd81233915745730687",
+    "scripts/verify_v3_execution_control.py": "156606904d446b78a254ea0d938f238240c1d4c78ea74fad9e7dfccc848cf325",
+    "scripts/test_verify_v3_execution_control.py": "7d5b3658600af958c96a55507df2dfa9c0aacdad26e851e30f52298747d6d45a",
+    "scripts/verify_v3_stage_packet.py": "a392ee7ce32ce251319927444551d4f580071a2b04c5d09920c43458ba7a628d",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9b64706416a2bb7fecfdc4536c7615b4a630734539bfee5a43ecbec411e03814",
+    "docs/active/project/design/v3-execution-control.json": "18e37e17a9cd0d092f0721fe663e4a87048a5db75078f3610142d8c075829f69",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "a69ce60e61baa3006fc45cdd7ca80e271d7fff65d64f7921e983a791968c9b04",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "c42e2a99f9fd0388b1d852391616a373bd081c7e14dbf6fe156d99e7fe5c9b92"
+  },
+  "localCodecExecutableSha256": {
+    "ffmpeg": "ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41",
+    "ffprobe": "272f6ebc634a63d9c8b4ca68e964119d980f25154e5aa2c35e5487da48e9a58f"
+  },
+  "capture": {
+    "maximumStillFiles": 8,
+    "maximumClips": 3,
+    "maximumFramesPerClip": 24,
+    "maximumSecondsPerClip": 8,
+    "maximumFrameBytes": 1048576,
+    "maximumClipBytes": 4194304,
+    "maximumTotalPrivateCaptureBytes": 100663296,
+    "proof": "Sample owned Navia workspace pixels only. On all paths, including failure, refuse any image when identity or consent-dialog exclusion is unproved. Log a closed reason in place of an unsafe image. No audio, player or desktop. No capture is used as proof without actual recorded action and product oracle."
+  },
+  "localMediaAssembly": "Codex host-side, only on approved redacted images; one local encode process at a time, absolute bound no later than run cutoff, observed exit before disposing any inputs, ffprobe verifies no audio, decode every exported clip frame before handoff. If unavailable, record clip not verified rather than substitute a simulated clip.",
+  "offlineExternalBudgetsAllZero": true,
+  "requiresUserGraphConfirmation": true,
+  "liveAuthorized": false,
+  "newRunIdentity": null
+}

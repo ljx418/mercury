@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "navia-hpreview-offline-closeout/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "scope": "270-hpreview-preflight-handoff-offline-scope.json",
+  "workcard": "269-hpreview-preflight-handoff-correction.md",
+  "confirmedDefect": "The production operator passed Date values where the preflight owner required numeric milliseconds. The old handoff refuses with zero dispatches.",
+  "change": "Normalize canonical plan timestamps at the operator boundary without changing limits; retain separate allowlisted supervisor phase and observed-exit facts, not a product terminal or proof of non-dispatch.",
+  "verification": {
+    "focusedNodePassed": 154,
+    "governanceTestsPassed": 84,
+    "executionControlValidatorExit": 0,
+    "stagePacketValidatorExit": 0,
+    "closedProductionEntrypointVerified": true,
+    "inertChildExitVerified": true,
+    "provedNonStartVsMissingClosureVerified": true,
+    "fullPreviewSuiteRun": false
+  },
+  "independentReview": {
+    "status": "READY",
+    "reviewer": "Linnaeus",
+    "scope": "Read-only final delta: production timestamp wiring, separate supervisor observations, positive-PID ownership, and opposite cleanup outcomes through the shared flow."
+  },
+  "reviewedHarnessSha256": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "722fa12e1e8a91977cc0f266c0b92fad62a6da34199e6642cfd6534bbd6042f9",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "5978cdf23c37c5d7a143bd2494242e400112522e581bf2f5a8d29e1aa5ee92fd",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "9dc4cad6de705d59c088dd31950117da1b8e4b548e708dc199ee2d1533ce7a11",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "fa0c2b240e12019421e60a9fd05572adce7228294fd35b39db6d473fc782ca5e"
+  },
+  "v53": {
+    "attemptConsumed": true,
+    "exactHistoricalCause": "UNKNOWN",
+    "priorPrivateRootAccessed": false,
+    "priorCustodyDisposalProved": false
+  },
+  "newLiveAttempt": false,
+  "externalActions": {
+    "browser": 0,
+    "runtime": 0,
+    "cookieReads": 0,
+    "providerRequests": 0,
+    "realMediaTasks": 0
+  },
+  "previewDelivered": false,
+  "formalStagePass": false,
+  "nextAdmissionDraft": {
+    "status": "DRAFT_NO_LIVE_AUTHORITY",
+    "entrypoint": "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scope": "Fresh order-5 full with an authenticated user graph confirmation and layout check; only after its required facts close, run order-6 core. Deliver both views and the existing C0-C4 feedback sheet.",
+    "hardLimits": "Keep the approved 8 GiB disk floor, 8 shared synthesis/graph requests for order 5 including at most one graph completion, 8 synthesis requests for order 6, one bound Cookie read, no retry/reserve/substitution/concurrency; enforce fresh run-specific absolute deadlines and exact owned cleanup.",
+    "remainingInputs": "Seal current source/build, verify tool/browser/resource identity, bind fresh run/authorization/paths and an available user window, and obtain one independent review at the live admission boundary.",
+    "process": "No extra per-fix approval or unrelated full suite. Recheck affected launch-path evidence, then make one consolidated live admission decision. No expired plan or v53 identity can be reused."
+  }
+}

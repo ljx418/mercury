@@ -1,0 +1,15 @@
+# Actual Coordinator-v4 Independent Review
+
+Source: msg_469294f02a5e / task_6fb6cda50cad / ctx_e216e1f46c86.
+Verdict: NOT_READY on one Vision public/private reference boundary. Other
+prospective groups closed in this scope; no product/stage acceptance inferred.
+Static inspection only, no test or real operation. Negative result retained.
+
+I independently reviewed the three coordinator-v4 amendments against review16, USER14 and the affected Runtime owners and proposed schemas using static reads only.
+The verdict is NOT_READY on one remaining credential compatibility boundary: draft11 §2.1:105–126 makes the random generation reference private and promises no public API change, but vision/provider_settings.py:421–436 projects the stored vault reference directly as secretRef, app.py:1158–1189 forwards it to authenticated list/save callers, runtimeClient.ts:40 exposes the field, and the existing Vision settings controls at test_v3_vision_provider_settings.py:58–75 and :104–121 require both a vault-usable reference and the fixed MiniMax CN reference, which an immutable randomized reference cannot both satisfy.
+
+- Smallest resolution: explicitly preserve the existing stable public secretRef representation as a non-vault display identifier and keep the generated actual vault reference strictly in the owned settings row/registry, with every credential read, write, and retirement using the committed private reference. Admit services/local-runtime/tests/test_v3_vision_provider_settings.py in the future exact workpack for the ownership oracle to read the actual private fixture binding (or obtain it through the existing private store owner), keep the stable public-value assertion, and preserve the existing secrecy, wrong-region, and verified exact deletion assertions. If the coordinator instead intends the response to expose a generated locator, make that public representation and its compatibility impact explicit before freeze. Also map the documented generic clear_all writer to its actual SettingsStore.clear at provider_settings.py:561–571 in the handoff; this is a naming fix, not a separate gate.
+- The immutable-generation write/read sequence itself now closes the mixed-pair finding, including fresh-key repair without reading a missing old key and fail-closed legacy provenance (11:128–193). Empty discovery now permits truthful nullable facts and requires the complete trio for eligibility or published reopen (11:458–478, status.schema.json:126–149,350–389). The layout amendment has a non-null phase and one unfinished owner through the final authorized winning-row read and response, with revoke/stale withholding and no rollback of the winner (11:504–523,561–569). No new issue in the previously closed groups was reopened.
+
+The coordinator can close the remaining projection and test-scope decision in the same workpack before prospective freeze and exact offline handoff, with exhaustive interruption and full checks at PREVIEW-FULL, real Provider/player/quality under separate L3 admission, P0/P1 scoped accepted, P2 awaiting formal acceptance, and B6/B7, C3, H-PREVIEW, D/E/E3, V3-6/V3-7 and closeout still open.
+

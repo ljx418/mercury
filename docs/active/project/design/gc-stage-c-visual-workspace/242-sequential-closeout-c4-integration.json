@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "navia-sequential-closeout-c4-composition/v1",
+  "status": "OFFLINE_COMPOSITION_PENDING_V27_REVIEW",
+  "scope": "No live authority; exact future terminal section with explicit secondary attribution",
+  "source": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+  "machineSection": "const {readPreviewCloseout}=await import(\"./scripts/stage_b_b5_3/lib/preview_closeout.mjs\");\nconst receiptCloseout=readPreviewCloseout({root,runId:op.runId});\nconst {machine,primaryProof}=receiptCloseout;\nconst providerTransport=machine?.providerTransport??null;\nstate.previewOutcome=receiptCloseout.preview;\nstate.secondaryQualification=receiptCloseout.secondaryQualification;\nstate.diagnosticAvailability=receiptCloseout.diagnosticAvailability;",
+  "reportFields": {
+    "secondaryQualification": "state.secondaryQualification",
+    "diagnosticAvailability": "state.diagnosticAvailability",
+    "projectionFailed": "receiptCloseout.projectionFailed"
+  },
+  "absenceSemantics": "missing is not proof callback was never entered",
+  "historicalC3UnknownUnchanged": true,
+  "noAutomaticRetry": true
+}

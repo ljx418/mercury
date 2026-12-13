@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "navia-hpreview-offline-supervision-result/v1",
+  "consumedBasis": "gc-b6b-20261207T111504Z",
+  "sourceReview": "READY",
+  "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+  "scopeSha256": "5439ca1e17b5a68232853dae2f65fab774772ef082e7fef7fe60bd522e3f78b1",
+  "sourcePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "070e39dee58d11df6224f951c172f718d12460467754bfda09f2afa8f0e97037",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "281b840de29679154501106cdd201327ddbdf03cae28e82de29ecf8b1b1c397e"
+  },
+  "verification": {
+    "affectedNodeTestsPassed": 141,
+    "affectedNodeTestsFailed": 0,
+    "executionControlValidatorPassed": true,
+    "stagePacketValidatorPassed": true,
+    "remainingGovernanceTestMismatch": "A historical v52 fixture hard-codes the consumed run; the current packet deliberately retains the v67 anchor and the separate actual V73 closeout.",
+    "realActions": 0
+  },
+  "originalStopReasonKnown": false,
+  "graphCleanupKnown": false,
+  "liveAdmissionGranted": false,
+  "previewDelivered": false,
+  "stagePass": false
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "navia-hpreview-after-v91-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T075625Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v91-reviewed.json",
+      "sha256": "c2fa92bcc9f53a409fb86ec6ef9878d6e32af6aae24f8f0d91a9f6458eb61aa6"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v91-independent-review.json",
+      "sha256": "c53827c7002b5c865a26946a73df9eb1a32b306d35cf05861c83ad96fddfb244"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T075625Z/controller-exit.json",
+      "sha256": "af40361f83caf2d536d3e6804b3a4b7de7c85eda35df38cfb21bbbe886003907"
+    },
+    "preflight": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T075625Z/preflight-failure.json",
+      "sha256": "ea623ef8a0bfd37653f518b536a56b69e7a317df4379caf4c7f3ce22464e520f"
+    },
+    "preflightManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T075625Z/PREFLIGHT_FAILURE.sha256",
+      "sha256": "48bf0084fcb316e00be5397fb6bb2f9cacc5fe95a2538b326c9a2a317aabee28"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T074125Z/qualification.json",
+      "sha256": "51ae5bf51cce5131cf2433cc59e3db96a89d4dc2a56b097195cd025167fd82a4"
+    },
+    "browserObserver": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T074125Z/browser-observer.json",
+      "sha256": "661da10cb25a4e31004a8e6dd357dd0541a13ab629dfff7aed3ea3c9e92c539a"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v91-execution-closeout.json",
+      "sha256": "41f8efa03d1af31efda35f92a95d14c65c0a05d8eb8786381d9f0ad33cdb7cb5"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "31a8dc38afe695edf05e86c0d9adc3c5fa71f04d4f7f892cf097441504796207",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "a0c5b545d3577c89afe4b6ce34f8e2aa55c8e00af300902d078ac6a4dc7c42ec",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "40c46fb46d54461de9153d0cf1ea2ec0284e596c5ddb2722ea2923494a139d1b",
+    "scripts/verify_v3_execution_control.py": "88c5df0e0b694711cf951f9f3eb4094a045a963daef112f28ee96e2435d9752e",
+    "scripts/verify_v3_stage_packet.py": "beed47550bddbcf7d3816e22b69eef70289d3c9a17794c71c9c69142028ccf38",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "1a174011609dea9d4c0f091b2791f70c92ee50066ab30b454cfcb0204eb19fab",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "76d8dfa7f5dc3dff4d80b3b9c755672149ad5ce445433309fcfae591e4cc430f",
+    "scripts/test_verify_v3_execution_control.py": "55ce5bbf3b8e12129d00229e2d60fdea817f48b7f1952e4878aceaf206212740",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2c05161bd1fb34e029339e94e9e9c0ff2ba242cc1cdbba34eba50dd4644ad064",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "5209775e3e51d6cbb09df9e58ae8d419b0c152be98a5e9e27ab209f06f722be3",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "786d157a1af29c09f35b7a1213d24676ea649ebbb5f5305087922a66da4be883",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "e13793f60ba4518e3b987879fe3e871b8ab6a4f26d719d80150bb0ff51878b33",
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "07eddd271b22f71d1ecb6be5b5aaf8cfb2cf9ef3ccd73eda0e509764c029c7fe",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "3f6b96eec3c31172e7f6b03e920925d815acc6c894311ce99c95e594f6d8a919",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "19f5ec60fcf35a554ed5b97577f42991cd4b74882e5db3568b926292f974e1a4"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

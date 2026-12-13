@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "navia-scoped-wire-qualification-summary/v1",
+  "atUtc": "2026-11-28T03:50:20.266Z",
+  "preLive": {
+    "scopedGraphOwnerPassed": 212,
+    "seconds": 121.06,
+    "sourceBinding": "exact v21 pre-live product/test pins",
+    "H1Affected": 7,
+    "DATA": 4,
+    "freshRuntime": 9,
+    "unchangedFreshBatchNative": 54,
+    "S5FreshControls": 2,
+    "S5UnchangedReused": 18,
+    "notNewWhole20": true,
+    "buildExit": 0,
+    "governancePassed": 63,
+    "governanceSubtests": 85,
+    "directValidatorsExit0": true,
+    "throwingAdmissionExit0": true
+  },
+  "afterLiveOracleCorrection": {
+    "completeScopedWireL1Passed": 36,
+    "seconds": 8.78,
+    "legacyDiagnosticPassed": 9,
+    "legacySeconds": 4.15,
+    "humanPreviewNodePassed": 30,
+    "nodeSeconds": 1.718,
+    "exitCodesAll0": true,
+    "realProviderCalls": 0,
+    "realMediaRuns": 0,
+    "notNewWhole212OrRuntime": true,
+    "privateOptionalValidationStage": "wire_validation|scope_expansion|final_candidate|unknown; old payload missing stage remains valid",
+    "historicalB24ReasonStillUnknown": true
+  },
+  "sourceHashTiming": "Current diagnostic source bindings recorded after actual scoped jobs and independent read-only review; no source edits during those jobs, not a retagged live snapshot",
+  "privateReceiptDigests": [
+    {
+      "kind": "bootstrap-owner.json",
+      "sha256": "67e964e87f38e97d923ee69dba55be1ac71cbe412ba0e6fc3c94aee3a4cac7f1"
+    },
+    {
+      "kind": "s5_owner.json",
+      "sha256": "31ab4f1624613e4b398c9fcffe4b605dec4ea8d7d375cf9100f437383be4f1f5"
+    },
+    {
+      "kind": "fresh-native-consumers-result.json",
+      "sha256": "32585e220efc87614c5619e43d9f84089ae67d715b9e0755d6325613c627d520"
+    },
+    {
+      "kind": "build-result.json",
+      "sha256": "479d5edf7c610415c0ba4fb7d2c1aa4a88ea3f5ff9887cb880d36f2caf4e5841"
+    },
+    {
+      "kind": "scoped-v4-stable-result.json",
+      "sha256": "f8a74c6e0eab780048401ceced63d356f1de0fadd291712c581182c74be0a19c"
+    },
+    {
+      "kind": "scoped-v4-h1-result.json",
+      "sha256": "e9c5b441b9c61d4829e56ffd456f10ae9370f21281aeaedfb126d50971660176"
+    },
+    {
+      "kind": "scoped-v4-r8-result.json",
+      "sha256": "9c2e28b2e7b7ac961c13165bb9137fcd5f8cf27acefb4524f9ba11606866ca96"
+    },
+    {
+      "kind": "scoped-v4-oracle-correction-result.json",
+      "sha256": "b72ee6531563cb3b3e0727480bafbea1efec9498ee94f3e395797b100761da20"
+    },
+    {
+      "kind": "scoped-v4-legacy-diagnostics-result.json",
+      "sha256": "d31d1dedfea1fe5d2c8ae0264b3512a402ab3157ecb66153ae18ecac1306aa76"
+    }
+  ],
+  "negativeHistoryRetained": [
+    "initial scoped L1 30pass/2errors fixture source reuse",
+    "first coherent209pass/3fail inode fixture/order dependency and ContractError mapping",
+    "actual B23 edge_witness",
+    "actual B24 scoped declaration rejection, wrong diagnostic oracle"
+  ],
+  "noFailedAttemptRetagged": true,
+  "notIndependentRerunOrHumanPass": true
+}

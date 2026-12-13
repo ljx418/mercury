@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-post-run-scoped-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "method": "static_reads_only_no_private_data_no_test_rerun",
+  "causalConclusion": "Frozen prompt and validator consistently require every edge citation in both endpoints; B18 exact closed class edge_witness, historical B14 class UNKNOWN.",
+  "cleanupCorrection": {
+    "result": "SOURCE_READY",
+    "sourceSha256": "7aa8458b7e1c3a3bc4f1355915fb19f8f66b756c089a3ac483d0563ae9bcd5d5",
+    "testSha256": "e9631e8bfaf78cfc42f02793c7aae6f42f5850b57fb94f523f9cfac810a8e902",
+    "actualAffectedTestsReported": 53,
+    "postParseDeadlineFindingClosed": true,
+    "doesNotProveHistoricalCleanup": true
+  },
+  "authorityAssessment": "Same-purpose unchanged-schema/witness/provider/budget prompt clarification is eligible offline under actual USER14, with prospective independent review and separate versioned freeze; version transition is not itself a USER gate.",
+  "newLiveGranted": false,
+  "previewReady": false,
+  "stagePass": false
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "navia-bounded-preview-outcome/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW preparation",
+  "atUtc": "2026-11-27T17:17:03.306Z",
+  "runId": "gc-b6b-20261127T165726Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "nonCandidate": true
+  },
+  "status": "NEGATIVE_NOT_PREVIEW_READY",
+  "startedAtUtc": "2026-11-27T17:06:39.519Z",
+  "finishedAtUtc": "2026-11-27T17:09:12.558Z",
+  "receiptSha256": "438d4439e302d2348537cc96163fb6900fcd7a9d7406a5ddc6c79009cfc8b720",
+  "closureSha256": "bb022cdc85fda2ceb648c81a10c459389dfed7f461fda0dfd0ffae92e27405b0",
+  "sourceAndSummary": {
+    "providerPublished": true,
+    "qualityStatus": "complete",
+    "displayClosure": {
+      "identityClosed": true,
+      "catalogClosed": true,
+      "thumbnailsClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "cleanupClosed": true
+    },
+    "displayCounts": {
+      "evidence": 28,
+      "thumbnails": 5,
+      "chapters": 6,
+      "displayFrames": 6
+    },
+    "displayAccountingKnown": true,
+    "postSourceExecutionClosureOk": true
+  },
+  "preview": {
+    "graphPostsAdmitted": 1,
+    "seekLocated": true,
+    "layoutReopened": false,
+    "everReady": false,
+    "graphCleanupKnown": false,
+    "graphState": "failed",
+    "graphTerminal": "failed",
+    "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+    "graphCleanupState": "pending",
+    "failure": {
+      "failureClass": "edge_witness",
+      "nodeCount": 27,
+      "edgeCount": 22,
+      "violations": []
+    }
+  },
+  "providerRequests": {
+    "runtimeAndGraphTotal": 4,
+    "graphPostsAdmitted": 1,
+    "scope": "Runtime comprehension and graph attempts, not all vision/ASR network work"
+  },
+  "ledger": {
+    "stage": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 4,
+      "displayOperation": 1,
+      "decodeAttempt": 6,
+      "pngPublished": 6,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidate": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 4,
+      "displayOperation": 1,
+      "decodeAttempt": 6,
+      "pngPublished": 6,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidateRunIds": [
+      "gc-b6b-20261127T165726Z"
+    ],
+    "eventCount": 19,
+    "malformedLines": 0,
+    "integrityOk": true
+  },
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "ownedCleanup": {
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "graphCleanupKnown": false,
+    "initiatingCleanupFailure": "human_preview_graph_cleanup_unknown",
+    "ownedLeakSightings": 0,
+    "stillAliveAtCloseout": 0
+  },
+  "history": {
+    "B14ExactGraphClass": "UNKNOWN",
+    "B15": "NOT_STARTED_SNAPSHOT_INITIAL_CAUSE_UNKNOWN",
+    "B16": "NOT_STARTED_WINDOW_CLOSED",
+    "noRetroactiveCauseAssignment": true
+  },
+  "blindReviewPerformed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "paidLaneStopped": true
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph-proposed/request/v1",
+  "title": "PROPOSED coordinator-v2 C3 request",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "PROPOSED_NOT_APPROVED_NOT_FROZEN",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "idempotencyKey",
+    "expected",
+    "policyId",
+    "consent",
+    "confirmation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-request/v1"
+    },
+    "idempotencyKey": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid4"
+    },
+    "expected": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/ExpectedInput"
+    },
+    "policyId": {
+      "const": "concept-graph-grounded-v1"
+    },
+    "consent": {
+      "const": true
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purposeId",
+        "inputSha256",
+        "recipientConfigSha256"
+      ],
+      "properties": {
+        "purposeId": {
+          "const": "concept-graph-grounded-v1"
+        },
+        "inputSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        },
+        "recipientConfigSha256": {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      }
+    }
+  }
+}

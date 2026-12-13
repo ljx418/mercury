@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "navia-hpreview-standing-local-plan/v1",
+  "authority": {
+    "approval": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87-execution-user-decision.json",
+      "sha256": "3e70b47e9958a3ecb620124ef497ecce6c095a75cac61de8500f8c299e03706e"
+    },
+    "envelope": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87-execution-envelope.json",
+      "sha256": "e97b777fe99466bad378b9f0722fb412e2c6bad17e2753bd58a68d91b1396b16"
+    }
+  },
+  "previousCloseoutSha256": "2cb119584c75839e8a0fe121dcca9d9153429309fe70f63dab0c6af6bc2b170c",
+  "runId": "gc-b6b-20261209T064109Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T064109Z",
+  "rootBasename": "nhp-fe17aa1f806fbf0e",
+  "latestStartUtc": "2026-12-09T06:48:09Z",
+  "sessionStopUtc": "2026-12-09T06:49:09Z",
+  "cleanupByUtc": "2026-12-09T06:50:09Z",
+  "deleteByUtc": "2026-12-09T06:51:09Z",
+  "slot": 1,
+  "effectSlot": 1,
+  "sourcePins": {
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "3d14db58e40e2c68c8d2744032ada2c84be05efc3faa77a605ba53d1f5942af5",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "7f7ec7b916a956f0b9093091c45216ffa16480923e45a084dc94e93e3959507c",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "cd745983b14b31691f117fcb48c84a02a37e43618d0da52143d0ae0077e8b7ff",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs": "e6613c46d4db1d9ad08950f26e2610743881a6f1e1958cf142cb1c72253d0a5a",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "8b3be049eac45a75bc92e7d1926b341171819789b0386746eabd33d8ec9ae08c",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "4f1c79998af67f064cd1c479e33e92cd46aa43e46c748143f8aa13e31a64e8f0",
+    "scripts/stage_b_b5_3/lib/post_v74_qualification.mjs": "84263e566d21f305ec6abb03c34f3ac664f05f879be8a55012d48044eac26b04",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/verify_v3_execution_control.py": "98585ad06fd26f6096f15bdd884d577920cbf9a4efcf331ff892951792ab7706",
+    "scripts/verify_v3_stage_packet.py": "c8e01aabca2b847773955e076fb6f87c7ff003caf96646304ca2b7e772411113",
+    "scripts/stage_b_b5_3/lib/preview_v78_successor.mjs": "93cf9994467af8be8477c203818ade12cd9efe43de71f6d1758845e54f2c8057",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "6727252deef314f40a68a8752cd495d0a5d14ed602f06c7bece390233932c1a8"
+  },
+  "browserIdentity": {
+    "source": "existing_playwright_cache_chromium-1228",
+    "transportClass": "linux_playwright",
+    "headless": false,
+    "playwrightVersion": "1.60.0",
+    "executableBasename": "chrome",
+    "executableBytes": 278568152,
+    "executableSha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+  },
+  "mountBinding": {
+    "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+    "directoryIdentity": {
+      "uid": 1000,
+      "dev": 2096,
+      "ino": 1759079
+    }
+  },
+  "extensionManifestSha256": "88ac6e77baa7e2dd9ae92f0b238e3da96a84f1b197238f2bb031c010900ad2ff",
+  "backgroundJsSha256": "bc06e8502c167bc4cb377f7dbf7582c46e8181daec8ee90bace852c128fd0835",
+  "limits": {
+    "browserStarts": 1,
+    "realSiteVisits": 0,
+    "cookieReads": 0,
+    "providerRequests": 0,
+    "runtimeStarts": 0,
+    "mediaTasks": 0,
+    "retries": 0
+  }
+}

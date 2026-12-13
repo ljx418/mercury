@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-c3-same-task-official-retry/v1",
+  "atUtc": "2026-11-23T03:22:08.244Z",
+  "actualUserRestoration": "docs/active/project/design/gc-stage-c-visual-workspace/37-user-restored-same-causal-task.json",
+  "restorationSha256": "6d8eef6e05f3cd5f699df4b969b406738369b17746d86d4c959f1ed772fb87ab",
+  "dispatch": {
+    "dispatchId": "ctx_e4627058b978",
+    "taskId": "task_9a34eebffbb5",
+    "retryOf": "ctx_b69eee736dec",
+    "runId": "run_1ea7a478c234",
+    "state": "ready",
+    "agent": "claude",
+    "terminal": "term_2ddfd4d5-e925-412e-a12a-77698a987d07",
+    "mode": "terminal",
+    "modeDetail": "WSL workspace; Orca selected terminal agent for restored same Task",
+    "role": "same_task_restored_bounded_causal_plan_only",
+    "scope": "docs/active/project/design/gc-stage-c-visual-workspace/34-c3-bounded-causal-plan-workcard.md",
+    "allowedReport": "docs/active/project/design/gc-stage-c-visual-workspace/35-c3-causal-plan-actual.md",
+    "sourceWritesAllowed": false,
+    "targetTestsAllowed": false,
+    "visibleActionAllowed": false
+  },
+  "meaning": "One official retry on SAME task, ready is not completed plan or backend quota proof",
+  "backendRecoveryProven": false,
+  "newTaskCreated": false,
+  "newModelOrKeySelected": false,
+  "priorQuotaEvidenceRetained": true
+}

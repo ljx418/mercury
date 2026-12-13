@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "navia-order6-supplement-live-registration/v1",
+  "scope": {
+    "sha256": "9b703cb2d1462afa13487244b256e78f6b9551e7eec5878e1a649ac490c727cd",
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-browser-tree-workcard.md"
+  },
+  "standingAuthorization": {
+    "path": "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+    "sha256": "6218e944b7b54d075969ce78d38d14d2dc1701a6cbb241fee11613d1d1375a42"
+  },
+  "offlinePredecessorRegistration": {
+    "sha256": "68c82420a762868ad7d2ba6c14d185d649834d536e0e17eb39ece0ea498e98ff",
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-03-offline-registration.json"
+  },
+  "credentialPredecessorRegistration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-registration.json",
+    "sha256": "ac62cf7216e336267ab09b252c343581f41537af88c22daddb5e8143014ee1a6"
+  },
+  "cookieBinding": {
+    "pathSha256": "0fdcbaa8a15aa85ecfe8a2330ae5c4318032c791354a01a18d8867aebe2ca7cb",
+    "fileIdentity": {
+      "dev": "73",
+      "ino": "10977524092271299",
+      "size": "11906",
+      "mtimeNs": "1797135432064825200",
+      "ctimeNs": "1797135454130304800"
+    }
+  },
+  "cookieInputAuthorizedForReviewedRunOnly": true,
+  "egressPolicy": "shared-runtime-downloader-app-only/v1",
+  "syntheticPredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+    "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+  },
+  "syntheticPredecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+    "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+  },
+  "offlinePredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-offline-result.json",
+    "sha256": "524d233bd0e0a723f31b99afad31eef9fa9767dcb1fb2ed3a1c84db15612c589"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "futureEffectBudget": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 1,
+    "downloadsMaximum": 1,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 1,
+    "publicMetadataRequestsMaximum": 1
+  },
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "slotOrdinal": 3,
+  "previousResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-supplement-02-live-result.json",
+    "sha256": "cf5589cbf7aac8f8819f2a4c175b9275c8fb7804f24463faa9f62222b07b4202"
+  }
+}

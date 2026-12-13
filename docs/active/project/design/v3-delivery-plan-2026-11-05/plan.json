@@ -1,10 +1,18 @@
 {
   "schemaVersion": "navia-v3-delivery-plan/v1",
-  "updatedAt": "2026-11-20T02:28:39.470Z",
+  "updatedAt": "2026-12-04T00:00:00Z",
   "scope": "all_v3",
-  "current": "B6-CANDIDATE",
-  "currentGateId": "GC-B6B-FRESH-SIX-RECORDER-READINESS",
-  "currentProductCoordinate": "V3 / V3-5.10 / Stage B / B-6",
+  "current": "Stage-C",
+  "currentGateId": "242-H-PREVIEW-V52-STAGE-A-BLOCKED-DIAGNOSIS",
+  "currentProductCoordinate": {
+    "version": "V3",
+    "program": "V3-5.10 Media Experience Repair",
+    "stage": "Stage C",
+    "workpack": "H-PREVIEW / v52 no-go and offline permission-diagnostic correction",
+    "checkpoint": "v52 consumed no-go: order-5 blocked in Stage A media_tasks; Provider calls 0, request totals unknown, order-6 not started; cleanup complete. Follow-up diagnostic correction is independently READY; broad preview suite is NOT COMPLETE.",
+    "state": "offline_design_required",
+    "actualExecutionStatus": "V52_CONSUMED_NO_GO_STAGE_A_BLOCKED_OFFLINE_DIAGNOSIS"
+  },
   "planOnly": false,
   "productImplementationAllowed": false,
   "externalActionAllowed": false,
@@ -59,10 +67,12 @@
       "id": "DEC-CD",
       "owner": "Codex",
       "before": "Stage-C",
-      "topic": "C0 exact UI/state contract plus authoritative concept-relationship representation and layout generation binding; current chapter-chain is not C3. D0 export contract remains before D writes.",
+      "topic": "USER14 approves bounded graph purpose/offline scope; actual independent READY18 and Codex approved C3 versioned package close prospective design only, not L3 or behavior.",
       "lookahead": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/00-readiness-and-gaps.md",
       "architectureCandidate": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/01-concept-graph-architecture-candidate.md",
-      "architectureCandidateStatus": "proposed_not_frozen_no_execution"
+      "architectureCandidateStatus": "independently_reviewed_prospectively_frozen",
+      "status": "closed_prospective_offline_contract",
+      "evidence": "docs/active/project/contracts/gc-c3-concept-graph/freeze.json"
     },
     {
       "id": "DEC-RK",
@@ -292,7 +302,7 @@
     {
       "id": "B6-CANDIDATE",
       "title": "fresh 六源机器门",
-      "status": "current",
+      "status": "unverified",
       "owner": "Codex sole implementation writer / independent noncontributor acceptance",
       "dependsOn": [
         "B6AE-I1"
@@ -353,11 +363,9 @@
     {
       "id": "Stage-C",
       "title": "可视工作台",
-      "status": "blocked",
-      "owner": "Codex sole implementation writer / independent noncontributor acceptance",
-      "dependsOn": [
-        "Stage-B-B7"
-      ],
+      "status": "current",
+      "owner": "Codex architecture / ClaudeCode implementation / independent acceptance",
+      "dependsOn": [],
       "subphases": [
         "C0",
         "C1",
@@ -366,10 +374,14 @@
         "C4"
       ],
       "acceptedSubphases": [],
-      "completionBasis": "no_new_independent_product_acceptance",
-      "evidence": "docs/active/project/design/v3-delivery-plan-2026-11-05/01-batch-cards.md",
+      "completionBasis": "Ordinary C0-C4/C3 readiness retained; actual242 source clock support gap blocks usable H-PREVIEW. Design/review/fix/checks are one delivery package; no formal acceptance inferred.",
+      "evidence": "docs/active/project/design/gc-stage-c-visual-workspace/242-source-timeline-causal-workpack.json",
       "card": "01-batch-cards.md",
-      "implementationReady": false
+      "implementationReady": false,
+      "implementationDependsOn": [],
+      "formalAcceptanceDependsOn": [
+        "Stage-B-B7"
+      ]
     },
     {
       "id": "H-PREVIEW",
@@ -458,7 +470,8 @@
       "dependsOn": [
         "Stage-D",
         "V3-1.4",
-        "V3-4.1-5"
+        "V3-4.1-5",
+        "Stage-B-B7"
       ],
       "subphases": [
         "E0",
@@ -545,28 +558,34 @@
     }
   ],
   "activeImplementationScope": {
+    "owner": "Codex",
     "activated": false,
     "sourceHeld": true,
-    "readinessInputsAccepted": true,
-    "readinessCheckpoint": "docs/active/project/design/gc-b6b-provider-source-causal-closure-2026-11-12/306-r1-r2-ready-checkpoint-and-next-goal.md",
-    "R3Allowed": false
+    "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-implementation.json",
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
   },
   "nearTermDelivery": {
     "target": "H-PREVIEW",
     "prerequisites": [
-      "P1P2_OFFLINE_RECOVERY_ACCEPTED",
-      "B6_MACHINE_AND_INDEPENDENT_REVIEW",
-      "Stage-B-B7",
-      "Stage-C_C0_C4_ACCEPTED"
+      "P2_CORE_L0_L1_HANDOFF",
+      "Stage-C_C0_C4_CORE_PATH_EVIDENCE",
+      "PREVIEW_RISK_BASED_ADMISSION_AND_REQUIRED_GATES"
     ],
     "route": "docs/active/project/design/v3-delivery-plan-2026-11-05/07-stage-c-fast-path.md",
-    "executionMode": "single_writer_consolidated_batch_review",
+    "executionMode": "one_outcome_package_internal_phase_transitions",
     "preserveMandatoryGates": true,
     "postStageCFeedback": true,
     "formalHumanGate": "Stage-E/E3",
-    "lookahead": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/00-readiness-and-gaps.md"
+    "lookahead": "docs/active/project/design/v3-stage-c-lookahead-2026-11-08/00-readiness-and-gaps.md",
+    "formalB6B7StillRequiredForRelease": true,
+    "internalCheckpointsRequireUser": false
   },
-  "permissionScope": "USER2026-11-20 docs/plan/bounded repository organization/Git ONLY; P2 paused",
+  "permissionScope": "Prepared USER route selection; no further paid guesses, frozen-budget changes or core-only-as-full",
   "openCapabilityObligations": [],
   "completedCapabilityObligations": [
     {
@@ -598,23 +617,23 @@
       },
       {
         "id": "P2",
-        "status": "current",
-        "work": "fresh six-source machine-positive candidate"
+        "status": "blocked_by_current_zero_budget_gate",
+        "work": "fresh governed Stage C preview operation; v52 is consumed no-go and cannot be reused"
       },
       {
         "id": "P3",
-        "status": "blocked_by_P2",
-        "work": "independent host/sentinel/B7"
+        "status": "separate_formal_release_track",
+        "work": "independent host/sentinel/B7; required for formal release, not blanket H-PREVIEW admission"
       },
       {
         "id": "P4",
-        "status": "blocked_by_P3",
-        "work": "Stage C C0-C4 continuous implementation/acceptance"
+        "status": "current",
+        "work": "Stage C core-path evidence and risk-based preview admission under current zero-budget offline gate"
       },
       {
         "id": "P5",
-        "status": "blocked_by_P4",
-        "work": "H-PREVIEW human feedback"
+        "status": "blocked_by_fresh_governed_operation",
+        "work": "deliver fresh H-PREVIEW and collect human feedback after prerequisites and an enabled fresh operation"
       }
     ],
     "noAutomaticLiveRun": true,
@@ -622,5 +641,112 @@
   },
   "currentRoadmap": "docs/active/project/design/v3-delivery-plan-2026-11-20.md",
   "processSpec": "docs/active/project/design/development-workflow.spec.md",
-  "nextPlanningGoal": "docs/active/project/design/v3-next-goal.md"
+  "nextPlanningGoal": "docs/active/project/design/v3-next-goal.md",
+  "acceptancePolicy": {
+    "schemaVersion": "navia-development-preview-policy/v1",
+    "authority": "docs/active/project/design/v3-preview-acceptance.spec.md",
+    "policyFile": "docs/active/project/design/v3-test-policy.json",
+    "inventoryFile": "docs/active/project/design/v3-test-inventory.json",
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullAcceptanceBeforeHumanPreview": false,
+    "fullAcceptanceBeforeFormalRelease": true,
+    "fullGatePerBug": false,
+    "stageCImplementationRequiresFormalB7": false,
+    "formalB6B7RequiredForRelease": true,
+    "classificationGrantsExecutionPermission": false,
+    "legacyNegativeEvidenceRetained": true
+  },
+  "previewDeliveryRoute": {
+    "implementationOrder": [
+      "P2-core",
+      "Stage-C",
+      "PREVIEW_RISK_BASED_ADMISSION",
+      "H-PREVIEW",
+      "FULL_ACCEPTANCE_BEFORE_FORMAL_RELEASE"
+    ],
+    "formalReleaseGateUnchanged": true
+  },
+  "stageCImplementationReady": false,
+  "previousActiveImplementationScopeBefore161": {
+    "activated": false,
+    "owner": "Codex",
+    "sourceHeld": true,
+    "productRuntimeSourceHeld": true,
+    "fileCount": 24,
+    "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/159-same24-three-family-completion.md",
+    "before": "docs/active/project/design/gc-stage-c-visual-workspace/155-codex-repair-actual-source-hold.json",
+    "targetTestsAllowed": false,
+    "R3Allowed": false,
+    "staticOnly": false,
+    "permissionMeaning": "USER152 completion delivered; original noncontributor162 pending, no execution from old scope",
+    "actualReturn": "docs/active/project/design/gc-stage-c-visual-workspace/161-same24-completion-actual-source-hold.json",
+    "privateModulesStaticOnly": true,
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "pythonTargetTestsAllowed": false
+  },
+  "continuityMemory": "docs/active/project/design/agent-continuity-memory.md",
+  "historicalProjectionBeforeSelectedB": {
+    "activeImplementationScope": {
+      "activated": false,
+      "owner": "Codex",
+      "sourceHeld": true,
+      "productRuntimeSourceHeld": true,
+      "fileCount": 24,
+      "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/174-positive-winner-completion-workcard.md",
+      "before": "docs/active/project/design/gc-stage-c-visual-workspace/168-bc-caller-completion-actual-source-hold.json",
+      "targetTestsAllowed": false,
+      "R3Allowed": false,
+      "staticOnly": false,
+      "permissionMeaning": "Source168 HOLD, independent169 pending; no execution from old scope",
+      "actualReturn": "docs/active/project/design/gc-stage-c-visual-workspace/183-second-fence-actual-source-hold.json",
+      "privateModulesStaticOnly": true,
+      "developmentLevels": [
+        0,
+        1
+      ],
+      "pythonTargetTestsAllowed": false
+    },
+    "permissionScope": "Outcome-delivery process revised by latest USER; current product phase remains prospective design, no new source or external activation."
+  },
+  "previousCloseoutBeforeB23": {
+    "atUtc": "2026-11-27T19:16:02.191Z",
+    "evidence": "docs/active/project/evidence/v3_media_companion/v3-completion/codex-bounded-B-guided-v3-offline-ready-429-2026-11-28/",
+    "status": "external_provider_http_429",
+    "guidedActual": "NOT_EXERCISED",
+    "temporaryRootsDisposed": true,
+    "fullHumanPreviewReady": false
+  },
+  "actualExecutionStatus": "V52_CONSUMED_NO_GO_STAGE_A_BLOCKED_OFFLINE_DIAGNOSIS",
+  "currentCloseout": {
+    "result": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261204T083500Z/preview-terminal.json",
+    "humanReady": false,
+    "nextOwner": "Codex",
+    "ordinaryUserDecisionPending": false,
+    "actualCurrentRun": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261204T083500Z/preview-terminal.json",
+    "cleanupSha256": null,
+    "formalExitGraphDecisionRequired": true,
+    "decisionMaterial": "docs/active/project/design/gc-stage-c-visual-workspace/242-stage-c-exit-decision-and-evidence-map.md",
+    "decisionSelected": "full_c3_b_one_graph_completion_shared_family8_retry0",
+    "testInventoryModules": 408
+  },
+  "materialPreviewDecision": {
+    "document": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-material-decision.md",
+    "documentSha256": "7d11ff0d0fa6e08e366656cb0e9025c4cb42ebd0c1acaff85b982c56ceb7ab78",
+    "status": "USER_SELECTED_FULL_C3_B_GRAPH1_PENDING_FRESH_GOVERNED_ADMISSION",
+    "recommended": "full_c3_b_one_graph_completion_shared_family8_retry0",
+    "options": [
+      "route1_core_feedback_first",
+      "route2_conditional_graph_requests_2_with_shared_task_cap8",
+      "route3_verified_strict_output_configuration"
+    ],
+    "notOrdinaryExecutionReauthorization": true,
+    "selected": "full_c3_b_one_graph_completion_shared_family8_retry0",
+    "selectionAuthority": "docs/active/project/design/agent-continuity-memory.md"
+  }
 }

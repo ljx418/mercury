@@ -2,6 +2,10 @@ import { mediaNavigationIdentity } from "./localImportEntry";
 
 export const MEDIA_PROCESSING_OWNER_MESSAGE_TYPE = "navia.mediaProcessingOwner/v1" as const;
 
+export type MediaProcessingCancellationInitiator =
+  | "tab-removed" | "source-changed" | "permission-revoked" | "policy-revoked" | "cookie-changed" | "unknown";
+export type MediaSourceChangeKind = "non-media" | "ambiguous-part" | "different-video" | "different-part" | "invalid-part";
+
 const TASK_ID = /^media_task_[0-9a-f]{32}$/;
 const SOURCE_IDENTITY = /^portal:bilibili:([^:]+):([^:]+):([^:]+)$/;
 
@@ -47,6 +51,28 @@ export function sourceProcessingIdentity(sourceIdentity: string): string | null 
   if (!match) return null;
   const part = /^(?:p|part-)?([1-9][0-9]*)$/.exec(match[3]);
   return part ? `${match[1]}:p${part[1]}` : null;
+}
+
+function boundNavigationIdentity(url: string, identity: string | null): string | null {
+  if (!identity) return null;
+  const parsed = new URL(url);
+  if (parsed.searchParams.getAll("p").length > 1) return null;
+  if (!/:p0+[1-9][0-9]*$/.test(identity)) return identity;
+  if (parsed.origin !== "https://www.bilibili.com" || parsed.username || parsed.password
+      || !/^\/video\/[^/]+\/?$/.test(parsed.pathname)) {
+    return identity;
+  }
+  return identity.replace(/:p0+([1-9][0-9]*)$/, ":p$1");
+}
+
+function sourceChangeKind(url: string, next: string | null, bound: string): MediaSourceChangeKind {
+  if (!next) return "non-media";
+  const parsed = new URL(url);
+  const parts = parsed.searchParams.getAll("p");
+  if (parts.length > 1) return "ambiguous-part";
+  const video = /^\/video\/([^/?#]+)/.exec(parsed.pathname)?.[1];
+  if (video !== bound.slice(0, bound.lastIndexOf(":p"))) return "different-video";
+  return /^0*[1-9][0-9]*$/.test(parts[0] ?? "1") ? "different-part" : "invalid-part";
 }
 
 export type MediaProcessingOwnerGuardPort = {
@@ -140,6 +166,7 @@ export type PortalProcessingOwnerDependencies = {
   verifyRuntimeTask: (taskId: string, sourceIdentity: string) => Promise<boolean>;
   /** The authenticated task-projection cancellation owner. */
   cancelTask: (taskId: string) => Promise<unknown>;
+  onCancellationStart?: (taskId: string, initiator: MediaProcessingCancellationInitiator, sourceChange?: MediaSourceChangeKind) => void;
   /** The ACTUAL terminal/cleanup evidence of a task. */
   verifyTerminalEvidence: (taskId: string) => Promise<boolean>;
   /** The current tab event epoch of a tab. */
@@ -157,6 +184,14 @@ type Binding = {
 export class PortalProcessingOwnerGuard {
   readonly #dependencies: PortalProcessingOwnerDependencies;
   readonly #bindings = new Map<string, Binding>();
+  /**
+   * The canonical media identity each tab was LAST OBSERVED at.
+   *
+   * ONLY the actual tab events feed this ledger: an entry exists because a
+   * real tab event of that tab was observed, and a removal erases it.  A
+   * missing entry is a MISSING state, never a safe one.
+   */
+  readonly #observedTabIdentities = new Map<number, string>();
   // The IN-FLIGHT cancellations. A task is cancelled at most once and the
   // caller can await its outcome.
   readonly #cancellations = new Map<string, Promise<boolean>>();
@@ -224,20 +259,53 @@ export class PortalProcessingOwnerGuard {
   }
 
   onTabRemoved(tabId: number): void {
+    // The observation of a removed tab is ERASED: a later event of that tab
+    // can never be inferred safe.
+    this.#observedTabIdentities.delete(tabId);
     for (const binding of this.#bindings.values()) {
-      if (binding.tabId === tabId) void this.#cancelOnce(binding);
+      if (binding.tabId === tabId) void this.#cancelOnce(binding, "tab-removed");
     }
   }
 
-  onTabUpdated(tabId: number, change: { status?: string; url?: string }): void {
-    const nextIdentity = typeof change.url === "string" ? mediaNavigationIdentity(change.url) : null;
+  /**
+   * The ACTUAL tab update of a tab, and the INVALIDATION decision of the
+   * IN-FLIGHT registrations of that tab.
+   *
+   * The caller advances the tab event epoch exactly when this returns true,
+   * so the rule has ONE owner.  A LOADING event always invalidates: a reload
+   * of the same source is a new document.  A URL-only event invalidates
+   * unless it is PROVABLY the same canonical media of the SAME already
+   * observed tab: the previous state must exist and the identity must be
+   * equal, so an unknown or noncanonical URL, a different BVID or part, an
+   * event that carries a status, and a tab that was never observed all
+   * invalidate.
+   */
+  onTabUpdated(tabId: number, change: { status?: string; url?: string }): boolean {
+    const hasUrl = typeof change.url === "string";
+    const nextIdentity = hasUrl ? mediaNavigationIdentity(change.url as string) : null;
+    const observed = this.#observedTabIdentities.get(tabId);
+    const sameCanonicalMedia =
+      hasUrl &&
+      change.status === undefined &&
+      nextIdentity !== null &&
+      observed !== undefined &&
+      nextIdentity === observed;
+    const invalidates = change.status === "loading" || (hasUrl && !sameCanonicalMedia);
+    // The tab is observed at the identity of THIS event; an unknown URL
+    // erases the observation.
+    if (hasUrl) {
+      if (nextIdentity === null) this.#observedTabIdentities.delete(tabId);
+      else this.#observedTabIdentities.set(tabId, nextIdentity);
+    }
+    // This equivalence only preserves existing bindings, not new registrations.
+    const boundIdentity = hasUrl ? boundNavigationIdentity(change.url as string, nextIdentity) : null;
     for (const binding of this.#bindings.values()) {
       if (binding.tabId !== tabId) continue;
-      // Only a SEMANTIC source or part change stops the local work: a
-      // harmless reload of the SAME source survives.
-      const navigated = typeof change.url === "string" && nextIdentity !== binding.navigationIdentity;
-      if (navigated) void this.#cancelOnce(binding);
+      const navigated = hasUrl && boundIdentity !== binding.navigationIdentity;
+      if (navigated) void this.#cancelOnce(binding, "source-changed",
+        sourceChangeKind(change.url as string, nextIdentity, binding.navigationIdentity));
     }
+    return invalidates;
   }
 
   /** The ACTUAL tab of a registered task, for a trusted caller. */
@@ -254,7 +322,7 @@ export class PortalProcessingOwnerGuard {
   cancelAll(): string[] {
     const taskIds = [...this.#bindings.keys()];
     for (const binding of [...this.#bindings.values()]) {
-      void this.#cancelOnce(binding);
+      void this.#cancelOnce(binding, "unknown");
     }
     return taskIds;
   }
@@ -266,10 +334,10 @@ export class PortalProcessingOwnerGuard {
    * local work was stopped and the cancellations that FAILED.  A failed
    * cancellation keeps its binding.
    */
-  async cancelAllAndWait(): Promise<MediaProcessingOwnerCancellationOutcome> {
+  async cancelAllAndWait(initiator: MediaProcessingCancellationInitiator = "unknown"): Promise<MediaProcessingOwnerCancellationOutcome> {
     const bindings = [...this.#bindings.values()];
     const failureOffset = this.#failures.length;
-    const outcomes = await Promise.all(bindings.map((binding) => this.#cancelOnce(binding)));
+    const outcomes = await Promise.all(bindings.map((binding) => this.#cancelOnce(binding, initiator)));
     return {
       cancelledTaskIds: bindings
         .filter((_, index) => outcomes[index] === true)
@@ -294,9 +362,10 @@ export class PortalProcessingOwnerGuard {
    * The binding is removed ONLY when the cancellation SUCCEEDED: a failed
    * cancellation keeps the binding observable and is never swallowed.
    */
-  #cancelOnce(binding: Binding): Promise<boolean> {
+  #cancelOnce(binding: Binding, initiator: MediaProcessingCancellationInitiator, sourceChange?: MediaSourceChangeKind): Promise<boolean> {
     const existing = this.#cancellations.get(binding.taskId);
     if (existing) return existing;
+    this.#dependencies.onCancellationStart?.(binding.taskId, initiator, sourceChange);
     const pending = this.#dependencies
       .cancelTask(binding.taskId)
       .then(() => {
@@ -331,8 +400,9 @@ export class PortalProcessingOwnerGuard {
  */
 export async function revokeMediaProcessingOwners(
   revokeAuthority: () => Promise<unknown>,
-  guard: PortalProcessingOwnerGuard
+  guard: PortalProcessingOwnerGuard,
+  initiator: MediaProcessingCancellationInitiator = "unknown",
 ): Promise<MediaProcessingOwnerCancellationOutcome> {
   await revokeAuthority();
-  return guard.cancelAllAndWait();
+  return guard.cancelAllAndWait(initiator);
 }

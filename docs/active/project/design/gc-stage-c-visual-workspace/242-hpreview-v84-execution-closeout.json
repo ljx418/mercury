@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "navia-hpreview-closed-run/v1",
+  "status": "closed_consumed_preview_seek_no_go",
+  "runId": "gc-b6b-20261209T055558Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T055558Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v84-reviewed.json",
+    "sha256": "4b5b5169b7e6a066f161ed2c9147d7a8545450eb69e2294ef9172b30d213fd61"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v84-independent-review.json",
+    "sha256": "65839bdd221e893eda10cf0a8871ac911114965cc12c8a7e2873ab9041fc4e63"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v84-standing-local-plan.json",
+      "sha256": "c715d3db5c6708190e9734cb3bf53ca0c63273db9c964cd1bc5707060cfc9d0c"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v84-standing-local-review.json",
+      "sha256": "f040665d8c98afd11158268cd0a0edac7398fe116bfd81e6b9bfb089be88d26b"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T054058Z/qualification.json",
+      "sha256": "a572528d6ace59e1ca0629b6f384878e7c78eb63f6630b01f7cd40dd1d4883ee"
+    }
+  },
+  "terminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T055558Z/preview-terminal.json",
+    "sha256": "cb2f632e8b014a32a2df16d5a066ed2dbae5dad8e425ecde9be53a7b145fb2bb"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T055558Z/controller-exit.json",
+    "sha256": "cad8b56615b1a4eaf52e4d8f0a1b8fde698ff9d7df8f61585740ee7596b52cb0"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T055558Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "84ec122edd91e935394d17fca72dcecda0e0ac0045b9669b817a796487aba64d"
+  },
+  "localDebit": true,
+  "dualDebit": true,
+  "order5Started": true,
+  "order6Started": false,
+  "primaryFailure": "B6_PREVIEW_SEEK_BLOCKED",
+  "underlyingSeekFailure": "unknown",
+  "providerCallsRecorded": 2,
+  "requestTotalsKnown": false,
+  "rootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "stagePass": false,
+  "finishedAtUtc": "2026-12-09T05:49:26.727Z"
+}

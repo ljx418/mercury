@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "navia-preview-environment-bounded-amendment/v1",
+  "atUtc": "2026-11-24T05:47:42.507Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "supersedesEnvironmentPolicyOnly": "docs/active/project/design/gc-stage-c-visual-workspace/189-preview-full-compatible-environment-admission.json",
+  "priorBinaryResolution": {
+    "directExit": 1,
+    "installedPackages": 0,
+    "reason": "RapidOCR3.9.2 -> OmegaConf2.3.1 -> antlr4-python3-runtime4.9.3 has no wheel"
+  },
+  "onlySourceBuildAllowed": {
+    "name": "antlr4-python3-runtime",
+    "version": "4.9.3",
+    "noDeps": true,
+    "isolatedBuild": true,
+    "buildConstraints": "docs/active/project/design/gc-stage-c-visual-workspace/191-preview-pure-build-constraints.txt",
+    "existingProductionWheel": {
+      "tag": "py3-none-any",
+      "rootIsPurelib": true,
+      "nativeFiles": 0,
+      "generator": "setuptools84.0.0"
+    }
+  },
+  "allOtherPackagesBinaryOnly": true,
+  "nativeCompilationAllowed": false,
+  "systemOrExistingEnvsTouched": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "L3Allowed": false,
+  "guardFilesUnchanged": true,
+  "root": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "productionBuildBackendMetadataProbe": {
+    "directExit": 1,
+    "reason": "setuptools distribution absent in production; installed antlr WHEEL metadata supplies generator84.0.0, no backend imported"
+  }
+}

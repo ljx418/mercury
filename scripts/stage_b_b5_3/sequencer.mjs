@@ -159,6 +159,26 @@ fs.writeFileSync(aggregatePath, JSON.stringify(aggregate, null, 2), { mode: 0o60
 let blockedCount = 0;
 let sequencerStopped = false;
 let sequencerStopReason = null;
+// The INITIATING cause of the stop is LATCHED once: a later terminal
+// severity, a leak or a cleanup consequence and a subsequent signal never
+// replace it.  The later severity is reported BESIDE it.
+let sequencerTerminalReason = null;
+
+/**
+ * Latch the INITIATING cause of the stop.
+ *
+ * @returns {boolean} TRUE when this call latched the initiating cause.
+ */
+function latchStopReason(reason) {
+  if (sequencerStopReason === null && typeof reason === "string" && reason) {
+    sequencerStopReason = reason;
+    return true;
+  }
+  return false;
+}
+// The LATCH of the FIRST administrative stop signal.  A repeated stop never
+// replaces the first cause and never restarts the escalation.
+let sequencerStopSignal = null;
 
 // ---------------------------------------------------------------------------
 // Async runner invocation
@@ -215,6 +235,7 @@ function runBvidAsync({ order, bvid, grant }) {
     let exitInfo = null;
     let killTimer = null;
     let lastDispatched = null;
+    let stopForwarded = false;
 
     const finish = (info) => {
       if (exitInfo) return;
@@ -222,6 +243,12 @@ function runBvidAsync({ order, bvid, grant }) {
       if (killTimer) {
         clearTimeout(killTimer);
         killTimer = null;
+      }
+      // The ACTIVE OWNED CHILD identity is RELEASED with the child: a stop
+      // that arrives after the exit never signals a dead process.
+      if (sequencerActiveChild === child) {
+        sequencerActiveChild = null;
+        sequencerActiveChildKillTimerRef = null;
       }
       resolve({ ...info, child, startedAt, durationMs: Date.now() - startedAt });
     };
@@ -236,6 +263,11 @@ function runBvidAsync({ order, bvid, grant }) {
 
     sequencerActiveChild = child;
     sequencerActiveChildKillTimerRef = () => {
+      // The stop is forwarded IDEMPOTENTLY: the FIRST cause owns the
+      // termination of this child and a repeated signal never restarts the
+      // escalation.  The existing 3 second escalation is unchanged.
+      if (stopForwarded) return;
+      stopForwarded = true;
       // Forward the signal directly to the child PID, then hard-KILL
       // fallback after CHILD_KILL_TIMEOUT_MS.
       lastDispatched = "SIGTERM";
@@ -256,10 +288,15 @@ let sequencerActiveChild = null;
 let sequencerActiveChildKillTimerRef = null;
 
 function attachSignalHandlers() {
-  for (const sig of ["SIGINT", "SIGTERM"]) {
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) {
     process.on(sig, () => {
-      sequencerStopped = true;
-      sequencerStopReason = `${sig}_received_and_forwarded`;
+      // The FIRST cause wins: a repeated administrative stop never replaces
+      // it and never starts a second escalation.
+      if (sequencerStopSignal === null) {
+        sequencerStopSignal = sig;
+        sequencerStopped = true;
+        latchStopReason(`${sig}_received_and_forwarded`);
+      }
       if (sequencerActiveChild && !sequencerActiveChild.killed) {
         if (sequencerActiveChildKillTimerRef) sequencerActiveChildKillTimerRef();
       }
@@ -657,7 +694,7 @@ function auditOwnedProcesses(label) {
     // descendants are cleaned.
     if (auditAfter.count > 0) {
       sequencerStopped = true;
-      sequencerStopReason = `BVID ${order}/${bvid}: ${auditAfter.count} owned process leak(s) survived the source runner`;
+      latchStopReason(`BVID ${order}/${bvid}: ${auditAfter.count} owned process leak(s) survived the source runner`);
       killedOwnedPids.push(...ownedProcesses.killOwnedLeaks());
       fs.writeFileSync(aggregatePath, JSON.stringify(aggregate, null, 2), { mode: 0o600 });
       break;
@@ -671,7 +708,7 @@ function auditOwnedProcesses(label) {
       const chromeAudit = chromeLaunchAudit(chromeLogText);
       if (!chromeAudit.ok) {
         sequencerStopped = true;
-        sequencerStopReason = `BVID ${order}/${bvid}: ${chromeAudit.code}`;
+        latchStopReason(`BVID ${order}/${bvid}: ${chromeAudit.code}`);
         break;
       }
     }
@@ -682,14 +719,14 @@ function auditOwnedProcesses(label) {
       const secretHits = fs.readFileSync(secretCsv, "utf8").split("\n").slice(1).filter((line) => line.trim().length > 0);
       if (secretHits.length > 0) {
         sequencerStopped = true;
-        sequencerStopReason = `BVID ${order}/${bvid}: secret_scan.csv has ${secretHits.length} hit(s)`;
+        latchStopReason(`BVID ${order}/${bvid}: secret_scan.csv has ${secretHits.length} hit(s)`);
         break;
       }
     }
 
     if (blockedCount >= 2) {
       sequencerStopped = true;
-      sequencerStopReason = `${blockedCount} blocked BVIDs exceeds maximumBlockedForStageExit=1`;
+      latchStopReason(`${blockedCount} blocked BVIDs exceeds maximumBlockedForStageExit=1`);
       break;
     }
 
@@ -742,6 +779,16 @@ function auditOwnedProcesses(label) {
       entry.disposition = "failed";
       break;
     }
+    if (entry.signal) {
+      // A runner that was TERMINATED BY A SIGNAL never completed: the
+      // forced kill of the escalation is a NEGATIVE fact and the outcome of
+      // that source is UNKNOWN.  It is never normalized into a success.
+      sequencerHardFailure = true;
+      sequencerHardReason = `BVID ${entry.order}/${entry.bvid} runner was terminated by ${entry.signal}`
+        + (sequencerStopSignal ? ` after the ${sequencerStopSignal} stop` : "");
+      if (entry.disposition === "complete") entry.disposition = "failed";
+      break;
+    }
     if (entry.exitCode !== 0 && entry.exitCode !== null && entry.disposition === "complete") {
       sequencerHardFailure = true;
       sequencerHardReason = `BVID ${entry.order}/${entry.bvid} marked complete but runner exited ${entry.exitCode}`;
@@ -754,7 +801,11 @@ function auditOwnedProcesses(label) {
   }
   if (sequencerHardFailure) {
     sequencerStopped = true;
-    sequencerStopReason = sequencerHardReason;
+    // The hard failure is the TERMINAL SEVERITY of the stop.  It becomes
+    // the initiating cause only when nothing latched one before it.
+    if (!latchStopReason(sequencerHardReason)) {
+      sequencerTerminalReason = sequencerHardReason;
+    }
   }
   if (sequencerStopReason) aggregate.stopReason = sequencerStopReason;
 
@@ -831,8 +882,8 @@ function auditOwnedProcesses(label) {
   };
   if (!verdict.positive) {
     sequencerStopped = true;
-    sequencerStopReason = sequencerStopReason
-      || `aggregate verdict is not positive: ${verdict.failures.map((f) => `${f.code}(${f.detail})`).join("; ")}`;
+    const verdictReason = `aggregate verdict is not positive: ${verdict.failures.map((f) => `${f.code}(${f.detail})`).join("; ")}`;
+    if (!latchStopReason(verdictReason)) sequencerTerminalReason = verdictReason;
     aggregate.stopReason = sequencerStopReason;
   }
 
@@ -887,8 +938,8 @@ function auditOwnedProcesses(label) {
   const b6CaptureRequested = Boolean(process.env.NAVIA_B6_PRIVATE_ROOT);
   if (b6CaptureRequested && sealedDisplayMode !== "v2" && authorityDefects.length > 0) {
     sequencerStopped = true;
-    sequencerStopReason = sequencerStopReason
-      || `the candidate authority is not exact: ${authorityDefects.join("; ")}`;
+    const authorityReason = `the candidate authority is not exact: ${authorityDefects.join("; ")}`;
+    if (!latchStopReason(authorityReason)) sequencerTerminalReason = authorityReason;
     aggregate.stopReason = sequencerStopReason;
   }
   aggregate.stopped = sequencerStopped;
@@ -987,8 +1038,8 @@ function auditOwnedProcesses(label) {
   if (sealedDisplayMode === "v2" && (displayCaptured !== FROZEN_SIX.length || !displayAccountingKnown || aggregate.candidateAuthorityV2Defects.length > 0)) {
     // The v2 family is only positive when EVERY display capture closed.
     sequencerStopped = true;
-    sequencerStopReason = sequencerStopReason
-      || `the v2 display family captured ${displayCaptured} of ${FROZEN_SIX.length} sources`;
+    const displayReason = `the v2 display family captured ${displayCaptured} of ${FROZEN_SIX.length} sources`;
+    if (!latchStopReason(displayReason)) sequencerTerminalReason = displayReason;
     aggregate.stopReason = sequencerStopReason;
     aggregate.stopped = true;
     verdict.positive = false;
@@ -1026,8 +1077,8 @@ function auditOwnedProcesses(label) {
   aggregate.executionClosure = executionClosure;
   if (executionClosure.present && executionClosure.ok === false) {
     sequencerStopped = true;
-    sequencerStopReason = sequencerStopReason
-      || `the execution closure is invalid at the closeout: ${executionClosure.codes.join(",")}`;
+    const closureReason = `the execution closure is invalid at the closeout: ${executionClosure.codes.join(",")}`;
+    if (!latchStopReason(closureReason)) sequencerTerminalReason = closureReason;
     aggregate.stopReason = sequencerStopReason;
   }
 
@@ -1046,6 +1097,10 @@ function auditOwnedProcesses(label) {
     killedOwnedPids,
     note: "The LATCHED sightings of the owned descendants that survived their source runner. A sighting is never cleared by a later exit.",
   };
+
+  // The TERMINAL SEVERITY of the stop is reported BESIDE the immutable
+  // initiating cause: the initiating cause is never replaced by it.
+  aggregate.terminalReason = sequencerTerminalReason ?? null;
 
   fs.writeFileSync(aggregatePath, JSON.stringify(aggregate, null, 2), { mode: 0o600 });
 

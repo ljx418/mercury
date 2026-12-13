@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "navia-hpreview-order6-shared-egress-live-registration/v1",
+  "decision": "offline_wiring_and_conditional_single_real_transport",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-live-workcard.md",
+    "sha256": "4ff42532b0e08058f2dfcf05abb51d08d2002f29aee63b09e6202cdaf45c32d3"
+  },
+  "cookieBinding": {
+    "pathSha256": "0fdcbaa8a15aa85ecfe8a2330ae5c4318032c791354a01a18d8867aebe2ca7cb",
+    "fileIdentity": {
+      "dev": "73",
+      "ino": "10977524092271299",
+      "size": "11906",
+      "mtimeNs": "1797135432064825200",
+      "ctimeNs": "1797135454130304800"
+    }
+  },
+  "cookieInputAuthorizedForReviewedRunOnly": true,
+  "egressPolicy": "shared-runtime-downloader-app-only/v1",
+  "syntheticPredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+    "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+  },
+  "syntheticPredecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+    "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+  },
+  "offlinePredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-offline-result.json",
+    "sha256": "524d233bd0e0a723f31b99afad31eef9fa9767dcb1fb2ed3a1c84db15612c589"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py"
+  ],
+  "futureEffectBudget": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 1,
+    "downloadsMaximum": 1,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 1,
+    "publicMetadataRequestsMaximum": 1
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

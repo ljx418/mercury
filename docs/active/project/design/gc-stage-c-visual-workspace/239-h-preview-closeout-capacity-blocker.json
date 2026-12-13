@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "navia-h-preview-closeout-status/v1",
+  "atUtc": "2026-11-24T14:37:14.572Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "coordinate": "V3 / V3-5.10 / Stage C development / H-PREVIEW preparation",
+  "status": "BLOCKED_ACTUAL_PRODUCT_PROVIDER_HTTP429",
+  "operation": "docs/active/project/design/gc-stage-c-visual-workspace/238-short-tmp-corrected-preview-operation.json",
+  "actual": {
+    "runId": "h-preview-short-20261124T143311Z-f3984026938c",
+    "directRunnerExit": 1,
+    "ready": false,
+    "disposition": "failed",
+    "failureCode": "V3510B_PROVIDER_UNAVAILABLE",
+    "comprehensionEndpointCalls": 1,
+    "comprehensionOutboundHttpAttempts": 1,
+    "upstreamHttpStatus": 429,
+    "published": null,
+    "transcriptionState": "succeeded",
+    "physicalMediaTaskState": "degraded",
+    "stageACancellationStarts": 0,
+    "traceEvents": 42,
+    "cleanup": {
+      "runtimeScratchDeleted": true,
+      "profileRootDeleted": true,
+      "cleanupFailure": null
+    },
+    "ownedLeaks": 0,
+    "stillAlive": 0,
+    "allOwnedTransientsRemoved": true
+  },
+  "receipts": [
+    {
+      "file": "/tmp/nv-hp-f3984026938c/live-result.json",
+      "sha256": "913d31973a9063238b2ba360930cd4801de1b4697cb8ec7038e7549e407cff95"
+    },
+    {
+      "file": "/tmp/nv-hp-f3984026938c/evidence/bvid-5-BV1HTbi6LERi/b5-source-receipt.json",
+      "sha256": "6bd9fa98a6936b174688d9cf26ec51c1829d29e9e33b8450bf809856107da9f7"
+    },
+    {
+      "file": "/tmp/nv-hp-f3984026938c/evidence/bvid-5-BV1HTbi6LERi/failure-diagnostic.json",
+      "sha256": "a3269cb786ac5734c2dc77b7a5e5a7392ba4ffe21bfec79f500242829b066402"
+    }
+  ],
+  "completed": [
+    "Existing C3 ordinary readiness and coherent offline qualification retained",
+    "Passive exact-task causal diagnostic implemented; independent actual READY after envelope correction; corrected pure6/direct0",
+    "New trace confirmed42 real projection observations, acquiring to succeeded; no cancellation start in this operation",
+    "Browser longTMP discriminator isolated with three owned no-content controls; shortTMP corrected operation reached real Runtime/StageA",
+    "One actual comprehension request429 preserved, no synthetic preview/review/PASS; exact owned cleanup complete"
+  ],
+  "notClaimed": [
+    "Historical233 cancellation cause not reproduced or proved fixed",
+    "degraded is not complete or visual evidence pass",
+    "Comprehension1 does not assert total vision/Provider/download physical count",
+    "Old full-suite negatives/UNKNOWN remain, no whole full PASS"
+  ],
+  "remaining": [
+    {
+      "phase": "P0/P1",
+      "status": "scoped accepted"
+    },
+    {
+      "phase": "P2/core formal",
+      "status": "open; implemented ordinary paths with offline proofs"
+    },
+    {
+      "phase": "C3 ordinary source readiness",
+      "status": "independently ready; not formal StageC PASS"
+    },
+    {
+      "phase": "H-PREVIEW",
+      "status": "not ready; external product Provider429"
+    },
+    {
+      "phase": "formal B6/B7",
+      "status": "open"
+    },
+    {
+      "phase": "D/E/E3/V3-6/V3-7/CLOSEOUT-R",
+      "status": "open; include retrospective"
+    }
+  ],
+  "next": "No automatic HTTP retry, model/key/session replacement, ClaudeCode dispatch or new live operation while actual429 persists. Continue only useful offline work. After actual capacity recovery, use existing standing scope with a new bounded operation, fresh roots/grants, source/build rebind, shortTMP <=32bytes; one neutral connectivity request before spending a new media run. Never refill238 or infer quota recovery from CLI UI.",
+  "ordinaryAuthorizationQuestionRequired": false,
+  "stagePass": false,
+  "retention": {
+    "owner": "Codex",
+    "deleteByUtc": "2026-11-27T08:09:59Z",
+    "deletionReceiptRequired": true,
+    "roots": [
+      "/tmp/nv-hp-f3984026938c",
+      "/tmp/navia-human-preview-causal-20261124T142854Z-fddaf3863e7c905a",
+      "/tmp/navia-human-preview-20261124T135128Z-5d1c5ba2f097d156"
+    ],
+    "noExtension": true
+  }
+}

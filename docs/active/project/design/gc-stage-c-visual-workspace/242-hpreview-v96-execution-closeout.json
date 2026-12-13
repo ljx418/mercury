@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "navia-hpreview-closed-run/v1",
+  "status": "closed_consumed_refrozen_prompt_graph_wire_no_go",
+  "runId": "gc-b6b-20261209T114642Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T114642Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v96-reviewed.json",
+    "sha256": "5a1e1c3174779b22e751f1ad044d41358164b73e6f233c497473b16c15cedb6b"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v96-independent-review.json",
+    "sha256": "ad64323c7f98e7d6558ef3dc9f50a69868c5795fa2fda3958f5d98c73293d6a0"
+  },
+  "controllerReceipt": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T114642Z/controller-exit.json",
+    "sha256": "e317959a1c54376b7550fab099ec830c83ef8a0395547c6ab83825e2b9ffb71d"
+  },
+  "terminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T114642Z/preview-terminal.json",
+    "sha256": "e9313c87c8a75f531d668f55efdc681f0b88c0de2f3e0086e8fbfa59c7089a9d"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T114642Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "c073820bc3e75e392449984c7d1f4a97af8bf72b1e2cfab59fa1bb853a766426"
+  },
+  "graphRefusal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T114642Z/graph-refusal.json",
+    "sha256": "8d9bda24beed0e1f0e1a24e8134382bfb42c41060aef45a7bcada10a82d80886"
+  },
+  "graphManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T114642Z/GRAPH_REFUSAL.sha256",
+    "sha256": "5be4a8b5fe2584631c0e66e76b2cd9176e8e474e1bccf661698f13454e4e6e60"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v96-standing-local-plan.json",
+      "sha256": "84e58566cf7c364af17b933121d9b48f56715bdbbc2bd89b4d73f9e1cf62b817"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v96-standing-local-review.json",
+      "sha256": "df33acf0704c1332679523717a9ce6095bf3c180d783e4f85859a0b634fa1299"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T113042Z/qualification.json",
+      "sha256": "b9fa0214e094fd15d9abae4fc5baa31fc13a651cff8a32eca17bee20e755a283"
+    }
+  },
+  "browserObserver": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T113042Z/browser-observer.json",
+    "sha256": "32982586eea7be8266a91df4f7516c1ccc6d03dad92fc2f4e2c93b4d77c1ac96"
+  },
+  "sourceFreeze": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-09-r96.json",
+    "sha256": "610f8c20d313d9b7c148011a22fd41a188e670d76273a35a4eaa64e7bf522051"
+  },
+  "localDebit": true,
+  "dualDebit": true,
+  "order5Started": true,
+  "order6Started": false,
+  "preflightPassed": true,
+  "primarySourceQualified": true,
+  "primaryArtifactBound": true,
+  "primaryDisplayCaptured": true,
+  "trueProviderSynthesisCompleted": true,
+  "promptRefreezeBound": true,
+  "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+  "validationStage": "wire_validation",
+  "failureClass": "candidate_schema",
+  "wireViolations": [
+    {
+      "keyword": "additionalProperties",
+      "location": [
+        "assertions",
+        "item",
+        "nodes",
+        "item"
+      ]
+    },
+    {
+      "keyword": "required",
+      "location": [
+        "assertions",
+        "item",
+        "nodes",
+        "item"
+      ]
+    },
+    {
+      "keyword": "required",
+      "location": [
+        "assertions",
+        "item",
+        "nodes",
+        "item"
+      ]
+    },
+    {
+      "keyword": "required",
+      "location": [
+        "assertions",
+        "item",
+        "nodes",
+        "item"
+      ]
+    },
+    {
+      "keyword": "required",
+      "location": [
+        "assertions",
+        "item",
+        "nodes",
+        "item"
+      ]
+    }
+  ],
+  "exactMissingFieldsOrExtraKeys": "unknown",
+  "runnerStopObservationAbsent": true,
+  "runnerSigtermSent": false,
+  "runnerSigkillSent": false,
+  "providerCallsRecorded": 3,
+  "requestTotalsKnown": false,
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "stagePass": false,
+  "rootAbsent": true,
+  "localQualificationRootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "stagedBuildCleanup": {
+    "stagedBuildRemoved": true,
+    "withinOriginalDisposalCutoff": true,
+    "finishedAtUtc": "2026-12-09T11:45:42.260Z"
+  },
+  "runtimePortIdle": true,
+  "finishedAtUtc": "2026-12-09T11:45:12.905Z"
+}

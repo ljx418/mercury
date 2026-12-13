@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "navia-preview-auxiliary-input-pins/v1",
+  "atUtc": "2026-11-24T07:56:39.006Z",
+  "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json",
+  "source204Unchanged": true,
+  "reason": "Source census extension filter omitted .ps1 and manifest suffixes; exact auxiliary consumers are pinned separately before future Node/metadata/L3 consumers.",
+  "pins": [
+    {
+      "file": "apps/chrome-extension/e2e/lib/windows-owned-audio-session-mute.ps1",
+      "sha256": "5d720aab06c46d2c30b63dd8a7bc0258c93915b2bf3c35b236844dc6d4e77dcc",
+      "bytes": 8327
+    },
+    {
+      "file": "docs/active/project/contracts/gc-c3-concept-graph/PAYLOAD_MANIFEST.sha256",
+      "sha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+      "bytes": 1537
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+      "bytes": 3900
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+      "bytes": 799
+    }
+  ],
+  "frozenAuthorityMatches": {
+    "c3": true,
+    "gcB6ae": true
+  },
+  "timing": "Runtime-final already running. Do NOT describe these late pins as a new before-Runtime capture; core schema payload bytes themselves were already frozen in204. The PS1 consumer is the future extensionNode windowsOwnedAudioIsolation.node-test.mjs; frozen manifests get fresh bound verification at metadata stage.",
+  "additionalUnusedFiles": "Other excluded shell/gitignore/template/SSE paths have no invoked205 command/literal consumer; no scripts are implicitly admitted for execution.",
+  "sourceChangesAllowed": false,
+  "proofDue": "Recheck auxiliary hashes at full completion and run their already-declared consumers; no gate/source/threshold changes.",
+  "notAcceptance": true
+}

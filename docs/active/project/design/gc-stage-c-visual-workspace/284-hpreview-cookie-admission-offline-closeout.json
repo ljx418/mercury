@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-hpreview-cookie-admission-closeout/v1",
+  "status": "OFFLINE_READY_V55_UNCHANGED",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/282-hpreview-cookie-admission-offline-scope.json",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "independentReview": {
+    "result": "READY",
+    "agentId": "01a2447b-65f5-71f2-820c-54d38f207125",
+    "reviewedFiles": {
+      "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "59453f6a84679d2fe59898296ae238018bce12acc19396bf474ca15efee44fe8",
+      "scripts/stage_b_b5_3/lib/owned_session.mjs": "81a02020f2f5a2da23774a179bb5389014e30fc50b3f139a952a2dc9c2ccc02a",
+      "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "be9f214711b094e1beb40a40d23ff3905367dee274aac7b9c4023e3e228dbd45"
+    }
+  },
+  "verification": {
+    "focusedNodePassed": 102,
+    "missingInputCode": "HPREVIEW_COOKIE_PATH_MISSING",
+    "boundCurrentMetadataPasses": true,
+    "actualCookieContentReads": 0,
+    "realBrowserStarts": 0,
+    "authorizationConsumed": false
+  },
+  "changes": "Run the same metadata resolver before the attempt claim, then revalidate the descriptor around the single bounded read. Stable refusal before persistent claim on missing/conflicting path or metadata drift.",
+  "retryAllowed": false,
+  "previewDelivered": false,
+  "next": "No routine user checkpoint. A later fresh operation must pass explicit Cookie environment metadata check before reserving its identity. Never reuse the consumed 278 delegation or v55 identity."
+}

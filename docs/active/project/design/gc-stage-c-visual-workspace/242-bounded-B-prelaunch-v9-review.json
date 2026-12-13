@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v9-reviewed.json",
+  "snapshotSha256": "a8bc3a12e9a4f3cb66e7a540f35dfbbe5368748d571e7e70a822785e272d1aed",
+  "closureSha256": "f937a3822384b2cd45079794512bca0a7306b6a719a89d7eb10583119f2eb11e",
+  "runId": "h-preview-B9-20261127T123000903Z-3e80cdd851",
+  "bootstrapReceiptSha256": "4651a9691d5a5cbc122d0315c6b9c015988470c1b31403cd8d66019b3e7cb7d9",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "controllerSha256": "1fa8d10cb2c53cb678280859c277cbb2cc8175acaf521ce8e2ae6fb7198344aa",
+  "admissionChecksSha256": "fc7693bdfa2c131a69d538af7380c5f66c9ccdf18244fd6f9b62dcf1e5384e9e",
+  "atUtc": "2026-11-27T12:42:23.115Z",
+  "executionEvidence": "Independentread-onlysource/controller/31workcard+27planpinreview; suppliedactual54/R89/compositeS5/build accepted, noindependentrerun/privatepayload",
+  "remainingCondition": "Actualgovernance51/directcontrol+stage andatomicchecksall0 before12:46:07.473Z; anyfailurestops",
+  "governanceTestsPassedAtReview": false,
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

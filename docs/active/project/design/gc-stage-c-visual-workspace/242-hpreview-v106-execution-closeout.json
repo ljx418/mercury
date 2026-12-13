@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "navia-hpreview-v106-execution-closeout/v1",
+  "status": "closed_no_complete_human_preview",
+  "runId": "gc-b6b-20261211T070852Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v106-reviewed.json",
+    "sha256": "1d4cbbb2c153e4ec5888d564e39058f7854c0d4ec81f3c1b8069d3e32648dd95"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v106-independent-review.json",
+    "sha256": "fb100052b3f658ab21ae4190b49b7ae2597450007c47119167ce1c3ffe1bab51"
+  },
+  "sourceFreeze": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-11-r106.json",
+    "sha256": "5688d4bbc8bd8077dd348a886c2bf3d2f61585c8af342e20ed3cee8e66965317"
+  },
+  "proof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-execution-pin-proof.json",
+    "sha256": "6d4a0224433245311293c856a0be5c8094ec1d591b393e6690d94e574a049127"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-standing-local-plan.json",
+      "sha256": "050e7dfd4620d8955abeeef6a35c4a5462d7e5f1f05e18727f42c9c6400aade1"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-standing-local-review.json",
+      "sha256": "4a9088083f43dd0063cd843e924ca00a8ae03b377b76c504cc870051d4f8b202"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T065932Z/qualification.json",
+      "sha256": "e5d80c97c603de92c040dc574e3c540a5e97b1c2f0e822dbf399a2b5fc8821c2"
+    }
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261211T070852Z/controller-exit.json",
+    "sha256": "39b2149f84e4bf6d7aa5689d9bdb7d313ec15be64a94ac51c650d0abdf8a5f8e"
+  },
+  "previewTerminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T070852Z/preview-terminal.json",
+    "sha256": "3949e4fe6d2837bb8e809fb81328e0ace10f5e0b0866dd1ff2c2aac30c02a476"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T070852Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "6beb7dc34e51675b29ec4d15398710d1845406226ba7a58d04232754bd88770b"
+  },
+  "graphRefusal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T070852Z/graph-refusal.json",
+    "sha256": "834adbb23b2ee8f4f69ea49b250b2259b174e5f492ba8dfd5a4369ff0d939d19"
+  },
+  "graphRefusalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T070852Z/GRAPH_REFUSAL.sha256",
+    "sha256": "bfd3b4768510ce644abcc5cd80c2a9949f932a6a2d3a0cd88e27e894d0b6939f"
+  },
+  "originalDebitUtc": "2026-12-11T07:09:36.734Z",
+  "order6Refusal": null,
+  "order6RefusalManifest": null,
+  "disposal": {
+    "rootAbsent": true,
+    "stagingAbsent": true,
+    "stagedCredentialAbsent": true,
+    "hostBuildUnchanged": true,
+    "ownedBrowserScratchRemoved": true,
+    "verifiedAtUtc": "2026-12-11T07:15:30.577Z",
+    "withinOriginalCutoff": true
+  },
+  "actual": {
+    "preflightPassed": true,
+    "primaryFullEverReady": false,
+    "secondaryAttemptObserved": false,
+    "secondaryCoreEverReady": false,
+    "desktopDelivery": false,
+    "desktopManifestVerified": false,
+    "publicFailureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+    "secondaryFirstRefusal": null,
+    "ledgerProviderCalls": 3,
+    "graphOutboundRequests": null,
+    "graphValidationStage": "scope_expansion",
+    "graphFailureClass": "edge_endpoint",
+    "graphPublished": false,
+    "requestTotalsKnown": false,
+    "controllerExitCode": 1
+  },
+  "finishedAtUtc": "2026-12-11T07:14:24.786Z",
+  "localSlotSpent": true,
+  "operationSlotSpent": true,
+  "retryAllowed": false,
+  "stagePass": false
+}

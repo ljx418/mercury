@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "navia-bounded-preview-outcome/v1",
+  "atUtc": "2026-11-27T19:02:18.433Z",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW preparation",
+  "runId": "gc-b6b-20261127T183238Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "nonCandidate": true
+  },
+  "status": "EXTERNAL_HTTP_429_NOT_PREVIEW_READY",
+  "startedAtUtc": "2026-11-27T18:45:34.805Z",
+  "finishedAtUtc": "2026-11-27T18:46:43.810Z",
+  "receiptSha256": "89dca6112ebfdd444883e5016334dccee8d165587708d01a83f1d6071a90d36e",
+  "sealedFiles": 701,
+  "closureSha256": "c1211d97653bb22e20504d8636e97968fef7702d14e3214d868e5313ac07b6a2",
+  "executionClosureOk": true,
+  "sourceAndSummary": {
+    "observedStageAState": "degraded",
+    "completeSummaryPublished": false,
+    "realDisplayCaptureAttempted": false,
+    "realGuidedGraphAttempted": false,
+    "graphLayoutPreviewReady": false
+  },
+  "failure": {
+    "localFailureCode": "V3510B_PROVIDER_UNAVAILABLE",
+    "localHttpStatus": 503,
+    "upstreamHttpStatus": 429,
+    "errorFamily": "http_error",
+    "attemptCountKnown": true,
+    "runtimeComprehensionHttpAttempts": 1,
+    "repairAttempts": 0,
+    "graphRequests": 0,
+    "guidedProfileActual": "NOT_EXERCISED",
+    "retryAfterAndRecoveryTime": "UNKNOWN",
+    "notAClaimOfQuotaExhaustionOrPermanentOutage": true
+  },
+  "ledger": {
+    "stage": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 1,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0,
+      "displayOperation": 0,
+      "decodeAttempt": 0,
+      "pngPublished": 0
+    },
+    "candidate": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 1,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0,
+      "displayOperation": 0,
+      "decodeAttempt": 0,
+      "pngPublished": 0
+    },
+    "candidateRunIds": [
+      "gc-b6b-20261127T183238Z"
+    ],
+    "eventCount": 10,
+    "malformedLines": 0,
+    "integrityOk": true
+  },
+  "uploadCounters": {
+    "rawVideoUploadCount": 0,
+    "rawAudioUploadCount": 0,
+    "frameByteUploadCount": 0,
+    "cookieUploadCount": 0,
+    "apiKeyDisclosureCount": 0,
+    "localPathUploadCount": 0
+  },
+  "accountingScope": "Runtime comprehension and graph ledger, not all acquisition or visual traffic",
+  "cleanup": {
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "cleanupFailure": null,
+    "ownedLeakSightings": 0,
+    "remainingOwnedProcesses": 0
+  },
+  "blindReviewPerformed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "noProbeOrRetry": true
+}

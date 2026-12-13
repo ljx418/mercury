@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "navia-p2-static-return-held/v1",
+  "atUtc": "2026-11-20T04:22:10.415Z",
+  "taskId": "task_08326884b9d8",
+  "dispatchId": "ctx_b38266dfc724",
+  "workerDoneMessage": "msg_1ebd75ec18ca",
+  "afterPins": {
+    "run_once.py": "1b178841ddb8f2210d2d5a83fdacdf10a8e94d507a76da5b4273799fecd002d1",
+    "recorder_test.py": "6e824b5909e11125c015e75e446f820c475de9c019b0b8969549351d63801c94",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "7a5ef5180b34e55528cc11bfb24d869cfa384118513162561ae25e305d3292e3",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "9a1f41a3eee52a640eee24a3252d57e30e6599588793a24b36a68526258df923",
+    "scripts/stage_b_b5_3/sequencer.mjs": "dbf8dc570f804a5284a7e8e6ce5c2d485ac95a805f99f30bbba45b289fdcbf61",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "fc58f5a87ebf9c68e781cb12c6416cf1acd99f1f1b7394dd54256854d13ef170",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8dda1cc2c5d90bbe334ed1124db78319c0ba316e5ecafe2eeeaa4a4d02326839",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "a02afab73317c03f7176d77e64e0ce79e0c16cfc60d444feb41014863ef8786a",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "cf87bcbe537f232d9f50f30ffde6acd946a5ecfc8c7a39d198f0a4c51c0df4a2"
+  },
+  "allNineReportedPinsActuallyMatched": true,
+  "workerReportSha256": "adc1d6c5d0f920890d79aef6c9a93d58afe0f3fa819d961f85a1dbcbf093b1a3",
+  "sourceHeld": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "methodCompliant": false,
+  "methodDeviation": "Exact-match Edit instead of required apply_patch; preserved/disclosed, not retroactively approved.",
+  "staticChecks": [
+    {
+      "command": "python3 -B -c 'ast.parse + compile' on the 2 private files (no import, no bytecode)",
+      "exitCode": 0,
+      "output": "ast+compile OK run_once.py; ast+compile OK recorder_test.py"
+    },
+    {
+      "command": "node --check on the 7 changed MJS files",
+      "exitCode": 0,
+      "output": "all seven exit 0"
+    },
+    {
+      "command": "git diff --check -- scripts/stage_b_b5_3/",
+      "exitCode": 0,
+      "output": "clean"
+    },
+    {
+      "command": "git diff --numstat -- scripts/stage_b_b5_3/",
+      "exitCode": 0,
+      "output": "candidate_flow +134/-10, display_capture +86/-1, review_capture +17/-2, run_one_bvid +320/-27, sequencer +33/-3, b6_runtime_double +61/-20, real_branches.node-test +261/-0"
+    }
+  ],
+  "independentReview": "pending_actual_static_readiness",
+  "qualificationPassClaimed": false
+}

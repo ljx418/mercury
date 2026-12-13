@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "navia-independent-operation-review/v1",
+  "independent": true,
+  "reviewer": "Epicurus",
+  "reviewerAgent": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "planSha256": "5ec4c95b6e71881e5a983e745f81135e59c4de4a47c9dc0e3af2277a5135a43b",
+  "pinsVerified": 280,
+  "sourceReview": "OFFLINE_SOURCE_READY",
+  "conditions": [
+    "Final control and stage packet agree and actual governance checks pass",
+    "Fresh run only; latest start, stop and original DATA cap never extend",
+    "Maximum six Runtime Chat admissions; actual Provider HTTP total remains UNKNOWN",
+    "Failure, fallback or unknown closes paid lane; no media or formal PASS"
+  ],
+  "actualReviewStatement": "280 pins, extension tree and Python/browser hashes match; W1 frozen hash unchanged; Node/Python source matches SOURCE_READY"
+}

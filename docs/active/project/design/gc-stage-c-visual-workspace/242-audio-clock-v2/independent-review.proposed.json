@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "navia-prospective-audio-clock-review/v1",
+  "atUtc": "2026-11-27T05:12:34.345Z",
+  "status": "READY_FOR_MATERIAL_USER_DECISION",
+  "reviewer": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "role": "independent_noncontributor",
+    "implementedOrEdited": false
+  },
+  "artifacts": [
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2-proposal.md",
+      "sha256": "738b311a3b1319dcb5129080f0c7580a93c525bfa448f7847a5e78c0da7e5511"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-clock-receipt.schema.json",
+      "sha256": "3fa5b5c72d8d8bf960e3f8a6e30f0717b4308a36c74af557a8a4e059b75e5d70"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-extraction.schema.json",
+      "sha256": "f0fc467bf70c0ebcddd0a1b9a558060b1795f17a1bb7bc187a8f52b8530a43c9"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/cases.proposed.json",
+      "sha256": "8044f3ba7cca25d61204a7c6b91768ee2e30e58b8582288799696c05be9c1fb8"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/evidence-audio-timing.schema.json",
+      "sha256": "088fb16d00d16f41ea7844a90bc2b661c07a06a6e7b6a63a27c0a19798e85c74"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/mapping-receipt.schema.json",
+      "sha256": "a041947f954a28dd19906fdffa138d3cb275a03704692cabfc29ccbef331300c"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/source-consumption-receipt.schema.json",
+      "sha256": "b3b31992b8146300694be2f77bd500685e66cca18d89b82f20cc5fb241c01713"
+    }
+  ],
+  "actualFinalVerdict": "READY_FOR_MATERIAL_USER_DECISION. No residual NOT_READY in corrected whole proposal/five schemas/synthetic cases. Rational-bound correction consistent with frozen2^128-1 definitions.",
+  "coverage": [
+    "Viable exact nominal sample-clock/run mapping and start-right/end-left/outward projection",
+    "Explicit positive gaps, filter mixing and output-grid/tail semantics, not acoustic contributor or speech-occupancy proof",
+    "v1 preservation, actual selected WAV/transcript/catalog binding and three-phase noncircular publication",
+    "Bounded cancellation/ownership and coherent native qualification obligations"
+  ],
+  "retainedDraftCorrection": "Initial prose incorrectly described Rational as int64; corrected to frozen magnitude<=2^128-1. No frozen definition changed.",
+  "unproved": [
+    "implementation",
+    "cross-field semantic recomputation",
+    "atomicity/cancellation",
+    "native resampler phase/count/flush",
+    "integrated producer-to-display and real H-PREVIEW"
+  ],
+  "reviewerExecutedTests": false,
+  "administrativeChecks": {
+    "owner": "Codex",
+    "metaschemaAndRefsExit": 0,
+    "schemas": 5,
+    "localRefs": 68,
+    "shapeCasesExit": 0,
+    "positive": 5,
+    "missingExtraNegative": 93,
+    "exactRationalCounterexample": true,
+    "productImports": 0,
+    "nativeCalls": 0,
+    "notBehaviorProof": true
+  },
+  "permissions": {
+    "userContractDecisionGiven": false,
+    "freezeApproved": false,
+    "implementation": false,
+    "native": false,
+    "live": false,
+    "stagePass": false
+  }
+}

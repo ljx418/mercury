@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v10-reviewed.json",
+  "snapshotSha256": "513300d94cff5fe7b417f3c0e971fa1349438725342cb7b0f9aec80fba391e47",
+  "closureSha256": "c3b422c7bc472ef0486da57b22940b551364239d541a4cdb7a6e4fe93f100c39",
+  "runId": "gc-b6b-20261127T125644Z",
+  "bootstrapReceiptSha256": "4651a9691d5a5cbc122d0315c6b9c015988470c1b31403cd8d66019b3e7cb7d9",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "controllerSha256": "55d6618a9cdf245f0659ae10324416fa49ad568c304af0ae881a11bb49c2c30d",
+  "admissionChecksSha256": "cc6dc2e7449a5fd120679cd0c4157a36ebe7c61a82c89a5abd427f808ab381b6",
+  "atUtc": "2026-11-27T13:01:25.412Z",
+  "executionEvidence": "Actualindependentread-only33workcard+29planpins/source/controllerreview; suppliedactualSource/fullcapturepass andretained54/R89/compositeS5/buildaccepted; noindependentrerun/privatepayload",
+  "remainingCondition": "Actualgovernance52/direct+atomicchecksall0 before13:13:37.618Z; anyfailurestops",
+  "governanceTestsPassedAtReview": false,
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

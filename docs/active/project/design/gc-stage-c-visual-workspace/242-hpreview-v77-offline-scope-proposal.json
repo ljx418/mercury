@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "status": "proposed_not_active",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-offline-workcard.md",
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-offline-workcard.md": "5a9f16c14d1399651864b85c7d79abc0de3aadb00f5aa8733c0520e3fbe4fb34",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "52e16bc2f65cf482e0e6a7f4489a02149b68b30bd896b928ef36936a6de86203",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "d218daa5d09f1f6cfd59cc079723971c0dd15612c77a6e7f0d83562329bfba26",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "13aff5e39c4d49d5f580125be910fefc0492a605e538b65a0c0aa459769047bb",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "22f8642385514dfc45e5403098c4102ac9a6daf024005c0f39f4ff88785ebc39",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "657bb196ea13bbd842ddf29b6e00b8537a5e60e9fb152a4463ae84fbeec9f756",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "105daa382eba6281a21db279c718fb51eb5bf02fa8687e3aade9f5220ee2dbff",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "ae3054f1db421facb8c0b53f4e2bfb62ddeccd49bacd81ef8cb1bab31f442489",
+    "scripts/verify_v3_execution_control.py": "3a3b2f8ffaf546dd2ae465b75d9bf995ad5dbc4fbf121dddd870cd397c189908",
+    "scripts/verify_v3_stage_packet.py": "979395ea0bff7e6e53deccc855cfcf5110530a33b45c10cd4f3f50c1b7da4810",
+    "docs/active/project/design/v3-execution-control.json": "984a64ad1697d815c8ce7b3ef47703ce7221241bdb70eecc8c09e7e6c078a8d1",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "2a077c31a1b038c9aed6b38769bd92ac1244c1cb4b6b6e382aa39b444edfbecb",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "ed7e358b22a1d3334f860c9f8948510a8c6b252308d2875ee7e6de4012d41834"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261207T152810Z",
+    "authorizationId": "authorization-hpreview-c3b-20261207T152810Z",
+    "retryAllowed": false
+  },
+  "basis": {
+    "previewTerminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T152810Z/preview-terminal.json",
+      "sha256": "52f0910f2714b53f3f81f7f6efd71a37793130b4dd5b922645f67298824834c6"
+    },
+    "controllerReceipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T152810Z/controller-exit.json",
+      "sha256": "81a6e233f85c1fc5a61ed82fb42738fbfc8b29b9ac2c5cf2cc4f927415a7e080"
+    },
+    "runnerStopObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T152810Z/runner-stop-observation.json",
+      "sha256": "668a354562f939bb45737270d4b7c91d1fb5577fdc4f343f683d0659b813e978"
+    }
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 0,
+    "publicMetadataRequestsMaximum": 0
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "requiresExplicitUserAuthorization": false,
+    "requiresNewUserAuthorization": false,
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "newOperationAllowed": false
+}

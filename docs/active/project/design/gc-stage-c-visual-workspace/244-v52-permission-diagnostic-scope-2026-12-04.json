@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "navia-stage-c-hpreview-offline-diagnostic-scope/v1",
+  "id": "243-v52-permission-diagnostic-2026-12-04",
+  "status": "SCOPE_REVIEWED_IMPLEMENTATION_READY",
+  "owner": "Codex",
+  "stage": "Stage C",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/243-v52-permission-observation-diagnostic-workcard-2026-12-04.md",
+  "workcardSha256": "47a42a1a8b8ab9b68cd8ec0c26ad2fc667bfa4bef06d21119fccc9dde1ce3b6b",
+  "independentReview": "docs/active/project/design/gc-stage-c-visual-workspace/245-v52-permission-diagnostic-independent-review-2026-12-04.json",
+  "gateBinding": {
+    "status": "offline_scoped_correction",
+    "kind": "codex_scoped_offline_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "consumedOperation": {
+      "runId": "gc-b6b-20261204T083500Z",
+      "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+      "retryAllowed": false
+    },
+    "postImplementationRestoration": "offline_design_required"
+  },
+  "allowedFiles": [
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/243-v52-permission-observation-diagnostic-workcard-2026-12-04.md",
+    "docs/active/project/design/gc-stage-c-visual-workspace/244-v52-permission-diagnostic-scope-2026-12-04.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/245-v52-permission-diagnostic-independent-review-2026-12-04.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/246-v52-permission-diagnostic-final-delta-review-2026-12-04.json"
+  ],
+  "baselinePins": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "20aafcb85784997e0f7d37badc3fcc81ee67685e5fcd15d6b09b1ac0a4893c08",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "dc624993b94fe80d61bfa455d1b76424aa6f2e61cd9668b49e87ec9fd6352160",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "72d4d59712c19d32088be7e7d22a34d74c77f7748f5bfa62205d3d1f797e7b41",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "1f1fcc1bac8fd59bc58ceb5dd462f3d97b8ca6a4590f79df08f99a8fc76d38bb",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs": "75107383f0e9118dd1dca448f2b00408fa0dee934ee251b15351f7ffacd0828b",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "316d1e80d5c2e364880763ba3d316e4d70abf24a44742e3834587baa286e6426",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "5fe058db9fb0bbe3674fea72fb25a9abf1feeb2a92e9cf4cdf4118f688b958ee",
+    "scripts/verify_v3_execution_control.py": "4913a7d9e78efd0ffd0d08543055d91713f6d53364f1e623251ac785ad65472b",
+    "scripts/test_verify_v3_execution_control.py": "27a9fb132e9d6890245399790db1567c80f59abfb31f4abfc1540b30f5190740",
+    "scripts/verify_v3_stage_packet.py": "9944f994b11a9dc7c364b9cfd1a5226ead44d5b8cd61caf1c60bf5eb8479e41b",
+    "scripts/tests/test_verify_v3_stage_packet.py": "f68e827ca0e34743a3e5c92155716489c1ed540817b517b1b6a249d2ffe62813"
+  },
+  "diagnosticContract": {
+    "fields": ["permissionNamed", "permissionHost"],
+    "outcomes": ["match", "mismatch", "unavailable"],
+    "terminalSchemaVersion": "navia-hpreview-bounded-terminal/v5",
+    "terminalField": "permissionFieldDiagnostics",
+    "terminalFieldExactKeys": ["field", "outcome"],
+    "historicalTerminalVersionsPreserved": ["v1", "v2", "v3", "v4"],
+    "rawPermissionValuesAllowed": false,
+    "mismatchCanGrantPermission": false,
+    "diagnosticCanChangeProductControlFlow": false
+  },
+  "permissions": {
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "productSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "governanceChangesAllowed": "only to bind and validate this exact scope",
+    "contractPolicy": "none",
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "immutableBoundaries": {
+    "publicProductContracts": true,
+    "productAuthorizationAndConsent": true,
+    "qualityThresholdsAndBudgets": true,
+    "registryAndSourceOrder": true,
+    "providerIdentity": true,
+    "historicalEvidenceAndDisposedData": true,
+    "executionClosureFailClosed": true,
+    "liveOperationAuthority": true
+  },
+  "verification": {
+    "focusedCommands": [
+      "node --test scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+      "node --test scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+      "node --test scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "python3 scripts/test_verify_v3_execution_control.py -q",
+      "python3 -m pytest scripts/tests/test_verify_v3_stage_packet.py -q"
+    ],
+    "consolidatedCommand": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs",
+    "governanceCommands": [
+      "python3 scripts/verify_v3_execution_control.py",
+      "python3 scripts/verify_v3_stage_packet.py",
+      "git diff --check"
+    ],
+    "noLiveOperation": true
+  },
+  "stagePass": false,
+  "humanPreviewDelivered": false
+}

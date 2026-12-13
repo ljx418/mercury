@@ -389,7 +389,7 @@ def test_spc_native_transport_pread_delegates_once_and_returns_original(tmp_path
         }), encoding="utf-8")
         (tmp_path / "config.json").chmod(0o600)
         monkeypatch.setattr(os, "pread", counted)
-        with fixture._native_transport_observation() as state:
+        with fixture._native_transport_observation(owned_root=tmp_path) as state:
             fixture._bind_native_observation(["--ffmpeg-location", str(tmp_path)])
             returned = os.pread(descriptor, 4096, 0)
             assert calls == [((descriptor, 4096, 0), {}, returned)]
@@ -402,10 +402,10 @@ def test_spc_native_transport_pread_delegates_once_and_returns_original(tmp_path
         os.close(descriptor)
 
 
-def test_spc_native_transport_observer_restores_on_exception():
+def test_spc_native_transport_observer_restores_on_exception(tmp_path):
     original = os.pread
     with pytest.raises(RuntimeError, match="authored unit stop"):
-        with fixture._native_transport_observation() as state:
+        with fixture._native_transport_observation(owned_root=tmp_path) as state:
             raise RuntimeError("authored unit stop")
     assert os.pread is original and state["restored"]
 
@@ -571,6 +571,28 @@ def test_spc_premux_whole_record_payload_count_bounds(kind, size, accepted):
     })
     record["stages"]["pending_proof"] = {"outcome": "refused", "refusal": "pending_proof_observation_absent"}
     assert producer.record_is_admissible(record) is accepted
+
+
+def test_v78_mapping_refusal_persists_only_closed_owner_facts(tmp_path):
+    from navia_runtime.modules.media_companion.acquisition.timeline_provenance import TimelineProvenanceError
+
+    trace = producer.ProducerTrace(task_id=TASK_ID, acquisition_record_id="mar_" + "a" * 32, source_identity=SOURCE)
+    for error, expected in [
+        (TimelineProvenanceError("DISPLAY_TIME_MAPPING_UNSUPPORTED", "/private/test", cause="time_exhausted"),
+         "mapping_proof_time_exhausted"),
+        (TimelineProvenanceError("DISPLAY_TIME_MAPPING_UNSUPPORTED", "/private/test", cause="invented"),
+         "mapping_proof_failed"),
+        (ValueError("time_exhausted /private/test"), "mapping_proof_failed"),
+    ]:
+        assert producer.mapping_proof_refusal(error) == expected
+    trace.reach(producer.STAGE_PENDING_PROOF)
+    trace.refuse(producer.STAGE_MAPPING_FINALIZATION, "mapping_proof_time_exhausted")
+    saved = trace.persist(tmp_path)
+    assert saved is not None and producer.record_is_admissible(saved)
+    path = producer.producer_diagnostic_path(tmp_path, TASK_ID)
+    raw = path.read_text()
+    assert "mapping_proof_time_exhausted" in raw
+    assert "/private/test" not in raw
 
 
 def test_spc_premux_snapshot_retains_no_nonce_or_mutable_caller_state():
@@ -1506,7 +1528,7 @@ def _assert_qualified_child_guard(guard: dict, environment: dict) -> None:
     assert guard["guardVersion"] == "codex-operational-v2", guard
     assert Path(guard["guardSourcePath"]).resolve() == guard_root / "sitecustomize.py", guard
     assert guard["guardSourceSha256"] == (
-        "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79"
+        "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e"
     ), guard
     assert guard["guardFinderActive"] is True, guard
     for key in ("HOME", "XDG_CONFIG_HOME"):
@@ -1895,29 +1917,39 @@ def test_spc_the_revision_advance_does_not_invalidate_the_stable_binding(
     assert later["stages"] == earlier["stages"], (earlier, later)
 
 
-def test_spc_the_same_acquisition_cache_reuse_reaches_no_callback(cache_reuse_route):
-    """A reused same-acquisition proof reaches NO callback.
-
-    The reused proof is legitimately bound to ITS task and acquisition; it
-    is never retagged and it never creates a second source document.
-    """
-
-    route = cache_reuse_route
-    reuse = route["cacheReuse"]
-    assert reuse["reused"] is True, route
-    assert reuse["noNewDownload"] is True, route
-    assert reuse["credentialRequests"] == 0, route
-    # The reuse reached NO callback: the stage stays unreached.
-    # The REUSED proof has its OWN trace: it is a DIFFERENT execution from
-    # the cold acquisition and its facts are read from ITS OWN record.
-    stages = route["cacheReuse"]["producerDiagnostic"]["stages"]
-    assert stages[producer.STAGE_CALLBACK_DISPATCH]["outcome"] == producer.OUTCOME_UNREACHED, stages
-    assert stages[producer.STAGE_WRITE_COMPLETION]["outcome"] == producer.OUTCOME_UNREACHED, stages
-    # The source document BYTES are UNCHANGED by the reuse: no second
-    # document was written and the first one was not retagged.
-    reuse = route["cacheReuse"]
+def _assert_proved_cache_reuse(reuse):
+    assert reuse["reused"] is True, reuse
+    assert reuse["durationMs"] > 0, reuse
+    assert reuse["downloadCallsBefore"] > 0, reuse
+    assert reuse["downloadCallsAfter"] == reuse["downloadCallsBefore"], reuse
+    assert reuse["credentialRequests"] == 0, reuse
     assert reuse["sourceDocumentDigestsBefore"], reuse
     assert reuse["sourceDocumentDigestsAfter"] == reuse["sourceDocumentDigestsBefore"], reuse
+
+
+def test_spc_the_same_acquisition_cache_reuse_reaches_no_callback(cache_reuse_route):
+    """Reuse does not rerun the producer or overwrite its completed trace."""
+
+    reuse = cache_reuse_route["cacheReuse"]
+    _assert_proved_cache_reuse(reuse)
+    assert reuse["producerDiagnosticDigestBefore"], reuse
+    assert reuse["producerDiagnosticDigestAfter"] == reuse["producerDiagnosticDigestBefore"], reuse
+    before = reuse["producerDiagnosticBefore"]
+    assert before is not None, reuse
+    assert before["stages"] == {
+        stage: {"outcome": producer.OUTCOME_REACHED, "refusal": producer.REFUSAL_NONE}
+        for stage in producer.STAGES
+    }, before
+    assert reuse["producerDiagnosticAfter"] == before, reuse
+
+
+def test_spc_same_acquisition_cache_reuse_does_not_create_missing_trace(cache_reuse_route):
+    reuse = cache_reuse_route["cacheReuseWithoutProducerDiagnostic"]
+    _assert_proved_cache_reuse(reuse)
+    assert reuse["producerDiagnosticDigestBefore"] is None, reuse
+    assert reuse["producerDiagnosticDigestAfter"] is None, reuse
+    assert reuse["producerDiagnosticBefore"] is None, reuse
+    assert reuse["producerDiagnosticAfter"] is None, reuse
 
 
 def test_spc_the_real_cache_owner_refuses_a_foreign_task_and_generation(cache_refusal_route):
@@ -3142,7 +3174,7 @@ def test_spc_premux_a_deeply_nested_catalog_is_unavailable_and_never_raises(
     # failure is contained.
     assert producer.REFUSAL_CATALOG_SCHEMA == "navia-timeline-refusal-predicates/internal-v1"
     assert producer.REFUSAL_CATALOG_CANONICAL_SHA256 == (
-        "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b"
+        "73f2c68c93dfbb0efbbcebe3baf54e5ea94202e753becf0bc4821f78c9006f95"
     )
     assert producer.REFUSAL_CATALOG_SOURCE_BEFORE_SHA256 == (
         "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef"
@@ -3208,8 +3240,9 @@ def test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites():
     Every row of the catalog is ONE actual refusing site of the owner
     source: the tag is an EXPLICIT keyword at that site, the site is
     otherwise unchanged and the owner code is the code that the site
-    really raises.  There is no untagged site of the inventory, there is
-    no phantom row and no message, traceback or nearest-line parsing.
+    really raises.  The inventory explicitly excludes 27 untagged sites
+    and admits one verified dynamic forwarding site; there is no phantom
+    row and no message, traceback or nearest-line parsing.
 
     The shared helper FORWARDS the tag of its caller to the owner error:
     that forwarding is asserted with its own exact identity and it is the
@@ -3235,7 +3268,7 @@ def test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites():
     catalog = producer.load_refusal_catalog()
     assert catalog is not None
     rows = catalog["rows"]
-    assert len(rows) == 194
+    assert len(rows) == 203
     tree = ast.parse(Path(timeline.__file__).read_text(encoding="utf-8"))
     sites = {}
 
@@ -3253,7 +3286,16 @@ def test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites():
     _collect(tree, "")
     tagged = {}
     forwarding = []
+    untagged = []
     for call, prefix in sites.values():
+        if _callee_name(call) in ("_unsupported", "TimelineProvenanceError") and not any(
+            keyword.arg == "predicate_code" for keyword in call.keywords
+        ):
+            shape = ast.Call(
+                func=call.func, args=call.args,
+                keywords=[keyword for keyword in call.keywords if keyword.arg != "predicate_code"],
+            )
+            untagged.append((prefix, _callee_name(call), hashlib.sha256(ast.dump(shape).encode()).hexdigest()))
         for keyword in call.keywords:
             if keyword.arg != "predicate_code":
                 continue
@@ -3278,10 +3320,12 @@ def test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites():
     assert isinstance(helper_argument, ast.Name) and helper_argument.id == "predicate_code"
     # The bijection: EVERY row is ONE actual site and EVERY site is ONE row.
     assert set(tagged) == set(rows)
-    assert len(tagged) == 194
+    assert len(tagged) == 203
     for identifier, row in rows.items():
         call, prefix = tagged[identifier]
         assert prefix == row["function"]
+        assert call.lineno == row["line"]
+        assert call.col_offset == row["column"]
         callee = _callee_name(call)
         assert callee == row["callFamily"]
         if callee == "TimelineProvenanceError":
@@ -3295,14 +3339,19 @@ def test_spc_the_shared_catalog_is_a_bijection_of_the_actual_owner_sites():
             keywords=[k for k in call.keywords if k.arg != "predicate_code"],
         )
         assert hashlib.sha256(ast.dump(shape).encode()).hexdigest() == row["callAstSha256"]
-    # The frozen inventory is 194 selected sites and 28 excluded sites: the
-    # excluded sites keep their own shape and the shared helper forwards the
-    # caller's tag instead of parsing a message or a traceback.
+    # The inventory is 203 selected sites, 27 explicitly excluded untagged
+    # sites, and one exact dynamic forwarding site. Refusal behavior is not
+    # inferred from messages or tracebacks.
     refusing = [
         call for call, _prefix in sites.values()
         if _callee_name(call) in ("_unsupported", "TimelineProvenanceError")
     ]
-    assert len(refusing) == 194 + 28
+    assert len(refusing) == 231
+    assert len(untagged) == 27
+    untagged_identity_digest = hashlib.sha256(
+        "\n".join("|".join(row) for row in sorted(untagged)).encode()
+    ).hexdigest()
+    assert untagged_identity_digest == "f01485e91abc42764d39ebe7df2448408afa919c07e201ec911cbc64decdf391"
 
 
 def test_spc_a_missing_or_malformed_transport_report_is_never_a_no_media_zero(tmp_path):

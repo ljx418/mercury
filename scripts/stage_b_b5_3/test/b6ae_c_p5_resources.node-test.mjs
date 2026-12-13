@@ -23,6 +23,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 
 import { captureDisplayGeneration } from "../lib/display_capture.mjs";
@@ -426,22 +427,44 @@ function misbehavingSpawn(script) {
   return { spawnImpl, spawned };
 }
 
-async function expectRefusal(name, script, code, { rawPayload = null } = {}) {
+async function expectRefusal(name, script, code, { rawPayload = null, signal } = {}) {
   const { spawnImpl, spawned } = misbehavingSpawn(script);
-  await assert.rejects(
-    () => validateWithPreparedPython({
-      pythonPath: "/usr/bin/true",
-      contractRoot: CONTRACT_ROOT,
-      schemaId: V2_SCHEMA_IDS.reviewBundle,
-      instance: { a: 1 },
-      rawPayload,
-      spawnImpl,
-      timeoutMilliseconds: 5000
-    }),
-    (error) => error.code === code,
-    name
-  );
-  // NO CHILD LEAK: the child of the refused request is gone.
+  let refusal = null;
+  try {
+    await assert.rejects(
+      () => validateWithPreparedPython({
+        pythonPath: "/usr/bin/true",
+        contractRoot: CONTRACT_ROOT,
+        schemaId: V2_SCHEMA_IDS.reviewBundle,
+        instance: { a: 1 },
+        rawPayload,
+        spawnImpl,
+        timeoutMilliseconds: 5000
+      }),
+      (error) => { refusal = error; return error.code === code; },
+      name
+    );
+    for (const child of spawned) {
+      if (code === "B6_SCHEMA_VALIDATOR_TIMEOUT") {
+        // The request wall has ended, not an invented observed terminal.
+        assert.deepEqual(refusal.childTerminal, { observed: false, exitCode: null, signal: null });
+        assert.equal(child.killed, true, "the deadline must send the owned kill");
+      } else {
+        assert.ok(child.exitCode !== null || child.signalCode !== null,
+          "a non-deadline refusal must already have observed the child terminal");
+      }
+    }
+  } finally {
+    // Separately observe cleanup under this TEST's signal, never by adding
+    // a window to the production request or rewriting its UNKNOWN receipt.
+    for (const child of spawned) {
+      if (child.exitCode === null && child.signalCode === null) {
+        child.kill("SIGKILL");
+        await once(child, "close", { signal });
+      }
+    }
+  }
+  // NO CHILD LEAK: actual termination is required before this case ends.
   for (const child of spawned) {
     assert.ok(
       child.exitCode !== null || child.signalCode !== null,
@@ -450,28 +473,31 @@ async function expectRefusal(name, script, code, { rawPayload = null } = {}) {
   }
 }
 
-test("the transport refuses every misbehaving child and leaks no child", async () => {
+test("the transport refuses every misbehaving child and leaks no child", { timeout: 20_000 }, async (context) => {
+  const refuse = (name, script, code, options = {}) => expectRefusal(
+    name, script, code, { ...options, signal: context.signal },
+  );
   // The output limit: the child answers with more than the frozen 64 KiB.
-  await expectRefusal(
+  await refuse(
     "the output limit",
     "process.stdout.write(Buffer.alloc(70000, 0x61)); setTimeout(() => {}, 5000);",
     "B6_SCHEMA_OUTPUT_TOO_LARGE"
   );
   // The stderr limit: the child floods its stderr.
-  await expectRefusal(
+  await refuse(
     "the stderr limit",
     "process.stderr.write(Buffer.alloc(9000, 0x61)); setTimeout(() => {}, 5000);",
     "B6_SCHEMA_VALIDATOR_STDERR_TOO_LARGE"
   );
   // The deadline: the child never answers.
-  await expectRefusal(
+  await refuse(
     "the deadline",
     "setTimeout(() => {}, 60000);",
     "B6_SCHEMA_VALIDATOR_TIMEOUT"
   );
   // The broken pipe: the child closes its input before the payload is
   // written.
-  await expectRefusal(
+  await refuse(
     "the broken pipe",
     "process.stdin.destroy(); process.exit(0);",
     "B6_SCHEMA_VALIDATOR_INPUT_FAILED",
@@ -482,21 +508,21 @@ test("the transport refuses every misbehaving child and leaks no child", async (
   );
   // The non zero exit: the child prints a PASSING verdict and exits non
   // zero.  A non zero exit is never a success, whatever the child printed.
-  await expectRefusal(
+  await refuse(
     "the non zero exit",
     "process.stdout.write(JSON.stringify({ok:true,categories:[]})); process.exit(3);",
     "B6_SCHEMA_VALIDATOR_FAILED"
   );
   // The unknown category: the child reports a category that is not
   // allowlisted.  It is never filtered into a success.
-  await expectRefusal(
+  await refuse(
     "the unknown category",
     "process.stdout.write(JSON.stringify({ok:false,categories:[\"not_allowlisted\"]}));",
     "B6_SCHEMA_VALIDATOR_UNKNOWN_CATEGORY"
   );
   // The verdict of the child is not a verdict: the child answers with
   // something that is not the contract of the child.
-  await expectRefusal(
+  await refuse(
     "the malformed verdict",
     "process.stdout.write('not json');",
     "B6_SCHEMA_VALIDATOR_INVALID"

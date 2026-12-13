@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "navia-hpreview-post-v102-causal-approval/v1",
+  "decision": "批准授权继续",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-source-change.md",
+    "sha256": "fdcc74b9548d3a94f0070e0849e169034ebdda642e8d0ab50f12de8403313145"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-closeout.json",
+    "sha256": "950d5ac3f631ef4d432225ad883c8e15b80333bf981195e2219c039fce6f7eee"
+  },
+  "allowedHarnessFiles": [],
+  "allowedProductFiles": [],
+  "allowedTestFiles": [
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselineSourcePins": {
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "e13793f60ba4518e3b987879fe3e871b8ab6a4f26d719d80150bb0ff51878b33",
+    "scripts/verify_v3_execution_control.py": "d271a172e157957384426d248fd4826692ceb1ff7173f2519e00f653e8765e4b",
+    "scripts/verify_v3_stage_packet.py": "13fe1f6060d6c3d3a0e293ac4b17b17cd01c5ff02c4ed1345b1576a9757214bd"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

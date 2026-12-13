@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import pytest
 
@@ -24,6 +25,8 @@ from semantic_head_fixtures import (
     published_semantic_paths,
     semantic_head_path,
 )
+
+from synthesis_provider_fixtures import observed_synthesis_double
 
 from navia_runtime.modules.media_companion.acquisition.coordinator import (
     MediaAcquisitionCoordinator,
@@ -56,11 +59,11 @@ from test_v3_media_dependency_manager import (  # noqa: E402
     ready_system_tools,
 )
 
-TASK = "media_task_" + "7" * 32
-OTHER_TASK = "media_task_" + "8" * 32
+TASK = "media_task_" + uuid4().hex
+OTHER_TASK = "media_task_" + uuid4().hex
 SOURCE = "portal:bilibili:BV1GCB5R000:41828944992:1"
 OTHER_SOURCE = "portal:bilibili:BV1OTHER000:41828944992:1"
-IMPORT_ID = "media_import_" + "9" * 32
+IMPORT_ID = "media_import_" + uuid4().hex
 SYNTHETIC_GENERATION = "depgen_" + "a" * 64
 
 
@@ -144,6 +147,7 @@ def grounded_candidate(evidence: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+@observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3')
 class StubProvider:
     """A Provider DOUBLE. Only the network call is faked."""
 
@@ -520,6 +524,7 @@ def test_c1_the_published_derivative_satisfies_the_frozen_v2_1_schema(
         GroundedSynthesisReceipt,
     )
 
+    @observed_synthesis_double()
     class RecordingProvider(StubProvider):
         """A Provider whose extras are only filled BY the request."""
 
@@ -580,6 +585,7 @@ def test_c5_the_repair_path_also_publishes_a_schema_valid_derivative(
     )
     validator = Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
 
+    @observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3')
     class RepairingProvider(StubProvider):
         """The first candidate is refused; the repair produces a valid one."""
 

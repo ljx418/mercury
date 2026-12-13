@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "navia-c3-freeze/v1",
+  "status": "approved",
+  "approvedBy": "Codex",
+  "approvedAtUtc": "2026-11-22T08:48:12.961Z",
+  "coordinatorRevision": "coordinator-v5",
+  "contractChange": "explicit_versioned_c3_product_purpose_api_storage_and_credential_reference_semantics",
+  "implementationAllowed": true,
+  "localSyntheticTestsAllowed": true,
+  "visibleActionAllowed": false,
+  "semanticReviewAllowed": false,
+  "fullGatesAllowed": false,
+  "approval": {
+    "userRecord": "docs/active/project/design/gc-stage-c-visual-workspace/14-user-c3-purpose-approval-2026-11-22.md",
+    "userRecordSha256": "cc01ed1319fe205237791134c09ff3493f2d40482aeb5a3c41404df21009c326",
+    "independentReview": "independent-review.json",
+    "independentReviewSha256": "e0a443d21cc71b6097647dae00a413eebd5de64df369f8e51232f9bd13a055b4",
+    "result": "READY_FOR_OFFLINE_IMPLEMENTATION"
+  },
+  "promotion": {
+    "sourceRoot": "docs/active/project/contracts/gc-c3-concept-graph-proposed",
+    "sourceFiles": [
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/11-c3-final-contract-draft.md",
+        "sha256": "5080f6fd1615a409db09f25b294a4ab619f8c8f3c35a7db908461b9302e6636e"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/README.md",
+        "sha256": "acbc73fe1c608afa069fc40214a08cbbe4a3f9f8c974ae8760cc6f030e05470b"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/candidate.schema.json",
+        "sha256": "60d591ca33163f9fc929bdc2dfadc62dcd5b1d3a756e31460e336c7868c88f30"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/definitions.schema.json",
+        "sha256": "9f828cd8b876d6eed85d4992397b8d6eaf5e976c97a0b53d7903939ac43cad3b"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/error.schema.json",
+        "sha256": "ec601343cd4e14b8a007e36f19697c6a498f25c7ab2c64e366910afa6c013aa4"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/graph.schema.json",
+        "sha256": "f7d279dd7472523388b1d8ebf6ccad7cc2f93ac2d9177281d882001d2ccfd3b7"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/journal-continuity.schema.json",
+        "sha256": "6321a022b06f6344f15e98dbd4e4a020b32a51be2f129e04b4d74c8f61b468af"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/layout-request.schema.json",
+        "sha256": "ce3685036326439ef9ea582b49c2dd00c119400cf67805e2eaecefe1e6d25498"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/layout.schema.json",
+        "sha256": "c0eb53e4ab9de180d37a5bfce33249f2c37411f47f432b5b72810f8d16110251"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/operation.schema.json",
+        "sha256": "b524693d8ca8f49b8bac558f6e107007e632b9e59f6e216d2136698b27a15ef6"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/policy.json",
+        "sha256": "e9b734142b9b8ac248f837ccfb6f570ad3355c2c80220f1d6a286790829b51f3"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/receipt.schema.json",
+        "sha256": "28ac505d3bc82459cd9b16ef00db85a9aedabcf3d015f25a17180d215a1ee2ce"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/request.schema.json",
+        "sha256": "04108263fac62ca6ded51bda65b39819b64294405b7e2309fb635d3856ddd900"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/status.schema.json",
+        "sha256": "f0bef8f19b46c1ade0437f69d57b8362f5263fbd58902145e7246e381748d630"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/transport.schema.json",
+        "sha256": "c283a42ea2ef8337ce6cc224d13bf3c32b5486679db015c6932b8aa2dd309ae6"
+      },
+      {
+        "file": "docs/active/project/contracts/gc-c3-concept-graph-proposed/wire.schema.json",
+        "sha256": "b8c5cc7b7388c88b16eceb416529154f7f478dd6f99e6ec0f224562d728d4bb4"
+      }
+    ],
+    "allowedTransformation": "schema/policy ID namespace and status only; README approval notice; normative specification exact bytes"
+  },
+  "payloads": [
+    {
+      "file": "candidate.schema.json",
+      "sha256": "ae4ebb6afda64f4a822159de033bbd2d8bd66a54c9de29ccab8ab3c3f5e777df"
+    },
+    {
+      "file": "contract.md",
+      "sha256": "5080f6fd1615a409db09f25b294a4ab619f8c8f3c35a7db908461b9302e6636e"
+    },
+    {
+      "file": "definitions.schema.json",
+      "sha256": "720d0ef70a4313159f62d57a3b739b432212dc016520f0567d670c14a9d55d42"
+    },
+    {
+      "file": "error.schema.json",
+      "sha256": "c55bf5a9b307a4b5bb134875af03804a9304ea44c8594116ee6d25016b8acdfb"
+    },
+    {
+      "file": "graph.schema.json",
+      "sha256": "fa81927a7e28f2da18a3ec0c681c7fb05d59ae71c4b9d53846cfe509702c7f85"
+    },
+    {
+      "file": "independent-review.json",
+      "sha256": "e0a443d21cc71b6097647dae00a413eebd5de64df369f8e51232f9bd13a055b4"
+    },
+    {
+      "file": "journal-continuity.schema.json",
+      "sha256": "dae84f46d0a5e2fad601360541135d340944870c9e9260b8881d2c00b5918225"
+    },
+    {
+      "file": "layout-request.schema.json",
+      "sha256": "f8f03725f656ad436f7249c8be1a76dcc8eceefbeff517e34290759943d81895"
+    },
+    {
+      "file": "layout.schema.json",
+      "sha256": "8bdf3d760f9a6c7deb0206db4033d00b5691bc4b11c5c9d5a2759c06939272fc"
+    },
+    {
+      "file": "operation.schema.json",
+      "sha256": "6c637a9c17368bc28f9fa4093bce61bc75576cb505a62ec4e46828d1078d810b"
+    },
+    {
+      "file": "policy.json",
+      "sha256": "f85a82ee752788293777a61c4972b83a04ed3cd0f918fe7a13208de9647d0583"
+    },
+    {
+      "file": "README.md",
+      "sha256": "dca34c8c1278653bf5ed36ed8834316a7ae1a2fc19519c9865824edf2ce29393"
+    },
+    {
+      "file": "receipt.schema.json",
+      "sha256": "e44a6915b3a7300af1c2e51867c28188faf3037cf8a3d918629e8cc2e856e9f9"
+    },
+    {
+      "file": "request.schema.json",
+      "sha256": "059b3cef82f3043bc1ba6f380505771b4dd0fcb113cda5d0bd7998957beb0103"
+    },
+    {
+      "file": "status.schema.json",
+      "sha256": "d57eb59157db09c95ece89976488af1b3719e9f8cbe2655e9af70405dbda4d98"
+    },
+    {
+      "file": "transport.schema.json",
+      "sha256": "a6fae0f551cce531d539415948aaf9cb8f903a2b33f929e62cc4327a58109531"
+    },
+    {
+      "file": "wire.schema.json",
+      "sha256": "7d4d2adba4c6f08db40b9b675b603d3d61bca3609f87fd60522366e90081672a"
+    }
+  ]
+}

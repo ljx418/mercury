@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-hpreview-material-change/v1",
+  "basisRunId": "gc-b6b-20261206T114418Z",
+  "priorRefusal": "CONCEPT_GRAPH_INVALID",
+  "basis": "verified_code_change",
+  "verification": [
+    "The closed public v61 graph code is known; subtype remains UNKNOWN. The current Runtime v4 route with isolated local Provider doubles passed six failure cases covering five distinct stages, each with one send, no graph publication and completed graph cleanup.",
+    "The actual preview serialization and closeout now bind the graph refusal to the prior admitted operation and retain only stage and class. The operator will no longer delete validated screenshots before verified desktop delivery; a partial delivery is machine-negative.",
+    "255 affected Node cases passed, including causal source pin drift, ordinal claims, explicit pre-dispatch closeout, negative-terminal publication and desktop capture/export boundaries. Existing Chromium executable digest and 99-file extension digest match v61; no browser or Provider qualification rerun."
+  ],
+  "sourceDelta": [
+    {
+      "path": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+      "beforeSha256": "79a2037c43457fd77443b2e9a6e7d5c2b10a2a8f04285af6aeaa6712b37911c7",
+      "afterSha256": "84d2a970fd6899cb9cfed6471161a2d70a17515c49fff0bc36e6dfc5dbe1786f"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "beforeSha256": "43a2936d99b42f6e362736388759b1113d426aed52ce99665ab9f31e7ef2fff5",
+      "afterSha256": "5a963557f85ca2b37fe69c1ee4adce3fbb1b9bbeecc5f568c40779962b12f930"
+    },
+    {
+      "path": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+      "beforeSha256": "a6157ef053cc8569523d38adc43af01372a00d01a4784579ac59faf9181a5fcd",
+      "afterSha256": "f9a9696d69f9941e31133172934ced4fafe5539eeb559150056b08c0de112e36"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-p2-precise-scope-decision/v1",
+  "atUtc": "2026-11-20T13:48:35.998Z",
+  "status": "PROPOSED_AWAITING_EXPLICIT_USER_SCOPE_DECISION",
+  "newActiveGoal": "Complete owner/test-entry closure before another complete SAME-chain implementation package; no visible running.",
+  "priorAuthorizedSourceCount": 11,
+  "proposedAdditionalSourceCount": 5,
+  "proposedTotalSourceCount": 16,
+  "additionalExistingFiles": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_v2.mjs",
+      "sha256": "abfff34c509ff8c01030178197d2d1c9e07ad15133f1a669d7b8240e0054a791",
+      "role": "accepted_operation_notification_at_actual_producer"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+      "sha256": "36fca99ba2885c04b959da83b5912910959d3f328eb3b8ca4c94f979f51ee369",
+      "role": "early_owned_child_cancel_and_actual_terminal"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+      "sha256": "96b512052eaa98c2785e8750b97cb058be3570fc9b07ec603b5d2a02d0e8888f",
+      "role": "browser_composition_signal_and_late_handle_ownership"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+      "sha256": "035ea9265d8ca82167534698714275cdec1e0cbc11ef0275ff495ef69ef180ad",
+      "role": "actual_Chrome_startup_endpoint_extension_stop_owner"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs",
+      "sha256": "51938d6854272eefb7ea5f47935f278faf36aadc40723464b885d63ccf081b48",
+      "role": "existing_true_browser_owner_synthetic_process_fixture"
+    }
+  ],
+  "priorElevenPins": {
+    "run_once.py": "b2f4ff17e6bcb18785e5b6dabba5ce17f09c78aad3e05958134fd13d3b2cf5e7",
+    "recorder_test.py": "7cc27cb973339c0287bc8f7b18fe4c40e7309ff4a485446d27a053aed9777ff2",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "5f34c6b0caba44e2e51d60582e1e5f47d0bf7b6d62ee179a109a682aa5605d61",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "1662f8af2e0ea2b45b671aa8022cfcb82354b97fe46bd5b507d6165fbb09bf5b",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "1154cb87cc42793627ebb9024f445eb39ca6e7417a7740e0cbcd21093b80f8bf",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "73be6afcc01db869f2311170f36439a89c3a5df6cf7a9771526c3658b6b20827",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "58c58d6203da829cb871d502aa392037d6fd1f82a43bee838b56f9a12a947d93",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "949791951af1a935486391264f8ec90cab20ea3650cb8ffe23f7de3854acf2c9",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "625d1e7070501937b7a40de15a425766e9cbdb2c1fef078f8a5e8ab627e2ca04",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "f7a068eac139eb284a7897c33f6783305f89c6e4ff5c54ad09e60dcf9900dc5d"
+  },
+  "allSixteenActualPinsMatched": true,
+  "protected8Matched": true,
+  "architecture": "docs/active/project/design/p2-offline-recovery-2026-11-20/29-complete-owner-and-test-entry-decision.md",
+  "architectureSha256": "ed0ba96ceb1d9be1f00eb9dda1e62bba862f8aff92e3305e3a83d7005cdd2467",
+  "sourceWritesAllowed": false,
+  "additionalFilesApproved": false,
+  "implementationDispatchAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "contractThresholdBudgetChangesAllowed": false,
+  "readOnlyContributors": [
+    {
+      "agent": "01a1f731-1ad8-7f50-9dee-0a87845eeeab",
+      "scope": "private_two_residual_patch_sites_and_oracles",
+      "finalAcceptanceSignerAllowed": false
+    },
+    {
+      "agent": "01a1f731-1b48-7272-a7ac-186b6eff136e",
+      "scope": "browser_producer_and_staging_test_entry",
+      "finalAcceptanceSignerAllowed": false
+    }
+  ],
+  "nextOwner": "USER exact FIVE-file scope approval before any source implementation",
+  "privateDataDeadline": "2026-11-27T08:09:59Z",
+  "oldRunsSpent": true,
+  "priorNegativesRetained": true
+}

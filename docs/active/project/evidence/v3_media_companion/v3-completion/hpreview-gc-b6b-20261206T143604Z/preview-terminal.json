@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v6",
+  "runId": "gc-b6b-20261206T143604Z",
+  "authorizationId": "authorization-hpreview-c3b-20261206T143604Z",
+  "planSha256": "a4258b598c7fd1ab2da09a55f2e9065f9ae04c11f9e0f264bca324a3fbb823d9",
+  "reviewSha256": "6d4ea68201c2b60d6a5571f5fe8985de7535d90a92203ded678724fe37ff94fc",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "blocked",
+      "failureCode": "B6_STAGE_A_MEDIA_TASK_BLOCKED",
+      "requestCount": null,
+      "attemptCount": 0
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": false,
+    "observationAvailability": "valid",
+    "diagnostic": {
+      "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+      "binding": {
+        "taskIdMatched": true,
+        "sourceIdentityMatched": true,
+        "acquisitionMatched": true
+      },
+      "stages": {
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "refused",
+          "refusal": "mapping_proof_failed"
+        },
+        "callback_dispatch": {
+          "outcome": "refused",
+          "refusal": "callback_no_cache_provenance"
+        },
+        "qualification": {
+          "outcome": "unreached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "unreached",
+          "refusal": "none"
+        }
+      },
+      "observation": {
+        "descriptorState": "ready",
+        "lastObservationPhase": "complete",
+        "exceptionFamily": "none",
+        "causeClass": "none",
+        "enteredCount": 1,
+        "completedCount": 1,
+        "transport": {
+          "readState": "read",
+          "byteCount": 6788735,
+          "payloadClass": "success_envelope",
+          "wrapperFailure": null
+        }
+      }
+    }
+  },
+  "toolIdentityDiagnostics": [],
+  "permissionFieldDiagnostics": [
+    {
+      "field": "permissionNamed",
+      "outcome": "unavailable"
+    },
+    {
+      "field": "permissionHost",
+      "outcome": "unavailable"
+    }
+  ],
+  "mediaTaskTerminal": {
+    "state": "cancelled",
+    "reason": "cancelled"
+  },
+  "graphOutboundRequests": null,
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0,
+    "displayOperation": 0,
+    "decodeAttempt": 0,
+    "pngPublished": 0
+  },
+  "actionLedgerIntegrityKnown": true,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": false,
+    "primaryDisplayCaptured": false,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": null,
+    "graphCleanupKnown": false,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "graphOutcome": {
+    "terminal": null,
+    "failureCode": null,
+    "cleanupState": "unknown"
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": null,
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 44,
+    "initialAvailableBytes": 25247084544,
+    "minimumAvailableBytes": 25060483072,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-06T14:42:57.108Z"
+}

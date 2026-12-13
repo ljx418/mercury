@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "navia-hpreview-after-v87-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T064239Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87r1-standing-local-plan.json",
+      "sha256": "93678d07ebfac066725ea9c443bd112204d3d82c467288b4f9d310be282eb719"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87r1-standing-local-review.json",
+      "sha256": "5bcdb0980d348682e397e68755553275b0a58ab59e320bb3fc6dfc400bc844a8"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T064239Z/browser-observer.json",
+      "sha256": "93296b686e242786c8139ebad44c51e05ff5ff794a1a2247a659517fe9ca4434"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T064239Z/qualification-no-go.json",
+      "sha256": "f592699be035937af5482f203b92d05df97ddb0239887941d8a356deac3ddacb"
+    },
+    "observerManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T064239Z/BROWSER_OBSERVER.sha256",
+      "sha256": "56f483eb8c7712ab64790638d7d4c4bfa100098a3299e23b7ccf5cba93823693"
+    },
+    "intent": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87r1-execution-intent.json",
+      "sha256": "502564e12130ea30f0e29fafcaa2d45dcb469457d93207f2dbbb78cfd79cfe7e"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v87r1-local-observer-closeout.json",
+      "sha256": "fad0f9bde95b13ed42adecf8ab69d53c09ac7309d0c732ea1493e940d63b7a80"
+    },
+    "previousDualPlan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v86-reviewed.json",
+      "sha256": "f6ff9c2eff5b427b5ac423abd709c42b760d4b565843610263abec502213e68d"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "6727252deef314f40a68a8752cd495d0a5d14ed602f06c7bece390233932c1a8",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "3d14db58e40e2c68c8d2744032ada2c84be05efc3faa77a605ba53d1f5942af5",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "653184882aaf0ade894715a87d016b36b70cc435e83c300acb66f338697047f2",
+    "scripts/verify_v3_execution_control.py": "98585ad06fd26f6096f15bdd884d577920cbf9a4efcf331ff892951792ab7706",
+    "scripts/verify_v3_stage_packet.py": "c8e01aabca2b847773955e076fb6f87c7ff003caf96646304ca2b7e772411113",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "f8fdf714baf7fdefaecf73af54c495468a018f27b783c727684bcd225de1d6fa",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "a6f33aa0b007dbacb95fa5387d7baf8533766a13be505c5829c6b4d8a8df62be",
+    "scripts/test_verify_v3_execution_control.py": "445f7d551b55e49e5ad905dae1d5baac454786c39b2478388b5bda384b615b4d",
+    "scripts/tests/test_verify_v3_stage_packet.py": "58325d69263155bf640a6d7d0f1cf1b4d69ecdde66f35c630417daf200b3e665",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

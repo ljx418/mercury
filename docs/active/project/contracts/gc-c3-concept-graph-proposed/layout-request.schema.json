@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph-proposed/layout-request/v1",
+  "title": "PROPOSED coordinator-v2 C3 layout-request",
+  "$comment": "USER14 approves bounded product purpose/offline scope only. Technical package remains proposed, unregistered and NOT approved or frozen. Runtime must not consume it before independent prospective freeze.",
+  "x-navia-status": "PROPOSED_NOT_APPROVED_NOT_FROZEN",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "graphGenerationId",
+    "expectedLayoutPayloadSha256",
+    "nodes",
+    "viewport"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-layout-request/v1"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/TaskId"
+    },
+    "graphGenerationId": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Uuid5"
+    },
+    "expectedLayoutPayloadSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Sha256"
+        }
+      ]
+    },
+    "nodes": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Positions"
+    },
+    "viewport": {
+      "$ref": "https://navia.local/contracts/gc-c3-concept-graph-proposed/definitions/v1#/$defs/Viewport"
+    }
+  }
+}

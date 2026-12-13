@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-audio-clock/product/asr-result-binding/v2",
+  "$comment": "PROPOSED242 ONLY; no plaintext. Immutable primary result binding; canonical/actual consumption/ordinal/quotas/cancellation checks mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "resultKind",
+    "taskId",
+    "sourceIdentity",
+    "acquisitionRecordId",
+    "sourceSha256",
+    "stagedSha256",
+    "byteLength",
+    "validatedSegmentProjectionSha256",
+    "segmentCount",
+    "segments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-asr-result-binding/private-v2"
+    },
+    "resultKind": {
+      "const": "primary_asr"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+    },
+    "sourceIdentity": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+    },
+    "acquisitionRecordId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/AcquisitionRecordId"
+    },
+    "sourceSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "stagedSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "validatedSegmentProjectionSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "segmentCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 65536,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segmentId",
+          "startMs",
+          "endMs",
+          "contentSha256"
+        ],
+        "properties": {
+          "segmentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "contentSha256": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    }
+  }
+}

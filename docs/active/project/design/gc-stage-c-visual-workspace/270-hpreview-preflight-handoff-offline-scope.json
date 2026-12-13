@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/269-hpreview-preflight-handoff-correction.md",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/269-hpreview-preflight-handoff-correction.md": "fa6593b0d4ac1c2a7e088d3f0a06796d742878c5822eaab184bea0719164a69d",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "5e798e2dc58557383e71de52022180948f17595ee6bf2678760558aa39227b34",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "a635c3365287c693c73d7d30165abff39cac27bc0c6897adeba184f9d02fa21c",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "839ecd8bd8f8bc2153ac4e038ff50078668cb1cb6bbc2a2b9c921c8f0ae52d79",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "4f36336d8e15752a0e43749655a78396f9786d031b0001d81a791e6a2442213f",
+    "scripts/verify_v3_execution_control.py": "6e170d162215f33013d796b61bc260952838539fe74ac412920e7344212c8387",
+    "scripts/test_verify_v3_execution_control.py": "5f9b453247109547d5612531505a01444f5cb16e829342df985f1b1420f99fbb",
+    "scripts/verify_v3_stage_packet.py": "98c0705d582059dbfcfc591d65b301a0373676332be8cdfdf6e3831f4c8f6cc8",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2d41356b6e9806fdb042d1770dc40395579f1e3e213e5e8c2b626b7becd8d167",
+    "docs/active/project/design/v3-execution-control.json": "84a57e741952cd48ac89bde859d792ebb42306a08b58db53553d2c9e2b035383",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "1e015e3817fbd47fa8a5ea612edce5664c8cb4918973432e6aa0f1080e51cab9",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "19dfca2727ab70e61d1c7b2b88c5f865215170f3d47f091ea6993cd24cf4ed4c"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261205T051843Z",
+    "authorizationId": "authorization-hpreview-c3b-20261205T051843Z",
+    "retryAllowed": false
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false,
+  "newFiles": []
+}

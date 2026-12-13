@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-hpreview-offline-causal-scope/v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "coordinate": "V3 / Stage C / H-PREVIEW / V80 qualification-fact IPC",
+  "predecessorRunId": "gc-b6b-20261208T141234Z",
+  "workpack": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v80-preflight-causal-workpack.md",
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "6e15e55e7d869dfb15cda805799a83cdfbf831c387c03f11d28e6072d8122b66",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "a12ccb3f12cca706ed1631a37162e0e17e9861e78c22fe389c6b20829fa62346",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "0ee51e3c51e07227fd41f8c3fc165ffef358730d910141e4d07181abbe3cf784",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "7e476aaf84268cbe8be4e316c21a7f03b9822132e48ce2623c2ee2492ee80d4f",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "adb57dbce8fdc014beb9f6d7bfcd5d4cd4b4157b5c256036bbaf7820613f33ee",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "ef74ae2a78a91d0e928f47014ffc80bf8d21299022eb00af7b5762b9df28c638",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "201faeed4f7209de15183c1a68f612f9c8aa0e7064c212980e1aafba6ba3383b"
+  },
+  "allowedNewFiles": [],
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "invariants": [
+    "Retain fail-closed per-effect current plan/control/recipient/build/debit verification, strict same-run IPC, one physical input read and 5000 ms receiver deadline.",
+    "Preserve public receipt shape and historical readers. Only add exact non-sensitive stable prerequisite check codes as necessary; never persist input or raw exceptions.",
+    "Keep C2, registry, source policy, quality thresholds, retry and Provider/graph limits unchanged. Preserve historical V80 ambiguity and consumed identity."
+  ],
+  "doNotExecute": true
+}

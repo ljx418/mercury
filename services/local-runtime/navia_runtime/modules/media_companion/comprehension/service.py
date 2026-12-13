@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from ..outline import canonical_hash
-from ..task_store import MediaTaskStore, MediaTaskStoreError
+from ..task_store import MediaTaskStore, MediaTaskStoreError, process_start_token
 from .attempt_journal import (
     JOURNAL_STATE_INVALID,
     ProviderAttemptJournal,
@@ -65,6 +65,76 @@ def _stable_id(prefix: str, *parts: object, length: int) -> str:
 
 def _clean(value: object) -> str:
     return " ".join(str(value or "").split()).strip()
+
+
+def recipient_config_sha256(
+    provider_id: str,
+    model_id: str,
+    endpoint_class: str,
+    structure_mode: str,
+    adapter_kind: str,
+    base_url: str,
+) -> str:
+    """The configuration digest of ONE producing recipient.
+
+    The SAME digest is computed by the synthesis owner when it pins the
+    recipient and by the composition root when it resolves the provider
+    for a request: a resolved configuration that differs from the
+    confirmed one is a drift and it is refused.
+    """
+
+    return canonical_hash({
+        "providerId": str(provider_id or ""),
+        "modelId": str(model_id or ""),
+        "endpointClass": str(endpoint_class or ""),
+        "structureMode": str(structure_mode or ""),
+        "adapterKind": str(adapter_kind or ""),
+        "baseUrl": str(base_url or ""),
+    })
+
+
+def recipient_snapshot(provider: Any) -> dict[str, Any]:
+    """The RECIPIENT identity of ONE producing adapter.
+
+    It is the NON SECRET metadata of the pinned provider configuration.
+    The credential itself never enters the snapshot, the lineage, the
+    grant or any receipt.
+    """
+
+    config = getattr(provider, "provider", None) or {}
+    base_url = str(config.get("baseUrl") or "")
+    snapshot = {
+        "providerId": str(config.get("id") or ""),
+        "modelId": str(config.get("model") or ""),
+        "endpointClass": str(getattr(provider, "_endpoint_class", "") or ""),
+        "structureMode": str(getattr(provider, "_structure_mode", "") or ""),
+        "endpointOrigin": recipient_origin(base_url),
+    }
+    snapshot["providerConfigSha256"] = recipient_config_sha256(
+        snapshot["providerId"],
+        snapshot["modelId"],
+        snapshot["endpointClass"],
+        snapshot["structureMode"],
+        str(config.get("adapterKind") or ""),
+        base_url,
+    )
+    return snapshot
+
+
+def recipient_origin(base_url: str) -> str:
+    """The ORIGIN of ONE endpoint base url.
+
+    It is the ONLY projection of the endpoint that a recipient carries,
+    and the metadata-only composition uses the SAME projection as the
+    adapter that pinned the recipient.
+    """
+
+    origin = ""
+    if "://" in base_url:
+        scheme, _, rest = base_url.partition("://")
+        host = rest.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+        origin = f"{scheme}://{host}"
+    return origin
 
 
 def _sentences(text: str) -> list[str]:
@@ -234,6 +304,50 @@ class MediaComprehensionService:
             "outline": outline,
             "timeline": timeline,
             "mindmap": mindmap,
+        }
+
+    def served_semantic_snapshot(self, task_id: str, generation_id: str) -> dict[str, Any] | None:
+        """The SERVED snapshot of ONE NAMED immutable semantic generation.
+
+        The ordered catalog rows and the V2.1 derivative are verified
+        against the NAMED immutable semantic row: a projection that does
+        not reproduce THAT row is not the served snapshot of that
+        generation, and the reader is told so instead of being handed a
+        separately current projection.
+        """
+
+        record = self._store.semantic_generation(task_id, generation_id)
+        if record is None:
+            return None
+        projection = self.semantic_projection(task_id)
+        if not isinstance(projection, dict):
+            return None
+        catalog = projection.get("evidenceCatalog") or []
+        if not catalog:
+            return None
+        evidence_sha256 = canonical_hash([
+            {key: item[key] for key in ("evidenceId", "contentSha256", "timestampStartMs", "timestampEndMs")}
+            for item in catalog
+        ])
+        if evidence_sha256 != str(record["evidenceCatalogSha256"]):
+            return None
+        derivative = self._load_grounded_v2_1(
+            task_id, int(record["taskRevision"]), evidence_sha256
+        )
+        if derivative is None:
+            return None
+        task = projection.get("task") or {}
+        duration_ms = int(task.get("mediaDurationMs") or 0)
+        if duration_ms <= 0:
+            return None
+        return {
+            "generationId": str(generation_id),
+            "taskRevision": int(record["taskRevision"]),
+            "evidenceCatalogSha256": evidence_sha256,
+            "derivativeSha256": str(record["derivativeSha256"]),
+            "catalog": catalog,
+            "durationMs": duration_ms,
+            "sourceIdentity": str(task.get("sourceIdentity") or ""),
         }
 
     def get(self, task_id: str, expected_revision: int | None = None) -> dict[str, Any]:
@@ -568,6 +682,56 @@ class MediaComprehensionService:
                 status=409,
             ) from error
 
+    def _recipient_snapshot(self, provider: Any) -> dict[str, Any]:
+        """The RECIPIENT identity of ONE producing adapter.
+
+        It is the NON SECRET metadata of the pinned provider
+        configuration.  The credential itself never enters the snapshot,
+        the lineage, the grant or any receipt.
+        """
+
+        return recipient_snapshot(provider)
+
+    def _close_synthesis_intents(
+        self,
+        task_id: str,
+        lineage: Any,
+        *,
+        phase: str,
+        receipt_json: str | None = None,
+        intent_ids: list[str] | None = None,
+    ) -> None:
+        """Close the OWNED send intents of ONE synthesis invocation.
+
+        A HEALTHY synthesis closes its OWN intents as terminal; an
+        UNPROVEN finality closes them as uncertain and it never claims a
+        clean exit.  A closing failure leaves the intent open and the
+        recovery reconciles it as uncertain.
+
+        The scope is EXACT: only the intents that THIS invocation
+        admitted are closed.  Another active owner of the SAME lineage,
+        for example the concept send of the same task, keeps its own
+        intent, its own phase and its own receipt.
+        """
+
+        if lineage is None:
+            return
+        lineage_id = str(lineage["lineageId"])
+        for intent_id in list(intent_ids or []):
+            intent = self._store.send_intent(intent_id)
+            if intent is None:
+                continue
+            if str(intent.get("taskId") or "") != str(task_id):
+                continue
+            if str(intent.get("lineageId") or "") != lineage_id:
+                continue
+            try:
+                self._store.close_send_intent(
+                    intent_id, phase=phase, receipt_json=receipt_json
+                )
+            except MediaTaskStoreError:
+                pass
+
     def synthesize(self, task_id: str, expected_revision: int, consent: bool, style: str = "structured") -> dict[str, Any]:
         self._store.require_current_authority(task_id)
         # G1: the input must be the current task's own input BEFORE any
@@ -605,31 +769,183 @@ class MediaComprehensionService:
             "text": item["text"],
         } for item in ordered]
         provider = self._synthesis_provider_factory()
+        # The intents of THIS invocation: the completion closes exactly
+        # them and never another owner of the same lineage.
+        owned_intent_ids: list[str] = []
         # GC-B6Q: the DURABLE outbound attempt journal of THIS task. It is
         # created BEFORE the first send, so a Runtime that dies before any
         # send still proves ZERO, and an attempt that was sent and whose
         # response was lost is still counted. The binding is INTERNAL: it
         # never changes a public endpoint, a public schema or a response.
         attempt_journal = ProviderAttemptJournal(self._private_root, task_id)
-        if not attempt_journal.ensure():
-            # The durable attempt journal could not be created: the synthesis
-            # is refused BEFORE any outbound send.
-            raise MediaTaskStoreError(
-                "V352_SYNTHESIS_RESPONSE_INVALID",
-                "The durable outbound attempt journal could not be created.",
-                status=502,
+        lineage = self._store.budget_lineage(task_id)
+        if lineage is not None:
+            # GC-C3 (V6): the trusted lineage path.  The ledger is
+            # initialized ONLY for a provably VIRGIN lineage, the FIRST
+            # producing recipient is committed BEFORE the first append and
+            # every append runs through the PINNED descriptor of the
+            # continuity marker.  EVERY actual send gets its OWN prepared
+            # and committed intent: one reused intent would overwrite the
+            # sequence of the previous send.
+            root_sha256 = hashlib.sha256(str(self._private_root).encode("utf-8")).hexdigest()
+            if str(lineage.get("state") or "") == "virgin":
+                if attempt_journal.read_continuity() is not None or attempt_journal.path.exists():
+                    raise MediaTaskStoreError(
+                        "V352_SYNTHESIS_RESPONSE_INVALID",
+                        "The virgin lineage already carries a durable ledger.",
+                        status=502,
+                    )
+                # The virgin initialization is OWNED by the store: the store
+                # transaction is opened FIRST and the journal lock is taken
+                # INSIDE it, so the marker, the empty ledger, the ready
+                # checkpoint and the initialized state commit together.
+                def _initialize_lineage() -> None:
+                    attempt_journal.initialize_continuity(
+                        task_id=task_id,
+                        lineage_id=str(lineage["lineageId"]),
+                        root_sha256=root_sha256,
+                    )
+
+                self._store.initialize_budget_lineage(
+                    task_id,
+                    str(lineage["lineageId"]),
+                    initializer=_initialize_lineage,
+                )
+            pin = attempt_journal.continuity_pin(
+                task_id=task_id,
+                lineage_id=str(lineage["lineageId"]),
+                root_sha256=root_sha256,
             )
-        attempt_state = attempt_journal.state()
-        if attempt_state.state == JOURNAL_STATE_INVALID:
-            # An INVALID existing journal is TERMINAL: it is never treated as
-            # absent and it is never replaced by a reported count.
-            raise MediaTaskStoreError(
-                "V352_SYNTHESIS_RESPONSE_INVALID",
-                "The durable outbound attempt journal is invalid.",
-                status=502,
+            # The committed intent WITNESS and the durable ledger count
+            # must agree before the next send is admitted: a ledger that
+            # moved without its committed witness is an integrity failure.
+            witness = self._store.last_committed_intent(task_id, str(lineage["lineageId"]))
+            witnessed_count = int(witness.get("admittedSequence") or 0) if witness else 0
+            if int(pin["count"]) != witnessed_count:
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable ledger and its committed witness disagree.",
+                    status=502,
+                )
+            # The marker and the committed witness must name the SAME last
+            # admitted intent: a ledger that moved without its witness is
+            # an integrity failure and the send is refused.
+            witness_intent_id = str((witness or {}).get("intentId") or "")
+            if str(pin.get("lastIntentId") or "") != witness_intent_id:
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable ledger and its committed witness disagree.",
+                    status=502,
+                )
+            recipient = self._recipient_snapshot(provider)
+            if not (
+                recipient["endpointOrigin"].startswith("https://")
+                and "@" not in recipient["endpointOrigin"]
+            ):
+                # An UNUSABLE identity never sends through a trusted
+                # lineage: the send refuses instead of pinning nothing.
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The producing recipient is not a usable HTTPS origin.",
+                    status=502,
+                )
+            # The FIRST producing recipient is committed BEFORE the first
+            # append of this lineage.
+            self._store.commit_budget_recipient(
+                task_id, str(lineage["lineageId"]), recipient
             )
-        attempt_baseline = attempt_state.count or 0
-        bind_attempt_observer(provider, attempt_journal.observer(), attempt_baseline)
+
+            def _append_synthesis(observed_request_sha256: str | None = None) -> int:
+                # ONE prepared and committed intent per ACTUAL send, and
+                # the intent is bound to the BYTES that are about to be
+                # sent.
+                if not observed_request_sha256:
+                    # The REAL request bytes are the ONLY binding of the
+                    # admitted intent: a digest that the observer did not
+                    # report is never guessed from a payload that
+                    # resembles the sent one.
+                    raise MediaTaskStoreError(
+                        "V352_SYNTHESIS_RESPONSE_INVALID",
+                        "The outbound attempt was not observed before the send.",
+                        status=502,
+                    )
+                request_sha256 = str(observed_request_sha256)
+                intent = self._store.create_send_intent(
+                    task_id=task_id,
+                    lineage_id=str(lineage["lineageId"]),
+                    purpose="synthesis",
+                    operation_id=None,
+                    recipient_sha256=str(recipient["providerConfigSha256"]),
+                    request_sha256=request_sha256,
+                    owner_pid=os.getpid(),
+                    owner_start=process_start_token(os.getpid()),
+                )
+                owned_intent_ids.append(str(intent["intentId"]))
+
+                def _journal_append(
+                    witness_intent_id: str | None = None,
+                    expected_sequence: int | None = None,
+                ) -> int:
+                    return attempt_journal.continuity_append(
+                        pin,
+                        str(intent["intentId"]),
+                        expected_previous_intent_id=witness_intent_id,
+                        expected_sequence=expected_sequence,
+                    )
+
+                self._store.admit_send(
+                    str(intent["intentId"]),
+                    append=_journal_append,
+                    fences={
+                        "ownerPid": os.getpid(),
+                        "ownerStart": process_start_token(os.getpid()),
+                        "lineageId": str(lineage["lineageId"]),
+                        "recipientSha256": str(recipient["providerConfigSha256"]),
+                        "requestSha256": request_sha256,
+                    },
+                )
+                return int(intent.get("admittedSequence") or 0)
+
+            if not bind_attempt_observer(provider, _append_synthesis, int(pin["count"])):
+                # The adapter that cannot carry the durable observer never
+                # sends: the binding failure is never ignored.
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable outbound attempt observer is not accepted.",
+                    status=502,
+                )
+        else:
+            # The LEGACY path: a task without a trusted lineage keeps its
+            # valid existing journal and its cap, but it never creates a
+            # missing ledger, it never gains a graph budget and it never
+            # sends without the durable observer.
+            attempt_state = attempt_journal.state()
+            if attempt_state.state == JOURNAL_STATE_INVALID:
+                # An INVALID existing journal is TERMINAL: it is never treated as
+                # absent and it is never replaced by a reported count.
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable outbound attempt journal is invalid.",
+                    status=502,
+                )
+            if attempt_state.is_absent:
+                # A MISSING ledger is NOT zero: the accounting of this task
+                # is unattributed, and it refuses instead of being created
+                # and counted as a fresh allowance.
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable outbound attempt journal is missing.",
+                    status=502,
+                )
+            attempt_baseline = attempt_state.count or 0
+            if not bind_attempt_observer(provider, attempt_journal.observer(), attempt_baseline):
+                # The adapter that cannot carry the durable observer never
+                # sends: the binding failure is never ignored.
+                raise MediaTaskStoreError(
+                    "V352_SYNTHESIS_RESPONSE_INVALID",
+                    "The durable outbound attempt observer is not accepted.",
+                    status=502,
+                )
         # The Provider's receipt extras (attempt id, request/response digests,
         # latency, finish reason) are a record of the request that ALREADY
         # HAPPENED. They are therefore read AFTER the request, never before it:
@@ -644,6 +960,12 @@ class MediaComprehensionService:
                 # The adapter refused. The INTERNAL diagnostic records the
                 # ACTUAL number of outbound Provider HTTP attempts, so the
                 # runner never has to guess one attempt per endpoint call.
+                self._close_synthesis_intents(
+                    task_id,
+                    lineage,
+                    phase="uncertain",
+                    intent_ids=owned_intent_ids,
+                )
                 self._write_stage_b_diagnostic(
                     task_id=task_id,
                     stage="provider_attempt",
@@ -662,6 +984,21 @@ class MediaComprehensionService:
                     raise MediaTaskStoreError("V3510B_PROVIDER_RESPONSE_INVALID", str(error), status=error.status) from error
                 raise
             provider_receipt_extras = self._provider_receipt_extras(provider)
+            # The HEALTHY synthesis closes its open send intents as
+            # terminal: a successful answer never leaves the durable
+            # intent admitted.
+            self._close_synthesis_intents(
+                task_id,
+                lineage,
+                phase="terminal",
+                intent_ids=owned_intent_ids,
+                receipt_json=json.dumps(
+                    provider_receipt_extras,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ),
+            )
             validation_args = {
                 "task_id": task_id,
                 "task_revision": expected_revision,
@@ -1399,6 +1736,27 @@ class MediaComprehensionService:
         if not text:
             raise MediaTaskStoreError("V351_EVIDENCE_REQUIRED", "Evidence text is unavailable.", status=409)
         return {**item, "text": text, "thumbnailRelativeRef": metadata.get("thumbnailRelativeRef")}
+
+    def verified_evidence_text(self, item: dict[str, Any]) -> str:
+        """The EXACT producer text bytes of ONE evidence row.
+
+        The digest is RECOMPUTED over the bytes the producer wrote, so a
+        metadata declared digest alone never proves the text and the text
+        is never re-normalized on the way out.
+        """
+
+        if item.get("taskId") is None:
+            raise MediaTaskStoreError("V351_EVIDENCE_ORPHAN", "Evidence task binding is missing.", status=409)
+        metadata = self._read_metadata(item)
+        text = metadata.get("text")
+        if not isinstance(text, str) or not text:
+            raise MediaTaskStoreError("V351_EVIDENCE_REQUIRED", "Evidence text is unavailable.", status=409)
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        if digest != str(item.get("contentSha256") or ""):
+            raise MediaTaskStoreError(
+                "V351_EVIDENCE_HASH_MISMATCH", "Private evidence text changed.", status=409
+            )
+        return text
 
     def _read_metadata(self, item: dict[str, Any]) -> dict[str, Any]:
         target = (self._private_root / str(item.get("relativeArtifactRef", ""))).resolve()

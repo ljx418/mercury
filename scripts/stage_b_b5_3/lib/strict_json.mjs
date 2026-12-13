@@ -16,6 +16,85 @@ import { TextDecoder } from "node:util";
 /** The canonical base64 alphabet; the pad bits live in its INDICES. */
 const BASE64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
+/**
+ * The scanner modes.
+ *
+ * STRICT is the frozen reader: every raw token is checked. VERSION_ENVELOPE
+ * is the ledger family reader: it keeps its own legacy interpretation.
+ * PUBLIC_METADATA is the public view reader: it keeps the strict UTF-8, the
+ * complete syntax, the trailing byte, the escaped key duplicate and the
+ * surrogate pair rules, but a NUMERIC token whose exact value is not usable
+ * becomes the internal marker instead of refusing the whole document.
+ */
+const SCANNER_MODE = Object.freeze({
+  STRICT: "strict",
+  VERSION_ENVELOPE: "version_envelope",
+  PUBLIC_METADATA: "public_metadata",
+});
+
+/** The deepest container nesting the public view reader accepts. */
+const MAX_PUBLIC_DEPTH = 64;
+
+/**
+ * The internal marker of a numeric token whose value is not usable.
+ *
+ * The marker is NOT null and NOT a number: a field that holds it can never
+ * pass a numeric identity assertion, and a field that is not consumed simply
+ * ignores it. The marker never leaves the reader.
+ */
+export const UNAVAILABLE_NUMBER = Object.freeze({ unavailableNumber: true });
+
+/** True only for the internal unavailable-number marker. */
+export function isUnavailableNumber(value) {
+  return value === UNAVAILABLE_NUMBER;
+}
+
+/** True when the mantissa of a numeric token is exactly zero. */
+function zeroMantissa(token) {
+  return !/[1-9]/.test(token.replace(/^[+-]/, "").split(/[eE]/)[0]);
+}
+
+/** The most significant decimal digits a usable numeric token may carry. */
+const MAX_SIGNIFICANT_DIGITS = 32;
+
+/**
+ * The significant digits and the decimal exponent of a numeric token.
+ *
+ * The coefficient stays a STRING: the value is never expanded, so a token
+ * with a long coefficient or a long exponent costs a bounded amount of work.
+ */
+function decimalParts(token) {
+  const negative = token.startsWith("-");
+  const body = negative || token.startsWith("+") ? token.slice(1) : token;
+  const [mantissa, exponent] = body.split(/[eE]/);
+  const [whole, fraction = ""] = mantissa.split(".");
+  const digits = (whole + fraction).replace(/^0+/, "");
+  let scale = (exponent ? Number(exponent) : 0) - fraction.length;
+  // The trailing zeros are found by index and removed with ONE slice.
+  let end = digits.length;
+  while (end > 0 && digits.charCodeAt(end - 1) === 48) end -= 1;
+  const trimmed = digits.slice(0, end);
+  scale += digits.length - end;
+  if (trimmed === "") return { negative, digits: "0", scale: 0 };
+  return { negative, digits: trimmed, scale };
+}
+
+/**
+ * True when the token denotes EXACTLY the value of the double.
+ *
+ * The token is compared with the SHORTEST DECIMAL SPELLING of the double it
+ * rounds to, not with the exact binary double value. A token that carries
+ * MORE precision than that spelling (a selected CID written as
+ * 123.00000000000000000001, a page index written as 1.00000000000000000001)
+ * is not the value it names, so the public reader never uses it.
+ */
+function decimalEquivalent(token, value) {
+  const left = decimalParts(token);
+  if (left.digits.length > MAX_SIGNIFICANT_DIGITS) return false;
+  const right = decimalParts(String(value));
+  return left.negative === right.negative && left.digits === right.digits && left.scale === right.scale;
+}
+
 export class StrictJsonError extends Error {
   constructor(code, message) {
     super(message);
@@ -36,10 +115,13 @@ export function decodeStrictUtf8(bytes) {
 }
 
 class Scanner {
-  constructor(text, versionEnvelope = false) {
+  constructor(text, mode = SCANNER_MODE.STRICT) {
     this.text = text;
     this.index = 0;
-    this.versionEnvelope = versionEnvelope;
+    this.mode = mode;
+    this.versionEnvelope = mode === SCANNER_MODE.VERSION_ENVELOPE;
+    this.publicMetadata = mode === SCANNER_MODE.PUBLIC_METADATA;
+    this.depth = 0;
     this.rootIndex = text.search(/\S/);
     this.schemaVersions = [];
   }
@@ -63,6 +145,17 @@ class Scanner {
       this.fail("invalid_json", `expected ${character}`);
     }
     this.index += 1;
+  }
+
+  enterContainer() {
+    if (this.publicMetadata && this.depth >= MAX_PUBLIC_DEPTH) {
+      this.fail("depth_exceeded", "the document is too deeply nested");
+    }
+    this.depth += 1;
+  }
+
+  leaveContainer() {
+    this.depth -= 1;
   }
 
   parseValue() {
@@ -90,6 +183,7 @@ class Scanner {
   }
 
   parseObject() {
+    this.enterContainer();
     const root = this.index === this.rootIndex;
     this.expect("{");
     const result = {};
@@ -97,6 +191,7 @@ class Scanner {
     this.skipWhitespace();
     if (this.peek() === "}") {
       this.index += 1;
+      this.leaveContainer();
       return result;
     }
     while (true) {
@@ -125,6 +220,7 @@ class Scanner {
       }
       if (character === "}") {
         this.index += 1;
+        this.leaveContainer();
         return result;
       }
       this.fail("invalid_json", "expected , or }");
@@ -132,11 +228,13 @@ class Scanner {
   }
 
   parseArray() {
+    this.enterContainer();
     this.expect("[");
     const result = [];
     this.skipWhitespace();
     if (this.peek() === "]") {
       this.index += 1;
+      this.leaveContainer();
       return result;
     }
     while (true) {
@@ -149,6 +247,7 @@ class Scanner {
       }
       if (character === "]") {
         this.index += 1;
+        this.leaveContainer();
         return result;
       }
       this.fail("invalid_json", "expected , or ]");
@@ -246,6 +345,15 @@ class Scanner {
     const token = this.text.slice(start, this.index);
     const value = Number(token);
     if (this.versionEnvelope) return value;
+    if (this.publicMetadata) {
+      // The public view reader does not round: a numeric token whose exact
+      // value cannot be used becomes the internal marker, never a wrong
+      // number and never a null.
+      if (!Number.isFinite(value) || Object.is(value, -0) || Math.abs(value) > MAX_SAFE
+          || (value === 0 && !zeroMantissa(token))) return UNAVAILABLE_NUMBER;
+      if (!decimalEquivalent(token, value)) return UNAVAILABLE_NUMBER;
+      return value;
+    }
     if (!Number.isFinite(value)) this.fail("non_finite", "the number is not finite");
     // EVERY negative zero form is refused: "-0", "-0.0", "-0e0" and their
     // equivalents all carry a sign that the canonical form forbids.
@@ -307,6 +415,28 @@ export function parseStrictJson(bytes) {
 }
 
 /**
+ * Parse a document from its RAW bytes with the public metadata rules.
+ *
+ * The strict UTF-8, the complete syntax, the trailing byte, the escaped key
+ * duplicate and the surrogate pair rules are UNCHANGED. The only difference
+ * is a numeric token whose exact value is not usable: it becomes the
+ * UNAVAILABLE_NUMBER marker instead of refusing the whole document, and the
+ * nesting depth is bounded. A consumed identity field that holds the marker
+ * is refused by the caller.
+ */
+export function parsePublicMetadataJson(bytes) {
+  const buffer = Buffer.isBuffer(bytes) ? bytes : Buffer.from(String(bytes), "utf8");
+  const text = decodeStrictUtf8(buffer);
+  const scanner = new Scanner(text, SCANNER_MODE.PUBLIC_METADATA);
+  const value = scanner.parseValue();
+  scanner.skipWhitespace();
+  if (scanner.index !== text.length) {
+    scanner.fail("invalid_json", "there is trailing content");
+  }
+  return value;
+}
+
+/**
  * Inspect every decoded top-level version before selecting a ledger family.
  * Legacy JSON values (including finite unsafe integers and -0) retain their
  * old interpretation. This envelope is not new-family validation: callers
@@ -314,7 +444,7 @@ export function parseStrictJson(bytes) {
  */
 export function parseVersionEnvelope(bytes) {
   const buffer = Buffer.isBuffer(bytes) ? bytes : Buffer.from(String(bytes), "utf8");
-  const scanner = new Scanner(buffer.toString("utf8"), true);
+  const scanner = new Scanner(buffer.toString("utf8"), SCANNER_MODE.VERSION_ENVELOPE);
   const value = scanner.parseValue();
   scanner.skipWhitespace();
   if (scanner.index !== scanner.text.length) scanner.fail("invalid_json", "there is trailing content");

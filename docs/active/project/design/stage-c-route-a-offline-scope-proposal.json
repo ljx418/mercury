@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "status": "design_only_unbound",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/stage-c-route-a-preflight-workpack-2026-12-06.md",
+  "workcardSha256": "456722b7057d0174146a3fff47baa192323894f89bae2e6800b5413b758552ad",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "scripts/stage_b_b5_3/production_preflight.mjs",
+    "scripts/stage_b_b5_3/prepare_candidate.mjs",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/stage-c-route-a-preflight-workpack-2026-12-06.md": "456722b7057d0174146a3fff47baa192323894f89bae2e6800b5413b758552ad",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "9fd5322188ce18c674e056ea0a1984c4fe0afff2ea1c9c9ffbb90390ebeeb30e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "9dc4cad6de705d59c088dd31950117da1b8e4b548e708dc199ee2d1533ce7a11",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "56e10ba749a1dd6dc49522c1fdcb047a4dcadf689dc4b7d295bd29c2436ce18f",
+    "scripts/stage_b_b5_3/prepare_candidate.mjs": "ae4fe70629a9094056a5ebac4f3808028cf4f07dd8a75d76b1a18c13e39372ec",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "9a49489d1925586d13de7e1d3deadcd4761acd2bde83a936306548743632cb20",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "3644e612a6656756c043278e3083e9e049c7ae5699f715f0f9c439bfd89129b2",
+    "scripts/verify_v3_execution_control.py": "2b117a552f2e14548eff85158f15d32f1d2e59261d597196b330eecdba4dc0e9",
+    "scripts/test_verify_v3_execution_control.py": "5ca52d5cf004cc2f7415d111089e2926bbe2fe5c572ae51c40777f5626e25bb1",
+    "scripts/verify_v3_stage_packet.py": "6c32f58a69c361636f2007547aed834aa4636cb0a368080841d68bbefc663224",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9b64706416a2bb7fecfdc4536c7615b4a630734539bfee5a43ecbec411e03814",
+    "docs/active/project/design/v3-execution-control.json": "5b5795d98f0238801d5e204e26a074db15838c110aa2f00aa9aa72e19b07bab1",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "be355f43e1dcb1f94beb293d111211e449ba5f780d8ad37cb793580662b99fc3",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "43a3a93b45d6898baf1c8ad8d2e0bb925199550c1294a09c1e9f99dfb4620ef6"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261206T051016Z",
+    "authorizationId": "authorization-hpreview-c3b-20261206T051016Z",
+    "retryAllowed": false
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "requiresExplicitUserAuthorization": false,
+    "requiresNewUserAuthorization": false,
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "publicMetadataRequestsMaximum": 0,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false,
+  "bindingRequired": [
+    "Register the exact proposal and independent review with both existing governance validators; do not relax their allowlists.",
+    "Use the inactive v58 state as the rollback target after implementation; retain consumed operation and all external limits."
+  ]
+}

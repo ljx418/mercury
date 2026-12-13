@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-hpreview-owned-root-purge/v1",
+  "runId": "gc-b6b-20261207T111504Z",
+  "planSha256": "125b6d64f03f65af97bb47c5eafac1df194548bbf2801a0f6740ba4b2879a734",
+  "removedBeforeOriginalCutoff": true,
+  "exactOwnedRootAbsent": true,
+  "tombstoneAbsent": true,
+  "ownedPidRecordsClosed": true,
+  "processReferences": 0,
+  "ownedMounts": 0,
+  "applicationGraphCleanupKnown": false,
+  "publicTerminalRewritten": false,
+  "removedAtUtc": "2026-12-07T11:24:28.219Z",
+  "terminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T111504Z/preview-terminal.json",
+    "sha256": "f7a2871d1bf1e6f5dbe4cd2747b0bdeb4ceff092c38eece32800254093bc3002"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T111504Z/controller-exit.json",
+    "sha256": "6422d2de85791f014f195168fab67aff144734e4cfefcf95282532dd175b8ae1"
+  },
+  "runnerProfileAndRuntimeScratchRemoved": true,
+  "runnerPhaseCloseReceiptPresent": false,
+  "rootRemovalKind": "post-exit_exact_owned_local_root_purge",
+  "stagePass": false
+}

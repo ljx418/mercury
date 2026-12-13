@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "navia-c3-owner-ordered-actual-return/v1",
+  "atUtc": "2026-11-23T04:44:50.271Z",
+  "messageId": "msg_5ef1edc5c837",
+  "taskId": "task_3fd8a230576a",
+  "dispatchId": "ctx_aab98dd41057",
+  "report": "docs/active/project/design/gc-stage-c-visual-workspace/45-c3-owner-ordered-delivery.md",
+  "observedReportSha256": "d005f41fdb0eb3b2fcce99ae11682bdce65fc903100f6ab40907de1ce61f8c37",
+  "reportedReportSha256": "25833bedc330a0f9a5a78c9576470bee4422bad82bac0e0528308161cffe7a72",
+  "reportHashMismatch": true,
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before43Sha256": "47664ccdfdb1ef83b3310c705b322eec494bab40cce9200dd55fdfb8f5076a3a",
+      "sha256": "be29b2dbd2d563b9e2d980a09fd26ff9f1be5d423a9cc7296414500ca858113a",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before43Sha256": "9cef4052eb1da6d02483e965797bc0275d741be9b0dbc5643cfcefe70ece9037",
+      "sha256": "aff0e343a771e3dd37353067122f9fc94e60d3b2c8998732a57ae217f5921647",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before43Sha256": "224906c50c19c45d5fb14f4add5e72ebc01f429525d10caac122b5492c0a8bb0",
+      "sha256": "ae86196a3b429f010771d918dca1c59268014785e6055e3acf00efed0e558f7d",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before43Sha256": "8df0ed5744f52c22c694c51c4b0287d17065073135871a4b859f3334d611d2d5",
+      "sha256": "004914ccd6eea44948f973a82e590243e2cb7cc1d0303843089604dad66d04af",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before43Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince43": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before43Sha256": "310a8b5e750d08c6029e49c2149850b5f4e66ea214ff6dd4f49b5c742b419d4b",
+      "sha256": "afa2c47377031f38847bc062615c2ea27fc27e621aa6cbcaaf421d57ff0b473a",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before43Sha256": "0578c52e2bc475b8786322ac54fb8d49e2a4bd9f82b5e85ee041a659ea4213b8",
+      "sha256": "2791b3dc4130c6ad8ebfc2c13d2894dafb0e3eb5dee9b336da926cc91c5eabfb",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before43Sha256": "f57ee58e3d5f34f10cead959c772b8423c80fd10dd68455cf263c1a1f1997e3b",
+      "sha256": "8cd20a15f63afc5668334c2633be3b017d8193a6f12fec642d3dc1c17f4a78ca",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before43Sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "changedSince43": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before43Sha256": "13b49e774ae98ef1ba2a602d72c92e51fb8a4ce4a825f8cd8f40d639f86134f2",
+      "sha256": "474ab37fda87b951ab7955c904137e32fad03f2c07321f877e59789e4014590b",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before43Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince43": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before43Sha256": "6131f0833310950685ac1a1422a709ca6898251392b6a12bf78444a0083b46b9",
+      "sha256": "d71d825f96fc61f24de86089b1a6217996bb225a3f6dd746feb349e8870743b2",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before43Sha256": "f39cdbd79336be32a7a23a0825a63ef21c60aebaaaa5fd9a44d6d8b1142845b0",
+      "sha256": "800966a8b5599f0038beaaed2d3fc1407ccaa83b1f547a01ffacac90283cae05",
+      "changedSince43": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before43Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before43Sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before43Sha256": "8be05fe253afcb5c436b5c8002937c93e44bc442dab98cbc67c3a63531abd020",
+      "sha256": "ec64c87d701f8ab9b31f0054fc730ca27d618f84344741376d48e56b8bd32c72",
+      "changedSince43": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before43Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before43Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before43Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before43Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince43": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before43Sha256": "bb57d770d696fcaa6d197b4d18ffd71af86813435b4a2d680c4c366db36a4312",
+      "sha256": "7b3cf27ec0db61f89d26aaefbef5549e6732ea9579d36a4555ed15eaedf5e2dd",
+      "changedSince43": true
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before43Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince43": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before43Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince43": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before43Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince43": false
+    }
+  ],
+  "all24SourceIdentitiesMatchReportOrUnchangedPins": true,
+  "changed": 12,
+  "unchanged": 12,
+  "guardConftestUnchanged": true,
+  "environmentReceiptUnchanged": true,
+  "reportedChecks": {
+    "pythonL1": {
+      "files": 2,
+      "passed": 44,
+      "directExit": 0,
+      "guardBypass": false
+    },
+    "extensionL1": {
+      "files": 2,
+      "passed": 19,
+      "directExit": 0
+    },
+    "typecheck": {
+      "directExit": 0
+    }
+  },
+  "coordinatorReranProductTests": false,
+  "knownRequiredOrdinaryGap": "DeepSeek confirmed POST through actual settings/factory/durable send/publication not yet composed end to end; not classified L2",
+  "sourceAccepted": false,
+  "stagePass": false,
+  "completionCard": "docs/active/project/design/gc-stage-c-visual-workspace/47-c3-known-ordinary-completion.md"
+}

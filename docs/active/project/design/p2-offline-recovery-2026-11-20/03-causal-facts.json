@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "navia-p2-safe-causal-facts/v1",
+  "atUtc": "2026-11-20T03:27:38.680Z",
+  "authority": "00-work-card.md administrative incident/disposal projection only",
+  "originalRun": "gc-b6b-20261115T133115Z",
+  "source1": {
+    "disposition": "failed",
+    "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "runtimeSynthesizeAttempts": 1,
+    "providerHttpAttempts": 4,
+    "temporaryRootCleanupReported": true,
+    "pendingProof": "pending_proof_observation_absent",
+    "callback": "callback_no_cache_provenance",
+    "wrapper": {
+      "operation": "video_observation",
+      "exceptionFamily": "timeline",
+      "causeClass": "time_exhausted",
+      "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+      "predicateCode": "t002",
+      "wrappedExceptionFamily": null,
+      "catalogSha256": "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b"
+    },
+    "catalogCurrentBytesMatched": true,
+    "ownerFunction": "_ObservationBudget.check",
+    "codecsObserved": false,
+    "physicalTimeoutCause": "UNKNOWN; no speculative codec fix or budget increase"
+  },
+  "source2": {
+    "disposition": "failed",
+    "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+    "runtimeSynthesizeAttempts": 0,
+    "providerHttpAttempts": null,
+    "cookieInjections": 0,
+    "focusEvents": 0,
+    "taskCreated": false,
+    "temporaryRootCleanupReported": true,
+    "errorClass": "Error",
+    "physicalCause": "UNKNOWN; broad error-message indicator is not sufficient attribution",
+    "messageOrStackRetained": false
+  },
+  "source3": {
+    "disposition": "failed",
+    "observedSignal": "SIGTERM",
+    "finalEvidenceSetAbsent": true,
+    "userInterruption": true,
+    "latchedOwnedLeakSightings": 1,
+    "stillAliveAtSequencerCloseout": 0,
+    "fullTemporaryRootCleanupProven": false
+  },
+  "source4to6": "not attempted; no fabricated rows",
+  "recorder": {
+    "originalNumericExit": "UNKNOWN",
+    "exitReceiptAbsent": true,
+    "historicalTerminatingSignal": "UNKNOWN",
+    "codeMechanism": "detached prepare session can outlive recorder/controller; SIGINT/TERM handled, HUP not registered; child identity/terminal persisted only at finalization",
+    "independentReadOnlyDesignAgent": "01a1f6f7-0e0f-7470-a631-b354994e3c81"
+  },
+  "privateContentCopied": false,
+  "providerResponsesOrMediaRead": false,
+  "oldRetentionExtended": false,
+  "P2Complete": false
+}

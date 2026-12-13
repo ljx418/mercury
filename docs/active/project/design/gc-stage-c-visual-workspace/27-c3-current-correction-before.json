@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "navia-c3-current-correction-before/v1",
+  "atUtc": "2026-11-22T12:11:39.958Z",
+  "gateId": "STAGE-C-C3-IMPLEMENTATION-20261122",
+  "owner": "ClaudeCode",
+  "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/26-c3-consolidated-core-correction.md",
+  "workCardSha256": "690392bb10f32877ff4b27e54b57836ce6b29cd934161b13fb75102594dbdc0b",
+  "review": "docs/active/project/design/gc-stage-c-visual-workspace/25-c3-actual-delta-independent-not-ready.md",
+  "reviewSha256": "38089594a382425570319e3ceb20f87d6cf51704ce4dd22db5f1c5852129e873",
+  "reviewMessage": "msg_6afc3ec8b3be",
+  "originalScope": "docs/active/project/design/gc-stage-c-visual-workspace/20-c3-implementation-before.json",
+  "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph",
+  "contractManifestSha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+  "allowedFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "sha256": "fc50a8fb685b2dde73d7f2762b1d34c54ad2bfc2e7c973b7caee1fd5ba98a1a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "12204f53d311a46c0450d6be75e08e33e70d1127416d361f188809c6ed70bd02"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "57725cff7b1edb13da757aa9594d721af58c8d4186288c0210425101844394b8"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "sha256": "bf420048e74fd236c4c48e1af8b7acbb868130e4775a8c7a7223523ec4411a49"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "bd6e4da31961152d0276e8ce44342500d20dbfcf9fd4cd529eb3381c1857c239"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "sha256": "efd9ad90bb536d2578e09d83f7af8baa8e30e0754504fa3bc1a84c05093170d6"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "48264071360834f8a74326c2a941a9353365b61d7b011d650996f3023c3b9d96"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "f89df4a7f70d22f9f9020509af822b5a7a7fd84c4f0c840d73be8ce288304828"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "810d926b57242b0786275970eb377b650732fc92a474bd6d8191597c86d2ec25"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "cdc2387e081b4c4c7404301dc2a304315ebfba7d951f1701d07a4c71446bd46c"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "bda671146939a5129bb2e10b6e1b8d2c6a690d2b13320984e593ec0bbc7f2b57"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65"
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "sha256": "92f44a2e95faceb4037c177a8f786621d824b1864ce7823981c6f3babd329637"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "sha256": "fb3cab6aa5602456eed235fd9972986677804b02580a4b44a4406c3d2d078d40"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774"
+    }
+  ],
+  "same24Scope": true,
+  "productEditsAllowed": true,
+  "staticPythonChecksAllowed": true,
+  "pythonTargetTestsAllowed": false,
+  "extensionAffectedL0L1Allowed": true,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "guardConftestHeld": true,
+  "bootstrapRoute": "PENDING: no bypass/new environment/private guard admitted",
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "meaning": "Current AFTER becomes correction BEFORE; preserve useful source, no reset/replay"
+}

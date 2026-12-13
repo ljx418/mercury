@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "navia-c3-causal-plan-coordinator-decisions/v1",
+  "actualMessageId": "msg_7fe8d403e9ba",
+  "taskId": "task_9f6201c732cc",
+  "dispatchId": "ctx_f8c1c0b988ee",
+  "plan": "docs/active/project/design/gc-stage-c-visual-workspace/75-c3-bounded-causal-plan.md",
+  "assessment": "ACCEPT_REPAIR_ORDER_WITH_EXPLICIT_CONTRACT_PRESERVING_CORRECTIONS_NOT_BEHAVIOR_READINESS",
+  "rootCausesAccepted": [
+    "Proof read before owning transition",
+    "Ordinary test exercises neighbouring rather than decisive branch",
+    "HTTP/resource fact inferred from dispatch not observed boundary",
+    "Planned ownership treated as completed effect"
+  ],
+  "decisions": [
+    {
+      "id": "D78-1",
+      "topic": "Credential lifecycle identity",
+      "decision": "Derive private deterministic expected witness from complete retained per-provider generation identities/history plus exact prior row/ref/state under existing owning transaction; no new public field/table/column required",
+      "constraints": [
+        "Compare history membership deterministically, not latest lexicographic ref, MAX(timestamp), wallclock or presence alone",
+        "Exclude only current writer's exact newly allocated generation from its own expected-history comparison, never hide another writer's allocation/history",
+        "Official deletion/replacement must durably retire legacy/stable refs in SAME metadata transaction, retain audit so absent ABA is detectable",
+        "No native key read needed to compute witness; successful cleanup records deleted, failures retained for actual retry",
+        "Same owning write transaction selects generic delete/clear current refs; two-connection cases preserve winner and deliberate fresh reimport"
+      ]
+    },
+    {
+      "id": "D78-2",
+      "topic": "Claim live journal",
+      "decision": "Narrow owner-supplied read-only live-proof callback evaluated after store BEGIN IMMEDIATE, using existing journal owner and store->journal order",
+      "constraints": [
+        "No I/O/network/secret work while store locked except existing bounded journal proof",
+        "Compare actual count/intent/descriptor/checkpoint against committed witness before slot write",
+        "B requires current worker token in persisted operation; C token mandatory, grant consumed and initialized trusted lineage current",
+        "No prechecked caller dictionary accepted as current proof"
+      ]
+    },
+    {
+      "id": "D78-3",
+      "topic": "HTTP entry and terminal finality",
+      "decision": "Internal observed HTTP-entry/resource-close facts propagated through existing adapter/service owners; frozen receipt keys/counter nullability/vocabulary/budgets unchanged",
+      "constraints": [
+        "Plan75 claim counters not in frozen contract is rejected: contract449-461 explicitly defines httpAttempts and count domains",
+        "not_started/closed/unknown only; UNKNOWN never zero or clean close; C winner is not actual HTTP proof",
+        "Known actual entry one, known no entry zero, death after dispatch without attribution unknown",
+        "Bounded cancellation must reach close observation without waiting on resistant child; worker-handler completion separate from transport finality",
+        "Candidate invalidation/publication exceptions retain admitted/HTTP/close/failure receipt facts"
+      ]
+    },
+    {
+      "id": "D78-4",
+      "topic": "Fixture custody",
+      "decision": "Owned scoped real composition/storage overlay using existing app/routes/stores under lawful pytest-owned roots, not exact restoration of destructively modified shared generations",
+      "constraints": [
+        "Pre-register restoration of all replaced globals/package/module bindings before mutation; no existing DB rows/generations deleted to approximate restore",
+        "Each owned connection/store/root registered as created with actual closure proof; don't hardcode four connections or literal moduleRestored",
+        "First-import and preexisting module/row/selection paths, failure after mutation and normal teardown share actual composition routine",
+        "No app reload/module stripping/alternate target runner; no new framework or frozen guard changes",
+        "Deepseek/generic synthetic rows stay in owned DB or exact declared cleanup, never shared leak"
+      ]
+    }
+  ],
+  "requiredCorrectionsToPlan": [
+    "Plan75 tableR73-1 apparent append-after-C order is not accepted: exact B prepare/append+fsync/ready+SQL consumed+admitted COMMIT, THEN separate C dispatch, THEN actual HTTP",
+    "Lifecycle latest generation alone is insufficient; full retained identity/history and exact prior row required",
+    "Installation planned versus proven facts need crash-window handling: no blindly treating absence decision as installed; correlate exact stage/final identity or keep UNKNOWN/charge; matching digest alone does not establish foreign file ownership",
+    "Read fence modes distinguish discovery/current mutable response and historical exact-ID authorized read; no missing-authority pass or blanket denial of historical head",
+    "Fixture foundational ownership should precede decisive ordinary cases despite75 putting fixture last"
+  ],
+  "implementationOrder": [
+    "Owned fixture isolation foundation",
+    "Atomic live claim/B/C + actual HTTP/cancellation/terminal facts, paired ordinary cases",
+    "Credential lifecycle and atomic retirement/retry, two-connection ordinary cases",
+    "Serialized current/historical response + proven install/recovery/purge/layout owner closure, paired ordinary cases",
+    "One final affected L0/L1 qualification, source HOLD, concentrated independent acceptance"
+  ],
+  "sourceScope": "SAME24 current70 unchanged",
+  "publicContractChange": false,
+  "thresholdOrBudgetChange": false,
+  "newDesignFrameworkAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "atUtc": "2026-11-23T11:25:53.097Z",
+  "planSha256": "0ad6aea88ff67c0d7196964a70aec5f0c98482a49eeabad85b01c2856c0f1619",
+  "all24AndGuard70PinsMatch": true,
+  "report68Unchanged": true,
+  "ordinaryEnvironment": "docs/active/project/design/gc-stage-c-visual-workspace/42-c3-l1-environment-receipt.json",
+  "ordinaryEnvironmentReceiptSha256": "5588f63c1ac02e4b3bb3bc921a265d652cd0b0be1bf8dd21fc255d8ccaa8326d",
+  "environmentInterpreterRequirementsPatchMatch": true,
+  "environmentUnexpired": true,
+  "ambientOverridesAbsent": true,
+  "planCustodyDeviation": {
+    "workerReported": "First three report patches wrote under services/local-runtime due wrong cwd; exact copy/empty directories removed, report re-applied at approved path",
+    "coordinatorObserved": {
+      "strayReportExists": false,
+      "currentSourceAndGuardsUnchanged": true
+    },
+    "methodCompliant": false,
+    "noHarmlessnessOrCompleteRemovalAuditInferred": true
+  },
+  "requiresNewUserMaterialDecision": false,
+  "implementationAdmission": "ONE original ClaudeCode chain SAME24 after coordinator corrections; affected L0/L1 only",
+  "allowedDataReport": "docs/active/project/design/gc-stage-c-visual-workspace/80-c3-owner-causal-completion.md"
+}

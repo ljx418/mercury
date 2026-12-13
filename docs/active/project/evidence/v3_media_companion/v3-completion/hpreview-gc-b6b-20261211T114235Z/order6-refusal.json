@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "navia-hpreview-order6-refusal/v2",
+  "runId": "gc-b6b-20261211T114235Z",
+  "planSha256": "4b6d6b63167ea72ab868b3d0ad68badb7ccceae4a19f58398cb9e1726cca095f",
+  "terminalSha256": "8ea59f403af5a23cfca263d7a60a740548eb7d3af3c5f62f2db8cf415e52067d",
+  "order": 6,
+  "refusal": {
+    "stage": "source_qualification",
+    "category": "source_unavailable",
+    "qualificationEvidence": "valid",
+    "producerRefusal": {
+      "stage": "pending_proof",
+      "outcome": "refused",
+      "refusal": "pending_proof_observation_absent"
+    }
+  }
+}

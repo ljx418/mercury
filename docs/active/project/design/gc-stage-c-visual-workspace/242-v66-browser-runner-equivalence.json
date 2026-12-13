@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-v66-browser-runner-equivalence/v1",
+  "status": "independently_reviewed_browser_boundary_only",
+  "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+  "historicalQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-chromium-supervisor-d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34/qualification.json",
+    "sha256": "38944d399022bac2d819ce60d2ddb6fb59a8fc73f01287e1716256cbc2237a84"
+  },
+  "runner": {
+    "path": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "qualifiedSha256": "a7da568cc70501678492fc21a34eba595f40f9e545af894533d6c01466ad06ba",
+    "currentSha256": "122c8ec22c5da439d4a2d2c62a4b6923dee9758724f8e0b6d08d4c031ffd91b6"
+  },
+  "diagnosticHelper": {
+    "path": "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+    "sha256": "e044f449327733d1a348e13295fac84d338a7dc2fec471b30fbfcb90fb832f02"
+  },
+  "verifiedChanges": [
+    "source producer diagnostic import binding",
+    "source diagnostic stage refusal predicate"
+  ],
+  "unchangedBoundary": [
+    "launch and transport",
+    "profile and fixture paths",
+    "renderer and extension-worker binding",
+    "stop and cleanup"
+  ],
+  "liveAdmissionGranted": false,
+  "stagePass": false
+}

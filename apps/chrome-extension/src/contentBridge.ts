@@ -1,11 +1,11 @@
 import { extractPageContext, type ExtractedPageContext } from "./pageContext";
+import { BilibiliMediaPortalAdapter } from "./modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter";
 import { collectBilibiliPageState } from "./modules/media_companion/adapters/bilibili/bilibiliPageState";
 import { parseBilibiliVideoUrl } from "./modules/media_companion/adapters/bilibili/bilibiliUrl";
 import {
   collectMediaPageContext,
   readMediaPlayback,
   resolveMediaPortalAdapter,
-  seekMediaPlayback,
   type MediaBridgeResponse,
   type MediaCollectionFailureCode,
   type MediaPageContext,
@@ -37,6 +37,8 @@ const SIDEBAR_DEFAULT_MODE: SidebarMode = "collapsed";
 const CONTENT_BRIDGE_READY_ATTRIBUTE = "data-navia-content-bridge-ready";
 const CONTENT_BRIDGE_MODE_ATTRIBUTE = "data-navia-content-bridge-mode";
 const pendingSidebarReadyDocuments = new WeakSet<Document>();
+// Cover the 3 s polling window and bridge transit without retaining an open-ended capability.
+const MEDIA_SEEK_TOKEN_TTL_MS = 5_000;
 
 type SidebarMode = "expanded" | "collapsed";
 type SidebarLayoutMode = "push" | "overlay";
@@ -82,6 +84,7 @@ type ContentBridgeResponse =
   | { ok: true; result: JumpbackResult }
   | MediaBridgeResponse<MediaPageContext>
   | MediaBridgeResponse<MediaPlaybackSnapshot>
+  | MediaBridgeResponse<MediaPlaybackSnapshot & { seekToken: string }>
   | { ok: false; error: string };
 
 type SendResponse = (response: ContentBridgeResponse) => void;
@@ -534,6 +537,18 @@ function clampLauncherTopRatio(documentRef: Document, topPx: number): number {
 }
 
 export function createPageContextMessageHandler(documentRef: Document, href: string) {
+  // The registered receiver keeps at most one capability, private to this document.
+  let seekGeneration = 0;
+  let playerWatch: ReturnType<typeof watchSeekPlayer> | null = null;
+  let activeSeek: {
+    token: string; source: string; player: HTMLVideoElement; expiresAt: number; expiry: ReturnType<typeof setTimeout>;
+  } | null = null;
+  const clearSeek = () => {
+    playerWatch?.disconnect();
+    playerWatch = null;
+    if (activeSeek) clearTimeout(activeSeek.expiry);
+    activeSeek = null;
+  };
   return (message: unknown, _sender: chrome.runtime.MessageSender, sendResponse: SendResponse): boolean => {
     if (!message || typeof message !== "object") {
       return false;
@@ -570,36 +585,81 @@ export function createPageContextMessageHandler(documentRef: Document, href: str
     }
 
     if (type === MEDIA_READ_PLAYBACK_MESSAGE_TYPE) {
+      const request = message as { observeSeek?: unknown; seekToken?: unknown };
+      const observing = hasOwn(message, "observeSeek") || hasOwn(message, "seekToken");
+      const seek = observing && activeSeek?.token === request.seekToken ? activeSeek : null;
       try {
-        const currentHref = currentDocumentHref(documentRef, href);
+        const currentHref = currentDocumentHref(documentRef, href, observing);
+        const source = observing ? requireExpectedMediaSource(documentRef, currentHref, message) : null;
         const adapter = resolveMediaPortalAdapter(currentHref);
         if (!adapter) throw new Error("V3_MEDIA_PORTAL_UNSUPPORTED: No registered media portal adapter matched the page.");
-        requireExpectedMediaSource(documentRef, currentHref, message);
+        const environment = { document: documentRef, href: currentHref };
+        let value: MediaPlaybackSnapshot;
+        if (observing) {
+          if (request.observeSeek !== true || !seek || activeSeek !== seek || seek.source !== source
+            || performance.now() >= seek.expiresAt || playerWatch?.wasDetached() !== false
+            || !(adapter instanceof BilibiliMediaPortalAdapter)) {
+            throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: Seek observation is no longer bound.");
+          }
+          value = adapter.readSeekPlayback(environment, seek.player);
+          if (activeSeek !== seek || playerWatch?.wasDetached() !== false) {
+            throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: Seek observation is no longer bound.");
+          }
+        } else {
+          requireExpectedMediaSource(documentRef, currentHref, message);
+          value = readMediaPlayback(environment);
+        }
         sendResponse({
           ok: true,
           adapterId: adapter.adapterId,
-          value: readMediaPlayback({ document: documentRef, href: currentHref })
+          value
         });
       } catch (error) {
+        if (seek && activeSeek === seek) clearSeek();
         sendResponse(mediaFailure(error));
       }
       return true;
     }
 
     if (type === MEDIA_SEEK_MESSAGE_TYPE) {
+      let generation: number | undefined;
       try {
         const seconds = (message as { seconds?: unknown }).seconds;
         if (typeof seconds !== "number") throw new Error("V3_MEDIA_SEEK_INVALID: Seek target must be a number.");
-        const currentHref = currentDocumentHref(documentRef, href);
+        const currentHref = currentDocumentHref(documentRef, href, hasOwn(message, "expectedSourceIdentity"));
+        const source = requireExpectedMediaSource(documentRef, currentHref, message);
         const adapter = resolveMediaPortalAdapter(currentHref);
         if (!adapter) throw new Error("V3_MEDIA_PORTAL_UNSUPPORTED: No registered media portal adapter matched the page.");
-        requireExpectedMediaSource(documentRef, currentHref, message);
+        const environment = { document: documentRef, href: currentHref };
+        if (!(adapter instanceof BilibiliMediaPortalAdapter)) {
+          sendResponse({ ok: true, adapterId: adapter.adapterId, value: adapter.seek(environment, seconds) });
+          return true;
+        }
+        const { player, playback } = adapter.seekWithPlayer(environment, seconds, (element) => {
+          // The setter may move the player even if the acknowledgement fails.
+          clearSeek();
+          generation = ++seekGeneration;
+          if (source !== null) playerWatch = watchSeekPlayer(element);
+        });
+        if (generation !== seekGeneration) throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: Seek was superseded.");
+        if (source === null) {
+          sendResponse({ ok: true, adapterId: adapter.adapterId, value: playback });
+          return true;
+        }
+        if (playerWatch?.wasDetached() !== false) {
+          throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: The player was detached during the seek.");
+        }
+        const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        const expiresAt = performance.now() + MEDIA_SEEK_TOKEN_TTL_MS;
+        const expiry = setTimeout(() => { if (generation === seekGeneration) clearSeek(); }, MEDIA_SEEK_TOKEN_TTL_MS);
+        activeSeek = { token, source, player, expiresAt, expiry };
         sendResponse({
           ok: true,
           adapterId: adapter.adapterId,
-          value: seekMediaPlayback({ document: documentRef, href: currentHref }, seconds)
+          value: { ...playback, seekToken: token }
         });
       } catch (error) {
+        if (generation === seekGeneration) clearSeek();
         sendResponse(mediaFailure(error));
       }
       return true;
@@ -609,11 +669,46 @@ export function createPageContextMessageHandler(documentRef: Document, href: str
   };
 }
 
-function requireExpectedMediaSource(documentRef: Document, href: string, message: object): void {
-  if (!Object.prototype.hasOwnProperty.call(message, "expectedSourceIdentity")) return;
+function watchSeekPlayer(player: HTMLVideoElement) {
+  const path = new Set<Node>();
+  let detached = !player.isConnected;
+  const recordRemovals = (records: MutationRecord[]) => {
+    for (const record of records) {
+      if (Array.from(record.removedNodes).some((node) => path.has(node))) {
+        detached = true;
+        observer.disconnect();
+        break;
+      }
+    }
+  };
+  const observer = new MutationObserver(recordRemovals);
+  // Watch direct children of the original ancestors, not the document subtree.
+  for (let child: Node = player; child.parentNode; child = child.parentNode) {
+    path.add(child);
+    observer.observe(child.parentNode, { childList: true });
+  }
+  return {
+    wasDetached: () => {
+      recordRemovals(observer.takeRecords());
+      return detached;
+    },
+    disconnect: () => observer.disconnect(),
+  };
+}
+
+function hasOwn(value: object, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(value, key);
+}
+
+export function isMediaSeekToken(value: unknown): value is string {
+  return typeof value === "string" && /^[a-f0-9]{32}$/.test(value);
+}
+
+function requireExpectedMediaSource(documentRef: Document, href: string, message: object): string | null {
+  if (!hasOwn(message, "expectedSourceIdentity")) return null;
   const expected = (message as { expectedSourceIdentity?: unknown }).expectedSourceIdentity;
-  const match = typeof expected === "string"
-    ? /^portal:bilibili:([^:]+):([^:]+):(?:p)?([1-9][0-9]*)$/.exec(expected) : null;
+  if (typeof expected !== "string") throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: Expected media source is invalid.");
+  const match = /^portal:bilibili:([^:]+):([^:]+):(?:p)?([1-9][0-9]*)$/.exec(expected);
   if (!match) throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: Expected media source is invalid.");
   const location = parseBilibiliVideoUrl(href);
   if (!location || location.bvid !== match[1] || location.partIndex !== Number(match[3])) {
@@ -625,11 +720,13 @@ function requireExpectedMediaSource(documentRef: Document, href: string, message
   if (current.bvid !== match[1] || current.cid !== match[2] || current.part.index !== Number(match[3])) {
     throw new Error("V3_MEDIA_PAGE_IDENTITY_INCOMPLETE: The active media source changed.");
   }
+  return expected;
 }
 
-function currentDocumentHref(documentRef: Document, fallback: string): string {
+function currentDocumentHref(documentRef: Document, fallback: string, preferLiveRoute = false): string {
   const current = documentRef.location?.href;
   if (!current || !/^https?:/i.test(current)) return fallback;
+  if (preferLiveRoute) return current;
   const currentAdapter = resolveMediaPortalAdapter(current);
   const fallbackAdapter = resolveMediaPortalAdapter(fallback);
   return fallbackAdapter && !currentAdapter ? fallback : current;

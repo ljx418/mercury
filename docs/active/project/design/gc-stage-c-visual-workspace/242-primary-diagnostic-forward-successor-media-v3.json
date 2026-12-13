@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-primary-diagnostic-forward-successor/v1",
+  "status": "OFFLINE_COMPATIBILITY_CANDIDATE",
+  "independentReviewPending": true,
+  "liveActionAllowed": false,
+  "stagePass": false,
+  "purpose": "An OFFLINE compatibility candidate for the owner that the historical forward patch bound. It is not a rewrite of that patch, not a live authority and not an independent approval.",
+  "historicalPatch": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-primary-diagnostic-forward-patch.json",
+    "sha256": "7505c9d539f669a97bf91eeb3d991f8b7a9f1b0104c065ac2e1db806af4814ea"
+  },
+  "historicalOwnerSha256": "60874bfcbb23a96e14ccac4dada87fe45d8ac696132adab51edeb1c0e2c5055f",
+  "currentOwner": {
+    "file": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "sha256": "fd501fc8b16afb129cf24583cee085b6646564d1d38aef873758358ec166a6e6"
+  },
+  "currentOwnerNote": "The MEASUREMENT of the final actual module in this working tree. It is not an independent qualification, not a review and not a live admission.",
+  "preservedSemantics": [
+    "The historical forward patch keeps its own bytes and its own owner pin: nothing in it was refreshed or rewritten.",
+    "The historical baseline file, the projected controller and its replacements stay byte-exact and are still derived by the original test.",
+    "The primary diagnostic, the availability and the attribution semantics of the historical owner are unchanged.",
+    "The historical v2 core projection, the historical core/full defaults and the public schema are unchanged.",
+    "The new private v3 combination projection is an ADDITION: it projects the separated readiness of the internal full_primary_core_secondary profile and never rewrites a historical record."
+  ],
+  "notAuthority": [
+    "This candidate grants no live action, no paid request, no graph request and no authorization consumption.",
+    "It is not an independent review, not a real run and not a human PASS.",
+    "The independent review of the final delta is obtained by the coordinator and recorded elsewhere; it is not signed here."
+  ],
+  "nextOwner": "Codex coordinates the independent review and the qualified new run; the strict private projection and the offline target cases are the evidence of this package."
+}

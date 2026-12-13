@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-hpreview-offline-causal-scope/v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "coordinate": "V3 / Stage C / H-PREVIEW / after V80 admission",
+  "predecessorRunId": "gc-b6b-20261208T141234Z",
+  "predecessor": {
+    "planSha256": "f0a9a5f3a9c957949bc0289fd9bf54e38287d653018c5a33eb67fa5e8e9e380a",
+    "reviewSha256": "7024d04566c6515606365f844aa0d46421ef2eff556f0b86131b39ff2b3a12fa",
+    "localQualificationSha256": "6fee1757b78ef87297c928e216279f5e96a0c1ab0aa17e73b1591a5d9327f7ec",
+    "preflightFailureSha256": "e1667a886d2f0d71095c8e94a625ea09541e0f2dab525fd1de62ab8267f14c3d",
+    "controllerReceiptSha256": "56b9249f9ef8843f25bea99107a977499ddaf935aa9b4e1e5626d1682e3c6e97"
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "7e7ee6b29e70e5d740d28596f20cda12987b8ecf6f93abe69b6033d86b9f1ffc",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "f2fc6174934fc00c2838baba5bd19983c32ab9255bcfa452589240a90a09d6a8",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "ec3ac822bbbfcb160d05cf2b54f460d3b6269a061d6ce6bac55f1c7c3d1b69d9",
+    "scripts/verify_v3_execution_control.py": "97cda2d3888f9e5d5a47df9337bc4bdfe842da3833f4ff73020143b0768d8969",
+    "scripts/verify_v3_stage_packet.py": "6ea0d4420b12174d294a5c044319f585f536f669257fbb62090a125be681454f",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "2c3d73f86877035b271278af6bb1885e7c778c71e3c1e2ea646c76c65ca57da2",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "41add09db0bff338499fadb9de1d08f3e14727b6a24d41833cb64ca8cb780c0b",
+    "scripts/test_verify_v3_execution_control.py": "b65eb5daad8edd5d6637d82feaef1ac6d191f25da57b926955e3eecc00ec0a02",
+    "scripts/tests/test_verify_v3_stage_packet.py": "af9994cb5b3bde6c63bf34ca7df5a825ada839475d3aea2dd4db0be4d4ca2d7d"
+  },
+  "allowedNewFiles": [],
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "invariants": [
+    "Add only a typed once-only after-V80 admission in the existing standing lineage; reject unknown, unapproved, replayed or stale inputs. Keep all old readers and decisions intact.",
+    "Read only digest-bound public predecessor records. Require actual prior exit, cleanup, and exact durable debit as separately scoped custody authority; never reopen disposed roots.",
+    "Use the current independently reviewed sources, a fresh source/build/closure binding, and strictly separate new local and dual identities under one future decision. Require same-build local exit and cleanup proof before dual debit.",
+    "Preserve per-effect admission, exact ledger readback, two facts guards, five-second receive deadline, source order, graph and provider limits, privacy, and cleanup. No runner or product changes, new harness, or offline activation of a live gate."
+  ],
+  "doNotExecute": true
+}

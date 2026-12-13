@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-c3-independent-review/v1",
+  "independent": true,
+  "reviewerAgentId": "Codex-independent-review-2026-12-03",
+  "result": "READY_FOR_BOUNDED_VISIBLE_ACTION",
+  "atUtc": "2026-12-03T01:22:52Z",
+  "reviewedProposalFreezeSha256": "92a8f316a77631cc6e5e0e7ec6f309d567ab97fdc1b98bd7eb110637d7f6f7e2",
+  "reviewedOperationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e",
+  "reviewScope": "Exact v5 bounded operation-scope ceiling; future eligibility only, not a live run authorization. Order 5 full C3 then order 6 core, exact budgets and stop rules; v4 and product behavior preserved.",
+  "operationScopeReviewed": true,
+  "noLiveAuthorization": true,
+  "currentRunAuthorizationGranted": false,
+  "freshRunSpecificHarnessGrantRequired": true,
+  "perOperationProductConfirmationRequired": true,
+  "productConfirmationMustBindRunSourceRecipientAndInputHash": true,
+  "semanticReviewAllowed": false,
+  "fullGatesAllowed": false,
+  "stagePass": false,
+  "findings": []
+}

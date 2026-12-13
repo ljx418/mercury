@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "navia-hpreview-v107-strict-synthetic-plan/v1",
+  "operationId": "hpreview-v107-strict-synthetic-20261211T074157Z",
+  "authorizationId": "authorization-hpreview-v107-strict-ca5c293ffff70d856f4663fbf2703de8",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v106-endpoint-approval.json",
+    "sha256": "ca5c293ffff70d856f4663fbf2703de8bb0fae9ccac8818237f9190bb8dcc692"
+  },
+  "endpoint": "https://api.deepseek.com/beta/chat/completions",
+  "model": "deepseek-flash",
+  "startAtUtc": "2026-12-11T07:41:57Z",
+  "latestStartAtUtc": "2026-12-11T07:51:57Z",
+  "deleteByUtc": "2026-12-11T07:53:57Z",
+  "credentialPathSha256": "0e845c0986e820cb8346a44401242ac97c32fcd1ae87aee407fc2991dcdff4ff",
+  "parentRecipeSha256": "52539ea89857bdb58277d7cf4f8b08f5d50c312bd5543567b60a9d4c7945230f",
+  "pythonSha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+  "nodeSha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d",
+  "attemptStoreIdentity": {
+    "dev": 2096,
+    "ino": 106719,
+    "uid": 1000
+  },
+  "requestSha256": "2f1d980b71ac6d3f5b5bff45bbd36d19d0595517fac9d43f705be367c52f3d5d",
+  "requestBytes": 33693,
+  "evidenceCount": 96,
+  "fixtureSha256": "f29c90422b25ed165447b86a56176c81c480bb526f0aef8b960f0715dbcf269d",
+  "recipeSha256": "d8e4e7d17981af9b01c66fffd82351452e2a1037e78f82896d00a8b24516c35d",
+  "sourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "58d50ba810e704c54230f8fccf879aa80d47a20f075cd3f758f24eeffec59b4a",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "b250a34d0a6bf50e5765d9647377ae62f6ec6ed62c02c92512a921139e0708c7",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "85d841067e33a81607c658fd0dbd83ae92748f9bcbec8ba5dc63475a19aba990",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py": "f7d4432c1a3e908cd5be30f385766c821cb0923d2a3da9bb254f9566362ebff1",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/verify_v3_execution_control.py": "7e32b0813e95ca9962ec5dd29a200c2d5d306775b6446fab147d7198dbbfba0b",
+    "scripts/verify_v3_stage_packet.py": "83c560e093b3c6cd67e4f7d882c918e4c0eb6a1c1df0151381831eb54549b6bb",
+    "docs/active/project/contracts/gc-c3-concept-graph-scoped-v6/PAYLOAD_MANIFEST.sha256": "819eed5da5b473984a69dff15193a2366e68099792cd7e446b59452bb8b5676d"
+  }
+}

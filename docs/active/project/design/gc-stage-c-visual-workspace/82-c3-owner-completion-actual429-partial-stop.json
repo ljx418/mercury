@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "navia-c3-owner-completion-quota-stop/v1",
+  "atUtc": "2026-11-23T11:51:53.054Z",
+  "actualEscalation": "msg_rest_b1e0cda2cd77bc8aae48fcae",
+  "taskId": "task_1c17dc285e24",
+  "dispatchId": "ctx_3d4c8b568f9b",
+  "terminal": "term_1987a8db5cf5ca59ee82e68b47133794",
+  "error": {
+    "httpStatus": 429,
+    "providerCode": 2056,
+    "class": "Token Plan quota exhausted",
+    "actualArchivedTranscriptObserved": true
+  },
+  "workerDoneReceived": false,
+  "completion": "PARTIAL_UNACCEPTED",
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "before70Sha256": "28191e59eca40c75d89525d63117969a560fb771d488e84932dff1adf850aa09",
+      "sha256": "28191e59eca40c75d89525d63117969a560fb771d488e84932dff1adf850aa09",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "before70Sha256": "f3e0cde1b7b33f0a14d32157d6f94a966231827dd3a2e98c77b28c8bd1a8858f",
+      "sha256": "f93fc70cbadaabb549e4de32a2e76220883cb4a377edbeecb52d768b73812586",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "before70Sha256": "51cd0a45350b9aa168aba95f96f7236be150e8bf9e374eef424db5dc50d14295",
+      "sha256": "51cd0a45350b9aa168aba95f96f7236be150e8bf9e374eef424db5dc50d14295",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "before70Sha256": "9bacee2dd308614489f0adf4313c6dd0fb4bfa52fedbf3b38fa6262ad21c2ffb",
+      "sha256": "8a767e3b14dd12ef788c58fb03a10af6689316f02d895b84a23c407d0c4d6046",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "before70Sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "before70Sha256": "36e5e0c7801c9a83cbad2e202ed19fd650a3eededdabd493199ccbc40c9ae637",
+      "sha256": "36e5e0c7801c9a83cbad2e202ed19fd650a3eededdabd493199ccbc40c9ae637",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "before70Sha256": "53fe8a8dea58db4ffa9f242d63e4ed6fba5043659da6aa98f7538f126eb9d6bf",
+      "sha256": "53fe8a8dea58db4ffa9f242d63e4ed6fba5043659da6aa98f7538f126eb9d6bf",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "before70Sha256": "87e691b5b37fd4c3bd8300f696d2362dd440ce208a9ec5817698df6b684611f9",
+      "sha256": "363b4dce220ace860534d64e955733dbc6c2c36666c88f3d420aea7247cc82ab",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "before70Sha256": "0b37afadff33116d202775c0bb748229ad4f6af77cb90ea7d7b2a6eef734e425",
+      "sha256": "0b37afadff33116d202775c0bb748229ad4f6af77cb90ea7d7b2a6eef734e425",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "before70Sha256": "0017390bbd1afc8f2d04605125d858be8f5da0d039840cada3b7689721399f83",
+      "sha256": "d658078f2bc6d4b256dd513b81476ec2aa5ab4531a6bb8de554d6aa1ded35325",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "before70Sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince70": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "before70Sha256": "ba14315127fe550d195d1fda4fab68a09de023985ffeb65b2fe2ad46cb4e6e75",
+      "sha256": "e2f49507299b9937282ed228afcb2d659a4b778d4df8eeac0f3b33ff1b0ab5e0",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "before70Sha256": "9fc2ce2db1168deed5245a70ee8169e5c6d4c0c3b6e07c714d8465eab06444f4",
+      "sha256": "8c5076b08862c71f90990ebd75cbe828059238c3f6cdb5403e10bf09e6b3dec0",
+      "changedSince70": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "before70Sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "before70Sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789",
+      "sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "before70Sha256": "eadd008507c7ff0193761ef5ea2fdcf4a8e6ed1c4c84b5501dae7187e9647b0e",
+      "sha256": "eadd008507c7ff0193761ef5ea2fdcf4a8e6ed1c4c84b5501dae7187e9647b0e",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "before70Sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "before70Sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "before70Sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "before70Sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "before70Sha256": "eff5c604b922ace9326f055bd72446473f55f3fcf8b8090aec722bbac3ac438e",
+      "sha256": "eff5c604b922ace9326f055bd72446473f55f3fcf8b8090aec722bbac3ac438e",
+      "changedSince70": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "before70Sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince70": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "before70Sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince70": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "before70Sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince70": false
+    }
+  ],
+  "changedSince70": 6,
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true,
+      "actualSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true,
+      "actualSha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a"
+    }
+  ],
+  "report": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/80-c3-owner-causal-completion.md",
+    "exists": false,
+    "sha256": null,
+    "accepted": false
+  },
+  "ordinaryEnvironmentReceiptUnchanged": true,
+  "environmentRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954",
+  "environmentOwner": "Codex",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "environmentRetainedUntilActualSafeCleanup": true,
+  "knownPartialDefect": {
+    "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+    "line": 391,
+    "fact": "Calls self._lifecycle_witness(provider_id); static rg found no def _lifecycle_witness in this module",
+    "runtimeExecutionPerformedToCheck": false,
+    "accepted": false
+  },
+  "boundedLatestTestFacts": {
+    "scope": "budget file intermediate source only",
+    "output": "16 passed in2.37s after earlier2failed14passed,1failed15passed and patch-context errors",
+    "originalExit": "UNKNOWN for visible piped diagnostic commands",
+    "notWholePackageQualification": true
+  },
+  "methodHistory": "Piped diagnostics and context-failed/skipped-labelled patch attempts observed; prior UNKNOWN/method/negative history retained",
+  "priorScopedResults": "62Python/22TS/typecheck0 retained against old70 ONLY, not partial82 proof",
+  "stop": {
+    "state": "stopped",
+    "alreadySettled": false,
+    "processAction": "closed_agent_terminal",
+    "ptyKilled": true,
+    "requestId": "87da2914-a23a-40a5-ba43-201193689d92"
+  },
+  "postStopShow": {
+    "state": "stopped",
+    "stage": "process_stopped",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "release": {
+    "state": "already_released",
+    "processAction": "none",
+    "archive": "transcript [captured]"
+  },
+  "workerRead": {
+    "exit": 0,
+    "archived": true,
+    "sourceExact": true,
+    "contentComplete": false
+  },
+  "allDescendantAndTestJobFinality": "Not independently asserted beyond exact agent terminal exited; latest visible Bash tool returned, no new process/cleanup work admitted",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "dispatchAllowed": false,
+  "retryAllowed": false,
+  "rerouteAllowed": false,
+  "codexTakeoverAllowed": false,
+  "visibleActionAllowed": false,
+  "requiresActualUserRestorationOfSameTask": true,
+  "stagePass": false,
+  "v3Pass": false
+}

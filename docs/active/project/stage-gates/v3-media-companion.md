@@ -1,5 +1,7 @@
 # V3 Media Companion Stage Gate
 
+> **2026-11-27 音频时间兼容门槛修订提案**：USER已要求兼容已测微小时间误差。后续新profile的准入改为“真实全段观测、共享预算、生产者与消费者同源”，准出改为“预算内主链路可用且误差诚实报告，超预算/篡改/越权/清理失败仍拒绝”，不再要求新profile每个PCM边界残差严格为零。选择、独立冻结、实现和集中验证完成前，旧合同仍按旧语义执行。具体预算A/B、首尾域及L0/L1/native用例见 [242工程兼容规格](../design/gc-stage-c-visual-workspace/242-bounded-audio-compatibility.spec.md)。旧失败、六源正式门、V3分母与安全门槛保留；时间裕度不构成Stage C/B/V3 PASS。
+
 > **2026-10-07 上位边界**：本文件及既有 `V3-0..V3-7` 媒体计划继续有效，不被 Chat + Know 收敛方案替换。B站媒体子链成为 Chat 当前上下文的技术主干；新增 `V3-1.4` 本机伴侣、`V3-4.1` KnowledgeDraft/Know 投影，并在既有 V3-5..V3-7 上追加整合验收。V3 总门禁同时读取 `design/v3-chat-know-product-convergence.md`、`v3-chat-know-development-plan.md` 和 `v3-chat-know-acceptance-plan.md`。媒体 LIMITED PASS 不等于 Chat/Know 或 V3 PASS；原合同、12 页分母、H01-H10 与历史证据均不得缩减或改写。
 
 > **2026-10-19 WP0 范围修订**：历史 `tabCapture` 实现、矩阵和证据保持只读，不从分母中删除；但它不再是 V3 当前产品候选的必需成功输入。R6 以 `58/65 supported + 0/7 experimental visible lifecycle` 受限收口，不能宣称原 R6 PASS。R7 可封存“主路径候选 + experimental capture limitation”，但必须证明生产默认不会静默进入 capture。后续显式本地视频导入属于独立 workpack，不得在 R7 中冒充已实现。

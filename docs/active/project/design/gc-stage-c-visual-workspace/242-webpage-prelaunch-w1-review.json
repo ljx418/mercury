@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-independent-webpage-prelaunch-review/v1",
+  "independent": true,
+  "noncontributor": true,
+  "agentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "planSha256": "58c6b4745e9021f79b2ff5e787d3898df39048b412b00c5fa221b1357693cfbf",
+  "actualSourcePinsChecked": 273,
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "3477e2295b65373967813bbf415aca1347537b10454ea1eb8a91d5ad6516d836"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "b6484110521fbf9d7737e8f2d9ec9dc6b2521035f15b95f53889b5206f769a53"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "dc0435a7caf05fb33bd0a1c302770a22a3e4c31b8cc026e015af842b4047d18e"
+    }
+  ],
+  "closedFindings": [
+    "Existing production command and native sidepanel binding, not video iframe",
+    "Non-snapshot bridge result retained",
+    "Single-use exact sample/session/message/profile/Provider/model permit and allowance closed after automatic phase",
+    "Browser close checks retained failures; Runtime terminal and cleanup gate mandatory",
+    "Log-stream error and post-source-pin read cannot escape closeout",
+    "v1 and v2 media paths rejected"
+  ],
+  "conditions": [
+    "Actual web3, packet13 and direct gates pass before operation",
+    "Current workcard/control/review bindings consistent",
+    "Start no later than2026-11-29T04:11:43.294Z; no deadline extension"
+  ],
+  "reviewerExecutedTests": false,
+  "reviewerWroteSource": false,
+  "disposedDataRead": false,
+  "providerHealthClaim": false,
+  "humanAcceptanceClaim": false
+}

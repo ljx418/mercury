@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "navia-hpreview-closed-run/v1",
+  "status": "closed_consumed_upstream_429_before_graph",
+  "runId": "gc-b6b-20261209T093212Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T093212Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v95-reviewed.json",
+    "sha256": "d4cb662c1134c7d0e0bacf7a4102bc6f3badd8645df5dca228c25ba6306ea0dc"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v95-independent-review.json",
+    "sha256": "8c593c7160eabf6a1ff04a04d6c4ad54a4fd66555a646b194e701d06d2be275e"
+  },
+  "controllerReceipt": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T093212Z/controller-exit.json",
+    "sha256": "b7b5ba59981547a5a03fbc826eaf175abb012b50499cdd1c1637a1cca902a302"
+  },
+  "terminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T093212Z/preview-terminal.json",
+    "sha256": "bd31dda119c42672542bc32db468f78f846374d6957e2aa062359cca5de78c50"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T093212Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "039f945960aa69747e369a01cb485508a83e7011aea936cd968b31ee10e022b9"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v95-standing-local-plan.json",
+      "sha256": "9ba12404798239205c4717685f46879d4d156253012764d6c71360c761b264c9"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v95-standing-local-review.json",
+      "sha256": "a4792b2d911396728c568bb81e20fc08cf08d5622bdc31a36fb53b93f0583e0a"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T091712Z/qualification.json",
+      "sha256": "4b204b4931365e88d4d0da9d64a7770a7c06eb9f8e1f6ce21f22007675eb274b"
+    }
+  },
+  "browserObserver": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T091712Z/browser-observer.json",
+    "sha256": "3fda6896ee4af51faf04bed5b1b6b1003406f1b020486eb46b690089d04ab866"
+  },
+  "sourceFreeze": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-09-r95.json",
+    "sha256": "3a24b12c180143c5579d4b35b6d4bee3415821367ca4977006aac65d3dc5d9ed"
+  },
+  "localDebit": true,
+  "dualDebit": true,
+  "order5Started": true,
+  "order6Started": false,
+  "preflightPassed": true,
+  "primarySourceQualified": true,
+  "primaryArtifactBound": false,
+  "primaryDisplayCaptured": false,
+  "primaryFailureCode": "V3510B_PROVIDER_UNAVAILABLE",
+  "primarySynthesisRefusal": {
+    "upstreamHttpStatus": 429,
+    "errorFamily": "http_error"
+  },
+  "graphAdmitted": false,
+  "promptLiveBehaviorVerified": false,
+  "runnerSigtermSent": false,
+  "runnerSigkillSent": false,
+  "providerCallsRecorded": 1,
+  "requestTotalsKnown": false,
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "stagePass": false,
+  "rootAbsent": true,
+  "localQualificationRootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "stagedBuildAbsentVerifiedAtUtc": "2026-12-09T09:26:22Z",
+  "runtimePortIdle": true,
+  "finishedAtUtc": "2026-12-09T09:23:27.735Z"
+}

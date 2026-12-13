@@ -344,6 +344,53 @@ test("O2: the pristine declarations are valid", () => {
   assert.equal(verdict.ok, true, verdict.codes.join(","));
 });
 
+test("O2: scoped-v8 requires explicit selection and all 19 closure files", () => {
+  const root = buildMirror();
+  const v8 = "docs/active/project/contracts/gc-c3-concept-graph-scoped-v8";
+  const isV8 = entry => entry.relative.startsWith(`${v8}/`);
+  assert.equal(fs.existsSync(path.join(root, v8)), false);
+  const legacy = buildExecutionClosureManifest({ repoRoot: root });
+  assert.equal(legacy.contractFiles.some(isV8), false);
+  assert.equal(verifyExecutionClosure({ manifest: legacy, repoRoot: root }).ok, true);
+
+  const prerequisites = createOwnedPrerequisiteState({ repoRoot });
+  const preparation = prepareCandidate({ repoRoot: root, includeNodeRows: true,
+    privateRoot: makeTempRoot("navia-b6o-v8-prepare-"), environment: prerequisites.environment });
+  assert.equal(preparation.ok, false);
+  assert.equal(preparation.snapshotRoot, null);
+  assert.ok(preparation.codes.includes(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED));
+  assert.equal(preparation.manifest.unresolved.filter(entry => entry.includes(`${v8}/`)).length, 19);
+
+  const packageNames = fs.readdirSync(path.join(repoRoot, v8)).sort();
+  assert.equal(packageNames.length, 19);
+  for (const name of packageNames) copyFileInto(root, `${v8}/${name}`);
+  assert.equal(verifyExecutionClosure({ manifest: legacy, repoRoot: root }).ok, true);
+  const selected = buildExecutionClosureManifest({ repoRoot: root, includeNodeRows: true });
+  const additions = selected.contractFiles.filter(isV8);
+  assert.deepEqual(additions.map(entry => path.posix.basename(entry.relative)).sort(), packageNames);
+  assert.deepEqual(selected.contractFiles.filter(entry => !isV8(entry)), legacy.contractFiles);
+  assert.deepEqual(contractInputIdentities(selected), contractInputIdentities(legacy));
+  assert.equal(verifyExecutionClosure({ manifest: selected, repoRoot: root }).ok, true);
+
+  for (const entry of additions) {
+    const withoutDeclaration = selected.contractFiles.filter(candidate => candidate !== entry);
+    assert.equal(executionClosureDeclarationDefects({ ...selected, contractFiles: withoutDeclaration }).ok, false);
+    const withoutFile = selected.files.filter(candidate => candidate.relative !== entry.relative);
+    assert.ok(executionClosureManifestDefects({ ...selected, files: withoutFile }).codes
+      .includes(EXECUTION_CLOSURE_FAILURE.CONTRACT_UNREPRESENTED));
+  }
+  assert.equal(executionClosureManifestDefects({ ...selected, contractFiles: legacy.contractFiles }).ok, false);
+
+  const snapshotRoot = path.join(makeTempRoot("navia-b6o-v8-snapshot-"), "snapshot");
+  assert.equal(materializeExecutionSnapshot({ manifest: selected, repoRoot: root, snapshotRoot }).ok, true);
+  assert.equal(verifyExecutionSnapshot({ manifest: selected, snapshotRoot, toolRoot: root }).ok, true);
+  const removed = `${v8}/freeze.json`;
+  fs.unlinkSync(path.join(snapshotRoot, removed));
+  assert.deepEqual(verifyExecutionSnapshot({ manifest: selected, snapshotRoot, toolRoot: root }).contract.missing, [removed]);
+  fs.unlinkSync(path.join(root, removed));
+  assert.deepEqual(verifyExecutionClosure({ manifest: selected, repoRoot: root }).missing, [removed]);
+});
+
 test("O2: a missing, an extra, a duplicated, a reordered, a re-keyed, a re-kinded and an outside-root declaration are refused", () => {
   const mutations = {
     missing: (manifest) => { manifest.contractFiles.pop(); },
@@ -455,6 +502,48 @@ test("O3: a SYMLINKED source schema is refused by the manifest owner", () => {
   assert.ok(verdict.codes.includes(EXECUTION_CLOSURE_FAILURE.SYMLINK));
   // The bytes are still the real ones: the refusal is about the MUTABLE path.
   assert.equal(real.length > 0, true);
+});
+
+test("O3: manifest descendants of a pinned tool binding are validated through the single binding link", () => {
+  const source = buildSourceRoot();
+  const relative = "apps/chrome-extension/node_modules/playwright/package.json";
+  const sourceFile = path.join(source, relative);
+  const original = fs.readFileSync(sourceFile);
+  const manifest = buildExecutionClosureManifest({ repoRoot: source, runId: "gc-b6o-tool-member" });
+  manifest.files.push({ relative, sha256: sha256(original), byteCount: original.length, symlink: false });
+
+  const snapshotRoot = path.join(makeTempRoot("navia-b6o-tool-member-"), "snapshot");
+  const materialized = materializeExecutionSnapshot({
+    manifest, repoRoot: source, toolRoot: source, snapshotRoot,
+  });
+  assert.equal(materialized.ok, true, `materialization failed: ${materialized.codes.join(",")}`);
+  assert.equal(materialized.fileCount, manifest.files.length);
+  assert.equal(fs.lstatSync(path.join(snapshotRoot, "apps/chrome-extension/node_modules")).isSymbolicLink(), true);
+  assert.deepEqual(fs.readFileSync(path.join(snapshotRoot, relative)), original);
+  assert.equal(verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: source }).ok, true);
+
+  fs.appendFileSync(sourceFile, "drift\n");
+  const drifted = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: source });
+  assert.equal(drifted.ok, false);
+  assert.ok(drifted.codes.includes(EXECUTION_CLOSURE_FAILURE.DRIFT));
+  assert.ok(drifted.drifted.includes(relative));
+});
+
+test("O3: a missing declared tool-binding descendant fails before the snapshot can claim success", () => {
+  const source = buildSourceRoot();
+  const relative = "apps/chrome-extension/node_modules/playwright/package.json";
+  const sourceFile = path.join(source, relative);
+  const bytes = fs.readFileSync(sourceFile);
+  const manifest = buildExecutionClosureManifest({ repoRoot: source, runId: "gc-b6o-tool-member-missing" });
+  manifest.files.push({ relative, sha256: sha256(bytes), byteCount: bytes.length, symlink: false });
+  fs.rmSync(sourceFile);
+
+  const snapshotRoot = path.join(makeTempRoot("navia-b6o-tool-member-missing-"), "snapshot");
+  const result = materializeExecutionSnapshot({
+    manifest, repoRoot: source, toolRoot: source, snapshotRoot,
+  });
+  assert.equal(result.ok, false);
+  assert.ok(result.codes.includes(EXECUTION_CLOSURE_FAILURE.MISSING_FILE));
 });
 
 test("O3: a MISSING snapshot schema is detected by the snapshot verification", () => {
@@ -842,6 +931,38 @@ test("O5: the official preparation stops BEFORE the authorization, the Cookie, t
   assert.equal(fs.existsSync(path.join(stageRoot, "stage-actions.jsonl")), false);
 });
 
+test("O5: a latched resource breach after preflight prevents the sequencer and grant boundary", async (t) => {
+  const privateRoot = makeTempRoot("navia-b6o-resource-private-");
+  const evidenceRoot = makeTempRoot("navia-b6o-resource-evidence-");
+  const stageRoot = makeTempRoot("navia-b6o-resource-stage-");
+  const root = makeTempRoot("navia-b6o-resource-snapshot-");
+  t.after(() => { for (const owned of [privateRoot, evidenceRoot, stageRoot, root]) {
+    fs.rmSync(owned, { recursive: true, force: true });
+  } });
+  let resourceChecks = 0;
+  let sequencerLaunches = 0;
+  let grantsConsumed = 0;
+  const flow = await runOfficialCandidateFlow({
+    repoRoot: root, toolRoot: root, privateRoot, evidenceRoot, stageRoot,
+    runId: "gc-b6o-offline-resource", registrySha256: "a".repeat(64),
+    sources: [],
+    prepare: () => ({ ok: true, batch: null, snapshotRoot: root,
+      manifestPath: path.join(root, "manifest.json"), dependencies: null,
+      dependencyFile: null, browserAuthority: null }),
+    onPrepared: () => {},
+    runPreflight: async () => ({ ok: true, exitCode: 0,
+      receipt: { runtimeTerminal: { observed: true } } }),
+    resourceAbortReason: () => { resourceChecks += 1; return resourceChecks > 1 ? "disk_reserve" : null; },
+    launchSequencer: () => { sequencerLaunches += 1; grantsConsumed += 1; return { ok: true }; },
+  });
+  assert.equal(flow.ok, false);
+  assert.equal(flow.stopReason, "operation_resource_guard_before_sequencer");
+  assert.equal(flow.resourceAbortReason, "disk_reserve");
+  assert.equal(sequencerLaunches, 0);
+  assert.equal(grantsConsumed, 0);
+  assert.equal(resourceChecks, 2);
+});
+
 test("O5: a valid preparation passes the probe and the candidate lock carries the SAFE schema identity", () => {
   const source = buildPreparationSourceRoot();
   const prerequisites = createOwnedPrerequisiteState({ repoRoot });
@@ -927,6 +1048,28 @@ test("O5: a post-source schema drift stays FATAL and LATCHED after the restorati
     ledgerIntegrityOk: true,
   });
   assert.equal(verdict.positive, false);
+});
+
+test("tool identity mismatch keeps the verifier fail-closed and emits field-only safe facts", () => {
+  const snapshotRoot = materializeMirrorSnapshot();
+  const manifest = structuredClone(mirrorManifest);
+  manifest.toolIdentities.node = "synthetic-foreign-identity";
+  const diagnostics = [];
+  const verdict = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot: mirror,
+    onDiagnostic: (event) => diagnostics.push(event) });
+  assert.equal(verdict.ok, false);
+  assert.ok(verdict.codes.includes(EXECUTION_CLOSURE_FAILURE.TOOL));
+  const identityFacts = diagnostics.filter((event) => event.kind === "identity-field")
+    .map(({ field, outcome }) => ({ field, outcome }));
+  assert.deepEqual(identityFacts.find((fact) => fact.field === "node"),
+    { field: "node", outcome: "mismatch" });
+  assert.equal(identityFacts.length, 8);
+  assert.equal(JSON.stringify(identityFacts).includes("synthetic-foreign-identity"), false);
+  const runner = fs.readFileSync(path.join(repoRoot, "scripts/stage_b_b5_3/run_one_bvid.mjs"), "utf8");
+  assert.match(runner, /verifyExecutionSnapshot\(\{\s*manifest,\s*snapshotRoot,\s*toolRoot,\s*onDiagnostic:/);
+  assert.match(runner, /toolIdentityDiagnostics\.push\(\{ field: event\.field, outcome: event\.outcome \}\)/);
+  assert.match(runner, /latchToolIdentityDiagnostics\(/);
+  assert.match(runner, /\.map\(\(\{ field, outcome \}\) => \(\{ field, outcome \}\)\)/);
 });
 
 test("O5: the public evidence accepts the new SAFE closure facts", () => {

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "navia-offline-source-causal-result/v1",
+  "recording": "recorded_after_completion_not_raw_test_log",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW-CORE",
+  "scope": "C4 B offline causal diagnosis, not media reproduction or native qualification",
+  "diagnosis": "docs/active/project/design/gc-stage-c-visual-workspace/242-source-observation-offline-diagnosis-2026-11-29.md",
+  "known": [
+    "Observation refusal precedes unusable provenance lookup for the exact binding",
+    "Callback refuses before invoking the consumption recorder",
+    "Secondary projector discards existing sanitized observation and transport facts",
+    "Different observer causes produce identical retained C4 stage signatures",
+    "Pure cache-hit-only control has a different initiating signature",
+    "Wrapped budget causes can still produce outer observation_absent"
+  ],
+  "originalC4UnderlyingException": "UNKNOWN",
+  "tests": {
+    "command": "node --test scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "exitCode": 0,
+    "passed": 33,
+    "failed": 0,
+    "newTests": 8,
+    "syntheticScenarios": 13,
+    "pendingProofCheckedBeforeConsumingFinalization": true,
+    "wrappedAndDirectProjectionEqualityAsserted": true,
+    "nativeSubprocessAndNetworkNotCalledAsserted": true,
+    "consumptionRecorderNotCalledAsserted": true,
+    "exactFixtureRootRemovalAsserted": true
+  },
+  "preparationNegativesPreserved": [
+    "Existing pytest entry refused partial operator guard authority; no native qualification run or guard bypass",
+    "First test fixture used placeholder software digests and was rejected; corrected to actual lawful software digest",
+    "Next fixture used empty authored credentials and was rejected; corrected with explicit synthetic fixture only"
+  ],
+  "finalChecks": { "executionControlExit": 0, "stagePacketExit": 0, "diffCheckExit": 0 },
+  "testPins": {
+    "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs": "9dcc7e4b9d6ffcdb4fa0c184de3e816dd8cc7953ae9d504185379cecdfff4d68",
+    "scripts/stage_b_b5_3/test/_fixtures/source_observation_causal.py": "78ee9d8ba7a537485c6525cbbfd21208c181625ff4abc2ec4fea585c13ddfb80"
+  },
+  "unchangedProductionPins": {
+    "yt_dlp.py": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db",
+    "source_producer_diagnostics.py": "a5418c2fabcaa26b6cc479cef7f40d0a3c0a7ba6cef3d7461a5a0fbd2fb5cce5",
+    "timeline_provenance.py": "2b830f8a2338235c5b2d500ec055e1bf59cb817f1052644d6a01e2ccb9a04b8c",
+    "secondary_qualification.mjs": "26edf7d477d0ca57a04841753389fff7d8b8d40374afc96ab22b87a6da46c22f"
+  },
+  "realOperations": 0,
+  "oldDisposedDataRead": false,
+  "productionSourceChanged": false,
+  "qualificationRulesRelaxed": false,
+  "originalUserConfigurationTouched": false,
+  "temporaryResources": "Synthetic roots automatically removed; exact empty failed-pytest bootstrap root inspected and removed",
+  "currentPreviewReady": false,
+  "stagePass": false,
+  "nextOwner": "Codex",
+  "nextAction": "Design versioned retention through one existing strict sanitizer; no guessed product patch or automatic real retry"
+}

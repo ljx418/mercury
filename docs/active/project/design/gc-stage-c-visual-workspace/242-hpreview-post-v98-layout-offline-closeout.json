@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-hpreview-post-v98-layout-offline-closeout/v1",
+  "status": "offline_behavior_ready_fresh_admission_pending",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v98-layout-proof-approval.json",
+    "sha256": "ece28f3345061891dcc024827a0d9cabaa548f8fe0218d7684b694fb3bec5fe8"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v98-execution-closeout.json",
+    "sha256": "de988d45392e8450d6a0f8994fc2103f61c3e67c4f3c14ef698d31ce2435677a"
+  },
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "5eaa89561c0f3bbe6f6d4ac5bbb3ef14daa21e0767c64c6df9aadb441b8c1054",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "216b4297a3b649205f694e3806d4f0ab99eca387c37228bc8669db2ddefa55c7"
+  },
+  "tests": {
+    "combinedNodePassed": 174,
+    "combinedNodeFailed": 0,
+    "exitCode": 0,
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "diffCheckExitCode": 0
+  },
+  "independentReview": {
+    "agentId": "01a25e71-855f-7f33-82c9-7810e9b88256",
+    "result": "READY",
+    "independent": true,
+    "lateMoveTimeoutAndAbortVerified": true
+  },
+  "actual": {
+    "browserStarts": 0,
+    "realProviderCalls": 0,
+    "cookieReads": 0,
+    "realMediaTasks": 0,
+    "liveAdmissionActivated": false,
+    "stagePass": false
+  },
+  "retryV98Allowed": false
+}

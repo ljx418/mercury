@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "navia-order6-local-qualification-closeout/v1",
+  "runId": "hpreview-o6-runtime-ready-20261212T151307Z",
+  "planSha256": "38fe7adfc81f1dd600a6624120147364c6ab931f39f7119dc5027732385cff71",
+  "reviewSha256": "45693b27eeeedb1c95d6440a54c28e87ee67544da6b9cd9f85977b13c8c8fb31",
+  "debitSha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8",
+  "supervisorExitCode": 0,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-local-supervisor-result/v1",
+    "runId": "hpreview-o6-runtime-ready-20261212T151307Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": true,
+    "failurePhase": null,
+    "operation": {
+      "schemaVersion": "navia-order6-local-qualification-worker/v1",
+      "status": "qualified",
+      "phase": "observed",
+      "ownedProcessesClosed": true,
+      "browserIsolationProved": true,
+      "brokerRuntimeBound": true,
+      "runtimeResult": {
+        "schemaVersion": "navia-order6-qualification/internal-v1",
+        "phase": "fixture_consumed",
+        "leaseMatched": true,
+        "fixtureMatched": true,
+        "diagnosticReached": true,
+        "leaseCredentialsReleased": true,
+        "taskCleanupProved": true
+      },
+      "effects": {
+        "runtimeStarts": 1, "browserStarts": 1, "publicIdentityRequests": 0,
+        "brokerRequests": 1, "privateClaims": 1, "providerRequests": 0, "graphRequests": 0,
+        "publications": 0, "uploads": 0, "videoNavigations": 0, "ordinaryAcquisitions": 0,
+        "asrRequests": 0, "retries": 0
+      },
+      "runtimeStartup": {
+        "spawnObserved": true,
+        "spawnFailed": false,
+        "bootstrapSent": true,
+        "readyAccepted": true,
+        "parentCode": null,
+        "childCode": "ready_sent",
+        "terminal": {"observed": true, "exitCode": null, "signal": "SIGINT"}
+      }
+    }
+  },
+  "qualificationPassed": true,
+  "userCookieRead": false,
+  "realOrder6Performed": false,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false
+}

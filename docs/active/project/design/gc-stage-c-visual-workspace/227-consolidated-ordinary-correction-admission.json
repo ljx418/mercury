@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "navia-consolidated-ordinary-correction/v1",
+  "atUtc": "2026-11-24T13:08:42.297Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "qualification225Terminal": true,
+  "resultSha256": "6781c8b1055e27224f3c9ba8afc43dab2545a6bfa570f0f385b7cad0d1440fca",
+  "writer": "Codex sole writer; ClaudeCode remains stopped; no dispatch",
+  "scope": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+      "beforeSha256": "814a6a54c695dbcc08c74b68940804c2434b00c31248954014199c39a8b36fe1"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "beforeSha256": "b0cd29bedb73d2ce67fad9bd49af23d237553ea19d4e311b68a3925f3f1f8572"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr4_preflight_harness.mjs",
+      "beforeSha256": "14ff68db95bc57e91b43693b266fd6601d3cdb171f74215eeb4572b486280651"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "beforeSha256": "84585bbb0c24cc157cf4983ecf1054f7dfdeef4aec28c017e19077195635bf78"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+      "beforeSha256": "4f808153064cb5a53fb979410acdc4db4b57d889e6d37e6ee55b5341ec78e20a"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "beforeSha256": "51f878a1697dd0a834063dea02580fc7e005a7c19fa1f72ad35d028fbd078371"
+    },
+    {
+      "file": "scripts/test_verify_v3_delivery_plan.py",
+      "beforeSha256": "a285b10cedd293fd677b4f91b84b786005fcd80c306e0f0bcc9468558297ca0d"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "beforeSha256": "ed2bcb6f6de2108518da30bdedcd3938f2ab2b05892d1a7b84815312457b4619",
+      "purpose": "Classify two new pure L1 modules and regenerate mechanical inventory only"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "beforeSha256": "7cfe9f161cbf1820bb1a2710378c1c2463f2811da46b9857b7648b0663e22065",
+      "purpose": "Classify two new pure L1 modules and regenerate mechanical inventory only"
+    }
+  ],
+  "newFiles": [
+    "scripts/stage_b_b5_3/test/preflight_runtime_clock.node-test.mjs",
+    "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs"
+  ],
+  "purposes": [
+    "Monotonic relative runtime deadlines and owned timeout disposal; same budgets",
+    "Declare complete immutable C3 runtime-loaded contract DATA in sealed execution closure",
+    "Restore explicit real-interpreter negative controls; benign Runtime boundary only when intended",
+    "Signal assertion and exact own-run cleanup oracle; do not count other runs as leaks",
+    "Coherent historical/modelled-transition governance test fixtures; validators unchanged"
+  ],
+  "prohibitions": [
+    "No guard/contract/threshold/budget changes",
+    "No old DATA access or prefix deletion",
+    "No live/browser/Provider until offline and independent readiness",
+    "No rerun unrelated full suites"
+  ],
+  "next": "Complete coherent corrections, focused L0/L1 then affected whole-module qualification; retain225 negatives and226 S5 pass",
+  "continuation": {
+    "atUtc": "2026-11-24T13:23:43.423Z",
+    "priorQualificationTerminal": true,
+    "priorResult": "docs/active/project/design/gc-stage-c-visual-workspace/229-ordinary-correction-actual-results.json",
+    "scope": [
+      {
+        "file": "scripts/test_verify_v3_execution_control.py",
+        "beforeSha256": "dfe5ab775a494b115026698a13c51c4eb04977860765b3f6178aaf8654916546",
+        "purpose": "Restore ONLY own227 added two lines to exact immutable freeze reference; preserve USER bytes"
+      },
+      {
+        "file": "docs/active/project/design/v3-test-policy.json",
+        "beforeSha256": "5eb443760e272d49ab978ce188dba92ab7903da14d0e8a6b433c9b5ea0bee8c8",
+        "purpose": "Inventory current compatibility adapter"
+      },
+      {
+        "file": "docs/active/project/design/v3-test-inventory.json",
+        "beforeSha256": "2f8d9ffcd340b4e6129bff291f8e280f77342120b1234250fd89f1f06dfa21f0",
+        "purpose": "Inventory current compatibility adapter"
+      }
+    ],
+    "newFiles": [
+      "scripts/test_verify_v3_execution_control_current_fixture.py"
+    ],
+    "purpose": "Explicit historical fixture adapter; inherit all frozen cases/unchanged validator; do not call old failed module passed or invent NA without independence"
+  },
+  "previewOperator": {
+    "atUtc": "2026-11-24T13:29:01.327Z",
+    "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+    "priorJobsTerminal": true,
+    "before": [
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "sha256": "546a6d6ce7ac122e7764f0b1dc6ec6f90623b2a0f9ea08f29d9baa43ed944912"
+      },
+      {
+        "file": "docs/active/project/design/v3-test-policy.json",
+        "sha256": "5eb443760e272d49ab978ce188dba92ab7903da14d0e8a6b433c9b5ea0bee8c8"
+      },
+      {
+        "file": "docs/active/project/design/v3-test-inventory.json",
+        "sha256": "c130e82120e58b78340d9dc0e9c68520c942c9af9484cbe6fcdab9859acaec73"
+      }
+    ],
+    "newFiles": [
+      "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+    ],
+    "design": "Optional explicit NONCANDIDATE order5 preview mode in same runner, after complete v2 display/capture, existing owners retained. Existing sealed preparation may compose source+verified99 in a fresh owned tree, no repo generatedtree edits. Prepared interpreter explicitly consumed in preview mode. Existing normal UI confirms one graph; one-shot durable operator guard narrows scope, shared8 remains product authority; normal companion session renewal for exact pending cancellation; bounded2h hold and exact existing finalizer.",
+    "prohibited": [
+      "No candidate aggregate/sourceCompletion/semanticReview/PASS",
+      "No second browser/Runtime/cleanup owner",
+      "No TEST_ONLY hooks for actual preview",
+      "No source/build/runtime inputs other than qualified current bindings",
+      "No new contract/threshold/budget/guard changes",
+      "No live before focused proof and concentrated noncontributor review"
+    ],
+    "lookahead": "Read-only Codex Turing01a20daf, no source contribution/acceptance; terminal design findings received"
+  }
+}

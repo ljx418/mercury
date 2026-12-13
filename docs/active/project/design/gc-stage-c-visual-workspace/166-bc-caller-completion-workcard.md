@@ -1,0 +1,11 @@
+# SAME24 B/C Caller Completion
+
+Actual USER active goal explicitly selects optionA after164/165; USER152 Codex takeover retained. Source161/guards verified, exact SAME24 scope unchanged. Codex sole writer; no new Claude/implementation dispatch. Read causal165 before edits.
+
+B: include exact prepared intents in atomic failure and faithful old-interruption recovery. Only validated observed no-entry receipts; no fabricated sequence/admission/refund. All actual secondary close callers retain captured token; test real adapter observer refusal before admission, inspect both consumers before secondary close, real interrupted prepared recovery.
+
+C: declare layout final as planned, persist owned only after successful link and exact worker/intent compare-and-swap; persist unexpected on EEXIST, never adopt by digest; planned existing final after interrupted settlement is UNKNOWN and retained. Internal vocabulary matches existing graph install protocol; no public schema/threshold/budget change. Replies/committed pointers require owned, cleanup proves declaration identity separately and only unlinks final for owned. Known foreign target stays untouched; stage/charge settle only with owned effect absence.
+
+Healthy and recovery retirement use ONE shared exact save/raw-byte effect, including prior save/hash/path/reservation, store fence for byte effects and capacity outside lock. Live handler permitted only by its captured save token/PID/start; must not complete/release its unique save slot before final response transaction. Recovery requires closed/dead owner. All postclaim failures still close/reconcile/retry revoked purge. Test actual live prior-file replacement, same-byte link collision, planned link-persistence interruption, and ordinary valid replacement. Preserve prior cases/UNKNOWN.
+
+Existing42 ordinary Python environment and unchanged guards/HOME+XDG; only affected L0/L1, final two-file gate after all known rows complete. Use apply_patch only. No target private/L2/full Runtime/frontend/StageB/relay/native/live/Provider/Cookie/browser/media/Git/install/new environment. New429 STOP. No frozen governance verifier edit; legacy owner admission incompatibility remains explicitly negative. Source HOLD after return, then original noncontributor actual review and checkpoint; no PREVIEW-FULL/L3/stage PASS. Nov27 duty unchanged.

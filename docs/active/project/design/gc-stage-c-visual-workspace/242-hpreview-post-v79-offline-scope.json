@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-hpreview-offline-causal-scope/v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "coordinate": "V3 / Stage C / H-PREVIEW / post-V79 continuity and admission",
+  "predecessorRunId": "gc-b6b-20261208T092838Z",
+  "workpack": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v79-continuity-and-admission.md",
+  "lanes": {
+    "productContinuity": {
+      "baselinePins": {
+        "apps/chrome-extension/src/contentBridge.ts": "d8b22fc85547f8929a3be91c40ae985b476147931f91b166434ee85a4b8e4a38",
+        "apps/chrome-extension/src/contentBridge.test.ts": "1b3c4c6f988fa92e6778fa6d2a5b8f8f8e4b723d5bdf459846e0f70cd6d4eebd",
+        "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter.ts": "c7f50a5c92ce6fa564242d19ff700b16e9af22030bc6302c79f9144716895978",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "f4cbde3f21ce5ff0a08c5c42b8788f1dafe83b0b2985dfd242171d380237f6b6",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaLongArticleSeekBinding.test.tsx": "9cdfbf374c5ea51930bc6d84e219e13e8bc1024dedeceb7e8c70584934c949f8",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaSeekCore.test.ts": "9c5cf3a48a4c8ebf003d9b011550f3cc16808d4e3aa887a7c47f45bac3e6e3d9",
+        "apps/chrome-extension/src/modules/media_companion/product/MediaTimelineCore.test.tsx": "3b9960416095297e56f8249e9ebf228d71b0c47818a4e3590c8b0e140b06790f",
+        "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts": "168080780ebb0d105d15661cfb739a5323c16bbd43818c6e758733317d1566f3",
+        "apps/chrome-extension/e2e/v3-b6ae-local-player.mjs": "e7e08028c395e4e29f88427bfe088c5f80cdb91b942ff0a8dd1bc101084c7e3b"
+      },
+      "allowedNewFiles": []
+    },
+    "admission": {
+      "baselinePins": {
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "6992b047a4b305825659965fa46c5ccb38eff11ad28bf6b6ab24483c661551c4",
+        "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "ff7b974f11a7139442cb237463894191295351108df382b4eb910ecf2ed70eb2",
+        "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "3fd8ae39123258cd7b0717ebbb5daaa69a6cc40fe73fd30dc04fc721aa16b24d",
+        "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "26360e587ffd7633bb96724019e3f67a471504effa6cce7ea4530d60f3458dcf",
+        "scripts/verify_v3_execution_control.py": "e82572ec5f32a9b70b8e9706c7ba13b2d0d815659abfa58f9e6650eea22b9166",
+        "scripts/verify_v3_stage_packet.py": "9d7aba6d2ccc737d2286c8be054ea620b1644988d31db56b5641187b07d11587",
+        "scripts/test_verify_v3_execution_control.py": "6636eb6aa1cbc8fb8a4664b072e18a74d55d0c53755b9d890f74d6a86dc7185e",
+        "scripts/tests/test_verify_v3_stage_packet.py": "896a0fcfa63d923c6aa331635e7afd49442bc0108b797d1cb1ea7dadbfb75109"
+      },
+      "allowedNewFiles": [
+        "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs"
+      ]
+    },
+    "coordinatorRegistrationOnly": {
+      "baselinePins": {
+        "docs/active/project/design/v3-execution-control.json": "b59766c62fc3162c1c3aa6af8f0c7e21b4428c378090aecabf713eff023c4d96",
+        "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "e563aff6c94c218800a1f477fe25d38a87722f7accf0278d3a1037130472bcf4",
+        "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "3cb829e5f116d24fa21f5449fd78c22917b1d681043166fc7c210e8c596e9354"
+      },
+      "allowedNewFiles": []
+    }
+  },
+  "protectedBaselinePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "cd745983b14b31691f117fcb48c84a02a37e43618d0da52143d0ae0077e8b7ff",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "ce3a54ea4f573cb605cbcaf32d7908a4eeb6dabd1b0f529d1492e1dcea39da91",
+    "scripts/stage_b_b5_3/lib/preview_desktop_delivery.mjs": "7d3da48a20d83b37eb6e110415f2a279d300d0d177b453bfc2baceee95d13c1e",
+    "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs": "e6613c46d4db1d9ad08950f26e2610743881a6f1e1958cf142cb1c72253d0a5a",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "8b3be049eac45a75bc92e7d1926b341171819789b0386746eabd33d8ec9ae08c",
+    "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/bilibiliPageState.ts": "2d4629ee912d7a127e3cbd3273722cfa869460575866f12fe5418e82d2366e0d",
+    "apps/chrome-extension/src/modules/media_companion/tests/BilibiliMediaPortalAdapter.test.ts": "f784f20f8ad1ffb79e8e4ed6365e5b5662a7a1d9792bd67c1c9b7f5d25fdff51",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v79-mapping-material.json": "e6e966d978c8ce63d51e1c926f93b7c45d65e69336abc5139ea6508165f6dba1",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T092838Z/preview-terminal.json": "ccaf3a3417a8876ada49ba73b7329b0868d5ff596b29b1b79f264a587c830235",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261208T092838Z/controller-exit.json": "cfbfcb3dfe6a1a555c9bfe66ccac1745bc0272f16f93186482fd5637b9d91fa0",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v79-reviewed.json": "e3d9deae4380a2ab4240cf28be28db33fa8e0358128f62a4afadd9ab54e17c4e"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "invariants": [
+    "Implement one post-V79 admission profile using current custody, claim and delivery owners; preserve historical profiles and all existing effect limits.",
+    "Correlate one command and subsequent observation to the actual element written; fail closed on replacement, supersession and missing or invalid token. Never persist or report the token.",
+    "No public contract, tolerance, mapping, graph budget, provider selection, retry, substitution or source policy changes.",
+    "Offline typecheck, targeted tests and one production build only in owned staging with no effects. A build is not browser qualification. Future local qualification and dual preview require a fresh actual decision and separate counts."
+  ],
+  "doNotExecute": true
+}

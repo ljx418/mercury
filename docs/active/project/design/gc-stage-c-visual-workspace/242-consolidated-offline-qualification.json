@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-stage-c-offline-qualification/v1",
+  "owner": "Codex",
+  "stage": "Stage C",
+  "sourceReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-11-30.json",
+  "sourceReviewSha256": "a03d709e71a414301aa189324fe8953dc3410c1db697a53ba343ab6c44193cf6",
+  "bootstrapPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-consolidated-qualification-bootstrap-plan.md",
+  "bootstrapProof": "docs/active/project/design/gc-stage-c-visual-workspace/242-bootstrap-verified-and-disposed-2026-11-30.json",
+  "implementationAllowed": false,
+  "visibleActionAllowed": false,
+  "providerRequestsMaximum": 0,
+  "cookieReadsMaximum": 0,
+  "userMediaTasksMaximum": 0,
+  "graphRequestsMaximum": 0,
+  "syntheticHeadlessBrowserMaximum": 1,
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+  "maximumRootLifetimeSeconds": 7200,
+  "serialHeavyJobs": true,
+  "matrix": [
+    {"id": "runtime", "command": "original guarded carrier -> pytest tests/", "initialStatus": "NOT_RUN"},
+    {"id": "frontend", "command": "npm run typecheck; npm test; npm run build; npm run build:e2e, sequential", "initialStatus": "NOT_RUN"},
+    {"id": "harness", "command": "node scripts/stage_b_b5_3/test/run_offline_suite.mjs --phase=preview", "initialStatus": "NOT_RUN"},
+    {"id": "other-offline-modules", "command": "Inventory-to-command reconciliation for remaining scripts, contracts, extension e2e-lib; L3 excluded, explicit N/A needs agreement", "initialStatus": "NOT_RUN"},
+    {"id": "interaction-and-private-recorder", "command": "Same-build viewports, keyboard, old tasks, frame/seek and eligible private recorder qualification; synthetic/native versus real facts kept separate", "initialStatus": "NOT_RUN"}
+  ],
+  "limits": "No production browser/user profile, no external request or real media; a synthetic loopback headless browser is allowed only for the existing webpage-readiness L2 fixture. Preserve frozen guards and all negative results. One new root per qualification lifecycle, no disposed-root reuse. Full checks once after source freeze; affected reruns only after grouped corrections.",
+  "grantsRealPreview": false,
+  "stagePass": false
+}

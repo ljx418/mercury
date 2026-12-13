@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "navia-p2-stage-correction-source-held/v1",
+  "atUtc": "2026-11-21T07:06:50.342Z",
+  "taskId": "task_daa0e2ee36e5",
+  "dispatchId": "ctx_1c275d511064",
+  "workerDone": "msg_10083b3e1b9e",
+  "reportedOutcome": "succeeded_STATIC_only_NOT_accepted",
+  "before": "docs/active/project/design/p2-offline-recovery-2026-11-20/39-stage-correction-before-admission.json",
+  "afterPins": {
+    "run_once.py": "05c73fa067812b7b8be8144e2c84c14a9276c73bab5f49ac807ac2ded3e37ea4",
+    "recorder_test.py": "806b6fe8a500dc57c6e2c6532ff4fdc208fe34ee3f773683cb00021e6c12d220",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "f038269fccd810b5f2718c4ac52726a63c683a84d052e6d0bac9e3c28335af40",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "87650f1a51800e7f3f34ff066305f7e4a6330414afc78882c341bea7c3aa64fd",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "488d86f0a92be69ee43ccb28c151b3994bf713f1561d3bd74051d9631d6eb70e",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "2f9642bd92ba18d956d099e8ecce209723d92e56184e6cea3b43e297eb7c9659",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "de2582a12963bd700c5a45bd3f4e8f3031f19025ef819c01f9b9e76866666739",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "28a956ffec1eb2b7e1dc6c168a3e0716ee83c8c0b55d665e5f3dca6a5fc6ab94",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "b6bd4a29f66eebc7cca25356074ebe6de907cb46a5ec232c791a4e4b803f00f9",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "3c5f4b684c1c1ac8ae34cf311014e8883bfa4b494af61b68f8230681aafc3182",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "ace90a54ff02be10846b1199c18ed77677feff8dfd38e06257e8a07faf3ac374",
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "e38c204546f1b351aa0e39c577989f005eae50f8be035ea68081cb18943e7cfa",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386"
+  },
+  "all16ActualBeforeAfterMatched": true,
+  "protected8ActualMatched": true,
+  "sourceHeld": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "privateReportSha256": "b970a8c12018311fcaa3ca4595422b97c8915032061044d779d09b9eefd55496",
+  "privateReportModeVerified": "0600",
+  "privateReportOwnerVerified": 1000,
+  "privateReportIsDataOnlyReported": true,
+  "staticChecksReported": {
+    "nodeCheck": {
+      "command": "node --check <each of the fourteen changed MJS paths>",
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pythonAst": {
+      "command": "ast.parse(source) without import and without bytecode",
+      "exits": [
+        0,
+        0
+      ]
+    },
+    "scopedDiffCheck": {
+      "command": "git diff --check -- scripts/stage_b_b5_3/ apps/chrome-extension/e2e/",
+      "exit": 0
+    },
+    "targetImports": 0,
+    "targetTests": 0,
+    "privateMain": 0,
+    "wrapper": 0,
+    "preparePreflightRunnerSequencer": 0,
+    "liveOrWindowsChromeRuntimeProviderNetworkCookieKeyModelMedia": 0,
+    "gitActions": 0
+  },
+  "payloadsReported": {
+    "BENIGN_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "1f0724203b74314344c129bce232607eaef5dd950de050537a50a300b924d48a",
+      "changed": false
+    },
+    "RELEASE_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "75a5e8e0bb37d632f600f1902e74cba4b057d13d661f63d8c59fc56bac057701",
+      "changed": false
+    },
+    "RECORDER_WORKER_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "3d92c89493affe6c97149351b06e70800d161f530af2e50850f2b5853b3839fe",
+      "changed": true,
+      "note": "the group-leader, finalization, finalization_refused_stop_intent, after_spawn_intent, fail_lifecycle and main barriers"
+    },
+    "CONTROLLER_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "0fd6e77d06fb6a1636337cbb7a0a7dd42965a7a6cbd825747502a5afe5cba6a8",
+      "changed": true,
+      "note": "the retained recorder custody"
+    },
+    "FLOW_SCENARIO_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "7e9ad213ce496d9b0328caa183482fe00641b4d698f8f55d43d0bf10af2878be",
+      "changed": true,
+      "note": "the REAL production preflight composition"
+    },
+    "BENIGN_CHILD_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+      "changed": false
+    },
+    "BENIGN_RUNTIME_CHILD_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "f9f3603860042a1ff37d69da93f4abec2d0d7b346d1fdbca550ae1aabc64e5e1",
+      "changed": true,
+      "note": "the benign owned Runtime child of the production preflight"
+    },
+    "BENIGN_OWNED_CHILD_PROGRAM": {
+      "file": "test/_fixtures/b6l_browser_scenario.mjs",
+      "sha256": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+      "changed": false
+    }
+  },
+  "limitations": [
+    "NOTHING here is a PASS: no target test ran, no guard ran, no private qualification ran, no candidate was admitted and no visible candidate, host, sentinel, B7 or Stage C happened.",
+    "Every case named in this return is a case that was WRITTEN, not a case that was executed. The static checks prove parsing and identity only.",
+    "The source is a HOLD for the coordinator's concentrated NONCONTRIBUTOR readiness and the separately bound source, module, literal and guard runs. Volta and Anscombe contributed the design and cannot sign this delta.",
+    "The real production preflight is exercised with a NAMED benign owned Node child and the doubled OS, network, metadata, ACL and credential boundaries. No uvicorn, media, browser, provider or network service is started and no real user credential is read.",
+    "The benign Runtime child binds the frozen product Runtime port. A port that is already taken by another process makes the case negative instead of reusing a foreign listener.",
+    "The control file benign payload hash 89ae8de2 does not match the current BENIGN_PAYLOAD 1f072420. The fresh qualification binding must freeze the CURRENT hashes of every literal of this return.",
+    "The private recorder still REFUSES before the spawn when the owner cannot establish its own session and is not the pytest harness. That is a real behaviour change of the live entry and the coordinator should confirm it before a visible candidate.",
+    "The APPENDED extension e2e helper (apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs) CHANGED: the extension scope is not unchanged and the required affected browser consumers must run.",
+    "The previous repository report of the earlier chain stays where it is: the location deviation, the prior failures and the UNKNOWN history are preserved and not rewritten.",
+    "The history is retained: the prior 429 stop, the two refused attempts, the Edit method deviation, the spent operation 313 and its UNKNOWN original exit, the old lateness, NONCOMPLIANT and negative records and the Nov-27 deadline are unchanged."
+  ],
+  "methodDisposition": {
+    "status": "NONCOMPLIANT_out_of_scope_helpers",
+    "writerDisclosureRetained": true,
+    "helpers": [
+      {
+        "file": "/tmp/navia_tools/body.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the worker_done body draft of the 2026-11-20 eleven-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 1836,
+        "sha256": "68f3e0b24a215ff78442c07e48ea2fafe8895a8d1375070b52f632333b3354d5"
+      },
+      {
+        "file": "/tmp/navia_tools/body1.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the first part of the 2026-11-20 eleven-file body draft",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 794,
+        "sha256": "2aea13c1a9e2a6d607d3543ff17640240fd9e403b5b6f66cea94b1dcf14834a5"
+      },
+      {
+        "file": "/tmp/navia_tools/body2.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the second part of the 2026-11-20 eleven-file body draft",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 472,
+        "sha256": "46569df8c8e68a8dab74d55a640c7fc3f0730c0f8c8a956fa5040b3e71e5c9c8"
+      },
+      {
+        "file": "/tmp/navia_tools/body3.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the third part of the 2026-11-20 eleven-file body draft",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 570,
+        "sha256": "f7792d03ef645ade8992e31b6c937c97639c8b65482905b704001fbe2bc37871"
+      },
+      {
+        "file": "/tmp/navia_tools/body16.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the worker_done body draft of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 1871,
+        "sha256": "6099f0cfa9ed12eca34a5f62ed3f4c9883ae1ac71d69fde9479540bd12cf85ae"
+      },
+      {
+        "file": "/tmp/navia_tools/body_sr.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "the worker_done body of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 2974,
+        "sha256": "8b924cfff1d7a4aeae15ad89f0beba022fe7684815de1851fc185de103d0b3f0"
+      },
+      {
+        "file": "/tmp/navia_tools/lit.py",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "hashing the module level literal payloads of the private suite",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 408,
+        "sha256": "8d1b4cd40fcd03c6644547a75a76ef79c6c19c5b4d2e889897d42d0da3fc7cb6"
+      },
+      {
+        "file": "/tmp/navia_tools/lit.mjs",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "hashing the module level literal payloads of the Node suite",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 694,
+        "sha256": "5ebdb5ab6e93f381ea5ec3d057f198072c21606a18a642af16281308eb7218a9"
+      },
+      {
+        "file": "/tmp/navia_tools/merge.mjs",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "assembling the data-only report of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 537,
+        "sha256": "4454bca368e2e9d6a5a7872120f86a177b8081c7b80fe1556e50399050f847d9"
+      },
+      {
+        "file": "/tmp/navia_tools/merge_sr.mjs",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "assembling the data-only report of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 722,
+        "sha256": "286787806cb3ba1485773615fafa5c5e76120a6ac2e88b4d838ff197a9a863ee"
+      },
+      {
+        "file": "/tmp/navia_tools/verify_sr.mjs",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "verifying the sixteen AFTER hashes of THIS chain against the report",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 2446,
+        "sha256": "f25a913f559acab0ea96c255e957ecc1152149c2e994e21539bb4a4b30414148"
+      },
+      {
+        "file": "/tmp/navia_tools/p1.txt",
+        "typeReported": "data-only text",
+        "purposeReported": "a scratch probe of the apply_patch executable",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 5,
+        "sha256": "4a2fcf306f5cc696a98d87951529d4546fd3bf7552bddcba0ff08f01488b18f0"
+      },
+      {
+        "file": "/tmp/navia_tools/rep1.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 5066,
+        "sha256": "af281505cd6c3a3a3224a0a39d40b4faee4ef27c792f18589df66cd3226bd309"
+      },
+      {
+        "file": "/tmp/navia_tools/rep2.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 5826,
+        "sha256": "8b8451c9fc525d88a98c37d7dc2d82bcd3b28d4d9e0c5fe5c8b0cebfa061b761"
+      },
+      {
+        "file": "/tmp/navia_tools/rep3.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 3415,
+        "sha256": "28f7813fb7ea86088c410bd014663667cf9d1ae70ef8a0b7476e319bbb10a273"
+      },
+      {
+        "file": "/tmp/navia_tools/rep4.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 2721,
+        "sha256": "0b3d862816d0814b3f5c316cef44bced74d12070f46c4d9a342cef477cc0598a"
+      },
+      {
+        "file": "/tmp/navia_tools/sr1.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 4982,
+        "sha256": "725fe294a95f583b5624de21279bf2a92c93061dbbbe24d52af3717235f334a2"
+      },
+      {
+        "file": "/tmp/navia_tools/sr2.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 3414,
+        "sha256": "f81c2b756b13cbd3d1bf9b162ae9acc3efc04392ec43763e2d79e9146e4c05d3"
+      },
+      {
+        "file": "/tmp/navia_tools/sr3.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 6104,
+        "sha256": "9c205083ac5b8c96725ba13a06c3075e0def29a7d760a0e694c33a000a9d92c0"
+      },
+      {
+        "file": "/tmp/navia_tools/sr4.json",
+        "typeReported": "data-only JSON part",
+        "purposeReported": "the report part of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 10101,
+        "sha256": "5d05d86c9b7172bb20dc36f8972e5e5bf8015f628608a6581b1d6f20ae1449db"
+      },
+      {
+        "file": "/tmp/navia_tools/send.sh",
+        "typeReported": "non-executable CLI invocation draft",
+        "purposeReported": "the worker_done command of the 2026-11-20 eleven-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 866,
+        "sha256": "a1b04c46bb8027ca74bc94ab745cc68dfa0ec06f87fd9fe986584ed1109d2a65"
+      },
+      {
+        "file": "/tmp/navia_tools/send16.sh",
+        "typeReported": "non-executable CLI invocation draft",
+        "purposeReported": "the worker_done command of the 2026-11-20 sixteen-file chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 1100,
+        "sha256": "5e001dddf5063cf4b19899c9b1a1d4419e5bdc7e45e72bfaa3032f54b3ff4944"
+      },
+      {
+        "file": "/tmp/navia_tools/send_sr.sh",
+        "typeReported": "non-executable CLI invocation draft",
+        "purposeReported": "the worker_done command of THIS chain",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 1157,
+        "sha256": "2318a7bb3b4679c18a75a8011ab5b89c82fe27f1a326e8719e921077d70928cd"
+      },
+      {
+        "file": "/tmp/navia_tools/t1.py",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "a scratch probe of the file writer",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 12,
+        "sha256": "0ca9091eb4e31fb1ab24c8c5de92a08e4e5f402919f82ea3ca784f38534f03f3"
+      },
+      {
+        "file": "/tmp/navia_tools/t3.py",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "a scratch probe of the AST reader",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 203,
+        "sha256": "d845a5f283d44ac99b025bc81c72f2a5f1d37821702eb1e63e748f854bf6e8bc"
+      },
+      {
+        "file": "/tmp/navia_tools/t5.py",
+        "typeReported": "non-executable helper script",
+        "purposeReported": "a scratch probe of the AST reader",
+        "present": true,
+        "isRegular": true,
+        "symlink": false,
+        "uid": 1000,
+        "mode": "644",
+        "bytes": 529,
+        "sha256": "9d4d7e14a544e78067baa5a9e93b9bf22deee45dfeb1b5fa229f57a1c619f45b"
+      }
+    ],
+    "actualRegularCount": 26,
+    "modeDoesNotProveNeverInterpreted": true,
+    "contentsNotExecuted": true,
+    "deletionPerformed": false,
+    "broaderCustodyClaimed": false,
+    "technicalAcceptanceSeparate": true
+  },
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "independentReady": false,
+  "behaviorPass": false
+}

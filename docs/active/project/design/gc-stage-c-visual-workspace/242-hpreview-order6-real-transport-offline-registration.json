@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-hpreview-order6-real-transport-offline-registration/v1",
+  "decision": "offline_implementation_only",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-real-transport-next-admission.md",
+    "sha256": "476fc286ba3da8ccd58d16b6ea15b00f945d88b2ac49de0904a245f91421dac8"
+  },
+  "syntheticPredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+    "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+  },
+  "syntheticPredecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+    "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs"
+  ],
+  "externalActionsMaximum": 0,
+  "cookieInputAuthorized": false,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-order6-transport-registration/v1",
+  "decision": "exact_offline_implementation",
+  "userDecisionDate": "2026-12-12",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-order6-transport-workcard.md",
+    "sha256": "ee05bc5115b781e5446b592d8645e413eb6719aa55fc07b880ec5aa5ec940195"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/credential_transport.py"
+  ],
+  "allowedTestFiles": [
+    "services/local-runtime/tests/test_v3_yt_dlp_downloader.py",
+    "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

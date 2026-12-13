@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import re
@@ -22,6 +23,7 @@ from .diagnostics import (
     TRANSPORT_ERROR_FAMILY_UNKNOWN,
     candidate_contract_requirements,
     candidate_contract_trustworthy,
+    classify_incomplete_concept_finish,
     evidence_capacity_diagnostic,
     stage_b_candidate_shape_violation,
     validated_upstream_status,
@@ -42,6 +44,17 @@ _MAX_EVIDENCE_ITEMS = 240
 #: regeneration by the SAME selected Provider consumes it. The bound is
 #: exposed in the receipt's request count and in the tests.
 _STAGE_B_MAX_REQUESTS = 8
+
+#: The bounded read of ONE provider response body.
+MAX_PROVIDER_RESPONSE_BYTES = 65536
+
+#: The strict tool of the concept graph wire.
+CONCEPT_GRAPH_STRICT_TOOL_NAME = "submit_concept_graph"
+
+#: The BOUNDED close of ONE owned concept transport: the abort of a
+#: cancelled or expired send is observed under this wait and a close that
+#: cannot be proved leaves the finality UNKNOWN.
+_CONCEPT_CLOSE_TIMEOUT_SECONDS = 30.0
 
 SYNTHESIS_STYLES: dict[str, dict[str, str]] = {
     "concise": {
@@ -118,6 +131,24 @@ def _canonical(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
+def _request_body_bytes(request: Any) -> bytes:
+    """The EXACT bytes that the transport sends.
+
+    The bytes are built ONCE and the same content is handed to the HTTP
+    client, so the durable intent is bound to the request that leaves
+    the machine and never to a serialization guess.
+    """
+
+    return json.dumps(
+        request, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8")
+
+
+def _request_body_sha256(request: Any) -> str:
+    """The digest of the BYTES that the transport sends."""
+
+    return hashlib.sha256(_request_body_bytes(request)).hexdigest()
+
 def _validated_response_body(body: Any) -> tuple[Any, Any, Any]:
     """The VALIDATED containers of ONE upstream response body.
 
@@ -184,6 +215,36 @@ def _parse_json_object(value: str) -> dict[str, Any]:
     raise json.JSONDecodeError("object not found", candidate, 0)
 
 
+class _ObservedExit:
+    """The OWNED context of ONE resource with its NORMAL exit observed.
+
+    The fact is captured AT the exit boundary: an exit that raised or
+    that was cancelled is never a normal return, and the exception of
+    the exit is never swallowed.  A task that is merely DONE is never a
+    proof.
+    """
+
+    def __init__(self, resource: Any, facts: dict[str, Any], key: str) -> None:
+        self._resource = resource
+        self._facts = facts
+        self._key = key
+
+    async def __aenter__(self) -> Any:
+        return await self._resource.__aenter__()
+
+    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> Any:
+        try:
+            result = await self._resource.__aexit__(exc_type, exc, tb)
+        except BaseException:
+            # The exit of the OWNED resource RAISED: the close of the
+            # resources is not proved.
+            self._facts[self._key] = False
+            raise
+        # The exit of the OWNED resource RETURNED NORMALLY.
+        self._facts[self._key] = True
+        return result
+
+
 @dataclass(frozen=True)
 class GroundedSynthesisReceipt:
     provider_id: str
@@ -211,10 +272,17 @@ class MiniMaxGroundedSynthesisProvider:
         self,
         provider: dict[str, Any],
         client_factory: Callable[[], httpx.Client] | None = None,
+        async_client_factory: Callable[[httpx.Timeout], httpx.AsyncClient] | None = None,
     ) -> None:
         self.provider = provider
         self.client_factory = client_factory or (
             lambda: httpx.Client(timeout=180.0, follow_redirects=False)
+        )
+        # The C3 wire is an ASYNC transport: its client factory is the
+        # ONLY seam of the network boundary, so a test can double the
+        # HTTP exchange without replacing the adapter itself.
+        self.async_client_factory = async_client_factory or (
+            lambda timeout: httpx.AsyncClient(timeout=timeout, follow_redirects=False)
         )
         self._requests: list[bytes] = []
         # GC-B6Q: the DURABLE outbound attempt observer. It is called
@@ -231,6 +299,18 @@ class MiniMaxGroundedSynthesisProvider:
         # The redacted per-stage diagnostics of this adapter instance. They
         # are an INTERNAL record: they never reach a public envelope.
         self._stage_b_diagnostics: list[dict[str, Any]] = []
+        # The OBSERVED count of the actual HTTP entries of this adapter.
+        self._http_entries = 0
+        # The OBSERVED facts of the OWNED transport of THIS send: the
+        # actual HTTP entry, the completion of the body and the teardown
+        # of the response and of the client.  A task that is DONE is not
+        # a close proof: the teardown of the owned contexts is.
+        self._transport_observations: dict[str, Any] = {}
+        # The narrow completion callback of THIS send: it collects the
+        # OWN exit facts of the actual child when the bounded close could
+        # not prove the finality.  It is never a watchdog and it never
+        # waits.
+        self._late_completion: Callable[[dict[str, Any]], None] | None = None
         # The ACTUAL transport facts of THIS adapter instance: the
         # validated upstream status and the closed error family of every
         # real send, in the real send order.  It is an INTERNAL record.
@@ -259,7 +339,600 @@ class MiniMaxGroundedSynthesisProvider:
         self._attempt_observer = observer
         self._attempt_baseline = max(0, int(baseline or 0))
 
-    def _record_outbound_attempt(self) -> None:
+    def bind_late_completion(
+        self, callback: Callable[[dict[str, Any]], None] | None
+    ) -> None:
+        """Bind the completion callback of the EXACT send of this adapter.
+
+        The callback is invoked with the OBSERVED facts of the owned
+        contexts when the actual child of this send finishes.  It is a
+        notification and never a wait: there is no unbounded await, no
+        extra loop and no watchdog.
+        """
+
+        self._late_completion = callback
+
+    async def generate_concept_graph_v1(
+        self, *, request_bytes: bytes, deadline_ns: int, response_profile: str | None = None,
+        require_http_200: bool = False, before_http: Callable[[], None] | None = None,
+    ) -> dict[str, Any]:
+        """The bounded single completion of the CONCEPT GRAPH.
+
+        It bypasses every generic retry, repair and extraction of the
+        ordinary synthesis: the request bytes are sent AS THEY ARE, the
+        response is read as bounded RAW bytes and it is parsed strictly
+        afterwards.  The durable attempt observer is called immediately
+        before the send, so the attempt is charged even when the response
+        is lost.
+        """
+
+        self._concept_response_container(response_profile)
+        if self._attempt_observer is None:
+            raise MediaTaskStoreError(
+                "CONCEPT_ATTEMPT_JOURNAL_INVALID",
+                "The durable attempt observer is not bound.",
+                status=409,
+            )
+        # The FRESH observation record of THIS send: it is initialized
+        # BEFORE the observer, the admission and the early cutoff, and it
+        # is bound to THIS send: the facts of a later request never write
+        # into it and the late facts of this send are never read from
+        # the state of a later one.
+        record: dict[str, Any] = {}
+        # The OBSERVED facts of THIS send: the count of the actual HTTP
+        # entries and whether the close of the owned transport was
+        # proved.  They are the facts of the boundary, never of the
+        # admission.
+        self._http_entries = 0
+        headers = {
+            "Authorization": f"Bearer {self.provider['apiKey']}",
+            "Content-Type": "application/json",
+            "Accept-Encoding": "identity",
+        }
+        # The durable observer carries the digest of the BYTES that are
+        # about to be sent: the admitted intent is bound to the actual
+        # request and never to an in-memory payload that resembles it.
+        self._attempt_observer(hashlib.sha256(request_bytes).hexdigest())
+        # The ABSOLUTE cutoff is measured FROM THE ADMISSION: the time
+        # that the synchronous admission consumed is part of the budget.
+        remaining = max(0.0, (int(deadline_ns) - time.monotonic_ns()) / 1_000_000_000)
+        if remaining <= 0:
+            error = MediaTaskStoreError(
+                "CONCEPT_PROVIDER_TIMEOUT", "The operation cutoff expired.", status=504
+            )
+            error.observed_transport = self._observed_transport("timeout", record=record)
+            raise error
+        started = time.monotonic()
+        # The completion callback of THIS send: it is captured HERE and
+        # never read from the adapter again, so a LATER request that
+        # binds its own callback never takes the late facts of this
+        # send.
+        late_callback = getattr(self, "_late_completion", None)
+        transport = asyncio.ensure_future(
+            self._read_concept_response(
+                request_bytes=request_bytes,
+                headers=headers,
+                deadline_ns=deadline_ns,
+                remaining=remaining,
+                record=record,
+                **({"before_http": before_http} if before_http is not None else {}),
+            )
+        )
+
+        def _late_done(task: Any) -> None:
+            """The narrow completion callback of the OWNED child.
+
+            The exit facts of the OWNED contexts are the facts of THIS
+            send: they are read from the request owned record and never
+            from the state of a later request.  A task that is DONE is
+            not a close proof: the teardown of the owned contexts is.
+            """
+
+            try:
+                if task.cancelled():
+                    reason = "cancelled"
+                else:
+                    # The exception of the child is retrieved safely and
+                    # it is never re-raised here.
+                    reason = "failed" if task.exception() is not None else "completed"
+                if not callable(late_callback):
+                    return
+                late_callback(self._observed_transport(reason, record=record))
+            except Exception:  # noqa: BLE001 - the custody stays retained
+                pass
+
+        try:
+            transport.add_done_callback(_late_done)
+        except Exception:  # noqa: BLE001 - a missing callback never breaks the send
+            pass
+        try:
+            # The ABSOLUTE cutoff covers the awaited send AND the read: a
+            # response that dribbles past the cutoff is cancelled by the
+            # OWNER of the await, never by an unowned background watchdog.
+            async with asyncio.timeout(remaining):
+                # The transport is awaited through a BOUNDED observation:
+                # a child that resists its cancellation never blocks the
+                # owner here, and the close is observed separately.
+                _done, pending = await asyncio.wait({transport}, timeout=remaining)
+                if pending:
+                    raise TimeoutError
+                status_code, raw, closed = transport.result()
+        except TimeoutError:
+            # The cutoff fired: the owned transport is aborted and its
+            # close is OBSERVED under a bounded wait.  A close that cannot
+            # be proved leaves the finality UNKNOWN and the send never
+            # reports a clean exit.
+            proved = await self._close_transport(transport, record=record)
+            error = MediaTaskStoreError(
+                "CONCEPT_PROVIDER_TIMEOUT",
+                "The operation cutoff expired during the provider call.",
+                status=504,
+            )
+            error.observed_transport = self._observed_transport(
+                "timeout", proved=proved, record=record
+            )
+            raise error from None
+        except asyncio.CancelledError as error:
+            # The owner was CANCELLED: the owned transport is aborted and
+            # its close is OBSERVED under a bounded wait.
+            proved = await self._close_transport(transport, record=record)
+            try:
+                observed = self._observed_transport(
+                    "cancelled", proved=proved, record=record
+                )
+            except Exception:  # noqa: BLE001 - the facts never mask the cancellation
+                observed = {}
+            try:
+                error.observed_transport = observed
+            except Exception:  # noqa: BLE001 - the facts never mask the cancellation
+                pass
+            raise
+        except httpx.TimeoutException as error:
+            proved = await self._close_transport(transport, record=record)
+            failure = MediaTaskStoreError(
+                "CONCEPT_PROVIDER_TIMEOUT", "The provider call timed out.", status=504
+            )
+            failure.observed_transport = self._observed_transport(
+                "timeout", proved=proved, record=record
+            )
+            raise failure from error
+        except httpx.HTTPError as error:
+            proved = await self._close_transport(transport, record=record)
+            failure = MediaTaskStoreError(
+                "CONCEPT_PROVIDER_UNAVAILABLE", "The provider call failed.", status=502
+            )
+            failure.observed_transport = self._observed_transport(
+                "provider_error", proved=proved, record=record
+            )
+            raise failure from error
+        except MediaTaskStoreError as error:
+            # The TRANSPORT was entered and the OWNER of the stream
+            # refused the answer: the OBSERVED facts of the boundary are
+            # the facts of this send and the refusal never becomes an
+            # unentered send.  The body was NOT completed, so no digest
+            # is invented for it.
+            proved = await self._close_transport(transport, record=record)
+            observed = self._observed_transport(
+                "provider_error", proved=proved, record=record
+            )
+            try:
+                error.observed_transport = observed
+            except Exception:  # noqa: BLE001 - the facts never mask the refusal
+                pass
+            raise
+        except Exception as error:
+            # The OWNED contexts FAILED after the transport was entered:
+            # the OBSERVED facts of the boundary are the facts of this
+            # send, the digest of a FULL body is preserved and the close
+            # that could not be proved stays UNKNOWN.
+            observed = self._observed_transport("provider_error", record=record)
+            try:
+                error.observed_transport = observed
+            except Exception:  # noqa: BLE001 - the facts never mask the failure
+                pass
+            raise
+        payload = bytes(raw)
+        response_sha256 = hashlib.sha256(payload).hexdigest()
+        if status_code is None or status_code >= 400 or (require_http_200 and status_code != 200):
+            failure = MediaTaskStoreError(
+                "CONCEPT_PROVIDER_UNAVAILABLE",
+                f"The provider answered {status_code}.",
+                status=502,
+            )
+            # The answer was COMPLETED and the transport was entered: the
+            # OBSERVED facts and the digest of the received body are the
+            # facts of this send.
+            observed = self._observed_transport("provider_error", record=record)
+            failure.observed_transport = observed
+            raise failure
+        try:
+            candidate, finish_reason = self._parse_concept_response(payload, response_profile=response_profile)
+        except Exception as error:  # noqa: BLE001 - one malformed answer is one refusal
+            # The INVALID envelope keeps the OBSERVED facts of the
+            # boundary and the digest of the body that was received.
+            observed = self._observed_transport("invalid", record=record)
+            try:
+                error.observed_transport = observed
+                if isinstance(error, MediaTaskStoreError) and error.code == "CONCEPT_GRAPH_INVALID":
+                    error.concept_validation_stage = "response_unpack"
+            except Exception:  # noqa: BLE001 - the facts never mask the refusal
+                pass
+            raise
+        return {
+            "candidate": candidate,
+            "responseSha256": response_sha256,
+            # The frozen receipt vocabulary: the Provider's own finish token
+            # is NOT a receipt value.  A completed answer is "completed" and
+            # an unobserved or closed transport stays "unknown".
+            "finishReason": "completed",
+            # The transport is CLOSED only when the NORMAL exit of the
+            # owned contexts proved it: an unproven close stays
+            # "unknown".  The proof is never the DONE state of the
+            # child and never the completeness of the body.
+            "transportFinality": self._observed_transport(
+                "completed", record=record
+            )["transportFinality"],
+            # The KNOWN no entry of the boundary is a zero and an ABSENT
+            # observation is unknown: the count is never guessed from a
+            # missing value.
+            "httpAttempts": (
+                int(record["httpAttempts"])
+                if record.get("httpAttempts") is not None
+                else None
+            ),
+            # The OBSERVED facts of the owned contexts: they are the
+            # record of THIS send and never a fact of another one.
+            "bodyComplete": bool(
+                dict(record).get("bodyComplete")
+            ),
+            "responseTeardownOk": bool(
+                dict(record).get("responseTeardownOk")
+            ),
+            "clientTeardownOk": bool(
+                dict(record).get("clientTeardownOk")
+            ),
+            "elapsedMs": int((time.monotonic() - started) * 1000),
+        }
+
+    async def _read_concept_response(
+        self,
+        *,
+        request_bytes: bytes,
+        headers: dict[str, str],
+        deadline_ns: int,
+        remaining: float,
+        record: dict[str, Any] | None = None,
+        before_http: Callable[[], None] | None = None,
+    ) -> tuple[int, bytes, bool]:
+        """The OWNED read of ONE provider answer.
+
+        The transport is closed by its own context managers and the
+        OBSERVED facts of that teardown are recorded: the body was
+        COMPLETE, the teardown of the response returned normally and the
+        teardown of the client returned normally.  A task that is DONE
+        is never a close proof.
+
+        The PER SEND record is the request owned observation object of
+        THIS send: the late facts of this send are read from it and
+        never from the state of a later request.
+        """
+
+        raw = bytearray()
+        status_code: int | None = None
+        body_complete = False
+        # The count of the ACTUAL entries of THIS read: it belongs to
+        # THIS send and never to the instance of a later one.
+        entries = 0
+        facts: dict[str, Any] = {
+            "bodyComplete": False,
+            "responseTeardownOk": False,
+            "clientTeardownOk": False,
+        }
+        timeout = httpx.Timeout(min(180.0, remaining), connect=min(30.0, remaining))
+        client = self.async_client_factory(timeout)
+        try:
+            async with _ObservedExit(client, facts, "clientTeardownOk"):
+                if before_http is not None:
+                    before_http()
+                    if time.monotonic_ns() >= deadline_ns:
+                        raise MediaTaskStoreError(
+                            "CONCEPT_PROVIDER_TIMEOUT", "The operation cutoff expired before HTTP.", status=504
+                        )
+                # The ACTUAL entry of the HTTP boundary: the count is the
+                # number of the entries that really happened.
+                self._http_entries = int(getattr(self, "_http_entries", 0) or 0) + 1
+                entries += 1
+                if record is not None:
+                    record["httpAttempts"] = int(entries)
+                async with _ObservedExit(
+                    client.stream(
+                        "POST", self._chat_completions_url(), headers=headers, content=request_bytes
+                    ),
+                    facts,
+                    "responseTeardownOk",
+                ) as response:
+                    status_code = int(response.status_code)
+                    encoding = str(response.headers.get("content-encoding") or "identity").strip().lower()
+                    if encoding not in ("", "identity"):
+                        raise MediaTaskStoreError(
+                            "CONCEPT_PROVIDER_UNAVAILABLE",
+                            "The provider response encoding is not identity.",
+                            status=502,
+                        )
+                    declared = response.headers.get("content-length")
+                    if declared is not None:
+                        try:
+                            length = int(declared)
+                        except ValueError:
+                            length = -1
+                        if length > MAX_PROVIDER_RESPONSE_BYTES:
+                            raise MediaTaskStoreError(
+                                "CONCEPT_PROVIDER_UNAVAILABLE",
+                                "The provider response is too large.",
+                                status=502,
+                            )
+                    async for chunk in response.aiter_bytes(4096):
+                        # The ABSOLUTE operation cutoff covers the stream AND
+                        # the read: a response that arrives after the cutoff
+                        # is refused instead of being parsed.
+                        if time.monotonic_ns() > int(deadline_ns):
+                            raise MediaTaskStoreError(
+                                "CONCEPT_PROVIDER_TIMEOUT",
+                                "The operation cutoff expired during the response read.",
+                                status=504,
+                            )
+                        raw.extend(chunk)
+                        if len(raw) > MAX_PROVIDER_RESPONSE_BYTES:
+                            raise MediaTaskStoreError(
+                                "CONCEPT_PROVIDER_UNAVAILABLE",
+                                "The provider response is too large.",
+                                status=502,
+                            )
+                    body_complete = True
+        finally:
+            facts["bodyComplete"] = body_complete
+            # The digest of the body is a fact of its own: it exists only
+            # when the FULL body was observed.
+            facts["bodySha256"] = (
+                hashlib.sha256(bytes(raw)).hexdigest() if body_complete else ""
+            )
+            self._transport_observations = {
+                "bodyComplete": bool(facts["bodyComplete"]),
+                "responseTeardownOk": bool(facts["responseTeardownOk"]),
+                "clientTeardownOk": bool(facts["clientTeardownOk"]),
+                "bodySha256": str(facts["bodySha256"] or ""),
+            }
+            if record is not None:
+                # The request owned record of THIS send: it is the ONLY
+                # place the late facts of this send are read from.
+                record.update(self._transport_observations)
+        return int(status_code or 0), bytes(raw), body_complete
+
+    async def _close_transport(
+        self, transport: Any, *, record: dict[str, Any] | None = None
+    ) -> bool:
+        """Close the OWNED transport within a BOUNDED observation.
+
+        The observation never waits indefinitely for a cancelling child:
+        a close that cannot be proved leaves the finality of the send
+        unknown and it never reports a clean exit.  A task that is DONE
+        is not a close proof: the NORMAL exit of the OWNED contexts is.
+
+        The exit facts are read from the PER SEND record of THIS send:
+        the state of a later request never proves the close of this one.
+        """
+
+        if transport is None:
+            return False
+        if transport.done():
+            observations = self._observations_of(record)
+            return bool(
+                observations.get("responseTeardownOk")
+                and observations.get("clientTeardownOk")
+            )
+        transport.cancel()
+        _done, pending = await asyncio.wait(
+            {transport}, timeout=_CONCEPT_CLOSE_TIMEOUT_SECONDS
+        )
+        if pending:
+            return False
+        # The child FINISHED: the close proof is the completed body and
+        # the NORMAL exit of the OWNED contexts, never the DONE state of
+        # the task.
+        observations = self._observations_of(record)
+        return bool(
+            observations.get("responseTeardownOk")
+            and observations.get("clientTeardownOk")
+        )
+
+    def _observations_of(self, record: dict[str, Any] | None) -> dict[str, Any]:
+        """The exit facts of ONE send: its own record or its own map."""
+
+        if record is not None:
+            return dict(record)
+        return dict(getattr(self, "_transport_observations", None) or {})
+
+    def _observed_transport(
+        self,
+        finish_reason: str,
+        *,
+        proved: bool | None = None,
+        record: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """The OBSERVED transport facts of THIS send.
+
+        The count is the count of the ACTUAL entries of the HTTP
+        boundary and the finality is the proof of the close of the owned
+        transport: a close that could not be proved stays unknown and is
+        never a clean exit.  A task that is DONE is not a close proof:
+        the teardown of the response and of the client is.
+
+        The PER SEND record of a request is the only source of the late
+        facts of that request: the state of a later request never leaks
+        into them.
+        """
+
+        if record is None:
+            entries = int(getattr(self, "_http_entries", 0) or 0)
+            observations = dict(getattr(self, "_transport_observations", None) or {})
+        else:
+            entries = int(record.get("httpAttempts") or 0)
+            observations = dict(record)
+        body_complete = bool(observations.get("bodyComplete"))
+        response_teardown_ok = bool(observations.get("responseTeardownOk"))
+        client_teardown_ok = bool(observations.get("clientTeardownOk"))
+        body_sha256 = str(observations.get("bodySha256") or "")
+        if proved is True:
+            finality = "closed"
+        elif proved is False:
+            finality = "unknown"
+        elif entries:
+            # The send entered the boundary: the close is proved only by
+            # the NORMAL exit of the OWNED contexts and never by a task
+            # that happens to be done.  The completeness of the body is
+            # a fact of its own and never a part of that proof.
+            finality = (
+                "closed"
+                if (response_teardown_ok and client_teardown_ok)
+                else "unknown"
+            )
+        else:
+            finality = "not_started"
+        return {
+            "httpAttempts": entries,
+            "transportFinality": finality,
+            "finishReason": finish_reason,
+            "bodyComplete": body_complete,
+            "responseTeardownOk": response_teardown_ok,
+            "clientTeardownOk": client_teardown_ok,
+            # The digest of the body that was FULLY observed: it is
+            # absent when the body never completed.
+            "responseSha256": body_sha256 or None,
+        }
+
+    def _chat_completions_url(self) -> str:
+        """The approved endpoint of THIS adapter."""
+
+        return str(self.provider["baseUrl"]).rstrip("/") + "/chat/completions"
+
+    def _concept_response_container(self, response_profile: str | None = None) -> str:
+        """The container of THIS adapter's C3 answer.
+
+        The MiniMax wire answers with ONE complete JSON object in the
+        message content; the DeepSeek wire answers with ONE strict tool
+        call.  The adapter NEVER accepts the other form.
+        """
+
+        from .concept_graph_contracts import MINIMAX_CONTENT_PROFILE, MINIMAX_GUIDED_PROFILE
+
+        if response_profile is None:
+            return "content"
+        if (self._structure_mode != "openai_chat_object" or not isinstance(response_profile, str)
+                or response_profile not in {MINIMAX_CONTENT_PROFILE, MINIMAX_GUIDED_PROFILE}):
+            raise MediaTaskStoreError("CONCEPT_REQUEST_INVALID", "The C3 response profile is unsupported.", status=409)
+        return "tool_call" if response_profile == MINIMAX_GUIDED_PROFILE else "content"
+
+    def _parse_concept_response(self, payload: bytes, *, response_profile: str | None = None) -> tuple[dict[str, Any], str]:
+        """Parse the bounded response bytes STRICTLY.
+
+        The outer envelope and the inner content are parsed with the
+        duplicate key, the non finite number and the trailing document
+        rules.  A greedy extraction is never used.
+        """
+
+        from .concept_graph_contracts import strict_json_bytes, strict_json_loads
+
+        try:
+            envelope = strict_json_bytes(payload)
+        except Exception as error:  # noqa: BLE001 - one malformed answer is one refusal
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider response is not strict JSON.", status=502
+            ) from error
+        if not isinstance(envelope, dict):
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider response is not an object.", status=502
+            )
+        choices = envelope.get("choices")
+        if not isinstance(choices, list) or len(choices) != 1:
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider answer has not exactly one choice.", status=502
+            )
+        choice = choices[0]
+        if not isinstance(choice, dict):
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider choice is malformed.", status=502
+            )
+        finish_reason = choice.get("finish_reason")
+        if not isinstance(finish_reason, str) or not finish_reason:
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider answer has no finish reason.", status=502
+            )
+        if finish_reason not in ("stop", "tool_calls"):
+            failure = MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider answer is truncated.", status=502
+            )
+            failure.concept_finish_category = classify_incomplete_concept_finish(finish_reason)
+            raise failure
+        message = choice.get("message")
+        if not isinstance(message, dict):
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider message is malformed.", status=502
+            )
+        tool_calls = message.get("tool_calls")
+        container = self._concept_response_container(response_profile)
+        if container == "tool_call":
+            if not isinstance(tool_calls, list) or len(tool_calls) != 1:
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID",
+                    "The provider answer has not exactly one tool call.",
+                    status=502,
+                )
+            call = tool_calls[0]
+            function = call.get("function") if isinstance(call, dict) else None
+            if not isinstance(function, dict) or str(function.get("name")) != CONCEPT_GRAPH_STRICT_TOOL_NAME:
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID", "The provider called another tool.", status=502
+                )
+            arguments = function.get("arguments")
+            if not isinstance(arguments, str):
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID", "The provider tool arguments are malformed.", status=502
+                )
+            try:
+                inner = strict_json_loads(arguments)
+            except Exception as error:  # noqa: BLE001 - one malformed answer is one refusal
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID",
+                    "The provider tool arguments are not strict JSON.",
+                    status=502,
+                ) from error
+        else:
+            if tool_calls:
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID",
+                    "The provider answered with a tool call.",
+                    status=502,
+                )
+            content = message.get("content")
+            if not isinstance(content, str) or not content:
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID", "The provider content is absent.", status=502
+                )
+            try:
+                inner = strict_json_loads(content)
+            except Exception as error:  # noqa: BLE001 - one malformed answer is one refusal
+                raise MediaTaskStoreError(
+                    "CONCEPT_GRAPH_INVALID",
+                    "The provider content is not strict JSON.",
+                    status=502,
+                ) from error
+        if not isinstance(inner, dict):
+            raise MediaTaskStoreError(
+                "CONCEPT_GRAPH_INVALID", "The provider content is not an object.", status=502
+            )
+        return inner, str(finish_reason)
+
+    def _record_outbound_attempt(self, request_sha256: str | None = None) -> None:
         """Commit ONE outbound Provider HTTP attempt BEFORE the send.
 
         The in-memory request list and the durable journal share the ONE
@@ -275,7 +948,7 @@ class MiniMaxGroundedSynthesisProvider:
         observer = self._attempt_observer
         if observer is None:
             return
-        observer()
+        observer(request_sha256)
 
     def b5_provider_receipt_extras(self) -> dict[str, Any]:
         """Return the B-5 V2.1 receipt extras recorded from the latest request.
@@ -1506,7 +2179,6 @@ class MiniMaxGroundedSynthesisProvider:
     ) -> dict[str, Any]:
         self._guard_request_budget()
         user_bytes = _canonical(user_payload)
-        self._requests.append(user_bytes)
         request = {
             "model": self.provider["model"],
             "messages": [
@@ -1525,7 +2197,13 @@ class MiniMaxGroundedSynthesisProvider:
         self._attempt_id = f"attempt-{attempt_id}"
         # GC-B6Q: the attempt is recorded IMMEDIATELY BEFORE the send and
         # AFTER the request-budget guard.
-        self._record_outbound_attempt()
+        # The BYTES are built ONCE: the same content is handed to the HTTP
+        # client and the digest of those bytes is the durable binding.
+        body = _request_body_bytes(request)
+        self._record_outbound_attempt(hashlib.sha256(body).hexdigest())
+        # The LOCAL accounting is POST admission: the instance count only
+        # grows for an attempt that the durable owner admitted.
+        self._requests.append(user_bytes)
         # GC-B6B-PROVIDER-SOURCE-CAUSAL-CLOSURE: the ACTUAL transport
         # facts of THIS send.  The status is the validated upstream status
         # and the family is the closed vocabulary: no response body, no
@@ -1540,7 +2218,7 @@ class MiniMaxGroundedSynthesisProvider:
                         "Authorization": f"Bearer {self.provider['apiKey']}",
                         "Content-Type": "application/json",
                     },
-                    json=request,
+                    content=body,
                 )
             transport_status = validated_upstream_status(response.status_code)
             response.raise_for_status()
@@ -1622,6 +2300,24 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
         super().__init__(provider=provider, client_factory=client_factory)
         self._endpoint_class = "deepseek_strict_tool"
         self._structure_mode = "deepseek_beta_strict_tool_v1"
+
+    def _chat_completions_url(self) -> str:
+        """The DeepSeek beta endpoint of THIS adapter.
+
+        The DeepSeek wire is the BETA strict-tool endpoint: it is not the
+        ordinary chat endpoint and the C3 call never falls back to it.
+        """
+
+        return str(self.provider["baseUrl"]).rstrip("/") + "/beta/chat/completions"
+
+    def _concept_response_container(self, response_profile: str | None = None) -> str:
+        """The DeepSeek C3 answer is ONE strict tool call."""
+
+        from .concept_graph_contracts import DEEPSEEK_TOOL_PROFILE
+
+        if response_profile is not None and response_profile != DEEPSEEK_TOOL_PROFILE:
+            raise MediaTaskStoreError("CONCEPT_REQUEST_INVALID", "The C3 response profile is unsupported.", status=409)
+        return "tool_call"
 
     @staticmethod
     def _evidence_ids(payload: dict[str, Any]) -> list[str]:
@@ -1766,7 +2462,6 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
         Draft202012Validator.check_schema(schema)
         self._guard_request_budget()
         user_bytes = _canonical(user_payload)
-        self._requests.append(user_bytes)
         task = str(user_payload.get("task") or "")
         task_contract = ""
         if task in {
@@ -1803,7 +2498,13 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
         # GC-B6Q: the attempt is recorded IMMEDIATELY BEFORE the send and
         # AFTER the request-budget guard. The strict adapter shares the ONE
         # lowest outbound boundary owner with the MiniMax adapter.
-        self._record_outbound_attempt()
+        # The BYTES are built ONCE: the same content is handed to the HTTP
+        # client and the digest of those bytes is the durable binding.
+        body = _request_body_bytes(request)
+        self._record_outbound_attempt(hashlib.sha256(body).hexdigest())
+        # The LOCAL accounting is POST admission: the instance count only
+        # grows for an attempt that the durable owner admitted.
+        self._requests.append(user_bytes)
         # The ACTUAL transport facts of THIS send: the validated upstream
         # status and the closed error family, never a body, a header, a
         # URL, a message or an identifier.
@@ -1817,7 +2518,7 @@ class DeepSeekStrictGroundedSynthesisProvider(MiniMaxGroundedSynthesisProvider):
                         "Authorization": f"Bearer {self.provider['apiKey']}",
                         "Content-Type": "application/json",
                     },
-                    json=request,
+                    content=body,
                 )
             transport_status = validated_upstream_status(response.status_code)
             response.raise_for_status()

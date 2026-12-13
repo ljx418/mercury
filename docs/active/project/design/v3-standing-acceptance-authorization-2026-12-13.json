@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "navia-v3-standing-acceptance-authorization/v1",
+  "userDecision": "2026-12-13 USER approved the full preceding authorization table for 30 days from the approval message or until formal V3 acceptance materials are ready, whichever is earlier. USER prioritized ClaudeCode CLI for implementation.",
+  "effectiveExpiryUtcCeiling": "2027-01-11T16:00:00Z",
+  "expiryBasis": "Exact message time is not available in the execution environment; the ceiling uses the start of the approval's Asia/Shanghai calendar day plus 30 days, never the resumption time.",
+  "terminatesOnUserRevocation": true,
+  "terminatesOnFormalAcceptanceMaterialsReady": true,
+  "activatesAnyOperation": false,
+  "realOperator": "Codex",
+  "workerPolicy": "Prefer ClaudeCode CLI for in-scope offline implementation and acceptance preparation; one writer per path, one heavy job, no credentials or real product operations for workers. On CLI 429 stop that lane without retry, reroute or automatic Codex takeover.",
+  "credentials": {
+    "cookie": "Same USER-designated Bilibili file as the public identity registration; bind exact current authorized file identity before taking a run debit.",
+    "provider": "Same currently locked and configured project recipient; no substitution."
+  },
+  "validationPackages": {
+    "order6TransportDiagnostic": {"maximumStarts": 1, "providerRequestsMaximum": 0, "graphRequestsMaximum": 0, "retryBudget": 0},
+    "dualHumanPreview": {"maximumStarts": 1, "sourceOrder": [5, 6], "order5CompleteRequired": true, "providerRequestsMaximumPerSource": 8, "order5GraphMaximum": 1, "order6GraphMaximum": 0, "retryBudget": 0},
+    "formalV3": {
+      "packages": ["Stage-B-B6-B7", "Stage-C", "Stage-D", "Stage-E-H01-H10", "V3-6", "V3-7"],
+      "maximumInitialStartsPerPackage": 1,
+      "maximumCorrectedFreshStartsPerPackage": 1,
+      "correctedFreshStartRequiresObservedCauseFixAndIndependentReview": true,
+      "applyStricterFrozenPerPackageLimits": true
+    }
+  },
+  "debitPolicy": "Before dispatch, bind fresh run and finalized reviewed source, exact sanitized effect maxima and current authority, reserve the corresponding aggregate package and effect-specific allowances in durable receipts and never refund a spent or partial reservation. No identical failing rerun, substitutions, or reserve sources. This record does not enable a gate or reset a historical debit.",
+  "deliveryPolicy": "Allow installable candidate, local project commits and sanitized Chinese offline HTML with C0-C4, evidence, architecture and human review checklist. No public release, deployment, private upload or human signoff by agent."
+}

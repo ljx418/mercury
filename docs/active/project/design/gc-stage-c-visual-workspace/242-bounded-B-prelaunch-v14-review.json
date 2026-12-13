@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v14-reviewed.json",
+  "snapshotSha256": "0c344ca1c2cc4e0e9afb25be43617183a531cdb5b47f43ae5ab277713cecb281",
+  "closureSha256": "302d091992316a45ddf6a6267440e7474c2b26ff1aba91da45402bd8426d5264",
+  "runId": "gc-b6b-20261127T150700Z",
+  "bootstrapReceiptSha256": "0cf6ed13139bad02fd343c195b2b090ca292e5262020e90c0fa2f16b18430555",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "controllerSha256": "122ee705c91c98b92433cca8340f6d3703835e32d5a214a8446636bbd6bf1078",
+  "admissionChecksSha256": "302b55200ce7b492122f2873bd2b568af017f259a0f7b7aabd726199e985319a",
+  "atUtc": "2026-11-27T15:11:28.779Z",
+  "executionEvidence": "Actual43workcard/40planpins/source/controllerreview; sourcePinPolicyoldtextnon-authoritative. SuppliedfreshB14S5composite/native54/R89/build/captureidentity/metadata+affected44 accepted, notindependentrerun. B13causeUNKNOWN; boundedreadonlyobserverdoesnotrepairsource.",
+  "remainingCondition": "Actualgovernance56/direct/atomicchecksall0 before15:20:00Z; no forcebutton/noextra requests",
+  "governanceTestsPassedAtReview": false,
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

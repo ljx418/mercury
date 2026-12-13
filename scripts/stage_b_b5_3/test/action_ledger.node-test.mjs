@@ -34,6 +34,44 @@ function makeStageRoot() {
   return makeTempRoot("navia-b5-ledger-");
 }
 
+test("actual preview callbacks compose with the strict production ledger", () => {
+  const source = fs.readFileSync(path.join(repoRoot, "scripts/stage_b_b5_3/run_one_bvid.mjs"), "utf8");
+  // Execute the runner's actual callback bodies; only the durable read is doubled.
+  const reconciliation = [...source.matchAll(/const reconcilePreviewAttempts = \(\) => \{([\s\S]*?)\n    \};/g)];
+  const focus = [...source.matchAll(/onFocus: \(\) => \{([\s\S]*?)\n        \},/g)];
+  assert.equal(reconciliation.length, 1);
+  assert.equal(focus.length, 1);
+  const stageRoot = makeStageRoot();
+  const ledger = openStageLedger({ stageRoot, candidateRunId: "preview-accounting" });
+  const observed = { providerOutboundHttpAttempts: 3, focusEventCount: 0 };
+  let durable = { state: "valid", count: 4 };
+  // The extracted callback closes over the runner's per-source task map.
+  // Keep that lexical dependency explicit without changing the frozen runner.
+  const additionalTasks = new Map();
+  const reconcile = new Function("readDurableProviderState", "path", "mediaTaskRoot", "synthesizeTaskId", "observed", "ledger", "additionalTasks",
+    "return () => {" + reconciliation[0][1] + "};")(() => durable, path, stageRoot, "synthetic-task", observed, ledger, additionalTasks);
+  const onFocus = new Function("observed", "ledger", "return () => {" + focus[0][1] + "};")(observed, ledger);
+  reconcile();
+  reconcile();
+  assert.equal(ledger.finalize().candidate.providerCall, 1);
+  durable = { state: "valid", count: 8 };
+  reconcile();
+  assert.equal(ledger.finalize().candidate.providerCall, 5);
+  for (const invalid of [{ state: "valid", count: 9 }, { state: "valid", count: 7 }, { state: "unknown", count: 8 }]) {
+    durable = invalid;
+    assert.throws(reconcile, /outbound count is unknown or invalid/);
+    assert.equal(ledger.finalize().candidate.providerCall, 5);
+    assert.equal(observed.providerOutboundHttpAttempts, 8);
+  }
+  onFocus();
+  assert.equal(observed.focusEventCount, 1);
+  assert.equal(ledger.finalize().candidate.focusEvent, 1);
+  assert.equal(readLedgerEvents({ stageRoot }).malformed, 0);
+  for (const stage of ["human_preview_graph_attempted", "human_preview_ready"]) {
+    assert.throws(() => ledger.record("providerCall", 1, { stage }), /detail_value_not_allowed_stage/);
+  }
+});
+
 test("the stage root is owned and outside the evidence tree", () => {
   const root = resolveStageRoot({
     environment: { NAVIA_B5_STAGE_ROOT: "/tmp/owned-stage" },

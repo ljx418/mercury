@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "navia-preview-full-attempt/v1",
+  "status": "INCOMPLETE_NOT_PASS",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-11-30.json",
+  "sourcePinsStillMatched": 9,
+  "runtime": {
+    "collectedItems": 2899,
+    "startedAtUtc": "2026-11-30T14:55:34.482Z",
+    "finishedAtUtc": "2026-11-30T15:03:54.148Z",
+    "exitCode": 1,
+    "complete": false,
+    "coordinatorInterrupted": true,
+    "interruptionSignal": "SIGINT",
+    "interruptionReason": "Repeated collection-fixture errors; bounded causal triage instead of continuing the same known-invalid environment through the full suite",
+    "logSha256": "ac6c9ed44069864faa10a0a796f55ea2e21d84969b95e84d409491a3398086e1",
+    "finalPassCount": null,
+    "firstErrorControl": {
+      "exitCode": 1,
+      "passed": 8,
+      "errors": 1,
+      "cause": "test_v1_5_runtime_profile collection replaces NAVIA_DB_PATH after the global app SettingsStore was constructed from canonical conftest roots",
+      "productSourceFailureProven": false
+    }
+  },
+  "frontend": {
+    "typecheck": {"exitCode": 0, "logSha256": "930e7f28d08474f837b37918393c4475e9309e383b3ade1cc638dbee407897d4"},
+    "configuredVitest": {
+      "startedAtUtc": "2026-11-30T15:11:00.261Z",
+      "finishedAtUtc": "2026-11-30T15:16:08.827Z",
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "errorCode": "ETIMEDOUT",
+      "operationTimeoutMilliseconds": 300000,
+      "complete": false,
+      "logSha256": "8829f3ba775e017f5127aa78f293ab6c68705765c8849b0d349ece41202fdbd9",
+      "conclusion": "The five-minute operator bound was insufficient; partial file successes are not whole-suite acceptance. No product timing or quality threshold is changed."
+    },
+    "productionBuild": "NOT_RUN",
+    "previewBuild": "NOT_RUN"
+  },
+  "harness": "NOT_RUN",
+  "otherInventoriedModules": "NOT_RUN",
+  "interactionAndRecorder": "NOT_RUN",
+  "l3ExcludedNotPassed": 3,
+  "inventoryModules": 414,
+  "cleanup": {
+    "rootRef": "3a7683f6131455c8c0deb9ccce21e6f2b7100a387226ea75bb8035860cfaa0f9",
+    "createdAtUtc": "2026-11-30T14:54:37.034Z",
+    "originalDeleteByUtc": "2026-11-30T16:54:37.034Z",
+    "disposedAtUtc": "2026-11-30T15:16:56.129Z",
+    "withinOriginalCap": true,
+    "ownedProcessesRemaining": 0,
+    "removed": true,
+    "reuseAllowed": false
+  },
+  "next": "Same-package test-only collection-owner correction, then new-root guarded causal composition and resumed consolidated matrix. Reuse unchanged typecheck evidence; no full rerun per small bug. Plan sufficient frontend operator time within the original root-lifetime rule and confirm actual descendant exit.",
+  "humanPreviewReady": false,
+  "stagePass": false
+}

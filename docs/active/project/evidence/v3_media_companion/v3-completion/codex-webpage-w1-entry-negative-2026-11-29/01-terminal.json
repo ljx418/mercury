@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "navia-webpage-core-terminal/v1",
+  "webAcceptanceComplete": false,
+  "cleanupGate": true,
+  "runId": "web-core-20261129T034637Z",
+  "candidate": false,
+  "stagePass": false,
+  "readyEver": false,
+  "reason": "web_acceptance_incomplete",
+  "rows": [
+    {
+      "kind": "article",
+      "url": "https://www.python.org/doc/essays/blurb/",
+      "loaded": false,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "failureClass": "page_flow_refused"
+    },
+    {
+      "kind": "news",
+      "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "loaded": true,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "finalUrl": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "failureClass": "page_flow_refused"
+    },
+    {
+      "kind": "technical",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+      "loaded": true,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+      "failureClass": "page_flow_refused"
+    },
+    {
+      "kind": "bilibili-page",
+      "url": "https://www.bilibili.com/",
+      "loaded": true,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "finalUrl": "https://www.bilibili.com/",
+      "failureClass": "page_flow_refused"
+    }
+  ],
+  "chatStreamRequests": 0,
+  "providerHttpAttempts": "UNKNOWN",
+  "paidStopped": false,
+  "errors": [],
+  "runtimeTerminal": {
+    "observed": true,
+    "exitCode": null,
+    "signal": "SIGTERM"
+  },
+  "browserCleanup": true,
+  "ownedLeakSightings": 0,
+  "stillAliveAtCloseout": 0,
+  "cleanupPending": true,
+  "atUtc": "2026-11-29T04:09:53.115Z"
+}

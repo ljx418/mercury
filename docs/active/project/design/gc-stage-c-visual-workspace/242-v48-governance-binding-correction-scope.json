@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "navia-stage-c-governance-correction-scope/v1",
+  "id": "242-v48-current-preview-binding-correction-2026-12-04",
+  "status": "PROPOSED_PENDING_REVIEW",
+  "stage": "Stage C",
+  "owner": "Codex",
+  "purpose": "Correct stale bounded-preview admission assertions and make prepared-plan review facts truthfully bind the zero-budget gate that was active when review occurred.",
+  "problemEvidence": {
+    "command": "python3 -m pytest -q scripts/test_verify_v3_execution_control.py scripts/tests/test_verify_v3_stage_packet.py",
+    "exitCode": 1,
+    "passed": 65,
+    "failed": 7,
+    "failureClasses": [
+      "Four tests assert retired offline_scoped_correction as the current gate.",
+      "Two Stage Packet mutation cases assert retired correction-gate error text.",
+      "One mutation changes implementationAllowed to false, which is already the valid admission value and therefore does not test rejection."
+    ],
+    "productionExecutionControlValidator": "passes",
+    "productionStagePacketValidator": "passes"
+  },
+  "allowedFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-v48-governance-binding-correction-scope.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-v48-governance-binding-correction-independent-review.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v49-reviewed.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v49-independent-review.json",
+    "docs/active/project/design/v3-next-goal.md"
+  ],
+  "preChangePins": {
+    "scripts/verify_v3_execution_control.py": "a138744a826584df9b8011a4ff846ef72d0d588625d3ee1834fd5ac6cfca6f2e",
+    "scripts/test_verify_v3_execution_control.py": "6bcd48a693560edf67ed64f79f0c82a647f5f3e11e4ead5d218673bfc7f8052e",
+    "scripts/verify_v3_stage_packet.py": "022584c31d55a66028cb6b7d28c50fbfc62b171d144f6b4ca90f9594caf6664d",
+    "scripts/tests/test_verify_v3_stage_packet.py": "ef6c55571b86ae9fd1f9959d5b1de5b7a800058d54aa36e910d72281a0a18975",
+    "docs/active/project/design/v3-execution-control.json": "b0640c944519d2a5a3b60e4fd0642ac5606704c5a26ec0e0f3afa4b2ea98841b",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "1ed7adf59ecbdcbc63d71dc5da1af7b12ac27a1c714e49e18e17e70161a536bc",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "d4e9caddf06102924e6bb6804d66ac35ff2ea4f9c1fbcb8b09e13270ce500cc8"
+  },
+  "requiredCorrection": {
+    "reviewFacts": "Record the actual bounded_preview_admission state and its zero budgets as the review-time snapshot; keep reviewDoesNotAuthorizeActivation=true and separately encode the intended bounded_preview_operation target.",
+    "validator": "Validate the review-time snapshot against the exact permitted zero-budget fact set. Do not require a retired gate state and do not treat the target gate as active.",
+    "tests": "Update the four stale current-gate assertions; correct the three negative mutations/expected errors so each test actually creates an invalid state and fails for the intended invariant.",
+    "activation": "Keep activation false until a separate current bounded_preview_operation control binding and all operation-specific checks are valid. This correction must not set visibleActionAllowed or any external budget above zero."
+  },
+  "stagePacketBindingRationale": "The Stage Packet is the current active mirror of Execution Control, not an immutable historical evidence package. A temporary offline correction state must be mirrored there; update its manifest atomically and restore bounded_preview_admission after the correction. Do not edit completed historical evidence packages.",
+  "newIndependentReviewRecord": "docs/active/project/design/gc-stage-c-visual-workspace/242-v48-governance-binding-correction-independent-review.json",
+  "reviewRule": "Preserve all v48 plan and review files unchanged as prior records. The new v49 plan uses fresh, unconsumed run/auth identities and must be reviewed against its exact current plan hash. Only the noncontributing reviewer may write its verdict fields.",
+  "operationReviewRule": "The governance-scope review is not an operation implementation review. After the exact governance correction and focused tests pass, the independent noncontributor must review the v49 plan hash, implementation/test pins, control validators, budgets, grant ordering, product confirmation binding, cleanup and negative cases in the standard v49-independent-review.json path. The record must remain non-authorizing and stagePass=false. Do not edit or overwrite v48 review files.",
+  "permissionsRequested": {
+    "temporaryGateStatus": "offline_preview_binding_correction",
+    "requiresExplicitUserAuthorization": false,
+    "requiresNewUserAuthorization": false,
+    "implementationAllowed": true,
+    "governanceFilesOnly": true,
+    "productSourceChanges": false,
+    "testFixtureChangesAllowed": true,
+    "testFixtureChangesOutsideListedGovernanceTests": false,
+    "contractOrThresholdChanges": false,
+    "visibleAction": false,
+    "semanticReview": false,
+    "fullGates": false,
+    "claudeDispatch": false,
+    "automaticTakeoverAllowed": false,
+    "localSyntheticTests": true,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "mediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "installationAllowed": false,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "temporaryGateProofObligations": [
+    "Positive fixture: the exact reviewed scope, exact allowlist and exact complete zero-budget permission set are accepted while implementation is restricted to the listed governance files.",
+    "Negative matrix: each permission/budget field is independently mutated (including provider, graph, Cookie, browser, synthetic headless browser, media, download, import, audio, tab capture, retry and reserve); every mutation is rejected.",
+    "Negative activation: attempts to set visibleActionAllowed, semanticReviewAllowed, fullGatesAllowed, operationPlan/run/auth binding or any live budget are rejected while the temporary correction state is active.",
+    "Permission mutation tests also reject changes to requiresExplicitUserAuthorization, requiresNewUserAuthorization, automaticTakeoverAllowed, implementationAllowed, productSourceChangesAllowed, testFixtureChangesAllowed, claudeDispatchAllowed and installationAllowed.",
+    "Transition: after the scoped correction, both Execution Control and Stage Packet restore bounded_preview_admission with all live permissions and budgets zero; prepared-plan review remains non-authorizing."
+  ],
+  "validation": [
+    "python3 -m pytest -q scripts/test_verify_v3_execution_control.py scripts/tests/test_verify_v3_stage_packet.py",
+    "python3 scripts/verify_v3_execution_control.py",
+    "python3 scripts/verify_v3_stage_packet.py",
+    "(cd docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31 && sha256sum -c PAYLOAD_MANIFEST.sha256)",
+    "git diff --check"
+  ],
+  "immutableBoundaries": {
+    "sourceFreezeR8": true,
+    "productAndHarnessOperationSource": true,
+    "publicContractsAndThresholds": true,
+    "consumedAuthorizationsAndDisposedRoots": true,
+    "humanQualityAndStagePassClaims": true
+  },
+  "activation": {
+    "currentGateAllowsThisScope": false,
+    "scopeMustBeIndependentlyReviewedAndBoundByExecutionControlAndStagePacketBeforeImplementation": true,
+    "temporaryGateState": "offline_preview_binding_correction",
+    "temporaryGateExactPermissionSetMustBeValidated": true,
+    "temporaryGateBudgetsRemainZero": true,
+    "restoreGateStateAfterCorrection": "bounded_preview_admission",
+    "thisRecordAuthorizesNoCodeEditOrLiveOperation": true
+  },
+  "stagePass": false,
+  "formalB6B7StageCV3Pass": false
+}

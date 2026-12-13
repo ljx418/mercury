@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "navia-hpreview-early-authority-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T150309Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "activeRealRunsAllowed": false,
+  "objective": "Preserve a negative-only, receipt-bound early authority outcome when no outline/media task exists. Independently trace product-side acquisition failure. No unproved v65 cause or live rerun based on diagnostics alone.",
+  "priorExecutionEvidence": {
+    "sha": "20c137a26a5b8f0e1142c54af8c5f0a447254234c4a1dc700acaa0e9a2042215",
+    "unresolvedCount": 0
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/stage_a_diagnostics.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "docs/active/project/design/stage-c-route-a-v65-early-authority-offline-scope.json",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md"
+  ]
+}

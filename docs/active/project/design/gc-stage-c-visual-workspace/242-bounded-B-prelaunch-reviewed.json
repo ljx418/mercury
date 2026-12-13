@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "navia-bounded-B-implementation/v1",
+  "atUtc": "2026-11-27T06:06:32.958Z",
+  "status": "PREVIEW_PRELAUNCH_INDEPENDENT_REVIEW",
+  "actualUserSelection": "按方案B继续推进",
+  "contractRoot": "docs/active/project/contracts/gc-audio-timing-bounded-v3",
+  "owner": "Codex",
+  "claudeDispatchAllowed": false,
+  "liveAllowed": false,
+  "sourceFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "beforeSha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "beforeSha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "beforeSha256": "ac7bb3321c19dfd1478679bbf797cb3b68af1461dfbeeca865b79456bd996c9c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "beforeSha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "beforeSha256": "a923c86f2164ca73596c01743c52a93dd3bddbfd3e9223b170fcf719479ebfbb"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "beforeSha256": "06319b4ab75b27281f6038ce27b2a74a1cc1e601fe8a8170e4c8660e4f3becca"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "beforeSha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "beforeSha256": "6e9772c4dce73132fb58ac6dae2d51c2766c5af3dfde95d8e1128fefbae28c61"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "beforeSha256": "9eff30e7a367c87f5c97a7c1a1be00ed75b93498342cb2d224346be5e3c2968f"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "beforeSha256": null
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "beforeSha256": "6eea9fb5f0435fab677992b28a49331d919c44ebc0d26f4af0df93fea542be3b"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "beforeSha256": "dd640ec7078fab2d74448589520e624fe2b8402e93ea0b6a68bd075312c4855e"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "beforeSha256": "5e84fa8f635e5bcd260e8123104579146cb371194c87462005f9c5e36af8c060"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "beforeSha256": "00b4603e1194f3538e0dcc297462500ce872b5ea684fbc5cedaaf7907a444ed2"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "beforeSha256": "428b6db88473464fd9a89f1ce25a7767ef0722461dc23881b0b310db89b4b214"
+    }
+  ],
+  "sourcePolicy": "One writer, all producers/parsers/extraction/actual-WAV/cache/source/intervalconsumers; no helper-onlyfix. Legacydefaults exact; app explicitlynewprofile.",
+  "testPolicy": "AffectedL0/L1 then consolidated syntheticnative and impactedpreview qualification; unchanged fullproof reuse, no perbugfullrun",
+  "privateAssetsDeadlineUtc": "2026-11-27T08:09:59Z",
+  "expiredDataReuseAllowed": false,
+  "independentReviewAgent": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "stagePass": false,
+  "contractFreeze": "docs/active/project/contracts/gc-audio-timing-bounded-v3/freeze.json",
+  "independentVerdict": "ACTUAL_READY_FOR_FREEZE_R3",
+  "actualProductSourceAdmission": true,
+  "focusedResult": {
+    "passed": 29,
+    "directExit": 0,
+    "rootRemoved": true,
+    "remainingProcesses": false,
+    "modules": [
+      "test_v3_bounded_audio_timing.py",
+      "test_v3_bounded_audio_timing_native.py"
+    ],
+    "includes": "realcache restart, actualWAVstaging/ASRdoubleconsumption, sourcesnapshot, interval/catalog refusal, originaldeadline refusalbefore spawn, noncanonicalrational refusal"
+  },
+  "nativeQualification": {
+    "admitted": true,
+    "scope": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+    "phase": "ONE consolidated affected native batch",
+    "generatedMediaOnly": true,
+    "networkMediaCookieProviderASRModelCalls": 0,
+    "sourceFreezeRequired": true,
+    "deadlineSeconds": 180,
+    "deleteByUtc": "2026-11-27T08:09:59Z"
+  },
+  "nativeEnvironment": {
+    "root": "/tmp/nv-bB-native-v3RR1A",
+    "python": "/tmp/nv-bB-native-v3RR1A/venv/bin/python",
+    "sha256": "4f75dce76929aca4bb2352236b57eb644f1897f174fbdbc8e258564b879becf7",
+    "officialSourceSha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+    "existingDependencies": true,
+    "guardConftestUnmodified": true,
+    "bootstrapNaturallyAbsent": true,
+    "systemInstalls": 0
+  },
+  "currentFiles": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+      "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "643065edc84cc10598aa3ddb2e8aa88ed1f708f5da48695ad58b9097ce0833ef"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "94040c04c90a83dcf4d5f2c7f0795dc0dcb8072c2a62d0445d97ba167ebbbcd5"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+      "sha256": "d5707fc41c4ad2c31d63016976fc96e2b598c293908aaf2d461430570d398ba8"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+      "sha256": "b501b2a7a8fa737e69f386c04ffa2f78cac04e438c3731824866b8409a018cfa"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+      "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+      "sha256": "995b89597e2fbbc18f6e970abeecb5f4b048ef32a6049e25e8590ed1b23c3e5c"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "3dea2baa443e1d0a7bc07208ce454fffb5d764c5ad31e9b05ebb3199c6d55f11"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+      "sha256": "32c0b0aae0117713ba33809cef9c0fec4d575939605f91ab24c6675bff26d192"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+      "sha256": "d05ec2c8bbae163ccc01c135a6b5827daa31332ef8855ad55f155b1f5aeb317c"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "sha256": "fdbcbbf46ad3ab04abe5d7a3db0dc43b12a678ecb0583724235161e55f75f6fe"
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "e9380356ccb1379109755b71125a43b2dd5c3aea7741731875ef7e9577e16016"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "6f55ef5733453293a414aa7b97f739733743e81282a0019efe87f78e6dfa347e"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "ddcf432b1f2424a41c84768280c0d0a167ba35cad41064aa9f5f50980acb90f7"
+    },
+    {
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "sha256": "1ea56c6a3f3f3feb95c13d41222429aa32cb96a9d8aab96eab50bb664733d1bb"
+    }
+  ],
+  "nativeInitialNegative": {
+    "passed": 0,
+    "failed": 5,
+    "directExit": 1,
+    "rootRemoved": true,
+    "cause": "PyAV presents known partialfinalAACframe; systemFFmpeg emitsfullpaddedlastframe. Outputcount mismatch correctlyrefused, no tolerancechanged."
+  },
+  "causalControls": {
+    "passed": 2,
+    "directExit": 0,
+    "rootRemoved": true,
+    "results": [
+      {
+        "rate": 44100,
+        "nativePresented": 8820,
+        "cliDecoded": 9216,
+        "nativeLast": 628,
+        "cliLast": 1024
+      },
+      {
+        "rate": 48000,
+        "nativePresented": 9600,
+        "cliDecoded": 10240,
+        "nativeLast": 384,
+        "cliLast": 1024
+      }
+    ]
+  },
+  "nativeR2Negative": {
+    "passed": 0,
+    "failed": 7,
+    "directExit": 1,
+    "rootRemoved": true,
+    "cause": "Double subtraction of packet skipEnd rejected nativepresentedlastAU beforeextraction"
+  },
+  "causalPacketExtent": {
+    "passed": 1,
+    "directExit": 0,
+    "rootRemoved": true,
+    "rate": 44100,
+    "k": 1024,
+    "last": {
+      "duration": 628,
+      "skipEnd": 396,
+      "nativeSamples": 628
+    },
+    "oldNegativeRetained": true
+  },
+  "historicalSourceBindings": {
+    "revision": "R1_prior_native_negative",
+    "files": [
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+        "sha256": "7825217fd374f343c549b21f661fe8bb660f1709d3f42ade6c69e56f16ccf75d"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "sha256": "76275aab50e6d15afe9ce2b6a633cd66cf4dddae21a41c8c8208c84d548bd4a2"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+        "sha256": "15760fc45b9be725286171e140932a16d57bec7a2e6f59a99cb869def180fc31"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+        "sha256": "45ed3d613e96593d7d12ccd07aafcc69c0b5f776f6ba33a5e7ff0bae9d2c5103"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "sha256": "aeb3a484b688290c20770e3ca613be2585479499d5cdebd9d57a5ca7a19cd784"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/input_authority.py",
+        "sha256": "e518a2361be019b22c3a1176d0f53594b567292ceb25f6957cd7b5f6ee24ec9b"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/media_cache.py",
+        "sha256": "41ae950e0eeb279866577fada43f8b47bab2f6182397901c5b1c861b3a2cb96a"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+        "sha256": "ad36ab5ee2990d0abed7909398d109cf5ac8131961a4159e8059ed86ed34b3fc"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/contracts.py",
+        "sha256": "2596bc560a95856c5ffa1ad7163afaf36fbe6b1227409eca2e61872b4c54b9ce"
+      },
+      {
+        "file": "services/local-runtime/navia_runtime/app.py",
+        "sha256": "4748346092a7324ac50ff909b9887fcd91bd784a147c27676d163c37c6e5934e"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing.py",
+        "sha256": "23e999cca69f144477a2e28b56b95464952895882e8d57adb671d725b93ff163"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+        "sha256": "6b9bcb5d4fa6e81d2636284cc85dd72a3bcce74ebda4722ad9af01a20e1ed6e1"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+        "sha256": "48eb275d2e4639b0698375dbac11351af3393e3bdc1a80a50431a904fc290519"
+      },
+      {
+        "file": "scripts/verify_v3_execution_control.py",
+        "sha256": "f39f90134180dab374af84ff85a7ddd3d7492ae7bb9957855bad46bd0278e399"
+      },
+      {
+        "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+        "sha256": "2ffce7a1a6d5cf09bfe8ad1efae7e7ddc6fdbc2fe97597e2943ba50459ae9840"
+      }
+    ]
+  },
+  "affectedQualification": {
+    "passed": 182,
+    "directExit": 0,
+    "rootRemoved": true,
+    "remainingProcesses": false,
+    "modules": [
+      "test_v3_bounded_audio_timing.py",
+      "test_v3_bounded_audio_timing_native.py",
+      "test_v3_b6ae_c_audio_lineage.py",
+      "test_v3_b6ae_c_remux_boundary.py",
+      "test_v3_b6ae_c_acquisition_lineage.py"
+    ],
+    "scope": "R3 coherent initial; later bounded-only review corrections checked separately; unchanged155existing proofs reused"
+  },
+  "independentFinalReview": {
+    "agentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+    "initialResult": "NOT_READY",
+    "findings": [
+      "Originalcarriedbudget reset",
+      "Noncanonical rational accepted",
+      "Workcard stale sourcebindings"
+    ],
+    "corrections": "Shared originaldeadline checkedbefore spawn/throughoutread/wait/success, strictPTS everyversion, actualsourcepins refreshed",
+    "status": "REREVIEW_PENDING",
+    "actualResult": "READY_concentrated_final_delta",
+    "boundPriorWorkcardSha256": "386a74a7d5553762c7b23e23e39fd8fbd0d32885067dbf1912ddc4ca2ddaceb9"
+  },
+  "previewPreparation": {
+    "root": "/tmp/nv-bp-6UoluL",
+    "buildActualExit": 0,
+    "buildOwnedProcessRemaining": false,
+    "build": "/tmp/nv-bp-6UoluL/extension-build",
+    "sameDeadlineUtc": "2026-11-27T08:09:59Z",
+    "visibleActivated": false,
+    "affectedMatrix": [
+      {
+        "id": "build",
+        "status": "PASS",
+        "exit": 0
+      },
+      {
+        "id": "S5",
+        "status": "PASS",
+        "scope": "Existingcomplete b6b_semantic_binding_diagnostic normal/controlledstop/earlyexit/custody, same unmodified guard/carrier, currentPython/app/source, freshlycopiedownedverifiedmodelassets; no modelinference/browser/Cookie/Provider",
+        "passed": 19,
+        "directExit": 0,
+        "guardProbeExit": 0,
+        "assetPrepareExit": 0,
+        "assetVerifyExit": 0,
+        "ownedProcessRemaining": false,
+        "actualReceipt": "/tmp/nv-bp-6UoluL/s5/owner.json"
+      },
+      {
+        "id": "R8",
+        "status": "PASS",
+        "scope": "Existing b6lr8_runtime_environment completefile, currentPython/environment andsealedRuntime/readiness, no media/Provider",
+        "passed": 9,
+        "directExit": 0,
+        "ownedProcessRemaining": false,
+        "receipt": "/tmp/nv-bp-6UoluL/r8-result.json"
+      },
+      {
+        "id": "snapshot",
+        "status": "PASS",
+        "prepared": true,
+        "files": 662,
+        "snapshotVerified": true,
+        "contractProbe": true,
+        "manifestSha256": "e3e9d359346790277000041b994caa2f3ec25f7727854b1d819cde5410b526ac",
+        "receipt": "/tmp/nv-bp-6UoluL/preparation-result.json"
+      },
+      {
+        "id": "livePreview",
+        "status": "NOT_ACTIVATED"
+      }
+    ],
+    "offlineBoundSeconds": 1800,
+    "oldProofs": "232affectedqualification retained unchanged;182/29actualaffectedsourceproofs; nofullrestart",
+    "oldDataReuse": false,
+    "sourceAssetRoot": "/mnt/c/workspace/navia/.navia/asr",
+    "liveAllowed": false,
+    "buildResult": "/tmp/nv-bp-6UoluL/build-result.json",
+    "s5Root": "/tmp/nv-bp-6UoluL/s5"
+  },
+  "governanceCompatibility": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-governance-compatibility.json",
+  "governanceActual": {
+    "currentValidatorExit": 0,
+    "inventoryCheckExit": 0,
+    "currentAdapterPassed": 29,
+    "currentAdapterSubtests": 70,
+    "directExit": 0,
+    "prior28pass1failRetained": true,
+    "stageAndCurrentAdapterCombinedPassed": 42,
+    "subtests": 70,
+    "actualExit": 0
+  },
+  "governanceProjectionRepair": {
+    "reason": "Currentpacket stillold designstatus vsselectedB implementation",
+    "independentProposal": "ACCEPTABLE delegatedfullcurrentvalidator +exactstate/permission/contractroot+manifest; allsixgatechecksremain",
+    "noLiveGrant": true,
+    "currentProjectionSynchronized": true,
+    "independentResult": "ACTUAL_READY_METADATA_DELTA_17_SOURCE_PINS"
+  },
+  "fullSourceReuseCheck": {
+    "base": "204-preview-full-final-source-freeze.json +236overrides+242costguard+current17+testpolicy/inventory",
+    "files": 2095,
+    "unexpectedDrift": [],
+    "actualCheckExit": 0,
+    "formalFullPass": false
+  },
+  "previewOperation": {
+    "status": "PREPARATION_ONLY_PENDING_ACTUAL_READINESS_REVIEW",
+    "owner": "Codex",
+    "authority": "222 USERcontinuous takeover + standing V3retry scope + actualUSERselectedB; not a grantderivedsolelyfromnumericselection",
+    "standingScope": "docs/active/project/design/v3-standing-retry-authorization-2026-11-08.md",
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "nonCandidate": true
+    },
+    "runId": "h-preview-B-20261127T070145841Z-73a854a14c",
+    "authorizationId": "authorization-h-preview-B-20261127T070145841Z-73a854a14c",
+    "root": "/tmp/nv-bp-6UoluL",
+    "deleteByUtc": "2026-11-27T08:09:59Z",
+    "cookieFile": "/mnt/c/Users/Administrator/Desktop/myCk.txt",
+    "freshIdentities": true,
+    "consumed": false,
+    "visibleActivated": false,
+    "limits": {
+      "sources": 1,
+      "graphCompletions": 1,
+      "synthesisAndGraphRequests": 8,
+      "retries": 0,
+      "reserves": false,
+      "sequencer": false,
+      "blindReview": false,
+      "sessionMaximumMilliseconds": 3000000,
+      "parentCleanupDeadlineUtc": "2026-11-27T08:05:00Z"
+    },
+    "environmentBinding": "Fresh actualpreparedsnapshot662, verifiedclean nativePythonSHA4f75.., currentS5/R8, actualnewbuild/currentsource2095zero drift, shortownedTMP, fixedLinuxChromiumadc1..; no test-onlyenv/guard loadedintoREALproduct; modelassets freshownedverifiedcopy.",
+    "capacityEvidence": "Actual240 sameProviderneutralHTTP200 retained; adapters/endpoint/model unchanged. No additional paid neutralprobe or inferredfutureavailability; any429stops lane.",
+    "cleanup": "Existing runner owns Chrome/Runtime/profile/scratch. Administrativeparentrequests normalpreviewend atsessionbound; TERMthenboundedKILL onfailure, verifyownedprocessesclosed, removeexacttransients/ownedmodelcopies/nativeprepassets beforeoriginalcap. No broaddelete/foreignprocesskill.",
+    "independentPrelaunchStatus": "PENDING",
+    "stagePass": false
+  }
+}

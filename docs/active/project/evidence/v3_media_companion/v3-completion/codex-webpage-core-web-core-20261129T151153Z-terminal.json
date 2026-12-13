@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "navia-webpage-core-terminal/v2",
+  "webAcceptanceComplete": false,
+  "cleanupGate": true,
+  "runId": "web-core-20261129T151153Z",
+  "candidate": false,
+  "stagePass": false,
+  "readyEver": false,
+  "feedbackReadyEver": true,
+  "feedbackLimitations": [
+    "paid_allowance_closed",
+    "video_and_formal_stage_c_not_verified",
+    "source_jumpback_not_verified"
+  ],
+  "reason": "web_acceptance_incomplete",
+  "rows": [
+    {
+      "kind": "bilibili-page",
+      "url": "https://www.bilibili.com/",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "no_source_card",
+      "isolation": true,
+      "nativeEntry": {
+        "actionInvocations": 1,
+        "nativeOpen": true,
+        "tabMatched": true,
+        "bridgeRoot": true,
+        "rootVisible": true,
+        "identityTabMatched": true,
+        "viewportWidth": 360
+      },
+      "navigation": {
+        "ready": true,
+        "httpStatus": 200,
+        "documentReadyState": "interactive",
+        "bodyTextPresent": true,
+        "identityMatched": true
+      },
+      "finalUrl": "https://www.bilibili.com/",
+      "sessionId": "sess_00000000000000000000000003",
+      "pageContextState": "captured",
+      "activePageUrlMatched": true,
+      "contentHashPresent": true,
+      "perceptionPresent": true
+    },
+    {
+      "kind": "technical",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "model_stream_complete",
+      "question": "model_stream_complete",
+      "sourceJumpback": "no_source_card",
+      "isolation": true,
+      "nativeEntry": {
+        "actionInvocations": 1,
+        "nativeOpen": true,
+        "tabMatched": true,
+        "bridgeRoot": true,
+        "rootVisible": true,
+        "identityTabMatched": true,
+        "viewportWidth": 360
+      },
+      "navigation": {
+        "ready": true,
+        "httpStatus": 200,
+        "documentReadyState": "interactive",
+        "bodyTextPresent": true,
+        "identityMatched": true
+      },
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+      "sessionId": "sess_00000000000000000000000006",
+      "pageContextState": "captured",
+      "activePageUrlMatched": true,
+      "contentHashPresent": true,
+      "perceptionPresent": true
+    },
+    {
+      "kind": "news",
+      "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "loaded": true,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "nativeEntry": {
+        "actionInvocations": null,
+        "nativeOpen": null,
+        "tabMatched": null,
+        "bridgeRoot": null
+      },
+      "navigation": {
+        "ready": true,
+        "httpStatus": 200,
+        "documentReadyState": "interactive",
+        "bodyTextPresent": true,
+        "identityMatched": true
+      },
+      "finalUrl": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "failureClass": "page_flow_refused",
+      "failureObservation": {
+        "schemaVersion": "navia-webpage-failure-observation/v1",
+        "phase": "action_request",
+        "localCode": "web_deadline",
+        "exceptionFamily": "error"
+      }
+    }
+  ],
+  "chatStreamRequests": 2,
+  "chatObservations": [
+    {
+      "sequence": 1,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 1066,
+      "invalidStream": false,
+      "paidStopped": false,
+      "errorCode": null,
+      "runtimeDiagnosticUnavailable": false
+    },
+    {
+      "sequence": 2,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 539,
+      "invalidStream": false,
+      "paidStopped": false,
+      "errorCode": null,
+      "runtimeDiagnosticUnavailable": false
+    }
+  ],
+  "chatRefusal": null,
+  "runtimeLogSignals": {
+    "available": false,
+    "source": "run_level_original_logger",
+    "requestBinding": "not_proven",
+    "signals": []
+  },
+  "providerHttpAttempts": "UNKNOWN",
+  "paidStopped": true,
+  "errors": [
+    "native_entry_failed"
+  ],
+  "runtimeTerminal": {
+    "observed": true,
+    "exitCode": null,
+    "signal": "SIGTERM"
+  },
+  "browserCleanup": true,
+  "ownedLeakSightings": 0,
+  "stillAliveAtCloseout": 0,
+  "cleanupPending": true,
+  "atUtc": "2026-11-29T15:54:22.512Z"
+}

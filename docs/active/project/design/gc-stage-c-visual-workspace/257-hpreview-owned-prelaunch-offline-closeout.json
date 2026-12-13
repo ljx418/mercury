@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "navia-hpreview-owned-prelaunch-offline-closeout/v1",
+  "status": "OFFLINE_IMPLEMENTATION_READY_NOT_LIVE_ADMISSION",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/255-hpreview-owned-prelaunch-offline-scope.json",
+  "scopeSha256": "8ae1985197cdb03686a273c56b7eea7aa4950fdba54ed747f5b744c4f684ffd3",
+  "scopeReviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/256-hpreview-owned-prelaunch-scope-review.json",
+  "implementationReview": {
+    "reviewerAgentId": "01a241e4-a500-7151-bc89-40a7c98015d0",
+    "noncontributor": true,
+    "result": "READY_NARROW_OFFLINE_DELTA",
+    "liveActions": false,
+    "findingsClosed": [
+      "actual preflight spawn cutoff and undispatched custody",
+      "exact IPC loss and bounded child custody",
+      "spent marker after partial grant failure",
+      "fractional runner terminal timer",
+      "explicit final cleanup cutoff and all operator root disposal guards"
+    ]
+  },
+  "verification": {
+    "focusedNode": {
+      "passed": 130,
+      "failed": 0
+    },
+    "governancePytest": {
+      "passed": 81,
+      "failed": 0
+    },
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "stagePacketManifestVerified": true,
+    "deliveryPlanExitCode": 0,
+    "gitDiffCheckExitCode": 0,
+    "fullPreviewSuiteRun": false
+  },
+  "sourceClosure": {
+    "fileCount": 761,
+    "unresolvedCount": 0,
+    "filesSha256": "99eaf9fd41e1391f3610b4f870ba99c83acbd7f3720d7e0c4e2e7e413a45bcbb",
+    "finalOperationFreeze": false
+  },
+  "reviewedFilePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "cf8486a79d9d4483ea8d01f1deae0938fceceba90f880e491180a82c801e31a5",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "858d2da14a107450a267395d09ed685f46f052ec26e39c1f9dafeb70f5410186",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "ad5ba1862ca05707ec527f07d8f090cf1eae977c34fb0eefc1218911e0d81ddd",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "6ec60b8062c7f4d232d6abc8cc34be51454fd52583576fb90635ac1f3899edb6",
+    "scripts/verify_v3_execution_control.py": "9c2328e36d098cdf2cce316b573c29d5d285664c52589f9da6d462dad011f15d",
+    "scripts/test_verify_v3_execution_control.py": "cdb80a661a5fc6e6018d173e8001f01a6ba3c1e9c2436ac9e712c56150a026fd",
+    "scripts/verify_v3_stage_packet.py": "1f823048070e1da814f09a456e1e4a5abf06695b33a8a3e3c467b21ea2e51d6e",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2f7e542d8287ff2271975cf7e2d821974d785a97075ef33f47a40d79d51180c2",
+    "docs/active/project/design/v3-execution-control.json": "c299c500049fdfad1c710e4804fc73acc361bbcb9bc687a57c1f14aa6eb2cada",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "a922767ba296b9a91c97df0adb25ba66b2a26d0ca17208af5c837536895ecf50",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "ee972245bd62f7644d749347c2cfcc13bf6b222499e735ceed46a2d9b0ae58f7"
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "externalActionsPerformed": false,
+  "liveAdmissionAllowed": false,
+  "realProductionPreflightExecuted": false,
+  "previewWindowOpen": false,
+  "stagePass": false,
+  "consumedOperation": {
+    "runId": "gc-b6b-20261204T083500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+    "retryAllowed": false
+  },
+  "nextAdmissionPrerequisites": [
+    "Bind a fresh launcher whose IPC lifetime tracks the controlling session; prove the actual no-signal loss path and independent operator survival without live effects.",
+    "Bind an exact custody/disposal owner for unresolved roots and prove the spent identity cannot be reused after eligible private disposal. Never extend the original bound. Synchronous cleanup overrun is detected, not interrupted.",
+    "Rebind and independently review a fresh operation from present source/build/tool bytes with actual absolute launch, stop and disposal times; require explicit live execution authorization before actual production preflight."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-c3-official-dispatch/v1",
+  "atUtc": "2026-11-22T08:51:55.521Z",
+  "dispatch": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_c275c0f0f0f9",
+    "dispatchId": "ctx_409cbe9a9ef7",
+    "taskId": "task_85d6382f01b0",
+    "runId": "run_1ea7a478c234",
+    "terminal": "term_e459ce1ba4cfc817518be8300e7050f5",
+    "state": "ready",
+    "agent": "claude",
+    "scope": "docs/active/project/design/gc-stage-c-visual-workspace/19-c3-offline-implementation-workcard.md",
+    "role": "sole_original_chain_c3_offline_implementation",
+    "sourceWritesAllowed": true,
+    "productSourceChangesAllowed": true,
+    "targetTestsAllowed": true,
+    "developmentLevels": [
+      0,
+      1
+    ],
+    "fullGatesAllowed": false,
+    "visibleActionAllowed": false
+  },
+  "beforeScope": "docs/active/project/design/gc-stage-c-visual-workspace/20-c3-implementation-before.json",
+  "beforeSha256": "1d3b26250791aa7084bba7dcdf66482f9837b0790bc1761e1a6958eda41c4435",
+  "workCardSha256": "eb4973cc5b625971cd0bc8639c72a74930a6108905a6857c8271665af0752add",
+  "actualPriorTaskState": "task_cd233c1781df completed; actual task-list prior tasks all completed/failed, none running",
+  "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph",
+  "contractManifestSha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+  "checks": {
+    "manifestPayloads": 18,
+    "manifestExit": 0,
+    "mechanicalSchemaAndPolicyFiles": 14,
+    "mechanicalPromotionExit": 0,
+    "normativeBytesIdentical": true,
+    "beforeFiles": 24,
+    "beforePinsExit": 0,
+    "executionControlExit": 0,
+    "stagePacketExit": 0,
+    "deliveryPlanExit": 0,
+    "diffCheckExit": 0
+  },
+  "administrativeFailedCheck": {
+    "kind": "inline Node syntax typo",
+    "exit": 1,
+    "rerunAfterSyntaxCorrection": 0,
+    "targetImported": false,
+    "meaning": "administrative hash check only, not product test failure or pass"
+  },
+  "meaning": "Dispatch ready, not implementation/behavior/acceptance complete"
+}

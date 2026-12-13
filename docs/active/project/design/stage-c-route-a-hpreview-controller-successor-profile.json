@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "navia-hpreview-preflight-successor-profile/v1",
+  "profile": "route_a_controller_successor_once_v1",
+  "previousSharedStart": 11,
+  "ordinal": 9,
+  "maximumAttempts": 1,
+  "authorizationRequired": true,
+  "mode": "full_primary_core_secondary",
+  "providerEvidencePolicy": "first_request_inside_candidate_only",
+  "requiredControllerTransport": "owned_pty",
+  "retryBudget": 0
+}

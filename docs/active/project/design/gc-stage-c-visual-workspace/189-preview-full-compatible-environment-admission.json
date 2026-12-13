@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "navia-preview-full-ordinary-environment-admission/v2",
+  "atUtc": "2026-11-24T05:46:27.783Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "owner": "Codex",
+  "purpose": "Full pytest ordinary bootstrap; never strip Ubuntu sitecustomize or change Navia guard",
+  "root": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38",
+  "venv": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/venv313",
+  "sourceInterpreter": "/home/administrator/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3.13",
+  "sourceInterpreterSha256": "1b6373b55566df2953fe1e1345aec5df0d2e76c5e385871e68aa46c48020803d",
+  "uv": "/home/administrator/.local/bin/uv",
+  "uvCanonicalSha256": "cd952ca51e2c730e848a45c4e0dfb58926d79d90550b6a5feb5543b43d3248b4",
+  "requirements": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/188-preview-full-requirements.txt",
+    "sha256": "469732d7515ca39629a1190f6190134967ae95f6e6b2383ceb91636b1b2f64b2"
+  },
+  "constraints": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/188-preview-production-constraints.txt",
+    "sha256": "eb1df0a77251712aa8567b70205f3dd495ca7a1f18ce8d16fa6f7e846696d560",
+    "source": "Installed production distributions; constraints do not install unrelated packages"
+  },
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "HOME": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/home",
+    "XDG_CONFIG_HOME": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/home/.config",
+    "XDG_CACHE_HOME": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/home/.cache",
+    "XDG_DATA_HOME": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/home/.local/share",
+    "TMPDIR": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "NAVIA_DB_PATH": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/runtime.sqlite3",
+    "NAVIA_VISION_PROVIDER_DB_PATH": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/provider.sqlite3",
+    "NAVIA_MEDIA_TASK_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/media-tasks",
+    "NAVIA_MEDIA_ASR_TASK_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/asr-tasks",
+    "NAVIA_ASR_TASK_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/asr-tasks",
+    "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/downloads",
+    "NAVIA_MEDIA_TOOL_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/tools",
+    "NAVIA_ASR_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/asr-root",
+    "NAVIA_BUNDLED_ASR_ROOT": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/bundled-asr",
+    "UV_CACHE_DIR": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/uv-cache",
+    "UV_PYTHON_DOWNLOADS": "never",
+    "UV_KEYRING_PROVIDER": "disabled",
+    "UV_NO_CONFIG": "1"
+  },
+  "networkScope": "HTTPS public PyPI binary dependency wheels only; no model weights/Provider/user media/keyring/index credentials",
+  "newInterpreterDownloadAllowed": false,
+  "systemOrExistingEnvsTouched": false,
+  "sourceBuildsAllowed": false,
+  "modelExecutionAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "L3Allowed": false,
+  "guardFilesUnchanged": true,
+  "coldProbeRequirements": [
+    "no sitecustomize module or Navia operator bindings",
+    "no Runtime/target import",
+    "exact isolated HOME/XDG/TMP and source executable",
+    "all direct dependencies discoverable"
+  ],
+  "repositoryRuntimeChild": {
+    "python": "/mnt/c/workspace/navia/services/local-runtime/.venv/bin/python",
+    "version": "3.12.3",
+    "OSSitecustomize": "/usr/lib/python3.12/sitecustomize.py",
+    "OSSitecustomizeSha256": "43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e",
+    "role": "Direct Runtime process only, NOT ordinary pytest; no pytest/conftest child found in StageB or extension Node census"
+  },
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "freshVenvRequired": true,
+  "cleanupExactRootOnly": true,
+  "priorColdFailure": {
+    "exit": 1,
+    "targetStarted": false,
+    "reason": "OS Apport sitecustomize means partial bootstrap under existing test guard",
+    "notReclassifiedPass": true
+  },
+  "supersedes": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/187-preview-full-ordinary-environment-admission.json",
+    "sha256": "2e9f79ea42e391211cc6c633733ef0ecbb0726bf5f3dd7e5f63a606045ffe3e6",
+    "historicalBytesPreserved": true
+  },
+  "coldSourceProbe": {
+    "directExit": 0,
+    "version": "3.13.13",
+    "sitecustomizeAbsent": true,
+    "operatorBindingsAbsent": true,
+    "runtimeNotImported": true
+  },
+  "priorAttempts": [
+    {
+      "python": "3.11.15",
+      "directExit": 2,
+      "kind": "uv conflicting only-binary/no-build arguments; no installation"
+    },
+    {
+      "python": "3.11.15",
+      "directExit": 1,
+      "kind": "binary-only resolver av19.0.1 unavailable; NumPy2.5.3 requires >=3.12; no packages installed"
+    }
+  ],
+  "resolutionPolicy": "Same exact188 roots and constraints, binary wheels only, no interpreter download, no source builds, no downgrade. Record resolved distributions and production differences before gate admission."
+}

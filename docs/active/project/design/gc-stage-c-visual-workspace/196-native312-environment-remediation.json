@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "navia-preview-full-native-environment-admission/v1",
+  "atUtc": "2026-11-24T06:44:44.925Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "causalReview": {
+    "messageId": "msg_3e186ee368bd",
+    "taskId": "task_55cc7d4a16b7",
+    "dispatchId": "ctx_88e77f9f58b1",
+    "readOnly": true,
+    "result": "310 failed owner groups133display118acquisition43synthesis-authority-C3_16legacy; no independent product defect established before native and fixture premises"
+  },
+  "purpose": "Ordinary CPython3.12 native media ABI without OS Apport hook; never strip hooks, fake memfd or alter guard",
+  "root": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312",
+  "owner": "Codex",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "source": {
+    "version": "3.12.3",
+    "matchesProductionVersion": true,
+    "url": "https://www.python.org/ftp/python/3.12.3/Python-3.12.3.tar.xz",
+    "sha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+    "digestProvenance": "Official HTTPS published .sigstore messageDigest fetched2026-11-24; artifact digest must match. Full Sigstore signature verification not claimed.",
+    "releasePage": "https://www.python.org/downloads/release/python-3123/"
+  },
+  "ubuntuPackages": [
+    "libffi-dev=3.4.6-1build1",
+    "libffi8=3.4.6-1build1",
+    "libsqlite3-dev=3.45.1-1ubuntu2.8",
+    "libsqlite3-0=3.45.1-1ubuntu2.8",
+    "libbz2-dev=1.0.8-5.1ubuntu0.1",
+    "libbz2-1.0=1.0.8-5.1ubuntu0.1",
+    "liblzma-dev=5.6.1+really5.4.5-1ubuntu0.4",
+    "liblzma5=5.6.1+really5.4.5-1ubuntu0.4"
+  ],
+  "packagePolicy": "apt-get download only, exact versions from current signed local index, extraction only to owned sysroot; NO apt install/update, sudo or system changes. Hash artifacts before use.",
+  "nativeBuild": {
+    "allowed": true,
+    "only": "Official unmodified CPython3.12.3 in owned root",
+    "compiler": "Existing Ubuntu GCC13.3",
+    "make": "Existing GNU Make4.3",
+    "jobs": 2,
+    "noPGOorLTO": true,
+    "configure": [
+      "--prefix=<owned native312/python>",
+      "--with-ensurepip=no"
+    ],
+    "oneHeavyJob": true,
+    "compileAfterCurrentVitestExitAndOwnedCleanup": true,
+    "sourceBuildsForOtherDependencies": false
+  },
+  "beforeTargetTests": [
+    "Cold all four bootstrap authorities naturally absent; no -S/module stripping or injected PYTHONPATH",
+    "Real os.memfd_create CLOEXEC/sealing ownership positive and negative controls",
+    "Exact cp312 PyAV19.0.1 and production188 package versions",
+    "Real isolated decode phase/PNG/revoke ordering under unchanged owners/guards"
+  ],
+  "ordinaryFixtureRepairPlan": [
+    "Scoped fresh test-owned memory settings/registry before initialization, restore exact owners; no native key access",
+    "Migration proves plaintext cleared and generation ref resolves, no secret export",
+    "Synthesis doubles emit pinned HTTPS recipient and actual per-send SHA observer; retain zero-send/no-refund",
+    "Correct exact current/foreign authority fixture identities, cache unsupported=current+1 with byte equality",
+    "Recheck AST-dependent catalog identity under matching3.12 before source change"
+  ],
+  "targetTestsAllowed": false,
+  "productWritesAllowed": false,
+  "fullExecutionAllowed": false,
+  "L3Allowed": false,
+  "guardsUnchanged": true,
+  "oldFailuresRetained": true,
+  "stagePass": false
+}

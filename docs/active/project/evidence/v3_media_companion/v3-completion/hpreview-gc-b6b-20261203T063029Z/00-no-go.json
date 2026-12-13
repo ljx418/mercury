@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-hpreview-no-go/v1",
+  "runId": "gc-b6b-20261203T063029Z",
+  "authorizationId": "authorization-hpreview-c3b-20261203T063029Z",
+  "planPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v43-reviewed.json",
+  "planSha256": "4bfab7fab8b17420a8b74317c65f5f697143a7c1cf52865040a95bc2831e3364",
+  "reviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v43-independent-review.json",
+  "reviewSha256": "ee0a72e310cd3f7163ab74658b6258b4e40e5ab3fbb307d31db0503e9eb6c473",
+  "observedAtUtc": "2026-12-03T06:43:19Z",
+  "outcome": "NO_GO_BEFORE_PREFLIGHT_AND_EXTERNAL_ACTIONS",
+  "failureCode": "B6_CANDIDATE_PREPARE_FAILED",
+  "failedStep": "prepared-hook",
+  "causalFinding": {
+    "owner": "validatePreviewSnapshotPins",
+    "failureCode": "HPREVIEW_OPERATION_SOURCE_FREEZE_INVALID",
+    "reason": "Five test-only files in the 22-entry source freeze are intentionally excluded from the production execution closure, so they are absent from the materialized snapshot while the preview snapshot validator currently requires every source pin to be present there.",
+    "missingPinnedFileCount": 5,
+    "productSourcePinsMatched": true,
+    "extensionBuildMatched": true,
+    "approvedContractPinsMatched": true,
+    "closureUnresolvedImportCount": 0
+  },
+  "actions": {
+    "authorizationGrantsIssued": 0,
+    "cookieReadOrInjection": 0,
+    "browserLaunch": 0,
+    "runtimeStart": 0,
+    "mediaTask": 0,
+    "providerCall": 0,
+    "download": 0,
+    "import": 0,
+    "graphCompletion": 0,
+    "requestAccountingKnown": false
+  },
+  "previewReady": false,
+  "humanWindowAvailable": false,
+  "cleanup": {
+    "operationReportedCleanupOk": false,
+    "browserScratchCleanup": true,
+    "runnerSpawned": false,
+    "ownedProcessesRemaining": 0,
+    "exactOwnedRootRemovedByCoordinator": true,
+    "ownedRootAndSnapshotRemaining": false,
+    "temporaryRootResiduals": 0
+  },
+  "retryAllowed": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "formalB6B7StageCV3Pass": false
+}

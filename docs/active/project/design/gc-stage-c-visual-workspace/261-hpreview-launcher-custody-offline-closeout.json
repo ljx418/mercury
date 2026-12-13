@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "navia-hpreview-launcher-custody-offline-closeout/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "result": "READY_OFFLINE_NOT_LIVE_ADMISSION",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/258-hpreview-launcher-custody-admission.md",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/259-hpreview-launcher-custody-offline-scope.json",
+    "sha256": "2010715b7c89ee7ccc1c499b25e0045062203521a0806d099c7b9a1e642187b8",
+    "independentReview": "docs/active/project/design/gc-stage-c-visual-workspace/260-hpreview-launcher-custody-scope-review.json"
+  },
+  "independentFinalReview": {
+    "reviewerAgentId": "01a2447b-657a-7803-9e53-a267c83fad8f",
+    "role": "independent_noncontributor",
+    "result": "READY_OFFLINE",
+    "matchedFiles": 13,
+    "mismatchedFiles": 0,
+    "liveActions": false
+  },
+  "reviewedFiles": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "59cbf7895b575040e10175d4f6b31bb4a9741c13f9a72f4584e00e189fcaf824",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "489c841c6d9b579fbf502fa7e613c5f393e788ff5e3cd94794072fe139084429",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "066216996a22f642d68c3b1cf4add94d9ee7fe1f9340540822ae450a25214731",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "13e537767fc370cd5e598fa48bc36930f1bdc2fbd398085cece8c365f7cca0a7",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "ad5ba1862ca05707ec527f07d8f090cf1eae977c34fb0eefc1218911e0d81ddd",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "7f9a6aa0438fa00586d1dbf45a9eed0f020139da9f2d437a3f7d653230f3cff0",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "a635c3365287c693c73d7d30165abff39cac27bc0c6897adeba184f9d02fa21c",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "4f36336d8e15752a0e43749655a78396f9786d031b0001d81a791e6a2442213f",
+    "scripts/verify_v3_execution_control.py": "94a665b0eb3f85674833175309740d9d44c83144833705f565cc61f73d0f9131",
+    "scripts/test_verify_v3_execution_control.py": "1e769c652d288f0d958daac9f4c4832aadb98782bb199d17651afcf646a9ef78",
+    "scripts/verify_v3_stage_packet.py": "6f554a2875e071183ffa7f5226c32d073e4eaa0a8615445c7874518e97e69a36",
+    "scripts/tests/test_verify_v3_stage_packet.py": "241a59f0ea29a9d9f64fb7ea49d0c67eda88ed2131fa2574dd15d717e3399b51"
+  },
+  "verification": {
+    "focusedNode": {
+      "pass": 143,
+      "fail": 0,
+      "command": "node --test scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs"
+    },
+    "pythonGovernance": {
+      "pass": 82,
+      "fail": 0,
+      "command": "python3 -m pytest -q scripts/test_verify_v3_execution_control.py scripts/tests/test_verify_v3_stage_packet.py"
+    },
+    "officialExecutionControlExit": 0,
+    "officialStagePacketExit": 0,
+    "deliveryPlanExit": 0,
+    "gitDiffCheckExit": 0,
+    "fullPreviewSuiteRun": false,
+    "orcaInertPtyProbe": {
+      "ready": true,
+      "ptyKilled": true,
+      "exitObserved": true,
+      "childExitCode": 0,
+      "signal": null,
+      "supervisorLive": false
+    }
+  },
+  "staticFreshOperationInputs": {
+    "browser": {
+      "ok": true,
+      "version": "1.60.0",
+      "bytes": 278568152,
+      "sha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+    },
+    "closure": {
+      "fileCount": 763,
+      "unresolvedCount": 0,
+      "filesSha256": "e4a68549ff6b7e2e97c51a88a318a6e678222ff9459f036f9690426c033a77c3"
+    },
+    "tools": {
+      "node": "v22.22.1",
+      "python": "Python 3.12.3",
+      "platform": "linux-x64",
+      "playwright": "1.60.0",
+      "extensionDependencyTreeSha256": "f7ae8e84979eaf516be3727a51eaebd25c3c851671273f84007579813a503d7a",
+      "extensionDependencyCount": 169,
+      "runtimeDependencyTreeSha256": "8fe61192c06805512db8f4624acb40db17037644a6a05033c46bc0c022d42b10",
+      "runtimeDependencyCount": 5730
+    },
+    "tempAvailableBytes": 25384263680,
+    "attemptStoreIdentity": {
+      "dev": 2096,
+      "ino": 106719,
+      "uid": 1000
+    },
+    "attemptStoreEmpty": true
+  },
+  "execution": {
+    "scopeClosed": true,
+    "gate": "offline_design_required",
+    "externalBudgets": {
+      "providerRequestsMaximum": 0,
+      "graphRequestsMaximum": 0,
+      "cookieReadsMaximum": 0,
+      "browserMaximum": 0,
+      "syntheticHeadlessBrowserMaximum": 0,
+      "runtimeMaximum": 0,
+      "userMediaTasksMaximum": 0,
+      "downloadsMaximum": 0,
+      "importsMaximum": 0,
+      "audioOutputMaximum": 0,
+      "tabCaptureMaximum": 0,
+      "retryBudget": 0,
+      "reserveBudget": 0
+    },
+    "productionPreflightExecuted": false,
+    "previewWindowOpen": false,
+    "consumedOperation": {
+      "runId": "gc-b6b-20261204T083500Z",
+      "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+      "retryAllowed": false
+    },
+    "attemptRecordsCreated": 0,
+    "grantsCreatedOrConsumed": 0,
+    "stagePass": false
+  },
+  "next": "Prepare one fresh reviewed operation only after reconciling exact Cookie file reads versus the inherited ceiling; all current external budgets remain zero."
+}

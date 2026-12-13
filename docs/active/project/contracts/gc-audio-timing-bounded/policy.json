@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-bounded-audio-policy/v1",
+  "profileId": "bounded-audio-10ms/v1",
+  "userSelection": "按方案B继续推进",
+  "totalBudget": {
+    "numerator": "1",
+    "denominator": "100"
+  },
+  "localStepBudget": {
+    "numerator": "1",
+    "denominator": "1000"
+  },
+  "extractionBudget": {
+    "numerator": "1",
+    "denominator": "16000"
+  },
+  "offsetRoundingBudget": {
+    "numerator": "1",
+    "denominator": "2000"
+  },
+  "outputSampleRate": 16000,
+  "rounding": "nearest_ms_ties_away_from_zero",
+  "sourceObservationBudget": "preliminary10ms, finalactualsum<=10ms; not additionalallowance",
+  "legacyExactProfile": "exact-v1",
+  "oldContractsModified": false
+}

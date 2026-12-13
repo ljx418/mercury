@@ -136,6 +136,15 @@ from navia_runtime.modules.media_companion.portal_settings import (
     PreferredCredentialResolver,
 )
 from navia_runtime.modules.media_companion.comprehension import DeepSeekStrictGroundedSynthesisProvider, MediaComprehensionService, MiniMaxGroundedSynthesisProvider
+from navia_runtime.modules.media_companion.comprehension.service import (
+    recipient_config_sha256,
+    recipient_origin,
+    recipient_snapshot,
+)
+from navia_runtime.modules.media_companion.comprehension.concept_graph import (
+    ConceptGraphError,
+    ConceptGraphService,
+)
 from navia_runtime.modules.media_companion.input_authority import MediaInputAuthority
 from navia_runtime.modules.adapters.media_vision import VisionConsentStore
 from navia_runtime.modules.media_companion.vision import (
@@ -291,6 +300,11 @@ local_media_import_store = LocalMediaImportStore(default_db_path())
 local_media_import_manager = LocalImportManager(local_media_import_store)
 local_media_import_manager._media_root = str(default_media_task_root() / "local-imports")
 
+#: The REGISTERED acquisition policies of the composed coordinator.  The
+#: concept graph verifies the source authority against EXACTLY this tuple:
+#: a policy that is merely not "legacy-unverified" is never proof.
+REGISTERED_ADAPTER_POLICIES = {"bilibili": ("bilibili-media-consent/v1", 2)}
+
 media_acquisition_coordinator = MediaAcquisitionCoordinator(
     TaskArtifactSandbox(default_media_task_root()),
     authority_store=media_outline_task_store,
@@ -302,7 +316,7 @@ media_acquisition_coordinator = MediaAcquisitionCoordinator(
     dependency_generation_resolver=lambda task_id: _current_media_dependency_generation(task_id),
     # P1/P2: the application EXPLICITLY composes the approved profile.  The
     # legacy revision-1 grants are never upgraded.
-    adapter_policies={"bilibili": ("bilibili-media-consent/v1", 2)},
+    adapter_policies=dict(REGISTERED_ADAPTER_POLICIES),
 )
 # C3: the eligibility query is the PRODUCTION coordinator's, not a fake. The
 # import surface may allocate a record, a token, a quota, a sandbox or a
@@ -374,6 +388,7 @@ def build_media_downloader(
                 media_cache=media_download_cache,
                 consumption_recorder=_record_media_source_consumption,
                 audio_extraction_recorder=_record_media_audio_extraction,
+                audio_timing_profile="bounded-audio-10ms/v3",
                 acquisition_context_provider=media_acquisition_coordinator.acquisition_context,
                 # P2: the credential material is resolved from an EXPLICIT,
                 # task-bound authority context inside the downloader.
@@ -546,6 +561,7 @@ media_product_materializer = MediaProductMaterializer(
     # GC-B6AE-C (R02): the PROVED audio to movie offset of the acquisition.
     # A task without a proved mapping keeps the legacy times unchanged.
     audio_origin_resolver=lambda task_id: media_input_authority.audio_origin_milliseconds(task_id),
+    audio_interval_validator=lambda task_id, segments: media_input_authority.validate_audio_intervals(task_id, segments),
 )
 # WP-B C4: ONE Runtime-owned orchestrator drives T1..T4 for the explicit local
 # route. It reuses the SAME per-task dependency snapshot as acquisition,
@@ -702,14 +718,15 @@ media_ask_service = MediaAskService(
 )
 
 
-def create_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisProvider:
-    configured_chat = settings_store.get_settings().get("chatProvider") or {}
-    selected_llm_id = configured_chat.get("llmProviderId")
-    selected_llm = (
-        settings_store.get_provider(selected_llm_id, include_secret=True)
-        if isinstance(selected_llm_id, str) and selected_llm_id
-        else None
-    )
+def _composed_grounded_provider(
+    *, selected_llm: Any, vision_provider: Any
+) -> MiniMaxGroundedSynthesisProvider:
+    """The ONE composition of the grounded provider of the CURRENT selection.
+
+    The SELECTION is decided by the caller: this function only turns the
+    two resolved snapshots into the adapter of that selection.
+    """
+
     if selected_llm and selected_llm.get("type") == "deepseek":
         test_status = selected_llm.get("testStatus") or {}
         capabilities = test_status.get("capabilities") or {}
@@ -731,15 +748,72 @@ def create_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisProvid
             "baseUrl": selected_llm["baseUrl"],
             "apiKey": selected_llm["apiKey"],
         })
-    provider_id = vision_provider_store.selected_provider_id()
-    if not provider_id:
+    if not vision_provider:
         raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_MISSING", "请先在设置中配置并验证 MiniMax 画面理解模型。", status=409)
-    provider = vision_provider_store.get(provider_id, include_secret=True)
-    if provider is None or provider.get("adapterKind") != MINIMAX_ADAPTER_KIND:
+    if vision_provider.get("adapterKind") != MINIMAX_ADAPTER_KIND:
         raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_UNSUPPORTED", "当前模型不支持结构化视频理解。", status=409)
-    if (provider.get("testStatus") or {}).get("status") != "ok":
+    if (vision_provider.get("testStatus") or {}).get("status") != "ok":
         raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_NOT_VERIFIED", "请先完成模型能力测试。", status=409)
-    return MiniMaxGroundedSynthesisProvider(provider)
+    return MiniMaxGroundedSynthesisProvider(vision_provider)
+
+
+def create_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisProvider:
+    """The synthesis provider of the CURRENT selection.
+
+    The SELECTION is unchanged: the same provider is chosen by the same
+    settings.  The credential is resolved by the owner as a COHERENT
+    snapshot when the row carries a verified generation, and the owner's
+    own read of the SAME row is used otherwise, so a valid existing
+    provider never stops working.
+    """
+
+    configured_chat = settings_store.get_settings().get("chatProvider") or {}
+    selected_llm_id = configured_chat.get("llmProviderId")
+    selected_llm = None
+    if isinstance(selected_llm_id, str) and selected_llm_id:
+        state = settings_store.provider_credential_state(selected_llm_id)
+        if state == "verified":
+            # The COHERENT snapshot of the owner: the metadata and the key
+            # come from the SAME owned row and the key is resolved from
+            # its OWN generation reference.
+            selected_llm = settings_store.provider_credential_snapshot(selected_llm_id)
+        elif state == "legacy":
+            # A LEGACY row keeps the behaviour of its own purpose: the
+            # owner reads the SAME row and the selection is unchanged.
+            selected_llm = settings_store.get_provider(selected_llm_id, include_secret=True)
+        # A DRIFT never falls back: the configuration is not the one that
+        # the generation names.
+    provider_id = vision_provider_store.selected_provider_id()
+    provider = None
+    if provider_id:
+        state = vision_provider_store.provider_credential_state(provider_id)
+        if state == "verified":
+            provider = vision_provider_store.credential_snapshot(provider_id)
+        elif state == "legacy":
+            provider = vision_provider_store.get(provider_id, include_secret=True)
+    return _composed_grounded_provider(selected_llm=selected_llm, vision_provider=provider)
+
+
+def create_ask_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisProvider:
+    """The Ask provider of the CURRENT selection.
+
+    The PURPOSE and the SELECTION of the Ask are UNCHANGED: the Ask keeps
+    the exact provider resolution it had before the credential
+    generations were introduced.
+    """
+
+    configured_chat = settings_store.get_settings().get("chatProvider") or {}
+    selected_llm_id = configured_chat.get("llmProviderId")
+    selected_llm = (
+        settings_store.get_provider(selected_llm_id, include_secret=True)
+        if isinstance(selected_llm_id, str) and selected_llm_id
+        else None
+    )
+    provider_id = vision_provider_store.selected_provider_id()
+    provider = (
+        vision_provider_store.get(provider_id, include_secret=True) if provider_id else None
+    )
+    return _composed_grounded_provider(selected_llm=selected_llm, vision_provider=provider)
 
 
 # GC-B5R: the ONE input authority of the media chain, composed HERE in the
@@ -812,11 +886,38 @@ async def _recover_display_operations_on_startup() -> None:
             logger.warning("display operation recovered on startup: %s", entry)
     except Exception:  # noqa: BLE001 - startup must never crash the Runtime
         logger.exception("display operation startup recovery failed")
+    try:
+        # GC-C3: the CLEANUP ONLY recovery of the concept operations.  It
+        # never sends, never creates a grant or a slot and it never
+        # publishes a pending graph.
+        for entry in media_concept_graph_service.recover():
+            logger.warning("concept operation recovered on startup: %s", entry)
+    except Exception:  # noqa: BLE001 - startup must never crash the Runtime
+        logger.exception("concept operation startup recovery failed")
+    try:
+        # The REVOKED published rows of the store are swept at this
+        # EXISTING startup point: a task whose revoked bytes are still
+        # owned is reconciled even when no operation is pending.
+        for task_id in media_outline_task_store.revoked_concept_tasks():
+            for entry in media_concept_graph_service.cleanup_revoked_task(task_id):
+                logger.warning("revoked concept bytes reconciled on startup: %s", entry)
+    except Exception:  # noqa: BLE001 - startup must never crash the Runtime
+        logger.exception("revoked concept startup reconciliation failed")
+    try:
+        # The OWNED credential cleanups that are still pending are retried
+        # at this EXISTING startup point: an interrupted retirement never
+        # enumerates the credential store.
+        for entry in settings_store.retry_pending_credential_cleanup():
+            logger.warning("pending provider credential cleanup completed: %s", entry)
+        for entry in vision_provider_store.retry_pending_credential_cleanup():
+            logger.warning("pending vision credential cleanup completed: %s", entry)
+    except Exception:  # noqa: BLE001 - startup must never crash the Runtime
+        logger.exception("provider credential cleanup retry failed")
 
 
 app.router.on_startup.append(_recover_display_operations_on_startup)
 media_ask_service.set_comprehension(media_comprehension_service)
-media_ask_service.set_grounded_provider_factory(create_grounded_media_synthesis_provider)
+media_ask_service.set_grounded_provider_factory(create_ask_grounded_media_synthesis_provider)
 media_export_service = MediaExportService(
     media_outline_task_store,
     media_ask_service,
@@ -840,7 +941,11 @@ async def origin_allowlist(request: Request, call_next):
     )
     privileged_companion_path = request.url.path.startswith("/v1/companion/")
     privileged_vision_path = request.url.path.startswith("/v1/vision/")
-    allowed_origin = media_credential_authenticator.is_exact_origin(origin) if privileged_media_path or privileged_companion_path or privileged_vision_path else is_allowed_origin(origin)
+    # GC-C3: the concept graph surface is a PRIVILEGED extension surface:
+    # it exposes the derived evidence of a task, so it needs the EXACT
+    # extension origin like the other privileged media surfaces.
+    privileged_concept_path = request.url.path.startswith("/v2/media/tasks/") and "/concept-" in request.url.path
+    allowed_origin = media_credential_authenticator.is_exact_origin(origin) if privileged_media_path or privileged_companion_path or privileged_vision_path or privileged_concept_path else is_allowed_origin(origin)
     local_import_path = request.url.path.startswith("/v1/media/local-imports")
     if origin and not allowed_origin:
         if local_import_path:
@@ -855,6 +960,10 @@ async def origin_allowlist(request: Request, call_next):
                 MediaCredentialFailure("V3_MEDIA_RUNTIME_ORIGIN_MISMATCH", 403)
             )
         if privileged_companion_path or privileged_vision_path:
+            return companion_error_response(
+                CompanionFailure("V3_COMPANION_ORIGIN_MISMATCH", 403), origin
+            )
+        if privileged_concept_path:
             return companion_error_response(
                 CompanionFailure("V3_COMPANION_ORIGIN_MISMATCH", 403), origin
             )
@@ -3191,7 +3300,12 @@ async def chat_stream(request: Request):
     maybe_update_session_title(session_id, message, intent, active_page)
     settings_snapshot = settings_store.get_settings()
     profile_resolution = resolve_profile(settings_snapshot, body)
-    deferred_intent = detect_deferred_intent(message, body.get("intentHint") if isinstance(body.get("intentHint"), str) else None)
+    deferred_intent = detect_deferred_intent(
+        message,
+        body.get("intentHint") if isinstance(body.get("intentHint"), str) else None,
+        intent=intent,
+        has_active_page=active_page is not None,
+    )
     if deferred_intent:
         events = deferred_intent_events(session_id, request_id, deferred_intent)
         persist_turn_result(session_id, message, turn_result_from_events(events, status="deferred"))
@@ -4449,4 +4563,516 @@ def v2_media_display_frame(task_id: str, generation_id: str, frame_id: str, requ
     response.headers["Cache-Control"] = "private, no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["ETag"] = '"' + hashlib.sha256(payload).hexdigest() + '"'
+    return response
+
+
+_strict_graph_preview = None
+
+
+def _concept_graph_provider_factory(recipient: dict[str, Any]) -> Any:
+    """The ONE adapter instance of a PINNED concept graph recipient.
+
+    The credentials are resolved from the PINNED registry owner and the
+    SAME identity is used for the whole bounded operation: the settings
+    selecting factory is never called again and the credential never enters
+    the operation, the grant or a receipt.
+    """
+
+    provider_id = str(recipient.get("providerId") or "")
+    if provider_id == "hpreview-deepseek-graph":
+        return _strict_graph_preview.adapter(recipient) if _strict_graph_preview is not None else None
+    endpoint_class = str(recipient.get("endpointClass") or "")
+    if endpoint_class == "deepseek_strict_tool":
+        configuration = settings_store.provider_credential_snapshot(provider_id)
+        if configuration is None:
+            raise MediaTaskStoreError(
+                "CONCEPT_PROVIDER_UNAVAILABLE",
+                "The pinned provider has no verified credential.",
+                status=409,
+            )
+        # The SAME projection the synthesis owner uses: the settings owner
+        # names the model with its DEFAULT MODEL, and the adapter reads the
+        # model of the confirmed recipient.
+        provider = DeepSeekStrictGroundedSynthesisProvider({
+            "id": configuration["id"],
+            "model": configuration["defaultModel"],
+            "baseUrl": configuration["baseUrl"],
+            "apiKey": configuration["apiKey"],
+        })
+    else:
+        configuration = vision_provider_store.credential_snapshot(provider_id)
+        if configuration is None:
+            raise MediaTaskStoreError(
+                "CONCEPT_PROVIDER_UNAVAILABLE",
+                "The pinned provider has no verified credential.",
+                status=409,
+            )
+        provider = MiniMaxGroundedSynthesisProvider(configuration)
+    # The RESOLVED configuration must be the CONFIRMED one: the request
+    # JSON uses the pinned model and the HTTP uses the resolved endpoint,
+    # so a drifted configuration would send a different call than the one
+    # that was confirmed.
+    resolved = recipient_snapshot(provider)
+    if str(resolved.get("providerConfigSha256") or "") != str(
+        recipient.get("providerConfigSha256") or ""
+    ):
+        raise MediaTaskStoreError(
+            "CONCEPT_PROVIDER_IDENTITY_DRIFT",
+            "The resolved provider configuration differs from the confirmed one.",
+            status=409,
+        )
+    return provider
+
+
+def _concept_graph_recipient_configuration(recipient: dict[str, Any]) -> dict[str, Any] | None:
+    """The METADATA ONLY configuration of the pinned recipient.
+
+    It never touches the credential store: the discovery compares the
+    PINNED recipient with the CURRENT configuration of the provider
+    without reading a key, and an unverified or a drifted provider is
+    never reported as usable.
+    """
+
+    provider_id = str(recipient.get("providerId") or "")
+    if provider_id == "hpreview-deepseek-graph":
+        return _strict_graph_preview.configuration(recipient) if _strict_graph_preview is not None else None
+    pinned_endpoint_class = str(recipient.get("endpointClass") or "")
+    if pinned_endpoint_class == "deepseek_strict_tool":
+        configuration = settings_store.verified_configuration(provider_id)
+        if configuration is None:
+            return None
+        model_id = str(configuration.get("defaultModel") or "")
+        base_url = str(configuration.get("baseUrl") or "")
+        adapter_kind = ""
+        endpoint_class = "deepseek_strict_tool"
+        structure_mode = "deepseek_beta_strict_tool_v1"
+    else:
+        configuration = vision_provider_store.verified_configuration(provider_id)
+        if configuration is None:
+            return None
+        model_id = str(configuration.get("model") or "")
+        base_url = str(configuration.get("baseUrl") or "")
+        adapter_kind = str(configuration.get("adapterKind") or "")
+        endpoint_class = adapter_kind or "minimax_chat_completions"
+        structure_mode = "openai_chat_object"
+    return {
+        "providerId": provider_id,
+        "modelId": model_id,
+        "endpointClass": endpoint_class,
+        "structureMode": structure_mode,
+        "endpointOrigin": recipient_origin(base_url),
+        "providerConfigSha256": recipient_config_sha256(
+            provider_id,
+            model_id,
+            endpoint_class,
+            structure_mode,
+            adapter_kind,
+            base_url,
+        ),
+    }
+
+
+# GC-C3: the concept graph owner.  It publishes a SEPARATE immutable graph
+# that is bound to the unchanged semantic bytes and to the SHARED outbound
+# allowance of the task.
+media_concept_graph_service = ConceptGraphService(
+    store=media_outline_task_store,
+    private_root=default_media_task_root() / "product-evidence",
+    storage_accountant=media_display_storage,
+    comprehension=media_comprehension_service,
+    registered_policies=dict(REGISTERED_ADAPTER_POLICIES),
+    provider_factory=_concept_graph_provider_factory,
+    configuration_factory=_concept_graph_recipient_configuration,
+)
+
+
+async def _start_strict_graph_preview_channel() -> None:
+    global _strict_graph_preview
+    scope = os.environ.get("NAVIA_PREVIEW_STRICT_GRAPH_SCOPE")
+    if scope is None:
+        return
+    from navia_runtime.modules.media_companion.comprehension.strict_graph_preview import StrictGraphPreview
+
+    preview = StrictGraphPreview(scope, media_concept_graph_service, media_outline_task_store)
+    preview.start(3, parent_pid=os.getppid())
+    _strict_graph_preview = preview
+
+
+app.router.on_startup.append(_start_strict_graph_preview_channel)
+
+#: The bounded body of ONE C3 request.  The request carries a confirmation
+#: and a bounded layout snapshot, never an unbounded payload.
+MAX_CONCEPT_REQUEST_BYTES = 65_536
+
+
+async def _bounded_concept_body(request: Request, *, code: str) -> bytes:
+    """The BOUNDED body of ONE concept request.
+
+    The body is read WHILE it arrives and the cap is enforced during
+    the read: an oversized body is refused without ever being
+    materialised, and the cap itself never changes.
+    """
+
+    chunks: list[bytes] = []
+    total = 0
+    async for chunk in request.stream():
+        total += len(chunk)
+        if total > MAX_CONCEPT_REQUEST_BYTES:
+            raise ConceptGraphError(code, "the request body is too large", status=413)
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+# GC-C3: the POST MUTATOR cleanup of the C3 owned bytes.  A revoked task
+# releases its owned bytes and its capacity when the mutator commits, and
+# not only at the next startup.
+media_outline_task_store.set_concept_cleanup_hook(
+    lambda task_id: media_concept_graph_service.cleanup_revoked_task(task_id)
+)
+
+
+def media_concept_error_response(error: ConceptGraphError, request: Request):
+    """Return the public envelope of a concept graph refusal.
+
+    Only the stable public code, the approved copy and the recoverability
+    leave the Runtime: no path, no evidence text, no credential and no
+    arbitrary exception text.
+    """
+
+    response = JSONResponse(
+        status_code=error.status,
+        content={
+            "ok": False,
+            "data": None,
+            "error": {
+                "code": error.code,
+                "message": "The concept graph is unavailable.",
+                "recoverable": bool(error.recoverable),
+                # The frozen error envelope carries an EXACT details object.
+                # The public refusal never exposes a path, a body, a
+                # credential or a stack, so the details stay empty.
+                "details": {},
+            },
+            "request_id": request.headers.get("x-request-id"),
+        },
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+def _concept_session_facts(request: Request):
+    """The ISSUANCE AUDIT facts of the authenticated session.
+
+    The facts never become a worker bearer lookup and they never carry the
+    token itself.
+    """
+
+    try:
+        session = companion_session_broker.authenticate(
+            request.headers.get("authorization"), request.headers.get("origin")
+        )
+    except CompanionFailure as error:
+        return None, companion_error_response(error, request.headers.get("origin"))
+    facts = {
+        "sessionBindingSha256": contracts_canonical_hash({
+            "sessionId": str(session.get("sessionId") or ""),
+            "runtimeInstanceId": str(session.get("runtimeInstanceId") or ""),
+            "extensionOriginSha256": str(session.get("extensionOriginSha256") or ""),
+        })
+    }
+    return facts, None
+
+
+@app.get("/v2/media/tasks/{task_id}/concept-representations")
+def v2_media_concept_representations(task_id: str, request: Request):
+    """The READ ONLY discovery of the current concept slot."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply:
+        the answer of the discovery is the answer of the fence and never
+        a document that is rebuilt after it ended.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"status": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        response = media_concept_graph_service.current_status(
+            task_id, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.post("/v2/media/tasks/{task_id}/concept-representations")
+async def v2_media_concept_request(
+    task_id: str, request: Request, background_tasks: BackgroundTasks
+):
+    """The ONLY creator of a concept graph."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    if not companion_session_broker.is_exact_origin(request.headers.get("origin")):
+        return media_concept_error_response(
+            ConceptGraphError(
+                "CONCEPT_REQUEST_INVALID", "the mutation needs the exact extension origin", status=403
+            ),
+            request,
+        )
+    facts, session_error = _concept_session_facts(request)
+    if session_error is not None:
+        return session_error
+    try:
+        raw = await _bounded_concept_body(request, code="CONCEPT_REQUEST_INVALID")
+        body = display_strict_json_loads(raw.decode("utf-8"))
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    except Exception:
+        return media_concept_error_response(
+            ConceptGraphError(
+                "CONCEPT_REQUEST_INVALID", "the request body is not valid JSON", status=400
+            ),
+            request,
+        )
+
+    if _strict_graph_preview is not None and not _strict_graph_preview.consume_post(
+        task_id, request.headers.get("x-navia-preview-graph-release"), body,
+    ):
+        return media_concept_error_response(
+            ConceptGraphError("CONCEPT_CONFIRMATION_INVALID", "the preview graph release is invalid", status=403),
+            request,
+        )
+
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply:
+        the answer of the admission is the answer of the fence and never
+        a document that is rebuilt after it ended.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"operation": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        (
+            operation,
+            created,
+            provider,
+            prepared,
+            response,
+        ) = media_concept_graph_service.request_generation(
+            task_id, body, session_facts=facts or {}, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    if created:
+        try:
+            background_tasks.add_task(
+                media_concept_graph_service.execute,
+                task_id,
+                operation["operationId"],
+                provider,
+                prepared,
+            )
+        except Exception:
+            # The REGISTRATION of the worker failed: the NEW claim is
+            # DEFINITIVELY unscheduled and it is settled with the exact
+            # owner compare and swap, so the slot is never stuck behind
+            # an owner that will never run.
+            media_concept_graph_service.settle_unscheduled_claim(
+                task_id, str(operation["operationId"]), "CONCEPT_INTERNAL_FAILURE"
+            )
+            raise
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/concept-operations/{operation_id}")
+def v2_media_concept_operation(task_id: str, operation_id: str, request: Request):
+    """The state consistent read of ONE concept operation."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"operation": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        response = media_concept_graph_service.operation_read(
+            task_id, operation_id, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.delete("/v2/media/tasks/{task_id}/concept-operations/{operation_id}")
+async def v2_media_concept_cancel(task_id: str, operation_id: str, request: Request):
+    """The cancellation of ONE pending concept operation."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    if not companion_session_broker.is_exact_origin(request.headers.get("origin")):
+        return media_concept_error_response(
+            ConceptGraphError(
+                "CONCEPT_REQUEST_INVALID", "the mutation needs the exact extension origin", status=403
+            ),
+            request,
+        )
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"operation": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        response = await media_concept_graph_service.cancel_operation(
+            task_id, operation_id, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/concept-generations/{generation_id}")
+def v2_media_concept_generation(task_id: str, generation_id: str, request: Request):
+    """The published concept graph and its verified artifact byte digest."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(document, request_id=request.headers.get("x-request-id")),
+        )
+
+    try:
+        response = media_concept_graph_service.graph_document(
+            task_id, generation_id, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.get("/v2/media/tasks/{task_id}/concept-generations/{generation_id}/layout")
+def v2_media_concept_layout(task_id: str, generation_id: str, request: Request):
+    """The saved layout of ONE generation, or an explicit absent answer."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the owner fence of the reply.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"layout": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        response = media_concept_graph_service.layout_document(
+            task_id, generation_id, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+@app.patch("/v2/media/tasks/{task_id}/concept-generations/{generation_id}/layout")
+async def v2_media_concept_save_layout(task_id: str, generation_id: str, request: Request):
+    """The compare and swap of ONE generation bound layout."""
+
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    if not companion_session_broker.is_exact_origin(request.headers.get("origin")):
+        return media_concept_error_response(
+            ConceptGraphError(
+                "CONCEPT_REQUEST_INVALID", "the mutation needs the exact extension origin", status=403
+            ),
+            request,
+        )
+    try:
+        raw = await _bounded_concept_body(request, code="CONCEPT_LAYOUT_INVALID")
+        body = display_strict_json_loads(raw.decode("utf-8"))
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    except Exception:
+        return media_concept_error_response(
+            ConceptGraphError(
+                "CONCEPT_LAYOUT_INVALID", "the request body is not valid JSON", status=400
+            ),
+            request,
+        )
+    def _materialize(document: dict[str, Any], status_code: int) -> JSONResponse:
+        """The REAL success envelope and the REAL response bytes.
+
+        The bytes are constructed INSIDE the final current response
+        transaction of the owner, after the bounded read of the winner and
+        before the save is completed and its owner is released.
+        """
+
+        return JSONResponse(
+            status_code=status_code,
+            content=success(
+                {"layout": document}, request_id=request.headers.get("x-request-id")
+            ),
+        )
+
+    try:
+        response = media_concept_graph_service.save_layout(
+            task_id, generation_id, body, response_materializer=_materialize
+        )
+    except ConceptGraphError as error:
+        return media_concept_error_response(error, request)
+    response.headers["Cache-Control"] = "private, no-store"
     return response

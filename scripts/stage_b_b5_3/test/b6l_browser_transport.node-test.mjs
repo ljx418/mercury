@@ -19,10 +19,12 @@ import {
   BROWSER_FAILURE,
   BROWSER_PHASE,
   BROWSER_TRANSPORT,
+  browserStartupFailureFacts,
   classifyBrowserTransport,
   createBrowserPhaseState,
   executableIdentity,
   isWindowsDrivePath,
+  launchOwnedBrowser,
   resolveBrowserLaunchPlan,
 } from "../lib/browser_launch.mjs";
 import { BROWSER_SCRATCH_FAILURE_CODES } from "../lib/browser_scratch.mjs";
@@ -39,6 +41,63 @@ const launchOwnerPath = path.join(
   repoRoot,
   "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
 );
+
+function linuxPlan(launchPersistentContext) {
+  return { transportClass: BROWSER_TRANSPORT.LINUX_PLAYWRIGHT,
+    profileDir: "unused-by-double", chromium: { launchPersistentContext } };
+}
+
+test("v59 Linux: pre-start cancellation and opaque launch rejection have different custody", async () => {
+  const stopped = AbortSignal.abort();
+  let calls = 0;
+  const plan = linuxPlan(async () => { calls++; throw new Error("unstructured rejection"); });
+  const facts = options => launchOwnedBrowser({ plan, ...options }).catch(browserStartupFailureFacts);
+  assert.deepEqual(await facts({ signal: stopped }),
+    { code: BROWSER_FAILURE.STARTUP_FAILED, custody: "not_started", cleanupCode: null });
+  assert.equal(calls, 0);
+  assert.deepEqual(await facts({}),
+    { code: BROWSER_FAILURE.STARTUP_FAILED, custody: "unknown", cleanupCode: null });
+  assert.equal(calls, 1);
+});
+
+for (const closeFails of [false, true]) {
+  test(`v59 Linux: malformed acquired context awaits exactly one close (fail=${closeFails})`, async () => {
+    let release, resolveEntered, calls = 0, settled = false;
+    const entered = new Promise(resolve => { resolveEntered = resolve; });
+    const pendingClose = new Promise(resolve => { release = resolve; });
+    const acquiring = launchOwnedBrowser({ plan: linuxPlan(async () => ({ close: async () => {
+      calls++;
+      resolveEntered();
+      await pendingClose;
+      if (closeFails) throw new Error("controlled cleanup failure");
+    } })) }).catch(browserStartupFailureFacts).finally(() => { settled = true; });
+    await entered;
+    assert.equal(settled, false);
+    release();
+    assert.deepEqual(await acquiring, { code: BROWSER_FAILURE.CONTEXT_SHAPE_INVALID,
+      custody: closeFails ? "unknown" : "closed", cleanupCode: closeFails ? BROWSER_FAILURE.CLEANUP_FAILED : null });
+    assert.equal(calls, 1);
+  });
+}
+
+test("v59 Linux: a context acquired after cancellation is closed once", async () => {
+  const controller = new AbortController();
+  let closed = 0;
+  const plan = linuxPlan(async () => {
+    controller.abort();
+    return { close: async () => { closed++; } };
+  });
+  const facts = await launchOwnedBrowser({ plan, signal: controller.signal }).catch(browserStartupFailureFacts);
+  assert.deepEqual(facts, { code: BROWSER_FAILURE.STARTUP_FAILED, custody: "closed", cleanupCode: null });
+  assert.equal(closed, 1);
+});
+
+test("v59 Linux: interface methods do not compensate for a missing close operation", async () => {
+  const plan = linuxPlan(async () => ({ pages() {}, newPage() {}, on() {} }));
+  const facts = await launchOwnedBrowser({ plan }).catch(browserStartupFailureFacts);
+  assert.deepEqual(facts, { code: BROWSER_FAILURE.CONTEXT_SHAPE_INVALID, custody: "unknown",
+    cleanupCode: BROWSER_FAILURE.CLEANUP_FAILED });
+});
 
 /** Run one scenario in its OWN process. */
 function runScenario(name) {
@@ -145,6 +204,7 @@ test("L3: the linux chromium transport uses the persistent context", () => {
   assert.equal(facts.launchPersistentContext, 1);
   assert.equal(facts.spawnBrowser, 0, "the linux transport must not spawn a browser process");
   assert.equal(facts.nativeHasPages, true);
+  assert.equal(facts.browserClose, 1);
 });
 
 test("L3: the transport classification is explicit and never a trial-and-error fallback", () => {

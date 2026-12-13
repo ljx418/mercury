@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v28-reviewed.json",
+  "snapshotSha256": "382b17dc88f4b64f6d89e5a04cda7249265063d171782c14b27c6daab3939546",
+  "closureSha256": "90530f4f1f5bbb479d9608f2e87f6498bbd5d53d683657afbfc8fabf8d45bb6f",
+  "runId": "gc-b6b-20261129T005100Z",
+  "bootstrapReceiptSha256": "c83f6d6eda00af8ba70ec422b3554794f999c9f1dedb5908cd7a6c79c5d993e3",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "controllerSha256": "baa1ad2b0ca1929d962d88363c51cd5a23f5e5bf467c1610ca3d77caade7ee48",
+  "admissionChecksSha256": "b093686cf266dc512f4b06520a42c7500fc082ac9fb238910e86878536462e8c",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "48dbfb79b56638a27aff6e856765d4b031c70b7fc52d03dd0da16173c36aa97c"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "341fc2af70131c3d2dfc73b11c7a2f5ed5783f6e1f26683226eb4bb05660246f"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "qualificationPins": [
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+      "sha256": "02b96058fc2cada76dc3ffc683f0cd7276c4f48a5299321b533221935a34ed07"
+    }
+  ],
+  "atUtc": "2026-11-29T01:15:09.114Z",
+  "remainingCondition": "Actual57governance/13packet/directthrowing before one consumption/start; unchangedlatest01:28:14.073Z,stop01:58:14.073Z,cleanup02:03:14.073Z,cap03. Sourceimmutable. No livehealth claim.",
+  "executionEvidence": "Actual independent reviewer READY v28 verified exactcontrollers/source/workcard/governance. Accepted reported94+3attribution/3producer/newASR1/native40/R89/build0/capturefixture9; reviewer did not rerun, access privateDATA or network.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

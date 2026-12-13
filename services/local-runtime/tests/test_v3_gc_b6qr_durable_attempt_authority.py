@@ -246,7 +246,9 @@ def test_a_failed_append_prevents_the_send(tmp_path: Path) -> None:
         client_factory=lambda: httpx.Client(transport=httpx.MockTransport(handler)),
     )
 
-    def failing_observer() -> None:
+    def failing_observer(request_sha256: str) -> None:
+        assert len(request_sha256) == 64
+        int(request_sha256, 16)
         raise ProviderAttemptJournalError(JOURNAL_REASON_RECORD_INVALID, "the commit failed")
 
     provider.bind_attempt_observer(failing_observer, 0)

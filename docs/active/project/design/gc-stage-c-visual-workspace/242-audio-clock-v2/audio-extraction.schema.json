@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-audio-clock/product/audio-extraction/v2",
+  "$comment": "PROPOSED242 ONLY. Not frozen, approved, or production-loaded. Semantic checks in242-audio-clock-v2-proposal.md are mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "sourceIdentity",
+    "acquisitionRecordId",
+    "sourceMediaSha256",
+    "cacheEntryGeneration",
+    "audioOutputSha256",
+    "audioClockReceiptSha256"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-audio-extraction/private-v2"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+    },
+    "sourceIdentity": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+    },
+    "acquisitionRecordId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/AcquisitionRecordId"
+    },
+    "sourceMediaSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "cacheEntryGeneration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "audioOutputSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "audioClockReceiptSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "navia-sequential-closeout-offline-correction/v1",
+  "status": "OFFLINE_COMPOSITION_NOT_LIVE_PLAN",
+  "historicalRun": "gc-b6b-20261128T132500Z",
+  "historicalTerminalImmutable": true,
+  "actualRunnerFailureCause": "UNKNOWN",
+  "confirmedProjectionDefect": "Registry const was block-local at admission, unavailable in terminal machine projection. Catch hid ReferenceError, then preview could not anchor. No retrospective data reconstruction.",
+  "source": "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+  "sourceSha256": "3bc6c301e96f9e1be6264ada0d71b40b3d7817a9ce885a396150b915805f191e",
+  "integration": {
+    "machineSection": "// PREVIEW_MACHINE_PROJECTION_BEGIN\nconst {readPreviewCloseout}=await import(\"./scripts/stage_b_b5_3/lib/preview_closeout.mjs\");\nconst receiptCloseout=readPreviewCloseout({root,runId:op.runId});\nconst {machine,primaryProof}=receiptCloseout;\nconst providerTransport=machine?.providerTransport??null;\n// PREVIEW_MACHINE_PROJECTION_END",
+    "bindSection": "state.previewOutcome=receiptCloseout.preview;\nstate.diagnosticAvailability=receiptCloseout.diagnosticAvailability;",
+    "replaceOldPreviewReader": true,
+    "reportFields": {
+      "diagnosticAvailability": "receiptCloseout.diagnosticAvailability",
+      "projectionFailed": "receiptCloseout.projectionFailed"
+    },
+    "retainExistingPrimaryArtifactChecks": true,
+    "retainExistingAccountingAndFinallyCleanup": true
+  },
+  "execution": false,
+  "noAutomaticRetry": true,
+  "requiresFreshReviewedOperatorIdentityBeforeAnyLive": true
+}

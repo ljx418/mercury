@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "navia-prospective-audio-clock-review/v1",
+  "atUtc": "2026-11-27T05:19:02.569Z",
+  "status": "READY_FOR_MATERIAL_USER_DECISION",
+  "supersedesForCurrentDraftOnly": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/independent-review.proposed.json",
+  "reviewer": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "nonContributor": true,
+    "edited": false
+  },
+  "reviewedProposal": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2-proposal.md",
+    "sha256": "2f87e0580011dd0189b2162d229d4dcaf71205a1fdb64c965e56d9236bd1d871"
+  },
+  "schemas": [
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/asr-result-binding.schema.json",
+      "sha256": "968c48ce83389aa87f811923a6b903dde91d4edf4da5ae4d5ddde5a1b9f1b47d"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-clock-receipt.schema.json",
+      "sha256": "3fa5b5c72d8d8bf960e3f8a6e30f0717b4308a36c74af557a8a4e059b75e5d70"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-extraction.schema.json",
+      "sha256": "f0fc467bf70c0ebcddd0a1b9a558060b1795f17a1bb7bc187a8f52b8530a43c9"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/evidence-audio-timing.schema.json",
+      "sha256": "fc5e5908176ef90ce305fb231702b9d884f5d803c9c257a17e803cb12ce47b0c"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/mapping-receipt.schema.json",
+      "sha256": "a041947f954a28dd19906fdffa138d3cb275a03704692cabfc29ccbef331300c"
+    },
+    {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/source-consumption-receipt.schema.json",
+      "sha256": "b3b31992b8146300694be2f77bd500685e66cca18d89b82f20cc5fb241c01713"
+    }
+  ],
+  "cases": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/cases.proposed.json",
+    "sha256": "dd6b5b57fcd2584a2bcad14402268c6b5ff46a76cd08654158faab9edccbc4a5"
+  },
+  "ownerCensus": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/owner-census.proposed.json",
+    "sha256": "75ffddff3c983eb4d0bce076d69bd9bcf3c42924b7fb7dab99c0b4f80406d10b",
+    "parsedSourceFiles": 92,
+    "matchingFiles": 13,
+    "notDynamicCompletenessProof": true
+  },
+  "actualVerdict": "READY_FOR_MATERIAL_USER_DECISION for amended proposal,6schemas,updated shape cases. No residual prospective NOT_READY. Actual metadata binds ordered validated segments to consumedWAV without nonexistent transcriptfile; one bound snapshot, exact ordinals, truthful restart proof; old4096cap preserved,newmetadata charged existingquota; raw transcript local/catalog mapped once.",
+  "priorDraftGap": "Census found transcript_service stores validated result in memory; corrected nonexistent immutable artifact assumption with separate no-text result binding. Original5schema review preserved, not reused as6schema proof.",
+  "administrativeChecks": {
+    "owner": "Codex",
+    "metaschemas": 6,
+    "resolvedLocalRefs": 77,
+    "shapePositive": 6,
+    "requiredOrExtraNegative": 106,
+    "directExit": 0,
+    "productionImports": 0,
+    "nativeCalls": 0,
+    "notBehaviorProof": true
+  },
+  "unproved": [
+    "contract freeze",
+    "implementation and semantic recomputation",
+    "native resampler phase/count/flush",
+    "atomicity/cancellation/quota integration",
+    "producer-to-display and real H-PREVIEW"
+  ],
+  "userDecisionGiven": false,
+  "implementationAllowed": false,
+  "liveAllowed": false,
+  "stagePass": false
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "navia-c3-final-delta-source-hold/v1",
+  "atUtc": "2026-11-23T04:53:12.785Z",
+  "actualMessageId": "msg_785bd7fb932c",
+  "taskId": "task_f930a5d57186",
+  "dispatchId": "ctx_ead249579dfd",
+  "report": "docs/active/project/design/gc-stage-c-visual-workspace/48-c3-ordinary-completion-delivery.md",
+  "reportSha256": "6c12d5e00cbebfe856f961c69c4d75581730d51d85d79837e75aed0351a50632",
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "sha256": "be29b2dbd2d563b9e2d980a09fd26ff9f1be5d423a9cc7296414500ca858113a",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "aff0e343a771e3dd37353067122f9fc94e60d3b2c8998732a57ae217f5921647",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "ae86196a3b429f010771d918dca1c59268014785e6055e3acf00efed0e558f7d",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "sha256": "004914ccd6eea44948f973a82e590243e2cb7cc1d0303843089604dad66d04af",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "afa2c47377031f38847bc062615c2ea27fc27e621aa6cbcaaf421d57ff0b473a",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "sha256": "2791b3dc4130c6ad8ebfc2c13d2894dafb0e3eb5dee9b336da926cc91c5eabfb",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "8cd20a15f63afc5668334c2633be3b017d8193a6f12fec642d3dc1c17f4a78ca",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "sha256": "ccd0db3717e5b43749f66c44b9e141f7b8b7fe55ed98ac8ea92cef7619573665",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "474ab37fda87b951ab7955c904137e32fad03f2c07321f877e59789e4014590b",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "b9cef6b4cb85509e725cd4675fa814299383673cf8c1d8a02397194e6e4d9599",
+      "changedSince46": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "800966a8b5599f0038beaaed2d3fc1407ccaa83b1f547a01ffacac90283cae05",
+      "changedSince46": false
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "sha256": "305ec9725cd7af44159c6252daface0f9b6ba91b1ed55865dc2db2cde9d62241",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "sha256": "ec64c87d701f8ab9b31f0054fc730ca27d618f84344741376d48e56b8bd32c72",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "sha256": "7b3cf27ec0db61f89d26aaefbef5549e6732ea9579d36a4555ed15eaedf5e2dd",
+      "changedSince46": false
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba",
+      "changedSince46": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900",
+      "changedSince46": false
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774",
+      "changedSince46": false
+    }
+  ],
+  "all24Match": true,
+  "changedSince46": 1,
+  "productionSourceChangesSince46": 0,
+  "environment": "docs/active/project/design/gc-stage-c-visual-workspace/42-c3-l1-environment-receipt.json",
+  "environmentSha256": "5588f63c1ac02e4b3bb3bc921a265d652cd0b0be1bf8dd21fc255d8ccaa8326d",
+  "guardConftestUnchanged": true,
+  "contractRoot": "docs/active/project/contracts/gc-c3-concept-graph",
+  "contractManifestSha256": "c35513ec2565cbc2339a130932a691e26947552b4da55c8803065e39855259e5",
+  "reportedScopedEvidence": {
+    "python": {
+      "files": 2,
+      "passed": 45,
+      "directExit": 0,
+      "conftestUnchanged": true
+    },
+    "extension": {
+      "files": 2,
+      "passed": 19,
+      "directExit": 0,
+      "reusedByHash": true
+    },
+    "typecheck": {
+      "directExit": 0,
+      "reusedByHash": true
+    }
+  },
+  "coordinatorReranProductTests": false,
+  "sourceHeld": true,
+  "targetTestsHeld": true,
+  "formalAcceptance": false,
+  "reviewCard": "docs/active/project/design/gc-stage-c-visual-workspace/49-c3-concentrated-final-review.md",
+  "provenance": {
+    "report45FinalSha256": "d005f41fdb0eb3b2fcce99ae11682bdce65fc903100f6ab40907de1ce61f8c37",
+    "reportedPreCorrectionSha256": "25833bedc330a0f9a5a78c9576470bee4422bad82bac0e0528308161cffe7a72",
+    "authorExplainedCorrection": true,
+    "historicalOrderingIndependentlyVerified": false,
+    "report48NetworkWording": "MockTransport source must decide, not misleading 'left machine' phrase; no L3 inferred"
+  },
+  "stagePass": false,
+  "v3Pass": false
+}

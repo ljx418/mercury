@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-hpreview-standing-execution-closeout/v1",
+  "runId": "gc-b6b-20261206T162728Z",
+  "authorizationId": "authorization-hpreview-c3b-20261206T162728Z",
+  "planSha256": "9f25e938cb021d8589941a540141705fefac8f6ff5b08715dac2b89c1b346db3",
+  "independentReviewSha256": "c89f2ee170507054b65e5b82dc574e19828fd399037c68408e07873f934564e6",
+  "standingWindowActualStartsUsed": 6,
+  "dualVideoOrdinal": 5,
+  "browserQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-chromium-supervisor-d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34/qualification.json",
+    "sha256": "38944d399022bac2d819ce60d2ddb6fb59a8fc73f01287e1716256cbc2237a84"
+  },
+  "authorizationConsumed": true,
+  "retryAllowed": false,
+  "result": "PREVIEW_NO_GO",
+  "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261206T162728Z/preview-terminal.json",
+  "terminalSha256": "43ddb2e43eaa46b8811b59276fc9c44aefbe7247c87ba5f6d8c9a66a8532ad8d",
+  "controller": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261206T162728Z/controller-exit.json",
+  "controllerSha256": "fb7b0b4918a7b5ca58c7b1d05d4115b7607e0e0f7d19eeef76be2d27d28a2735",
+  "finishedAtUtc": "2026-12-06T16:32:35.419Z",
+  "order5": {
+    "disposition": "failed",
+    "stableCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "producerStages": {
+      "pending_proof": {
+        "outcome": "reached",
+        "refusal": "none"
+      },
+      "mapping_finalization": {
+        "outcome": "refused",
+        "refusal": "mapping_proof_failed"
+      },
+      "callback_dispatch": {
+        "outcome": "refused",
+        "refusal": "callback_no_cache_provenance"
+      },
+      "qualification": {
+        "outcome": "unreached",
+        "refusal": "none"
+      },
+      "write_completion": {
+        "outcome": "unreached",
+        "refusal": "none"
+      }
+    },
+    "observationBinding": {
+      "taskIdMatched": true,
+      "sourceIdentityMatched": true,
+      "acquisitionMatched": true
+    },
+    "concreteProofFailure": "UNKNOWN"
+  },
+  "order6Started": false,
+  "providerCalls": 0,
+  "graphEntered": false,
+  "ownedRootRemoved": true,
+  "ownedBrowserScratchRemoved": true,
+  "outerObserverClosed": true,
+  "desktopDeliveryProduced": false,
+  "stagePass": false
+}

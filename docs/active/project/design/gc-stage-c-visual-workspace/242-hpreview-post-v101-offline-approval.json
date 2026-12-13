@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "navia-hpreview-post-v101-offline-approval/v1",
+  "decision": "批准登记并按剩余路线给出goal提示词",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v101-first-failure.md",
+    "sha256": "50859b8e7d64ceb550726ac1bf6aa54f6188789b3728a3c6962d67a4fab2d2f1"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-execution-closeout.json",
+    "sha256": "09b178e86441ddcb8ed53416c91c77cb95896009c224d275fb7be9888f87cfe7"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "558dcc5cf988bb6cb8bc306fdd5b36252a7ff925c3536a4259ba95822f33bf44",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "099e33f60ec125bd02ca8e2036f91eff35f7591d9cdfeb99aa7139d5208b976e",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "3a6fab601b4fad07a081a87b8b7b62896e2011fc804b26b2bf47d167ca93b422",
+    "scripts/verify_v3_execution_control.py": "8bcc361d80d733e9d7c92fe6ce083d9df5e602e48dc97bf153f263132c5ad9a8",
+    "scripts/verify_v3_stage_packet.py": "7f16022f46bc2605894b3070f830580c97b1ff5fd3ba692ca1ea846d5f8e95f5"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

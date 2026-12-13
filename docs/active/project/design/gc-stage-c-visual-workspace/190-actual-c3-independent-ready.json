@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "navia-actual-independent-readiness/v1",
+  "atUtc": "2026-11-24T05:46:27.783Z",
+  "messageId": "msg_a364fc2f7f5b",
+  "taskId": "task_2094b09bf360",
+  "dispatchId": "ctx_48d1ca4d1830",
+  "outcome": "succeeded",
+  "verdict": "READY_FOR_PREVIEW_FULL_PLANNING",
+  "sourceHold": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/183-second-fence-actual-source-hold.json",
+    "sha256": "d9cd604a821be54d4e3c3f2e98e756b05fd01fbd37504c2f8506cd4707ef64cb"
+  },
+  "verified": {
+    "pins24": true,
+    "guardsUnchanged": true,
+    "secondFencePositiveWinner": true,
+    "realCapacityReleaseBoundaryLiveAndRecovery": true,
+    "focusedEvidence": "154/direct0"
+  },
+  "remaining": [
+    "Compatible ordinary full environment",
+    "Precise source freeze and full matrix admission/execution",
+    "C0-C4 real operator and authorization",
+    "Independent preview acceptance and actual H-PREVIEW"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "internalResultIsUserStop": false
+}

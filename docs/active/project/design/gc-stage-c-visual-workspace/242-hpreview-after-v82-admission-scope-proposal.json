@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-hpreview-after-v82-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T050346Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v82-reviewed.json",
+      "sha256": "c8b316794911046ca5b3c5c1178fd537e6a69cfc930161f3851495256c3f4f4e"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T050345Z/qualification.json",
+      "sha256": "0496bd437a856c87482a7d8ef0c5e4755b5a443c7de0d1c5872cdd4ee61ede1c"
+    },
+    "controller": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v82-local-only-closeout.json",
+      "sha256": "3d27b085236a8f884408c22e35d310d8abdb8cdead70fcd20f6a390ec7645690"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "b1ef92fc73c5c5ae3740df4c61e2c072bd9834e462aebe99ba5b6ceac5642140",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "4cd28f29ac90d09f82db11a5415c607c86cef8279aa59e9dd34e77527fe9c14b",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "6fd3d8d997aa6f8512873b440f24ccab5e23677edf72a2a1ead587a5fcc4196c",
+    "scripts/verify_v3_execution_control.py": "141af6f10d7025a33a9153c4dcdb3361a48a83559c181770b9931341891e2cf1",
+    "scripts/verify_v3_stage_packet.py": "1505fb9f6f23ba118726cc9a099978b920e769a26aa5eb52a2b84c718a6f5df0",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "79b7cb5221f7368893913583722d53e44f3ec39fdd43ebd1a8fe5a7368cfc32a",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "22dd52cccd3b16acff93e6d3b87fd3892ae7854f7dd36806f5522eca96a00286",
+    "scripts/test_verify_v3_execution_control.py": "9bfafe1f54e8a6cdcaa27d14182faff28f5a5c758505fee01ea90dcc371311db",
+    "scripts/tests/test_verify_v3_stage_packet.py": "92e3917b4a5f4e30abafa7345a2b8ce890d545a071d059b23eeaf0dab14397d4"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

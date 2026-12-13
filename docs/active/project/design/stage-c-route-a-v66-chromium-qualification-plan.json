@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "navia-route-a-v66-chromium-qualification-plan/v1",
+  "proposalSha256": "6feb3a6ce8397931c2dc7bee06832a34bbcfafefd00d6f539d857dc207d88234",
+  "sourcePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "6bca0c75d6a201b279fa9662b99e1ef305f00103e97fb42c707cd41e10220004",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/qualify_route_a_chromium.mjs": "3b9069357566a1c21235df74c9e78f233ee039c25eac7796cda84d34f2b5e0ab",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "a7da568cc70501678492fc21a34eba595f40f9e545af894533d6c01466ad06ba"
+  },
+  "approvalSha256": "d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34",
+  "rootBasename": "nhp-f1d95e2fe5437121",
+  "previewOperation": {
+    "browserIdentity": {
+      "source": "existing_playwright_cache_chromium-1228",
+      "transportClass": "linux_playwright",
+      "headless": false,
+      "playwrightVersion": "1.60.0",
+      "executableBasename": "chrome",
+      "executableBytes": 278568152,
+      "executableSha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+    }
+  },
+  "productionParity": {
+    "phase": "runner",
+    "sameNestedProfile": true,
+    "sameFixturePlacement": true,
+    "temporaryConfiguration": "isolated runner phase",
+    "networkIsolationDifferenceRetained": true,
+    "maxSocketPathBytes": 100
+  },
+  "mountBinding": {
+    "schemaVersion": "navia-route-a-v66-build-mount/v1",
+    "directoryIdentity": {
+      "dev": 2096,
+      "ino": 161813,
+      "uid": 1000
+    }
+  },
+  "extensionManifestSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+  "freshDualVideoActivation": false,
+  "productSourcePins": {
+    "apps/chrome-extension/entrypoints/background/index.ts": "23d1caebdfe79056ee0835f1e172457f96496d6107f4247905b189748b9fd7e1",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "3eed2e15a4d70cf47cc2d9dde1b535e02b486ba04c72c30e8ce6c918e8aafd3a"
+  },
+  "rootPlatform": "posix_tmp",
+  "expiresAtUtc": "2026-12-06T20:00:00.000Z",
+  "isolation": {
+    "sameOperatorUid": true,
+    "readOnlyCanonicalBuildMount": true,
+    "payloadCapabilities": 0,
+    "network": "fresh network namespace without routable interfaces",
+    "process": "fresh PID namespace, init launcher, kill on parent exit",
+    "environment": "allowlist without Cookie or Provider variables",
+    "destination": "about:blank",
+    "timeoutSeconds": 57,
+    "killGraceSeconds": 3
+  }
+}

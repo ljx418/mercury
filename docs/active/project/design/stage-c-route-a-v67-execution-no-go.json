@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "navia-hpreview-standing-execution-closeout/v1",
+  "runId": "gc-b6b-20261206T165407Z",
+  "authorizationId": "authorization-hpreview-c3b-20261206T165407Z",
+  "planSha256": "3a98f23f3ff37e834ddf2129ac2f248ffa30181e202633a6b0c033eff190c867",
+  "independentReviewSha256": "b2a3ebb78f527f4569432acbc3c5ee97920c53e3f3835af8486febdb318a74f7",
+  "standingWindowActualStartsUsed": 7,
+  "dualVideoOrdinal": 6,
+  "browserQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-chromium-supervisor-d11b3e3038833a77878e9413b2bb04bff025694f0d78f2fe7616d9ba6b29ea34/qualification.json",
+    "sha256": "38944d399022bac2d819ce60d2ddb6fb59a8fc73f01287e1716256cbc2237a84"
+  },
+  "authorizationConsumed": true,
+  "retryAllowed": false,
+  "result": "PREVIEW_NO_GO",
+  "terminal": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261206T165407Z/preview-terminal.json",
+  "terminalSha256": "03f733c485b900ba35fa55a3fe2e6184c1e5b26cce275827c9991db90778fd93",
+  "controller": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261206T165407Z/controller-exit.json",
+  "controllerSha256": "9b6509ef2b9d0dfe681c9bb58c07dab3b614c93ab214dc96c633182a7450d63a",
+  "finishedAtUtc": "2026-12-06T16:57:49.225Z",
+  "order5": {
+    "sourceQualified": true,
+    "qualifiedProducerStages": {
+      "pending_proof": {
+        "outcome": "reached",
+        "refusal": "none"
+      },
+      "mapping_finalization": {
+        "outcome": "reached",
+        "refusal": "none"
+      },
+      "callback_dispatch": {
+        "outcome": "reached",
+        "refusal": "none"
+      },
+      "qualification": {
+        "outcome": "reached",
+        "refusal": "none"
+      },
+      "write_completion": {
+        "outcome": "reached",
+        "refusal": "none"
+      }
+    },
+    "artifactBound": false,
+    "terminalFailureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+    "requestCount": 1
+  },
+  "order6Started": false,
+  "providerCalls": 1,
+  "synthesisRefusal": {
+    "observedFrom": "owned runner's Runtime response summary",
+    "runtimeHttpStatus": 503,
+    "runtimeStableCode": "V3510B_PROVIDER_UNAVAILABLE",
+    "upstreamHttpStatus": "UNKNOWN",
+    "upstreamCause": "UNKNOWN"
+  },
+  "graphEntered": false,
+  "ownedRootRemoved": true,
+  "ownedBrowserScratchRemoved": true,
+  "outerObserverClosed": true,
+  "desktopDeliveryProduced": false,
+  "stagePass": false
+}

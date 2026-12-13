@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 
 import navia_runtime.app as app_module
@@ -16,6 +18,15 @@ from navia_runtime.modules.media_companion.vision.provider_settings import Memor
 ROOT = Path(__file__).resolve().parents[3]
 CONTRACTS = ROOT / "docs/active/project/contracts"
 SECRET = "sk-secret-1234567890"
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _owned_settings_secret_backend():
+    store = app_module.settings_store
+    assert Path(store.db_path).resolve() == Path(os.environ["NAVIA_DB_PATH"]).resolve()
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(store, "secret_store", MemorySecretStore())
+        yield
 
 
 def parse_sse(raw: str) -> list[dict]:
@@ -110,7 +121,10 @@ def test_settings_store_migrates_legacy_plaintext_secret_to_secure_store(tmp_pat
         "models": ["deepseek-chat"],
         "defaultModel": "deepseek-chat",
     }, "legacy-provider")
-    reference = "llm:legacy-provider:api-key"
+    with sqlite3.connect(db_path) as connection:
+        reference = connection.execute(
+            "SELECT api_key_ref FROM llm_providers WHERE id = ?", (provider["id"],)
+        ).fetchone()[0]
     secrets.delete(reference)
     with sqlite3.connect(db_path) as connection:
         connection.execute(
@@ -124,7 +138,11 @@ def test_settings_store_migrates_legacy_plaintext_secret_to_secure_store(tmp_pat
             "SELECT api_key, secret_storage, api_key_ref FROM llm_providers WHERE id = ?",
             (provider["id"],),
         ).fetchone()
-    assert row == ("", "memory_test_only", reference)
+    assert row[:2] == ("", "memory_test_only")
+    assert row[2].startswith("llm:legacy-provider:api-key:gen:")
+    assert row[2] != reference
+    assert secrets.get(row[2]) == SECRET
+    assert secrets.get(reference) is None
     assert SECRET.encode() not in db_path.read_bytes()
 
 

@@ -2,8 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { canonicalJson } from "./v2PxRawCollector.mjs";
 import { normalizeArtifactPath, sha256 } from "./v2PxArtifactReader.mjs";
+
+const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
+const repositoryRoot = path.resolve(moduleDirectory, "../../../..");
+const runtimeImportRoot = path.join(repositoryRoot, "services/local-runtime");
+let buildOperatorPythonEnvironment;
+if (Object.hasOwn(process.env, "NAVIA_VALIDATION_GUARD_ROOT")) {
+  ({ buildOperatorPythonEnvironment } = await import("../../../../scripts/stage_b_b5_3/test/_fixtures/operator_python_environment.mjs"));
+}
 
 export function writeAtomic(filePath, bytes) {
   const target = path.resolve(filePath);
@@ -66,7 +75,30 @@ export function jsonSchemaBatchErrors(schemaPath, instances) {
     " out.extend({'index':i,'message':e.message,'path':'/'.join(str(y) for y in e.absolute_path)} for e in v.iter_errors(x))",
     "print(json.dumps(out))"
   ].join("\n");
-  const result = spawnSync("python3", ["-c", program], { input: JSON.stringify({ schema: path.resolve(schemaPath), instances }), encoding: "utf8", maxBuffer: 4 * 1024 * 1024 });
+  const python = "python3";
+  const guarded = Object.hasOwn(process.env, "NAVIA_VALIDATION_GUARD_ROOT");
+  let environment;
+  if (guarded) {
+    environment = buildOperatorPythonEnvironment({
+      operatorEnvironment: process.env,
+      childEnvironment: process.env,
+      runtimeImportRoot
+    });
+  }
+  const argv = guarded
+    ? ["-B", path.join(process.env.NAVIA_VALIDATION_GUARD_ROOT, "isolated_entry.py"), JSON.stringify({
+      kind: "code",
+      payload: program,
+      tail: [],
+      origArgv: [python, "-B", "-c", program]
+    })]
+    : ["-c", program];
+  const result = spawnSync(python, argv, {
+    input: JSON.stringify({ schema: path.resolve(schemaPath), instances }),
+    encoding: "utf8",
+    ...(environment ? { env: environment } : {}),
+    maxBuffer: 4 * 1024 * 1024
+  });
   if (result.status !== 0) throw new Error(`Schema validator failed for ${schemaPath}: ${result.stdout}${result.stderr}`);
   return JSON.parse(result.stdout);
 }

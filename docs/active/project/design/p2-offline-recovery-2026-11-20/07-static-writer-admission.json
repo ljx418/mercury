@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "navia-p2-static-writer-admission/v1",
+  "date": "2026-11-20",
+  "activeUserGoal": "P2 recovery and necessary offline correction; stop before new visible candidate",
+  "workCard": "05-claudecode-workpack.md",
+  "before": "06-writer-before-pins.json",
+  "validators": [
+    {
+      "command": "python3 -B scripts/verify_v3_execution_control.py",
+      "exitCode": 0,
+      "output": "V3 execution control OK: 13 roadmap items, current=Stage B/B-6 semantic review"
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_stage_packet.py",
+      "exitCode": 0,
+      "output": "V3 stage packet OK: 3 workpacks, status=offline_corrective_required"
+    },
+    {
+      "command": "python3 -B scripts/verify_v3_delivery_plan.py",
+      "exitCode": 0,
+      "output": "V3 delivery plan OK: 23 stages; planning checks only, no product PASS"
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6ae_contracts.py",
+      "exitCode": 0,
+      "output": "{\"cases\": 230, \"manifestFiles\": 40, \"maximumEncodedBundleBytes\": 262843080, \"mode\": \"frozen\", \"negative\": 161, \"positive\": 69, \"schemas\": 26, \"scope\": \"schema structure and supplied fixtures, not product semantic behavior\"}"
+    },
+    {
+      "command": "python3 -B scripts/verify_gc_b6b_source_proof_policy.py",
+      "exitCode": 0,
+      "output": "{\"payloads\": 9, \"productBehaviorProven\": false, \"schemas\": 2, \"shapeFixtures\": 16, \"status\": \"approved_policy_integrity_only\"}"
+    }
+  ],
+  "knownArchitectureInputs": [
+    {
+      "agentId": "01a1f6f7-0e0f-7470-a631-b354994e3c81",
+      "decision": "private2 alone insufficient; consolidate exact runner/flow/sequencer/capture cancellation in same workpack; unchanged3s escalation remains negative if cleanup incomplete"
+    },
+    {
+      "agentId": "01a1f709-11c8-7191-b80d-0ac76f40e424",
+      "decision": "source1 legitimate frozen wall refusal; no proved accounting/codec bug; no speculative product fix"
+    }
+  ],
+  "retention": {
+    "selectedRoots": 24,
+    "all24Absent": true,
+    "lateDeletion": true,
+    "originalDeadline": "2026-11-18T08:09:59.689Z",
+    "newSyntheticDeadline": "2026-11-27T08:09:59Z",
+    "newRoot": "/home/administrator/navia-private/p2-offline-recovery-20261120T033718Z",
+    "globalCleanClaim": false
+  },
+  "currentBindings": {
+    "source26Matched": true,
+    "protected8Matched": true,
+    "sevenToolsMatched": true,
+    "pytestModulesMatched": true,
+    "privateCodePins": {
+      "run_once.py": "472b6158f016f18326244a33602ac7bd5d3efe4c68d2b4a7c23cf715bdc883f0",
+      "recorder_test.py": "bf1b1b69729630fed3c3d18745edd30f801b21f2db528ca74efe9cbb94bb8840"
+    }
+  },
+  "oldWriter": {
+    "currentRuntime": "2b8f17a7-965e-4eca-b880-fc6c385a64ec",
+    "naviaTerminalCensusOnlyAgent": "codex",
+    "oldClaudeTerminalPresent": false,
+    "oldTaskRestored": false
+  },
+  "implementationOwner": "ClaudeCode after ONE official worker-start",
+  "sourceFiles": 9,
+  "privateSourceFiles": 2,
+  "repoSourceFiles": 7,
+  "targetTestsAllowed": false,
+  "liveActionsAllowed": false,
+  "expectedExit": "actual STATIC worker return, SOURCE HOLD, independent static readiness then serial guarded qualification",
+  "P2Complete": false
+}

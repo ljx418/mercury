@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-h-preview-internal-review/v1",
+  "atUtc": "2026-11-24T05:25:57.046Z",
+  "messageId": "msg_40c6685518be",
+  "dispatchId": "ctx_80c55ebbc5ff",
+  "taskId": "task_d02d15017afe",
+  "actualWorkerDone": true,
+  "workerTaskOutcome": "succeeded",
+  "productVerdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/176-positive-winner-actual-source-hold.json",
+  "source24GuardsReportMatched": true,
+  "firstWinnerProofAccepted": true,
+  "remaining": {
+    "severity": "HIGH",
+    "family": "C3 recovery completion",
+    "cause": "second save/pointer fence after capacity settlement lacks positive committed-winner byte recheck",
+    "references": [
+      "concept_graph.py:3321-3330",
+      "concept_graph.py:3364-3395",
+      "task_store.py:5788-5803"
+    ]
+  },
+  "previewPlanReview": {
+    "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/179-preview-full-matrix-draft.json",
+    "sha256": "28c8a384f82add8647b59f110c446f52da5f289af4d6adb743284c1897859945",
+    "selected375Covered": true,
+    "L3Separate3": true,
+    "requiredCorrections": [
+      "Python executable absolute or correct cwd-relative",
+      "Exact owned HOME/XDG/TMP/tool roots and StageB child environment",
+      "Admitted C0-C4 commands and artifact checks for one build"
+    ]
+  },
+  "continuationAuthority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "ordinaryInternalCorrection": true,
+  "newUserDecisionRequired": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "historyRetained": true
+}

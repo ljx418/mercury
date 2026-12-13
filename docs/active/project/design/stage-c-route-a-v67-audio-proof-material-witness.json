@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-hpreview-audio-proof-material-witness/v1",
+  "consumedRunId": "gc-b6b-20261206T162728Z",
+  "priorTerminalSha256": "43ddb2e43eaa46b8811b59276fc9c44aefbe7247c87ba5f6d8c9a66a8532ad8d",
+  "priorClosureSha256": "eefe956b3821c96df6ad00cc49245863405c644412d05fe74a6e359dc4ea0b52",
+  "rootDisposed": true,
+  "priorRefusal": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+  "priorConcretePredicate": "UNKNOWN",
+  "restoreMethod": "Restore only the exact before audio_timing.py entry in the current mechanically collected 767-file closure. No disposed data read.",
+  "priorAudioFile": {
+    "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+    "sha256": "5a99a32af9b676bf036eaa9b94c224b9f37a8f8d38478baf482d7be4c47dc89c",
+    "byteCount": 13169
+  },
+  "currentAudioFile": {
+    "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py",
+    "sha256": "5f2bb158f75b3c6829a2e63fe30b01f54b14725fe935c15a466273aca6121efd",
+    "byteCount": 14207
+  },
+  "currentClosureSha256BeforeAdmissionCode": "ea97b3ca4731fcacafc6656c675178aaaff9ff0bf14b23ac5a314071acb2e1b7",
+  "unresolvedCount": 0,
+  "materialProof": {
+    "generatedMediaOnly": true,
+    "realGuardedQualification": false,
+    "unchangedWallBudgetMilliseconds": 10000,
+    "equalAddedDelayMilliseconds": 780,
+    "before": "time_exhausted/t002",
+    "after": "valid_canonical_receipt",
+    "shortAndLongCanonicalParity": true,
+    "reviewerAgentId": "01a249d7-8ffd-7203-b4f5-9903dca88523"
+  },
+  "stagePass": false
+}

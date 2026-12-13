@@ -22,6 +22,8 @@ from semantic_head_fixtures import (
     semantic_head_path,
 )
 
+from synthesis_provider_fixtures import observed_synthesis_double
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.quality import validate_grounded_comprehension
 from navia_runtime.modules.media_companion.comprehension.service import _NO_RETRY_FAILURES
@@ -268,6 +270,7 @@ def test_no_retry_failures_set_includes_refusal_and_authorization():
 def _refusing_provider() -> type:
     """构建一个直接在 synthesize_v2 抛 V3510B_PROVIDER_REFUSAL 的 Provider。"""
 
+    @observed_synthesis_double()
     class RefusingProvider:
         def __init__(self):
             self.calls = {"synthesize_v2": 0, "repair_v2": 0}
@@ -299,6 +302,7 @@ def _refusing_provider() -> type:
 
 
 def _authorizing_provider(code: str, status: int = 401) -> type:
+    @observed_synthesis_double()
     class AuthorizingProvider:
         def __init__(self):
             self.calls = {"synthesize_v2": 0, "repair_v2": 0}
@@ -458,6 +462,7 @@ def test_non_no_retry_failure_still_routes_through_repair_v2(tmp_path: Path):
     store, private, task, _ = _build(tmp_path)
     calls = {"synthesize_v2": 0, "repair_v2": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def b5_provider_receipt_extras(self):
             return {

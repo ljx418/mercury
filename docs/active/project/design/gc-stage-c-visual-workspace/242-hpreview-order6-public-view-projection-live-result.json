@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "navia-order6-real-transport-closeout/v1",
+  "runId": "hpreview-o6-public-view-projection-live-20261213T062034Z",
+  "planSha256": "0e751b4dfe34be69a0ab6ce27364bdd8516353be979b67eb76b34f2537aeb190",
+  "reviewSha256": "ca01b823d1e36f7335e24825fcd0784ddbd2c6d4684aa4868ddcd51f0f5dd7f0",
+  "debitSha256": "1d2ee48a3bc96669674474f1ab5b1ee08b6db157448603f955a0ab057b167e28",
+  "supervisorExitCode": 1,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-real-transport-supervisor-result/v1",
+    "runId": "hpreview-o6-public-view-projection-live-20261213T062034Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": false,
+    "failurePhase": null,
+    "operation": {
+      "schemaVersion": "navia-order6-real-transport-worker/v1",
+      "status": "cleanup_unproved",
+      "phase": "observed",
+      "ownedProcessesClosed": false,
+      "browserIsolationProved": true,
+      "brokerRuntimeBound": true,
+      "runtimeResult": {
+        "schemaVersion": "navia-order6-diagnostic/internal-v1",
+        "phase": "admission_refused",
+        "diagnostic": null,
+        "taskCleanupProved": null
+      },
+      "effects": {
+        "runtimeStarts": 1,
+        "browserStarts": 1,
+        "publicIdentityRequests": 1,
+        "brokerRequests": 1,
+        "privateClaims": 1,
+        "providerRequests": 0,
+        "graphRequests": 0,
+        "publications": 0,
+        "uploads": 0,
+        "videoNavigations": 0,
+        "ordinaryAcquisitions": 0,
+        "asrRequests": 0,
+        "retries": 0,
+        "cookieReadAttempts": 1
+      },
+      "runtimeStartup": {
+        "spawnObserved": true,
+        "spawnFailed": false,
+        "bootstrapSent": true,
+        "readyAccepted": true,
+        "parentCode": null,
+        "childCode": null,
+        "terminal": {
+          "observed": true,
+          "exitCode": null,
+          "signal": "SIGINT"
+        }
+      },
+      "publicIdentityOutcome": "accepted",
+      "observedRequests": {
+        "metadataSends": null,
+        "mediaSends": null
+      }
+    }
+  },
+  "realTransportReached": false,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false,
+  "activatesAnyOperation": false
+}

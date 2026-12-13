@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "navia-hpreview-after-v86-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T064207Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v86-reviewed.json",
+      "sha256": "f6ff9c2eff5b427b5ac423abd709c42b760d4b565843610263abec502213e68d"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v86-independent-review.json",
+      "sha256": "6c7d2a3d6a3fdb9d6e570b07ea0f7c8ccdab4490298d72e365c917cd9f18efe6"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T064207Z/controller-exit.json",
+      "sha256": "2cb119584c75839e8a0fe121dcca9d9153429309fe70f63dab0c6af6bc2b170c"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T064207Z/preview-terminal.json",
+      "sha256": "a43fa30a0065068cc9da592ad32d86d934e389f23f89d29493024374acf97714"
+    },
+    "stop": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T064207Z/runner-stop-observation.json",
+      "sha256": "359535f9db8063e9b40efd3865c47cd9dd1ae4dd31a102ec14ab9d6fe5442505"
+    },
+    "terminalManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T064207Z/PAYLOAD_MANIFEST.sha256",
+      "sha256": "5c1b4a61f75b06ea4ef3c5c235866cf0b7934196ae6785e772047317bb96a40c"
+    },
+    "stopManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T064207Z/RUNNER_STOP_OBSERVATION.sha256",
+      "sha256": "170817188ad2dbdbfcbbafecac8191a507a00ca995f0018a80094127c8edff84"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T062707Z/qualification.json",
+      "sha256": "dbdcc2e32747677a96c844f035c0ab3f6db72a369a7032627cae0dab14b019ce"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v86-execution-closeout.json",
+      "sha256": "4e5308c66d4f62c7ecf919547eccc3475b3edcd3910bd80711b36488073abac5"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "3b953b1d637bc615a8dccd2538faa4834f489c0944064f2d3895db2b179d6f9d",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "f99174ee521294f025b0812d601eed6e02869580833cfbc6f1b8350123475f0d",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "a3eec04dbe6f49d92b9cb23c1fb4097c6f5ea96baf68a582d87c4e81b5af7fd4",
+    "scripts/verify_v3_execution_control.py": "73e014cae26d4ad3c5d3a7efca14f61a51fa8f1e3bc8d921a842c2642a76c064",
+    "scripts/verify_v3_stage_packet.py": "e0cfc0dd240b6db55d34be3d6e1ac500ee60c21aa78ac04270436c36e71657d9",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "81ddfba1889b65a6db534b36558e17cbd723e4710d2602a769a0dc2627725048",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "d4853f95c94e6d15a795ea1ad70d06b2a65140de2ef6bb8fffc75a83ba4a009a",
+    "scripts/test_verify_v3_execution_control.py": "618ff9274a4fb8724c6d316fe4bff55dc2e2cef40139e8883ad4edafcec48995",
+    "scripts/tests/test_verify_v3_stage_packet.py": "1a7f186e1a61795c4d37c00769881da867093853c3ff077c334dce11299b8802",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

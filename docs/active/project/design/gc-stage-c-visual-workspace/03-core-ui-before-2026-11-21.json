@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "navia-stage-c-core-ui-before/v1",
+  "atUtc": "2026-11-22T06:08:54.629Z",
+  "gateId": "STAGE-C-CORE-UI-20261121",
+  "workCard": "docs/active/project/design/gc-stage-c-visual-workspace/02-core-ui-implementation-2026-11-21.md",
+  "workCardSha256": "06634a2313a92e57b887894b5f0836204498398dcb5c071e2821a288f4ffbb43",
+  "p2CoreHandoff": "docs/active/project/design/p2-offline-recovery-2026-11-20/74-core-development-handoff.json",
+  "owner": "ClaudeCode",
+  "contractChange": "none",
+  "allowedFiles": [
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "sha256": "96a7391c59358d64c9e893ae858a4833439d225f55234c00b709127608646108"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "sha256": "43e1b5af4dc69f40d0389c48f5d95e1b829f842379cc3cadcf836bbd59a1822f"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "sha256": "a8817e33dbbead0f46cf77873d747a99cd3ea7155d844b9392e7739919029574"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts",
+      "sha256": "ccc462cb4d932aec16e8d42ffa53249410689de2985defe60abf79f02d8b297c"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/mediaTimelineState.ts",
+      "sha256": null
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.test.ts",
+      "sha256": "1c1f74d59b6a2929ade60fd7c9aa0bca188bc91221bb9192f606c5986af699ea"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.test.ts",
+      "sha256": "d270e8a74725412d54bdea5aa3068405320db8e1f189e617710bdf7dc7b3cdaf"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/mediaDisplayTarget.test.ts",
+      "sha256": "a7d0ff6007b2b6e2ae5d7b3e77f6eb4fd9e54a58971a0963cb08a46fdf95f960"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceCore.test.tsx",
+      "sha256": null
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaTimelineCore.test.tsx",
+      "sha256": null
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaSeekCore.test.ts",
+      "sha256": null
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "sha256": "fe7557711629b60c9814d4031679fa74e00a440457da1f29840f31dc7c495ec4"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "sha256": "e14b28d4d4e630e71fe28d0f296079d6fad7d0af88d6430a071280073059c16d"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "sha256": "4e07642e1341ee3337cc41979d451c1c9b29eeff1f55adb993e8fe7801a024cc"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "sha256": "0728760d45bc7fdb5344270b7ef91bb73aa8e334bed5dd0ea05b545cdd1baebf"
+    }
+  ],
+  "perEditFreezeRequired": false,
+  "developmentLevels": [
+    0,
+    1
+  ],
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "privateToolExecutionAllowed": false,
+  "c3": "Design only; graph/API/storage contract not activated",
+  "excluded": "Original P2 sixteen, Runtime Python, contentBridge/relay, contracts, dependencies and generated output; preserve dirty work."
+}

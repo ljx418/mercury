@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import threading
 import time
 import wave
@@ -238,11 +239,14 @@ def test_funasr_adapter_uses_fixed_argv_lifecycle_and_cleans_task(tmp_path: Path
     assert result.model_id == "funasr-paraformer-q8"
     assert result.format == "srt"
     assert "hello" in result.text
-    assert not (tasks / audio.task_id).exists()
+    assert (tasks / audio.task_id / audio.relative_path).is_file()
+    assert adapter._host.active_process_count() == 0
     adapter.close()
     with pytest.raises(AsrProviderError) as after_close:
         adapter.transcribe(audio, timeout=2)
     assert after_close.value.code == "V3_ASR_PROVIDER_CLOSED"
+    shutil.rmtree(tasks / audio.task_id)
+    assert not (tasks / audio.task_id).exists()
 
 
 def test_funasr_adapter_builds_platform_specific_executable_name(tmp_path: Path):
@@ -277,6 +281,10 @@ def test_sensevoice_adapter_uses_frozen_binary_model_and_cpu_arguments(tmp_path:
     assert result.model_id == "funasr-sensevoice-small-q8"
     assert result.vad_segment_count == 1
     assert "SenseVoice baseline" in result.text
+    assert (tasks / audio.task_id / audio.relative_path).is_file()
+    assert adapter._host.active_process_count() == 0
+    adapter.close()
+    shutil.rmtree(tasks / audio.task_id)
     assert not (tasks / audio.task_id).exists()
 
 
@@ -309,6 +317,10 @@ def test_sensevoice_adapter_rejects_missing_conflicting_or_duplicate_vad_receipt
     with pytest.raises(AsrProviderError) as raised:
         adapter.transcribe(audio, timeout=2)
     assert raised.value.code == "V3_ASR_VAD_RECEIPT_INVALID"
+    assert (tasks / audio.task_id / audio.relative_path).is_file()
+    assert adapter._host.active_process_count() == 0
+    adapter.close()
+    shutil.rmtree(tasks / audio.task_id)
     assert not (tasks / audio.task_id).exists()
 
 
@@ -340,7 +352,7 @@ def test_funasr_adapter_rejects_unregistered_model(tmp_path: Path):
     assert raised.value.code == "V3_ASR_MODEL_NOT_REGISTERED"
 
 
-def test_funasr_adapter_cancellation_cleans_task_audio(tmp_path: Path):
+def test_funasr_adapter_cancellation_reaps_process_but_preserves_caller_audio(tmp_path: Path):
     install = tmp_path / "install"
     tasks = tmp_path / "tasks"
     install.mkdir()
@@ -358,4 +370,35 @@ def test_funasr_adapter_cancellation_cleans_task_audio(tmp_path: Path):
         adapter.transcribe(audio, timeout=2, cancel_event=cancelled)
     timer.cancel()
     assert raised.value.code == "V3_ASR_PROCESS_CANCELLED"
+    assert (tasks / audio.task_id / audio.relative_path).is_file()
+    assert adapter._host.active_process_count() == 0
+    adapter.close()
+    shutil.rmtree(tasks / audio.task_id)
+    assert not (tasks / audio.task_id).exists()
+
+
+@pytest.mark.parametrize("body,timeout,output_cap,code", [
+    ("raise SystemExit(3)\n", 2, 4096, "V3_ASR_PROCESS_FAILED"),
+    ("import time\ntime.sleep(10)\n", 0.05, 4096, "V3_ASR_PROCESS_TIMEOUT"),
+    ("print('x' * 10000)\n", 2, 256, "V3_ASR_PROCESS_OUTPUT_LIMIT"),
+])
+def test_funasr_failures_preserve_caller_audio_and_reap(tmp_path, body, timeout, output_cap, code):
+    install, tasks = tmp_path / "install", tmp_path / "tasks"
+    install.mkdir()
+    tasks.mkdir()
+    write_executable(install / "llama-funasr-paraformer", body)
+    (install / "paraformer-q8.gguf").write_bytes(b"model")
+    (install / "fsmn-vad.gguf").write_bytes(b"vad")
+    audio = make_task(tasks)
+    path = tasks / audio.task_id / audio.relative_path
+    before = path.read_bytes()
+    adapter = FunAsrLlamaCppProviderAdapter(install, tasks, max_output_bytes=output_cap)
+    adapter.load()
+    with pytest.raises(AsrProviderError) as caught:
+        adapter.transcribe(audio, timeout=timeout)
+    assert caught.value.code == code
+    adapter.close()
+    assert adapter._host.active_process_count() == 0
+    assert path.read_bytes() == before
+    shutil.rmtree(tasks / audio.task_id)
     assert not (tasks / audio.task_id).exists()

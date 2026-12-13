@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "navia-hpreview-single-cookie-read-offline-closeout/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "result": "READY_OFFLINE_NOT_LIVE_ADMISSION",
+  "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/263-hpreview-single-cookie-read-offline-scope.json",
+  "scopeSha256": "fe0b3c2719063123e920dbb47f2c7024469ae911a8ec896d92816a90ddd1a035",
+  "independentReview": {
+    "reviewerAgentId": "01a2447b-65f5-71f2-820c-54d38f207125",
+    "result": "READY_OFFLINE",
+    "mode": "read_only",
+    "liveActions": false
+  },
+  "reviewedSourceAndTestPins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "5e798e2dc58557383e71de52022180948f17595ee6bf2678760558aa39227b34",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "839ecd8bd8f8bc2153ac4e038ff50078668cb1cb6bbc2a2b9c921c8f0ae52d79",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "56e10ba749a1dd6dc49522c1fdcb047a4dcadf689dc4b7d295bd29c2436ce18f",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "ce61af29c633757f8a938f181ca8a48afa51d744ba07c186930fbec3c4454998",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "083b7b83b605825bb5ec8aab483323bca754186fdb1bc819f8f681aff611184e",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "61137ab0b5d695f0b301b307e34bfecec347153b6da33b5f94aa5e5921b4b114",
+    "scripts/verify_v3_execution_control.py": "6e170d162215f33013d796b61bc260952838539fe74ac412920e7344212c8387",
+    "scripts/test_verify_v3_execution_control.py": "5f9b453247109547d5612531505a01444f5cb16e829342df985f1b1420f99fbb",
+    "scripts/verify_v3_stage_packet.py": "98c0705d582059dbfcfc591d65b301a0373676332be8cdfdf6e3831f4c8f6cc8",
+    "scripts/tests/test_verify_v3_stage_packet.py": "2d41356b6e9806fdb042d1770dc40395579f1e3e213e5e8c2b626b7becd8d167"
+  },
+  "verification": {
+    "nodeFocused": 151,
+    "governancePytest": 83,
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "fullPreviewSuiteRun": false,
+    "syntheticOnly": true
+  },
+  "currentStaticClosure": {
+    "files": 763,
+    "unresolved": 0,
+    "filesSha256": "7068b56cab946dfc78347d22cf368b040892958336ab08f670fff416c84238e3"
+  },
+  "nextOperationRequirements": [
+    "Independently review one fresh operation plan and bind the canonical authorized Cookie path digest and non-content opened-file identity, not any Cookie value or file contents in the plan.",
+    "Recheck exact source, build, tools, headed browser, disk, attempt-store identity and fresh cutoffs at admission; no historical run or grant reuse.",
+    "Obtain separate live authorization before production preflight or input read. Keep all existing budgets. Do not open order 6 before order 5 qualifies."
+  ],
+  "finalGate": "offline_design_required",
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "realCookieReads": 0,
+  "productionPreflightExecuted": false,
+  "liveActions": false,
+  "previewWindowOpen": false,
+  "stagePass": false
+}

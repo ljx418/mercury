@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "navia-hpreview-post-v74-offline-result/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-cancellation-scope.json",
+  "scopeSha256": "b3ced1a24c4c2aa9f64c060632d23ab3364fcd2af81567befe61835422ae77a8",
+  "status": "OFFLINE_CANCELLATION_DELTA_READY",
+  "previewReady": false,
+  "liveAdmissionReady": false,
+  "v74Initiator": "unknown",
+  "v74Replayed": false,
+  "reproductions": {
+    "sameDecimalPartIssuedDeleteBeforeCorrection": true,
+    "unchangedCookieExpiryExtensionIssuedDelete": true,
+    "cookieRevocationPolicyChanged": false
+  },
+  "verification": {
+    "extensionFocusedPassed": 72,
+    "runtimeIsolatedPassed": 7,
+    "filteredNodePassed": 31,
+    "filteredNodeIncludesEmptyFileSubtest": true,
+    "governanceMutationsRefused": 3,
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "typecheckExitCode": 0,
+    "offlineBuildExitCode": 0
+  },
+  "build": {
+    "fileCount": 99,
+    "baselineManifestSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+    "manifestSha256": "f450d51e9737dd36af6d166db026a3d88e114700339532f221bd25ff94ac89fb",
+    "backgroundJsSha256": "dfe6bcaeeb70ee13bf1f2435696f9bbd93d75255592f8731d7a5ded86aedbe8c",
+    "changedFiles": [
+      "background.js"
+    ],
+    "realBrowserQualificationReused": false
+  },
+  "independentReview": {
+    "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+    "initialFinding": "An earlier failed attempt could misattribute the observed DELETE",
+    "final": "READY",
+    "remedy": "Multiple independent starts suppress attribution; concurrent callers join one attempt",
+    "scope": "cancellation producer, runner consumer and public closeout only"
+  },
+  "parallel": {
+    "claudeDispatch": "ctx_3f687b520c9e",
+    "claudeOutcome": "succeeded",
+    "codexRoles": [
+      "independent-scope-and-governance",
+      "runtime-transition",
+      "desktop-delivery-and-final-delta"
+    ]
+  },
+  "externalActions": {
+    "browser": 0,
+    "cookieRead": 0,
+    "runtimeMediaTasks": 0,
+    "providerCalls": 0,
+    "realVideoRuns": 0
+  },
+  "remaining": [
+    "Bind changed background bytes and affected runner to one reviewed fresh plan without claiming V66 qualified the new bytes",
+    "Obtain exact fresh real admission",
+    "Run order 5 full then order 6 core",
+    "Deliver same-run Chinese HTML and C0-C4 with cleanup"
+  ],
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/background/index.ts": "9267b4a7b1c8b5531d48bf4d55b79515916eb3c98dd2554955b049f9ca7dc7e8",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "351d7b4ab57cca7a8417160bd28e503f6cd615ef02f829bdb769cdc6e12df0b0",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "364957777b1d841323ca7be842f4dae9bc5940097ed3eae472720af0abc4a667",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "13aff5e39c4d49d5f580125be910fefc0492a605e538b65a0c0aa459769047bb",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "48840a91b7719aba89e2dbbb0ee8cddac93bbb021b718cb0cf8d2f0c26d9ec63",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "2d7916e23b2fdcdffc9c9153db82a4fdf0a016991a7ef3bc252b5b9795f1bf92",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "9c9b1562b382b180c029186f75f944aa64bf6d8d63850ede44e174b59b91424a",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "9c440e73ee42cfa1ccd27d94a064c92654fb5532dfd0440d6011b46f1bd9d09c",
+    "scripts/verify_v3_execution_control.py": "3c13e3df275f11902b8b331fcba0e358f4be11f3321aa7c3f2706052e8050182",
+    "scripts/verify_v3_stage_packet.py": "6ec15725d4753a4af9ea07d671ecf7dfca206c7c495d4a537bd432cda0f80d9c"
+  }
+}

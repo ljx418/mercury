@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "navia-hpreview-v101-execution-closeout/v1",
+  "status": "closed_consumed_order5_unexpected_no_go",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v101-reviewed.json",
+    "sha256": "993bbc3c66ed17356cb1216d885753b7c6702307748f25a8bc65a592da86f2db"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v101-independent-review.json",
+    "sha256": "1b797632eec5b7fd7767a5579e784e1df0eef68efa079aa6b60827cb2fd6aff5"
+  },
+  "proof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-execution-pin-proof.json",
+    "sha256": "f755e92eba870768092d19c7083640d5fbdc847f5f660ae1c7efdba8f2d59d2c"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-standing-local-plan.json",
+      "sha256": "4b80dff325fac705438ff9eab3aada0b22be6e8c2c1c332ff36bb3b1f4462bb5"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-standing-local-review.json",
+      "sha256": "f01d38b1d2b3e87778524e31c0897c57ad43adc15de687d36abffa705f2f9a91"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261210T092519Z/qualification.json",
+      "sha256": "47ec7c690748c199aee72de90d3c73e6274f9d2f92e8b0f8320aee2bfe3643bb"
+    }
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "runId": "gc-b6b-20261210T093139Z",
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261210T093139Z/controller-exit.json",
+    "sha256": "3d2267c52fb28b984a70ce9eb2b559f755ec30199d6bd07a3caaa3cd21c088ea"
+  },
+  "previewTerminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T093139Z/preview-terminal.json",
+    "sha256": "ea565f3b489624eec1b4fccb5ede38d6618e3fc0d6e31de273fdd61673e48772"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261210T093139Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "2aec2893c9c18fd7179be0d67cf95f284fa98b74556e3618d039c0780b2a0f1f"
+  },
+  "actual": {
+    "candidatePrepared": true,
+    "preparedHookPassed": true,
+    "preflightPassed": true,
+    "runnerStarted": true,
+    "order5Started": true,
+    "order5SourceQualified": true,
+    "order5ArtifactBound": true,
+    "order5DisplayCaptured": true,
+    "order5FullReady": false,
+    "order6Started": false,
+    "providerCallsRecorded": 3,
+    "requestTotalsKnown": false,
+    "graphOutboundRequests": null,
+    "graphTerminal": null,
+    "desktopDelivery": false,
+    "publicProductTerminalRecordPresent": true,
+    "controllerClaimsProductTerminal": false
+  },
+  "failureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "order5FailureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+  "rootCause": "unknown",
+  "remainingEvidence": {
+    "C0": "not_verified",
+    "C1": "partial_order5_source_artifact_display",
+    "C2": "not_verified",
+    "C3": "not_verified",
+    "C4": "not_verified"
+  },
+  "disposal": {
+    "rootAbsent": true,
+    "stagingAbsent": true,
+    "stagedCredentialAbsent": true,
+    "hostMountAbsent": true,
+    "hostBuildUnchanged": true,
+    "ownedBrowserScratchRemoved": true,
+    "verifiedAtUtc": "2026-12-10T09:36:31.469Z",
+    "withinOriginalCutoff": true
+  },
+  "finishedAtUtc": "2026-12-10T09:35:42.942Z",
+  "operationSlotSpent": true,
+  "localSlotSpent": true,
+  "retryAllowed": false,
+  "stagePass": false
+}

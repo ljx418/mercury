@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "navia-hpreview-post-v99-conditional-approval/v1",
+  "decision": "批准该方案 给出下一阶段的goal提示词",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v99-strict-and-dual-decision.md",
+    "sha256": "44d6bfc3ee209c08d658fa8226d384ad6cbb0890422b2e84c93e559e0eb5ad0c"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v99-execution-closeout.json",
+    "sha256": "3e6a2e02c8a1bead953235ccf6eb683c4b9c7ba5caeb53d9eda813788756fb99"
+  },
+  "baselineSourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "f5eaa3ea9777de44f3376c964cf056be498c0945d0453dc38c5cf12037a32750",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": "11f178340cdb30ee7c70a225fe9d361f4a30696058eed7e4a53fd5ce84daf5ac",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "81572fbf4955f1a70b5d5025972c28eff6133db0195ea9c1c5561e6a11f66416",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "dfa022cdfb98b8bed1b6fd29bc175d784f59826f2e44332bd685290b3c1ea030",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "b5986bd115d16fff2700e43f9e0b27b1c7821c421497b9543eb1e77b575f782f",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "fd56d342e1538630f8c2ba17a8b9765fa082f3f3d8974db2c3a420b09985b71a",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "312b6f0ee06cb2e1cba5d934c7e1117c042eccca706f7173f50ab1920cdef34b"
+  },
+  "offlineExternalActionsAllowed": false,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "conditionalEffects": {
+    "synthetic": {
+      "provider": 1,
+      "cookie": 0,
+      "browser": 0,
+      "publicMetadata": 0,
+      "sources": [],
+      "retries": 0
+    },
+    "localQualification": {
+      "browser": 1,
+      "cookie": 0,
+      "provider": 0,
+      "publicMetadata": 0,
+      "sources": [],
+      "retries": 0
+    },
+    "dualPreview": {
+      "browser": 1,
+      "cookie": 1,
+      "provider": 16,
+      "publicMetadata": 2,
+      "sources": [
+        {
+          "order": 5,
+          "bvid": "BV1HTbi6LERi",
+          "mode": "full",
+          "requests": 8,
+          "graph": 1
+        },
+        {
+          "order": 6,
+          "bvid": "BV1qM9fB8Eb2",
+          "mode": "core",
+          "requests": 8,
+          "graph": 0
+        }
+      ],
+      "retries": 0
+    }
+  }
+}

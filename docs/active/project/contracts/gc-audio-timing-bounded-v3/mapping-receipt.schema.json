@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-audio-timing-bounded-v3/mapping-receipt/v1",
+  "title": "Bounded audio timing mapping receipt, USER-selected B",
+  "$comment": "Normative only under this package's approved freeze. Old exact-v1 package unchanged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policyId",
+    "acquisitionRecordId",
+    "sourceIdentity",
+    "pageIdentitySha256",
+    "selectedRepresentationSha256",
+    "inputTrackSha256",
+    "outputVideoSha256",
+    "streamIndex",
+    "inputTimeBase",
+    "outputTimeBase",
+    "inputOrigin",
+    "outputOrigin",
+    "sectionOffset",
+    "movieDuration",
+    "packetCount",
+    "inputPresentationSequenceSha256",
+    "outputPresentationSequenceSha256",
+    "samplePayloadSequenceSha256",
+    "transformClass",
+    "probeIdentitySha256",
+    "remuxIdentitySha256",
+    "audioStreamIndex",
+    "audioTimeBase",
+    "audioOrigin",
+    "audioOutputOrigin",
+    "audioOutputSha256",
+    "audioTiming"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-mapping-receipt/bounded-audio-v3"
+    },
+    "policyId": {
+      "const": "bilibili-full-part-bounded-audio/v3"
+    },
+    "acquisitionRecordId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/AcquisitionRecordId"
+    },
+    "sourceIdentity": {
+      "allOf": [
+        {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+        },
+        {
+          "pattern": "^portal:bilibili:"
+        }
+      ]
+    },
+    "pageIdentitySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "selectedRepresentationSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "inputTrackSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "outputVideoSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "streamIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "inputTimeBase": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+    },
+    "outputTimeBase": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+    },
+    "inputOrigin": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+    },
+    "outputOrigin": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+    },
+    "sectionOffset": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/ZeroRational"
+    },
+    "movieDuration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+    },
+    "packetCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536
+    },
+    "inputPresentationSequenceSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "outputPresentationSequenceSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "samplePayloadSequenceSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "transformClass": {
+      "enum": [
+        "identity",
+        "affine_remux"
+      ]
+    },
+    "probeIdentitySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "remuxIdentitySha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "audioStreamIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "audioTimeBase": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+    },
+    "audioOrigin": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+    },
+    "audioOutputOrigin": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+    },
+    "audioOutputSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "audioTiming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profileId",
+        "nativeSampleRate",
+        "nativeSamples",
+        "outputSamples",
+        "sourceMaxSkew",
+        "sourceMaxStep",
+        "outputOriginError",
+        "outputMaxSkew",
+        "offsetRoundingError",
+        "totalError",
+        "supportedAudioDuration",
+        "nativeAudioPcmSha256",
+        "outputPcmSha256",
+        "extractionSequenceSha256",
+        "recipeSha256",
+        "decoderInputSequenceSha256"
+      ],
+      "properties": {
+        "profileId": {
+          "const": "bounded-audio-10ms/v3"
+        },
+        "nativeSampleRate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "nativeSamples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "outputSamples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sourceMaxSkew": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "sourceMaxStep": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "outputOriginError": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "outputMaxSkew": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "offsetRoundingError": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "totalError": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+        },
+        "supportedAudioDuration": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+        },
+        "nativeAudioPcmSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "outputPcmSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "extractionSequenceSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "recipeSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        },
+        "decoderInputSequenceSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "audioStreamIndex": {
+          "const": null
+        },
+        "audioTimeBase": {
+          "const": null
+        },
+        "audioOrigin": {
+          "const": null
+        },
+        "audioOutputOrigin": {
+          "const": null
+        },
+        "audioOutputSha256": {
+          "const": null
+        }
+      }
+    },
+    {
+      "properties": {
+        "audioStreamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "audioTimeBase": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+        },
+        "audioOrigin": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+        },
+        "audioOutputOrigin": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Rational"
+        },
+        "audioOutputSha256": {
+          "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+        }
+      }
+    }
+  ]
+}

@@ -131,9 +131,7 @@ test("no module-level function reads a block-scoped declaration", async () => {
       // to the function. The PARAMETERS of a nested function are local to
       // that nested function and therefore to the outer one as well.
       const collectLocals = (node) => {
-        if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
-          functionScope.add(node.name.text);
-        }
+        if (ts.isVariableDeclaration(node)) bindNames(node.name);
         if (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) {
           for (const parameter of node.parameters ?? []) {
             const name = parameter.name;
@@ -207,4 +205,25 @@ test("the runner reads the Runtime's product-evidence diagnostic path", () => {
     /path\.join\(mediaTaskRoot,\s*"product-evidence",\s*"diagnostics"/,
     "failed synthesis must retain the Runtime-owned request count diagnostic",
   );
+});
+
+test("signal-handler dependencies initialize before the awaited Playwright import", () => {
+  const source = fs.readFileSync(
+    path.join(repoRoot, "scripts/stage_b_b5_3/run_one_bvid.mjs"),
+    "utf8",
+  );
+  const handlerRegistration = source.indexOf('for (const name of ["SIGINT", "SIGTERM", "SIGHUP"])');
+  const dynamicImport = source.indexOf("await import(playwrightUrl)");
+  assert.notEqual(handlerRegistration, -1);
+  assert.notEqual(dynamicImport, -1);
+  assert.ok(handlerRegistration < dynamicImport, "the signal handler remains active during the import");
+  for (const declaration of [
+    "const args = parseArgs(process.argv.slice(2));",
+    "const b6PrivateRoot = process.env.NAVIA_B6_PRIVATE_ROOT || null;",
+    "const ownedPollChildren = new Map();",
+  ]) {
+    const initialized = source.indexOf(declaration);
+    assert.notEqual(initialized, -1, `missing signal dependency: ${declaration}`);
+    assert.ok(initialized < handlerRegistration, `signal dependency initializes too late: ${declaration}`);
+  }
 });

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-stage-c-hpreview-scope-review/v1",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/244-v52-permission-diagnostic-scope-2026-12-04.json",
+  "scopeSha256": "d25ea361e5843c2e05dc28a22b4b93c31fd99e5a78430e10df1e7ede2e03f50d",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/243-v52-permission-observation-diagnostic-workcard-2026-12-04.md",
+  "workcardSha256": "47a42a1a8b8ab9b68cd8ec0c26ad2fc667bfa4bef06d21119fccc9dde1ce3b6b",
+  "independent": true,
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "01a23f99-158c-7d40-bcf5-3e88eb7e616f"
+  },
+  "result": "SCOPE_REVIEW_READY",
+  "checks": {
+    "allowedFileCount": 18,
+    "allowedFilesUnique": true,
+    "baselinePinCount": 11,
+    "baselinePinsMatch": true,
+    "terminalV5ExactKeyAndShape": true,
+    "terminalV1ToV4CompatibilityPreserved": true,
+    "parserAndComparisonSemanticsPrecise": true,
+    "failClosedPermissionDerivation": true,
+    "allExternalBudgetsZero": true,
+    "visibleActionDisabled": true,
+    "consumedV52IdentityBound": true,
+    "retryForbidden": true,
+    "restorationGateBound": true,
+    "stagePassClaimed": false
+  },
+  "recordedAtUtc": "2026-12-04T11:53:00Z",
+  "liveActions": false,
+  "implementationExecuted": false,
+  "stagePass": false
+}

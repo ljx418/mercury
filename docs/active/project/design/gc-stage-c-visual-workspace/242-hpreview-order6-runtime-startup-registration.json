@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "navia-hpreview-order6-runtime-startup-registration/v1",
+  "decision": "exact_offline_runtime_startup_correction",
+  "scope": {
+    "path": "docs/active/project/design/v3-next-goal.md",
+    "sha256": "6d5e763e0215cfccbc1477e5434311ba28f6e50eb064c7bc11a6ad7fc10beaa2"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-result.json",
+    "sha256": "9b00dfb1b42377668306796b5be19c7d500de9ed258aedc58261d60b7ddc783e"
+  },
+  "predecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-readonly-fixture-debit.json",
+    "sha256": "fca534d53ad770d410bdc03f969146fef86e7d8e2c95a1f12afbe23f775a07ee"
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/order6_diagnostic.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs",
+    "services/local-runtime/tests/test_v3_yt_dlp_downloader.py"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

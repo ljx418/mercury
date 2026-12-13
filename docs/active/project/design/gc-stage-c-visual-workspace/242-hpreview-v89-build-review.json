@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-hpreview-v88-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v88-admission-scope-proposal.json",
+    "sha256": "def12b829e68c2d5fa9e154d41e8050df311507dc0fdcff54d8a207a580eb0d2"
+  },
+  "independent": true,
+  "reviewerAgentId": "01a25844-1193-7d50-8a01-687a61d6ddae",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "a5fc832ae878c1edc2343fe8e93e9de695ec94ce2a4fd48158594b3a0cb0f725",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "3e12e805d45be04c0afc354b197542922aa4f9e2fa3324afbab976d5da8b6d03",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "be1a95b59c329370638164d725657d0662fa7e1341fe241f9364465bd2b4de25",
+    "scripts/verify_v3_execution_control.py": "48464249a4718884366a67061ae33a15d5888cc563ffd3ded545735f5acb987a",
+    "scripts/verify_v3_stage_packet.py": "02f389b4225c111d8b1f7a3a2131becf19c77034e61a49b5086016aba4014f76",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "9b8ec0ddb328db2e6f5212ccb754b9f4f29c4fdf864499c0938b86400dac1a06",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "6941fbcc882c6d0fa1a51e76126721d6078489b9550188816cb00d9535b8d680",
+    "scripts/test_verify_v3_execution_control.py": "098d8d5207bc215e739fb22d3f5879800e594e8c591eb69924ae1dfe115c3a9f",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8b6af0f1f99458e1009cb732c8c695c1614a5dd846bb977289e0e1f6871d67e0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "88ac6e77baa7e2dd9ae92f0b238e3da96a84f1b197238f2bb031c010900ad2ff",
+    "backgroundJsSha256": "bc06e8502c167bc4cb377f7dbf7582c46e8181daec8ee90bace852c128fd0835",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 1755739
+      }
+    }
+  }
+}

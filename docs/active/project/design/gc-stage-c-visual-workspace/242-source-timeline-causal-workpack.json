@@ -1,0 +1,438 @@
+{
+  "schemaVersion": "navia-source-timeline-causal-workpack/v1",
+  "atUtc": "2026-11-27T04:10:42.278Z",
+  "authority": "Latest USER optionA continuation +222/standing V3 scope; Codex sole owner, no Claude dispatch",
+  "status": "SELECTED_B_COHERENT_IMPLEMENTATION_VERIFICATION",
+  "facts": {
+    "capacity200": "docs/active/project/design/gc-stage-c-visual-workspace/240-user-restored-capacity-and-preview.json",
+    "operation": "docs/active/project/design/gc-stage-c-visual-workspace/241-capacity-recovered-fresh-preview.json",
+    "actualSourceReady": true,
+    "comprehensionRequests": 4,
+    "previewReady": false,
+    "code": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "semanticState": "legacy_readonly",
+    "predicate": "t169",
+    "ownerCode": "DISPLAY_TIME_MAPPING_UNSUPPORTED",
+    "failureBeforeRemuxObservation": true,
+    "cleanupComplete": true
+  },
+  "receipts": [
+    {
+      "file": "/tmp/nv-hp-e64275dea04d/live-result.json",
+      "sha256": "d522cfda9ee3300c42cbcbe019db6046444b1576e3f2d0ae464de3a1baa327d6"
+    },
+    {
+      "file": "/tmp/nv-hp-e64275dea04d/evidence/bvid-5-BV1HTbi6LERi/b5-source-receipt.json",
+      "sha256": "712f6395a394c4040b9a373e1d6a08860517ce78a9bc2bd881d9747b50eaf892"
+    },
+    {
+      "file": "/tmp/nv-hp-e64275dea04d/evidence/bvid-5-BV1HTbi6LERi/failure-diagnostic.json",
+      "sha256": "c5a1b7a357350d682b35f913c33c65fc15ed020070f6880ecc07cb219832c43c"
+    }
+  ],
+  "causalLimits": [
+    "Exact Fraction comparison of consecutive decoded frame time against preceding sample count failed; no epsilon/floating-point issue inferred.",
+    "Receipt lacks raw timing/sample values; cannot distinguish actual gap/overlap/trim from quantization.",
+    "Actual241 raw media already correctly cleaned; no deleted/expired DATA recovery."
+  ],
+  "sidecar": {
+    "agentId": "01a20daf-5c75-7f92-b49e-a5d8efb4fcfa",
+    "scope": "READ_ONLY contributor causal map; not signoff",
+    "actualResult": "Exact t169 condition and missing boundary facts established; no acceptance change justified."
+  },
+  "next": "Complete selectedB entireproducer-consumerdelta, native/cache/restart/intervalproof and independentreview, then activateeligiblefreshpreviewpreparation under existingauthority. No helpercheckpoint USERpause.",
+  "sourceWritesAllowed": true,
+  "liveActivated": false,
+  "stagePass": false,
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "root": "/tmp/nv-aud-c90b53ba3c85",
+  "diagnosticId": "audio-timing-20261127T041422Z-c90b53ba3c85",
+  "diagnostic": {
+    "requests": "ONE yt-dlp ba audio-only acquisition",
+    "bvid": "BV1HTbi6LERi",
+    "candidate": false,
+    "providerRequests": 0,
+    "browser": false,
+    "runtimeServer": false,
+    "asr": false,
+    "maximumBytes": 67108864,
+    "downloadRetries": 0,
+    "fragmentRetries": 0,
+    "downloadTimeoutSeconds": 180,
+    "productionObserverSeconds": 10,
+    "measurementWorkerDeadlineSeconds": 10,
+    "parentDeadlineSeconds": 320,
+    "rawRetention": "delete Cookie and raw audio before terminal; no raw archive",
+    "fixup": "never; measured new pre-remux AAC, not claimed exact241 bytes",
+    "pythonSha256": "378165f6ba72cc57ad663059e0b78a69c5045914e00f9bfd239af9af27f8a65d",
+    "toolSha256": "1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6"
+  },
+  "independent": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "status": "ACTUAL_READY_BOUNDED_AUDIO_DIAGNOSTIC_ONLY",
+    "priorNotReady": "Measurement initially lacked actual10s native exit bound; corrected isolated worker/kill+reap, no success beyonddeadline",
+    "firstBoundaryCorrection": "Measurement child uses measured.sourceTiming to break at first boundary"
+  },
+  "actualDiagnostic": {
+    "file": "/tmp/nv-aud-c90b53ba3c85/result.json",
+    "sha256": "21af9aac5db4e762edfd1c0f65298691a84503187099feba4c596fdd89d125e9",
+    "directExit": 0,
+    "downloadInvocations": 1,
+    "providerRequests": 0,
+    "productionPredicate": "t169",
+    "sourceTiming": {
+      "previous": {
+        "packetOrdinal": 249,
+        "frameOrdinal": 249,
+        "packetPts": 254976,
+        "packetDuration": 1025,
+        "framePts": 254976,
+        "frameTimeBase": {
+          "numerator": 1,
+          "denominator": 44100
+        },
+        "samples": 1024,
+        "sampleRate": 44100
+      },
+      "current": {
+        "packetOrdinal": 250,
+        "frameOrdinal": 250,
+        "packetPts": 256001,
+        "packetDuration": 1024,
+        "framePts": 256001,
+        "frameTimeBase": {
+          "numerator": 1,
+          "denominator": 44100
+        },
+        "samples": 1024,
+        "sampleRate": 44100
+      },
+      "residual": {
+        "numerator": 1,
+        "denominator": 44100
+      },
+      "expectedTime": {
+        "numerator": 2560,
+        "denominator": 441
+      },
+      "actualTime": {
+        "numerator": 256001,
+        "denominator": 44100
+      }
+    },
+    "stream": {
+      "codecClass": "aac",
+      "sampleRate": 44100,
+      "timeBase": {
+        "numerator": 1,
+        "denominator": 44100
+      }
+    },
+    "selectedFormat": {
+      "formatId": "30280",
+      "codecClass": "aac",
+      "declaredRate": null
+    },
+    "sourceBytes": 6105561,
+    "workerClosed": true,
+    "workerExit": 0,
+    "workerExpired": false,
+    "rawFilesRemoved": true,
+    "ownedLeaks": 0,
+    "stillAlive": 0,
+    "allTransientFilesRemoved": true
+  },
+  "conclusion": "Actual new ba30280 AAC44100Hz: packet249 duration1025 ticks decoded1024 samples; next packet/frame begins256001 rather than256000. Exact residual1/44100s; strict t169 refusal reproduced. This is not proof of241 identical bytes, harmless rounding, or eligibility. No epsilon or timestamp rewriting admitted.",
+  "sourceCorrection": {
+    "owner": "Codex",
+    "status": "ACTUAL_INDEPENDENT_READY_NEGATIVE_COST_GUARD",
+    "files": [
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "beforeSha256": "23fcff6dc484b8a7c6346493b0626e5200754520672a67c415e392e8860a440d"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "beforeSha256": "fd09f44c93308a120ba5b94f85cfb3dd3b1dfec40885bb818116c36759a0d662"
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "beforeSha256": "ff01587ba39a3b760116240e9ec572ffc7210f9bc4431b89a7fd35bdb22da07a"
+      }
+    ],
+    "purpose": "Short-circuit an already task-bound terminal source refusal BEFORE synthesis accounting/send, in human-preview mode only. This is a negative optimization, not a replacement source qualifier or permission from missing diagnostics.",
+    "commands": [
+      "node --check scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "node --test scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+    ],
+    "live": false,
+    "thresholdChanges": false,
+    "contractChanges": false,
+    "after": [
+      {
+        "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "sha256": "5b4d9a557b0e86e8e11b3582b367ee1e58caebc5a2c6de52477645d8dcbc1fd1",
+        "bytes": 15163
+      },
+      {
+        "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "sha256": "896f1088ac15e72caa20fe86c455295b852ea57ef57cca68378a1667652f5ffb",
+        "bytes": 240789
+      },
+      {
+        "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+        "sha256": "0711973ae61374ef86ffed41c2ba4b03be8b537af1a3ccd568743c40cfbacfee",
+        "bytes": 14928
+      }
+    ],
+    "actualCommands": [
+      {
+        "argv": [
+          "node",
+          "--check",
+          "scripts/stage_b_b5_3/run_one_bvid.mjs"
+        ],
+        "directExit": 0
+      },
+      {
+        "argv": [
+          "node",
+          "--test",
+          "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+        ],
+        "directExit": 0,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "independent": {
+      "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+      "actualVerdict": "READY negative-only cost correction; real ordering before synthesis account/POST, sanitized exact binding, default unchanged, stop preserved, later mandatory gates intact. Not source qualification or H-PREVIEW acceptance."
+    }
+  },
+  "nextDesign": {
+    "owner": "Codex",
+    "scope": "Exact supported audio/movie-clock model, existing producer/deserializer/extraction/consumption chain; READ-ONLY design and local synthetic-control planning. No further real downloads/Provider/browser/ASR, source changes or frozen-policy edits.",
+    "problem": "Current internal-v1 model requires each decoded frame to start exactly at previous start+samples/rate. New AAC30280 has a container duration1025 versus decoded1024, residual1/44100s at frame250. A single-origin affine WAV proof cannot silently assume this absent.",
+    "requiredDecisions": [
+      "Compare a versioned piecewise exact PCM-sample-to-movie mapping with explicit timestamp-compensated derivation, including the ACTUAL resampler priming/delay and output sample clock; do not assume outputSample*rateRatio is a proof.",
+      "Identify precise private/public contract and qualification-consumer delta; preserve old valid readers and unmodified published semantic bytes.",
+      "Do not treat small residual, packetDuration substitution, timestamp rewriting, ignored audio checks, or a new epsilon as a correction.",
+      "Both observer t169 and deserializer t193 and pre/post-remux comparison must agree with the proposed model; no producer-only fix.",
+      "Define continuous AAC positive, exact one-tick encoded boundary, unexplained gap/overlap/trim and extraction-origin negative oracles using synthetic input. Synthetic cases never retroactively qualify241.",
+      "Independent prospective model/contract review before actual product edits; affected L0/L1 during implementation and one consolidated native qualification after coherent fix, not per-bug full suites.",
+      "No further paid source run before ordinary source qualification prerequisites are closed; reuse valid unaffected proofs, not consumed runs.",
+      "Nov27 existing private DATA cap remains; if expired, no reread/reuse/extension. Fresh lawful preparation required."
+    ],
+    "notImplementationReady": true,
+    "noStagePass": true,
+    "actualContributorVerdict": {
+      "agentId": "01a20daf-5c75-7f92-b49e-a5d8efb4fcfa",
+      "readOnly": true,
+      "verdict": "EXISTING_AFFINE_CONTRACT_CANNOT_EXPRESS_THIS_EXACTLY_WITHOUT_EXTENSION",
+      "chain": [
+        "Extraction observes only first final PCM sample; not whole-track discontinuities or resampler phase.",
+        "Qualification requires continuous audio and initial-origin/WAV binding.",
+        "Input authority exposes one integer-millisecond constant offset; materializer adds it to WAV-local ASR endpoints.",
+        "Frozen MAPPING-01/MAPPING-03 reject discontinuities; changing t169 alone would remain invalid and unsafe."
+      ],
+      "contractReference": "docs/active/project/contracts/gc-b6ae/product/semantic-obligations.json",
+      "recommended": "Prospective bounded piecewise sample-to-movie mapping profile preserving original video and old affine readers, with actual resampler correspondence and crossing-interval projection proof. NOT implementation-ready or frozen.",
+      "freezeBlockers": [
+        "Whole-track boundary pattern",
+        "Codec-authorized trim semantics",
+        "Actual resampler sample correspondence",
+        "Crossing-interval semantics",
+        "Exact rational-to-millisecond projection policy",
+        "Bounded versioned representation and all consumer agreement"
+      ]
+    },
+    "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2-proposal.md",
+    "schemaDraftDirectory": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2",
+    "designComplete": true,
+    "materialDecisionRequired": true,
+    "designCheck": {
+      "administrativeOnly": true,
+      "directExit": 0,
+      "metaschemas": 6,
+      "resolvedLocalRefs": 77,
+      "shapePositive": 6,
+      "requiredOrExtraNegative": 106,
+      "exactCounterexamplePreviouslyChecked": true,
+      "productImports": 0,
+      "productTests": 0,
+      "nativeCalls": 0,
+      "liveCalls": 0
+    },
+    "actualContributorVariant": {
+      "agentId": "01a20daf-5c75-7f92-b49e-a5d8efb4fcfa",
+      "contributorOnly": true,
+      "recommended": "Global cumulative decodedPCM clock, ONE resampler, explicit original-gap map and nominal not acoustic provenance. Avoid per-run reset/tail deletion.",
+      "qualification": "Actual output clock/phase/count/flush profile and supported-domain rejection still need implementation/native qualification after admission."
+    },
+    "independent": {
+      "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+      "nonContributor": true,
+      "actualVerdict": "ACTUAL_AMENDED6_SCHEMA_READY_FOR_MATERIAL_USER_DECISION",
+      "draftCorrection": "Rational magnitude<=2^128-1, not int64; decodedPTS retains separate int64. Corrected, frozen definitions unchanged.",
+      "behaviorAcceptance": false,
+      "finalConfirmation": "Arendt final amendedREADY, no residualNOT_READY, exact proposal2f87e0580011dd0189b2162d229d4dcaf71205a1fdb64c965e56d9236bd1d871",
+      "record": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/independent-review-amended.proposed.json"
+    },
+    "materialDecision": {
+      "recommendation": "A: versioned nominal sample-clock profile",
+      "meaning": [
+        "Allow exact original positive gaps represented as a piecewise map; reject overlaps/unknown trim; original video/AAC unchanged.",
+        "One continuous16k resampling with every output retained; exact supported-domain and declared sub-output-cell count quantization, no epsilon/hidden sample deletion.",
+        "ASR range maps before immutable catalog with rational nominal spans and outward-ms enclosure; gap/filter mixing is not falsely called speech occupancy."
+      ],
+      "alternatives": [
+        "Per-run reset: greater repeated filter-edge/tail proof cost",
+        "Movie-synchronous padding/stretch: higher transform and phase validation cost",
+        "Keepv1: no source acceptance change, real preview remains blocked; syntheticfeedback not equivalent"
+      ],
+      "userDecisionGiven": false,
+      "requestedAtUtc": "2026-11-27T05:12:34.345Z",
+      "requestKind": "One async explicit A/B versioned-contract semantics decision; not generic continue/reauthorization."
+    },
+    "currentProposalFiles": [
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2-proposal.md",
+        "sha256": "2f87e0580011dd0189b2162d229d4dcaf71205a1fdb64c965e56d9236bd1d871"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/asr-result-binding.schema.json",
+        "sha256": "968c48ce83389aa87f811923a6b903dde91d4edf4da5ae4d5ddde5a1b9f1b47d"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-clock-receipt.schema.json",
+        "sha256": "3fa5b5c72d8d8bf960e3f8a6e30f0717b4308a36c74af557a8a4e059b75e5d70"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/audio-extraction.schema.json",
+        "sha256": "f0fc467bf70c0ebcddd0a1b9a558060b1795f17a1bb7bc187a8f52b8530a43c9"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/cases.proposed.json",
+        "sha256": "dd6b5b57fcd2584a2bcad14402268c6b5ff46a76cd08654158faab9edccbc4a5"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/evidence-audio-timing.schema.json",
+        "sha256": "fc5e5908176ef90ce305fb231702b9d884f5d803c9c257a17e803cb12ce47b0c"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/mapping-receipt.schema.json",
+        "sha256": "a041947f954a28dd19906fdffa138d3cb275a03704692cabfc29ccbef331300c"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/owner-census.proposed.json",
+        "sha256": "75ffddff3c983eb4d0bce076d69bd9bcf3c42924b7fb7dab99c0b4f80406d10b"
+      },
+      {
+        "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/source-consumption-receipt.schema.json",
+        "sha256": "b3b31992b8146300694be2f77bd500685e66cca18d89b82f20cc5fb241c01713"
+      }
+    ],
+    "ownerCensus": {
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-audio-clock-v2/owner-census.proposed.json",
+      "parsed": 92,
+      "matchingFiles": 13,
+      "method": "stdlibAST, no targetimports",
+      "notDynamicCompletenessProof": true
+    },
+    "bindingAmendment": "Actual transcript memory-only; separate consumed-WAV/validated no-text segment projection, ordinals, same snapshot, no newplaintext retention, truthful restart checks;6thschema independentlyready.",
+    "isCurrentDefault": false,
+    "retainedRole": "Earlier exact piecewise proposal is fallbackC, not mandated default or a new USER decision that must be repeated."
+  },
+  "materialBoundary": "USER now explicitly authorizes revising original zero-error requirement toward bounded engineering compatibility. Existing frozenv1 bytes/history remain unchanged; proposed numeric profiles and implementation still need selection/exactfreeze, no livegrant.",
+  "finalVerification": {
+    "syntaxExit": 0,
+    "focusedL1Passed": 17,
+    "focusedL1Exit": 0,
+    "independentNegativeGuardReady": true,
+    "executionControlExit": 0,
+    "stagePacketExit": 0,
+    "diffCheckExit": 0,
+    "ownedProcessRows": 0,
+    "runtimePort17861Free": true
+  },
+  "deliveryHandbackAudit": {
+    "reason": "user_requested_revised_alternatives",
+    "goalComplete": false,
+    "ordinarySourceActionAdmitted": false,
+    "noGenericContinueRequest": true
+  },
+  "currentEngineeringRevision": {
+    "atUtc": "2026-11-27T05:39:19.643Z",
+    "authority": "Actual USER agrees robustness conclusion and requires revised tests/admission/exit/originaldesign compatiblewith measuredgap, requests alternatives",
+    "spec": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-audio-compatibility.spec.md",
+    "vectors": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-audio-test-vectors.json",
+    "recommendation": "B boundedaffine10msTOTAL/local1ms; A1native-sample conservative; C retainedexactpiecewisefallback",
+    "productionCodeChanged": false,
+    "oldFrozenContractChanged": false,
+    "productionTestsRun": false,
+    "nativeOrLiveRun": false,
+    "arithmeticCheck": {
+      "expectations": 42,
+      "coreSourceCases": 15,
+      "outputAndDomainCases": 12,
+      "additionalProductionControlsSpecified": 14,
+      "directExit": 0,
+      "targetImports": 0,
+      "nativeLiveCalls": 0,
+      "notProductTests": true
+    },
+    "independent": {
+      "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+      "verdict": "ACTUAL_READY_TO_OFFER_USER_ALTERNATIVES, no remaining prospective design blocker in amended spec+vectors",
+      "notFreezeOrBehavior": true,
+      "reviewedScope": "A one-native sample conservative; B10msTOTAL/local1ms proposed practicaldefault; C oldpiecewisefallback. Exactidentity, fixedanchor, wholetrackmax, outputdomain and no budgetdoublecount."
+    },
+    "entryExitAndTestSpecRevised": true,
+    "numericProfileFrozen": false,
+    "specSha256": "ed012e4b5663d59ec574bae6ab737f3e577966b520daead656175b22f8d8f4b9",
+    "vectorsSha256": "07996bf39aa34c023e7855bbf70b375a60b23808e5770265d92a5b4936a2de1c",
+    "planChecks": {
+      "executionControlExit": 0,
+      "stagePacketExit": 0,
+      "deliveryPlanExit": 0,
+      "diffCheckExit": 0
+    },
+    "changedRequirementsFiles": [
+      "docs/active/project/01-prd.md",
+      "docs/active/project/stage-gates/v3-media-companion.md",
+      "docs/active/project/design/development-workflow.spec.md",
+      "docs/active/project/design/agent-continuity-memory.md",
+      "docs/active/project/design/v3-delivery-plan-2026-11-20.md",
+      "AGENTS.md"
+    ],
+    "implementationGap": "Production test functions and qualificationcode still unchanged. USER requested revised alternatives; selectnumericprofile+freeze then implement all owners and affectedtests together, no deletingoldv1 tests.",
+    "userSelection": {
+      "atUtc": "2026-11-27T06:03:54.993Z",
+      "actualUserText": "按方案B继续推进",
+      "profile": "B",
+      "totalBudget": {
+        "numerator": "1",
+        "denominator": "100"
+      },
+      "localStepBudget": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "automaticAlternativeSwitchAllowed": false
+    },
+    "validationEnvironmentRecovery": {
+      "atUtc": "2026-11-27T06:18:06.844Z",
+      "priorInterpreterMissing": true,
+      "priorTestStarted": false,
+      "route": "Repeat approved196 ordinaryCPython3.12.3 nativebootstrap preparation in NEWownedroot. Officialsource pinned56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1; original Ubuntu8packages exactversions, aptdownload/extract only, no systeminstall/update/modeldownload, unmodifiedguard/conftest.",
+      "scope": "Necessary offlineL1/native environment within USERselectedB delivery; not a paidmedia/Provider operation",
+      "deleteByUtc": "2026-11-27T08:09:59Z",
+      "noExpiredReads": true,
+      "oneHeavyJob": true,
+      "buildJobs": 2
+    }
+  },
+  "boundedImplementation": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-implementation.json"
+}

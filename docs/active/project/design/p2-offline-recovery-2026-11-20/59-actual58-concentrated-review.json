@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "navia-p2-actual58-concentrated-review/v1",
+  "atUtc": "2026-11-21T11:35:15.697Z",
+  "sourceSnapshot": "docs/active/project/design/p2-offline-recovery-2026-11-20/58-actual-concentrated54-return-held.json",
+  "sourceSha256": "17f1e4e610979bec5fbdef5f1af4557108461a445920f99053a6208832389009",
+  "privateReview": {
+    "agent": "01a1f977-133a-74e3-b039-5d2c5e6be574",
+    "submission": "01a1fde1-02c2-70a2-928c-3ceb1ab5dd40",
+    "decision": "NOT_READY",
+    "actualPrivate2AfterMatched": true,
+    "reportDigestModeOwnerMatched": true,
+    "readOnly": true,
+    "targetExecution": 0,
+    "edits": 0,
+    "blockers": [
+      {
+        "sites": [
+          "recorder_test.py:1579",
+          "recorder_test.py:378",
+          "recorder_test.py:390"
+        ],
+        "issue": "Raw worker.kill remains; generic termination permits optional identity and no fresh identity before KILL."
+      },
+      {
+        "sites": [
+          "recorder_test.py:221",
+          "recorder_test.py:241",
+          "recorder_test.py:1669",
+          "recorder_test.py:1752"
+        ],
+        "issue": "Controller failure cleanup re-acquires rather than matches retained identity, lacks post-KILL observation; nonzero exit oracle accepts publication-failure3 as group-control success."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1246",
+          "recorder_test.py:1305",
+          "recorder_test.py:1407"
+        ],
+        "issue": "Worker stale acquisition session, suppressed absent custody and signal errors can disappear from cleanup failures."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1015",
+          "recorder_test.py:1043",
+          "recorder_test.py:1063",
+          "run_once.py:1027",
+          "run_once.py:1066"
+        ],
+        "issue": "Normal waits use all remaining; deadline=None finalizers have no shared budget; production finally can extend or bypass cleanup after watchdog."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1025",
+          "recorder_test.py:2066"
+        ],
+        "issue": "Outer finalizers clean only process, not independently retained recorder/candidate children."
+      },
+      {
+        "sites": [
+          "recorder_test.py:1663",
+          "recorder_test.py:1746"
+        ],
+        "issue": "Group refusal list returned but not asserted; one terminated member masks refused members."
+      }
+    ],
+    "preservedStaticScopes": [
+      "Popen accounting",
+      "required pre-spawn gates/four nonshadowed controls",
+      "finalization stop refusal",
+      "paired main receipt",
+      "one-use/env/source/default refusal"
+    ],
+    "guardUnchanged": true,
+    "callsiteAuditClaimVerified": false
+  },
+  "repositoryReview": {
+    "agent": "01a1f977-139b-73e0-8e50-e088ada3b133",
+    "submission": "01a1fde1-02eb-7201-946c-9e7f0f5a49ab",
+    "status": "completed",
+    "decision": "NOT_READY",
+    "actual14AfterMatched": true,
+    "reportDigestModeOwnerMatched": true,
+    "readOnly": true,
+    "targetExecution": 0,
+    "edits": 0,
+    "blockers": [
+      {
+        "sites": [
+          "real_branches.node-test.mjs:435",
+          "real_branches.node-test.mjs:1406",
+          "real_branches.node-test.mjs:2138",
+          "real_branches.node-test.mjs:2332",
+          "real_branches.node-test.mjs:2372"
+        ],
+        "issue": "Async timer throw cannot unwind awaited case through finalizers; several cases never arm deadline, normal runner waits restart30s."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:511",
+          "real_branches.node-test.mjs:551",
+          "real_branches.node-test.mjs:775"
+        ],
+        "issue": "Cleanup reserve subtracted twice leaves no post-KILL observation; preflight finalizers own only flow, killed preflight can leave Runtime; PID-kill negative discarded."
+      },
+      {
+        "sites": [
+          "production_preflight.mjs:1067",
+          "real_branches.node-test.mjs:1978",
+          "preflight_runtime.mjs:270"
+        ],
+        "issue": "runtime.shutdown green for stop.okfalse regardless elapsed; ignore case asserts lower but no upper bound; startup sleeps beyond remaining.50ms not a frozen-bound waiver."
+      },
+      {
+        "sites": [
+          "b6_runtime_double.mjs:251"
+        ],
+        "issue": "Journal charges1 decode while frozen operation reports2 attempts/2frames/2PNGs. Derive actual lifecycle counts, preserve reservation-only cancellation."
+      },
+      {
+        "sites": [
+          "run_one_bvid.mjs:4910"
+        ],
+        "issue": "Capture precedence correction regresses preservation of existing B6_BROWSER_SCRATCH_CLEANUP_FAILED to generic cleanup code."
+      },
+      {
+        "sites": [
+          "b6l_browser_scenario.mjs:887"
+        ],
+        "issue": "Startup rejection cleanup propagation now implemented but required startup/late-acquisition cleanup-refusal consumer cases unwritten; only established handle case."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:2975"
+        ],
+        "issue": "Tempting valid-close uses unsynchronized50ms before installed SIGTERM handler; no encompassing finally; timeout try begins after await; ordinary UNKNOWN capture retained-staging case missing."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:2214",
+          "real_branches.node-test.mjs:2258"
+        ],
+        "issue": "Successful cleanup control v2 differs from stopped v1 input; cannot prove otherwise-successful without same family/prerequisites."
+      },
+      {
+        "sites": [
+          "real_branches.node-test.mjs:1586"
+        ],
+        "issue": "SQLite query may close before stop, first spawn ack not active hold; stop could hit later different PID. Need acknowledged same active child held until stop and actual close."
+      }
+    ],
+    "preservedStaticScopes": [
+      "lexical binding",
+      "journal paths/sequence",
+      "dependencyId/real batch removal",
+      "missing-receipt retention branch",
+      "task/resource/pre-task comparison",
+      "acceptance-specific seam/absorbing failure",
+      "browser rejection propagation",
+      "schema terminal propagation",
+      "material mixed-signal correction"
+    ],
+    "method26Separate": true,
+    "noNewGate": true
+  },
+  "coordinatorReadOnlyAudit": {
+    "pythonOuterASTCallCount": 54,
+    "scope": "recorder_test.py outer AST calls for raw signal/wait/termination/finalizer names; excludes code embedded in string literals, not a complete runtime proof",
+    "rawWorkerKillConfirmedAt": 1579,
+    "targetImportOrExecution": false
+  },
+  "qualificationLookahead": {
+    "notActivated": true,
+    "existingRecorderRequiresGateId": "GC-B6B-FRESH-SIX-RECORDER-READINESS",
+    "requiresCurrentDesignInputDigest": true,
+    "requiresCurrentPrivateSourcePins": true,
+    "requiresTwoPytestModulePins": true,
+    "requiresCurrentPayloadAllowlist": true,
+    "requiresUnchangedGuardAndOwnedOutput": true,
+    "mode": "off",
+    "deadlineSeconds": 900,
+    "currentStaleInactiveQualificationNotReused": true,
+    "guardOrOwnerCodeChanged": false
+  },
+  "overallReady": false,
+  "behaviorPass": false,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "method26NoncomplianceSeparate": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "nextAction": "SAME16 concentrated correction of actual remaining callers and test lifecycle mechanisms; machine-derived AST/source audit before return, no tests/live or new user gate.",
+  "overallDecision": "BOTH_NOT_READY",
+  "completedAtUtc": "2026-11-21T11:39:46.391Z"
+}

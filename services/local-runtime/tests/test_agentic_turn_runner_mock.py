@@ -1,16 +1,28 @@
 from __future__ import annotations
 
 import json
+import os
+from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from navia_runtime.app import app, event_store, event_stream, session_store, settings_store
 from navia_runtime.contracts import AgentEventType, ErrorCode
 from navia_runtime.modules.agent_loop.runtime.core_types import CoreEvent, CoreEventType
 from navia_runtime.modules.agent_loop.runtime import run_agentic_turn, run_core_provider_turn
+from navia_runtime.modules.media_companion.vision.provider_settings import MemorySecretStore
 
 
 client = TestClient(app)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _owned_settings_secret_backend():
+    assert Path(settings_store.db_path).resolve() == Path(os.environ["NAVIA_DB_PATH"]).resolve()
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(settings_store, "secret_store", MemorySecretStore())
+        yield
 
 
 def setup_function() -> None:

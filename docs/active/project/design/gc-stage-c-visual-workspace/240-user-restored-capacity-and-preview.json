@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-capacity-recovery-operation/v1",
+  "atUtc": "2026-11-27T03:59:30.685Z",
+  "actualUserText": "按方案A继续推进 当前额度已经确认恢复",
+  "owner": "Codex",
+  "claudeDispatchAllowed": false,
+  "authority": "Latest USER optionA continuation, read with222 and V3 standing scope; reported recovery is not actual backend proof",
+  "status": "ACTUAL_NEUTRAL_CAPABILITY_HTTP200_CLEANED",
+  "sourceWritesAllowed": false,
+  "root": "/tmp/nv-cap-ac098e19b58c",
+  "runId": "capacity-20261127T035930Z-ac098e19b58c",
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "tools": {
+    "python": {
+      "path": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "sha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f"
+    },
+    "browser": {
+      "path": "/home/administrator/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+      "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f"
+    },
+    "node": {
+      "path": "/usr/bin/node",
+      "sha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d"
+    }
+  },
+  "controller": {
+    "mode": "in-memory Node administrative owner + Python stdin; no helper/source file writes",
+    "pythonSha256": "b510063d49b9aa0b57022035304ca43d8ee2dab9db11b098ee76c825a425200c",
+    "productionOwners": [
+      "scripts/stage_b_b5_3/lib/owned_session.mjs",
+      "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/visionProvider.mjs",
+      "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py"
+    ],
+    "parentSha256": "6f9734dc09ad88daaf58f6d9db06a294634efc2dfb7a8997399f2a78e5817981"
+  },
+  "scope": {
+    "provider": "same locked selected provider, exact catalog endpoint/model",
+    "requestBudget": 1,
+    "retries": 0,
+    "redirects": false,
+    "responseLimitBytes": 65536,
+    "requestTimeoutSeconds": 60,
+    "childTimeoutSeconds": 180,
+    "userContent": false,
+    "neutralGeneratedImage": true,
+    "cookie": false,
+    "browser": false,
+    "media": false,
+    "runtimeServer": false,
+    "credentialMutation": false
+  },
+  "independent": {
+    "agentId": "01a20dc8-7170-7211-8a5b-d23ec21dabef",
+    "status": "ACTUAL_READY_NEUTRAL_PROBE_ONLY",
+    "conditions": "Fresh owner/operation marker, pinned native312,180s deadline, exact cleanup, original Nov27 cap; timeout category limitation retained"
+  },
+  "conditionalNext": "Only actual successful capability plus closed client/store/child admits preparation of ONE fresh bounded short-root order5 preview with source/build rebind. Record separate fresh run/grants, graph1/shared8/max2h, original retention cap, no repeat failed request or scene.",
+  "priorNegative": "docs/active/project/design/gc-stage-c-visual-workspace/239-h-preview-closeout-capacity-blocker.json",
+  "stagePass": false,
+  "actual": {
+    "file": "/tmp/nv-cap-ac098e19b58c/result.json",
+    "sha256": "8d1b349239ad0e2070208fb0aab0ad5352922f46edeba5ed2598119fa7f2618d",
+    "directExit": 0,
+    "httpStatus": 200,
+    "requests": 1,
+    "capabilityPassed": true,
+    "childClosed": true,
+    "clientClosed": true,
+    "storeClosed": true,
+    "transientsRemoved": true,
+    "errorClass": null
+  },
+  "consoleSummaryErratum": "Console used null-coalescing fallback local_preparation_error despite success:true and actual probe.errorClass:null; persisted actual result authoritative, no second probe."
+}

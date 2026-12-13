@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-hpreview-order6-shared-egress-registration/v1",
+  "decision": "offline_policy_revision_only",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-shared-egress-workcard.md",
+    "sha256": "ed15f1019437e5f55b88b52182d1c276221d7835abe18b230e47113ead2782f4"
+  },
+  "offlinePredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-real-transport-offline-result.json",
+    "sha256": "0e224c3c313d5f709d1ea8a36e33eb78f2cf7df7e7e17534b538b52bb5cad9bb"
+  },
+  "syntheticPredecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-result.json",
+    "sha256": "42a282694072626def834b111c66df40d2b967960ed74a90ac1810446bf157b9"
+  },
+  "syntheticPredecessorDebit": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-ready-qualification-debit.json",
+    "sha256": "b9d9fc5280850c20432954dfac7115b938b8c2bce71091ec9d09a660b87923f8"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs"
+  ],
+  "externalActionsMaximum": 0,
+  "cookieInputAuthorized": false,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

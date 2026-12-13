@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "navia-c3-independent-review/v1",
+  "independent": true,
+  "reviewerAgentId": "01a259f5-3e09-7af2-9b5d-38097bcc8de1",
+  "result": "READY_FOR_BOUNDED_VISIBLE_ACTION",
+  "atUtc": "2026-12-09T09:09:31.539Z",
+  "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-graph-prompt-only-proposal.md",
+  "proposalSha256": "27f3a6e7396691b4b86af967a590f631cd0d3e958249bac9d09df5b9d83606f9",
+  "userDecision": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v95-prompt-refreeze-user-decision.json",
+    "sha256": "f0156ea53223fa33c30b86de59b2dfee4e9506a95f9a8aa798910165bc9fb61a"
+  },
+  "reviewedPolicyDelta": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-unapproved-policy-delta.json",
+    "sha256": "60b34e67b4c5133dbb5a5ca22488cd966886380a0e94294a5ef18655f5ef1a32"
+  },
+  "reviewedPreviousCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v94-execution-closeout.json",
+    "sha256": "9f221c7c8e88513b973deb8a462cd1ffb3a8adab7f744a96c5643b0faf6e48bb"
+  },
+  "expectedPolicySha256": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3",
+  "expectedPromptSha256": "1216d1f14326759c87504d9656613e348f06b9d53cf198ca34821e689593a39d",
+  "reviewedBaseline": {
+    "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v5",
+    "freezeSha256": "9098ffe52a564aa42f093e9fd1378d0db00ed2d77879b06e6ce193f0720d0a7c",
+    "manifestSha256": "85e143f10bb9733fed5cb7d1d1b014b1bc69feaa62887e027199e5cbec4ad1fb"
+  },
+  "reviewedProposedManifestSha256": "cd27aa183c4f3c3a1544c2d42709ce8114577ba4120e13bd53dce369c0ed41bf",
+  "reviewedProposedManifestScope": "UTF-8 sha256sum lines in behaviorPayloads order, excluding freeze, review and final manifest.",
+  "behaviorPayloads": [
+    {
+      "file": "README.md",
+      "sha256": "d3c962d055799cf9e4055adc15d3ec7e1694897dec7e5a56792694ee5935cda0"
+    },
+    {
+      "file": "candidate.schema.json",
+      "sha256": "ae4ebb6afda64f4a822159de033bbd2d8bd66a54c9de29ccab8ab3c3f5e777df"
+    },
+    {
+      "file": "contract.md",
+      "sha256": "d1f9c5c9f4841c1b280b41b9ba37b79773cd59a96e2558a92b65fd19c511c38b"
+    },
+    {
+      "file": "definitions.schema.json",
+      "sha256": "720d0ef70a4313159f62d57a3b739b432212dc016520f0567d670c14a9d55d42"
+    },
+    {
+      "file": "error.schema.json",
+      "sha256": "c55bf5a9b307a4b5bb134875af03804a9304ea44c8594116ee6d25016b8acdfb"
+    },
+    {
+      "file": "graph.schema.json",
+      "sha256": "fa81927a7e28f2da18a3ec0c681c7fb05d59ae71c4b9d53846cfe509702c7f85"
+    },
+    {
+      "file": "journal-continuity.schema.json",
+      "sha256": "dae84f46d0a5e2fad601360541135d340944870c9e9260b8881d2c00b5918225"
+    },
+    {
+      "file": "layout-request.schema.json",
+      "sha256": "f8f03725f656ad436f7249c8be1a76dcc8eceefbeff517e34290759943d81895"
+    },
+    {
+      "file": "layout.schema.json",
+      "sha256": "8bdf3d760f9a6c7deb0206db4033d00b5691bc4b11c5c9d5a2759c06939272fc"
+    },
+    {
+      "file": "operation.schema.json",
+      "sha256": "6c637a9c17368bc28f9fa4093bce61bc75576cb505a62ec4e46828d1078d810b"
+    },
+    {
+      "file": "operation-scope.json",
+      "sha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e"
+    },
+    {
+      "file": "policy.json",
+      "sha256": "5f0acd84e165468f2bf3fa2d003c990eb0c8311536a339e8f2673c24898dbfb3"
+    },
+    {
+      "file": "receipt.schema.json",
+      "sha256": "e44a6915b3a7300af1c2e51867c28188faf3037cf8a3d918629e8cc2e856e9f9"
+    },
+    {
+      "file": "request.schema.json",
+      "sha256": "059b3cef82f3043bc1ba6f380505771b4dd0fcb113cda5d0bd7998957beb0103"
+    },
+    {
+      "file": "status.schema.json",
+      "sha256": "d57eb59157db09c95ece89976488af1b3719e9f8cbe2655e9af70405dbda4d98"
+    },
+    {
+      "file": "transport.schema.json",
+      "sha256": "f9e30b61af4bd827b88783aa5abebfe57bda006d372ca94273f87ef3431e21a0"
+    },
+    {
+      "file": "wire.schema.json",
+      "sha256": "7d4d2adba4c6f08db40b9b675b603d3d61bca3609f87fd60522366e90081672a"
+    }
+  ],
+  "reviewScope": "Read-only V95 prompt-only harness refreeze review against v5. Only /systemPrompt changes in policy.json. The exact v5 operation-scope is inherited without expansion as a ceiling, not a grant. This binds expected payload bytes, not an assembled package or a live result.",
+  "noLiveAuthorization": true,
+  "currentRunAuthorizationGranted": false,
+  "semanticReviewAllowed": false,
+  "fullGatesAllowed": false,
+  "stagePass": false,
+  "reviewedOperationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e",
+  "operationScopeReviewed": true,
+  "operationScopeInheritedWithoutExpansion": true,
+  "freshRunSpecificHarnessGrantRequired": true,
+  "perOperationProductConfirmationRequired": true,
+  "productConfirmationMustBindRunSourceRecipientAndInputHash": true,
+  "findings": []
+}

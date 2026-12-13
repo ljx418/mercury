@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "navia-c3-actual-mandatory-review/v1",
+  "actualMessageId": "msg_1ec22769ca61",
+  "taskId": "task_4ef1ec8eeb9b",
+  "dispatchId": "ctx_a95e4be43bdc",
+  "verdict": "PARTIAL_NOT_READY",
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "reviewedSource": "docs/active/project/design/gc-stage-c-visual-workspace/70-c3-mandatory-actual-return-source-hold.json",
+  "kept": [
+    "Ephemeral exact prechecked wire handoff through actual route, single build and missing-envelope refusal",
+    "UI current task/source/served catalog/both seeks/conflict draft",
+    "B expected sequence before append, one-wire synthesis, consumed before C and healthy receipt before visibility",
+    "Vision ordinary prior-ref replacement transactions",
+    "Installed successful-link/failed SQL test and exact postpurge404 with operation410",
+    "Graph/layout transaction and original policy/epoch improvement, prior pair/busy409/oldcleanup503"
+  ],
+  "findings": [
+    {
+      "id": "R73-1",
+      "severity": "HIGH",
+      "owner": "claim/send task_store.py and concept_graph.py",
+      "refs": [
+        "concept_graph.py:1048,1117-1120,1610-1617",
+        "task_store.py:3634-3669,3134-3143,3058-3084",
+        "test_v3_concept_graph.py:2757-2794"
+      ],
+      "defect": "Earlier count/id reaches claim rather than live proof; B lacks worker token, C token optional and consumed not required; next-send failed-COMMIT oracle POSTs occupied terminal slot and masks budget",
+      "required": "Live claim journal proof under store->journal order; exact worker/token/grant/initialized lineage at B/C; same task real synthesis-family continuation after failed commit proves no append/HTTP independent of slot"
+    },
+    {
+      "id": "R73-2",
+      "severity": "HIGH",
+      "owner": "Vision and generic credential custody",
+      "refs": [
+        "vision/provider_settings.py:390-422,429-512,433-442,532-558,543-546,630-634,520-530",
+        "provider_settings.py:728-741,780-797",
+        "test_v3_concept_graph.py:3381-3455"
+      ],
+      "defect": "Initially-absent ABA save republish after insert/delete; old ref retirement after publishing can strand on interruption; legacy stable refs not tracked on failed deletion; deleted loser remains retired; generic clear/delete SELECT before first write txn",
+      "required": "Prior lifecycle identity/state and exact retirement in publication/delete transaction; absent ABA and two-connection replacement/delete ordinary cases; exact legacy/loser retry and history; retain explicit reimport/stable public Vision ID"
+    },
+    {
+      "id": "R73-3",
+      "severity": "HIGH",
+      "owner": "cancellation/HTTP entry and terminal resources",
+      "refs": [
+        "test_v3_concept_graph.py:2994-3068,3039",
+        "app.py:4839-4858",
+        "concept_graph.py:1623-1627,1390-1396,1324-1332,1673-1688",
+        "synthesis.py:326-364,460-474"
+      ],
+      "defect": "Active case bypasses authenticated DELETE and receipt/hash/journal delta/replay; C counted HTTP even if deadline before transport; unshielded await can hang on resistant child before bounded close; close result discarded and worker closed unconditional; invalid candidate outside terminal block loses facts",
+      "required": "Actual HTTP entry and bounded close/UNKNOWN propagated for all terminal outcomes; real authenticated DELETE active case exact charge/receipt/no resend; preserve after-B-before-C HTTP0"
+    },
+    {
+      "id": "R73-4",
+      "severity": "HIGH",
+      "owner": "publish/purge durable custody",
+      "refs": [
+        "concept_graph.py:1960-1987,2025-2063,2731-2743,2958-3069",
+        "task_store.py:3995-4038,540-567"
+      ],
+      "defect": "Predicted final absence marked owned before link then recovery unlinks unexpected winner; suppressed stage failures can mark complete; reuse literal true releases and stores new metadata for old bytes; purge ownership observations separated, UNKNOWN falls through, stage absence releases installed charge; reserve replacement no postcommit cleanup/recovery lacks revoked sweep",
+      "required": "Staged/installed/reused identity proof through existing durable owner, true stage cleanup; block final unlink retains charge and preserve unexpected/reused winner; protect LIVE/UNKNOWN first; exact retry hooks and pending410->verified404 without manual second cleanup"
+    },
+    {
+      "id": "R73-5",
+      "severity": "HIGH",
+      "owner": "read/layout response authority",
+      "refs": [
+        "task_store.py:3876-3905",
+        "concept_graph.py:2146-2229,2532-2573,2541-2542,2386-2442,2476-2499,2780-2801",
+        "service.py:1137-1144"
+      ],
+      "defect": "Missing source authority passes, parent/catalog/layout visibility incomplete; discovery/replay/operation GET/DELETE lack final fence; duplicate revoked410 remapped409; layout stage failures suppressed/revoke-stale collapsed; PATCH final uses historical GET not current head/owner/hash/path/reservation txn; no handler-close proof leaves same-Runtime cleanup blocked",
+      "required": "Same serialized authority/materialization fence with historical exact-ID support; final current winning PATCH fence/known codes; truthful handler close; postCAS revoke/head no bytes, stage/old failures keep charge, true cleanup admits next save without deleting winner"
+    },
+    {
+      "id": "R73-6",
+      "severity": "HIGH",
+      "owner": "ordinary fixture isolation",
+      "refs": [
+        "test_v3_concept_graph.py:253-278,338-368,126-157,185-215,2372"
+      ],
+      "defect": "Public projection snapshot then delete all provider generations cannot restore shared preexisting row; failure test absent ID/selectfalse masks; globals mutated before restoration and four connections only; literal moduleRestored leaves package binding; shared DB restored attrs only; Deepseek provider row leaked",
+      "required": "Owned scoped real composition or exact full row/generation restore without shared deletion; first import/preexisting row+selection, failure after real mutation and normal teardown assert actual DB/module/connection state"
+    }
+  ],
+  "historyRetained": [
+    "Scoped Python62/TS22/typecheck0 only",
+    "teardown47pass1error and piped UNKNOWN",
+    "68 baseline60->62 discrepancy and quote claim contradiction",
+    "bkw9no6nl/TaskStop descendant effects UNKNOWN",
+    "prior method/custody negatives and Nov27 deadline"
+  ],
+  "stagePass": false,
+  "previewFullReady": false,
+  "noAutomaticWriterOrRun": true,
+  "atUtc": "2026-11-23T11:11:57.704Z",
+  "all24AndGuardPinsStillMatch": true,
+  "report68StillMatches": true,
+  "coordinatorDecision": "Repeated same-core incomplete owner/caller/test-prerequisite causes: stop direct source patch dispatch. ONE bounded original-chain read-only causal plan74; no automatic implementation.",
+  "allowedDataReport": "docs/active/project/design/gc-stage-c-visual-workspace/75-c3-bounded-causal-plan.md"
+}

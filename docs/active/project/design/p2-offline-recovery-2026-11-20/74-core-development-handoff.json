@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-p2-core-development-handoff/v1",
+  "atUtc": "2026-11-22T06:08:54.629Z",
+  "workerDone": "msg_fb5797a35fa2",
+  "taskId": "task_e5c28b0618ec",
+  "dispatchId": "ctx_c37dcdba5e7d",
+  "workerState": "succeeded/settled/exited/released",
+  "reportBasename": "claudecode-core-l1-portable-return.json",
+  "reportSha256": "5dbc90a18de2bb33950db35f83ad700552129b0a206ea03740de7f408d43e113",
+  "mode": "0600",
+  "all16Protected8AndL1BindingsMatched": true,
+  "developmentEvidence": [
+    {
+      "command": "node --check scripts/stage_b_b5_3/test/p2_core_smoke.node-test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --test scripts/stage_b_b5_3/test/p2_core_smoke.node-test.mjs",
+      "exit": 0,
+      "result": "7 tests, 7 pass, 0 fail, 0 cancelled, 0 skipped, 0 todo"
+    },
+    {
+      "command": "node scripts/v3_test_plan.mjs --check",
+      "exit": 0,
+      "result": "Test inventory OK: 371 modules; {\"0\":2,\"1\":6,\"2\":360,\"3\":3}; no target execution"
+    }
+  ],
+  "l1Sha256": "f6b01a2d89e98cc631cca27381f9250bd1a1aa6802fc44d53d50991da1d50aa2",
+  "coreDevelopmentMayProceed": true,
+  "fullP2Acceptance": false,
+  "stageBPass": false,
+  "stageCPass": false,
+  "v3Pass": false,
+  "l2DebtDueBeforePreviewFull": [
+    "The exhaustive publication refusal, descendant wide kill, watchdog permutation and identity mismatch matrices of the private suites.",
+    "The remaining flow scenario permutations of the preflight child, the sequencer child and the Runtime child under a real fault injection.",
+    "The full real_branches regression and the L2 modules of the offline suite.",
+    "The native, Windows and browser transport qualification of the browser fixture scenarios.",
+    "The real process qualification of the runner double after an aborted case."
+  ],
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "history": "Negatives, UNKNOWN, method26 and429 retained; no live restoration."
+}

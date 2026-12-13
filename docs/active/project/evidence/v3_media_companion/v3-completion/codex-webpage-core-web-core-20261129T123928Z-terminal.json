@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "navia-webpage-core-terminal/v2",
+  "webAcceptanceComplete": false,
+  "cleanupGate": true,
+  "runId": "web-core-20261129T123928Z",
+  "candidate": false,
+  "stagePass": false,
+  "readyEver": false,
+  "reason": "web_acceptance_incomplete",
+  "rows": [
+    {
+      "kind": "bilibili-page",
+      "url": "https://www.bilibili.com/",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "no_source_card",
+      "isolation": true,
+      "nativeEntry": {
+        "actionInvocations": 1,
+        "nativeOpen": true,
+        "tabMatched": true,
+        "bridgeRoot": true,
+        "rootVisible": true,
+        "identityTabMatched": true,
+        "viewportWidth": 360
+      },
+      "finalUrl": "https://www.bilibili.com/",
+      "sessionId": "sess_00000000000000000000000003",
+      "pageContextState": "captured",
+      "activePageUrlMatched": true,
+      "contentHashPresent": true,
+      "perceptionPresent": true
+    },
+    {
+      "kind": "technical",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+      "loaded": false,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "nativeEntry": {
+        "actionInvocations": null,
+        "nativeOpen": null,
+        "tabMatched": null,
+        "bridgeRoot": null
+      },
+      "failureClass": "page_flow_refused",
+      "failureObservation": {
+        "schemaVersion": "navia-webpage-failure-observation/v1",
+        "phase": "navigation",
+        "localCode": "unknown",
+        "exceptionFamily": "timeout"
+      }
+    },
+    {
+      "kind": "news",
+      "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "failed",
+      "question": "not_exercised",
+      "sourceJumpback": "no_source_card",
+      "isolation": true,
+      "nativeEntry": {
+        "actionInvocations": 1,
+        "nativeOpen": true,
+        "tabMatched": true,
+        "bridgeRoot": true,
+        "rootVisible": true,
+        "identityTabMatched": true,
+        "viewportWidth": 360
+      },
+      "finalUrl": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "sessionId": "sess_00000000000000000000000006",
+      "pageContextState": "captured",
+      "activePageUrlMatched": true,
+      "contentHashPresent": true,
+      "perceptionPresent": true
+    },
+    {
+      "kind": "article",
+      "url": "https://www.python.org/doc/essays/blurb/",
+      "loaded": false,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "sourceJumpback": "not_exercised",
+      "isolation": false,
+      "nativeEntry": {
+        "actionInvocations": null,
+        "nativeOpen": null,
+        "tabMatched": null,
+        "bridgeRoot": null
+      },
+      "failureClass": "page_flow_refused",
+      "failureObservation": {
+        "schemaVersion": "navia-webpage-failure-observation/v1",
+        "phase": "navigation",
+        "localCode": "unknown",
+        "exceptionFamily": "timeout"
+      }
+    }
+  ],
+  "chatStreamRequests": 1,
+  "chatObservations": [
+    {
+      "sequence": 1,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": false,
+      "error": true,
+      "fallback": false,
+      "deltaCharacters": 0,
+      "invalidStream": false,
+      "paidStopped": true
+    }
+  ],
+  "chatRefusal": null,
+  "providerHttpAttempts": "UNKNOWN",
+  "paidStopped": true,
+  "errors": [
+    "chat_turn_failed_or_unknown"
+  ],
+  "runtimeTerminal": {
+    "observed": true,
+    "exitCode": null,
+    "signal": "SIGTERM"
+  },
+  "browserCleanup": true,
+  "ownedLeakSightings": 0,
+  "stillAliveAtCloseout": 0,
+  "cleanupPending": true,
+  "atUtc": "2026-11-29T12:43:29.986Z"
+}

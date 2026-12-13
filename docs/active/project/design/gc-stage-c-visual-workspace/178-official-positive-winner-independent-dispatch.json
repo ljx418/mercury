@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-independent-review-dispatch/v1",
+  "atUtc": "2026-11-24T05:23:32.217Z",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/176-positive-winner-actual-source-hold.json",
+  "sourceHoldSha256": "9eabe6f5cb44bb4be1b3224465fc274864e6b49a5333d4bc65b49f6cea31eb0e",
+  "reviewCard": "docs/active/project/design/gc-stage-c-visual-workspace/177-positive-winner-independent-acceptance.md",
+  "reviewCardSha256": "fd3b8233b1884dffad1f4e4f7c1ebddd4c4ca08a92833ec02f87f3de2f5c4ba2",
+  "previewMatrixDraft": "docs/active/project/design/gc-stage-c-visual-workspace/179-preview-full-matrix-draft.json",
+  "previewMatrixDraftSha256": "28c8a384f82add8647b59f110c446f52da5f289af4d6adb743284c1897859945",
+  "reviewerNoncontributor": true,
+  "actualDelivery": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_38cc539852b0",
+    "dispatchId": "ctx_80c55ebbc5ff",
+    "taskId": "task_d02d15017afe",
+    "runId": "run_1ea7a478c234",
+    "state": "ready",
+    "agent": "codex",
+    "terminal": "term_714619206df72007b0efd74eec25ab78",
+    "commandExit": 0
+  },
+  "checks": {
+    "source24GuardsReportMatched": true,
+    "executionControl": {
+      "exit": 0
+    },
+    "stagePacket": {
+      "exit": 0
+    },
+    "deliveryPlan": {
+      "exit": 0
+    }
+  },
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "workerDoneReceived": false,
+  "independentlyAccepted": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "internalReviewReturnIsUserStop": false
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-c3-concept-graph/transport/v1",
+  "title": "C3 evidence-scoped assertion node-row transport v8",
+  "$comment": "navia-c3-wire/v8; producing=openai_chat_object; response=minimax_guided_tool_v1; deepseek=deepseek_beta_strict_tool_v1; encoding=evidence_scoped_node_rows_v1; one-completion; no-tool-execution",
+  "x-navia-status": "APPROVED",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "assertions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-concept-evidence-assertions-node-rows/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "generated",
+        "insufficient"
+      ]
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 48,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceIds",
+          "nodes",
+          "edges"
+        ],
+        "properties": {
+          "evidenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "pattern": "^(?:mtr|mev)_[a-f0-9]{32}$"
+            },
+            "uniqueItems": true
+          },
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 48,
+            "items": {
+              "type": "array",
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                {
+                  "enum": [
+                    "concept",
+                    "claim"
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 86400000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "items": false
+            }
+          },
+          "edges": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 96,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceKey",
+                "targetKey",
+                "relation"
+              ],
+              "properties": {
+                "sourceKey": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "targetKey": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "relation": {
+                  "type": "string",
+                  "enum": [
+                    "supports",
+                    "contradicts",
+                    "causes",
+                    "precedes",
+                    "co_occurs_with",
+                    "generalizes",
+                    "specializes",
+                    "qualifies"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-hpreview-post-v106-admission-approval/v1",
+  "decision": "批准继续",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v106-graph-endpoint-decision.md",
+    "sha256": "938fdd9455165202ed9e6dea3009b637401e233e7ed304192a4d6fc860af0a25"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-execution-closeout.json",
+    "sha256": "ba68d5846c20720ffaf873c4c89afbdcfbb731ebc1ed2f51c293a8cea0579f4a"
+  },
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "53846380f921899bf8e4c6090eafc524cd28c92c9febb9dc05106a7e4422aabf",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "8fdc7c8b1b1020117dcdbc089a216815015725bc5e84cfc5cb442ae724031746",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "4941e8b0ca175dff4c4f5f3c3876289d0be033fec1e7ab53488762e7ac2a3cf1",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "7d45da497dd5b82e5b4b61bb0ee359286e0e26e23abca6dbadb3d09cd48385d1",
+    "scripts/verify_v3_execution_control.py": "6f62ea21c8b21ef175c2a74e8ca50fe6cbdfc17002c78b5dfe65cfb73326d341",
+    "scripts/verify_v3_stage_packet.py": "2d93c5d37e1f5ca3da396f234136b6f58e6f0ff720ea1272ce8af4ce7d5582d2"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true,
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "endpointApproval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v106-endpoint-approval.json",
+    "sha256": "ca5c293ffff70d856f4663fbf2703de8bb0fae9ccac8818237f9190bb8dcc692"
+  }
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 import httpx
@@ -55,6 +56,26 @@ def minimax_provider_body(model: str = MINIMAX_MODEL_IDS[0]) -> dict[str, str]:
     }
 
 
+def test_a_maintenance_save_refuses_an_owner_changed_before_its_call(tmp_path: Path) -> None:
+    secrets = MemorySecretStore()
+    store = VisionProviderStore(tmp_path / "conditional-save.sqlite3", secrets)
+    try:
+        store.upsert(OPENAI_PROVIDER_ID, provider_body())
+        expected = store._lifecycle_witness(OPENAI_PROVIDER_ID)
+        winner = {**provider_body(), "apiKey": SECRET + "winner"}
+        store.upsert(OPENAI_PROVIDER_ID, winner)
+        kept_values = dict(secrets.values)
+        kept_history = store._lifecycle_witness(OPENAI_PROVIDER_ID)
+        with pytest.raises(VisionProviderError) as refused:
+            store.upsert(OPENAI_PROVIDER_ID, provider_body(), expected_lifecycle=expected)
+        assert refused.value.code == "VISION_PROVIDER_CONFLICT"
+        assert secrets.values == kept_values
+        assert store._lifecycle_witness(OPENAI_PROVIDER_ID) == kept_history
+        assert store.credential_snapshot(OPENAI_PROVIDER_ID)["apiKey"] == winner["apiKey"]
+    finally:
+        store._conn.close()
+
+
 def test_store_keeps_secret_out_of_sqlite_and_public_dto(tmp_path: Path) -> None:
     db = tmp_path / "navia.sqlite3"
     secrets = MemorySecretStore()
@@ -66,7 +87,18 @@ def test_store_keeps_secret_out_of_sqlite_and_public_dto(tmp_path: Path) -> None
     assert visible["apiKeyMasked"].endswith(SECRET[-4:])
     assert "apiKey" not in visible
     assert SECRET.encode() not in db.read_bytes()
-    assert secrets.get(visible["secretRef"]) == SECRET
+    # GC-C3: the credential lives at the PRIVATE generation reference of the
+    # owned row.  The public identifier stays the stable display value and it
+    # never holds a credential: there is no mutable public alias.
+    with sqlite3.connect(db) as connection:
+        owned = connection.execute(
+            "SELECT secret_ref FROM vision_providers WHERE id = ?", (OPENAI_PROVIDER_ID,)
+        ).fetchone()
+    private_ref = str(owned[0])
+    assert secrets.get(private_ref) == SECRET
+    assert private_ref != visible["secretRef"]
+    assert visible["secretRef"] == f"vision-provider:{OPENAI_PROVIDER_ID}:api-key"
+    assert secrets.get(visible["secretRef"]) is None
     private = store.get(OPENAI_PROVIDER_ID, include_secret=True)
     assert private and private["apiKey"] == SECRET
 

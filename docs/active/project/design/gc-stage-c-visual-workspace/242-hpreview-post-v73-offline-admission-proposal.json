@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "navia-hpreview-post-v73-offline-admission-proposal/v1",
+  "state": "offline_proposal_only",
+  "liveAllowed": false,
+  "stagePass": false,
+  "predecessor": {
+    "runId": "gc-b6b-20261207T111504Z",
+    "ordinal": 11,
+    "sharedStart": 14,
+    "operationSpent": true,
+    "retryAllowed": false,
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v73-reviewed.json",
+      "sha256": "125b6d64f03f65af97bb47c5eafac1df194548bbf2801a0f6740ba4b2879a734"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T111504Z/preview-terminal.json",
+      "sha256": "f7a2871d1bf1e6f5dbe4cd2747b0bdeb4ceff092c38eece32800254093bc3002"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T111504Z/controller-exit.json",
+      "sha256": "6422d2de85791f014f195168fab67aff144734e4cfefcf95282532dd175b8ae1"
+    },
+    "localPurge": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T111504Z/post-exit-owned-root-purge.json",
+      "sha256": "36197c6eb1d75a9422f3e5bd9b664876a8665fe86ebe3845c72b65bfa2dcf751"
+    },
+    "graphBusinessCleanupKnown": false,
+    "firstStopTriggerKnown": false,
+    "order6Started": false,
+    "primarySourceQualified": true,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true
+  },
+  "evidence": {
+    "supervisionCorrection": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v73-supervision-offline-result.json",
+      "sha256": "bed0de20f16a12d4df681233db8804dd89803fbe5e7a847baa27fa4e7fe8df48"
+    },
+    "guardedSourceProof": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-mapping-guarded-result-v72.json",
+      "sha256": "95a17762d58c684762bf0537fc84781d9c4fd39940aca909d66fe70a6413eb46"
+    },
+    "browserEquivalenceBaseline": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-v66-browser-runner-equivalence.json",
+      "sha256": "4e07945a0042cccd689404cf3c689261dcb68323843b6e849e3d0f7d50e111cb"
+    },
+    "browserEquivalenceContinuation": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v72-offline-admission-proposal.json",
+      "sha256": "77f245018c89ff828a51a8ac31d410e06dac4791e9043234ff0092a6eea9c94f"
+    },
+    "closure": {
+      "sourceResultSha256": "bed0de20f16a12d4df681233db8804dd89803fbe5e7a847baa27fa4e7fe8df48",
+      "spentPredecessorVerified": true,
+      "localPurgeProved": true,
+      "businessGraphCleanupKnown": false,
+      "buildFiles": 99,
+      "buildSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+      "executionFiles": 769,
+      "executionFilesSha256": "acc0a347a5abd16be6aee3286c9420cd2b3f9a9e5883168307f93f8e8596bd49",
+      "unresolvedCount": 0,
+      "changedPriorPins": [
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+        "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+      ],
+      "priorPinCount": 38,
+      "realAdmission": "closed",
+      "liveActions": 0,
+      "encoding": "sha256(JSON.stringify(closure.files))",
+      "kind": "static_verified_in_readonly_mount_not_materialized"
+    },
+    "reusedLiveFacts": [
+      "V73 actual browser identity",
+      "V73 primary source qualification",
+      "V73 primary artifact binding and display"
+    ]
+  },
+  "proposedOperation": {
+    "purpose": "deliver_full_preview_after_bounded_supervision_correction",
+    "historicalTriggerProven": false,
+    "maximumAttempts": 1,
+    "controllerTransport": "owned_pty",
+    "mode": "full_primary_core_secondary",
+    "secondaryEntry": "only_after_reviewed_order5_source_publication_jumpback_graph_accounting_and_owned_graph_cleanup_pass_otherwise_stop",
+    "primaryGraphBudgetIncludedInPrimaryProviderCeiling": true,
+    "providerEvidencePolicy": "first_request_inside_candidate_only",
+    "limits": {
+      "sourceOrder": [
+        5,
+        6
+      ],
+      "providerRequests": [
+        8,
+        8
+      ],
+      "graphRequests": [
+        1,
+        0
+      ],
+      "cookieReads": 1,
+      "metadataRequests": 2,
+      "browsers": 1,
+      "runtimes": 1,
+      "retries": 0,
+      "reserves": 0,
+      "substitutions": 0,
+      "concurrentSources": false,
+      "downloads": 2,
+      "imports": 0,
+      "rawUploads": 0,
+      "audioOutput": 0,
+      "tabCapture": 0,
+      "sessionMs": 1800000,
+      "freeBytes": 8589934592
+    },
+    "graphConfirmation": "existing product-authenticated bounded delegated confirmation, subject to the exact fresh control and review",
+    "freshRunIdAllocated": false,
+    "ledgerSlotClaimed": false,
+    "activationOrder": [
+      "record_exact_single_operation_authority",
+      "register_exact_successor_and_both_verifier_bindings",
+      "bind_fresh_identity_exact_deadlines_and_independent_review",
+      "verify_in_isolated_candidate_control_and_readonly_mount",
+      "activate_both_controls_and_dispatch_once_via_owned_pty"
+    ],
+    "returnOnSuccess": [
+      "chinese_html",
+      "c0_c4_results",
+      "redacted_same_run_screenshots",
+      "verified_cleanup_receipt"
+    ],
+    "returnOnFailure": [
+      "terminal",
+      "first_stop_classification_when_observed",
+      "independent_local_disposal_or_explicitly_unproved_state"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "navia-route-a-once-admission-decision/v1",
+  "decision": "USER_APPROVED_ROUTE_A_OFFLINE_THEN_ONE_FRESH_RUN",
+  "userStatement": "批准该提案继续 给出下一段goal提示词",
+  "proposalPath": "docs/active/project/design/stage-c-route-a-once-admission-proposal.json",
+  "proposalSha256": "ca8f1dc6cf42ae886c58c224fa5e0e96575062788de8a5413a3de2b6735d175d",
+  "freshRunsMaximum": 1,
+  "condition": "Activate only after offline implementation, independent review and an exact fresh production admission.",
+  "historicalReplayAllowed": false,
+  "activationApplied": false
+}

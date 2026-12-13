@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "navia-current-s5-qualification-result/v1",
+  "atUtc": "2026-11-24T12:41:23.373Z",
+  "admission": "docs/active/project/design/gc-stage-c-visual-workspace/224-offline-s5-preparation-and-qualification-admission.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/223-current-source-and-guard-freeze.json",
+  "status": "CURRENT_S5_WHOLE_FILE_QUALIFIED_NOT_STAGE_ACCEPTANCE",
+  "actualExecSessionId": 81920,
+  "directDriverExit": 0,
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "steps": [
+    {
+      "id": "guard-probe",
+      "start": "2026-11-24T12:32:22.591Z",
+      "finish": "2026-11-24T12:32:23.531Z",
+      "directExit": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedLeaks": [],
+      "logs": {
+        "stdout": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/guard-probe.stdout.log",
+          "bytes": 876,
+          "sha256": "a303270fd49d7a8bc9c88c854cd73be8cb770929defd7c75d6a2082d08de07f4"
+        },
+        "stderr": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/guard-probe.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "asset-prepare",
+      "start": "2026-11-24T12:32:23.532Z",
+      "finish": "2026-11-24T12:32:27.479Z",
+      "directExit": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedLeaks": [],
+      "logs": {
+        "stdout": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/asset-prepare.stdout.log",
+          "bytes": 1529,
+          "sha256": "40e12184bf6ace986ca832a8f3abe340e4600bd73b6c2b83a15f372fc238ac61"
+        },
+        "stderr": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/asset-prepare.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "s5-whole-file",
+      "start": "2026-11-24T12:32:27.479Z",
+      "finish": "2026-11-24T12:39:27.373Z",
+      "directExit": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedLeaks": [],
+      "logs": {
+        "stdout": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/s5-whole-file.stdout.log",
+          "bytes": 4396,
+          "sha256": "29de5ed3376b04f90e74f357962cd2636f7ea13ef76b47b961ebbcb645878d27"
+        },
+        "stderr": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/s5-whole-file.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "asset-verify",
+      "start": "2026-11-24T12:39:27.373Z",
+      "finish": "2026-11-24T12:39:30.248Z",
+      "directExit": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedLeaks": [],
+      "logs": {
+        "stdout": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/asset-verify.stdout.log",
+          "bytes": 1529,
+          "sha256": "40e12184bf6ace986ca832a8f3abe340e4600bd73b6c2b83a15f372fc238ac61"
+        },
+        "stderr": {
+          "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/logs/asset-verify.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "requiredS5": [
+    "Normal readiness through actual pinned carrier/guard and real dependency/model inspection",
+    "Controlled stop same task/event/owners",
+    "Early child exit settles actual birth waiter"
+  ],
+  "sourceBefore": {
+    "files": 2085,
+    "tools": 6,
+    "allMatched": true
+  },
+  "sourceAfter": {
+    "files": 2085,
+    "tools": 6,
+    "allMatched": true
+  },
+  "guardProbe": {
+    "credential": {
+      "explicitDoublesPreserved": true,
+      "nativeDelegatesUnentered": true
+    },
+    "listenerRegistration": {
+      "deadChildRefused": true,
+      "invalidIdentityRefusals": 5,
+      "missingMarkerRefused": true,
+      "pendingSocketNotDelegated": true,
+      "sameCapturedIdentityPromoted": true
+    },
+    "roots": {
+      "guardActive": true,
+      "insideOwnedArea": {
+        "HOME": true,
+        "NAVIA_ASR_ROOT": true,
+        "NAVIA_ASR_TASK_ROOT": true,
+        "NAVIA_BUNDLED_ASR_ROOT": true,
+        "NAVIA_DB_PATH": true,
+        "NAVIA_MEDIA_ASR_TASK_ROOT": true,
+        "NAVIA_MEDIA_DOWNLOAD_CACHE_ROOT": true,
+        "NAVIA_MEDIA_TASK_ROOT": true,
+        "NAVIA_MEDIA_TOOL_ROOT": true,
+        "NAVIA_VALIDATION_NETWORK_ROOT": true,
+        "NAVIA_VISION_PROVIDER_DB_PATH": true,
+        "TMPDIR": true,
+        "XDG_CACHE_HOME": true,
+        "XDG_CONFIG_HOME": true,
+        "XDG_DATA_HOME": true
+      }
+    },
+    "socket": {
+      "actualOwnedLoopback": true,
+      "closedListenerRejected": true,
+      "inertAllowedDelegation": true,
+      "inertRefusal": true
+    }
+  },
+  "preparedAssetIdentities": {
+    "browser": {
+      "bytes": 276917464,
+      "executable": true,
+      "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f"
+    },
+    "browserLaunched": false,
+    "catalogSha256": "732eda1d65e41231588f631ebdab780e17247beabe6346029628866dac59c306",
+    "inferencePerformed": false,
+    "members": [
+      {
+        "name": "llama-funasr-sensevoice",
+        "owned": {
+          "bytes": 2442392,
+          "executable": true,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+        },
+        "source": {
+          "bytes": 2442392,
+          "executable": true,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "c41a53b0156f5c6c01a4390aee601831890d2fffe272d34499e1589e64c30edd"
+        }
+      },
+      {
+        "name": "sensevoice-small-q8.gguf",
+        "owned": {
+          "bytes": 254208320,
+          "executable": false,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+        },
+        "source": {
+          "bytes": 254208320,
+          "executable": true,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "4ae45c94422de949b387e2e0fb10d7e14e4c42c69db30c3444ecc7d4b844b7c5"
+        }
+      },
+      {
+        "name": "fsmn-vad.gguf",
+        "owned": {
+          "bytes": 1720512,
+          "executable": false,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+        },
+        "source": {
+          "bytes": 1720512,
+          "executable": true,
+          "linkCount": 1,
+          "regular": true,
+          "sha256": "1270f2559c495f4e7b6e739541151027d360761a3fda43fc147034f5719f5479"
+        }
+      }
+    ],
+    "modelId": "funasr-sensevoice-small-q8",
+    "schemaVersion": "private-stageb-assets/v1",
+    "selectionSha256": "d4f8a5a007ca0bb7b5715860730e510e4758c171b8b06bb6758e5ac88b0f310d"
+  },
+  "actualPrivateResult": {
+    "file": "/tmp/navia-s5-current-20261124T123006-10eeedf0/result.json",
+    "sha256": "6b2773c3ed45a48a358e8a07067a01c8c604af18fccc05671a00c98d12126e9f"
+  },
+  "assets": "Verified fresh model copies remain owned under unchanged Nov27 deadline for same-batch R8 consumer; delete after that lane, not historical user media reuse",
+  "externalBrowserProviderCookieUserMediaActions": 0,
+  "stagePass": false
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "navia-c3-actual-repeated-three-group-review/v1",
+  "actualMessageId": "msg_9f0ce433b2c3",
+  "taskId": "task_50582216ee4c",
+  "dispatchId": "ctx_a5d3b3f7a7d4",
+  "verdict": "PARTIAL_NOT_READY",
+  "previewFullPlanningReady": false,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "heldSource": "docs/active/project/design/gc-stage-c-visual-workspace/112-c3-close-facts-actual-whole-source-hold.json",
+  "kept": [
+    "Actual reply JSON serialization under owner; fresh replay row; legitimate historical exact-ID GET",
+    "_ObservedExit actual normal-exit proof shared by both adapters; HTTP1/null/closed incomplete read",
+    "Source reserve real postcommit callback and nextPATCH actual blocked-save retry",
+    "Per-invocation synthesis close/settings retirement/fixture/wire/UI scoped results"
+  ],
+  "findings": [
+    {
+      "id": "R115-A",
+      "severity": "HIGH",
+      "owner": "complete public binding/reference and scheduled-owner handoff",
+      "refs": [
+        "concept_graph.py:823-827,886-900,916,2914-2922,2976-2994,1227-1242,3016-3026,3042-3062,1256-1272",
+        "task_store.py:2992-3027",
+        "app.py:4839-4846",
+        "test_v3_concept_graph.py:5317-5361,5413"
+      ],
+      "defect": "Occupied shortcut stillomits source/parent/catalogproof, usesophashes/nestedoperationrefs evenwhengraphsuppressed; GET/replay helperpublishedonly; NEWPOSTnotcurrenthead/catalogatfinalfence; DELETEfallback/grantonlyread+publishedonlyCAS; failedbackgroundregistrationunsettled, genericsettlehelpernotreserved/no-worker/no-intentCAS",
+      "required": "One exactfreshbindingandvalidatedreferenceprojection sharedactualcallers/currentvs historical; exactDELETEwritepredicate and finalreply; provenunscheduledCAS only; independentfreshperroute/headmove/registrationfailtests"
+    },
+    {
+      "id": "R115-B",
+      "severity": "HIGH",
+      "owner": "end-to-end receipt facts after repaired context wrapper",
+      "refs": [
+        "concept_graph.py:1846-1852,1866-1883,1600-1613,1635-1658,1951-1958,1536-1538,1458-1467",
+        "synthesis.py:355-377,642-673",
+        "test_v3_concept_graph.py:5608-5613"
+      ],
+      "defect": "observed_result dropscompletebodySHA on localcandidate rejection and leaves exactintentdispatching; missingobsafterCcoerced0/not_started; onlycounterresetbeforeearlyexit oldfactsremain; exit-error receipt onlytruthinessassert",
+      "required": "Samefullobservationrecord from adapterresult/error through everylocalrejection/receipt/exactintentterminal; zeroonlyknownno-entry, CwithoutobsUNKNOWN; freshmapbeforeANYobserver/expiry; exactSHAassertionsnottruthy"
+    },
+    {
+      "id": "R115-C",
+      "severity": "HIGH",
+      "owner": "revoked custody before effects and actual late/startup retry",
+      "refs": [
+        "concept_graph.py:3436-3512,1452-1474,3371-3378",
+        "task_store.py:4202-4239",
+        "synthesis.py:615-628",
+        "app.py:891,4691",
+        "test_v3_concept_graph.py:5200-5210"
+      ],
+      "defect": "Publishedgraph/layoutunlinkbeforeoperationresourcecheck; layoutloopalltaskparents; DBpurgereselectsrevokedIDsnotexactverifiedproofs; handlerfinally/lateclose/startup don'ttrigger actualretry; resistanttestonlymanualretention",
+      "required": "Eligibility BEFOREalleffects perexactgeneration/owner; purgeonlyexplicitsettledproofs; owner-completion/late-known-finality/startup existingreconciler hooks; actual event-triggered retry no manualrecover, retaintrueUNKNOWN"
+    }
+  ],
+  "historyRetained": [
+    "ScopedPython84/direct0 and unchangedTS22/typecheck",
+    "PriorredNOTRUN/method/custodyUNKNOWN",
+    "Nov27deadline/new429STOP"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "noAutomaticWriterOrRun": true,
+  "atUtc": "2026-11-23T15:59:43.982Z",
+  "all24GuardAnd106And110ReportPinsStillMatch": true,
+  "oldWriter": {
+    "dispatchId": "ctx_42e92e6f8b9d",
+    "state": "succeeded",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "coordinatorBoundedCausalCheck": {
+    "performed": true,
+    "mode": "Read-only actual source, no target imports/tests/source edits",
+    "readFunctions": [
+      "current_status/_status_from_operation/operation_document",
+      "request_generation/_settle_unscheduled_claim/app background registration",
+      "_authorize_operation_read/operation_read/cancel_operation/store cancel CAS",
+      "_run_generation observed_result/_record_failed_send/_failure_receipt/workerfinally",
+      "cleanup_revoked_task object/layout/operation loops/recover return/store purge",
+      "generate entry/_read_concept_response/_close_transport/_observed_transport"
+    ],
+    "confirmedRootCauses": [
+      "Partial published-only predicate reused by allreply modes; nestedoperationrefs bypass visibilitymask",
+      "Fresh facts reduced before finalreceipt; Nonecoerced0 and localrejection doesn'tterminalizeintent",
+      "Artifactunlink loops execute before owner checks; purge reselectsIDs instead of exacteffectproofs",
+      "Declared hook wiring absent at actual startup/lateclose/completion, tests manuallyinvoke recover"
+    ],
+    "result": "Unified actual function-family implementation table116, not another generic three-heading patch task or newdesign"
+  },
+  "newUserMaterialDecisionRequired": false,
+  "coordinatorDecision": "SAME24 onecoherent implementation116 after bounded coordinator causalcheck, no perbugfullgate or repeated planning dispatch"
+}

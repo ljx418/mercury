@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "navia-hpreview-mapping-material/v1",
+  "independentReview": "READY",
+  "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+  "liveActions": false,
+  "wallBudgetMs": 10000,
+  "metadataBytes": 16777216,
+  "cacheBoundHeadroomMs": [
+    1971,
+    1678
+  ],
+  "guardedTestsPassed": 6,
+  "guardVerified": true,
+  "guardedEvidence": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-mapping-guarded-result-v72.json",
+    "sha256": "95a17762d58c684762bf0537fc84781d9c4fd39940aca909d66fe70a6413eb46"
+  },
+  "ownedRootRemoved": true,
+  "sourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py": "dd408e7da2f6ed303135056da8fde90cc60fc73d4fe956ab7065c043a2305b4f",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "e3dead280403d2825abbeb16c7d4857aaa9e7670c4ee619c951818ae012d5419",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "a48224d179c27cdd0de85702ff22670f714b4e56aa0556dae8601358fc09d28a",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py": "7c45a71b970f4449dae247c023c9abe154872e92cf0d4dbf176f30f5593e07a9"
+  },
+  "checked": [
+    "two six-minute stereo real local proof and cache binding runs",
+    "short receipt bytes versus strict validation",
+    "wrong native observation, WAV sample count and cache identity rejected",
+    "expired acquisition and predicate catalog"
+  ],
+  "historicalV71PredicateKnown": false
+}

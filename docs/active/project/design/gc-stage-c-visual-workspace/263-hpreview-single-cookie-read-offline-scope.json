@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/262-hpreview-fresh-admission-draft.md",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "scripts/stage_b_b5_3/production_preflight.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/262-hpreview-fresh-admission-draft.md": "c89c1951333ef3569540b185c0936402025e32bac6c0cb48528376833d274d1f",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "59cbf7895b575040e10175d4f6b31bb4a9741c13f9a72f4584e00e189fcaf824",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "489c841c6d9b579fbf502fa7e613c5f393e788ff5e3cd94794072fe139084429",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "066216996a22f642d68c3b1cf4add94d9ee7fe1f9340540822ae450a25214731",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "13e537767fc370cd5e598fa48bc36930f1bdc2fbd398085cece8c365f7cca0a7",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "89c5487b4024450af40f08232f81ce90775b3b6d10e7b7aa2347d813d1cf6cef",
+    "scripts/verify_v3_execution_control.py": "94a665b0eb3f85674833175309740d9d44c83144833705f565cc61f73d0f9131",
+    "scripts/test_verify_v3_execution_control.py": "1e769c652d288f0d958daac9f4c4832aadb98782bb199d17651afcf646a9ef78",
+    "scripts/verify_v3_stage_packet.py": "6f554a2875e071183ffa7f5226c32d073e4eaa0a8615445c7874518e97e69a36",
+    "scripts/tests/test_verify_v3_stage_packet.py": "241a59f0ea29a9d9f64fb7ea49d0c67eda88ed2131fa2574dd15d717e3399b51",
+    "docs/active/project/design/v3-execution-control.json": "15cbb0a109a1673289f8fd24c8e305c2e74c1fd5f9778414617984f3c93b4ea0",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "b763e0f811aad1a722d74c3b91e737b06dc271626e2dd1ed0a9cdfb1cee9651b",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "2c888c0705f4c489f9d90e6b7e1969fc69167991b8ccc57162d72007850892d2"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261204T083500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+    "retryAllowed": false
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false,
+  "newFiles": [
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs"
+  ],
+  "implementationBoundary": {
+    "purpose": "One physical read for a future explicitly authorized H-PREVIEW, zero real reads in this offline correction.",
+    "order": "Exact active live admission, reviewed launcher, durable attempt claim and cutoff first; then one authenticated file input, safe preflight facts, and exact post-grant runner handoff.",
+    "forbidden": [
+      "Real credentials in testing",
+      "Preflight runtime or browser launch",
+      "Credential data in argv, environment, persistence or output",
+      "Changing budgets, product contracts, frozen tests or ordinary B-5 behavior",
+      "Historical operation reuse"
+    ],
+    "negativeProof": [
+      "Closed gate, stale claim, missing input or elapsed cutoff read zero times",
+      "Authorized synthetic success and read failure each attempt at most one physical read",
+      "No repeat read at runner inspection, injection or order 6",
+      "Missing, malformed, oversized, late or unbound handoff refuses injection and never reopens source",
+      "Runner grant precedes credential consumption; early stop closes channels and reaps only owned child",
+      "Safe preflight receipt and failure outputs never contain canary values"
+    ]
+  }
+}

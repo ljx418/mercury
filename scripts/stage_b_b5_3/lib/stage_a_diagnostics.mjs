@@ -45,6 +45,23 @@ export const MEDIA_TASK_TERMINAL_STATES = Object.freeze(["ready", "degraded"]);
 /** The frozen blocked media-task states. */
 export const MEDIA_TASK_BLOCKED_STATES = Object.freeze(["cancelled", "failed"]);
 
+export function classifyPreviewMediaTask(row, expectedTaskId) {
+  if (typeof expectedTaskId !== "string" || !expectedTaskId || row?.task_id !== expectedTaskId
+      || !["blocked", ...MEDIA_TASK_BLOCKED_STATES].includes(row.state)) return null;
+  const reason = row.state === "cancelled" && row.terminal_failure_code === "TASK_CANCELLED" ? "cancelled"
+    : row.state === "failed" && row.terminal_failure_code === "TASK_RECOVERY_UNCERTAIN" ? "recovery_uncertain" : "unknown";
+  return { state: row.state, reason };
+}
+
+export function validatePreviewMediaTaskTerminal(value) {
+  const ok = value && typeof value === "object" && !Array.isArray(value)
+    && Object.keys(value).sort().join(",") === "reason,state"
+    && ["blocked", "failed", "cancelled"].includes(value.state)
+    && (value.reason === "unknown" || value.state === "failed" && value.reason === "recovery_uncertain"
+      || value.state === "cancelled" && value.reason === "cancelled");
+  return { ok: Boolean(ok) };
+}
+
 /** The elapsed-time bucket of a Stage A attempt. */
 export function elapsedBucket(milliseconds) {
   const elapsed = Math.max(0, Number(milliseconds ?? 0));
@@ -158,7 +175,51 @@ export const STAGE_A_DIAGNOSTIC_KEYS = Object.freeze([
   "productPhase",
   "productFailureCode",
   "observationState",
+  "permissionFieldDiagnostics",
 ]);
+
+export const STAGE_A_PERMISSION_DIAGNOSTIC_FIELDS = Object.freeze([
+  "permissionNamed",
+  "permissionHost",
+]);
+export const STAGE_A_PERMISSION_DIAGNOSTIC_OUTCOMES = Object.freeze([
+  "match",
+  "mismatch",
+  "unavailable",
+]);
+
+function parsePermissionDomValue(value) {
+  if (value === null || value === undefined || value === "" || value === "absent") {
+    return { state: "unavailable", value: null };
+  }
+  if (value === "true") return { state: "valid", value: true };
+  if (value === "false") return { state: "valid", value: false };
+  return { state: "malformed", value: null };
+}
+
+function comparePermissionField(field, domValue, typedValue) {
+  const dom = parsePermissionDomValue(domValue);
+  if (dom.state === "malformed") return { field, outcome: "mismatch" };
+  if (typeof typedValue !== "boolean") return { field, outcome: "unavailable" };
+  if (dom.state !== "valid") return { field, outcome: "unavailable" };
+  return { field, outcome: dom.value === typedValue ? "match" : "mismatch" };
+}
+
+/** Compare same-snapshot DOM attributes with the validated typed product observation. */
+export function derivePermissionObservation({ domPermissionNamed, domPermissionHost, observation } = {}) {
+  const permissionFieldDiagnostics = [
+    comparePermissionField("permissionNamed", domPermissionNamed, observation?.permissionNamed),
+    comparePermissionField("permissionHost", domPermissionHost, observation?.permissionHost),
+  ];
+  const comparable = permissionFieldDiagnostics.every((fact) => fact.outcome === "match");
+  return {
+    permissionFieldDiagnostics,
+    permissionState: comparable ? derivePermissionState({
+      namedPermissionGranted: observation.permissionNamed,
+      hostPermissionGranted: observation.permissionHost,
+    }) : "unknown",
+  };
+}
 
 /** The allowlisted control states. A click is NOT a permission. */
 export const STAGE_A_CONTROL_STATE = Object.freeze([
@@ -304,6 +365,300 @@ export function deriveAcquisitionState(acquisitionState) {
   return STAGE_A_ACQUISITION_STATE.includes(value) ? value : "absent";
 }
 
+const unavailableBlockedAcquisition = () => ({
+  httpStatus: null, identityMatched: false, state: "unavailable", failureCode: null,
+});
+const additionalAcquisitionStatesV2 = Object.freeze([
+  "cancelled", "created", "acquiring", "capturing", "cleaning", "degraded",
+]);
+
+/** Read the already-blocked authority's task; this observation never grants work. */
+export async function observeBlockedAcquisition({ taskId, sourceIdentity, bvid, read, signal, version = 1 }) {
+  const result = unavailableBlockedAcquisition();
+  if (!/^media_task_[0-9a-f]{32}$/.test(taskId ?? "")
+      || typeof sourceIdentity !== "string" || typeof bvid !== "string"
+      || !matchesFrozenIdentity(sourceIdentity, { bvid }) || signal?.aborted) return result;
+  try {
+    const response = await read(taskId, signal);
+    if (Number.isInteger(response.status) && response.status >= 100 && response.status <= 599) {
+      result.httpStatus = response.status;
+    }
+    if (response.status !== 200 || signal?.aborted) return result;
+    const body = await response.json();
+    const task = body?.data?.task;
+    if (signal?.aborted || task?.schemaVersion !== "media-acquisition-task/v1"
+        || task.taskId !== taskId || task.sourceIdentity !== sourceIdentity) return result;
+    if (version === 2 && (typeof task.state !== "string" || !task.state
+        || (task.failureCode != null && typeof task.failureCode !== "string"))) return result;
+    const knownState = STAGE_A_ACQUISITION_STATE.includes(task.state)
+      || (version === 2 && additionalAcquisitionStatesV2.includes(task.state));
+    return { ...result, identityMatched: true,
+      state: knownState ? task.state : "unknown",
+      failureCode: task.failureCode == null ? null
+        : STAGE_A_PRODUCT_FAILURE_CODE.includes(task.failureCode) ? task.failureCode : "unknown" };
+  } catch {
+    return result;
+  }
+}
+
+/**
+ * The NEGATIVE-ONLY acquisition observation of an EARLY authority outcome.
+ *
+ * An early authority outcome never created a media task, so the NORMAL
+ * machine identity does not exist and the public machine row is refused. This
+ * observation preserves the structural facts of that refusal WITHOUT ever
+ * becoming a machine row: it is never a source qualification, never a proof
+ * and never a PASS.
+ *
+ * It carries an allowlisted ENUM, a STATUS CLASS and a BOOLEAN only: never a
+ * task identity, a source identity, a digest of either, a response body, a
+ * title, a URL, a Cookie, a token, a Provider identity or a path.
+ */
+export const NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA =
+  "navia-b6-negative-authority-acquisition-observation/v1";
+export const NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA_V2 =
+  "navia-b6-negative-authority-acquisition-observation/v2";
+export const NEGATIVE_AUTHORITY_ACQUISITION_CLASS = "negative_authority_acquisition";
+
+/**
+ * The allowlisted NON-POSITIVE acquisition states of a negative observation.
+ *
+ * A state that reports acquired or progressing content is NOT a negative
+ * observation, so the projection refuses it instead of publishing it. This is
+ * a structural guard, not an assumption about any particular inner cause.
+ */
+export const NEGATIVE_AUTHORITY_ACQUISITION_STATE = Object.freeze([
+  "absent",
+  "idle",
+  "blocked",
+  "failed",
+  "unknown",
+  "unavailable",
+]);
+
+/** The allowlisted failure codes of a negative observation. */
+export const NEGATIVE_AUTHORITY_ACQUISITION_FAILURE_CODE = Object.freeze([
+  ...STAGE_A_PRODUCT_FAILURE_CODE,
+  "unknown",
+]);
+
+/**
+ * The ONE state of an UNMATCHED identity.
+ *
+ * `observeBlockedAcquisition` returns its literal initial result on EVERY
+ * path that did not match the frozen identity — a malformed task id, a
+ * foreign source identity, an aborted signal, a non-200 read, a schema or
+ * binding mismatch and a thrown read all return the same object — so an
+ * unmatched identity can never carry a known state or a known cause.
+ */
+export const NEGATIVE_AUTHORITY_ACQUISITION_UNMATCHED_STATE = "unavailable";
+
+/**
+ * The states a MATCHED identity can really carry.
+ *
+ * The matched path is reached only after an exact HTTP 200 and only after
+ * the exact schema, task id and source identity were confirmed, and it maps
+ * an unallowlisted product state to the literal "unknown". It can therefore
+ * never report the unavailable state of the unmatched path.
+ */
+export const NEGATIVE_AUTHORITY_ACQUISITION_MATCHED_STATE = Object.freeze(
+  NEGATIVE_AUTHORITY_ACQUISITION_STATE.filter(
+    (state) => state === "unknown" || STAGE_A_ACQUISITION_STATE.includes(state),
+  ),
+);
+
+/**
+ * The ONE status class of a MATCHED identity.
+ *
+ * The producer records the raw status only when it is an integer in
+ * 100..599, and it returns the matched observation only when that status is
+ * exactly 200. A matched identity therefore never carries an alternate raw
+ * status, and a known state is never reported under one.
+ */
+export const NEGATIVE_AUTHORITY_ACQUISITION_MATCHED_STATUS_CLASS = "2xx";
+
+/**
+ * The cross-field implications of the REAL `observeBlockedAcquisition`
+ * producer.
+ *
+ * They are enforced by the projection AND by the validation of an already
+ * projected row, so neither a foreign observation nor a hand-built record can
+ * claim a combination the producer cannot produce.
+ *
+ * @returns {string[]} the defect codes; empty when the facts are consistent.
+ */
+export function negativeAuthorityAcquisitionConsistencyCodes({
+  identityMatched, state, failureCode, statusClass: statusClassValue,
+} = {}) {
+  const codes = [];
+  if (identityMatched === false) {
+    if (state !== NEGATIVE_AUTHORITY_ACQUISITION_UNMATCHED_STATE) {
+      codes.push("the negative acquisition observation carries a known state for an unmatched identity");
+    }
+    if (failureCode !== null) {
+      codes.push("the negative acquisition observation carries a known failure code for an unmatched identity");
+    }
+    return codes;
+  }
+  if (identityMatched === true) {
+    if (state === NEGATIVE_AUTHORITY_ACQUISITION_UNMATCHED_STATE) {
+      codes.push("the negative acquisition observation carries the unavailable state for a matched identity");
+    }
+    if (statusClassValue !== NEGATIVE_AUTHORITY_ACQUISITION_MATCHED_STATUS_CLASS) {
+      codes.push("the negative acquisition observation carries a non-success status class for a matched identity");
+    }
+  }
+  return codes;
+}
+
+/** The EXACT key set of a negative acquisition observation. */
+export const NEGATIVE_AUTHORITY_ACQUISITION_KEYS = Object.freeze([
+  "schemaVersion",
+  "observationClass",
+  "taskIdentityBound",
+  "sourceQualified",
+  "identityMatched",
+  "acquisitionState",
+  "acquisitionFailureCode",
+  "observationStatusClass",
+]);
+
+/**
+ * Project the structural diagnostic of `observeBlockedAcquisition` into the
+ * NEGATIVE-ONLY public observation.
+ *
+ * The projection is PURE and it fails closed: a malformed input, a positive
+ * acquisition state and a non-allowlisted failure code are all refused.
+ *
+ * @returns {object|null} the exact observation, or null when it cannot be one.
+ */
+export function projectNegativeAuthorityAcquisitionObservation(value) {
+  return projectNegativeAcquisition(value, NEGATIVE_AUTHORITY_ACQUISITION_STATE);
+}
+
+function projectNegativeAcquisition(value, allowedStates) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  if (typeof value.identityMatched !== "boolean") return null;
+  if (!allowedStates.includes(value.state)) return null;
+  const failureCode = value.failureCode ?? null;
+  if (failureCode !== null && !NEGATIVE_AUTHORITY_ACQUISITION_FAILURE_CODE.includes(failureCode)) return null;
+  const observationStatusClass = statusClass(value.httpStatus);
+  // The projection refuses every combination the real producer cannot
+  // produce, instead of publishing a partially invented fact.
+  if (negativeAuthorityAcquisitionConsistencyCodes({
+    identityMatched: value.identityMatched, state: value.state, failureCode, statusClass: observationStatusClass,
+  }).length !== 0) return null;
+  return {
+    schemaVersion: NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA,
+    observationClass: NEGATIVE_AUTHORITY_ACQUISITION_CLASS,
+    // The two LITERAL negatives. They are not read from the input: an
+    // observation that could ever read as bound or qualified is not one.
+    taskIdentityBound: false,
+    sourceQualified: false,
+    identityMatched: value.identityMatched,
+    acquisitionState: value.state,
+    acquisitionFailureCode: failureCode,
+    // The status CLASS only: the raw HTTP status is never published.
+    observationStatusClass,
+  };
+}
+
+const negativeAcquisitionStatesV2 = Object.freeze([...NEGATIVE_AUTHORITY_ACQUISITION_STATE, "cancelled"]);
+
+export function matchesBlockedAuthoritySourceIdentity(identity, { bvid, portalId }) {
+  if (typeof identity !== "string") return false;
+  const parts = identity.split(":");
+  return parts.length === 5 && parts[3] !== "" && parts[4] !== ""
+    && matchesFrozenIdentity(identity, { bvid, portalId });
+}
+
+/** Keep the selected authority row's state independent of the optional GET. */
+export function projectBlockedAuthorityObservation({ authorityResult, acquisition, bvid, portalId }) {
+  let authorityState;
+  if (authorityResult?.phase === "authority-blocked") {
+    if (!AUTHORITY_BLOCKED_STATES.includes(authorityResult.state)
+        || typeof authorityResult.taskId !== "string" || !/^media_task_[0-9a-f]{32}$/.test(authorityResult.taskId)
+        || typeof bvid !== "string" || !bvid
+        || !matchesBlockedAuthoritySourceIdentity(authorityResult.sourceIdentity, { bvid, portalId })) return null;
+    authorityState = authorityResult.state;
+  } else if (authorityResult?.phase === "authority-blocked-response") {
+    if (authorityResult.state != null || authorityResult.taskId != null
+        || authorityResult.sourceIdentity != null || acquisition != null) return null;
+    authorityState = "unknown";
+  } else {
+    return null;
+  }
+  const read = acquisition ?? unavailableBlockedAcquisition();
+  if (typeof read !== "object" || Array.isArray(read)
+      || Object.keys(read).sort().join(",") !== "failureCode,httpStatus,identityMatched,state"
+      || (read.httpStatus !== null && (!Number.isInteger(read.httpStatus) || read.httpStatus < 100 || read.httpStatus > 599))
+      || (read.identityMatched === true && read.httpStatus !== 200)
+      || (read.failureCode !== null && !NEGATIVE_AUTHORITY_ACQUISITION_FAILURE_CODE.includes(read.failureCode))) return null;
+  const projected = projectNegativeAcquisition(read, negativeAcquisitionStatesV2);
+  return projected ? { ...projected, schemaVersion: NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA_V2, authorityState } : null;
+}
+
+/**
+ * The EXACT validation of a negative acquisition observation.
+ *
+ * A missing key, an extra key, an unknown enum value, a non-boolean and any
+ * attempt to carry a bound identity or a qualification are defects: the
+ * projection fails closed instead of publishing a partial or an invented fact.
+ *
+ * @returns {{ok: boolean, codes: string[]}}
+ */
+export function validateNegativeAuthorityAcquisitionObservation(value) {
+  const codes = [];
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return { ok: false, codes: ["the negative acquisition observation is absent or malformed"] };
+  }
+  const actual = Object.keys(value).sort();
+  const version2 = value.schemaVersion === NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA_V2;
+  const expected = [...NEGATIVE_AUTHORITY_ACQUISITION_KEYS, ...(version2 ? ["authorityState"] : [])].sort();
+  if (actual.length !== expected.length || !actual.every((key, index) => key === expected[index])) {
+    return { ok: false, codes: ["the negative acquisition observation does not carry the exact key set"] };
+  }
+  if ((!version2 && value.schemaVersion !== NEGATIVE_AUTHORITY_ACQUISITION_SCHEMA)
+      || value.observationClass !== NEGATIVE_AUTHORITY_ACQUISITION_CLASS) {
+    codes.push("the negative acquisition observation carries an unknown schema or class");
+  }
+  // The observation is NEGATIVE by construction and by validation: it can
+  // never be read as a bound identity, a source qualification or a PASS.
+  if (value.taskIdentityBound !== false || value.sourceQualified !== false) {
+    codes.push("the negative acquisition observation claims a bound identity or a qualification");
+  }
+  if (typeof value.identityMatched !== "boolean") {
+    codes.push("the negative acquisition observation carries an invalid identity match");
+  }
+  if (!(version2 ? negativeAcquisitionStatesV2 : NEGATIVE_AUTHORITY_ACQUISITION_STATE).includes(value.acquisitionState)) {
+    codes.push("the negative acquisition observation carries an unknown acquisition state");
+  }
+  if (value.acquisitionFailureCode !== null
+      && !NEGATIVE_AUTHORITY_ACQUISITION_FAILURE_CODE.includes(value.acquisitionFailureCode)) {
+    codes.push("the negative acquisition observation carries an unknown acquisition failure code");
+  }
+  if (!STAGE_A_STATUS_CLASS.includes(value.observationStatusClass)) {
+    codes.push("the negative acquisition observation carries an unknown status class");
+  }
+  if (version2 && !AUTHORITY_BLOCKED_STATES.includes(value.authorityState)
+      && !(value.authorityState === "unknown" && value.identityMatched === false
+        && value.observationStatusClass === "absent")) {
+    codes.push("the negative acquisition observation carries an invalid authority row state or response-only binding");
+  }
+  // The row must also agree with the REAL producer: an unmatched identity
+  // carries no known state and no known cause, and a matched identity
+  // carries a success class and a state the matched path can really report.
+  if (typeof value.identityMatched === "boolean") {
+    codes.push(...negativeAuthorityAcquisitionConsistencyCodes({
+      identityMatched: value.identityMatched,
+      state: value.acquisitionState,
+      failureCode: value.acquisitionFailureCode,
+      statusClass: value.observationStatusClass,
+    }));
+  }
+  return { ok: codes.length === 0, codes };
+}
+
 /**
  * A fresh, privacy-safe Stage A observation.
  *
@@ -340,6 +695,10 @@ export function newStageADiagnostic({
     productPhase: null,
     productFailureCode: null,
     observationState: "absent",
+    permissionFieldDiagnostics: STAGE_A_PERMISSION_DIAGNOSTIC_FIELDS.map((field) => ({
+      field,
+      outcome: "unavailable",
+    })),
   };
 }
 
@@ -383,6 +742,16 @@ export function validateStageADiagnostic(value) {
     if (!allowed.includes(value[key])) {
       codes.push(`the stage a diagnostic carries an unknown ${key}`);
     }
+  }
+  const permissionFacts = value.permissionFieldDiagnostics;
+  if (!Array.isArray(permissionFacts)
+      || permissionFacts.length !== STAGE_A_PERMISSION_DIAGNOSTIC_FIELDS.length
+      || permissionFacts.some((fact, index) => !fact || typeof fact !== "object"
+        || Array.isArray(fact)
+        || Object.keys(fact).sort().join("\n") !== ["field", "outcome"].sort().join("\n")
+        || fact.field !== STAGE_A_PERMISSION_DIAGNOSTIC_FIELDS[index]
+        || !STAGE_A_PERMISSION_DIAGNOSTIC_OUTCOMES.includes(fact.outcome))) {
+    codes.push("the stage a diagnostic carries invalid permission field facts");
   }
   for (const key of [
     "authorityPollCount",

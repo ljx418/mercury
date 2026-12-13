@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "navia-independent-review-dispatch/v1",
+  "atUtc": "2026-11-24T05:41:44.424Z",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/183-second-fence-actual-source-hold.json",
+  "sourceHoldSha256": "d9cd604a821be54d4e3c3f2e98e756b05fd01fbd37504c2f8506cd4707ef64cb",
+  "reviewCard": "docs/active/project/design/gc-stage-c-visual-workspace/184-second-fence-independent-readiness.md",
+  "reviewCardSha256": "773faa583d0a744dbea5ae92e2e3f77e777368fd5f20c908f61084fe1fbb622c",
+  "reviewerNoncontributor": true,
+  "actualDelivery": {
+    "delivery": "reopened",
+    "followUpOf": "ctx_80c55ebbc5ff",
+    "dispatchId": "ctx_48d1ca4d1830",
+    "taskId": "task_2094b09bf360",
+    "runId": "run_1ea7a478c234",
+    "state": "ready",
+    "agent": "codex",
+    "terminal": "term_669cb22c896ba9a1a06ced595a77f277",
+    "commandExit": 0
+  },
+  "checks": {
+    "source24GuardsReportMatched": true,
+    "executionControl": {
+      "exit": 0
+    },
+    "stagePacket": {
+      "exit": 0
+    },
+    "deliveryPlan": {
+      "exit": 0
+    }
+  },
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "workerDoneReceived": false,
+  "independentlyAccepted": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "internalReviewReturnIsUserStop": false
+}

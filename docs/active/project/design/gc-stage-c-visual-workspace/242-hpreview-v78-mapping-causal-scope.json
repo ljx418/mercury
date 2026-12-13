@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "navia-hpreview-offline-causal-scope/v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "coordinate": "V3 / Stage C / H-PREVIEW / V78 mapping causal audit",
+  "predecessor": "gc-b6b-20261208T070808Z",
+  "basis": "draft is derived from the public V78 terminal and runner-stop observation only",
+  "typedRefusal": "Keep mapping_proof_failed as the unknown/default. Classify only an already owner-tagged TimelineProvenanceError cause or frozen-catalog predicate. For untagged proof_context errors use a coarse phase only if explicitly recorded by the active owner, not reconstructed from a message or traceback.",
+  "closure": [
+    "Use the existing ProducerTrace mapping_finalization and Node projection. Preserve historical v6 records, genuine pending-proof/cache-binding/callback refusals and failed/unknown semantics.",
+    "Never reinterpret browser_proc_entry_missing as a mapping cause, or callback_no_cache_provenance as an independent root cause.",
+    "Keep proof policy, sample/metadata/clock limits, graph rules, public contracts and qualification predicates unchanged. No catalog refreeze, raw error, identifier, path, input payload or new harness."
+  ],
+  "external": {
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0,
+    "network": 0
+  },
+  "tests": [
+    {
+      "proof": "Positive same-fixture path",
+      "case": "Generated source precedes active context; real _finalize_mapping and provenance-aware cache bind succeed; existing valid public projection remains unchanged."
+    },
+    {
+      "proof": "Bound budget",
+      "case": "Same fixture, poison carried clock domain or expire the original deadline. Preserve provenance refusal and emit only owner-confirmed reason."
+    },
+    {
+      "proof": "Combined metadata bound",
+      "case": "Prove the exact existing metadata cap refuses combined carried and extraction evidence without attribution to the clock."
+    },
+    {
+      "proof": "Actual output observation",
+      "case": "Same fixture, change observed container/selection identity. Confirm a distinct typed mapping reason or UNKNOWN and no cache receipt."
+    },
+    {
+      "proof": "Actual WAV or clock",
+      "case": "Change one proved PCM/hash/clock fact without altering tolerance; fail closed and do not claim a specific cause for untagged exception."
+    },
+    {
+      "proof": "Late output integrity",
+      "case": "Inject one late video sample/hash/receipt mismatch. Assert no persisted receipt and exact UNKNOWN/generic fallback for untagged causes."
+    },
+    {
+      "proof": "Publication and supervisor controls",
+      "case": "Cache bind false and browser stop observation remain independent; the latter cannot classify a producer refusal."
+    },
+    {
+      "proof": "Projection privacy",
+      "case": "Exercise the actual public builder and validator and current secondary_qualification projection. Admit only the closed mapping enum; browser stop must not affect attribution. Historical records remain unchanged."
+    }
+  ],
+  "permissions": "Proposed offline source/test set only. Current Execution Control remains offline_design_required; this file does not change permissions, activate a run or reserve a slot.",
+  "closeout": "An independently verified, material behavior correction is required before considering a second real start. Diagnostic coverage alone is not that correction.",
+  "sourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "e3dead280403d2825abbeb16c7d4857aaa9e7670c4ee619c951818ae012d5419",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "2b621b89be47c0e4616e96e18f6a0b5840f7db84517109d3aed7ce536c961493",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py": "a48224d179c27cdd0de85702ff22670f714b4e56aa0556dae8601358fc09d28a",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py": "a77f5da1d78a0d445310f48c2590b7dced2b0df3e7380dfb0da775acfcae7695",
+    "scripts/stage_b_b5_3/lib/source_producer_stages.mjs": "e044f449327733d1a348e13295fac84d338a7dc2fec471b30fbfcb90fb832f02",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "727753a5ca46f7a87b9a856a57b87b5abb62121f4d739384ffa9ecf9b53d9c12",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py": "7c45a71b970f4449dae247c023c9abe154872e92cf0d4dbf176f30f5593e07a9",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json": "586a9d0531c4821aabad8fe3013717182867218e49ed465832f27b0ad9a5198a",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py": "dd408e7da2f6ed303135056da8fde90cc60fc73d4fe956ab7065c043a2305b4f",
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs": "bd6fa89f6c9791e3a930bb712fb7fda56bd1e8e50c0cba006455fb6635dc8e56",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "5dc148799674f2e3f20a52379c47de030f0aff59630d60760c79195c5b9f39f5",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "b6539547d83ecdeb8c6c611e3adce75b5395801e2528826ebf84e48beb5df3f6"
+  },
+  "evidencePins": {
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T070808Z/preview-terminal.json": "b016fd71d5ba150a7b9edc895ad27e4195bf3ad4a3d834154e0ec8423766e48c",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261208T070808Z/runner-stop-observation.json": "7c00693ad286929ef0294f206ece494814c26975c9ccc88fba211c8e780309b9"
+  },
+  "proposedWriteFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+    "scripts/stage_b_b5_3/lib/source_producer_stages.mjs",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "writeConstraints": {
+    "proof_context.py": "Only explicit owner phase instrumentation unless a separately verified material correction is frozen.",
+    "test_v3_b6b_source_producer_closure.py": "Unique Python producer admission and persistence coverage only.",
+    "nativeCases": "Network-denied, generated inputs; same-input positive control and one failing predicate per negative. Do not reuse V78 media or private state."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "navia-hpreview-after-v89-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T071755Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v89-reviewed.json",
+      "sha256": "b008f8b56812ceaa6832b4baf6b79e4482960ef96851960ab742042bb5b24cca"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v89-independent-review.json",
+      "sha256": "030c215acaba9c798d06bae2878f8e82d0aedf01951cfc6210bb0ef174d834a8"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T071755Z/controller-exit.json",
+      "sha256": "54d118e499ca2a6521bd5f58c91ae25304b115d07b41c493ef9a97d175ef15de"
+    },
+    "preflight": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T071755Z/preflight-failure.json",
+      "sha256": "098789d584022b3647e600202539a7c1e82234fa17cee25497e1f73284ac4e6c"
+    },
+    "preflightManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T071755Z/PREFLIGHT_FAILURE.sha256",
+      "sha256": "e1eeb3b040d51376d5e24fe258be317925d81c4c429cdc1ac4658c32aa967ea9"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T070255Z/qualification.json",
+      "sha256": "d7bc9ca424badd15f9a75ff8680826455e0a4fda5da24d39e176cad775a3e2b1"
+    },
+    "browserObserver": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T070255Z/browser-observer.json",
+      "sha256": "573315e5c301fb75ab2e3a94593bfad4780730c524668e4404d4f217c649f6a8"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v89-execution-closeout.json",
+      "sha256": "2944a2ba45aa725d122c635fee20a1e0491ebf8efe222ac2ceb025ad9f3c647d"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "a5fc832ae878c1edc2343fe8e93e9de695ec94ce2a4fd48158594b3a0cb0f725",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "3e12e805d45be04c0afc354b197542922aa4f9e2fa3324afbab976d5da8b6d03",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "c298b0a933ecd9ddca0f794228f223db19494e8ea7929622fe97aa65fc6cd2a7",
+    "scripts/verify_v3_execution_control.py": "48464249a4718884366a67061ae33a15d5888cc563ffd3ded545735f5acb987a",
+    "scripts/verify_v3_stage_packet.py": "02f389b4225c111d8b1f7a3a2131becf19c77034e61a49b5086016aba4014f76",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "429e3c39b43810d7e7ad2e751cf48eb0fcddb70caba69147b1e83af34459956b",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "6941fbcc882c6d0fa1a51e76126721d6078489b9550188816cb00d9535b8d680",
+    "scripts/test_verify_v3_execution_control.py": "098d8d5207bc215e739fb22d3f5879800e594e8c591eb69924ae1dfe115c3a9f",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8b6af0f1f99458e1009cb732c8c695c1614a5dd846bb977289e0e1f6871d67e0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "5209775e3e51d6cbb09df9e58ae8d419b0c152be98a5e9e27ab209f06f722be3"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

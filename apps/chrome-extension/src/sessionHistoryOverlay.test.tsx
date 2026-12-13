@@ -61,6 +61,15 @@ describe("SessionHistoryOverlay", () => {
     expect(shouldReuseActiveSessionForNewChat(staleSummary, 0)).toBe(true);
   });
 
+  it("preserves a page-bound session even before its first chat message", () => {
+    const empty = { ...session("sess_page", "新会话"), messageCount: 0, lastMessageExcerpt: undefined };
+    const bound = { ...empty, pageRef: { id: "page_owned", url: "https://example.test/article",
+      title: "Article", domain: "example.test", capturedAt: "2026-11-29T00:00:00Z" } };
+    expect(shouldReuseActiveSessionForNewChat(bound, 0)).toBe(false);
+    expect(shouldReuseActiveSessionForNewChat(empty, 0, true)).toBe(false);
+    expect(shouldReuseActiveSessionForNewChat(empty, 0, false)).toBe(true);
+  });
+
   it("exposes per-session delete and clear-all actions", async () => {
     const handlers = await renderOverlay();
 

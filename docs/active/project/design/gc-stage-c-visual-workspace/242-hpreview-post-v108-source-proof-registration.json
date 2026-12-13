@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-source-proof-registration/v1",
+  "decision": "plan_a_exact_offline",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-source-proof-workcard.md",
+    "sha256": "977b10448cc80b56de2044fa8c0223921a4e9effbe6a084f85723a913087977b"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs",
+    "scripts/stage_b_b5_3/test/_fixtures/source_observation_causal.py"
+  ],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

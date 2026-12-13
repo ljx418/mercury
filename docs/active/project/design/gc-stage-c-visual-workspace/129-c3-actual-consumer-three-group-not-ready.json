@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "navia-c3-actual-consumer-independent-review/v1",
+  "atUtc": "2026-11-24T00:41:10.833Z",
+  "actualMessageId": "msg_0897f81dbc77",
+  "taskId": "task_c22823a420fc",
+  "dispatchId": "ctx_dac0910aa479",
+  "verdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/126-c3-late-finality-actual-whole-source-hold.json",
+  "all24GuardAndReportPinsStillMatch": true,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "findings": [
+    {
+      "id": "A",
+      "severity": "HIGH",
+      "refs": "concept_graph.py881-948;task_store.py3616-3649,4382-4395",
+      "defect": "Legacy discovery bypass restores references after denied snapshot; missing object row TypeError; snapshot omits object owner/parent/paired hash and layout identity proof; ordinary perroute boundaries not independently tested"
+    },
+    {
+      "id": "B",
+      "severity": "HIGH",
+      "refs": "concept_graph.py2016-2124,1642-1655,3391-3405;task_store.py4203-4215",
+      "defect": "Known closed adapter error intent forced uncertain/no receipt; local invalid uses completed finish and unvalidated fragment; finally/recovery null coerced not_started; stale failure can downgrade refined finality"
+    },
+    {
+      "id": "C",
+      "severity": "HIGH",
+      "refs": "concept_graph.py1422-1430,3716-3895;task_store.py4580-4632",
+      "defect": "Layout/owner proof incomplete through purge; effects outside full proof fencing; taskwide settled blocks independently safe purge; replaced authority suppresses committed revoked cleanup; known installed final only absencechecked; ordinary bytes/charge actualtrigger oracles absent"
+    }
+  ],
+  "kept": [
+    "Exact unscheduled CAS and registration failure",
+    "NEW current versus historical modes",
+    "Per-send exit observations and identity captured late callback",
+    "Source reserve/startup/nextsave work",
+    "Scoped Python94/direct0 and unchanged TS22/typecheck"
+  ],
+  "coordinatorActualSourceCheck": "Read actual legacy branch/finally/error+invalidcandidate/storebinding/finalityCAS/cleanup/purge; confirmed actual incomplete consumers, no target execution/source writes",
+  "nextWorkCard": "docs/active/project/design/gc-stage-c-visual-workspace/130-c3-actual-consumer-residual-completion.md",
+  "stagePass": false,
+  "v3Pass": false,
+  "historyRetained": true,
+  "newUserMaterialDecisionRequired": false
+}

@@ -39,7 +39,6 @@
 // otherwise. Nothing is launched on a block.
 
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -54,6 +53,9 @@ import {
 } from "./lib/registry.mjs";
 import {
   inspectCookieFile,
+  isolatedRuntimeServerArguments,
+  receivePreviewCookieInput,
+  PREFLIGHT_FACT_RECEIVER_CHECKS,
   ownedChromeHelpers,
   productPreflight,
   realAdapters,
@@ -68,6 +70,7 @@ import {
 } from "./lib/browser_launch.mjs";
 import {
   PREFLIGHT_RUNTIME_CODE,
+  PREFLIGHT_RUNTIME_STOP_BOUND_MS,
   startOwnedPreflightRuntime,
   stopOwnedPreflightRuntime,
 } from "./lib/preflight_runtime.mjs";
@@ -90,6 +93,9 @@ import {
   verifyScratchChild,
 } from "./lib/browser_scratch.mjs";
 import { buildPregrantedFixture, inspectPregrantedManifest } from "./lib/extension_fixture.mjs";
+import { receivePreviewPreflightScope } from "./lib/candidate_flow.mjs";
+import { hasPreviewPhaseBinding, previewPhaseTempForChild, privateDirectoryIdentity,
+  recordPreviewPhaseClosed, removePreviewPhaseAllocation } from "./lib/preview_operation_custody.mjs";
 import {
   CANDIDATE_DEPENDENCY_CODE,
   CANDIDATE_DEPENDENCY_FILE_ENV,
@@ -99,11 +105,88 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
 const runtimeRoot = path.join(repoRoot, "services/local-runtime");
+
+// The STOP OWNER of the preflight.
+//
+// A catchable stop is ADMINISTRATIVE and it is LATCHED: the preflight is
+// never killed by the default disposition of a signal, so the owned Runtime
+// is stopped through its settle-once owner, its ACTUAL terminal is awaited
+// and the owned batch child is removed BEFORE this process exits.
+const stopState = { observed: false, signal: null, count: 0 };
+// The CANCELLATION of the bounded requests of the preflight.  The EXISTING
+// timeout of a request is COMBINED with it and it is never replaced.
+const stopController = new AbortController();
+for (const name of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+  process.on(name, () => {
+    stopState.count += 1;
+    if (stopState.observed) return;
+    stopState.observed = true;
+    stopState.signal = name;
+    try { stopController.abort(); } catch { /* the abort never throws */ }
+  });
+}
+
+/**
+ * The STOP CHECK of an external boundary.
+ *
+ * The check raises an ordinary error: the cleanup of the owned Runtime and
+ * the owned batch child still runs, the receipt is still written and the
+ * exit stays non-zero.
+ */
+function assertNotStopped(stage) {
+  if (!stopState.observed) return;
+  const error = new Error(`the preflight was stopped by ${stopState.signal}`);
+  error.preflightStopStage = stage;
+  throw error;
+}
+
+/**
+ * The COMBINED abort signal of the existing limit and the cancellation.
+ *
+ * A bounded request stays bounded and a request that may be cancelled
+ * becomes cancellable: the timeout is never replaced by the stop.
+ */
+function cancellableSignal(timeoutSignal, extraSignal = null) {
+  const list = [timeoutSignal, extraSignal, stopController.signal]
+    .filter((value) => value && typeof value.addEventListener === "function");
+  if (list.length === 0) return undefined;
+  if (list.length === 1) return list[0];
+  return AbortSignal.any(list);
+}
+
+// The CANCELLABLE request of the preflight: the EXISTING timeout of a
+// request is COMBINED with the stop of the owner and it is never
+// replaced.
+const PREFLIGHT_REQUEST_TIMEOUT_MS = 20000;
+
+function cancellableFetch(url, init = {}) {
+  const signal = cancellableSignal(
+    AbortSignal.timeout(init?.timeoutMs ?? PREFLIGHT_REQUEST_TIMEOUT_MS),
+    init?.signal ?? null
+  );
+  return fetch(url, { ...init, signal });
+}
 // GC-B6L-R7: the Runtime interpreter is NEVER inferred below the own root
 // of this script (the sealed snapshot carries the product SOURCE but not
 // the tool-root virtual environment). The ONLY source is the EXPLICIT
 // prepared binding of the candidate dependency authority.
 const runtimePython = process.env.NAVIA_RUNTIME_PYTHON || null;
+// The TEST-ONLY Runtime command of the offline composition.
+//
+// A NAMED benign owned child replaces the isolated Runtime so that the
+// REAL preflight, the REAL helper and the REAL receipt can be exercised
+// without a service.  It is OFF unless the environment names it and it
+// never starts a product service, a browser or a provider.
+const testRuntimeCommand = process.env.NAVIA_B5_TEST_RUNTIME_COMMAND || null;
+let testRuntimeArgs = null;
+if (process.env.NAVIA_B5_TEST_RUNTIME_ARGS) {
+  try {
+    const parsed = JSON.parse(process.env.NAVIA_B5_TEST_RUNTIME_ARGS);
+    if (Array.isArray(parsed)) testRuntimeArgs = parsed;
+  } catch {
+    testRuntimeArgs = null;
+  }
+}
 
 /** The action counts. Every one of them is zero in this preflight. */
 const ZERO_ACTIONS = Object.freeze({
@@ -298,6 +381,10 @@ function evaluateScratchAuthority({
 }
 
 const args = parseArgs(process.argv.slice(2));
+const previewMetadata = args["preview-cookie-facts"] !== undefined || args["preview-plan-sha256"] !== undefined
+  || hasPreviewPhaseBinding();
+let previewScopeChild = "not_observed";
+const phaseTempRoot = previewPhaseTempForChild("preflight");
 const evidenceRoot = path.resolve(
   args["evidence-root"] || path.join(repoRoot, ".navia/b5-preflight"),
 );
@@ -305,7 +392,8 @@ fs.mkdirSync(evidenceRoot, { recursive: true, mode: 0o700 });
 
 // The owned scratch. It is OUTSIDE every historical evidence directory and
 // is removed in the finally block.
-const ownedRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b5-preflight-"));
+const ownedRoot = fs.mkdtempSync(path.join(phaseTempRoot, "navia-b5-preflight-"));
+const ownedRootIdentity = hasPreviewPhaseBinding() ? privateDirectoryIdentity(ownedRoot) : null;
 const ownedProfileDir = path.join(ownedRoot, "chrome-profile");
 const ownedRuntimeRoot = path.join(ownedRoot, "runtime");
 const ownedTaskRoot = path.join(ownedRuntimeRoot, "media-tasks");
@@ -329,6 +417,14 @@ let preflightChild = null;
 let preflightChildRemoval = null;
 // GC-B6L-R7: the STABLE code of an isolated Runtime failure.
 let runtimeFailureCode = null;
+// The ACTUAL terminal of the owned Runtime.  It is observed INDEPENDENTLY
+// of the result of the stop helper: the helper escalates and returns
+// without proving that the child exited.
+let runtimeTerminal = null;
+// The EARLY ownership of the owned Runtime: the child and the promise of
+// its terminal are acquired at the spawn, before the health wait.
+let runtimeChild = null;
+let runtimeTerminalPromise = null;
 
 // --- the TEST-ONLY boundaries of the preflight ----------------------------
 //
@@ -464,11 +560,16 @@ try {
     authorityError.preflightAuthorityFailure = true;
     throw authorityError;
   }
+  // The STOP is checked before the first external boundary.
+  assertNotStopped("preflight_start");
   // --- 1. the active registry ------------------------------------------
   let registry = null;
+  let registryBound = false;
+  let checkedSources = FROZEN_SIX;
   try {
     const loaded = readFrozenRegistry({ registryPath: ACTIVE_REGISTRY_PATH });
     registry = loaded.registry;
+    registryBound = loaded.sha256 === ACTIVE_REGISTRY_SHA256;
     record("registry.digest", loaded.sha256 === ACTIVE_REGISTRY_SHA256,
       `active registry digest ${loaded.sha256}`);
   } catch (error) {
@@ -477,6 +578,7 @@ try {
   if (registry) {
     const order = registry.sources.map((source) => String(source.bvid));
     const expected = FROZEN_SIX.map((entry) => entry.bvid);
+    registryBound = registryBound && JSON.stringify(order) === JSON.stringify(expected);
     record("registry.order", JSON.stringify(order) === JSON.stringify(expected),
       `order ${order.join(",")}`);
     let reserveRefused = true;
@@ -490,6 +592,7 @@ try {
     }
     record("registry.reserveProhibition", reserveRefused,
       "every reserve source is refused by the identity guard");
+    registryBound = registryBound && reserveRefused;
   }
 
   // --- 1b. the DEPENDENCY PARITY with the prepared candidate -------------
@@ -507,15 +610,42 @@ try {
   }
 
   // --- 2. the public metadata (no cookie, no media) --------------------
+  assertNotStopped("before_metadata");
+  if (previewMetadata) {
+    const { scope: previewScope, outcome } = registryBound && args["preview-cookie-facts"] === "1"
+      ? await receivePreviewPreflightScope({
+        runId: expectedRunId, planSha256: args["preview-plan-sha256"],
+        registrySha256: expectedRegistrySha256,
+      }, stopController.signal) : { scope: null, outcome: "precondition_failed" };
+    previewScopeChild = outcome;
+    record("metadata.previewScope", Boolean(previewScope), "the preview scope binds the two frozen sources");
+    if (!previewScope) throw new Error("preview_preflight_scope_invalid");
+    checkedSources = previewScope.sources;
+    try {
+      cookieInspection = await receivePreviewCookieInput({ phase: "preflight", runId: expectedRunId,
+        signal: stopController.signal });
+    } catch (error) {
+      if (!Object.hasOwn(PREFLIGHT_FACT_RECEIVER_CHECKS, error?.code)) throw error;
+      record(PREFLIGHT_FACT_RECEIVER_CHECKS[error.code], false, "qualification fact handoff refused");
+      throw Object.assign(new Error("qualification fact handoff refused"), { preflightFactsFailure: true });
+    }
+    cookieResolution = { path: null, source: "explicit-environment" };
+  }
   metadata = [];
   boundaries.metadataRequest += 1;
-  for (const entry of FROZEN_SIX) {
+  for (const entry of checkedSources) {
+    // The STOP is checked BEFORE EVERY public metadata request: a stop that
+    // arrived during the metadata never lets the next request out.
+    assertNotStopped("before_metadata_request");
     let observation = { bvid: entry.bvid, order: entry.order, reachable: false, bound: false, pay: null, ugcPay: null, download: null, code: null };
     try {
       const url = `${testMetadataBaseUrl ?? "https://api.bilibili.com"}/x/web-interface/view?bvid=${encodeURIComponent(entry.bvid)}`;
       const res = await fetch(url, {
         headers: { "user-agent": "navia-b5-preflight/1" },
-        signal: AbortSignal.timeout(20_000),
+        ...(previewMetadata ? { redirect: "error" } : {}),
+        // The EXISTING timeout is COMBINED with the cancellation: the bound
+        // of the request is never replaced by the stop.
+        signal: cancellableSignal(AbortSignal.timeout(20_000)),
       });
       const body = await res.json();
       observation.code = body?.code ?? null;
@@ -532,7 +662,7 @@ try {
   }
   const metadataOk = metadata.every((item) => item.reachable && item.bound);
   record("metadata.binding", metadataOk,
-    `${metadata.filter((item) => item.reachable && item.bound).length}/6 public metadata responses bind to their BVID`);
+    `${metadata.filter((item) => item.reachable && item.bound).length}/${checkedSources.length} public metadata responses bind to their BVID`);
   // The public view API omits a false pay/charge flag. An absent flag and an
   // explicit zero mean the same thing: the source is not paywalled.
   const notPaywalled = metadata.every(
@@ -542,25 +672,26 @@ try {
     "no source reports a pay/charge-exclusive flag");
 
   // --- 3. the owned browser and the extension bundle -------------------
-  // The runner launches the OWNED Playwright Chromium from the extension's
-  // own Playwright install. An explicitly configured executable must exist
-  // as well. The user's own Chrome is never touched.
+  // The SDK is required for either transport; only the selected executable
+  // must exist. A configured Chrome never requires an unused cached browser.
   const playwrightUrl = `file://${path.join(repoRoot, "apps/chrome-extension/node_modules/playwright/index.mjs").replaceAll("\\", "/")}`;
   let ownedChromium = null;
   let playwrightChromium = null;
+  const configuredExecutable = typeof process.env.NAVIA_BROWSER_EXECUTABLE === "string"
+    ? process.env.NAVIA_BROWSER_EXECUTABLE.trim() : "";
   try {
     const { chromium } = await import(playwrightUrl);
     playwrightChromium = chromium;
-    ownedChromium = chromium.executablePath();
+    ownedChromium = configuredExecutable || chromium.executablePath();
   } catch (error) {
-    record("chrome.executable", false, `the owned Playwright Chromium does not resolve: ${error?.message ?? error}`);
+    record("chrome.executable", false, `the owned browser SDK or executable does not resolve: ${error?.message ?? error}`);
   }
   if (ownedChromium) {
     record("chrome.executable", fs.existsSync(ownedChromium),
-      "the owned Playwright Chromium is present");
+      "the selected owned browser executable is present");
   }
-  if (process.env.NAVIA_BROWSER_EXECUTABLE) {
-    record("chrome.configuredExecutable", fs.existsSync(process.env.NAVIA_BROWSER_EXECUTABLE),
+  if (configuredExecutable) {
+    record("chrome.configuredExecutable", fs.existsSync(configuredExecutable),
       "the configured owned Chrome executable is present");
   }
 
@@ -709,9 +840,14 @@ try {
     "the owned Chrome profile is fresh");
 
   // --- 4. the authorized Cookie file -----------------------------------
+  // The STOP is checked BEFORE the Cookie is resolved: a stop never lets
+  // the credential boundary open.
+  assertNotStopped("before_cookie_resolution");
   boundaries.cookieResolution += 1;
-  cookieResolution = resolveCookieFile({ environment: process.env });
-  cookieInspection = inspectCookieFile({ cookieFile: cookieResolution.path });
+  if (args["preview-cookie-facts"] !== "1") {
+    cookieResolution = resolveCookieFile({ environment: process.env });
+    cookieInspection = inspectCookieFile({ cookieFile: cookieResolution.path });
+  }
   record("cookie.fileReadable", cookieInspection.readable,
     `cookie source ${cookieResolution.source}; required names present: ${cookieInspection.requiredNamesPresent}`);
   record("cookie.requiredNames", cookieInspection.requiredNamesPresent,
@@ -767,6 +903,7 @@ try {
   }
 
   // --- 7. the supported Provider bootstrap ------------------------------
+  assertNotStopped("before_provider_bootstrap");
   boundaries.providerMetadataRead += 1;
   try {
     visionProvider = visionProviderHelper.prepareOwnedVisionProviderMetadata({
@@ -785,6 +922,7 @@ try {
   if (testNoRuntime) {
     record("runtime.testDoubled", true, "the isolated runtime is doubled by the offline suite");
   } else if (tools && senseVoice && visionProvider.providerId) {
+    assertNotStopped("before_runtime_spawn");
     boundaries.runtimeSpawn += 1;
     runtimePort = runtimePortCandidate;
     // GC-B6L-R7: ONE settle-once owner of the spawn error, the early exit
@@ -792,11 +930,8 @@ try {
     // and an early exit become a STABLE code and the final receipt is still
     // written: no uncaught child event may terminate the process.
     const started = await startOwnedPreflightRuntime({
-      command: runtimePython,
-      args: [
-        "-m", "uvicorn", "navia_runtime.app:app",
-        "--host", "127.0.0.1", "--port", String(runtimePort),
-      ],
+      command: testRuntimeCommand ?? runtimePython,
+      args: testRuntimeArgs ?? isolatedRuntimeServerArguments(runtimeRoot, runtimePort),
       cwd: runtimeRoot,
       env: {
         ...process.env,
@@ -809,11 +944,22 @@ try {
         NAVIA_VISION_PROVIDER_DB_PATH: visionProvider.dbPath,
         NAVIA_LOCAL_FILES_EXTENSION_ID: ownedExtensionId,
         PYTHONPATH: ".",
+        // The PORT of the named benign owned child: it reads it and it is
+        // never searched for.
+        ...(testRuntimeCommand ? { NAVIA_B5_TEST_RUNTIME_PORT: String(runtimePort) } : {}),
       },
       port: runtimePort,
       startupTimeoutMs: Number(args["startup-timeout-ms"]) > 0
         ? Number(args["startup-timeout-ms"])
         : 180_000,
+      // The STOP reaches the SAME owner of the owned Runtime and the
+      // ownership is acquired AT the spawn: the child is known before the
+      // health wait and its terminal is never lost.
+      signal: stopController.signal,
+      onChild: (child, terminal) => {
+        runtimeChild = child;
+        runtimeTerminalPromise = terminal;
+      },
     });
     runtime = started.child;
     runtimeFailureCode = started.code;
@@ -825,10 +971,11 @@ try {
       record("runtime.start", false, `the isolated Runtime could not start: ${started.code}`);
     }
     if (healthy) {
+      assertNotStopped("before_runtime_session");
       const origin = `chrome-extension://${ownedExtensionId}`;
       let sessionToken = null;
       try {
-        const sessionRes = await fetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
+        const sessionRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
           method: "POST",
           headers: { origin },
         });
@@ -841,8 +988,11 @@ try {
         "the isolated Runtime issued a companion session");
 
       if (sessionToken) {
+        // The STOP is checked BEFORE the remaining HTTP actions of the
+        // preflight: a stop never lets another request out.
+        assertNotStopped("before_runtime_http");
         try {
-          const depsRes = await fetch(`http://127.0.0.1:${runtimePort}/v1/media/dependencies`, {
+          const depsRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/media/dependencies`, {
             headers: { origin, authorization: `Bearer ${sessionToken}` },
           });
           const depsJson = depsRes.ok ? await depsRes.json() : null;
@@ -867,8 +1017,11 @@ try {
           record("dependencies.verified", false, error?.message ?? String(error));
         }
 
+        // The FRESH stop check before the Provider metadata: no Provider
+        // metadata is read after a latched stop.
+        assertNotStopped("before_provider_metadata");
         try {
-          const visionRes = await fetch(`http://127.0.0.1:${runtimePort}/v1/vision/providers`, {
+          const visionRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/vision/providers`, {
             headers: { origin, authorization: `Bearer ${sessionToken}` },
           });
           const visionJson = visionRes.ok ? await visionRes.json() : null;
@@ -901,28 +1054,80 @@ try {
   // --- 10. the owned roots and the cleanup handlers ----------------------
   const ownedPaths = [ownedRoot, ownedProfileDir, ownedRuntimeRoot, ownedTaskRoot, ownedAsrTaskRoot, ownedDownloadRoot, ownedLogRoot, evidenceRoot];
   const outsideHistory = ownedPaths.every((candidate) => !candidate.includes("/v3-completion/"));
-  record("cleanup.ownedRoots", outsideHistory,
+  record("cleanup.rootPlacement", outsideHistory,
     "every owned root is outside the historical evidence tree");
   record("cleanup.handlers", typeof fs.rmSync === "function" && typeof fs.rmSync === "function",
     "the cleanup handlers are available");
 } catch (error) {
-  if (error?.preflightAuthorityFailure === true) {
+  if (error?.preflightAuthorityFailure === true || error?.preflightFactsFailure === true) {
     // The authority failure is already a failed check: the body was skipped
     // on purpose and the cleanup still runs.
+  } else if (stopState.observed) {
+    // The ADMINISTRATIVE stop is an explicit failed check: it is never a
+    // silent success and the cleanup still runs.
+    record("preflight.stopped", false, `the preflight was stopped by ${stopState.signal}`);
   } else {
     record("preflight.unhandled", false, error?.message ?? String(error));
   }
 } finally {
   // The owned Runtime is stopped and every owned root is removed.
-  if (runtime && runtime.exitCode === null) {
-    // GC-B6L-R7: the owned Runtime is stopped through the settle-once owner.
-    await stopOwnedPreflightRuntime({ child: runtime });
+  if (runtime) {
+    // GC-B6L-R7: the owned Runtime is stopped through the EXISTING settle-once
+    // owner and its TOTAL bound is unchanged: the escalation and the
+    // observation share it and there is no second window after it.
+    //
+    // The terminal is the OBSERVED fact of the owned child.  A child that
+    // did not reach an observed terminal keeps an UNKNOWN terminal, the stop
+    // is a NEGATIVE fact and the resources that may still be used are
+    // RETAINED instead of being removed.
+    const stop = await stopOwnedPreflightRuntime({
+      // The RETAINED ownership of the child is the one that was acquired
+      // at the spawn.
+      child: runtimeChild ?? runtime,
+      terminal: runtimeTerminalPromise,
+    });
+    runtimeTerminal = {
+      observed: stop.terminal?.observed === true,
+      exitCode: stop.terminal?.exitCode ?? null,
+      signal: stop.terminal?.signal ?? null,
+      spawned: true,
+    };
+    // The MEASURED TOTAL shutdown of the owned Runtime: the bound of the
+    // owner is 4000 ms and the measurement is the fact of THIS run.  The
+    // check is GREEN only when the terminal was OBSERVED inside the
+    // unchanged bound: an UNKNOWN, a timed-out or an over-bound shutdown is
+    // NEGATIVE and it is never accepted through a tolerance.
+    const shutdownMs = Number.isFinite(stop.shutdownMs) ? stop.shutdownMs : null;
+    const shutdownObserved = stop.terminal?.observed === true;
+    const shutdownWithinBound = shutdownMs !== null
+      && shutdownMs <= PREFLIGHT_RUNTIME_STOP_BOUND_MS;
+    record(
+      "runtime.shutdown",
+      shutdownObserved && shutdownWithinBound,
+      `the owned Runtime shutdown took ${shutdownMs ?? "an unknown number of"} ms of the ${PREFLIGHT_RUNTIME_STOP_BOUND_MS} ms total bound and its terminal was ${shutdownObserved ? "observed" : "not observed"}`,
+      {
+        shutdownMs,
+        boundMs: PREFLIGHT_RUNTIME_STOP_BOUND_MS,
+        observed: shutdownObserved,
+        withinBound: shutdownWithinBound,
+        // The FACT that the TOTAL bound was exhausted: it belongs to the
+        // owner and it never depends on a timing tolerance.
+        boundExhausted: stop.boundExhausted === true,
+      },
+    );
+    if (stop.ok !== true) {
+      record("runtime.stopped", false, stop.reason ?? "the owned Runtime did not reach an observed terminal");
+    }
   }
   // The PREFLIGHT CHILD of the browser scratch batch is removed and its
   // absence is PROVED. Only this preflight's own child is touched: the
   // source children belong to the source runners and the batch root belongs
   // to the preparation.
-  if (preflightChild) {
+  // The scratch removal happens ONLY after a positive actual terminal or a
+  // proof that no process was acquired: an UNKNOWN terminal keeps the
+  // custody of the possibly used resources.
+  const runtimeTerminalProved = runtimeTerminal === null || runtimeTerminal.observed === true;
+  if (preflightChild && runtimeTerminalProved) {
     // GC-B6L-R4: the LIFECYCLE transition of the preflight child. The
     // state moves to `closing` BEFORE the removal and to `consumed` ONLY
     // after the absence is proved. A failed removal leaves the child in
@@ -958,11 +1163,21 @@ try {
 // proved. A cleanup failure is TERMINAL and it is STRONGER than the failure
 // that preceded it.
 let ownedRootsRemoved = true;
-try {
-  fs.rmSync(ownedRoot, { recursive: true, force: true });
-  ownedRootsRemoved = !fs.existsSync(ownedRoot);
-} catch {
+// The owned roots are removed ONLY when the owned Runtime really reached
+// its terminal.  A terminal that was NOT observed keeps the resources that
+// may still be used and stays an explicit negative fact.
+if (hasPreviewPhaseBinding()) {
+  ownedRootsRemoved = removePreviewPhaseAllocation({ phase: "preflight", directory: ownedRoot,
+    identity: ownedRootIdentity, descendantsClosed: runtimeChild === null || runtimeTerminal?.observed === true });
+} else if (runtimeTerminal && runtimeTerminal.observed !== true) {
   ownedRootsRemoved = false;
+} else {
+  try {
+    fs.rmSync(ownedRoot, { recursive: true, force: true });
+    ownedRootsRemoved = !fs.existsSync(ownedRoot);
+  } catch {
+    ownedRootsRemoved = false;
+  }
 }
 record(
   "cleanup.ownedRoots",
@@ -971,6 +1186,8 @@ record(
     ? "the owned Runtime roots were removed and their absence was proved"
     : "the owned Runtime roots could not be removed",
 );
+recordPreviewPhaseClosed("preflight", expectedRunId,
+  ownedRootsRemoved && (runtimeChild === null || runtimeTerminal?.observed === true));
 
 // GC-B6L-R3: the removal of the preflight child is an ACTUAL CHECK. A
 // cleanup failure makes the receipt NOT green, even when every other check
@@ -996,6 +1213,7 @@ const receipt = {
   generatedAtUtc: new Date().toISOString(),
   activeRegistryPath: path.relative(repoRoot, ACTIVE_REGISTRY_PATH),
   activeRegistrySha256: ACTIVE_REGISTRY_SHA256,
+  ...(previewMetadata ? { previewScopeChild } : {}),
   frozenSix: FROZEN_SIX.map((entry) => entry.bvid),
   reserveSources: RESERVE_SOURCES.map((entry) => entry.bvid),
   metadata,
@@ -1008,6 +1226,10 @@ const receipt = {
     allowedNameSetSha256: cookieInspection.allowedNameSetSha256,
   },
   visionProvider: { providerId: visionProvider.providerId },
+  // The ACTUAL terminal of the owned Runtime.  It is observed
+  // INDEPENDENTLY of the result of the stop helper and it is never a
+  // positive fact when the exit was not observed.
+  runtimeTerminal: runtimeTerminal ?? { observed: false, exitCode: null, signal: null, spawned: false },
   // The browser-plane identity: enums and digests only.
   browserLaunch: browserLaunchIdentity,
   browserTransportAuthority: browserAuthorityVerdict.authority ?? null,

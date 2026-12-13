@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-c3-open-causal-plan-report-settlement/v1",
+  "atUtc": "2026-11-23T11:17:08.696Z",
+  "actualEscalation": "msg_rest_99d1a41af34ab31f26039350",
+  "stopReason": "finished",
+  "taskId": "task_9f6201c732cc",
+  "dispatchId": "ctx_f8c1c0b988ee",
+  "terminal": "term_ef1f51a579da423abaf51e87f683d134",
+  "workerDoneReceived": false,
+  "actualShow": {
+    "state": "ready",
+    "stage": "input_accepted",
+    "liveness": "live",
+    "activity": "idle",
+    "terminalState": "active"
+  },
+  "boundedTranscript": {
+    "sourceExact": true,
+    "contentComplete": false,
+    "lastEvent": "Raw assistant tool_call/invoke Bash text, no actual executed plan write"
+  },
+  "all24AndGuardPinsMatch70": true,
+  "report68Unchanged": true,
+  "plan75Exists": false,
+  "quota429Observed": false,
+  "completion": "INCOMPLETE_NO_PLAN_FILE_NO_WORKER_DONE",
+  "guidance": {
+    "messageId": "msg_95e0a1c1a545",
+    "receiptExit": 0,
+    "delivery": "messageId only, same open dispatch guidance",
+    "scope": "Finish existing authorized DATA75 and worker_done only; no repeat reads/source/tests"
+  },
+  "newTaskCreated": false,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false
+}

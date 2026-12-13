@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "navia-p2-actual-partial-source-held/v1",
+  "atUtc": "2026-11-21T08:19:24.706Z",
+  "taskId": "task_d95563878c0b",
+  "dispatchId": "ctx_b00a1c1980c3",
+  "workerDone": "msg_8b0cd4d1181e",
+  "reportedOutcome": "succeeded",
+  "coordinatorDisposition": "PARTIAL_required_cases_explicitly_unwritten_NOT_ACCEPTED",
+  "before": "docs/active/project/design/p2-offline-recovery-2026-11-20/44-complete-callsite-before-admission.json",
+  "all16ActualBeforeAfterMatched": true,
+  "afterPins": {
+    "run_once.py": "f044b9c4471d75bac05bc85446fe443c34a7d339f22e3354bc31095530ecf6c4",
+    "recorder_test.py": "161047d9884e99d61f4549c52109c7b089997198ebad48adff3029b4c4c46284",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "a5da3d15ebf1e528ae21558dd8c06ce30bc7e0500519e78c3eca1fd076f3e139",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "a7c131a3375ee95058da2190ea9c8c354e6be41d473d81081002a676d427bf23",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "e9720c3e2c66ed4f8e40194161d65db2911d6d34932e735fd7417d4bacba8b99",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "f8f7a6c628d97f0c655f5de5aa39751fdd5f26ea148183a546ce672903c11a31",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "c2e199b0f387caf6cd1408648e161f64fc1a82c41350e10f64c60caec203c8d4",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "fcbf2b3a9b76b477681fe8b85b732b29f5a5ced611e772aafed8b4dd9d70f8c4",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "4a8bb99146211ad928e015a8a4f1b6661a5de5dd9f7d7ad5c66628385debc6ab",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "4571a8e3966e0dbfafb55f1cc1000a57a0edd24a22be9682e934440608dbfc4e",
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "db5e38184206ae61d2054ed6e4b2d8532f61ea68586de20ff387457c4464dcd1",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e42685a7dbc00cce5bf156e5f1024209e2618125b4293c4a5baebdb13ca4d386"
+  },
+  "protected8ActuallyMatched": true,
+  "sourceHeld": true,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "privateReportSha256": "4318239afb472b1a1eb0b4dd319372d267c4ffc2beccdac2b72c7670420ab8de",
+  "reportModeVerified": "0600",
+  "reportOwnerVerified": 1000,
+  "changedSourceCount": 12,
+  "staticChecksReported": {
+    "nodeCheck": {
+      "command": "node --check <path>",
+      "paths": [
+        "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+        "scripts/stage_b_b5_3/sequencer.mjs",
+        "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "scripts/stage_b_b5_3/lib/review_capture.mjs",
+        "scripts/stage_b_b5_3/production_preflight.mjs",
+        "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+        "scripts/stage_b_b5_3/lib/schema_validator.mjs",
+        "scripts/stage_b_b5_3/lib/display_v2.mjs",
+        "scripts/stage_b_b5_3/lib/preflight_runtime.mjs",
+        "scripts/stage_b_b5_3/lib/browser_launch.mjs",
+        "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs",
+        "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs"
+      ],
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pythonAst": {
+      "command": "ast.parse(source) without import and without bytecode",
+      "paths": [
+        "run_once.py",
+        "recorder_test.py"
+      ],
+      "exits": [
+        0,
+        0
+      ]
+    },
+    "scopedDiffCheck": {
+      "command": "git diff --check -- scripts/stage_b_b5_3/ apps/chrome-extension/e2e/",
+      "exit": 0
+    },
+    "targetTests": 0,
+    "targetImports": 0,
+    "privateMain": 0,
+    "wrapper": 0,
+    "preparePreflightRunnerSequencer": 0,
+    "liveOrWindowsChromeRuntimeProviderNetworkMediaCookieKeyModel": 0,
+    "gitActions": 0
+  },
+  "payloadsReported": {
+    "BENIGN_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "1f0724203b74314344c129bce232607eaef5dd950de050537a50a300b924d48a",
+      "changed": false
+    },
+    "RELEASE_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "75a5e8e0bb37d632f600f1902e74cba4b057d13d661f63d8c59fc56bac057701",
+      "changed": false
+    },
+    "RECORDER_WORKER_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "3d92c89493affe6c97149351b06e70800d161f530af2e50850f2b5853b3839fe",
+      "changed": false
+    },
+    "CONTROLLER_PAYLOAD": {
+      "file": "recorder_test.py",
+      "sha256": "8482d0c2934fc5db928e8865977d2f9fda9886424f4b4128f62f6919aeb8e805",
+      "changed": true
+    },
+    "BENIGN_CHILD_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+      "changed": false
+    },
+    "BENIGN_RUNTIME_CHILD_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "7520c899314f4911cb164c86f4660ace85832b63091f6cce9ab7860019da621a",
+      "changed": true
+    },
+    "BENIGN_RUNNER_RUNTIME_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "fbde0aca06b834b80a7db764ca1411e91025e9b74325984c4255345a3f3709e8",
+      "changed": true
+    },
+    "FLOW_SCENARIO_PROGRAM": {
+      "file": "test/real_branches.node-test.mjs",
+      "sha256": "babc11caaeff2ecdec29785ba9ad3d851afa578f39d5596219fec78c53530abb",
+      "changed": true
+    },
+    "BENIGN_OWNED_CHILD_PROGRAM": {
+      "file": "test/_fixtures/b6l_browser_scenario.mjs",
+      "sha256": "5a1bfdcfe4dc9085d293f32f21605e4ca6b3aa613d20e5cbed8ce7f36ee98a48",
+      "changed": false
+    }
+  },
+  "explicitRemaining": [
+    "NOTHING here is a PASS: no target test ran, no guard ran, no private qualification ran, no candidate was admitted and no visible candidate, host, sentinel, B7 or Stage C happened. Every case named here is WRITTEN, NOT EXECUTED.",
+    "The preflight held-header, held-body, ignored-SIGINT and no-later-request CONTROLS are still unwritten; the owner behaviour is corrected (the cancellation settles the startup, the health request has its own wall, the metadata reads carry explicit deadlines and a fresh stop check) but the four named controls of 42/repository2 remain a gap.",
+    "The UNKNOWN terminal case of the runner is still unwritten; the UNKNOWN of the preflight helper is produced by the source (the exhausted 4 s bound) and the case that proves it is still missing.",
+    "The v2 CAPTURE path is still not fully reachable: the synthetic display binding of the double is not a frozen schema valid bundle, so the display OWNER is reachable and proved while the v2 capture publication is not.",
+    "The 26 unapproved temporary helpers of the earlier chain remain NONCOMPLIANT and are neither executed nor used as proof; no prefix cleanup was performed and no new helper was created in this chain. Method custody stays separate from the technical qualification.",
+    "The USER exact scope stays the sixteen approved paths; no new owner, contract, threshold, protocol or registry was introduced and the four pre-existing generated extension edits plus every already dirty document were left alone.",
+    "The previous report of the earlier chain stays where it is and is not rewritten.",
+    "The history is retained: the prior 429 stop, the two refused attempts, the Edit method deviation, the spent operation 313 and its UNKNOWN original exit, the old lateness, NONCOMPLIANT and negative records and the Nov-27 deadline are unchanged."
+  ],
+  "technicalReadiness": false,
+  "behaviorPass": false,
+  "repeatWholeReviewBeforeKnownOmissionsFixed": false,
+  "methodNoncomplianceRetained": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

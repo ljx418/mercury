@@ -37,7 +37,7 @@ import secrets
 import stat
 import struct
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -116,7 +116,7 @@ class ObserverLimits:
     input_bytes: int = 2147483648
     video_samples: int = 65536
     input_bytes_read: int = 4294967296
-    wall_clock_milliseconds: int = 10000
+    wall_clock_milliseconds: int = 15000
     metadata_bytes: int = 16777216
 
     def __post_init__(self):
@@ -176,6 +176,8 @@ class AudioMappingObservation:
     encoded_sha256: str
     pcm_format: str
     channel_layout_sha256: str
+    timing_profile: str = "exact-v1"
+    access_unit_samples: int | None = None
 
 
 def _unsupported(detail, *, cause: str | None = None, predicate_code: str | None = None):
@@ -234,12 +236,21 @@ class _ObservationBudget:
                 predicate_code="t003",            )
 
     def encode(self, value):
+        # Inputs are invocation-owned observation documents, not shared mutable
+        # application state. Bound their exact JSON size before C encoding.
         self.check()
         remaining = self.limits.metadata_bytes
+        encoded_size = 0
+        nodes = 0
 
         def guard(item, depth=0):
-            nonlocal remaining
-            self.check()
+            nonlocal remaining, encoded_size, nodes
+            nodes += 1
+            # Keys and values share one counter across the entire walk.
+            # Poll each container and at most every 256 scalar/key nodes;
+            # validation remains per-node, with no late successful return.
+            if isinstance(item, (dict, list)) or nodes % 256 == 0:
+                self.check()
             if depth > 8:
                 _unsupported(
                     "the observation metadata is too deeply nested",
@@ -247,12 +258,20 @@ class _ObservationBudget:
 
                     predicate_code="t004",                )
             if isinstance(item, str):
-                if len(item) > 128 or any(0xD800 <= ord(character) <= 0xDFFF for character in item):
+                if len(item) > 128:
                     _unsupported(
                         "an observation metadata string is unbounded",
                         cause=OBSERVATION_CAUSE_METADATA_MALFORMED,
 
                         predicate_code="t005",                    )
+                try:
+                    if type(item) is str and item.isascii() and item.isprintable() and '"' not in item and "\\" not in item:
+                        encoded_size += len(item) + 2
+                    else:
+                        encoded_size += len(json.encoder.encode_basestring(item).encode("utf-8"))
+                except UnicodeEncodeError:
+                    _unsupported("an observation metadata string is unbounded",
+                                 cause=OBSERVATION_CAUSE_METADATA_MALFORMED, predicate_code="t195")
                 remaining -= len(item) + 2
             elif isinstance(item, dict):
                 if len(item) > 32:
@@ -262,6 +281,7 @@ class _ObservationBudget:
 
                         predicate_code="t006",                    )
                 remaining -= 2
+                encoded_size += 2 + len(item) + max(0, len(item) - 1)
                 for key, child in item.items():
                     if not isinstance(key, str):
                         _unsupported(
@@ -279,6 +299,7 @@ class _ObservationBudget:
 
                         predicate_code="t008",                    )
                 remaining -= 2
+                encoded_size += 2 + max(0, len(item) - 1)
                 for child in item:
                     guard(child, depth + 1)
             elif type(item) is int:
@@ -289,8 +310,10 @@ class _ObservationBudget:
 
                         predicate_code="t009",                    )
                 remaining -= 1
+                encoded_size += len(str(item))
             elif item is None or type(item) is bool:
                 remaining -= 1
+                encoded_size += 4 if item is None or item is True else 5
             else:
                 _unsupported(
                     "an observation metadata scalar is invalid",
@@ -306,24 +329,19 @@ class _ObservationBudget:
                     predicate_code="t011",                )
 
         guard(value)
-        chunks = []
-        size = 0
-        encoder = json.JSONEncoder(sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-        for text in encoder.iterencode(value):
-            self.check()
-            chunk = text.encode("utf-8")
-            size += len(chunk)
-            if size > self.limits.metadata_bytes:
-                # The ENCODED byte limit was proved: a real exhaustion and
-                # not an invalid budget fact.
-                _unsupported(
-                    "the mapping metadata exceeded its limit",
-                    cause=OBSERVATION_CAUSE_SIZE_EXHAUSTED,
-
-                    predicate_code="t012",                )
-            chunks.append(chunk)
-        encoded = b"".join(chunks)
         self.check()
+        if encoded_size > self.limits.metadata_bytes:
+            _unsupported("the mapping metadata exceeded its limit",
+                         cause=OBSERVATION_CAUSE_SIZE_EXHAUSTED, predicate_code="t012")
+        self.check()
+        # At most 16MiB UTF-8 plus a bounded Unicode buffer (<=4x that size),
+        # rather than millions of Python iterator fragments and clock calls.
+        encoded = json.JSONEncoder(sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+                                   allow_nan=False).encode(value).encode("utf-8")
+        self.check()
+        if len(encoded) != encoded_size or len(encoded) > self.limits.metadata_bytes:
+            _unsupported("the mapping metadata changed while encoding",
+                         cause=OBSERVATION_CAUSE_METADATA_MALFORMED, predicate_code="t196")
         return encoded
 
     def digest(self, label, value):
@@ -1554,6 +1572,8 @@ def observe_container(
     audio_output_sha256: Optional[str] = None,
     audio_output_origin: Optional[Fraction] = None,
     require_single_av: bool = False,
+    _return_serialized: bool = False,
+    _on_serialize=None,
     _budget=None,
 ) -> MappingObservation:
     """Observe the timeline of a self contained container (identity mode)."""
@@ -1598,9 +1618,11 @@ def observe_container(
         extra={"payloads": observed["payloads"], "presentation": observed["presentation"],
                "audioFirstMovieTime": rational_object(observed["audioFirstMovieTime"]) if observed["audioFirstMovieTime"] is not None else None},
     )
-    serialize_mapping_observation(observation, _budget=budget)
+    if _on_serialize is not None:
+        _on_serialize()
+    document = serialize_mapping_observation(observation, _budget=budget)
     budget.check()
-    return observation
+    return (observation, document) if _return_serialized else observation
 
 
 def compare_affine_remux(
@@ -1634,6 +1656,9 @@ _OBSERVATION_HASHES = ("inputPresentationSequenceSha256", "outputPresentationSeq
 _OBSERVATION_KEYS = {"schemaVersion", "transformClass", "streamIndex", "packetCount", "codec", "width", "height",
                      "audioStreamIndex", "audioTimeBase", "audioOrigin", "audioOutputOrigin", "audioOutputSha256",
                      "audioFirstMovieTime", "presentation", "payloads", *_OBSERVATION_RATIONALS, *_OBSERVATION_HASHES}
+_RATIONAL_NUMERATOR_PATTERN = re.compile(r"(?:0|-?[1-9][0-9]*)")
+_RATIONAL_DENOMINATOR_PATTERN = re.compile(r"[1-9][0-9]*")
+_OBSERVATION_SHA_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
 def _strict_rational(value):
@@ -1642,10 +1667,16 @@ def _strict_rational(value):
     numerator, denominator = value["numerator"], value["denominator"]
     if not isinstance(numerator, str) or not isinstance(denominator, str) or len(numerator) > 32 or len(denominator) > 32:
         _unsupported("an observation rational is unbounded", predicate_code="t124")
-    if not re.fullmatch(r"(?:0|-?[1-9][0-9]*)", numerator) or not re.fullmatch(r"[1-9][0-9]*", denominator):
+    if not _RATIONAL_NUMERATOR_PATTERN.fullmatch(numerator) or not _RATIONAL_DENOMINATOR_PATTERN.fullmatch(denominator):
         _unsupported("an observation rational is not canonical", predicate_code="t125")
-    result = Fraction(int(numerator), int(denominator))
-    if rational_object(result) != value:
+    num, den = int(numerator), int(denominator)
+    result = Fraction(num, den)
+    # Canonical spelling was checked above; the normalized pair proves reduction.
+    if type(value) is dict and type(numerator) is str and type(denominator) is str:
+        not_reduced = result.numerator != num or result.denominator != den
+    else:
+        not_reduced = rational_object(result) != value
+    if not_reduced:
         _unsupported("an observation rational is not reduced", predicate_code="t126")
     return result
 
@@ -1657,7 +1688,7 @@ def _strict_integer(value, minimum=0, maximum=9007199254740991):
 
 
 def _strict_sha(value):
-    if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+    if not isinstance(value, str) or _OBSERVATION_SHA_PATTERN.fullmatch(value) is None:
         _unsupported("an observation digest is invalid", predicate_code="t128")
     return value
 
@@ -1694,7 +1725,6 @@ def serialize_mapping_observation(observation, *, _budget=None):
         "presentation": observation.extra.get("presentation"), "payloads": observation.extra.get("payloads"),
     }
     deserialize_mapping_observation(document, _budget=budget)
-    budget.encode(document)
     budget.check()
     return document
 
@@ -1763,8 +1793,13 @@ def deserialize_mapping_observation(document, *, _budget=None):
             _unsupported("the internal observation sample duration is unavailable", predicate_code="t144")
         _strict_integer(payload["byteLength"], 1, budget.limits.input_bytes)
         _strict_sha(payload["sha256"])
-    digest = budget.digest("presentation/v1", presentation)
-    if digest != document["inputPresentationSequenceSha256"] or digest != document["outputPresentationSequenceSha256"] or budget.digest("payload/v1", payloads) != document["samplePayloadSequenceSha256"]:
+    # The complete local document is already size/structure bounded above;
+    # these same components have just passed every strict semantic check.
+    budget.check()
+    digest = mapping_hash("presentation/v1", presentation)
+    payload_digest = mapping_hash("payload/v1", payloads)
+    budget.check()
+    if digest != document["inputPresentationSequenceSha256"] or digest != document["outputPresentationSequenceSha256"] or payload_digest != document["samplePayloadSequenceSha256"]:
         _unsupported("the internal observation digest does not match its sample facts", predicate_code="t145")
     audio = {}
     for key in ("audioTimeBase", "audioOrigin", "audioOutputOrigin", "audioFirstMovieTime"):
@@ -1802,7 +1837,35 @@ def compare_observations(source, target, *, audio_output_sha256=None, audio_outp
     budget = _budget or _ObservationBudget(OBSERVER_LIMITS, time.monotonic() + OBSERVER_LIMITS.wall_clock_milliseconds / 1000)
     left = serialize_mapping_observation(source, _budget=budget)
     right = serialize_mapping_observation(target, _budget=budget)
-    budget.encode([left, right])
+    result = _compare_validated_video(source, target, left, right, budget=budget,
+                                      audio_output_sha256=audio_output_sha256,
+                                      audio_output_origin=audio_output_origin,
+                                      transform_class=transform_class)
+    serialize_mapping_observation(result, _budget=budget)
+    return result
+
+
+def _check_validated_pair(left, right, budget):
+    # Only the strict video/audio observation schemas reach here. Their
+    # deepest fields are list -> row -> rational -> integer, so adding the
+    # pair list stays below depth 8. Each member's scalar/shape bounds have
+    # already been checked in this same call. Do not expose a trusted flag.
+    budget.check()
+    left_size = len(canonical_bytes(left))
+    budget.check()
+    right_size = len(canonical_bytes(right))
+    budget.check()
+    if left_size + right_size + 3 > budget.limits.metadata_bytes:
+        _unsupported("the mapping metadata exceeded its limit",
+                     cause=OBSERVATION_CAUSE_SIZE_EXHAUSTED, predicate_code="t197")
+
+
+def _compare_validated_video(source, target, left, right, *, budget,
+                             audio_output_sha256=None, audio_output_origin=None,
+                             transform_class="affine_remux"):
+    """Same-call validated pairs only; the final receipt validates the result."""
+    budget.check()
+    _check_validated_pair(left, right, budget)
     if not isinstance(transform_class, str) or transform_class not in {"identity", "affine_remux"}:
         _unsupported("the acquisition transform is unsupported")
     added_audio = source.audio_stream_index is None and target.audio_stream_index is not None
@@ -1825,14 +1888,20 @@ def compare_observations(source, target, *, audio_output_sha256=None, audio_outp
         or source.extra.get("audioFirstMovieTime") != target.extra.get("audioFirstMovieTime")
     ):
         _unsupported("an identity acquisition changed stream timing or audio presence")
-    result = deserialize_mapping_observation(right, _budget=budget)
+    # Preserve the public round-trip's normalization without parsing the
+    # same validated target again. Never modify either input observation.
+    result = replace(target, extra={"presentation": right["presentation"], "payloads": right["payloads"],
+                                   "audioFirstMovieTime": right["audioFirstMovieTime"]})
+    for attribute, key in (("audio_time_base", "audioTimeBase"), ("audio_origin", "audioOrigin"),
+                           ("audio_output_origin", "audioOutputOrigin")):
+        setattr(result, attribute, _strict_rational(right[key]) if right[key] is not None else None)
     result.transform_class = transform_class
     result.input_time_base = source.input_time_base
     result.input_origin = source.input_origin
     if audio_output_sha256 is not None or audio_output_origin is not None:
         result.audio_output_sha256 = audio_output_sha256
         result.audio_output_origin = audio_output_origin
-    serialize_mapping_observation(result, _budget=budget)
+    budget.check()
     return result
 
 
@@ -1876,13 +1945,21 @@ def _audio_skip(packet):
     return struct.unpack("<II", data[:8])
 
 
-def observe_audio_container(path, *, stream_index=0, _budget):
+def observe_audio_container(path, *, stream_index=0, _budget, timing_profile="exact-v1",
+                            _return_serialized=False, _on_serialize=None, _with_native_clock=False):
     """Observe one selected native AAC/PCM16 track; vectors are ephemeral.
 
     Decode only this track to establish actual priming/PCM PTS. No resampler,
     media copy, WAV-origin inference, or durable observation file is created.
     """
     import av
+    import sys
+    from .audio_timing import BOUNDED, EXACT
+
+    if timing_profile not in {EXACT, BOUNDED}:
+        _unsupported("unknown audio timing profile", predicate_code="t198")
+    if timing_profile == BOUNDED and sys.byteorder != "little":
+        _unsupported("bounded audio PCM byte order is unsupported", predicate_code="t199")
 
     if not isinstance(_budget, _ObservationBudget):
         _unsupported("audio observation requires the acquisition's original budget", predicate_code="t157")
@@ -1892,7 +1969,7 @@ def observe_audio_container(path, *, stream_index=0, _budget):
     encoded_digest, pcm_digest = hashlib.sha256(), hashlib.sha256()
     decoded_samples, metadata_size = 0, 4
     pcm_format = None
-    layout_sha = None
+    layout_sha, layout_names = None, None
     first_decoded = None
     expected_pcm_time = None
     explicit_leading_skip = 0
@@ -1923,6 +2000,13 @@ def observe_audio_container(path, *, stream_index=0, _budget):
         rate = _strict_integer(context.sample_rate, 1)
         channels = _strict_integer(len(context.layout.channels), 1)
         extra_sha = hashlib.sha256(bytes(context.extradata or b"")).hexdigest()
+        access_unit_samples = None
+        if timing_profile == BOUNDED:
+            from .audio_timing import aac_access_unit_samples
+
+            if codec != "aac":
+                _unsupported("bounded source requires known AAC access units", predicate_code="t200")
+            access_unit_samples = aac_access_unit_samples(bytes(context.extradata or b""), context.profile, rate, channels)
         for packet in container.demux():
             budget.check()
             if packet.stream.index != stream.index:
@@ -1960,17 +2044,17 @@ def observe_audio_container(path, *, stream_index=0, _budget):
                 actual_time = Fraction(frame.pts) * Fraction(frame.time_base)
                 if actual_time != start + Fraction(skip_start, rate):
                     _unsupported("the audio decoder has an unknown priming or delay transform", predicate_code="t168")
-                if expected_pcm_time is not None and actual_time != expected_pcm_time:
+                if timing_profile == EXACT and expected_pcm_time is not None and actual_time != expected_pcm_time:
                     _unsupported("the decoded audio timeline is discontinuous", predicate_code="t169")
                 if codec == "pcm_s16le" and (len(raw) != frame.samples * channels * 2 or duration != Fraction(frame.samples, rate) or skip_start or skip_end):
                     _unsupported("the PCM packet does not have exact one-to-one samples", predicate_code="t170")
                 if frame.samples <= 0 or len(frames) >= budget.limits.video_samples:
                     _unsupported("the decoded audio metadata exceeded its bound", predicate_code="t171")
                 fmt = frame.format.name
-                layout = hashlib.sha256(canonical_bytes([channel.name for channel in frame.layout.channels])).hexdigest()
+                layout = tuple(channel.name for channel in frame.layout.channels)
                 if pcm_format is None:
-                    pcm_format, layout_sha, first_decoded = fmt, layout, actual_time
-                if fmt != pcm_format or layout != layout_sha:
+                    pcm_format, layout_names, layout_sha, first_decoded = fmt, layout, hashlib.sha256(canonical_bytes(layout)).hexdigest(), actual_time
+                if fmt != pcm_format or layout != layout_names:
                     _unsupported("the decoded audio format changes within the selected track", predicate_code="t172")
                 data = frame.to_ndarray().tobytes(order="C")
                 pcm_digest.update(data)
@@ -2005,9 +2089,14 @@ def observe_audio_container(path, *, stream_index=0, _budget):
                     _unsupported("the encoded audio timing or payload structure disagrees", predicate_code="t178")
         result = AudioMappingObservation(stream.index, codec, extra_sha, time_base, origin, rate, channels,
                                          packets, frames, first_decoded, decoded_samples, pcm_digest.hexdigest(),
-                                         encoded_digest.hexdigest(), pcm_format, layout_sha)
-        serialize_audio_observation(result, _budget=budget)
-        return result
+                                         encoded_digest.hexdigest(), pcm_format, layout_sha, timing_profile, access_unit_samples)
+        # The serializer's unconditional strict parser proves the clock and
+        # native AU geometry once, before either return form can leave here.
+        if _on_serialize is not None:
+            _on_serialize()
+        document = serialize_audio_observation(result, _budget=budget, _with_native_clock=_with_native_clock)
+        budget.check()
+        return _audio_with_clock_proof(document, budget) if _with_native_clock else ((result, document) if _return_serialized else result)
     except TimelineProvenanceError:
         raise
     except Exception as error:
@@ -2025,7 +2114,7 @@ _AUDIO_KEYS = {"schemaVersion", "streamIndex", "codec", "codecExtradataSha256", 
                "channelLayoutSha256", "packetSequenceSha256", "decodedSequenceSha256"}
 
 
-def serialize_audio_observation(obs, *, _budget):
+def serialize_audio_observation(obs, *, _budget, _with_native_clock=False):
     if not isinstance(obs, AudioMappingObservation):
         _unsupported("the audio observation has no typed owner", predicate_code="t180")
     document = {"schemaVersion": "navia-audio-observation/internal-v1", "streamIndex": obs.stream_index,
@@ -2035,11 +2124,17 @@ def serialize_audio_observation(obs, *, _budget):
                 "decodedFrames": obs.decoded_frames, "firstDecodedTime": rational_object(obs.first_decoded_time),
                 "decodedSamples": obs.decoded_samples, "pcmSha256": obs.pcm_sha256, "encodedSha256": obs.encoded_sha256,
                 "pcmFormat": obs.pcm_format, "channelLayoutSha256": obs.channel_layout_sha256,
-                "packetSequenceSha256": hashlib.sha256(_budget.encode(obs.packets)).hexdigest(),
-                "decodedSequenceSha256": hashlib.sha256(_budget.encode(obs.decoded_frames)).hexdigest()}
-    deserialize_audio_observation(document, _budget=_budget)
+                "packetSequenceSha256": "0" * 64,
+                "decodedSequenceSha256": "0" * 64}
+    if obs.timing_profile == "bounded-audio-10ms/v3":
+        document["schemaVersion"] = "navia-audio-observation/bounded-v3"
+        document["timingProfile"] = obs.timing_profile
+        document["accessUnitSamples"] = obs.access_unit_samples
+    elif obs.timing_profile != "exact-v1":
+        _unsupported("unknown audio observation profile", predicate_code="t201")
+    parsed, native_clock = _deserialize_serialized_audio(document, _budget)
     _budget.check()
-    return document
+    return (document, parsed, native_clock) if _with_native_clock else document
 
 
 def _strict_audio_transport(document, budget):
@@ -2076,11 +2171,15 @@ def _strict_audio_transport(document, budget):
     return result
 
 
-def deserialize_audio_observation(doc, *, _budget):
-    doc = _strict_audio_transport(doc, _budget)
-    if not isinstance(doc, dict) or set(doc) != _AUDIO_KEYS or doc["schemaVersion"] != "navia-audio-observation/internal-v1":
+def deserialize_audio_observation(doc, *, _budget, _with_native_clock=False):
+    doc, authored_hashes = _audio_observation_input(doc, _budget)
+    bounded = isinstance(doc, dict) and doc.get("schemaVersion") == "navia-audio-observation/bounded-v3"
+    keys = _AUDIO_KEYS | {"timingProfile", "accessUnitSamples"} if bounded else _AUDIO_KEYS
+    if (not isinstance(doc, dict) or set(doc) != keys
+            or (bounded and doc["timingProfile"] != "bounded-audio-10ms/v3")
+            or (not bounded and doc["schemaVersion"] != "navia-audio-observation/internal-v1")):
         _unsupported("the audio observation has an unexpected shape", predicate_code="t187")
-    _budget.encode(doc)
+    if authored_hashes is None: _budget.encode(doc)
     if doc["codec"] not in {"aac", "pcm_s16le"} or doc["pcmFormat"] not in {"fltp", "flt", "s16", "s16p"}:
         _unsupported("the audio observation codec/PCM format is unsupported", predicate_code="t188")
     for key in ("codecExtradataSha256", "pcmSha256", "encodedSha256", "channelLayoutSha256", "packetSequenceSha256", "decodedSequenceSha256"):
@@ -2108,28 +2207,54 @@ def deserialize_audio_observation(doc, *, _budget):
         _budget.check()
         if not isinstance(frame, dict) or set(frame) != {"ordinal", "packetOrdinal", "pts", "samples", "sha256"}:
             _unsupported("the decoded audio observation has an unexpected shape", predicate_code="t192")
-        if _strict_integer(frame["ordinal"]) != ordinal or _strict_rational(frame["pts"]) != next_time:
+        frame_pts = _strict_rational(frame["pts"])
+        if _strict_integer(frame["ordinal"]) != ordinal or (not bounded and frame_pts != next_time):
             _unsupported("the decoded audio observation is discontinuous", predicate_code="t193")
         _strict_integer(frame["packetOrdinal"], 0, len(doc["packets"]) - 1)
         samples = _strict_integer(frame["samples"], 1)
         seen += samples
-        next_time += Fraction(samples, rate)
+        if not bounded: next_time += Fraction(samples, rate)
         _strict_sha(frame["sha256"])
-    if seen != total or hashlib.sha256(_budget.encode(doc["packets"])).hexdigest() != doc["packetSequenceSha256"] or hashlib.sha256(_budget.encode(doc["decodedFrames"])).hexdigest() != doc["decodedSequenceSha256"]:
-        _unsupported("the audio observation count or digest is inconsistent", predicate_code="t194")
     _budget.check()
-    return AudioMappingObservation(index, doc["codec"], doc["codecExtradataSha256"], time_base, origin, rate, channels,
+    packet_digest = authored_hashes[0] if authored_hashes else hashlib.sha256(canonical_bytes(doc["packets"])).hexdigest()
+    frame_digest = authored_hashes[1] if authored_hashes else hashlib.sha256(canonical_bytes(doc["decodedFrames"])).hexdigest()
+    _budget.check()
+    if seen != total or packet_digest != doc["packetSequenceSha256"] or frame_digest != doc["decodedSequenceSha256"]:
+        _unsupported("the audio observation count or digest is inconsistent", predicate_code="t194")
+    if bounded:
+        from .audio_timing import assess_native_clock
+
+        native_clock = assess_native_clock(doc["decodedFrames"], rate, first)
+    _budget.check()
+    result = AudioMappingObservation(index, doc["codec"], doc["codecExtradataSha256"], time_base, origin, rate, channels,
                                     doc["packets"], doc["decodedFrames"], first, total, doc["pcmSha256"], doc["encodedSha256"],
-                                    doc["pcmFormat"], doc["channelLayoutSha256"])
+                                    doc["pcmFormat"], doc["channelLayoutSha256"],
+                                    "bounded-audio-10ms/v3" if bounded else "exact-v1",
+                                    doc["accessUnitSamples"] if bounded else None)
+    if bounded:
+        from .audio_timing import validate_native_geometry
+
+        validate_native_geometry(result)
+    return (result, native_clock if bounded else None) if _with_native_clock else result
 
 
 def compare_audio_observations(pre, post, *, input_video_origin, output_video_origin, _budget):
     """Return actual post PCM movie origin; parent proves resampled WAV separately."""
-    if not isinstance(input_video_origin, Fraction) or not isinstance(output_video_origin, Fraction):
-        _unsupported("audio comparison requires exact observed video origins")
     before = serialize_audio_observation(pre, _budget=_budget)
     after = serialize_audio_observation(post, _budget=_budget)
-    _budget.encode([before, after])
+    return _compare_validated_audio(pre, post, before, after, input_video_origin=input_video_origin,
+                                     output_video_origin=output_video_origin, _budget=_budget)
+
+
+def _compare_validated_audio(pre, post, before, after, *, input_video_origin,
+                             output_video_origin, _budget):
+    """Compare actual pairs validated in this synchronous acquisition call."""
+    _budget.check()
+    if not isinstance(input_video_origin, Fraction) or not isinstance(output_video_origin, Fraction):
+        _unsupported("audio comparison requires exact observed video origins")
+    if pre.timing_profile != post.timing_profile or pre.access_unit_samples != post.access_unit_samples:
+        _unsupported("audio observation profile mismatch", predicate_code="t202")
+    _check_validated_pair(before, after, _budget)
     for field in ("codec", "codecExtradataSha256", "sampleRate", "channels", "pcmFormat", "channelLayoutSha256",
                   "decodedSamples", "pcmSha256", "encodedSha256"):
         if before[field] != after[field]:
@@ -2144,13 +2269,13 @@ def compare_audio_observations(pre, post, *, input_video_origin, output_video_or
             for field in ("ordinal", "byteLength", "sha256", "duration", "skipStart", "skipEnd"):
                 if left[field] != right[field]:
                     _unsupported("the mux changed an encoded audio access unit")
-            if _strict_rational(left["pts"]) - input_video_origin != _strict_rational(right["pts"]) - output_video_origin:
+            if not _same_validated_movie_time(left["pts"], right["pts"], input_video_origin, output_video_origin):
                 _unsupported("the mux changed encoded audio movie timing")
         for left, right in zip(pre.decoded_frames, post.decoded_frames):
             for field in ("ordinal", "packetOrdinal", "samples", "sha256"):
                 if left[field] != right[field]:
                     _unsupported("the mux changed actual decoded audio samples")
-            if _strict_rational(left["pts"]) - input_video_origin != _strict_rational(right["pts"]) - output_video_origin:
+            if not _same_validated_movie_time(left["pts"], right["pts"], input_video_origin, output_video_origin):
                 _unsupported("the mux changed decoded audio movie timing")
     # PCM packetization may differ, but exact per-sample PCM length/hash and
     # continuous native sample clocks above prove its one-to-one sample map.
@@ -2169,6 +2294,7 @@ def build_mapping_receipt(
     output_video_sha256: str,
     probe_identity_sha256: str,
     remux_identity_sha256: str,
+    audio_timing: dict | None = None,
     _budget=None,
 ) -> Dict[str, Any]:
     """Build the frozen mapping receipt of one observed acquisition.
@@ -2230,6 +2356,13 @@ def build_mapping_receipt(
         "audioOutputOrigin": rational_object(observation.audio_output_origin) if has_audio else None,
         "audioOutputSha256": observation.audio_output_sha256 if has_audio else None,
     }
+    if audio_timing is not None:
+        from .audio_timing import MAPPING_VERSION, POLICY_ID, validate_summary
+
+        if not has_audio:
+            _unsupported("bounded mapping requires actual audio", predicate_code="t203")
+        validate_summary(audio_timing, observation.audio_output_origin)
+        receipt.update(schemaVersion=MAPPING_VERSION, policyId=POLICY_ID, audioTiming=audio_timing)
     if _budget is not None:
         _budget.encode(receipt)
         _budget.check()
@@ -2249,3 +2382,46 @@ def timeline_mapping_from_receipt(receipt: Dict[str, Any]) -> Dict[str, Any]:
         "sourceDuration": dict(receipt["movieDuration"]),
         "mappingReceiptSha256": contract_canonical_hash(receipt),
     }
+
+
+@dataclass(frozen=True)
+class _AuthoredAudioDocument:
+    document: dict
+    budget: _ObservationBudget
+    digests: tuple[str, str]
+
+
+def _deserialize_serialized_audio(document, budget):
+    # Both placeholders have the exact ASCII width of the computed hashes.
+    # Bound the whole invocation-owned document before hashing either vector.
+    budget.encode(document)
+    packet_digest = hashlib.sha256(canonical_bytes(document["packets"])).hexdigest()
+    budget.check()
+    frame_digest = hashlib.sha256(canonical_bytes(document["decodedFrames"])).hexdigest()
+    budget.check()
+    document["packetSequenceSha256"], document["decodedSequenceSha256"] = packet_digest, frame_digest
+    return deserialize_audio_observation(_AuthoredAudioDocument(document, budget, (packet_digest, frame_digest)),
+                                         _budget=budget, _with_native_clock=True)
+
+
+def _audio_observation_input(value, budget):
+    if type(value) is not _AuthoredAudioDocument:
+        return _strict_audio_transport(value, budget), None
+    if value.budget is not budget:
+        raise ValueError("authored audio document belongs to another budget")
+    budget.check()
+    return value.document, value.digests
+
+
+def _same_validated_movie_time(left, right, input_origin, output_origin):
+    if left == right:
+        return input_origin == output_origin
+    return _strict_rational(left) - input_origin == _strict_rational(right) - output_origin
+
+
+def _audio_with_clock_proof(serialized, budget):
+    from .audio_timing import _NativeClockProof
+
+    document, parsed, clock = serialized
+    proof = _NativeClockProof(parsed, parsed.packets, parsed.decoded_frames, budget, clock) if clock is not None else None
+    return parsed, document, proof

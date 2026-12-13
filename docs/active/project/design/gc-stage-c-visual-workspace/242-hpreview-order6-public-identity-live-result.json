@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "navia-order6-real-transport-closeout/v1",
+  "runId": "hpreview-o6-public-identity-live-20261213T045734Z",
+  "planSha256": "6f511ab4134f83ab8e68dbcb082ff9fe1b6e1df61913d34cf3948b088a291f09",
+  "reviewSha256": "f381531296d0d60a9923c96d813d66af7a0bb4b7af423e4c7b30f08c4ad648fb",
+  "debitSha256": "604947a50968a59d1713e5a31f5943bf4ae39812e06141af9656a5340064c6d0",
+  "supervisorExitCode": 1,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-real-transport-supervisor-result/v1",
+    "runId": "hpreview-o6-public-identity-live-20261213T045734Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": true,
+    "failurePhase": null,
+    "operation": {
+      "schemaVersion": "navia-order6-real-transport-worker/v1",
+      "status": "refused",
+      "phase": "identity",
+      "ownedProcessesClosed": true,
+      "browserIsolationProved": false,
+      "brokerRuntimeBound": false,
+      "runtimeResult": null,
+      "effects": {
+        "runtimeStarts": 0,
+        "browserStarts": 0,
+        "publicIdentityRequests": 1,
+        "brokerRequests": 0,
+        "privateClaims": 0,
+        "providerRequests": 0,
+        "graphRequests": 0,
+        "publications": 0,
+        "uploads": 0,
+        "videoNavigations": 0,
+        "ordinaryAcquisitions": 0,
+        "asrRequests": 0,
+        "retries": 0,
+        "cookieReadAttempts": 0
+      },
+      "runtimeStartup": null,
+      "publicIdentityOutcome": "json_refused",
+      "observedRequests": {
+        "metadataSends": null,
+        "mediaSends": null
+      }
+    }
+  },
+  "identityRefusalCause": "json_decoder_refusal_detail_unobserved",
+  "realTransportReached": false,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false,
+  "activatesAnyOperation": false
+}

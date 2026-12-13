@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "navia-prelaunch-timing-correction/v1",
+  "runId": "h-preview-B5-20261127T101131740Z-e2931450e789",
+  "planSha256": "738059f3de23b3645dc8cca2f72f144b844a74dfeb3602c04b3e514cd4c75b46",
+  "sourceCorrectionSha256": "f2b6c1d7e21a04f40ffea3f71e3b389fa18fa203af705acba19f42cd8a25d6cb",
+  "originalActivatedAtUtc": "2026-11-27T10:16:20.565Z",
+  "originalStopAtUtc": "2026-11-27T11:10:00Z",
+  "correctedStopAtUtc": "2026-11-27T11:05:00Z",
+  "parentConsumed": true,
+  "childConsumed": false,
+  "parentReconsumeAllowed": false,
+  "reason": "Preserve actualtooearlyactivation andfailedadmission; shortenstoponly to fit original50min. Noidentity/time/budgetreset.",
+  "stagePass": false
+}

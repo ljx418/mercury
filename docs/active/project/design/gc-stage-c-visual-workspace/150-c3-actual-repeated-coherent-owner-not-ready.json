@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-c3-actual-repeated-coherent-owner-not-ready/v1",
+  "atUtc": "2026-11-24T02:31:06.876Z",
+  "actualMessageId": "msg_ab13dfbf382c",
+  "taskId": "task_40b4ebd598c3",
+  "dispatchId": "ctx_c612401c3162",
+  "verdict": "PARTIAL_NOT_READY",
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/147-c3-coherent-owner-actual-whole-source-hold.json",
+  "all24GuardReportPinsStillMatch": true,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "findings": [
+    {
+      "id": "A",
+      "severity": "HIGH",
+      "refs": "task_store.py5373-5558,3679-3683;concept_graph.py2786-2798;test6242-6254,6347-6363,7493-7646",
+      "defect": "ParallelPATCHpredicate omitsoriginalsource/adapter/head epoch/exactgraphowner; graphGET discardsverifiedobject; tests still pre-requestdrift"
+    },
+    {
+      "id": "B",
+      "severity": "HIGH",
+      "refs": "task_store.py4362-4409,5759-5787;concept_graph.py3518-3539,3605-3614;operation.schema196-216",
+      "defect": "Recovery canwriteexpiryfailurecode oncancelledstate violatingnullcontract; failureSQL noexpectedworker/token/intentguard"
+    },
+    {
+      "id": "C",
+      "severity": "HIGH",
+      "refs": "task_store.py4785-4897,4997-5048;concept_graph.py3997-4017,4186-4223,3551-3589,3257-3286;test5783-5860,6595-6643",
+      "defect": "Exactgraphpath/hash/reservation notfenced; layoutactualbyte/saveproofmissing; operation/recovery effectsoutsidefence; PATCHrefusalcompletion lacksdeferredpurgeretry; custodytests fail exactbytes/reservation/barrierproof"
+    }
+  ],
+  "kept": [
+    "Atomic successfulwire receipt before reserve",
+    "Actual frozen capacityrefusalmapping",
+    "Existing noresend/observedfacts/registration/historical controls",
+    "ScopedPython110/direct0 reported andunchangedTS22/typecheck"
+  ],
+  "coordinatorActualReadOnlyConfirmation": [
+    "Recovery retainscancelledstate whileassigningexpiryfailurecode",
+    "failSQLWHEREonlyoperationID",
+    "cleanupfence comparesowner/generation/semantic beforeeffects butnotallrequiredidentity"
+  ],
+  "repeatProcessStop": true,
+  "newSourceOrTestDispatchAllowed": false,
+  "decisionDocument": "docs/active/project/design/gc-stage-c-visual-workspace/151-c3-repeated-repair-owner-decision.md",
+  "materialDecision": "Implementationownership/executionmode after repeatedsamecause, not newproductpurpose or ordinarybugscope",
+  "stagePass": false,
+  "v3Pass": false,
+  "historyRetained": true
+}

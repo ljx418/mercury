@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "navia-hpreview-post-v101-offline-result/v1",
+  "status": "reviewed_offline_ready",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v101-offline-approval.json",
+    "sha256": "159f0c162db23f6bf16517dc7f0d44e95a9805aadf12a286dca93b84ed13165b"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v101-execution-closeout.json",
+    "sha256": "09b178e86441ddcb8ed53416c91c77cb95896009c224d275fb7be9888f87cfe7"
+  },
+  "nextAdmissionRequest": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v101-admission-request.md",
+    "sha256": "0640d86c4d2e39274143f15d0e103d6d4ffe5d0bf8b2c4a98179894db6894cd6"
+  },
+  "acceptedSourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "2dd7135c06d627d929e462729ce1a40f631869f8475fd1c84f19bcf81c86e409",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "93673c64ee713c8e810d26bcb8b9443c7dc0988beedf244c109aa5f49c2405af",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "1621ac1c0c167c3bdcc40bc8566afc18f7abd2e2c7099ae69397b76cbc0768f1",
+    "scripts/verify_v3_execution_control.py": "98507cb92fd4aa60a1d339a2d0f5f5b9b07deaaab7155ca4854f6396e8760b60",
+    "scripts/verify_v3_stage_packet.py": "45a76a4830139b88f880ac6f165b321c344be2a38629b46ec4a08ad49dde9ede"
+  },
+  "checks": {
+    "targetedDisconnectedNode": {
+      "passed": 13,
+      "failed": 0,
+      "command": "unshare --user --map-current-user --net /usr/bin/node --test --test-name-pattern='V101 post-display combination|V101 runner cleanup readback|delegated graph uses the product UI exactly once|the combination profile runs the full primary flow|public terminal failure codes are stable|owned machine receipt facts and seek refusal' scripts/stage_b_b5_3/test/human_preview.node-test.mjs scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+    },
+    "closedV6FailureCodePairs": 4,
+    "forbiddenGovernanceVariantsRejected": 14,
+    "governanceControlsPassed": true,
+    "fullSuiteRun": false
+  },
+  "review": {
+    "independent": true,
+    "agentId": "01a25f7f-effe-7bb2-b1c5-e87eda504880",
+    "result": "OFFLINE_READY",
+    "initialFindingsClosed": [
+      "cleanup_readback_cannot_replace_first_refusal",
+      "retry_refusal_boolean_not_numeric"
+    ]
+  },
+  "historicalRootCause": "unknown",
+  "actualCandidateClosureVerified": false,
+  "realOperationActivated": false,
+  "externalActions": {
+    "browser": 0,
+    "provider": 0,
+    "cookie": 0,
+    "runtime": 0,
+    "realMedia": 0,
+    "publicMetadata": 0
+  },
+  "stagePass": false
+}

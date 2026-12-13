@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-hpreview-post-v102-observed-scope/v1",
+  "decision": "用户已批准后续方案执行。",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v102-observed-candidate.md",
+    "sha256": "00f2fcf6eb21a869d126113b01ee6ffb4cea08fecb12b588dc11a037c020ead0"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v102-execution-closeout.json",
+    "sha256": "950d5ac3f631ef4d432225ad883c8e15b80333bf981195e2219c039fce6f7eee"
+  },
+  "causalResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v102-causal-result.json",
+    "sha256": "c831fcee9b4a8f2e023f18c9c648e1fcc848181deb2574a0f0f1ccaa6323966d"
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs"
+  ],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "allowedProductFiles": [],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselineSourcePins": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "93673c64ee713c8e810d26bcb8b9443c7dc0988beedf244c109aa5f49c2405af",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "07eddd271b22f71d1ecb6be5b5aaf8cfb2cf9ef3ccd73eda0e509764c029c7fe",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "bad03ffd10171ed0d2138d61b6607ccf34f0205452b1b7b567e300bbf649bd98",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "92973950f5430c913456b135119e766fe6ac9c16ac656e1b336215de7352a6e0",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "b7f3ececb44372ea4d9c5830b2c0ecb2886e480d360b2adb2ab94c5d34a5012b",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "3f6b96eec3c31172e7f6b03e920925d815acc6c894311ce99c95e594f6d8a919",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "9f899641ae4daec1a21a174f422d4476f36768cdda689fdd3e41757652ed1752",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "9aafc66c76822a026ac3d348fbaad824a75192f35c717f032aa136b8abe28abd",
+    "scripts/verify_v3_execution_control.py": "eb8c14ff52a35264fceeb2387804d218bbcd885e6c9e9e1a85118dfa7cd6e2d2",
+    "scripts/verify_v3_stage_packet.py": "f2658049861ecccd40b7579dc080d5d367ada8c2b7324403f0835e4f35144aec"
+  },
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

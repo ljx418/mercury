@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+// @ts-expect-error The standalone E2E fixture is JavaScript; importing its projector does not run it.
+import { projectPlayerTrace } from "../e2e/v3-b6ae-local-player.mjs";
 import {
   cleanupLegacyInjectedPanel,
   createPageContextMessageHandler,
@@ -6,6 +8,7 @@ import {
   initializeContentBridge,
   IN_PAGE_LAUNCHER_ID,
   IN_PAGE_SIDEBAR_HOST_ID,
+  isMediaSeekToken,
   JUMPBACK_MESSAGE_TYPE,
   LEGACY_INJECTED_HOST_ID,
   MEDIA_COLLECT_CONTEXT_MESSAGE_TYPE,
@@ -18,6 +21,9 @@ import {
 describe("source-bound display playback messages", () => {
   const source = "portal:bilibili:BV1ZpYd66ELP:41828944992:p1";
   const initialHref = "https://www.bilibili.com/video/BV1ZpYd66ELP";
+  const command = { type: MEDIA_SEEK_MESSAGE_TYPE, seconds: 0.7, expectedSourceIdentity: source };
+  const observe = (seekToken: unknown) => ({ type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: source, observeSeek: true, seekToken });
+  const refused = { ok: false, failureCode: "V3_MEDIA_PLAYBACK_UNAVAILABLE" };
 
   function player() {
     const nativeDocument = document.implementation.createHTMLDocument("Owned portal fixture");
@@ -52,6 +58,14 @@ describe("source-bound display playback messages", () => {
       expect(handler(message, {} as chrome.runtime.MessageSender, resolve)).toBe(true);
     });
     return { doc, state, video, handler, send, writeState, writePosition, navigate: (value: string) => { href = value; } };
+  }
+
+  async function sendCommand(fixture: ReturnType<typeof player>) {
+    const response = await fixture.send(command) as { ok: boolean; value?: { seekToken?: unknown } };
+    expect(response.ok).toBe(true);
+    const token = response.value?.seekToken;
+    if (!isMediaSeekToken(token)) throw new Error("Missing fixture command token");
+    return { response, token };
   }
 
   it.each([MEDIA_SEEK_MESSAGE_TYPE, MEDIA_READ_PLAYBACK_MESSAGE_TYPE])("checks a matching source synchronously for %s", (type) => {
@@ -94,12 +108,151 @@ describe("source-bound display playback messages", () => {
 
   it("does not return new-part playback after an accepted seek to the old part", async () => {
     const fixture = player();
-    expect(await fixture.send({ type: MEDIA_SEEK_MESSAGE_TYPE, seconds: 0.7, expectedSourceIdentity: source })).toMatchObject({ ok: true });
+    const { token } = await sendCommand(fixture);
     fixture.navigate(`${initialHref}?p=2`);
-    expect(await fixture.send({ type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: source })).toMatchObject({
+    expect(await fixture.send(observe(token))).toMatchObject({
       ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE",
     });
+    fixture.navigate(initialHref);
+    expect(await fixture.send(observe(token))).toMatchObject(refused);
     expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+
+  it.each(["https://www.bilibili.com/", "http://127.0.0.1/player"])("does not use the startup URL on the live unsupported route %s", async (route) => {
+    const fixture = player();
+    const { token } = await sendCommand(fixture);
+    fixture.navigate(route);
+    // Leave the old script and player intact so only the live URL distinguishes this source.
+    const identityRefusal = { ok: false, failureCode: "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE" };
+    expect(await fixture.send(command)).toMatchObject(identityRefusal);
+    expect(await fixture.send(observe(token))).toMatchObject(identityRefusal);
+    expect(await fixture.send({ type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE })).toMatchObject({ ok: true });
+    fixture.navigate(initialHref);
+    expect(await fixture.send(observe(token))).toMatchObject(refused);
+    expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+
+  it.each([
+    { label: "the video before the first read (queued records)", ancestor: false, priorRead: false, deliver: false },
+    { label: "the video between reads (delivered records)", ancestor: false, priorRead: true, deliver: true },
+    { label: "an ancestor between reads (queued records)", ancestor: true, priorRead: true, deliver: false },
+  ])("refuses detach-and-restore of $label", async ({ ancestor, priorRead, deliver }) => {
+    const fixture = player();
+    const root = fixture.doc.createElement("div");
+    root.id = "bilibili-player";
+    fixture.doc.body.append(root);
+    root.append(fixture.video);
+    const { token } = await sendCommand(fixture);
+    if (priorRead) expect(await fixture.send(observe(token))).toMatchObject({ ok: true });
+    const detached = ancestor ? root : fixture.video;
+    const parent = detached.parentNode!;
+    const replacement = fixture.doc.createElement(detached.tagName);
+    detached.replaceWith(replacement);
+    replacement.replaceWith(detached);
+    if (deliver) await Promise.resolve();
+    expect(fixture.video.isConnected).toBe(true);
+    expect(fixture.video.currentTime).toBe(0.7);
+    expect(await fixture.send(observe(token))).toMatchObject(refused);
+    expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+
+  it("ignores unrelated DOM changes without weakening the bound read", async () => {
+    const fixture = player();
+    const { token } = await sendCommand(fixture);
+    const unrelated = fixture.doc.createElement("div");
+    fixture.doc.body.append(unrelated);
+    unrelated.remove();
+    expect(await fixture.send(observe(token))).toMatchObject({ ok: true });
+  });
+
+  it("disconnects the expiry and supersession observer even when there is no readback", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const disconnect = vi.spyOn(MutationObserver.prototype, "disconnect");
+    try {
+      const fixture = player();
+      const { token: first } = await sendCommand(fixture);
+      const { token: second } = await sendCommand(fixture);
+      expect(disconnect).toHaveBeenCalledTimes(1);
+      expect(await fixture.send(observe(first))).toMatchObject(refused);
+      await vi.advanceTimersByTimeAsync(5_000);
+      expect(disconnect).toHaveBeenCalledTimes(2);
+      expect(await fixture.send(observe(second))).toMatchObject(refused);
+    } finally {
+      disconnect.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it("rejects missing, forged and wrong-document tokens without revoking a current command", async () => {
+    const fixture = player();
+    const otherDocument = player();
+    const { token } = await sendCommand(fixture);
+    const { seekToken: _missing, ...missingToken } = observe(undefined);
+    for (const invalid of [missingToken, observe(null), observe("bad"), observe("0".repeat(32))]) {
+      expect(await fixture.send(invalid)).toMatchObject(refused);
+    }
+    expect(await otherDocument.send(observe(token))).toMatchObject(refused);
+    expect(await fixture.send(observe(token))).toMatchObject({ ok: true, value: { currentTimeSeconds: 0.7 } });
+    expect(otherDocument.writePosition).not.toHaveBeenCalled();
+    expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+  });
+
+  it("expires a token independently of the playback time", async () => {
+    const fixture = player();
+    const clock = vi.spyOn(performance, "now").mockReturnValue(0);
+    try {
+      const { token } = await sendCommand(fixture);
+      clock.mockReturnValue(3_000);
+      expect(await fixture.send(observe(token))).toMatchObject({ ok: true });
+      clock.mockReturnValue(5_000);
+      expect(await fixture.send(observe(token))).toMatchObject(refused);
+      expect(fixture.writePosition).toHaveBeenCalledExactlyOnceWith(0.7);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("preserves a token on pre-write refusal but revokes it when a later write moves playback and throws", async () => {
+    const fixture = player();
+    const { token } = await sendCommand(fixture);
+    expect(await fixture.send({ ...command, seconds: 3 })).toMatchObject({ ok: false, failureCode: "V3_MEDIA_SEEK_INVALID" });
+    expect(await fixture.send(observe(token))).toMatchObject({ ok: true });
+    const original = Object.getOwnPropertyDescriptor(fixture.video, "currentTime")!;
+    Object.defineProperty(fixture.video, "currentTime", {
+      ...original,
+      set: (seconds: number) => {
+        fixture.writePosition(seconds);
+        throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE: Fixture refused after write.");
+      },
+    });
+    expect(await fixture.send({ ...command, seconds: 1.2 })).toMatchObject(refused);
+    expect(fixture.video.currentTime).toBe(1.2);
+    expect(await fixture.send(observe(token))).toMatchObject(refused);
+    expect(fixture.writePosition.mock.calls).toEqual([[0.7], [1.2]]);
+  });
+
+  it("projects live bridge replies and requests into a token-free fixture trace", async () => {
+    const fixture = player();
+    const collect = { type: MEDIA_COLLECT_CONTEXT_MESSAGE_TYPE };
+    const context = await fixture.send(collect) as { value: { part: object } };
+    const { response, token } = await sendCommand(fixture);
+    const request = observe(token);
+    const observed = await fixture.send(request);
+    const trace = [
+      projectPlayerTrace(collect, { ...context, value: { ...context.value, part: { ...context.value.part, seekToken: token } } }),
+      projectPlayerTrace(command, response),
+      projectPlayerTrace(request),
+      projectPlayerTrace(request, observed),
+      projectPlayerTrace(request, { ...refused, error: `not for diagnostics: ${token}` }),
+    ];
+    expect(trace[0].response.value.part.index).toBe(1);
+    expect(trace[1].message.seconds).toBe(0.7);
+    expect(trace[3].response.value.currentTimeSeconds).toBe(0.7);
+    expect(trace[4].response).toEqual(refused);
+    const serialized = JSON.stringify(trace);
+    expect(serialized).not.toContain(token);
+    expect(serialized).not.toContain("seekToken");
+    expect(serialized).not.toContain("observeSeek");
   });
 
   it("leaves legacy messages without an expected source unchanged", async () => {

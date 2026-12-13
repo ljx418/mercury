@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-hpreview-v99-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v99-conditional-approval.json",
+    "sha256": "aee3655701d60c43549ffec3ee0aa7fa16b7cc75babf94e20a358bab539ee8e6"
+  },
+  "independent": true,
+  "reviewerAgentId": "01a25e9d-f3bf-7dd3-9e86-fe9887a064f6",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "ce683401c64bb9481de54dad7db0ddaa2a7713654ebe5985d39c131edb3c1f5a",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/lib/execution_closure.mjs": "2d845f2778aa9a9318877878201932cab48f83d94ad4b23e54184e5a6450ef2c",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "558dcc5cf988bb6cb8bc306fdd5b36252a7ff925c3536a4259ba95822f33bf44",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "b5cb7816e6b4319f1799e4ada58ee92945207a7bd5ce352c89b27610d202765b",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "70b0cc8edf47fb237f8b8df557dec5d882a6cd30988f2c4c22d484d9a02554eb",
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "1919a2b56521a263cfb41d2b79250b8327d9ccc191eb9de2cd2698a0400d5b18",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "a971e26315a1d49538a8352d6ed2ab2a6ecee0769fe19bef9280dd7fd7ae4119",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "099e33f60ec125bd02ca8e2036f91eff35f7591d9cdfeb99aa7139d5208b976e",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "692857b11d6de1db8be458a3501563dd8e1fbfb7590dfac3defe748416769ab1",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "3a6fab601b4fad07a081a87b8b7b62896e2011fc804b26b2bf47d167ca93b422",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "266c94a304cb23977ca0223960a25a3d698947cd9dbbfcae63b5315a33fc926f",
+    "scripts/verify_v3_execution_control.py": "2302370110da09f5e3b427894013e3675aa9c6a85a510dd6505edb226264ecde",
+    "scripts/verify_v3_stage_packet.py": "3cf3e8345c422625b48ccc5b9c9be36ea985dd638e12b3eaf21582021a341c04",
+    "services/local-runtime/navia_runtime/app.py": "cc5c1e9c98d42be10043d23fc75b4fa482eca0d4c0e8570a00c1a98cb9e03b27",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "e019031e63d7062a74760df2aa4891d0841a5b893fc7d991a73f88ce6a407776",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py": "85d841067e33a81607c658fd0dbd83ae92748f9bcbec8ba5dc63475a19aba990",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/strict_graph_preview.py": "45fe9826022ecb304fdd0a830fd2224bb36df767b9260e01dd517218cddc96de",
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py": "b250a34d0a6bf50e5765d9647377ae62f6ec6ed62c02c92512a921139e0708c7",
+    "services/local-runtime/navia_runtime/modules/media_companion/task_store.py": "3d793273613160928a9b7268900e62824c1253afa686a95c9ac0779905a0e160",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": "b30020acb27ab71d7be83c78448dd109d13327ef772426b6b35860150b71ada6"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+    "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 4530439
+      }
+    }
+  }
+}

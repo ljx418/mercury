@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "navia-hpreview-v104-execution-closeout/v1",
+  "status": "closed_no_complete_human_preview",
+  "runId": "gc-b6b-20261211T045932Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v104-reviewed.json",
+    "sha256": "e2b8f22409981ef1aec27b081ebaf828bca536f0b3b472d6fd8acebe48f38259"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v104-independent-review.json",
+    "sha256": "f4296934de2b16331c7d9827b63fece3d1dd69a035b4c8e6eeae823e7a35f951"
+  },
+  "sourceFreeze": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-11-r104.json",
+    "sha256": "2e58015864ae5433f8747e44bb08b79f69ba40e2001791a74928f46fbce69ec6"
+  },
+  "proof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-pin-proof.json",
+    "sha256": "7e12c101d7eafc273f879a62cb5db9454dbe16863c398ffb946fc9a24801022b"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-plan-r2.json",
+      "sha256": "2a67cfe556cf1ec4c98c56efb7f3ee76da12d3a9fcbbb92083e63a9269279e94"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-review-r2.json",
+      "sha256": "b6c78011b894882f659dbfece6e87fc96c43fb2071aeb04e841e3b6a7657dbd9"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T045312Z/qualification.json",
+      "sha256": "5bb5b3aa6b357240c77c1c7059f9bc70d2a1fe1dd93b9e9775621ba0b9b234de"
+    }
+  },
+  "strictSyntheticQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "controller": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261211T045932Z/controller-exit.json",
+    "sha256": "e6aba1688cbccb9e148b503a95feca01a10183a0e30da61199438e30fb8faaa5"
+  },
+  "previewTerminal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T045932Z/preview-terminal.json",
+    "sha256": "d4a2728f7a75df0835a4720bbf576f23ce89ecf63adc0e6f01ed0d60a68cfdde"
+  },
+  "terminalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T045932Z/PAYLOAD_MANIFEST.sha256",
+    "sha256": "3aa9bbb9f0f039291b03abe7adaff6f5d7b585d27bc25c95b108126c9e13db52"
+  },
+  "order6Refusal": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T045932Z/order6-refusal.json",
+    "sha256": "a1e6f396e58a8f39bf3f52e13872633219fedc064d0a12f54fefeded7a5aee1a"
+  },
+  "order6RefusalManifest": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T045932Z/ORDER6_REFUSAL.sha256",
+    "sha256": "4de83c2551f99b6b0579a4a42f3602b4e24a50d38a70aafcc330cdd4fa822d9e"
+  },
+  "disposal": {
+    "rootAbsent": true,
+    "stagingAbsent": true,
+    "stagedCredentialAbsent": true,
+    "hostBuildUnchanged": true,
+    "ownedBrowserScratchRemoved": true,
+    "verifiedAtUtc": "2026-12-11T05:06:10.397Z",
+    "withinOriginalCutoff": true
+  },
+  "actual": {
+    "preflightPassed": true,
+    "primaryFullEverReady": true,
+    "secondaryAttemptObserved": true,
+    "secondaryCoreEverReady": false,
+    "desktopDelivery": false,
+    "desktopManifestVerified": false,
+    "publicFailureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+    "secondaryFirstRefusal": {
+      "stage": "source_qualification",
+      "category": "source_unavailable",
+      "qualificationEvidence": "valid"
+    },
+    "ledgerProviderCalls": 3,
+    "requestTotalsKnown": false,
+    "controllerExitCode": 1
+  },
+  "finishedAtUtc": "2026-12-11T05:05:32.004Z",
+  "localSlotSpent": true,
+  "operationSlotSpent": true,
+  "retryAllowed": false,
+  "stagePass": false
+}

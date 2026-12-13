@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-successor-offline-workcard.md",
+  "allowedProductFiles": [],
+  "allowedTestFiles": [
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/lib/post_v74_qualification.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "newSourceFiles": [
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+    "scripts/stage_b_b5_3/lib/post_v74_qualification.mjs",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-successor-offline-workcard.md": "63305866b1ee574a66d56efa0db267054a808921cb32f94d872a446481aae0d3",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-successor-admission-design.md": "d5fc868f2adf4069ff366c1f266d8a3b3be53616a05096ec8a371874928fcaeb",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-cancellation-result.json": "0eea59b4bb72d99bcb1f414356725543c0dc674414603f451841538cfedd5105",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "dcfd672ca5e55d2b74aea9df6440c0ce3673abbf5acf5934b76c7d6c5efae11c",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "342e8d51bb5602c85fedb1e2536a504634495ecd420c52e801209020c5e1cd29",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "f85c0f2ccd94887c2da1fbad8795c779097282be26c49f625d5f4d07a476f805",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "ae3054f1db421facb8c0b53f4e2bfb62ddeccd49bacd81ef8cb1bab31f442489",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs": "7942b368a4a7684135bcd16911542d3afb1e3e4a861d6e35e3136a0a3eb17cbf",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "657bb196ea13bbd842ddf29b6e00b8537a5e60e9fb152a4463ae84fbeec9f756",
+    "scripts/test_verify_v3_execution_control.py": "fc266214c459f46f671396e39fd1c3926fd23f966f83ac7dfebe5757684678d8",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8880c4a5231dde2afd310e67e945aa5c8d967cd78aa669c5c50ac258ed50072c",
+    "scripts/verify_v3_execution_control.py": "3c13e3df275f11902b8b331fcba0e358f4be11f3321aa7c3f2706052e8050182",
+    "scripts/verify_v3_stage_packet.py": "6ec15725d4753a4af9ea07d671ecf7dfca206c7c495d4a537bd432cda0f80d9c",
+    "docs/active/project/design/v3-execution-control.json": "984c3d9572f6000a0c74742602c6a9386530ed31e311c90483a1e07650bf0454",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "dc754ffbe49a05a40077d3e36b237a4854e6fed1769a84e030873c304ab60228",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "f1caf65f90f9fe4f11d63eeb374f1b01da8be41f01fade2c5411af5ff6a8d68c"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "authorizationId": "authorization-hpreview-c3b-20261207T122230Z",
+    "retryAllowed": false
+  },
+  "basis": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/preview-terminal.json",
+      "sha256": "1d8001dff418d350ed7dfb3afc7989faf5b949d9b3e491d2ccf05ba0cd4ddc88"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T122230Z/controller-exit.json",
+      "sha256": "adbe4b79bcf7438b32798c2fa0a2402bc9e1c87590c199b55b349c22adab501e"
+    },
+    "cancellationObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/cancellation-observation.json",
+      "sha256": "bae7caaf5dd2e234ab04b95179f2b88addae700773e3be9457cff514bab1013d"
+    }
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": true,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "publicMetadataRequestsMaximum": 0
+  },
+  "newOperationAllowed": false
+}

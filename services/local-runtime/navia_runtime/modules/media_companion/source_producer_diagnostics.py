@@ -110,6 +110,11 @@ REFUSAL_PENDING_PROOF_OBSERVATION_BUDGET_EXHAUSTED = "pending_proof_observation_
 
 # mapping finalization
 REFUSAL_MAPPING_PROOF_FAILED = "mapping_proof_failed"
+REFUSAL_MAPPING_PROOF_TIME_EXHAUSTED = "mapping_proof_time_exhausted"
+REFUSAL_MAPPING_PROOF_SIZE_EXHAUSTED = "mapping_proof_size_exhausted"
+REFUSAL_MAPPING_PROOF_INVALID_STATE = "mapping_proof_invalid_state"
+REFUSAL_MAPPING_ARTIFACT_UNAVAILABLE = "mapping_artifact_unavailable"
+REFUSAL_MAPPING_CACHE_BINDING_FAILED = "mapping_cache_binding_failed"
 REFUSAL_MAPPING_NOT_BOUND = "mapping_receipt_not_bound"
 
 # callback dispatch
@@ -123,6 +128,16 @@ REFUSAL_CALLBACK_UNEXPECTED = "callback_unexpected_error"
 REFUSAL_QUALIFICATION_OBSERVATIONS = "qualification_observations_mismatch"
 REFUSAL_QUALIFICATION_MAPPING = "qualification_mapping_receipt_rejected"
 REFUSAL_QUALIFICATION_AUTHORITY = "qualification_source_authority_mismatch"
+QUALIFICATION_AUTHORITY_REFUSALS = (
+    "qualification_authority_route",
+    "qualification_authority_identity",
+    "qualification_authority_adapter",
+    "qualification_authority_missing",
+    "qualification_authority_task",
+    "qualification_authority_source",
+    "qualification_authority_consent",
+    "qualification_authority_state",
+)
 REFUSAL_QUALIFICATION_CONTEXT = "qualification_acquisition_context_mismatch"
 REFUSAL_QUALIFICATION_GENERATION = "qualification_dependency_generation_mismatch"
 REFUSAL_QUALIFICATION_CACHE = "qualification_cache_entry_mismatch"
@@ -165,6 +180,7 @@ REFUSALS = (
     REFUSAL_QUALIFICATION_OBSERVATIONS,
     REFUSAL_QUALIFICATION_MAPPING,
     REFUSAL_QUALIFICATION_AUTHORITY,
+    *QUALIFICATION_AUTHORITY_REFUSALS,
     REFUSAL_QUALIFICATION_CONTEXT,
     REFUSAL_QUALIFICATION_GENERATION,
     REFUSAL_QUALIFICATION_CACHE,
@@ -309,7 +325,7 @@ REFUSAL_CATALOG_ROW_KEYS = (
 #: the AUTHORITY of the catalog: a digest that is recomputed from the rows
 #: that were read is self-signing and it is never an authority.
 REFUSAL_CATALOG_CANONICAL_SHA256 = (
-    "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b"
+    "73f2c68c93dfbb0efbbcebe3baf54e5ea94202e753becf0bc4821f78c9006f95"
 )
 #: The INDEPENDENTLY FROZEN digest of the BEFORE source of the owner that
 #: owns the refusing conditions.  The catalog binds that exact source and
@@ -631,6 +647,27 @@ def encode_premux_failure(error: Exception, *, operation: str, invocation_id: st
     return payload
 
 
+def mapping_proof_refusal(error: Exception) -> str:
+    """Project only a typed cause from the active mapping proof owner."""
+    from .acquisition import timeline_provenance as timeline
+
+    if not isinstance(error, timeline.TimelineProvenanceError) or error.code != OWNER_CODE_TIME_MAPPING_UNSUPPORTED:
+        return REFUSAL_MAPPING_PROOF_FAILED
+    if error.cause == timeline.OBSERVATION_CAUSE_TIME_EXHAUSTED:
+        return REFUSAL_MAPPING_PROOF_TIME_EXHAUSTED
+    if error.cause == timeline.OBSERVATION_CAUSE_SIZE_EXHAUSTED:
+        return REFUSAL_MAPPING_PROOF_SIZE_EXHAUSTED
+    if error.cause in (
+        timeline.OBSERVATION_CAUSE_CLOCK_INVALID,
+        timeline.OBSERVATION_CAUSE_METADATA_MALFORMED,
+        timeline.OBSERVATION_CAUSE_STATE_MALFORMED,
+        timeline.OBSERVATION_CAUSE_STATE_FOREIGN,
+        timeline.OBSERVATION_CAUSE_STATE_ROLLBACK,
+    ):
+        return REFUSAL_MAPPING_PROOF_INVALID_STATE
+    return REFUSAL_MAPPING_PROOF_FAILED
+
+
 def default_transport_fact() -> dict[str, Any]:
     return {"readState": "not_read", "byteCount": None,
             "payloadClass": "not_checked", "wrapperFailure": None}
@@ -726,6 +763,11 @@ STAGE_REFUSALS = {
     STAGE_MAPPING_FINALIZATION: (
         REFUSAL_NONE,
         REFUSAL_MAPPING_PROOF_FAILED,
+        REFUSAL_MAPPING_PROOF_TIME_EXHAUSTED,
+        REFUSAL_MAPPING_PROOF_SIZE_EXHAUSTED,
+        REFUSAL_MAPPING_PROOF_INVALID_STATE,
+        REFUSAL_MAPPING_ARTIFACT_UNAVAILABLE,
+        REFUSAL_MAPPING_CACHE_BINDING_FAILED,
         REFUSAL_MAPPING_NOT_BOUND,
     ),
     STAGE_CALLBACK_DISPATCH: (
@@ -741,6 +783,7 @@ STAGE_REFUSALS = {
         REFUSAL_QUALIFICATION_OBSERVATIONS,
         REFUSAL_QUALIFICATION_MAPPING,
         REFUSAL_QUALIFICATION_AUTHORITY,
+        *QUALIFICATION_AUTHORITY_REFUSALS,
         REFUSAL_QUALIFICATION_CONTEXT,
         REFUSAL_QUALIFICATION_GENERATION,
         REFUSAL_QUALIFICATION_CACHE,

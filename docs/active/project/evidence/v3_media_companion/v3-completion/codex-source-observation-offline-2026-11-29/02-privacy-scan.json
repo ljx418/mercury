@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "navia-offline-evidence-privacy-scan/v1",
+  "scope": "This evidence package only; no private or disposed root read",
+  "detectors": ["production detectSecretHits", "production detectAbsolutePaths", "inline raw-media data URI check"],
+  "secretHits": 0,
+  "absolutePathHits": 0,
+  "inlineRawMediaHits": 0,
+  "containsMediaOrModelPayload": false,
+  "syntheticFixtureCredentialsPublished": false,
+  "fullRepositoryOrForensicMediaScanClaimed": false
+}

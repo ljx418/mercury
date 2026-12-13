@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "navia-user-s5-guard-binding-approval/v1",
+  "atUtc": "2026-11-24T11:27:53.508Z",
+  "source": "Actual USER in active thread",
+  "actualAnswer": "批准保留原守卫，新版本仅更新独立审查后的源码摘要绑定，其他逻辑、权限、阈值和预算不变",
+  "purpose": "Versioned copy with independently reviewed source digest bindings only; original guard/carrier unchanged",
+  "priorOfflineGrant": "docs/active/project/design/gc-stage-c-visual-workspace/213-user-offline-s5-qualification-approval.json",
+  "limits": [
+    "Only the two proposed source-digest constants after independent review",
+    "All other guard and carrier bytes unchanged",
+    "No Cookie/key/browser/Provider/real media/model download",
+    "Do not access expired old DATA or extend deadlines",
+    "No current qualification or product PASS inferred"
+  ],
+  "state": "GRANTED_BINDING_REVIEW_REQUIRED_NOT_IMPLEMENTED"
+}

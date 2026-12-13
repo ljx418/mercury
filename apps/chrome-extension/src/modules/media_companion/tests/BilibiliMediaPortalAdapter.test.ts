@@ -187,6 +187,61 @@ describe("BilibiliMediaPortalAdapter", () => {
     expect(() => adapter.seek({ document, href: "https://www.bilibili.com/video/BV1ZpYd66ELP" }, 900)).toThrow("V3_MEDIA_SEEK_INVALID");
   });
 
+  it.each([NaN, 4, 792])("ignores a preceding video with duration %s", async (duration) => {
+    const main = installPage();
+    const root = document.createElement("div");
+    root.id = "bilibili-player";
+    main.replaceWith(root);
+    root.append(main);
+    const decoy = document.createElement("video");
+    Object.defineProperties(decoy, {
+      duration: { value: duration },
+      currentTime: { writable: true, value: 2 }
+    });
+    root.before(decoy);
+    const env = { document, href: "https://www.bilibili.com/video/BV1ZpYd66ELP" };
+    expect(await adapter.collect(env)).toMatchObject({ durationSeconds: 792, currentTimeSeconds: 12.5 });
+    expect(adapter.seek(env, 30)).toMatchObject({ currentTimeSeconds: 30 });
+    expect(adapter.readPlayback(env)).toMatchObject({ currentTimeSeconds: 30 });
+    expect(main.currentTime).toBe(30);
+    expect(decoy.currentTime).toBe(2);
+  });
+
+  it("rejects an immediate snapshot if the selected player becomes unready on seek", () => {
+    const video = installPage();
+    let duration = 792;
+    Object.defineProperties(video, {
+      duration: { get: () => duration },
+      currentTime: { set: () => { duration = NaN; } }
+    });
+    expect(() => adapter.seek({
+      document,
+      href: "https://www.bilibili.com/video/BV1ZpYd66ELP"
+    }, 30)).toThrow("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+  });
+
+  it.each([
+    "<video></video><video></video>",
+    '<div id="bilibili-player"><video></video><video></video></div>',
+    '<div id="bilibili-player"></div><video></video>',
+    '<div id="bilibili-player"><video></video></div><div id="bilibili-player"></div>'
+  ])("does not use playback facts or mutate an ambiguous player: %s", async (html) => {
+    installPage();
+    document.body.innerHTML = html;
+    const videos = Array.from(document.querySelectorAll("video"));
+    for (const video of videos) {
+      Object.defineProperties(video, {
+        duration: { value: 10 },
+        currentTime: { writable: true, value: 2 }
+      });
+    }
+    const env = { document, href: "https://www.bilibili.com/video/BV1ZpYd66ELP" };
+    expect(await adapter.collect(env)).toMatchObject({ durationSeconds: 792, currentTimeSeconds: 0 });
+    expect(() => adapter.readPlayback(env)).toThrow("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+    expect(() => adapter.seek(env, 6)).toThrow("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+    expect(videos.map((video) => video.currentTime)).toEqual(videos.map(() => 2));
+  });
+
   it("fails closed when identity fields are incomplete", async () => {
     document.body.innerHTML = "<h1>Only a title</h1>";
     await expect(adapter.collect({

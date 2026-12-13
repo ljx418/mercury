@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-hpreview-post-v104-qualification-offline-result/v1",
+  "status": "reviewed_offline_reuse_fix_ready",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-reuse-approval.json",
+    "sha256": "0b30197e3889fd6cef3bf571613d085d575782facce6fd7511911562c733ffca"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-closeout.json",
+    "sha256": "702294e930fbe4392f6deded6582390842771b34c3c6119d5826ed5c0c9b43c9"
+  },
+  "acceptedSources": {
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs": "93a2dcd2480236143f4b696b0738762d2abd94df8029e24acd122b9b06beef56",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "08ad43901932420403d3fcd4e324c92ff53292c4f306d8d6977923f08859c1bb",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "757aa90d2d85341b424a20e4dbe7920bf2e34101c1c7b2763ce83a26f8315f51",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "e1c060908c87c735f70726b5bdf79f6b9097917c0abf6a62646e4153b18d7359",
+    "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs": "7d8b4e954848237d356de1934e8a605633b014870027e7fca8af1c14d4e38b1d",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "42a5f21bbbc529af02c390105a864add22f84f8137da435c965df84c8ae891b0",
+    "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py": "a0322642e8b704280fbe1090b8b1de96606df5f7e6e0789c758def4da018b48b",
+    "services/local-runtime/tests/binding_acquisition_fixture.py": "d5d7476dbff0ac199ec27e371a0b928d44ac0b9166b56c2ccefb616e465498dd",
+    "scripts/verify_v3_execution_control.py": "8acb70f8929373bf6cbfdd5eba93674f1ed37e56bc2954b9ef6122bab73d9a9a",
+    "scripts/verify_v3_stage_packet.py": "986f1130fd9222c55a41e447f0875bd2b738ef78cb78f2c2872d4c873109f4b9"
+  },
+  "qualificationPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v104-qualification-pin-proof.json",
+    "sha256": "54e1d9c79fe2c337e271c8e13d3aa42fd1e247f65d9a44ce222ab50736b0e229"
+  },
+  "nextAdmissionRequest": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v104-admission-request.md",
+    "sha256": "fc9f60f9ef0f48ac728f652e4f7990f0d799b6b4cc0f5a1d580996501ad8c42e"
+  },
+  "focusedTests": {
+    "nodePassed": 28,
+    "runtimeBeforeFixFailedAsExpected": 2,
+    "runtimeAfterFixPassed": 2,
+    "gateMutationsRejected": 4
+  },
+  "independentReview": {
+    "agentId": "01a2638f-3682-7cb3-830c-48fa3703ffb0",
+    "independent": true,
+    "result": "READY"
+  },
+  "reproducedDefect": "same_acquisition_reuse_overwrites_completed_producer_trace",
+  "historicalSecondaryFirstProducerStage": "unknown",
+  "qualificationOrReadinessRelaxed": false,
+  "realOperationActivated": false,
+  "externalActions": 0,
+  "ownedStagedBuildRemoved": true,
+  "stagePass": false
+}

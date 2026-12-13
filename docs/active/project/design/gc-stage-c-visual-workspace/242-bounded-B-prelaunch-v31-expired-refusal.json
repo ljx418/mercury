@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-hpreview-no-action-refusal/v1",
+  "runId": "gc-b6b-20261202T100000Z",
+  "authorizationId": "authorization-hpreview-c3b-20261202T100000Z",
+  "attemptedAtUtc": "2026-12-02T10:00:13Z",
+  "result": "REFUSED_BEFORE_OWNED_ROOT_CREATION",
+  "failureCode": "HPREVIEW_OPERATION_GATE_CLOSED",
+  "reason": "The reviewed plan latestAdmissibleStartAtUtc had elapsed when the official entrypoint evaluated the operation controls.",
+  "rootCreated": false,
+  "rootObservedAbsent": true,
+  "authorizationConsumed": false,
+  "visibleBrowserActions": 0,
+  "cookieReads": 0,
+  "providerRequests": 0,
+  "mediaTasks": 0,
+  "downloads": 0,
+  "oldIdentityReusable": false,
+  "stagePass": false
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v3",
+  "runId": "gc-b6b-20261203T133002Z",
+  "authorizationId": "authorization-hpreview-c3b-20261203T133002Z",
+  "planSha256": "0860d2a1bf6cb4afeb65b69238c13cbc2783842815a7ca5ddccbd5b772884123",
+  "reviewSha256": "628c68553ebf61f7d8b77327a2b42cd0290e6f706c573e5205bbb7f9542e71ac",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "unknown",
+      "failureCode": null,
+      "requestCount": null,
+      "attemptCount": null
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": false,
+    "observationAvailability": "unavailable",
+    "diagnostic": null
+  },
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": null,
+  "actionLedgerIntegrityKnown": false,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": false,
+    "primaryDisplayCaptured": false,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": null,
+    "graphCleanupKnown": false,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "graphOutcome": {
+    "terminal": null,
+    "failureCode": null,
+    "cleanupState": "unknown"
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 8,
+    "initialAvailableBytes": 21489922048,
+    "minimumAvailableBytes": 21464616960,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": false
+  },
+  "browserIdentityVerified": false,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-03T14:01:00.304Z"
+}

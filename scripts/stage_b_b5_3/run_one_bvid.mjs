@@ -21,6 +21,8 @@
 // uploads only transcript/ocr/vision-caption text.
 
 import { assertFrozenIdentity } from "./lib/preflight.mjs";
+import { hasPreviewPhaseBinding, previewPhaseTempForChild, privateDirectoryIdentity,
+  recordPreviewPhaseClosed, removePreviewPhaseAllocation } from "./lib/preview_operation_custody.mjs";
 import { ACTIVE_REGISTRY_SHA256 } from "./lib/registry.mjs";
 import {
   PROVIDER_LOCK,
@@ -30,6 +32,10 @@ import {
 } from "./lib/contracts.mjs";
 import {
   inspectCookieFile,
+  inspectParsedCookies,
+  isolatedRuntimeServerArguments,
+  strictRuntimeOwnsListener,
+  receivePreviewCookieInput,
   ownedChromeHelpers,
   productHarnessError,
   realAdapters,
@@ -41,14 +47,18 @@ import {
   BROWSER_FAILURE,
   BROWSER_PHASE,
   BROWSER_TRANSPORT,
+  browserStartupCustodyClosed,
+  browserStartupFailureFacts,
   createBrowserPhaseState,
   launchOwnedBrowser,
   resolveBrowserTransportAuthority,
   resolveBrowserLaunchPlan,
   resolveLiveBrowserFacts,
   verifyBrowserTransportAuthority,
+  writePreviewBrowserStartupFailure,
 } from "./lib/browser_launch.mjs";
 import { createBrowserAccounting } from "./lib/browser_accounting.mjs";
+import { parseStrictJson } from "./lib/strict_json.mjs";
 import {
   BROWSER_SCRATCH_FAILURE,
   BROWSER_SCRATCH_CHILD_ENV,
@@ -98,7 +108,7 @@ import {
 } from "./lib/display_v2.mjs";
 import { LEDGER_SCHEMA_V3 } from "./lib/action_ledger.mjs";
 import { harnessFetch } from "./lib/http_client.mjs";
-import { captureDisplayGeneration } from "./lib/display_capture.mjs";
+import { cancelDisplayOperation, captureDisplayGeneration } from "./lib/display_capture.mjs";
 import { REVIEW_PROTOCOL_FROZEN, REVIEW_PROTOCOL_SCHEMA } from "./lib/review_protocol.mjs";
 import { reviewProtocolForFamily } from "./lib/review_protocol_v2.mjs";
 import {
@@ -113,13 +123,16 @@ import {
   V21_ARTIFACT_FILENAME,
   canonicalJson,
   frozenV21Schema,
+  validateV21Artifact,
 } from "./lib/v21_artifact.mjs";
 import { FROZEN_SIX, FROZEN_PORTAL_ID } from "./lib/registry.mjs";
 import {
+  EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS,
   contractInputIdentities,
   resolveExecutionRootIdentities,
   verifyExecutionSnapshot,
 } from "./lib/execution_closure.mjs";
+import { latchToolIdentityDiagnostics } from "./lib/preview_closeout.mjs";
 import {
   CAUSAL_OPERATION,
   CAUSAL_OPERATION_CODE,
@@ -151,6 +164,8 @@ import {
   AUTHORITY_BLOCKED_STATES,
   AUTHORITY_PENDING_STATES,
   MEDIA_TASK_BLOCKED_STATES,
+  classifyPreviewMediaTask,
+  validatePreviewMediaTaskTerminal,
   MEDIA_TASK_TERMINAL_STATES,
   STAGE_A_BUDGETS,
   STAGE_A_CODE,
@@ -162,10 +177,13 @@ import {
   deriveCapabilityState,
   deriveContextState,
   deriveCredentialState,
-  derivePermissionState,
+  derivePermissionObservation,
   derivePolicyState,
   deriveRuntimeState,
   newStageADiagnostic,
+  observeBlockedAcquisition,
+  projectBlockedAuthorityObservation,
+  validateNegativeAuthorityAcquisitionObservation,
   stateClass,
   statusClass,
   timeoutText,
@@ -178,14 +196,350 @@ import {
   safeFileReference,
 } from "./lib/privacy.mjs";
 import { spawn } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { execFile } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
+import { assertHumanPreviewIdentity, assertHumanPreviewPrerequisites, assertNoKnownPreviewSourceRefusal,
+  bindPreviewGraphStatusInput, HUMAN_PREVIEW_FAILURE, HUMAN_PREVIEW_FAILURE_CODES, provePreviewGraphOutbound,
+  readHumanPreviewGraphCleanupKnown, runHumanPreview, strictGraphRecipientMatches } from "./lib/human_preview.mjs";
+import { assertSecondaryQualification } from "./lib/secondary_qualification.mjs";
+import { createStageACausalTrace, readRefreshedStageACancelObservation, validatePrivateStageACancelObservation } from "./lib/stage_a_causal_trace.mjs";
+import { readDelegatedGraphAuthority, PREVIEW_BROWSER_CLOSE_STOP_ENV,
+  waitForPreviewBrowserCloseAck } from "./bounded_human_preview_operation.mjs";
+
+// The CANCELLATION OWNER of this source run.
+//
+// ONE AbortController and ONE cleanup owner.  The signal callbacks only
+// LATCH the administrative stop: they never throw, never call process.exit
+// and never touch an owned handle.  The latched state is checked before and
+// after every awaited boundary, before every external action and before
+// every positive publication.
+const stopController = new AbortController();
+const stopState = { observed: false, signal: null, count: 0 };
+const stopSignalHandlers = [];
+const args = parseArgs(process.argv.slice(2));
+const b6PrivateRoot = process.env.NAVIA_B6_PRIVATE_ROOT || null;
+const ownedPollChildren = new Map();
+
+// The ACKNOWLEDGEMENT of the latched stop.
+//
+// It is written into the PRIVATE owned scope at once, when the stop is
+// latched.  It is a fact of the OWNER and it lets a case deliver a
+// second, DIFFERENT signal only after the first one was acknowledged.
+function writeStopLatchedFacts(signal) {
+  if (!b6PrivateRoot) return null;
+  const payload = JSON.stringify({
+    schemaVersion: "navia-b6-private-stop-latched/v1",
+    signal: signal ?? null,
+    count: stopState.count,
+    atUtc: new Date().toISOString(),
+  });
+  try {
+    fs.writeFileSync(
+      path.join(b6PrivateRoot, "stop-latched-" + args.order + "-" + args.bvid + ".json"),
+      payload + "\n",
+      { mode: 0o600 },
+    );
+  } catch (error) {
+    // The private scope refused the record.
+  }
+  return true;
+}
+for (const name of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+  const handler = () => {
+    stopState.count += 1;
+    if (stopState.observed) return;
+    stopState.observed = true;
+    stopState.signal = name;
+    try { stopController.abort(); } catch { /* the abort never throws */ }
+    // The ACKNOWLEDGEMENT of the latched stop: the private scope records
+    // it at once, so a case can deliver a SECOND signal only after the
+    // FIRST one was acknowledged.
+    writeStopLatchedFacts(name);
+    // The ACTIVE state of every OWNED poll child at the DELIVERY of the
+    // stop: the case may only claim that the acknowledged child was still
+    // active when the administrative stop reached it.
+    for (const [pollStage, pollChild] of ownedPollChildren.entries()) {
+      writeOwnedAcknowledgement(`${pollStage}_active_at_stop`, {
+        pid: pollChild.pid ?? null,
+        activeAtStop: pollChild.exitCode === null && pollChild.signalCode === null,
+      }, { force: true });
+    }
+  };
+  stopSignalHandlers.push({ name, handler });
+  process.on(name, handler);
+}
+function releaseStopHandlers() {
+  for (const { name, handler } of stopSignalHandlers) process.removeListener(name, handler);
+}
+
+/**
+ * The COMBINED abort signal of the existing limit and the cancellation.
+ *
+ * The EXISTING limits are never replaced: the timeout signal a bounded
+ * request already owns and the cancellation signal are COMBINED, so a
+ * request that was bounded stays bounded and a request that may be
+ * cancelled becomes cancellable.
+ */
+function combineAbortSignals(...signals) {
+  const list = signals.filter((value) => value && typeof value.addEventListener === "function");
+  if (list.length === 0) return undefined;
+  if (list.length === 1) return list[0];
+  return AbortSignal.any(list);
+}
+
+/**
+ * The CANCELLABLE request of the harness.
+ *
+ * The connection management of the harness is unchanged.  The cancellation
+ * signal is COMBINED with the signal the caller already owns, so the
+ * timeout of a bounded request is never replaced by the cancellation.
+ */
+function cancellableFetch(url, init = {}) {
+  return harnessFetch(url, {
+    ...init,
+    signal: combineAbortSignals(init?.signal ?? null, stopController.signal),
+  });
+}
+
+/**
+ * The STOP CHECK of an external action or a positive publication.
+ *
+ * The check raises an ordinary error: the terminal code of the source stays
+ * the EXISTING vocabulary of the owner that was in flight and no new
+ * product code is invented.  The administrative facts of the stop are
+ * recorded separately and privately.
+ */
+function assertNotStopped(stage) {
+  if (!stopState.observed) return;
+  const error = new Error("the source was stopped by an administrative signal");
+  error.stopStage = stage;
+  throw error;
+}
+
+/**
+ * The CANCELLABLE sleep of the harness.
+ *
+ * The abortable sleep of the platform is reused: a pending sleep is
+ * interrupted by the cancellation instead of running to its end.
+ */
+async function cancellableSleep(milliseconds, stage = null) {
+  if (stopState.observed) {
+    assertNotStopped(stage ?? "sleep");
+  }
+  try {
+    await delay(milliseconds, undefined, { signal: stopController.signal });
+  } catch (error) {
+    if (stopState.observed) {
+      // The interrupted sleep is the ADMINISTRATIVE stop and never a
+      // transport failure of the product.
+      assertNotStopped(stage ?? "sleep");
+    }
+    throw error;
+  }
+}
+
+/**
+ * The SINGLE shutdown owner of the CANCELLATION of an accepted display
+ * operation.
+ *
+ * The reconciliation is settle-once and it covers EVERY stop window: a stop
+ * that arrives during the browser cleanup, during the Runtime cleanup or
+ * after it is reconciled by this owner.  The REQUEST, the ACKNOWLEDGEMENT
+ * and the ACTUAL terminal of the operation are three different facts and an
+ * identity that is not known stays unknown.
+ */
+async function reconcileDisplayCancellation({ runtimeAlive = true } = {}) {
+  if (displayCancellationReconciled) return displayCancellation;
+  if (!stopState.observed && !displayCancellationRequired) return null;
+  displayCancellationReconciled = true;
+  if (!displayOperationId) {
+    // The identity of the accepted operation is UNKNOWN: the request is
+    // never issued and the fact stays negative.
+    displayCancellation = {
+      requested: false, acknowledged: false, status: null,
+      operationState: null, operationId: null,
+      reason: "the accepted display operation identity is unknown",
+    };
+    return displayCancellation;
+  }
+  if (!runtimeAlive) {
+    // The owned Runtime was already closed: the request could not reach
+    // the product and the fact stays negative.
+    displayCancellation = {
+      requested: false, acknowledged: false, status: null,
+      operationState: null, operationId: displayOperationId,
+      reason: "the owned Runtime was already closed: the cancellation request could not be issued",
+    };
+    return displayCancellation;
+  }
+  try {
+    displayCancellation = await cancelDisplayOperation({
+      runtimePort,
+      headers: companionHeaders,
+      taskId: observed.taskId ?? null,
+      operationId: displayOperationId,
+      // The cancellation request is NOT cancelled by the stop that caused
+      // it: it owns its own bounded deadline.
+      fetchImpl: harnessFetch,
+    });
+  } catch {
+    displayCancellation = {
+      requested: false, acknowledged: false, status: null,
+      operationState: null, operationId: displayOperationId,
+      reason: "the cancellation request could not be issued",
+    };
+  }
+  return displayCancellation;
+}
+
+/**
+ * The OWNED, CANCELLABLE sqlite poll child.
+ *
+ * The blocking poll is replaced by an AWAITED child: the child is owned by
+ * this run, the cancellation terminates it and its ACTUAL close is
+ * observed.  A blocking child would hide the administrative stop until it
+ * returned, and a poll that outlived the stop could publish a late fact.
+ */
+const SQLITE_OUTPUT_LIMIT_BYTES = 1024 * 1024;
+const SQLITE_ESCALATION_MS = 2_000;
+
+// The NAMED acknowledgement of an OWNED poll child.
+//
+// The acknowledgement is PRIVATE: it is written into the private owned
+// scope and it never reaches the public evidence.  It is published from
+// the ACTUAL spawn event of the owned child, so it proves that the child
+// of the poll was really started and it is never a prediction.
+const ownedAcknowledgements = new Set();
+// The OWNED poll children of this source: the stage and the child.
+//
+// The ACTIVE state of the owned child is checked when the administrative
+// stop is DELIVERED and never at the spawn alone: a child that was started
+// is not a child that was still active when the stop reached it.
+function writeOwnedAcknowledgement(stage, extra = {}, options = {}) {
+  if (!b6PrivateRoot || !stage) return;
+  // A POLL child is acknowledged for EVERY child: the acknowledgement of a
+  // later poll must never refer to the child of an earlier one.
+  if (!options.force && ownedAcknowledgements.has(stage)) return;
+  ownedAcknowledgements.add(stage);
+  try {
+    fs.writeFileSync(
+      path.join(b6PrivateRoot, `ack-${stage}.json`),
+      `${JSON.stringify({
+        schemaVersion: "navia-b6-private-owner-acknowledgement/v1",
+        stage,
+        atUtc: new Date().toISOString(),
+        ...(extra && typeof extra === "object" ? extra : {}),
+      })}\n`,
+      { mode: 0o600 },
+    );
+  } catch { /* the private scope refused the record */ }
+}
+
+function runOwnedSqliteQuery(args, { stage = null } = {}) {
+  return new Promise((resolve, reject) => {
+    if (stopState.observed) {
+      const error = new Error("the source was stopped by an administrative signal");
+      error.stopStage = "sqlite_poll";
+      reject(error);
+      return;
+    }
+    // The LATCH of the owned child: its error, its ACTUAL close and its
+    // bounded escalation are three distinct facts and none of them is
+    // swallowed.
+    const latch = {
+      error: null, stdout: "", closed: false, exitCode: null, signal: null,
+      escalated: false, incomplete: false,
+    };
+    let settled = false;
+    let escalationTimer = null;
+    const settle = (error) => {
+      if (settled) return;
+      settled = true;
+      if (escalationTimer) {
+        clearTimeout(escalationTimer);
+        escalationTimer = null;
+      }
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(latch.stdout ?? "");
+    };
+    const child = execFile("sqlite3", args, {
+      encoding: "utf8",
+      signal: stopController.signal,
+      // The PRIOR output limit of the blocking poll is restored EXACTLY: the
+      // cancellation never widens an existing limit.
+      maxBuffer: SQLITE_OUTPUT_LIMIT_BYTES,
+    }, (error, stdout) => {
+      latch.error = error ?? null;
+      latch.stdout = stdout ?? "";
+    });
+    child.once("error", (error) => { latch.error = latch.error ?? error; });
+    // The NAMED acknowledgement: it is published from the ACTUAL spawn
+    // event of the owned child, so it proves that the child of the poll
+    // was really started.
+    if (stage) {
+      // The IDENTITY of the ACTIVE owned child and its ACTUAL close are
+      // both acknowledged: the barrier of a poll case is the child itself
+      // and never the request that precedes it.
+      ownedPollChildren.set(stage, child);
+      child.once("spawn", () => {
+        writeOwnedAcknowledgement(stage, {
+          pid: child.pid ?? null,
+          // The child was STILL ACTIVE when the owner acknowledged it.
+          activeAtAck: child.exitCode === null && child.signalCode === null,
+        }, { force: true });
+      });
+      child.once("close", () => {
+        ownedPollChildren.delete(stage);
+        writeOwnedAcknowledgement(`${stage}_closed`, { pid: child.pid ?? null }, { force: true });
+      });
+    }
+    // The SETTLE-ONCE owner: the settlement happens ONLY after the ACTUAL
+    // close of the owned child, so a poll never reports a terminal that the
+    // child did not reach.
+    child.once("close", (code, signal) => {
+      latch.closed = true;
+      latch.exitCode = typeof code === "number" ? code : null;
+      latch.signal = typeof signal === "string" ? signal : null;
+      if (latch.error) {
+        if (latch.escalated) latch.incomplete = true;
+        const failure = latch.error;
+        failure.ownedChild = {
+          closed: latch.closed, escalated: latch.escalated, incomplete: latch.incomplete,
+          exitCode: latch.exitCode, signal: latch.signal,
+        };
+        settle(failure);
+        return;
+      }
+      settle(null);
+    });
+    // The BOUNDED OWNED ESCALATION: the cancellation terminates the owned
+    // child and its ACTUAL close is observed.  A child that ignores the
+    // termination is escalated and the cleanup stays honestly incomplete.
+    const escalate = () => {
+      if (latch.closed || latch.escalated) return;
+      latch.escalated = true;
+      try { child.kill("SIGTERM"); } catch { /* the child is already gone */ }
+      escalationTimer = setTimeout(() => {
+        if (latch.closed) return;
+        try { child.kill("SIGKILL"); } catch { /* the child is already gone */ }
+      }, SQLITE_ESCALATION_MS);
+    };
+    if (stopController.signal.aborted) {
+      escalate();
+    } else {
+      stopController.signal.addEventListener("abort", escalate, { once: true });
+    }
+  });
+}
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // GC-B6H-R: the candidate path runs from a SEALED SNAPSHOT.
@@ -204,8 +558,39 @@ const candidateRoots = resolveCandidateRoots({
   fallbackRepoRoot: path.resolve(here, "../.."),
 });
 const repoRoot = candidateRoots.repoRoot ?? path.resolve(here, "../..");
+const delegationRequired = process.env.NAVIA_HPREVIEW_DELEGATION_REQUIRED !== undefined;
+const strictGraphCredentialPath = process.env.NAVIA_HPREVIEW_STRICT_GRAPH_KEY_FILE;
+delete process.env.NAVIA_HPREVIEW_STRICT_GRAPH_KEY_FILE;
+const delegatedGraphAuthority = delegationRequired
+  && String(args.order) === "5" && args.bvid === "BV1HTbi6LERi" && args["human-preview"] === "1"
+  && args["human-preview-scope"] === "full_primary_core_secondary"
+  && candidateRoots.snapshotRoot && readDelegatedGraphAuthority({ repositoryRoot: repoRoot, runId: args["run-id"],
+    childAuthorizationDigest: args["authorization-digest"] ?? null, grantId: args["grant-id"],
+    credentialPath: strictGraphCredentialPath });
+const strictGraphAuthority = delegatedGraphAuthority
+  && (Object.hasOwn(delegatedGraphAuthority, "strictRecipient") || Object.hasOwn(delegatedGraphAuthority, "credentialPath"))
+  ? delegatedGraphAuthority : null;
+if ((delegationRequired && delegatedGraphAuthority?.profile !== process.env.NAVIA_HPREVIEW_DELEGATION_REQUIRED)
+    || (strictGraphAuthority && (!strictGraphRecipientMatches(strictGraphAuthority, strictGraphAuthority.strictRecipient)
+      || strictGraphAuthority.runId !== args["run-id"]
+      || !Number.isSafeInteger(strictGraphAuthority.stopAtMs) || Date.now() >= strictGraphAuthority.stopAtMs
+      || typeof strictGraphAuthority.credentialPath !== "string" || !path.isAbsolute(strictGraphAuthority.credentialPath)))) {
+  process.stderr.write("B6_PREVIEW_PRODUCT_CONFIRMATION_INVALID\n");
+  process.exit(2);
+}
 const toolRoot = candidateRoots.toolRoot ?? repoRoot;
 const productRoot = candidateRoots.snapshotRoot ?? repoRoot;
+const humanPreviewMode = process.argv.includes("--human-preview=1");
+const humanPreviewScope = process.argv.find(value => value.startsWith("--human-preview-scope="))?.split("=")[1] ?? "full";
+// The explicit INTERNAL combination scope: the primary source runs the
+// full flow and the secondary source runs the core flow in the same
+// browser.  It is an opt-in scope of the SAME runner and it never changes
+// the "core" or "full" defaults.
+const HUMAN_PREVIEW_SCOPES = ["core", "full", "full_primary_core_secondary"];
+if (!HUMAN_PREVIEW_SCOPES.includes(humanPreviewScope) || humanPreviewScope !== "full" && !humanPreviewMode) {
+  throw new Error("invalid human preview scope");
+}
+const humanPreviewStartedAt = performance.now();
 // Playwright + chrome-extension e2e deps live in apps/chrome-extension.
 // We resolve them via absolute file: URLs so this runner can sit anywhere
 // in the repo and still find them. The dependency tree is a TOOL binding:
@@ -215,7 +600,9 @@ const { chromium } = await import(playwrightUrl);
 
 const extensionRoot = fs.realpathSync(path.join(productRoot, "apps/chrome-extension/chrome-mv3-unpacked"));
 const runtimeRoot = path.join(productRoot, "services/local-runtime");
-const runtimePython = path.join(toolRoot, "services/local-runtime/.venv/bin/python");
+const runtimePython = humanPreviewMode
+  ? process.env.NAVIA_RUNTIME_PYTHON
+  : path.join(toolRoot, "services/local-runtime/.venv/bin/python");
 const t01FrontendToolkit = path.join(productRoot, "apps/chrome-extension/e2e/chrome-v2-t01-r1-frontend.mjs");
 
 // CLI parsing
@@ -249,12 +636,35 @@ async function observeStageAProductState(page) {
     permissionHost: null,
     observationRaw: null,
   };
+  if (process.env.NAVIA_B5_TEST_NO_BROWSER === "1"
+      && process.env.NAVIA_B5_TEST_PERMISSION_DIAGNOSTIC === "named-mismatch") {
+    return {
+      ...observed,
+      permissionNamed: "true",
+      permissionHost: "true",
+      observationRaw: JSON.stringify({
+        phase: "permission_requested",
+        permissionNamed: false,
+        permissionHost: true,
+        policy: "absent",
+        capability: "absent",
+        runtime: "absent",
+        credential: "absent",
+        acquisition: "absent",
+        failureCode: null,
+        transitionCount: 0,
+      }),
+    };
+  }
   try {
     const embedded = page.frameLocator('[data-testid="navia-inpage-sidebar-frame"]');
     const card = embedded.locator("[data-testid='media-companion-launch']");
-    for (const [key, attribute] of Object.entries(attributes)) {
-      const value = await card.getAttribute(attribute).catch(() => null);
-      observed[key] = value === null || value === "" ? null : String(value);
+    const snapshot = await card.evaluate((element, names) => Object.fromEntries(
+      Object.entries(names).map(([key, attribute]) => [key, element.getAttribute(attribute)]),
+    ), attributes);
+    for (const key of Object.keys(attributes)) {
+      const value = snapshot?.[key];
+      observed[key] = value === null || value === undefined || value === "" ? null : String(value);
     }
   } catch {
     // The product surface is absent: the state stays absent.
@@ -277,7 +687,18 @@ function parseArgs(argv) {
   return out;
 }
 
-const args = parseArgs(process.argv.slice(2));
+const additionalCoreSource = args["core-preview-additional-order"] === undefined ? null
+  : { order: args["core-preview-additional-order"], bvid: "BV1qM9fB8Eb2" };
+// The combination scope is a PAIR: it refuses to start without the exact
+// secondary source.
+if (humanPreviewScope === "full_primary_core_secondary" && !additionalCoreSource) {
+  throw new Error("the combination preview scope requires the additional core source");
+}
+if (additionalCoreSource && (!humanPreviewMode
+    || !["core", "full_primary_core_secondary"].includes(humanPreviewScope)
+    || additionalCoreSource.order !== "6" || args.order !== "5" || args.bvid !== "BV1HTbi6LERi")) {
+  throw new Error("invalid additional core preview identity");
+}
 // GC-B5R G4: the runner may only be asked for the exact frozen identity.
 // A substituted BVID is refused before anything is started.
 assertFrozenIdentity({ order: args.order, bvid: args.bvid });
@@ -309,6 +730,19 @@ if (canaryMode) {
     throw new Error(`The order-2 diagnostic canary refused this identity: ${canaryIdentity.code}.`);
   }
 }
+if (args["human-preview"] !== undefined && args["human-preview"] !== "1") {
+  throw new Error("the human preview mode must be explicitly enabled");
+}
+if (humanPreviewMode) {
+  assertHumanPreviewIdentity({ order: args.order, bvid: args.bvid, displayMode, canaryMode,
+    sealed: Boolean(candidateRoots.snapshotRoot && candidateRoots.manifestPath) });
+  if (typeof runtimePython !== "string" || !path.isAbsolute(runtimePython) || !fs.existsSync(runtimePython)) {
+    throw new Error("the preview requires its exact prepared interpreter path");
+  }
+  if (Object.entries(process.env).some(([name, value]) => name.startsWith("NAVIA_B5_TEST_") && value)) {
+    throw new Error("real human preview forbids test-only runner boundaries");
+  }
+}
 /** The PASSIVE visual observations of the canary mode. */
 const canaryVisualObservations = [];
 /** The canary's own stable observation codes (never a product string). */
@@ -316,11 +750,15 @@ const canaryObservationCodes = [];
 /** The canary's observations. They are written in the finally path. */
 let canaryObservations = null;
 const evidenceRoot = path.resolve(args["evidence-root"]);
+const phaseTempRoot = previewPhaseTempForChild("runner");
 const bvidEvidenceDir = path.join(evidenceRoot, `bvid-${args.order}-${args.bvid}`);
 fs.mkdirSync(bvidEvidenceDir, { recursive: true, mode: 0o700 });
-const profileRoot = fs.mkdtempSync(path.join(os.tmpdir(), `navia-b5-3-bvid${args.order}-`));
+const profileRoot = fs.mkdtempSync(path.join(phaseTempRoot, `navia-b5-3-bvid${args.order}-`));
 const profilePath = fs.mkdtempSync(path.join(profileRoot, `navia-t01-profile-`));
-const runtimeScratch = fs.mkdtempSync(path.join(os.tmpdir(), `navia-b5-3-rtbvid${args.order}-`));
+const runtimeScratch = fs.mkdtempSync(path.join(phaseTempRoot, `navia-b5-3-rtbvid${args.order}-`));
+const phaseOwnedScratch = hasPreviewPhaseBinding() ? new Map([
+  [profileRoot, privateDirectoryIdentity(profileRoot)], [runtimeScratch, privateDirectoryIdentity(runtimeScratch)],
+]) : null;
 // The TEST-ONLY media task root: the Runtime double of the offline tests
 // writes the published derivative and the internal diagnostic into it.
 const mediaTaskRootOverride = process.env.NAVIA_B5_TEST_MEDIA_TASK_ROOT || null;
@@ -338,6 +776,276 @@ const mediaDownloadCacheRoot = path.join(runtimeScratch, "media-download-cache")
 fs.mkdirSync(mediaTaskRoot, { mode: 0o700, recursive: true });
 fs.mkdirSync(mediaAsrTaskRoot, { mode: 0o700, recursive: true });
 fs.mkdirSync(mediaDownloadCacheRoot, { mode: 0o700, recursive: true });
+// The PRIVATE OWNED SCOPE of this source.  It is the only place the exact
+// recoverable identity of this run may be preserved: a raw path never
+// enters the public evidence.
+/**
+ * The RECOVERABLE RESOURCE IDENTITY of this source.
+ *
+ * The EXACT identity of the resources a later recovery may need is
+ * preserved EARLY, in the PRIVATE owned scope.  The ownership is proven by
+ * the exact path this run created and never by a prefix, and nothing here
+ * is published: the public evidence carries no path.
+ */
+// The EXACT identity fields that every durable stage of the run knows.
+//
+// The map is the PRE-TASK transition of the ownership: a destination of an
+// EARLIER stage carries the EXACT value of the fields its own stage already
+// knew and it carries NO value for a field that a LATER stage learns.  A
+// null task is therefore never a wildcard authority.
+const RECOVERABLE_IDENTITY_FIELDS = Object.freeze([
+  "mediaTaskRoot", "dbPath", "runtimeScratch", "profileRoot",
+  "runtimePort", "browserScratchBatch", "browserScratchChildId", "taskId",
+]);
+const RECOVERABLE_STAGE_FIELDS = Object.freeze({
+  pre_external_action: Object.freeze(["mediaTaskRoot", "dbPath", "runtimeScratch", "profileRoot"]),
+  runtime_ready: Object.freeze([
+    "mediaTaskRoot", "dbPath", "runtimeScratch", "profileRoot",
+    "runtimePort", "browserScratchBatch", "browserScratchChildId",
+  ]),
+  display_operation: Object.freeze([
+    "mediaTaskRoot", "dbPath", "runtimeScratch", "profileRoot",
+    "runtimePort", "browserScratchBatch", "browserScratchChildId", "taskId",
+  ]),
+});
+
+/**
+ * The CURRENT identity of the recoverable resources of this run.
+ *
+ * It is the EXACT comparison of every persisted identity: no field is
+ * inferred and no field is skipped.
+ */
+function currentRecoverableIdentity() {
+  return {
+    mediaTaskRoot,
+    dbPath,
+    runtimeScratch,
+    profileRoot,
+    runtimePort,
+    browserScratchBatch: browserScratch?.batchRoot ?? null,
+    browserScratchChildId: browserScratch?.childId ?? null,
+    taskId: recoverableTaskId,
+  };
+}
+
+/**
+ * Is the durable destination OWNED by THIS run?
+ *
+ * The rule is exact and it has no wildcard: the fields the destination's own
+ * stage already knew must be the EXACT current values and the fields a
+ * later stage learns must still be absent.  A foreign task, a foreign
+ * resource and an unknown stage are always a REFUSAL.
+ */
+function recoverableDestinationOwned(destination, current) {
+  const known = RECOVERABLE_STAGE_FIELDS[String(destination?.stage ?? "")] ?? null;
+  if (!known) return false;
+  return RECOVERABLE_IDENTITY_FIELDS.every((field) => {
+    const persisted = destination?.[field] ?? null;
+    const value = current?.[field] ?? null;
+    if (known.includes(field)) {
+      // The field was KNOWN at the stage of the destination: it must be the
+      // EXACT current value and a null is never a wildcard.
+      return String(persisted ?? "") === String(value ?? "");
+    }
+    // The field was NOT known at that stage: the destination must not carry
+    // a value for it at all.
+    return persisted === null;
+  });
+}
+
+function writeRecoverableResourceIdentity(stage, extra = null) {
+  if (!b6PrivateRoot) {
+    // The PRIVATE owned scope is absent: there is nothing to preserve and
+    // nothing is claimed.
+    return { ok: true, persisted: false, reason: "no_private_owned_scope" };
+  }
+  const payload = {
+    schemaVersion: "navia-b6-private-recoverable-resources/v1",
+    order: String(args.order),
+    bvid: String(args.bvid),
+    taskId: recoverableTaskId,
+    runId: args["run-id"] ?? null,
+    stage,
+    runtimeScratch,
+    profileRoot,
+    dbPath,
+    mediaTaskRoot,
+    runtimePort,
+    browserScratchBatch: browserScratch?.batchRoot ?? null,
+    browserScratchChildId: browserScratch?.childId ?? null,
+    writtenAtUtc: new Date().toISOString(),
+    ...(extra && typeof extra === "object" ? extra : {}),
+  };
+  const target = path.join(b6PrivateRoot, `recoverable-${args.order}-${args.bvid}.json`);
+  const temporary = path.join(
+    b6PrivateRoot,
+    `.recoverable-${args.order}-${args.bvid}.${process.pid}.tmp`,
+  );
+  try {
+    // The TEST-ONLY refusal of the durable identity: it is deterministic
+    // and it never depends on the permission of a directory.
+    if (process.env.NAVIA_B5_TEST_CUSTODY_PERSISTENCE_REFUSAL === "1") {
+      throw new Error("the synthetic refusal of the durable identity");
+    }
+    // The TEST-ONLY refusal of the ACCEPTANCE publication: the custody of
+    // this source was published successfully BEFORE and only the binding of
+    // the accepted operation is refused.  A global refusal before the
+    // acceptance is a DIFFERENT case.
+    if (process.env.NAVIA_B5_TEST_ACCEPTANCE_PERSISTENCE_REFUSAL === "1"
+        && stage === "display_operation") {
+      throw new Error("the synthetic refusal of the acceptance publication");
+    }
+    // The EXCLUSIVE and NO-FOLLOW write: a predictable symlink is never
+    // followed, the target is never truncated in place and the durable
+    // identity is published by ONE atomic rename.
+    if (stage === "display_operation") {
+      // The TEST-ONLY foreign destination: the durable identity on disk is
+      // replaced by a document of the SAME source that carries a FOREIGN
+      // task or a FOREIGN resource.  The earlier custody publications of
+      // this run SUCCEEDED and the ownership decision is made by the EXACT
+      // comparison of the real file, never by the test.
+      if (process.env.NAVIA_B5_TEST_FOREIGN_TASK_DESTINATION === "1") {
+        fs.writeFileSync(
+          target,
+          `${JSON.stringify({ ...payload, taskId: `media_task_${"f".repeat(32)}` }, null, 2)}\n`,
+          { mode: 0o600 },
+        );
+      }
+      if (process.env.NAVIA_B5_TEST_FOREIGN_RESOURCE_DESTINATION === "1") {
+        fs.writeFileSync(
+          target,
+          `${JSON.stringify({ ...payload, mediaTaskRoot: `${String(payload.mediaTaskRoot)}-foreign` }, null, 2)}\n`,
+          { mode: 0o600 },
+        );
+      }
+    }
+    const descriptor = fs.openSync(
+      temporary,
+      fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW,
+      0o600,
+    );
+    try {
+      fs.writeFileSync(descriptor, `${JSON.stringify(payload, null, 2)}\n`);
+      fs.fsyncSync(descriptor);
+    } finally {
+      fs.closeSync(descriptor);
+    }
+    // The OWNERSHIP of the destination: an EXISTING destination is replaced
+    // ONLY when it carries the identity of THIS run.  A foreign destination
+    // is a REFUSAL and it is never overwritten.
+    const existing = fs.lstatSync(target, { throwIfNoEntry: false });
+    if (existing) {
+      let owned = false;
+      if (existing.isFile() && !existing.isSymbolicLink()) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(target, "utf8"));
+          // The EXACT source identity of the destination: the run, the
+          // order, the BVID, the TASK and the RESOURCE paths of THIS
+          // source.  A document of another run, another source, another
+          // task or another resource is never replaced.
+          //
+          // The PRE-TASK transition is defined PRECISELY: a destination of
+          // an EARLIER stage carries the EXACT value of every field that
+          // its own stage already knew and it carries NO value for a field
+          // that a LATER stage learns.  A null task is therefore never a
+          // wildcard: it is the pre-task state of THIS run and nothing else.
+          owned = parsed?.schemaVersion === "navia-b6-private-recoverable-resources/v1"
+            && parsed?.runId === (args["run-id"] ?? null)
+            && String(parsed?.order) === String(args.order)
+            && String(parsed?.bvid) === String(args.bvid)
+            && recoverableDestinationOwned(parsed, currentRecoverableIdentity());
+        } catch { owned = false; }
+      }
+      if (!owned) {
+        try { fs.unlinkSync(temporary); } catch { /* the temporary never existed */ }
+        return { ok: false, persisted: false, reason: "the recoverable identity destination is not owned by this run" };
+      }
+    }
+    fs.renameSync(temporary, target);
+    // The directory entry is DURABLE.
+    const directory = fs.openSync(
+      b6PrivateRoot,
+      fs.constants.O_RDONLY | fs.constants.O_DIRECTORY | fs.constants.O_NOFOLLOW,
+    );
+    try {
+      fs.fsyncSync(directory);
+    } finally {
+      fs.closeSync(directory);
+    }
+    return { ok: true, persisted: true, reason: null };
+  } catch (error) {
+    try { fs.unlinkSync(temporary); } catch { /* the temporary never existed */ }
+    // The persistence failure is NEVER swallowed into a custody-success
+    // claim: the fact is negative and the source fails closed.
+    return { ok: false, persisted: false, reason: "the recoverable identity could not be persisted" };
+  }
+}
+
+/**
+ * The ADMINISTRATIVE interruption facts of this source.
+ *
+ * They are a signal NAME, a count and a state: never a path, a message, a
+ * body, a credential or a Provider identity.  They are written into the
+ * PRIVATE owned scope only.
+ */
+function writeInterruptionFacts(stage, extra = null) {
+  if (!b6PrivateRoot || (!stopState.observed && !recoverableIdentityFailure)) return null;
+  const payload = {
+    schemaVersion: "navia-b6-private-interruption/v1",
+    order: String(args.order),
+    bvid: String(args.bvid),
+    runId: args["run-id"] ?? null,
+    signal: stopState.signal,
+    signalCount: stopState.count,
+    stoppedAt: stage,
+    recoverableIdentityFailure: recoverableIdentityFailure ?? null,
+    writtenAtUtc: new Date().toISOString(),
+    ...(extra && typeof extra === "object" ? extra : {}),
+  };
+  try {
+    fs.writeFileSync(
+      path.join(b6PrivateRoot, `interruption-${args.order}-${args.bvid}.json`),
+      `${JSON.stringify(payload, null, 2)}\n`,
+      { mode: 0o600 },
+    );
+  } catch {
+    // The private scope refused the record: the interruption stays in the
+    // exit code and in the latched state.
+  }
+  return payload;
+}
+
+/**
+ * The DURABLE persistence of the recoverable identity.
+ *
+ * A persistence failure is NEVER swallowed into a custody-success claim:
+ * the fact is negative, the source fails closed and the prior cause is
+ * retained.
+ */
+function recordRecoverableIdentity(stage, extra = null) {
+  const outcome = writeRecoverableResourceIdentity(stage, extra);
+  if (outcome && outcome.ok === false) {
+    recoverableIdentityFailure = outcome.reason;
+    // The CUSTODY failure is LATCHED: it is the initiating cause of the
+    // terminal and a later quality or completion assignment never replaces
+    // it.
+    custodyFailureCode = custodyFailureCode ?? "B6_RUNNER_UNEXPECTED_FAILURE";
+    failureCode = failureCode ?? custodyFailureCode;
+    finalDisposition = "failed";
+    finishReason = finishReason ?? "the recoverable resource identity could not be persisted";
+    process.exitCode = 1;
+  }
+  // The CUSTODY failure is IMMUTABLE: a later quality or completion
+  // assignment never overwrites it and a source whose durable identity
+  // could not be persisted can never complete.
+  if (recoverableIdentityFailure) {
+    finalDisposition = "failed";
+    failureCode = custodyFailureCode ?? failureCode ?? "B6_RUNNER_UNEXPECTED_FAILURE";
+    finishReason = finishReason ?? "the recoverable resource identity could not be persisted";
+    process.exitCode = 1;
+  }
+  return outcome;
+}
 
 const TASK_NAMESPACE = `media_task_${randomUUID().replaceAll("-", "").slice(0, 32)}`;
 // The product's FROZEN Runtime port. The extension is built against it.
@@ -356,7 +1064,6 @@ const SECRET_PATTERNS = [
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const writeJson = (target, value) => fs.writeFileSync(target, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 });
 const ensure = (cond, message) => { if (!cond) throw new Error(message); };
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // --- The fault seam (TEST ONLY, off unless the environment asks) -----------
 //
@@ -387,6 +1094,21 @@ const faultPoint = process.env.NAVIA_B5_FAULT_POINT || null;
  * the production path.
  */
 const testRuntimeUrl = process.env.NAVIA_B5_TEST_RUNTIME_URL || null;
+// The TEST-ONLY Runtime command and its arguments are bound ONCE, here, at
+// the true owner of the configuration.  The spawn of the isolated Runtime
+// and every caller that asks "is a REAL owned child configured?" read the
+// SAME bound value, so the configured command can never be a ReferenceError
+// and no caller can bypass the owned-child producer.
+const testRuntimeCommand = process.env.NAVIA_B5_TEST_RUNTIME_COMMAND || null;
+const testRuntimeArgs = (() => {
+  if (!process.env.NAVIA_B5_TEST_RUNTIME_ARGS) return null;
+  try {
+    const parsed = JSON.parse(process.env.NAVIA_B5_TEST_RUNTIME_ARGS);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+})();
 const testDatabasePath = process.env.NAVIA_B5_TEST_DB_PATH || null;
 const testNoBrowser = process.env.NAVIA_B5_TEST_NO_BROWSER === "1";
 // The TEST-ONLY scratch seams. They exist so the offline suite can drive
@@ -498,7 +1220,7 @@ function readExistingMachineReceipt() {
  * It is IDEMPOTENT: a second finalization merges the facts and never
  * overwrites a stronger durable fact with null.
  */
-function finalizeAuditEvidence() {
+function finalizeAuditEvidence({ previewObservation = false } = {}) {
   const finishedAtUtc = new Date().toISOString();
   // The EXPLICIT merge: the durable evidence is re-read and every field
   // follows its own rule (see lib/audit_finalizer.mjs). The cleanup
@@ -515,6 +1237,11 @@ function finalizeAuditEvidence() {
     diagnosticValidators: {
       stageADiagnostic: validateStageADiagnostic,
       captureDiagnostic: validateCaptureDiagnostic,
+      ...(humanPreviewMode ? {
+        mediaTaskTerminal: validatePreviewMediaTaskTerminal,
+        mediaTaskCancelObservation: validatePrivateStageACancelObservation,
+        authorityAcquisitionObservation: validateNegativeAuthorityAcquisitionObservation,
+      } : {}),
     },
   });
   const providerFacts = {
@@ -580,7 +1307,7 @@ function finalizeAuditEvidence() {
     disposition: finalDisposition,
     failureCode: failureCode,
     startedAtUtc,
-    finishedAtUtc,
+    finishedAtUtc: previewObservation ? null : finishedAtUtc,
     provider: providerFacts,
     uploadCounters: observed.uploadCounters,
     audioOutputCount: observed.audioOutputCount,
@@ -614,6 +1341,14 @@ function finalizeAuditEvidence() {
     // execution-closure verdict and the execution-root identities. They are
     // counts, enums, booleans and digests only.
     stageADiagnostic: observed.stageADiagnostic ?? null,
+    ...(humanPreviewMode ? { mediaTaskTerminal: observed.mediaTaskTerminal ?? null,
+      mediaTaskCancelObservation: observed.mediaTaskCancelObservation ?? null,
+      sourceProducerDiagnostic: observed.sourceProducerDiagnostic ?? null,
+      // The NEGATIVE-ONLY acquisition observation of an EARLY authority
+      // outcome. It is preserved so that a refusal which never created a media
+      // task still leaves a durable, strictly bound fact; it is never a task
+      // identity, a source qualification, a proof or a PASS.
+      authorityAcquisitionObservation: observed.authorityAcquisitionObservation ?? null } : {}),
     executionClosure: observed.executionClosure ?? null,
     executionRoots: observed.executionRoots ?? null,
     extensionManifestOriginalSha256: extensionFixture.originalSha ?? null,
@@ -627,6 +1362,14 @@ function finalizeAuditEvidence() {
     causalOperation: causalOperations.facts(),
   });
 
+  if (previewObservation) {
+    ensure(publishedDerivativeBytes && sha256(publishedDerivativeBytes) === machineReceipt.derivativeSha256,
+      "preview primary publication bytes are unavailable");
+    writeEvidenceFile(V21_ARTIFACT_FILENAME, publishedDerivativeBytes);
+    fs.writeFileSync(path.join(b6PrivateRoot, "primary-publication-observation.json"),
+      JSON.stringify(machineReceipt), { mode: 0o600, flag: "wx" });
+    return;
+  }
   // 1. the machine receipt
   writeEvidenceJson("b5-source-receipt.json", machineReceipt);
   // 2. the final disposition
@@ -710,6 +1453,7 @@ function finalizeAuditEvidence() {
     order: Number(args.order),
     runtimeScratchDeleted: cleanupFacts.runtimeScratchDeleted,
     profileRootDeleted: cleanupFacts.profileRootDeleted,
+    cleanupFailure: cleanupFacts.cleanupFailure,
     finishedAtUtc,
   });
   // 10. the secret scan of everything that was just written
@@ -1064,48 +1808,10 @@ function sanitizeBindingDiagnostic(value) {
 // current version and the EXPLICIT historical profile, projects each of
 // them in its OWN version and refuses an older or an unknown one as
 // current evidence.  A historical record is never upgraded.
-const SOURCE_PRODUCER_DIAGNOSTIC_SCHEMA = "navia-media-source-producer-diagnostic/v6";
-const SOURCE_PRODUCER_PREVIOUS_SCHEMA = "navia-media-source-producer-diagnostic/v5";
-const SOURCE_PRODUCER_HISTORICAL_SCHEMA = "navia-media-source-producer-diagnostic/v4";
-const SOURCE_PRODUCER_OLDEST_SCHEMA = "navia-media-source-producer-diagnostic/v3";
-const SOURCE_PRODUCER_STAGES = [
-  "pending_proof", "mapping_finalization", "callback_dispatch",
-  "qualification", "write_completion",
-];
-const SOURCE_PRODUCER_OUTCOMES = new Set(["reached", "refused", "unreached"]);
-// The refusal vocabulary of EVERY stage: a stage may only carry a refusal of
-// its own vocabulary.
-const SOURCE_PRODUCER_STAGE_REFUSALS = {
-  pending_proof: new Set([
-    "none", "pending_proof_missing", "pending_proof_context_mismatch",
-    "pending_proof_cache_entry_mismatch", "pending_proof_selected_representations_missing",
-    "pending_proof_unexpected_error",
-    "pending_proof_context_unavailable", "pending_proof_lineage_absent",
-    "pending_proof_identity_unavailable",
-    "pending_proof_cache_entry_absent", "pending_proof_observation_absent",
-    "pending_proof_observation_source_mismatch",
-    "pending_proof_observation_postprocessor_absent",
-    "pending_proof_observation_invalid",
-    "pending_proof_observation_transform_unproved",
-    "pending_proof_observation_budget_exhausted",
-  ]),
-  mapping_finalization: new Set(["none", "mapping_proof_failed", "mapping_receipt_not_bound"]),
-  callback_dispatch: new Set([
-    "none", "callback_not_configured", "callback_no_acquisition_context",
-    "callback_no_cache_entry", "callback_no_cache_provenance", "callback_unexpected_error",
-  ]),
-  qualification: new Set([
-    "none", "qualification_observations_mismatch", "qualification_mapping_receipt_rejected",
-    "qualification_source_authority_mismatch", "qualification_acquisition_context_mismatch",
-    "qualification_dependency_generation_mismatch", "qualification_cache_entry_mismatch",
-    "qualification_provenance_mismatch", "qualification_audio_extraction_mismatch",
-    "qualification_unexpected_error",
-  ]),
-  write_completion: new Set([
-    "none", "write_local_route_refused", "write_contract_rejected",
-    "write_lifetime_rejected", "write_failed", "write_mapping_failed",
-  ]),
-};
+import { createSourceObservationSanitizer, SOURCE_PRODUCER_DIAGNOSTIC_SCHEMA,
+  SOURCE_PRODUCER_PREVIOUS_SCHEMA, SOURCE_PRODUCER_HISTORICAL_SCHEMA, SOURCE_PRODUCER_OLDEST_SCHEMA } from "./lib/source_observation.mjs";
+// The finite vocabulary is shared with the secondary closeout projection.
+import { SOURCE_PRODUCER_STAGES, SOURCE_PRODUCER_OUTCOMES, sourceProducerStageRefusalAllowed } from "./lib/source_producer_stages.mjs";
 // The EXACT key set of the private producer record.  The v2 record binds the
 // STABLE owner tuple of the acquisition: the task, the once-created
 // acquisition record and the consumed source identity.  It carries NO outline
@@ -1124,177 +1830,8 @@ const SOURCE_PRODUCER_CURRENT_RECORD_KEYS = [
   ...SOURCE_PRODUCER_RECORD_KEYS, "observation",
 ];
 // Base v4 observation keys; current v5 additionally requires transport.
-const SOURCE_PRODUCER_OBSERVATION_KEYS = [
-  "descriptorState", "lastObservationPhase", "exceptionFamily",
-  "causeClass", "enteredCount", "completedCount",
-];
-const SOURCE_PRODUCER_DESCRIPTOR_STATES = new Set([
-  "not_checked", "owner_unavailable", "recorder_unconfigured",
-  "create_failed", "permission_failed", "ready",
-]);
-const SOURCE_PRODUCER_OBSERVATION_PHASES = new Set([
-  "not_entered", "selection", "postprocessor", "transport_read",
-  "budget_import", "video_observation", "audio_observation",
-  "serialization", "complete",
-]);
-const SOURCE_PRODUCER_EXCEPTION_FAMILIES = new Set([
-  "none", "attribute", "os", "timeline", "value", "other",
-]);
-const SOURCE_PRODUCER_CAUSE_CLASSES = new Set([
-  "none", "time_exhausted", "size_exhausted", "invalid", "untagged",
-]);
-// The EXACT key set of one producer stage fact.
 const SOURCE_PRODUCER_STAGE_KEYS = ["outcome", "refusal"];
-const SOURCE_PRODUCER_TRANSPORT_KEYS = ["readState", "byteCount", "payloadClass", "wrapperFailure"];
-// The EXACT key set of the CURRENT wrapper failure facts: the seven
-// capsule fields without the schema and without the invocation identity.
-const SOURCE_PRODUCER_WRAPPER_KEYS = [
-  "operation", "exceptionFamily", "causeClass", "ownerCode", "predicateCode",
-  "wrappedExceptionFamily", "catalogSha256",
-];
-// The EXACT key set of the HISTORICAL v1 wrapper failure facts.
-const SOURCE_PRODUCER_WRAPPER_V1_KEYS = ["operation", "exceptionFamily", "causeClass"];
-const SOURCE_PRODUCER_WRAPPER_OPERATIONS = new Set([
-  "occupied_descriptor", "budget_initialization", "merge_observation", "encoding",
-  "owner_revalidation", "transport_write", "final_budget_check",
-  "video_observation", "video_serialization", "audio_observation",
-  "audio_serialization", "merge_document_encoding",
-]);
-const SOURCE_PRODUCER_WRAPPER_V1_OPERATIONS = new Set([
-  "occupied_descriptor", "budget_initialization", "merge_observation", "encoding",
-  "owner_revalidation", "transport_write", "final_budget_check",
-]);
-const SOURCE_PRODUCER_OWNER_CODES = new Set([
-  "DISPLAY_TIME_MAPPING_UNSUPPORTED", "DISPLAY_SOURCE_UNAVAILABLE",
-]);
-// The SHARED runtime refusal catalog: it is the ONE finite map of the
-// refusing conditions.  The Python codec and this runner read the SAME
-// file, there is no duplicated tag range and there is no accept-any-tag
-// rule.  The load is LAZY and BEST EFFORT: a missing, a malformed or a
-// drifted catalog makes the CURRENT diagnostic facts unavailable and it
-// never changes the legacy behaviour or the native dispatch.
-const REFUSAL_CATALOG_RELATIVE = "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json";
-const REFUSAL_CATALOG_SCHEMA = "navia-timeline-refusal-predicates/internal-v1";
-// The INDEPENDENTLY FROZEN canonical digest of the shared catalog and the
-// INDEPENDENTLY FROZEN digest of the BEFORE source of the owner that owns
-// the refusing conditions.  They are the AUTHORITY of the catalog: a
-// digest that is recomputed from the rows that were read is self-signing
-// and it is never an authority.
-const REFUSAL_CATALOG_CANONICAL_SHA256 =
-  "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b";
-const REFUSAL_CATALOG_SOURCE_BEFORE_SHA256 =
-  "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef";
-const REFUSAL_CATALOG_KEYS = ["predicates", "schemaVersion", "sourceBeforeSha256"];
-const REFUSAL_CATALOG_ROW_KEYS = [
-  "id", "function", "line", "column", "callFamily", "callAstSha256",
-  "expectedOwnerCode",
-];
-let refusalCatalogState;
-
-/** The SHARED refusal catalog, loaded lazily at the diagnostic boundary. */
-function loadRefusalCatalog() {
-  if (refusalCatalogState !== undefined) return refusalCatalogState;
-  refusalCatalogState = null;
-  try {
-    const raw = fs.readFileSync(path.join(productRoot, ...REFUSAL_CATALOG_RELATIVE.split("/")), "utf8");
-    const document = JSON.parse(raw);
-    if (!document || typeof document !== "object" || Array.isArray(document)) return null;
-    if (!exactKeySet(document, REFUSAL_CATALOG_KEYS)) return null;
-    if (document.schemaVersion !== REFUSAL_CATALOG_SCHEMA) return null;
-    if (typeof document.sourceBeforeSha256 !== "string"
-      || !/^[0-9a-f]{64}$/.test(document.sourceBeforeSha256)) return null;
-    if (document.sourceBeforeSha256 !== REFUSAL_CATALOG_SOURCE_BEFORE_SHA256) return null;
-    if (!Array.isArray(document.predicates) || document.predicates.length === 0) return null;
-    const rows = new Map();
-    for (const row of document.predicates) {
-      if (!row || typeof row !== "object" || Array.isArray(row)) return null;
-      if (!exactKeySet(row, REFUSAL_CATALOG_ROW_KEYS)) return null;
-      if (typeof row.id !== "string" || rows.has(row.id)) return null;
-      rows.set(row.id, row);
-    }
-    const digest = sha256(Buffer.from(canonicalJson(document), "utf8"));
-    if (digest !== REFUSAL_CATALOG_CANONICAL_SHA256) {
-      // The catalog is MUTATED or it is re-signed by its own rows: the
-      // frozen digest is the authority and a recomputed one never is.
-      refusalCatalogState = null;
-      return refusalCatalogState;
-    }
-    refusalCatalogState = { rows, sha256: digest };
-  } catch {
-    refusalCatalogState = null;
-  }
-  return refusalCatalogState;
-}
-const SOURCE_PRODUCER_PAYLOAD_CLASSES = new Set([
-  "empty", "legacy_invalid", "invalid_json", "invalid_envelope", "success_envelope", "failure_envelope",
-]);
-
-function sanitizeProducerTransport(value, version, catalog) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  if (!exactKeySet(value, SOURCE_PRODUCER_TRANSPORT_KEYS)) return null;
-  if (value.readState === "not_read" || value.readState === "read_failed") {
-    if (value.byteCount !== null || value.payloadClass !== "not_checked" || value.wrapperFailure !== null) return null;
-    return { readState: value.readState, byteCount: null, payloadClass: "not_checked", wrapperFailure: null };
-  }
-  if (value.readState !== "read" || !Number.isInteger(value.byteCount)
-    || value.byteCount < 0 || value.byteCount > 16 * 1024 ** 2
-    || !SOURCE_PRODUCER_PAYLOAD_CLASSES.has(value.payloadClass)) return null;
-  if ((value.byteCount === 0) !== (value.payloadClass === "empty")) return null;
-  if (value.payloadClass === "legacy_invalid" && value.byteCount !== 7) return null;
-  let wrapper = null;
-  if (value.payloadClass === "failure_envelope") {
-    if (value.byteCount > 512) return null;
-    const fact = value.wrapperFailure;
-    if (!fact || typeof fact !== "object" || Array.isArray(fact)) return null;
-    if (version === SOURCE_PRODUCER_DIAGNOSTIC_SCHEMA) {
-      // The CURRENT wrapper facts are the exact seven capsule fields and
-      // every relation of the shared catalog is exact.
-      if (!exactKeySet(fact, SOURCE_PRODUCER_WRAPPER_KEYS)) return null;
-      if (!SOURCE_PRODUCER_WRAPPER_OPERATIONS.has(fact.operation)) return null;
-      if (!SOURCE_PRODUCER_EXCEPTION_FAMILIES.has(fact.exceptionFamily) || fact.exceptionFamily === "none") return null;
-      if (!SOURCE_PRODUCER_CAUSE_CLASSES.has(fact.causeClass) || fact.causeClass === "none") return null;
-      if (fact.exceptionFamily !== "timeline" && fact.causeClass !== "untagged") return null;
-      if (fact.ownerCode !== null && !SOURCE_PRODUCER_OWNER_CODES.has(fact.ownerCode)) return null;
-      if (fact.exceptionFamily !== "timeline" && fact.ownerCode !== null) return null;
-      if (fact.predicateCode !== null && typeof fact.predicateCode !== "string") return null;
-      if ((fact.exceptionFamily !== "timeline" || fact.ownerCode === null) && fact.predicateCode !== null) return null;
-      if (fact.wrappedExceptionFamily !== null
-        && (!SOURCE_PRODUCER_EXCEPTION_FAMILIES.has(fact.wrappedExceptionFamily)
-          || fact.wrappedExceptionFamily === "none")) return null;
-      if (fact.exceptionFamily !== "timeline" && fact.wrappedExceptionFamily !== null) return null;
-      if (typeof fact.catalogSha256 !== "string" || !/^[0-9a-f]{64}$/.test(fact.catalogSha256)) return null;
-      // The digest is the digest of the catalog that was really read and a
-      // merely well-formed caller hash is refused.
-      if (!catalog || fact.catalogSha256 !== catalog.sha256) return null;
-      // A predicate is admitted only with the owner code that its own
-      // catalog row declares.
-      if (fact.predicateCode !== null) {
-        const row = catalog.rows.get(fact.predicateCode);
-        if (!row || row.expectedOwnerCode !== fact.ownerCode) return null;
-      }
-      wrapper = {
-        operation: fact.operation,
-        exceptionFamily: fact.exceptionFamily,
-        causeClass: fact.causeClass,
-        ownerCode: fact.ownerCode,
-        predicateCode: fact.predicateCode,
-        wrappedExceptionFamily: fact.wrappedExceptionFamily,
-        catalogSha256: fact.catalogSha256,
-      };
-    } else {
-      // The HISTORICAL v1 wrapper facts keep their own exact shape and
-      // they are never upgraded.
-      if (!exactKeySet(fact, SOURCE_PRODUCER_WRAPPER_V1_KEYS)) return null;
-      if (!SOURCE_PRODUCER_WRAPPER_V1_OPERATIONS.has(fact.operation)) return null;
-      if (!SOURCE_PRODUCER_EXCEPTION_FAMILIES.has(fact.exceptionFamily) || fact.exceptionFamily === "none") return null;
-      if (!SOURCE_PRODUCER_CAUSE_CLASSES.has(fact.causeClass) || fact.causeClass === "none") return null;
-      if (fact.exceptionFamily !== "timeline" && fact.causeClass !== "untagged") return null;
-      wrapper = { operation: fact.operation, exceptionFamily: fact.exceptionFamily, causeClass: fact.causeClass };
-    }
-  } else if (value.wrapperFailure !== null) return null;
-  return { readState: value.readState, byteCount: value.byteCount,
-    payloadClass: value.payloadClass, wrapperFailure: wrapper };
-}
+const sanitizeProducerObservation = createSourceObservationSanitizer(productRoot);
 
 /**
  * Project ONE private source producer diagnostic into the STRICT allowlist.
@@ -1330,8 +1867,7 @@ function sanitizeSourceProducerDiagnostic(value, expected) {
     if (!fact || typeof fact !== "object" || Array.isArray(fact)) return null;
     if (!exactKeySet(fact, SOURCE_PRODUCER_STAGE_KEYS)) return null;
     if (!SOURCE_PRODUCER_OUTCOMES.has(fact.outcome)) return null;
-    const allowed = SOURCE_PRODUCER_STAGE_REFUSALS[stage];
-    if (!allowed.has(fact.refusal)) return null;
+    if (!sourceProducerStageRefusalAllowed(stage, fact.refusal, { current })) return null;
     // An UNREACHED stage cannot carry a refusal.
     if (fact.outcome === "unreached" && fact.refusal !== "none") return null;
     // A REACHED stage cannot hide a refusal.
@@ -1344,33 +1880,9 @@ function sanitizeSourceProducerDiagnostic(value, expected) {
     // v4/v5/v6 carry ONE exact observation object. Only v5/v6 add transport.
     // ACTUAL descriptor and observation boundaries of the download
     // composition.
-    const observation = value.observation;
-    if (!observation || typeof observation !== "object" || Array.isArray(observation)) return null;
-    if (!exactKeySet(observation, current || previous
-      ? [...SOURCE_PRODUCER_OBSERVATION_KEYS, "transport"] : SOURCE_PRODUCER_OBSERVATION_KEYS)) return null;
-    if (!SOURCE_PRODUCER_DESCRIPTOR_STATES.has(observation.descriptorState)) return null;
-    if (!SOURCE_PRODUCER_OBSERVATION_PHASES.has(observation.lastObservationPhase)) return null;
-    if (!SOURCE_PRODUCER_EXCEPTION_FAMILIES.has(observation.exceptionFamily)) return null;
-    if (!SOURCE_PRODUCER_CAUSE_CLASSES.has(observation.causeClass)) return null;
-    const entered = observation.enteredCount;
-    const completed = observation.completedCount;
-    if (!Number.isInteger(entered) || entered < 0) return null;
-    if (!Number.isInteger(completed) || completed < 0 || completed > entered) return null;
-    projected.observation = {
-      descriptorState: observation.descriptorState,
-      lastObservationPhase: observation.lastObservationPhase,
-      exceptionFamily: observation.exceptionFamily,
-      causeClass: observation.causeClass,
-      enteredCount: entered,
-      completedCount: completed,
-    };
-    if (current || previous) {
-      const transport = sanitizeProducerTransport(
-        observation.transport, value.schemaVersion, loadRefusalCatalog(),
-      );
-      if (transport === null) return null;
-      projected.observation.transport = transport;
-    }
+    const observation = sanitizeProducerObservation(value.observation, value.schemaVersion);
+    if (observation === null) return null;
+    projected.observation = observation;
   }
   projected.binding = {
     taskIdMatched: true,
@@ -1404,13 +1916,13 @@ function sanitizeSourceProducerDiagnostic(value, expected) {
  * cannot provide stays unresolved: the producer evidence is then
  * unavailable, never partially accepted.
  */
-async function expectedOwnerTuple(taskId, headers) {
+async function expectedOwnerTuple(taskId, headers, sourceIdentity = observed.sourceIdentity) {
   // The EXISTING authenticated route needs the ISSUED companion session:
   // without it the expectation is unavailable, never a partial one.
   if (!headers || typeof headers !== "object") return null;
   let response = null;
   try {
-    response = await harnessFetch(
+    response = await cancellableFetch(
       `http://127.0.0.1:${runtimePort}/v1/media/acquisitions/${encodeURIComponent(taskId)}`,
       { method: "GET", headers },
     );
@@ -1435,7 +1947,7 @@ async function expectedOwnerTuple(taskId, headers) {
   // The owner tuple is cross-checked against the runner's OWN current source
   // UNCONDITIONALLY: an unknown own source is unavailable evidence and it
   // never disables the comparison.
-  const own = observed.sourceIdentity;
+  const own = sourceIdentity;
   if (typeof own !== "string" || !own) return null;
   if (source !== own) return null;
   return {
@@ -1445,8 +1957,7 @@ async function expectedOwnerTuple(taskId, headers) {
   };
 }
 
-async function readSourceProducerDiagnostic(headers) {
-  const taskId = observed.taskId ?? "";
+async function readSourceProducerDiagnostic(headers, { taskId = observed.taskId ?? "", sourceIdentity = observed.sourceIdentity } = {}) {
   if (!/^media_task_[0-9a-f]{32}$/.test(taskId)) return null;
   const privateRoot = path.join(mediaTaskRoot, "product-evidence");
   const producerRoot = path.join(privateRoot, "source-producer");
@@ -1463,7 +1974,7 @@ async function readSourceProducerDiagnostic(headers) {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     // The EXPECTED identity comes from the REAL owner through the existing
     // authenticated route, never from the record that is being checked.
-    const expected = await expectedOwnerTuple(taskId, headers);
+    const expected = await expectedOwnerTuple(taskId, headers, sourceIdentity);
     if (expected === null) return null;
     return sanitizeSourceProducerDiagnostic(parsed, expected);
   } catch {
@@ -1745,13 +2256,32 @@ async function isPortFree(port) {
 
 // --- Per-BVID runtime companion (avoid T01's hardcoded port 17861) -----------
 function startIsolatedRuntime(port, extensionId) {
-  const child = spawn(runtimePython, [
-    "-m", "uvicorn", "navia_runtime.app:app",
-    "--host", "127.0.0.1", "--port", String(port),
-  ], {
+  // The TEST-ONLY Runtime command of the runner.
+  //
+  // A NAMED benign owned child replaces the isolated Runtime so that the
+  // runner OWNS a real child and its own cleanup consumer is exercised.  It
+  // is OFF unless the environment names it and it never starts a product
+  // service, a browser or a provider.
+  // The command and its arguments are the MODULE level bound values: the
+  // owner of the spawn and every caller read the SAME configuration.
+  if (strictGraphAuthority && (testRuntimeCommand || testRuntimeUrl || Date.now() >= strictGraphAuthority.stopAtMs)) {
+    throw strictGraphInstallError();
+  }
+  const runtimeArguments = strictGraphAuthority
+    ? ["-I", "-B", "-m", "uvicorn", "navia_runtime.app:app", "--host", "127.0.0.1",
+      "--port", String(port), "--app-dir", runtimeRoot, "--workers", "1"]
+    : isolatedRuntimeServerArguments(runtimeRoot, port);
+  const child = spawn(testRuntimeCommand ?? runtimePython, testRuntimeArgs ?? runtimeArguments, {
     cwd: runtimeRoot,
     env: {
       ...process.env,
+      NAVIA_HPREVIEW_STRICT_GRAPH_KEY_FILE: undefined,
+      NAVIA_PREVIEW_STRICT_GRAPH_SCOPE: strictGraphAuthority ? JSON.stringify({
+        runId: strictGraphAuthority.runId,
+        stopAtMs: strictGraphAuthority.stopAtMs,
+        recipient: strictGraphAuthority.strictRecipient,
+        synthesisRecipientSha256: strictGraphAuthority.synthesisRecipientConfigSha256,
+      }) : undefined,
       NAVIA_DB_PATH: dbPath,
       NAVIA_MEDIA_TASK_ROOT: mediaTaskRoot,
       NAVIA_MEDIA_ASR_TASK_ROOT: mediaAsrTaskRoot,
@@ -1766,22 +2296,149 @@ function startIsolatedRuntime(port, extensionId) {
       // The secret itself stays in the OS credential store.
       NAVIA_VISION_PROVIDER_DB_PATH: visionProviderDbPath,
       PYTHONPATH: ".",
+      // The PORT of the benign owned child: the TEST-ONLY command reads
+      // it and it is never searched for.
+      ...(testRuntimeCommand ? { NAVIA_B5_TEST_RUNTIME_PORT: String(port) } : {}),
     },
-    stdio: ["ignore", "pipe", "pipe"],
+    stdio: strictGraphAuthority ? ["ignore", "pipe", "pipe", "pipe"] : ["ignore", "pipe", "pipe"],
   });
+  // FD 3 may close before the task qualifies. The installer checks its
+  // liveness and handles its own protocol errors without exposing payloads.
+  if (strictGraphAuthority) child.stdio[3]?.on("error", () => {});
   child.naviaClosed = false;
   child.once("close", () => { child.naviaClosed = true; });
   return child;
 }
 
-async function waitForIsolatedRuntime(port, timeoutMs = 60_000) {
+function strictGraphInstallError() {
+  const error = new Error("the bound strict graph route could not be installed");
+  error.code = HUMAN_PREVIEW_FAILURE.PRODUCT_CONFIRMATION_INVALID;
+  return error;
+}
+
+function readStrictGraphApiKey(credentialPath) {
+  const maximum = 4096;
+  if (fs.realpathSync(credentialPath) !== credentialPath) throw strictGraphInstallError();
+  const descriptor = fs.openSync(credentialPath,
+    fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
+  const bytes = Buffer.alloc(maximum + 1);
+  try {
+    const stat = fs.fstatSync(descriptor);
+    if (!stat.isFile() || stat.nlink !== 1 || stat.uid !== process.getuid()
+        || (stat.mode & 0o077) !== 0 || stat.size < 1 || stat.size > maximum) throw strictGraphInstallError();
+    let size = 0;
+    while (size < bytes.length) {
+      const count = fs.readSync(descriptor, bytes, size, bytes.length - size, null);
+      if (!count) break;
+      size += count;
+    }
+    if (size !== stat.size) throw strictGraphInstallError();
+    const value = bytes.toString("latin1", 0, size);
+    const match = /^([A-Za-z0-9._~-]+)(?:\r?\n)?$/.exec(value);
+    if (!match || match[0] !== value) throw strictGraphInstallError();
+    return match[1];
+  } finally {
+    bytes.fill(0);
+    fs.closeSync(descriptor);
+  }
+}
+
+function sendStrictGraphInstall(pipe, message, signal) {
+  const ack = '{"installed":true}\n';
+  return new Promise((resolve, reject) => {
+    if (signal.aborted || pipe.destroyed || !pipe.readable || !pipe.writable) {
+      reject(strictGraphInstallError());
+      return;
+    }
+    let received = "";
+    let settled = false;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      signal.removeEventListener("abort", refuse);
+      pipe.off("data", onData).off("end", refuse).off("close", refuse).off("error", refuse);
+      pipe.destroy();
+      if (error) reject(error);
+      else resolve();
+    };
+    const refuse = () => finish(strictGraphInstallError());
+    const onData = (chunk) => {
+      if (received.length + chunk.length > ack.length) return refuse();
+      received += chunk.toString("latin1");
+      if (!ack.startsWith(received)) return refuse();
+      if (received === ack) finish();
+    };
+    pipe.on("data", onData).once("end", refuse).once("close", refuse).once("error", refuse);
+    signal.addEventListener("abort", refuse, { once: true });
+    try {
+      // FD 3 is duplex: keep it open until Runtime has acknowledged install.
+      pipe.write(`${JSON.stringify(message)}\n`, error => { if (error) refuse(); });
+    } catch {
+      refuse();
+    }
+  });
+}
+
+async function installStrictGraphRoute({ authority, runtime, runtimePort, renewPreviewHeaders, binding, verifyAccounting }) {
+  const pipe = runtime?.stdio?.[3];
+  try {
+    const remaining = authority.stopAtMs - Date.now();
+    if (!pipe || pipe.destroyed || remaining < 1 || !strictRuntimeOwnsListener(runtime, runtimePort)) throw strictGraphInstallError();
+    const signal = AbortSignal.any([stopController.signal, AbortSignal.timeout(Math.min(20_000, remaining))]);
+    signal.throwIfAborted();
+    const headers = await renewPreviewHeaders(signal);
+    const response = await cancellableFetch(
+      `http://127.0.0.1:${runtimePort}/v2/media/tasks/${encodeURIComponent(binding.taskId)}/concept-representations`,
+      { method: "GET", headers, signal, redirect: "error", cache: "no-store" });
+    if (!response.ok) throw strictGraphInstallError();
+    const status = (await response.json())?.data?.status;
+    const input = bindPreviewGraphStatusInput(status, { ...binding, runBindingReceipt: binding,
+      runId: authority.runId, registrySha256: ACTIVE_REGISTRY_SHA256 });
+    if (!input || typeof input.expected.semanticGenerationId !== "string"
+        || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(input.expected.semanticGenerationId)
+        || typeof input.expected.evidenceCatalogSha256 !== "string"
+        || typeof input.recipientConfigSha256 !== "string"
+        || status.recipient.providerId !== SELECTED_PROVIDER_ID
+        || status.recipient.endpointClass !== PROVIDER_LOCK
+        || input.recipientConfigSha256 !== authority.synthesisRecipientConfigSha256
+        || input.recipientConfigSha256 === authority.recipientConfigSha256) throw strictGraphInstallError();
+    verifyAccounting();
+    signal.throwIfAborted();
+    if (Date.now() >= authority.stopAtMs || pipe.destroyed || !pipe.readable || !pipe.writable
+        || !strictRuntimeOwnsListener(runtime, runtimePort)) {
+      throw strictGraphInstallError();
+    }
+    const apiKey = readStrictGraphApiKey(authority.credentialPath);
+    if (Date.now() >= authority.stopAtMs) throw strictGraphInstallError();
+    const postApprovalToken = randomBytes(32).toString("hex");
+    await sendStrictGraphInstall(pipe, { runId: authority.runId, expectedInput: input.expected,
+      synthesisRecipientSha256: input.recipientConfigSha256, apiKey, postApprovalToken }, signal);
+    signal.throwIfAborted();
+    if (Date.now() >= authority.stopAtMs) throw strictGraphInstallError();
+    return postApprovalToken;
+  } catch {
+    pipe?.destroy();
+    throw strictGraphInstallError();
+  }
+}
+
+async function waitForIsolatedRuntime(port, timeoutMs = 60_000, strictChild = null) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
-      const res = await harnessFetch(`http://127.0.0.1:${port}/v1/health`);
-      if (res.ok) return;
-    } catch { /* still starting */ }
-    await wait(500);
+      if (!strictChild || strictRuntimeOwnsListener(strictChild, port)) {
+        const res = await cancellableFetch(`http://127.0.0.1:${port}/v1/health`, { redirect: "error" });
+        if (res.ok && (!strictChild || strictRuntimeOwnsListener(strictChild, port))) return;
+      }
+    } catch (error) {
+      if (stopState.observed) {
+        // The ADMINISTRATIVE stop ends the wait: the loop never spins on an
+        // aborted request.
+        assertNotStopped("runtime_startup");
+      }
+      /* still starting */
+    }
+    await cancellableSleep(500, "runtime_startup");
   }
   throw new Error(`isolated runtime on port ${port} did not become healthy`);
 }
@@ -1821,6 +2478,7 @@ let chromeLaunchLineSha256 = null;
 // TRUE while the owned browser process is being launched. A browser-plane
 // failure inside this window keeps its own stable code.
 let browserLaunchAttempted = false;
+let browserStartupFailure = null;
 let runtimePort = null;  // the test-only Runtime double may set it
 // The AUTHENTICATED companion headers of the issued session.  They live in
 // the runner scope: the private producer reader is a MODULE function and it
@@ -1846,6 +2504,34 @@ let closureFailureLatched = false;
 let artifactPrivacyViolation = false;
 let runtimeFailureCode = null;
 let runtimeFailureStatus = null;
+// The CANCELLATION facts of an ACCEPTED display operation.  A request that
+// was sent is never an acknowledgement and an unknown identity stays
+// unknown.
+let displayCancellation = null;
+// The SETTLE-ONCE latch of the shutdown owner of that reconciliation: the
+// cancellation of an accepted operation is reconciled exactly once.
+let displayCancellationReconciled = false;
+// The RECONCILIATION is also required when the durable binding of an
+// accepted operation FAILED: the product already owns that operation and
+// it must be cancelled even without an administrative stop.
+let displayCancellationRequired = false;
+// The IDENTITY of an ACCEPTED display operation and its LAST KNOWN state.
+// The identity is retained as soon as it is known and the cancellation is
+// reconciled by the SINGLE shutdown owner of this source.
+let displayOperationId = null;
+let displayOperationState = null;
+// The TERMINAL of the owned validation child of the display capture.  An
+// UNKNOWN terminal stays an unknown fact and it is never discarded.
+let displayValidationTerminal = null;
+// The TASK identity of this source: it is published with the recoverable
+// identity once it is known, so the custody of the destination binds the
+// task and the resource paths and not only the run and the BVID.
+let recoverableTaskId = null;
+// The DURABILITY failure of the recoverable identity, when it happened.
+let recoverableIdentityFailure = null;
+// The LATCHED custody failure code.  It is the initiating cause of the
+// terminal when the durable identity could not be persisted.
+let custodyFailureCode = null;
 // The durable stage action ledger. It is opened BEFORE the first external
 // action and finalized in the finally path.
 const candidateRunId = args["run-id"] ?? "unknown-run";
@@ -1863,7 +2549,10 @@ const ownedProductPaths = resolveOwnedProductPaths({
   environment: process.env,
   repositoryRoot: toolRoot,
 });
-const cookieResolution = resolveCookieFile({ environment: process.env });
+const usesPreviewCookieHandoff = humanPreviewMode && humanPreviewScope === "full_primary_core_secondary";
+const cookieResolution = usesPreviewCookieHandoff ? { path: null, source: "explicit-environment" }
+  : resolveCookieFile({ environment: process.env });
+let previewCookies = null;
 // The cookie file is READ only inside the flow, never at import time.
 let cookieInspection = null;
 const injectedCookieCount = { value: 0 };
@@ -1877,6 +2566,8 @@ const extensionFixture = { fixturePath: null, originalSha: null, modifiedSha: nu
 const resolveResponses = [];
 const acquisitionPosts = [];
 const runtimeCalls = [];
+let stageACausalTrace = null;
+let stageACancelWorker = null;
 /**
  * Verify the SEALED SNAPSHOT of THIS candidate.
  *
@@ -1904,6 +2595,15 @@ function verifyCandidateClosure(stage) {
     offlineHarness: offlineCaptureHarness,
   });
   const record = (verdict) => {
+    const currentToolFacts = Array.isArray(verdict.toolIdentityDiagnostics)
+      ? verdict.toolIdentityDiagnostics.filter((fact) => fact
+        && EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS.includes(fact.field)
+        && ["match", "mismatch", "unavailable"].includes(fact.outcome))
+        .map(({ field, outcome }) => ({ field, outcome }))
+      : [];
+    const previousToolFacts = observed.executionClosure?.toolIdentityDiagnostics ?? [];
+    const toolIdentityDiagnostics = latchToolIdentityDiagnostics(previousToolFacts, currentToolFacts)
+      ?? previousToolFacts;
     observed.executionClosure = {
       stage,
       present: verdict.present,
@@ -1916,6 +2616,7 @@ function verifyCandidateClosure(stage) {
       // GC-B6O: the SAFE identities of the runtime-loaded contracts of the
       // sealed closure. They are a key, a digest and a byte count.
       contractInputs: verdict.contractInputs ?? [],
+      toolIdentityDiagnostics,
     };
     return verdict;
   };
@@ -1939,7 +2640,17 @@ function verifyCandidateClosure(stage) {
       codes: ["EXECUTION_CLOSURE_SCHEMA_INVALID"],
     });
   }
-  const verdict = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot });
+  const toolIdentityDiagnostics = [];
+  const verdict = verifyExecutionSnapshot({ manifest, snapshotRoot, toolRoot,
+    onDiagnostic: (event) => {
+      if (event?.kind === "identity-field"
+          && EXECUTION_CLOSURE_TOOL_IDENTITY_KEYS.includes(event.field)
+          && ["match", "mismatch", "unavailable"].includes(event.outcome)) {
+        toolIdentityDiagnostics.push({ field: event.field, outcome: event.outcome });
+      }
+    },
+    });
+  verdict.toolIdentityDiagnostics = toolIdentityDiagnostics;
   return record({
     present: true,
     ok: verdict.ok,
@@ -2154,6 +2865,12 @@ function providerAttemptsFromDiagnostic(diagnostic) {
 }
 
 try {
+  // The RECOVERABLE RESOURCE IDENTITY of this source is preserved EARLY,
+  // in the PRIVATE owned scope: a later recovery knows exactly what this
+  // run owned, and the public evidence never carries a path.
+  recordRecoverableIdentity("pre_external_action");
+  // The STOP is checked BEFORE the first external action.
+  assertNotStopped("before_closure_check");
   // ---- 0. the SEALED SNAPSHOT (GC-B6H-R) --------------------------------
   //
   // The candidate path runs from a sealed snapshot and the snapshot IS the
@@ -2288,9 +3005,21 @@ try {
   // ---- 0b. the owned inputs --------------------------------------------
   // The Cookie file is read here, INSIDE the flow, and only when the visible
   // run is really authorized to read it.
-  cookieInspection = externalMilestone("after_chrome", () => inspectCookieFile({
-    cookieFile: cookieResolution.path,
-  }));
+  if (usesPreviewCookieHandoff) {
+    try {
+      previewCookies = await receivePreviewCookieInput({ phase: "runner", runId: args["run-id"],
+        grantId: args["grant-id"], signal: stopController.signal });
+    } catch (error) {
+      finishReason = /^HPREVIEW_COOKIE_RECEIVER_(DISCONNECTED|ABORTED|RESPONSE_INVALID|TIMEOUT|REQUEST_FAILED)$/.test(error?.code)
+        ? error.code : "HPREVIEW_COOKIE_RECEIVER_UNKNOWN";
+      throw new Error(finishReason);
+    }
+    cookieInspection = inspectParsedCookies(previewCookies);
+  } else {
+    cookieInspection = externalMilestone("after_chrome", () => inspectCookieFile({
+      cookieFile: cookieResolution.path,
+    }));
+  }
   if (cookieInspection && (!cookieInspection.readable || !cookieInspection.requiredNamesPresent)) {
     finalDisposition = "failed";
     finishReason = `external_input_block_cookie_${cookieInspection.failureCode}`;
@@ -2493,21 +3222,34 @@ try {
 
   let context = null;
   if (testNoBrowser) {
-    // The TEST-ONLY browser double: no browser is launched. The product
-    // boundary is the Runtime double below, and the visible controls are
-    // stubbed so the runner reaches the synthesis.
-    const locator = () => ({
+    // The TEST-ONLY browser double: the browser boundary is DOUBLED and it
+    // is never bypassed.  The visible controls are stubbed so the runner
+    // reaches the synthesis, and a NAMED stage hold lets a case deliver
+    // the stop at that EXACT stage instead of relying on an adjacent
+    // timing.
+    const holdStage = process.env.NAVIA_B5_TEST_HOLD_STAGE || null;
+    const stageReleased = () => {
+      if (!b6PrivateRoot) return true;
+      return fs.existsSync(path.join(b6PrivateRoot, `stage-release-${holdStage}.json`));
+    };
+    const locator = (selector = null) => ({
       waitFor: async () => undefined,
       click: async () => undefined,
       press: async () => undefined,
-      isVisible: async () => true,
+      // The HELD launcher: the doubled boundary keeps it invisible until
+      // the case releases it, so the stop is delivered AT the launcher.
+      isVisible: async () => (
+        holdStage === "browser_launcher" && selector === '[data-testid="navia-floating-launcher"]'
+          ? stageReleased()
+          : true
+      ),
       isEnabled: async () => true,
     });
     const pageDouble = () => ({
       goto: async () => undefined,
       bringToFront: async () => undefined,
-      locator,
-      frameLocator: () => ({ locator }),
+      locator: (selector = null) => locator(selector),
+      frameLocator: () => ({ locator: (selector = null) => locator(selector) }),
     });
     context = {
       pages: () => [],
@@ -2524,18 +3266,38 @@ try {
       close: async () => undefined,
     };
   } else {
+    // The STOP is checked BEFORE the browser launch: no UI action follows an
+    // administrative stop.
+    assertNotStopped("before_browser_launch");
     browserHandle = await externalMilestone("before_chrome", () => {
       // The LAUNCH ATTEMPT is counted BEFORE the process is started: an OS
       // browser launch attempt that exits before the browser is established
       // is still an external action and must never read as zero.
       browserAccounting.recordAttempt();
       browserLaunchAttempted = true;
-      return launchOwnedBrowser({ plan: launchPlan.plan, phaseState: browserPhases });
+      // The STOP reaches the ACTUAL startup owner: the owned browser, its
+      // endpoint and its extension composition are cancelled through the
+      // SAME owner and no competing killer exists.
+      return launchOwnedBrowser({
+        plan: launchPlan.plan,
+        phaseState: browserPhases,
+        signal: stopController.signal,
+      }).catch(error => {
+        browserStartupFailure = browserStartupFailureFacts(error);
+        if (browserStartupFailure && phaseOwnedScratch && delegatedGraphAuthority) {
+          writePreviewBrowserStartupFailure({ privateRoot: b6PrivateRoot, runId: args["run-id"],
+            registrySha256: ACTIVE_REGISTRY_SHA256, order: Number(args.order), bvid: args.bvid, error });
+        }
+        throw error;
+      });
     }, CAUSAL_OPERATION.BROWSER_LAUNCH);
     context = browserHandle?.nativeContext ?? null;
   }
   browser = context;
   chromeCleanup = () => (browserHandle?.close ? browserHandle.close() : undefined);
+  // The STOP is checked AFTER the launch: the owned handle is retained and
+  // the owner cleanup closes it, so a late stop never abandons a browser.
+  assertNotStopped("after_browser_launch");
 
   // A LIVE owned browser and a visible window. They are DISTINCT facts
   // from the launch attempt above, and a handle that never became live
@@ -2553,6 +3315,7 @@ try {
       processLookup: async () => (await waitForOwnedChromeProcess({ profilePath }))?.cmdline ?? null,
       windowsLookup: async (handle) => browserAdapters.process.inspectBrowserMuteFact?.(handle?.child) ?? null,
     });
+  assertNotStopped("after_browser_live_facts");
   chromeCmdline = liveFacts?.cmdline ?? "";
   chromePid = liveFacts?.pid ?? null;
   if (browserHandle?.established) {
@@ -2597,15 +3360,22 @@ try {
   // Open a benign page first (about:blank is enough to trigger registration)
   // then poll for the worker.
   if (!context.pages().length) {
+    assertNotStopped("before_extension_bootstrap_page");
     const bootstrap = await context.newPage();
+    // The RECHECK at the ACTUAL bootstrap goto: the page was acquired
+    // after the first check and the bootstrap navigation never follows a
+    // latched stop.
+    assertNotStopped("before_bootstrap_goto");
     await bootstrap.goto("about:blank");
   }
-  await wait(1500);
+  await cancellableSleep(1500, "browser_established");
   let extensionId = browserHandle?.extensionId ?? "0".repeat(32);
   if (!testNoBrowser && !browserHandle?.extensionId) {
+    assertNotStopped("before_extension_worker");
     const worker = await extensionWorker(context, 30_000);
     extensionId = new URL(worker.url()).host;
   }
+  assertNotStopped("after_extension_worker");
   log(`Extension worker: id=${extensionId}`);
 
   faultAt("after_chrome");
@@ -2616,6 +3386,7 @@ try {
   // the metadata row is copied into the owned database.
   let ownedVisionProvider = null;
   try {
+    assertNotStopped("before_provider_metadata");
     ownedVisionProvider = externalMilestone("after_chrome", () => (
       visionProviderHelper.prepareOwnedVisionProviderMetadata({
         sourceDb: ownedProductPaths.visionProviderSourceDb,
@@ -2644,6 +3415,7 @@ try {
   // The isolated Runtime therefore listens there, and an OCCUPIED port is
   // refused: the runner never reuses, terminates or mutates an existing
   // Runtime.
+  if (strictGraphAuthority && testRuntimeUrl) throw strictGraphInstallError();
   if (!testRuntimeUrl) {
     runtimePort = PRODUCT_RUNTIME_PORT;
     ensure(await isPortFree(runtimePort),
@@ -2652,22 +3424,42 @@ try {
   if (testRuntimeUrl) {
     // The TEST-ONLY double: a real HTTP exchange, no media Runtime.
     runtimePort = new URL(testRuntimeUrl).port || "80";
-    runtime = { pid: null, testDouble: true };
+    if (testRuntimeCommand) {
+      // The RUNNER OWNS a REAL benign child on its OWN port and the API of
+      // the composition is the double: the owned child and the cleanup
+      // consumer of the runner are exercised.
+      const ownedPort = await freePort();
+      assertNotStopped("before_runtime_spawn");
+      runtime = externalMilestone("after_task_creation", () => startIsolatedRuntime(ownedPort, extensionId));
+      if (runtime) {
+        await waitForIsolatedRuntime(ownedPort);
+        runtime.ownedPort = ownedPort;
+      }
+    } else {
+      runtime = { pid: null, testDouble: true };
+    }
     await waitForIsolatedRuntime(runtimePort);
     ledger.record("runtimeStart", 1, { stage: "runtime_started" });
   } else {
+    assertNotStopped("before_runtime_spawn");
     runtime = externalMilestone("after_task_creation", () => startIsolatedRuntime(runtimePort, extensionId));
     if (runtime) {
-      await waitForIsolatedRuntime(runtimePort);
+      await waitForIsolatedRuntime(runtimePort, 60_000, strictGraphAuthority ? runtime : null);
       ledger.record("runtimeStart", 1, { stage: "runtime_started" });
     }
   }
+  // The STOP is checked AFTER the Runtime is owned: the owned Runtime handle
+  // is retained and the owner cleanup stops it.
+  assertNotStopped("after_runtime_ready");
+  // The recoverable identity is UPDATED as the Runtime identity becomes
+  // known.
+  recordRecoverableIdentity("runtime_ready", { runtimePort });
   log(`Runtime ready on port ${runtimePort} (pid ${runtime.pid})`);
 
   // The runner's own privileged calls (the outline task and the synthesis)
   // need a COMPANION SESSION, exactly like the extension's calls do. The
   // session is issued by the product for the exact extension origin.
-  const sessionRes = await harnessFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
+  const sessionRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
     method: "POST",
     headers: { origin: `chrome-extension://${extensionId}` },
   });
@@ -2684,19 +3476,33 @@ try {
   // ---- 3b. inject the authorized cookie into the OWNED profile ---------
   // The values live in memory only. They are never written to the evidence,
   // a log, a screenshot or a receipt.
-  const ownedCookies = externalMilestone("after_chrome", () => (
+  const ownedCookies = usesPreviewCookieHandoff ? previewCookies : externalMilestone("after_chrome", () => (
     realAdapters.readSuppliedCookies(cookieResolution.path)
   ));
-  if (ownedCookies && typeof context.addCookies === "function") {
-    await context.addCookies(ownedCookies);
-    injectedCookieCount.value = ownedCookies.length;
-    observed.cookieInjectionCount = ownedCookies.length;
-    ledger.record("cookieInjection", ownedCookies.length, { stage: "cookie_injected" });
+  previewCookies = null;
+  if (usesPreviewCookieHandoff && typeof context.addCookies !== "function") {
+    throw new Error("H-PREVIEW Cookie injection unavailable");
   }
-  log(`Owned profile received ${ownedCookies.length} authorized cookies (values never logged)`);
+  if (ownedCookies && typeof context.addCookies === "function") {
+    assertNotStopped("before_cookie_injection");
+    const count = ownedCookies.length;
+    try { await context.addCookies(ownedCookies); }
+    catch (error) {
+      if (!usesPreviewCookieHandoff) throw error;
+      throw new Error("H-PREVIEW Cookie injection failed");
+    } finally { if (usesPreviewCookieHandoff) ownedCookies.length = 0; }
+    injectedCookieCount.value = count;
+    observed.cookieInjectionCount = count;
+    ledger.record("cookieInjection", count, { stage: "cookie_injected" });
+  }
+  log(`Owned profile received ${usesPreviewCookieHandoff ? injectedCookieCount.value : ownedCookies.length} authorized cookies (values never logged)`);
 
   // ---- 4. navigate to bilibili and trigger Stage A -------------------
+  assertNotStopped("before_navigation");
   const page = await context.newPage();
+  // The RECHECK before the bootstrap goto: the page was acquired after the
+  // first check and the navigation never follows a latched stop.
+  assertNotStopped("before_bootstrap_navigation");
   // The ONE focus event of this source: the runner brings its OWN owned
   // window to the front so the product's visible controls can be driven. It
   // never focuses another window.
@@ -2705,12 +3511,78 @@ try {
   observed.focusTargetOwned = true;
   ledger.record("focusEvent", 1, { stage: "owned_window_focused" });
   const targetUrl = `https://www.bilibili.com/video/${args.bvid}`;
+  function observeStageANavigation({ taskId, sourceIdentity }) {
+    const trace = stageACausalTrace;
+    if (!trace) return () => {};
+    let frame;
+    const onScopeLost = () => trace.invalidateNavigation();
+    const onDetached = target => { if (target === frame) onScopeLost(); };
+    const onNavigation = target => {
+      if (target !== frame) return;
+      try {
+        if (page.isClosed() || page.mainFrame() !== frame || frame.isDetached()) onScopeLost();
+        else trace.observeNavigation({ frame, url: frame.url() });
+      } catch { onScopeLost(); }
+    };
+    const cleanup = () => {
+      onScopeLost();
+      if (!frame) return;
+      stopController.signal.removeEventListener("abort", onScopeLost);
+      try {
+        page.off("framenavigated", onNavigation);
+        page.off("framedetached", onDetached);
+        page.off("close", onScopeLost);
+        page.off("crash", onScopeLost);
+      } catch { /* The invalidated observer cannot contribute further facts. */ }
+    };
+    try {
+      if (!testNoBrowser && !stopController.signal.aborted && !page.isClosed()) {
+        const top = page.mainFrame();
+        if (top?.page() === page && top.parentFrame() === null && !top.isDetached()) {
+          frame = top;
+        }
+      }
+      if (trace.armNavigation({ taskId, sourceIdentity, frame, url: frame?.url() })) {
+        // This binds the runner's frame, not the product guard's tab ID.
+        page.on("framenavigated", onNavigation);
+        page.on("framedetached", onDetached);
+        page.on("close", onScopeLost);
+        page.on("crash", onScopeLost);
+        stopController.signal.addEventListener("abort", onScopeLost, { once: true });
+      }
+    } catch { cleanup(); }
+    return cleanup;
+  }
+  if (humanPreviewMode) {
+    stageACausalTrace = createStageACausalTrace({
+      origin: `http://127.0.0.1:${runtimePort}`,
+      identity: () => ({ taskId: observed.taskId, sourceIdentity: observed.sourceIdentity }),
+    });
+    context.on("request", (request) => {
+      let actor = "unknown";
+      let worker = null;
+      let ownedWorker = false;
+      try {
+        worker = request.serviceWorker();
+        actor = worker ? "worker" : request.frame() ? "page" : "unknown";
+        ownedWorker = worker?.url().startsWith(`chrome-extension://${extensionId}/`) === true;
+      }
+      catch { /* Requests without an available frame retain unknown actor. */ }
+      const workerProjection = stageACausalTrace.request({
+        url: request.url(), method: request.method(), actor, requestKey: request, ownedWorker,
+      });
+      if (workerProjection && ownedWorker) {
+        stageACancelWorker ??= worker;
+      }
+    });
+  }
   // Capture Runtime HTTP responses so we can detect the auth/resolve/create
   // event chain as the extension posts to /v1/media/acquisitions/*.
   // The redacted Runtime call trace: the PATH and the STATUS only. No header,
   // no body, no value. It explains WHY the product did or did not converge.
   context.on("response", async (response) => {
     const url = response.url();
+    stageACausalTrace?.response({ url, status: response.status(), requestKey: response.request() });
     const runtimeUrl = /^http:\/\/127\.0\.0\.1:\d+(\/.*)$/.exec(url);
     if (runtimeUrl) {
       runtimeCalls.push({
@@ -2720,6 +3592,11 @@ try {
         status: response.status(),
       });
       if (runtimeCalls.length > 60) runtimeCalls.shift();
+    }
+    if (stageACausalTrace?.canReadProjection({ url, method: response.request().method(), status: response.status() })) {
+      try {
+        stageACausalTrace.projection({ url, method: "GET", status: 200, body: await response.json() });
+      } catch { /* Unavailable response bodies remain unobserved, never invented. */ }
     }
     if (url.includes("/v1/media/acquisitions/resolve")) {
       try {
@@ -2756,12 +3633,33 @@ try {
     }
   });
   await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // The stop is checked AFTER the navigation: the check that is named
+  // "after_navigation" belongs to the side of the navigation it names.
+  assertNotStopped("after_navigation");
+  // The NAMED acknowledgement of the browser stage: the private scope
+  // records that the runner really entered this stage.
+  writeOwnedAcknowledgement("browser_navigation");
   log(`Navigated to ${targetUrl}`);
 
   // The launcher button is the entry point; click it to start acquisition.
   const launcher = page.locator('[data-testid="navia-floating-launcher"]');
-  await launcher.waitFor({ timeout: 30_000 });
+  // The STARTUP WAIT is OWNED: it keeps the EXISTING bound and the
+  // administrative stop interrupts it instead of being noticed after it.
+  const launcherDeadline = Date.now() + 30_000;
+  let launcherReady = false;
+  while (Date.now() < launcherDeadline) {
+    assertNotStopped("before_launcher_wait");
+    writeOwnedAcknowledgement("browser_launcher_wait");
+    launcherReady = await launcher.isVisible().catch(() => false);
+    if (launcherReady) break;
+    await cancellableSleep(100, "launcher_wait");
+  }
+  if (!launcherReady) {
+    throw new Error("The launcher did not appear within its own bound.");
+  }
+  assertNotStopped("before_launcher_click");
   await launcher.click();
+  writeOwnedAcknowledgement("browser_launcher_click");
 
   // ---- 4a. activate media-companion-enable + permission handling ------
   // After the launcher opens the in-page sidebar (iframe), the user must
@@ -2773,7 +3671,11 @@ try {
   // policy is the only authority for a granted permission.
   let controlState = "not-reached";
   let productState = null;
+  // The Stage A activation is an EXTERNAL action of the owned browser: a
+  // stop that arrived before it never reaches it.
+  assertNotStopped("before_stage_a_activation");
   const activation = await activateStageAControl(page);
+  writeOwnedAcknowledgement("stage_a_activation");
   controlState = activation.controlState;
   log(`media-companion-enable activation: ${activation.code}; attempts=${activation.attemptCount}`);
   // The PRODUCT state: the machine-readable enums of the visible product
@@ -2834,14 +3736,14 @@ try {
     if (!latest) return;
     productState = { ...productState, ...latest };
     stageADiagnostic.policyState = derivePolicyState(productState?.policyStatus);
-    stageADiagnostic.permissionState = derivePermissionState({
-      namedPermissionGranted: productState?.permissionNamed === true
-        ? true
-        : (productState?.permissionNamed === false ? false : null),
-      hostPermissionGranted: productState?.permissionHost === true
-        ? true
-        : (productState?.permissionHost === false ? false : null),
+    const sanitized = parseStageAObservationAttribute(productState?.observationRaw ?? null);
+    const permission = derivePermissionObservation({
+      domPermissionNamed: productState?.permissionNamed,
+      domPermissionHost: productState?.permissionHost,
+      observation: sanitized.ok ? sanitized.observation : null,
     });
+    stageADiagnostic.permissionState = permission.permissionState;
+    stageADiagnostic.permissionFieldDiagnostics = permission.permissionFieldDiagnostics;
     stageADiagnostic.capabilityState = deriveCapabilityState(productState?.capabilityStatus);
     stageADiagnostic.runtimeState = deriveRuntimeState(productState?.runtimeStatus);
     stageADiagnostic.credentialState = deriveCredentialState(productState?.credentialState);
@@ -2853,7 +3755,6 @@ try {
     // GC-B6T: the PRODUCT observation is SANITIZED at the harness
     // boundary. A missing, an unknown, an extra or a malformed field is a
     // defect and it never repairs itself.
-    const sanitized = parseStageAObservationAttribute(productState?.observationRaw ?? null);
     stageADiagnostic.observationState = sanitized.ok ? "valid" : (sanitized.code === "B6_STAGE_A_OBSERVATION_ABSENT" ? "absent" : "invalid");
     stageADiagnostic.productPhase = sanitized.ok ? sanitized.observation.phase : null;
     stageADiagnostic.productFailureCode = sanitized.ok ? sanitized.observation.failureCode : null;
@@ -2865,14 +3766,14 @@ try {
   // GC-B6M: the browser permission is derived from the product's OWN
   // permission facts (the named and the host permission). The consent
   // policy and a click are NOT a permission authority.
-  stageADiagnostic.permissionState = derivePermissionState({
-    namedPermissionGranted: productState?.permissionNamed === true
-      ? true
-      : (productState?.permissionNamed === false ? false : null),
-    hostPermissionGranted: productState?.permissionHost === true
-      ? true
-      : (productState?.permissionHost === false ? false : null),
+  const initialObservation = parseStageAObservationAttribute(productState?.observationRaw ?? null);
+  const initialPermission = derivePermissionObservation({
+    domPermissionNamed: productState?.permissionNamed,
+    domPermissionHost: productState?.permissionHost,
+    observation: initialObservation.ok ? initialObservation.observation : null,
   });
+  stageADiagnostic.permissionState = initialPermission.permissionState;
+  stageADiagnostic.permissionFieldDiagnostics = initialPermission.permissionFieldDiagnostics;
   stageADiagnostic.capabilityState = deriveCapabilityState(productState?.capabilityStatus);
   stageADiagnostic.runtimeState = deriveRuntimeState(productState?.runtimeStatus);
   stageADiagnostic.credentialState = deriveCredentialState(productState?.credentialState);
@@ -2894,12 +3795,20 @@ try {
       stageADiagnostic.authorityPollCount = attempt;
       let rows = [];
       try {
-        rows = JSON.parse(execFileSync("sqlite3", ["-json", dbPath,
+        rows = JSON.parse(await runOwnedSqliteQuery(["-json", dbPath,
           `SELECT task_id,source_identity,state,consent_policy_id FROM media_source_authority ORDER BY updated_at DESC LIMIT 5`,
-        ], { encoding: "utf8" }) || "[]");
+        ], { stage: "authority_poll" }) || "[]");
       } catch (pollError) {
+        if (stopState.observed) {
+          assertNotStopped("authority_poll");
+        }
+        if (pollError?.ownedChild?.incomplete === true) {
+          // The owned poll child was ESCALATED: its cleanup was incomplete
+          // and the source fails closed instead of retrying a broken poll.
+          throw pollError;
+        }
         log(`sqlite authority poll error (transient): ${pollError?.message ?? pollError}`);
-        await wait(3000);
+        await cancellableSleep(3000, "authority_poll");
         continue;
       }
       rowCount = Array.isArray(rows) ? rows.length : 0;
@@ -2944,6 +3853,17 @@ try {
           return { phase: "authority-pending", taskId: live.task_id, sourceIdentity: live.source_identity, state: live.state };
         }
         if (AUTHORITY_BLOCKED_STATES.includes(live.state)) {
+          if (Date.now() < deadline) {
+            observed.authorityAcquisitionDiagnostic = await observeBlockedAcquisition({
+              taskId: live.task_id, sourceIdentity: live.source_identity, bvid: args.bvid,
+              version: humanPreviewMode ? 2 : 1,
+              signal: AbortSignal.any([stopController.signal,
+                AbortSignal.timeout(Math.max(1, Math.min(2000, deadline - Date.now())))]),
+              read: (taskId, signal) => cancellableFetch(
+                `http://127.0.0.1:${runtimePort}/v1/media/acquisitions/${encodeURIComponent(taskId)}`,
+                { method: "GET", headers: companionHeaders, signal }),
+            });
+          }
           return { phase: "authority-blocked", taskId: live.task_id, sourceIdentity: live.source_identity, state: live.state };
         }
         return { phase: "authority-other", taskId: live.task_id, sourceIdentity: live.source_identity, state: live.state };
@@ -2965,7 +3885,7 @@ try {
         // advanced while the authority row was still absent.
         await refreshProductState();
       }
-      await wait(3000);
+      await cancellableSleep(3000, "authority_poll");
     }
     // GC-B6M: the LAST product observation is bound to the timeout.
     await refreshProductState();
@@ -2976,7 +3896,7 @@ try {
 
   async function postOutlineTasks(sourceIdentity) {
     const url = `http://127.0.0.1:${runtimePort}/v1/media/outline-tasks`;
-    const response = await externalMilestone("after_task_creation", () => harnessFetch(url, {
+    const response = await externalMilestone("after_task_creation", () => cancellableFetch(url, {
       method: "POST",
       headers: companionHeaders,
       body: JSON.stringify({ sourceIdentity }),
@@ -3005,12 +3925,20 @@ try {
       stageADiagnostic.mediaTaskPollCount = attempt;
       let rows = [];
       try {
-        rows = JSON.parse(execFileSync("sqlite3", ["-json", dbPath,
-          `SELECT task_id,state,revision FROM media_tasks WHERE task_id='${taskId}'`,
-        ], { encoding: "utf8" }) || "[]");
+        rows = JSON.parse(await runOwnedSqliteQuery(["-json", dbPath,
+          `SELECT task_id,state,revision${humanPreviewMode ? ",terminal_failure_code" : ""} FROM media_tasks WHERE task_id='${taskId}'`,
+        ], { stage: "media_task_poll" }) || "[]");
       } catch (pollError) {
+        if (stopState.observed) {
+          assertNotStopped("media_task_poll");
+        }
+        if (pollError?.ownedChild?.incomplete === true) {
+          // The owned poll child was ESCALATED: its cleanup was incomplete
+          // and the source fails closed instead of retrying a broken poll.
+          throw pollError;
+        }
         log(`sqlite media_tasks poll error (transient): ${pollError?.message ?? pollError}`);
-        await wait(3000);
+        await cancellableSleep(3000, "media_task_poll");
         continue;
       }
       stageADiagnostic.mediaTaskRowCount = Array.isArray(rows) ? rows.length : 0;
@@ -3022,14 +3950,28 @@ try {
         if (MEDIA_TASK_TERMINAL_STATES.includes(row.state)) {
           return { phase: "ready", taskId: row.task_id, revision: row.revision, state: row.state };
         }
-        if (MEDIA_TASK_BLOCKED_STATES.includes(row.state)) {
+        const terminal = humanPreviewMode && rows.length === 1 ? classifyPreviewMediaTask(row, taskId) : null;
+        if (terminal) {
+          observed.mediaTaskTerminal = terminal;
+          if (terminal.state === "cancelled" && terminal.reason === "cancelled") {
+            const sourceIdentity = observed.sourceIdentity;
+            const facts = await readRefreshedStageACancelObservation(stageACausalTrace, {
+              worker: stageACancelWorker, taskId, sourceIdentity,
+              timeoutMs: deadline - Date.now(), signal: stopController.signal,
+            });
+            if (facts) {
+              observed.mediaTaskCancelObservation = { taskId, sourceIdentity, observed: facts };
+            }
+          }
+        }
+        if (terminal || MEDIA_TASK_BLOCKED_STATES.includes(row.state)) {
           return { phase: "blocked", taskId: row.task_id, state: row.state };
         }
       }
       if (attempt % 10 === 0) {
         log(`media_tasks poll attempt ${attempt} for taskId=${taskId}; no terminal state yet`);
       }
-      await wait(3000);
+      await cancellableSleep(3000, "media_task_poll");
     }
     stageADiagnostic.elapsedBucket = elapsedBucket(Date.now() - startedAt);
     observed.stageADiagnostic = { ...stageADiagnostic };
@@ -3039,6 +3981,9 @@ try {
   // Phase 1: wait for resolve to produce an authority row.
   const authorityResult = await pollAuthorityForBvid();
   log(`Stage A authority phase: ${JSON.stringify(authorityResult)}`);
+  // The STOP is checked AFTER the awaited boundary: an administrative stop
+  // never reaches the task creation.
+  assertNotStopped("after_authority_poll");
 
   if (typeof authorityResult.sourceIdentity === "string") {
     observed.sourceIdentity = authorityResult.sourceIdentity;
@@ -3078,6 +4023,11 @@ try {
     stageADiagnostic.code = STAGE_A_CODE.AUTHORITY_BLOCKED;
     stageADiagnostic.phase = "authority-blocked";
     observed.stageADiagnostic = { ...stageADiagnostic };
+    if (humanPreviewMode) {
+      observed.authorityAcquisitionObservation = projectBlockedAuthorityObservation({
+        authorityResult, acquisition: observed.authorityAcquisitionDiagnostic, bvid: args.bvid, portalId: FROZEN_PORTAL_ID,
+      });
+    }
     finishReason = `stage_a_authority_blocked: ${stageAFacts()}`;
     throw new Error(`Stage A blocked at the authority phase (${stageADiagnostic.authorityStateClass})`);
   }
@@ -3094,6 +4044,9 @@ try {
   // Phase 2: atomically create media_tasks row via outline-tasks POST.
   let outlineTask;
   try {
+    // The STOP is checked BEFORE the external action: no task is created
+    // after an administrative stop.
+    assertNotStopped("before_task_creation");
     outlineTask = await postOutlineTasks(authorityResult.sourceIdentity);
     log(`outline-task created: taskId=${outlineTask.taskId} revision=${outlineTask.revision}`);
     observed.taskId = outlineTask.taskId;
@@ -3111,8 +4064,17 @@ try {
   }
 
   // Phase 3: wait for media_tasks to reach ready/degraded.
-  const mediaTaskResult = await pollMediaTasksForReady(outlineTask.taskId);
+  const stopNavigationObservation = observeStageANavigation(outlineTask);
+  let mediaTaskResult;
+  try {
+    mediaTaskResult = await pollMediaTasksForReady(outlineTask.taskId);
+  } finally {
+    stopNavigationObservation();
+  }
   log(`Stage A media_tasks phase: ${JSON.stringify(mediaTaskResult)}`);
+  // The STOP is checked AFTER the awaited boundary and BEFORE the
+  // synthesis: no Provider call follows an administrative stop.
+  assertNotStopped("before_synthesis");
 
   if (mediaTaskResult.phase === "timeout") {
     finalDisposition = "blocked";
@@ -3146,6 +4108,18 @@ try {
   observed.taskRevision = convergence.revision;
   observed.sourceIdentity = convergence.sourceIdentity;
 
+  if (humanPreviewMode) {
+    observed.sourceProducerDiagnostic = await readSourceProducerDiagnostic(companionHeaders);
+    try {
+      assertNoKnownPreviewSourceRefusal(observed.sourceProducerDiagnostic, { requireQualified: true });
+    } catch (error) {
+      failureCode = error.code;
+      finishReason = "human_preview_source_producer_refused_before_synthesis";
+      throw error;
+    }
+    assertNotStopped("after_preview_source_check");
+  }
+
   faultAt("after_task_creation");
 
   // ---- 5. trigger Stage B synthesize -----------------------------------
@@ -3158,6 +4132,9 @@ try {
   // this point. expectedRevision comes from the live `media_tasks.revision`
   // column (M-3 closed).
   const synthesizeTaskId = convergence.taskId;
+  // The TASK identity of this source is published with the recoverable
+  // identity from now on.
+  recoverableTaskId = synthesizeTaskId;
   const synthesizeBody = JSON.stringify({
     expectedRevision: convergence.revision,
     consent: true,
@@ -3174,7 +4151,7 @@ try {
   // GC-B6Q: the Runtime SYNTHESIZE TRANSPORT is its own plane. A fetch
   // failure here is a Runtime transport failure and NEVER a browser
   // failure: the browser phase is history, not provenance.
-  const synthesizeRes = await externalMilestone("provider_rejection", () => harnessFetch(
+  const synthesizeRes = await externalMilestone("provider_rejection", () => cancellableFetch(
     `http://127.0.0.1:${runtimePort}/v1/media/tasks/${synthesizeTaskId}/comprehension/synthesize`,
     {
       method: "POST",
@@ -3321,7 +4298,7 @@ try {
   // PRODUCT's own route, never assumed.
   observed.tabCaptureCount = observed.route === "trusted_tab_capture_asr" ? 1 : 0;
   try {
-    const transcriptRes = await harnessFetch(
+    const transcriptRes = await cancellableFetch(
       `http://127.0.0.1:${runtimePort}/v1/media/transcripts/${synthesizeTaskId}`,
       { headers: { origin: `chrome-extension://${extensionId}` } },
     );
@@ -3331,7 +4308,7 @@ try {
     }
   } catch { /* the route stays null: the receipt records the absence */ }
   try {
-    const sessionRes = await harnessFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
+    const sessionRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
       method: "POST",
       headers: { origin: `chrome-extension://${extensionId}` },
     });
@@ -3339,7 +4316,7 @@ try {
       const sessionJson = await sessionRes.json();
       const token = sessionJson?.data?.token;
       if (token) {
-        const depsRes = await harnessFetch(`http://127.0.0.1:${runtimePort}/v1/media/dependencies`, {
+        const depsRes = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v1/media/dependencies`, {
           headers: {
             origin: `chrome-extension://${extensionId}`,
             authorization: `Bearer ${token}`,
@@ -3373,8 +4350,10 @@ try {
   // It is OPTIONAL: without an explicit private root no capture happens and
   // the B-5 behaviour is unchanged. A capture FAILURE fails the candidate
   // closed, and the owner cleanup in the finally path still runs.
-  const b6PrivateRoot = process.env.NAVIA_B6_PRIVATE_ROOT || null;
   if (b6PrivateRoot && displayMode !== "v2") {
+    // The STOP is checked BEFORE the capture: no capture work starts after
+    // an administrative stop and no bundle is installed after one.
+    assertNotStopped("before_capture");
     const capture = await causalOperations.run(CAUSAL_OPERATION.CAPTURE_PUBLICATION, () => captureFromRuntime({
       runtimePort,
       companionHeaders,
@@ -3391,7 +4370,18 @@ try {
       },
       privateEvidenceRoot: path.join(mediaTaskRoot, "product-evidence"),
       privateRootDirectory: b6PrivateRoot,
+      signal: stopController.signal,
+      // The TEST-ONLY interruption of the capture: it is injected while the
+      // owned staging exists, so the exact owned removal is the only action
+      // that can be refused.
+      interruptAt: process.env.NAVIA_B5_TEST_CAPTURE_INTERRUPT_AT || null,
     }));
+    // The CLEANUP failure of the OWNED staging is RETAINED by the runner:
+    // it is never discarded into a capture refusal and it keeps the source
+    // from completing.
+    if (capture?.stagingCleanup?.removed === false) {
+      cleanupFailure = cleanupFailure ?? "owned_capture_staging_cleanup_failed";
+    }
     // The PUBLIC marker of the capture: the hashes, the counts, the status
     // and the closure ONLY. It never carries a text, a byte or a path.
     observed.reviewCapture = capture.receipt ?? {
@@ -3420,7 +4410,8 @@ try {
     observed.captureDiagnostic = capture.diagnostic ?? null;
     if (!capture.ok) {
       const decision = captureGateDecision({ captureRequested: true, capture });
-      failureCode = decision.failureCode;
+      // The INITIATING cause is never replaced by the capture decision.
+      failureCode = failureCode ?? decision.failureCode;
       if (canaryMode) {
         // The canary is a DIAGNOSTIC: a capture refusal is a BLOCKED
         // diagnostic outcome, not a crash of the owner. The source did not
@@ -3453,17 +4444,22 @@ try {
     // DURABLE JOURNAL of the operation, and it is projected even when the
     // operation FAILED: an accepted operation that never published still
     // carries its reservation.
-    let displayOperationId = null;
     try {
     const displayIdempotencyKey = deriveDisplayIdempotencyKey({
       order: args.order,
       bvid: args.bvid,
       taskId: synthesizeTaskId,
     });
+    // The STOP is checked BEFORE the display work: no display POST follows
+    // an administrative stop.
+    assertNotStopped("before_display_generation");
     const workspace = await readDisplayWorkspace({
       runtimePort,
       headers: companionHeaders,
       taskId: synthesizeTaskId,
+      // The CANCELLABLE request: the EXISTING timeout of the route is never
+      // replaced by the cancellation.
+      fetchImpl: cancellableFetch,
     });
     // The ACTUAL semantic state of the workspace response is a fact of this
     // run, whether or not the binding is present.  It is never guessed from
@@ -3486,10 +4482,45 @@ try {
       taskId: synthesizeTaskId,
       binding: workspace.binding,
       idempotencyKey: displayIdempotencyKey,
+      // The EXISTING seams of the display owner: the request transport and
+      // the poll sleep are cancellable and the display deadline is never
+      // replaced.
+      fetchImpl: cancellableFetch,
+      sleep: (ms) => cancellableSleep(ms, "display_poll"),
+      // The ACCEPTED OPERATION is bound DURABLY at its acceptance, before
+      // the first poll: the identity is never re-derived by the caller and
+      // it is kept for the owned cancellation of the operation.
+      onOperationAccepted: async (accepted) => {
+        // The ACQUIRED identity is persisted FIRST: a stop that arrives
+        // during the callback can never skip the durable binding of an
+        // operation that the product already accepted.
+        displayOperationId = accepted.operationId;
+        displayOperationState = accepted.state;
+        const outcome = recordRecoverableIdentity("display_operation", {
+          displayOperationId: accepted.operationId,
+          displayOperationState: accepted.state,
+          displayOperationBindingSha256: accepted.bindingSha256,
+        });
+        if (!outcome?.ok) {
+          // The durable binding FAILED: the accepted operation is owned and
+          // it must be reconciled even without an administrative stop.
+          displayCancellationRequired = true;
+          // The work stops BEFORE the first poll.
+          throw new Error("the accepted display operation could not be bound durably");
+        }
+        assertNotStopped("display_operation_accepted");
+      },
     });
-    displayOperationId = display.operation?.operationId ?? display.operation?.operation?.operationId ?? null;
+    // The identity that the PRODUCER published at its acceptance is
+    // authoritative: the returned operation never replaces it.
+    displayOperationId = displayOperationId
+      ?? (display.operation?.operationId ?? display.operation?.operation?.operationId ?? null);
+    displayOperationState = displayOperationState
+      ?? (display.operation?.state ?? display.operation?.operation?.state ?? null);
     if (!display.ok) {
-      failureCode = display.failureCode ?? "B6_DISPLAY_OPERATION_NOT_COMMITTED";
+      // The INITIATING cause is never replaced: a custody failure that was
+      // already latched stays the cause of the terminal.
+      failureCode = failureCode ?? (display.failureCode ?? "B6_DISPLAY_OPERATION_NOT_COMMITTED");
       throw new Error(`The display generation failed: ${failureCode}`);
     }
     if (!b6PrivateRoot) {
@@ -3529,7 +4560,10 @@ try {
           url: `http://127.0.0.1:${runtimePort}/v1/media/tasks/${encodeURIComponent(synthesizeTaskId)}/evidence/${encodeURIComponent(record.evidenceId)}/thumbnail`,
           init: { headers: companionHeaders },
           timeoutMs: 20000,
-          maxBytes: DISPLAY_BODY_LIMITS.thumbnail
+          maxBytes: DISPLAY_BODY_LIMITS.thumbnail,
+          // The CANCELLABLE request: the byte cap and the deadline of the
+          // route are never replaced by the cancellation.
+          fetchImpl: cancellableFetch,
         });
       } catch (error) {
         failureCode = error?.code ?? "B6_DISPLAY_CAPTURE_UNREADABLE";
@@ -3588,9 +4622,28 @@ try {
       preparedPythonPath: preparedPython,
       contractRoot: path.join(repoRoot, "docs/active/project/contracts/gc-b6ae"),
       repoRoot,
+      // The CANCELLATION of the capture: the bundle is never installed
+      // after an administrative stop.
+      signal: stopController.signal,
+      // The TEST-ONLY interruption of the v2 capture: it is injected while
+      // the owned staging exists, so the exact owned removal is the only
+      // action that can be refused afterwards.
+      interruptAt: process.env.NAVIA_B5_TEST_CAPTURE_INTERRUPT_AT || null,
     });
+    // The CLEANUP failure of the OWNED staging is RETAINED by the runner:
+    // it is never discarded into a capture refusal and it keeps the source
+    // from completing.
+    if (displayCapture?.stagingCleanup?.removed === false) {
+      cleanupFailure = cleanupFailure ?? "owned_capture_staging_cleanup_failed";
+    }
+    // The TERMINAL of the owned validation child is retained: an unknown
+    // terminal stays an unknown fact and it is never discarded.
+    if (displayCapture?.childTerminal) {
+      displayValidationTerminal = displayCapture.childTerminal;
+    }
     if (!displayCapture.ok) {
-      failureCode = displayCapture.code ?? "B6_DISPLAY_CAPTURE_INCOMPLETE";
+      // The INITIATING cause is never replaced by the capture decision.
+      failureCode = failureCode ?? (displayCapture.code ?? "B6_DISPLAY_CAPTURE_INCOMPLETE");
       throw new Error(`The display capture failed: ${failureCode}`);
     }
     // The PUBLIC marker: counts, digests and states ONLY.
@@ -3615,32 +4668,281 @@ try {
     } finally {
       // The durable journal is the ONLY source of the display events.  It
       // is read AFTER the attempt, so a failed attempt is accounted too.
-      const journal = displayOperationId
-        ? readDisplayJournal({
-          privateRoot: path.join(mediaTaskRoot, "product-evidence"),
-          taskId: synthesizeTaskId,
+      // The journal refusal is RETAINED as an explicit negative fact: a
+      // LATER journal error never replaces the INITIATING cause of this
+      // source and the display facts are never projected as a proved zero.
+      let displayJournalFailure = null;
+      try {
+        const journal = displayOperationId
+          ? readDisplayJournal({
+            privateRoot: path.join(mediaTaskRoot, "product-evidence"),
+            taskId: synthesizeTaskId,
+            operationId: displayOperationId
+          })
+          : [];
+        // An absent or a corrupt journal is a refusal: the display facts are
+        // UNKNOWN and they are never projected as a proved zero.
+        const displayEvents = projectDisplayLedgerEvents({
+          journal,
+          order: String(args.order),
           operationId: displayOperationId
-        })
-        : [];
-      // An absent or a corrupt journal is a refusal: the display facts are
-      // UNKNOWN and they are never projected as a proved zero.
-      const displayEvents = projectDisplayLedgerEvents({
-        journal,
-        order: String(args.order),
-        operationId: displayOperationId
+        });
+        for (const event of displayEvents) {
+          ledger.record(event.event, event.count, event.detail, { schemaVersion: LEDGER_SCHEMA_V3 });
+        }
+        const displayActions = { displayOperation: 0, decodeAttempt: 0, pngPublished: 0 };
+        for (const event of displayEvents) {
+          if (event.event in displayActions) displayActions[event.event] += Number(event.count ?? 0);
+        }
+        if (observed.reviewDisplay) {
+          observed.reviewDisplay.displayActions = displayActions;
+        }
+        observed.reviewDisplayAccountingKnown = Boolean(displayOperationId)
+          && journal.state === "valid" && Array.isArray(journal.rows) && journal.rows.length > 0;
+      } catch (journalError) {
+        displayJournalFailure = typeof journalError?.code === "string"
+          ? journalError.code : "B6_LEDGER_JOURNAL_INVALID";
+        observed.reviewDisplayAccountingKnown = false;
+        // The INITIATING cause survives: the journal refusal is recorded
+        // beside it and it never replaces it.
+        if (failureCode === null) {
+          failureCode = displayJournalFailure;
+          finalDisposition = "failed";
+          process.exitCode = 1;
+        }
+      }
+    }
+  }
+
+  // The human preview retains this SAME browser/Runtime/cleanup owner. It
+  // runs only after the committed v2 display and its private capture closed.
+  if (humanPreviewMode) {
+    assertHumanPreviewPrerequisites({ disposition: finalDisposition,
+      displayCaptured: observed.reviewDisplay?.status === "captured",
+      displayAccountingKnown: observed.reviewDisplayAccountingKnown, cleanupFailure,
+      requireComplete: humanPreviewScope === "full_primary_core_secondary" });
+    const humanPreviewRunBinding = {
+      schemaVersion: "navia-hpreview-run-source-binding/v1",
+      runId: args["run-id"], registrySha256: ACTIVE_REGISTRY_SHA256,
+      order: Number(args.order), bvid: args.bvid, taskId: synthesizeTaskId,
+      sourceIdentity: observed.sourceIdentity, taskRevision: convergence.revision,
+      derivativeSha256: observed.derivativeSha256, disposition: finalDisposition,
+      displayCaptured: observed.reviewDisplay?.status === "captured",
+      displayAccountingKnown: observed.reviewDisplayAccountingKnown === true,
+      attemptCount: observed.runtimeSynthesizeCount,
+      requestCount: observed.providerOutboundHttpAttempts,
+    };
+    const humanPreviewRunBindingPath = path.join(b6PrivateRoot, "human-preview-run-source-binding.json");
+    fs.writeFileSync(humanPreviewRunBindingPath, `${JSON.stringify(humanPreviewRunBinding, null, 2)}\n`,
+      { mode: 0o600, flag: "wx" });
+    const humanPreviewRunBindingReceipt = parseStrictJson(fs.readFileSync(humanPreviewRunBindingPath, "utf8"));
+    const additionalTasks = new Map();
+    const primarySynthesisRequests = observed.providerOutboundHttpAttempts;
+    let primaryTotalRequests = primarySynthesisRequests;
+    let primaryPublicationPersisted = false;
+    const renewPreviewHeaders = async (strictInstallSignal) => {
+      const response = await fetch(`http://127.0.0.1:${runtimePort}/v1/companion/sessions`, {
+        method: "POST", headers: { origin: `chrome-extension://${extensionId}` },
+        signal: strictInstallSignal ?? AbortSignal.timeout(20_000),
+        ...(strictInstallSignal ? { redirect: "error" } : {}),
       });
-      for (const event of displayEvents) {
-        ledger.record(event.event, event.count, event.detail, { schemaVersion: LEDGER_SCHEMA_V3 });
+      const token = response.ok ? (await response.json())?.data?.token : null;
+      ensure(typeof token === "string" && token.length > 0, "the preview companion renewal refused");
+      return { "content-type": "application/json", origin: `chrome-extension://${extensionId}`,
+        authorization: `Bearer ${token}` };
+    };
+    const reconcilePreviewAttempts = () => {
+      const durable = readDurableProviderState({
+        privateRoot: path.join(mediaTaskRoot, "product-evidence"), taskId: synthesizeTaskId,
+      });
+      const previous = primaryTotalRequests;
+      if (durable.state !== "valid" || !Number.isInteger(previous)
+          || !Number.isInteger(durable.count) || durable.count < previous || durable.count > 8) {
+        throw new Error("the preview shared outbound count is unknown or invalid");
       }
-      const displayActions = { displayOperation: 0, decodeAttempt: 0, pngPublished: 0 };
-      for (const event of displayEvents) {
-        if (event.event in displayActions) displayActions[event.event] += Number(event.count ?? 0);
+      const delta = durable.count - previous;
+      if (delta > 0) ledger.record("providerCall", delta, { stage: "provider_attempted" });
+      primaryTotalRequests = durable.count;
+      if (humanPreviewScope !== "full_primary_core_secondary") {
+        observed.providerOutboundHttpAttempts = durable.count;
       }
-      if (observed.reviewDisplay) {
-        observed.reviewDisplay.displayActions = displayActions;
+      for (const [taskId, previous] of additionalTasks) {
+        const next = readDurableProviderState({ privateRoot: path.join(mediaTaskRoot, "product-evidence"), taskId });
+        if (next.state !== "valid" || !Number.isSafeInteger(next.count) || next.count < previous || next.count > 8) {
+          throw new Error("additional preview outbound accounting is unknown or invalid");
+        }
+        if (next.count > previous) ledger.record("providerCall", next.count - previous, { stage: "provider_attempted" });
+        additionalTasks.set(taskId, next.count);
       }
-      observed.reviewDisplayAccountingKnown = Boolean(displayOperationId)
-        && journal.state === "valid" && Array.isArray(journal.rows) && journal.rows.length > 0;
+    };
+    try {
+      let strictGraphRelease;
+      if (strictGraphAuthority) {
+        const token = await installStrictGraphRoute({ authority: strictGraphAuthority, runtime, runtimePort,
+          renewPreviewHeaders, binding: humanPreviewRunBindingReceipt,
+          verifyAccounting: () => {
+            reconcilePreviewAttempts();
+            if (primaryTotalRequests !== humanPreviewRunBindingReceipt.requestCount || primaryTotalRequests >= 8) {
+              throw strictGraphInstallError();
+            }
+          } });
+        strictGraphRelease = { token, runtimeOwned: () => strictRuntimeOwnsListener(runtime, runtimePort) };
+      }
+      await runHumanPreview({
+        previewMode: humanPreviewScope,
+        strictGraphRelease,
+        delegatedGraphAuthority: strictGraphAuthority
+          ? Object.fromEntries(Object.entries(strictGraphAuthority).filter(([key]) => key !== "credentialPath"))
+          : delegatedGraphAuthority || null,
+        ...(humanPreviewScope === "full_primary_core_secondary" ? {
+          proveGraphAccounting: (operation) => {
+            reconcilePreviewAttempts();
+            const count = provePreviewGraphOutbound({ operation, primarySynthesisRequests, primaryTotalRequests });
+            if (!primaryPublicationPersisted) {
+              finalizeAuditEvidence({ previewObservation: true });
+              primaryPublicationPersisted = true;
+            }
+            return count;
+          },
+        } : {}),
+        additionalSource: additionalCoreSource,
+        beforeAdditionalSource: () => {
+          assertNotStopped("before_additional_core_source");
+          const value = parseStrictJson(process.env.NAVIA_CORE_PREVIEW_ADDITIONAL_GRANT ?? "null");
+          const additionalGrant = verifyChildGrant({ stageRoot, grantId: value?.grantId ?? null,
+            authorizationDigest: value?.authorizationDigest ?? null, runId: args["run-id"],
+            registrySha256: ACTIVE_REGISTRY_SHA256, order: "6", bvid: "BV1qM9fB8Eb2",
+            identities: FROZEN_SIX.map(entry => ({ order: entry.order, bvid: entry.bvid })) });
+          ensure(additionalGrant.ok, "additional core preview grant refused");
+          ledger.record("sourceAttempt", 1, { stage: "authorization_granted" });
+        },
+        qualifyAdditionalSource: async (binding) => {
+          assertNotStopped("before_additional_core_synthesis");
+          let diagnostic = null;
+          try { diagnostic = await readSourceProducerDiagnostic(await renewPreviewHeaders(), binding); }
+          catch { /* An unreadable exact diagnostic stays unavailable. */ }
+          assertSecondaryQualification({ runId: args["run-id"], taskId: binding.taskId, diagnostic,
+            persist: receipt => fs.writeFileSync(path.join(b6PrivateRoot, "secondary-source-qualification.json"),
+              JSON.stringify(receipt, null, 2) + "\n", { mode: 0o600, flag: "wx" }) });
+        },
+        additionalTaskCreated: () => ledger.record("mediaTask", 1, { stage: "task_created" }),
+        verifyAdditionalPublication: async ({ taskId, sourceIdentity, workspace }) => {
+          const headers = await renewPreviewHeaders();
+          const id = workspace.display.operationId;
+          ensure(typeof id === "string" && /^[0-9a-f-]{36}$/.test(id), "additional display operation unknown");
+          const response = await cancellableFetch(`http://127.0.0.1:${runtimePort}/v2/media/tasks/${taskId}/display-operations/${id}`, { headers });
+          const operation = response.ok ? (await response.json())?.data?.operation : null;
+          ensure(operation?.operationId === id && operation.state === "committed" && operation.cleanupState === "complete"
+            && canonicalJson(operation.binding) === canonicalJson(workspace.binding)
+            && operation.displayGenerationId === workspace.display.generationId
+            && operation.manifestSha256 === workspace.display.manifestSha256, "additional display terminal invalid");
+          const derivative = await readSemanticDerivative({ runtimePort, headers, taskId,
+            generationId: workspace.binding.semanticGenerationId, fetchImpl: cancellableFetch });
+          const value = parseStrictJson(derivative.bytes);
+          ensure(derivative.sha256 === workspace.binding.derivativeSha256 && validateV21Artifact(value).ok
+            && value.binding.taskId === taskId && value.binding.sourceIdentity === sourceIdentity
+            && value.binding.taskRevision === workspace.binding.taskRevision, "additional artifact identity invalid");
+          // The PER-VIDEO outbound request count of the SECONDARY source:
+          // it is the validated receipt count of THIS artifact and it is
+          // never the aggregate count of the run.
+          ensure(Number.isInteger(value.receipt?.requestCount) && value.receipt.requestCount >= 1
+            && value.receipt.requestCount <= 8, "additional receipt count invalid");
+          // The PRIMARY policy parity: the frozen quality status of THIS
+          // artifact decides the disposition and a rejected source never
+          // becomes a ready result.
+          const secondaryDisposition = dispositionForQualityStatus(value.quality?.status);
+          ensure(secondaryDisposition === "complete" || secondaryDisposition === "limited",
+            "additional quality status invalid");
+          ensure(Number.isInteger(value.binding?.taskRevision) && value.binding.taskRevision >= 1,
+            "additional task revision invalid");
+          const journal = readDisplayJournal({ privateRoot: path.join(mediaTaskRoot, "product-evidence"), taskId, operationId: id });
+          const events = projectDisplayLedgerEvents({ journal, order: "6", operationId: id });
+          for (const event of events) ledger.record(event.event, event.count, event.detail, { schemaVersion: LEDGER_SCHEMA_V3 });
+          if (humanPreviewScope === "full_primary_core_secondary") {
+            reconcilePreviewAttempts();
+            ensure(additionalTasks.get(taskId) === value.receipt.requestCount,
+              "secondary preview outbound accounting differs from its publication");
+            fs.writeFileSync(path.join(b6PrivateRoot, "secondary-publication-observation.json"),
+              JSON.stringify({ runId: args["run-id"], registrySha256: ACTIVE_REGISTRY_SHA256,
+                order: 6, bvid: additionalCoreSource.bvid, taskId, sourceIdentity,
+                taskRevision: value.binding.taskRevision, derivativeSha256: derivative.sha256,
+                disposition: secondaryDisposition,
+                provider: { attempted: { attemptCount: 1, requestCount: value.receipt.requestCount } } }),
+              { mode: 0o600, flag: "wx" });
+          }
+          return { artifactBound: true, artifactSha256: derivative.sha256, displayCleanupKnown: true,
+            displayAccountingKnown: true, displayGenerationId: operation.displayGenerationId,
+            requestCount: value.receipt.requestCount, qualityStatus: value.quality.status,
+            taskRevision: value.binding.taskRevision };
+        },
+        additionalSynthesisAdmitted: ({ taskId }) => {
+          assertNotStopped("before_additional_core_synthesis_send");
+          if (additionalTasks.size || taskId === synthesizeTaskId || !/^media_task_[0-9a-f]{32}$/.test(taskId)) {
+            throw new Error("additional preview task is duplicate or invalid");
+          }
+          additionalTasks.set(taskId, 0);
+          ledger.record("runtimeSynthesize", 1, { stage: "synthesis_invoked" });
+        },
+        context, sourcePage: page, extensionId, taskId: synthesizeTaskId,
+        runId: args["run-id"], privateRoot: b6PrivateRoot, runtimePort,
+        runBindingReceipt: humanPreviewRunBindingReceipt, registrySha256: ACTIVE_REGISTRY_SHA256,
+        derivativeSha256: observed.derivativeSha256, primaryDisposition: finalDisposition,
+        primaryArtifactPublishedAndBound: Boolean(finalDisposition === "complete"
+          && observed.taskId === synthesizeTaskId && observed.sourceIdentity
+          && observed.derivativeSha256 && observed.receiptSha256),
+        readPrimaryRequestCount: () => primaryTotalRequests,
+        expectedSourceIdentity: observed.sourceIdentity,
+        expectedTaskRevision: convergence.revision,
+        expectedDisplayGenerationId: observed.reviewDisplay?.displayGenerationId,
+        signal: stopController.signal, sessionStartedAt: humanPreviewStartedAt,
+        reconcileProviderAttempts: reconcilePreviewAttempts,
+        readFailureDiagnostic: (operationId) => {
+          if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(operationId)) return null;
+          const file = path.join(mediaTaskRoot, "product-evidence", "diagnostics", synthesizeTaskId,
+            "concept-" + operationId + ".json");
+          let descriptor = null;
+          try {
+            if (fs.realpathSync(file) !== file) return null;
+            descriptor = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+            const stat = fs.fstatSync(descriptor);
+            if (!stat.isFile() || stat.nlink !== 1 || stat.size > 16384) return null;
+            const bytes = Buffer.alloc(stat.size + 1);
+            let count = 0;
+            while (count < bytes.length) {
+              const read = fs.readSync(descriptor, bytes, count, bytes.length - count, null);
+              if (read === 0) break;
+              count += read;
+            }
+            if (count !== stat.size) return null;
+            return parseStrictJson(bytes.subarray(0, count));
+          } catch { return null; }
+          finally { if (descriptor !== null) fs.closeSync(descriptor); }
+        },
+        onFocus: () => {
+          observed.focusEventCount += 1;
+          ledger.record("focusEvent", 1, { stage: "owned_window_focused" });
+        },
+        requestSessionHeaders: renewPreviewHeaders,
+        report: (facts) => log(`H-PREVIEW ${JSON.stringify(facts)}`),
+      });
+    } catch (error) {
+      if (HUMAN_PREVIEW_FAILURE_CODES.includes(error?.code)) {
+        failureCode = error.code;
+        finishReason = ({
+          [HUMAN_PREVIEW_FAILURE.PRIMARY_WORKSPACE_UNAVAILABLE]: "human_preview_primary_workspace_unavailable",
+          [HUMAN_PREVIEW_FAILURE.PRIMARY_SEEK_INTERACTION_FAILED]: "human_preview_primary_seek_interaction_failed",
+          [HUMAN_PREVIEW_FAILURE.CONCEPT_ENTRY_REFUSED]: "human_preview_concept_entry_refused",
+          [HUMAN_PREVIEW_FAILURE.CONCEPT_CONFIRM_PREPARATION_FAILED]: "human_preview_concept_confirm_preparation_failed",
+          [HUMAN_PREVIEW_FAILURE.PRODUCT_CONFIRMATION_REQUIRED]: "human_preview_product_confirmation_required",
+          [HUMAN_PREVIEW_FAILURE.PRODUCT_CONFIRMATION_INVALID]: "human_preview_product_confirmation_invalid",
+          [HUMAN_PREVIEW_FAILURE.PRODUCT_CONFIRMATION_INTERRUPTED]: "human_preview_product_confirmation_interrupted",
+        })[error.code] ?? "human_preview_seek_not_located";
+      }
+      throw error;
+    } finally {
+      if (!readHumanPreviewGraphCleanupKnown(b6PrivateRoot)) {
+        cleanupFailure ??= "human_preview_graph_cleanup_unknown";
+      }
     }
   }
 
@@ -3661,7 +4963,7 @@ try {
     let pngConfirmedFrameCount = 0;
     const pngFailureCodes = [];
     try {
-      const taskRes = await harnessFetch(
+      const taskRes = await cancellableFetch(
         `http://127.0.0.1:${runtimePort}/v1/media/outline-tasks/${synthesizeTaskId}`,
         { headers: companionHeaders },
       );
@@ -3672,7 +4974,7 @@ try {
       if (terminalCode.refusalCode) canaryObservationCodes.push(terminalCode.refusalCode);
     } catch { /* the state stays null: the canary records the absence */ }
     try {
-      const workspaceRes = await harnessFetch(
+      const workspaceRes = await cancellableFetch(
         `http://127.0.0.1:${runtimePort}/v1/media/tasks/${synthesizeTaskId}/comprehension`,
         { headers: companionHeaders },
       );
@@ -3685,7 +4987,7 @@ try {
     } catch { /* the counts stay zero: the canary records the absence */ }
     for (const evidenceId of frameEvidenceIds) {
       try {
-        const thumbRes = await harnessFetch(
+        const thumbRes = await cancellableFetch(
           `http://127.0.0.1:${runtimePort}/v1/media/tasks/${synthesizeTaskId}/evidence/${evidenceId}/thumbnail`,
           { headers: companionHeaders },
         );
@@ -3740,9 +5042,10 @@ try {
   // GC-B6C: the ORDER-2 DIAGNOSTIC CANARY is NOT a candidate. It never
   // records a source completion, so a diagnostic run can never be counted
   // as a completed candidate source.
-  sourceReadyForCompletion = !canaryMode;
+  sourceReadyForCompletion = !canaryMode && !humanPreviewMode;
 
 } catch (error) {
+  previewCookies = null;
   const disposition = finalDisposition === "blocked" ? "blocked" : "failed";
   if (finalDisposition !== "blocked") {
     finalDisposition = disposition;
@@ -3770,6 +5073,12 @@ try {
   } catch (accountingError) {
     const latched = causalOperations.latched;
     if (latched?.code) failureCode = latched.code;
+  }
+  // The CLEANUP facts of a FAILED browser acquisition travel with the
+  // rejection: the runner never infers a cleanup that it did not observe
+  // and a swallowed late-close failure never becomes a silent success.
+  if (typeof error?.cleanupFailure === "string" && error.cleanupFailure.length > 0) {
+    cleanupFailure = cleanupFailure ?? "owned_browser_cleanup_failed";
   }
   // GC-B6Q: the CAUSAL resolution. A plane-specific terminal code comes
   // ONLY from a code latched by that plane's owner or from an exception
@@ -3836,8 +5145,10 @@ try {
     // The redacted resolve observations: the status and the failure code
     // only. No URL, no header, no body, no value.
     resolveObservations: resolveResponses.slice(0, 10),
+    authorityAcquisitionDiagnostic: observed.authorityAcquisitionDiagnostic ?? null,
     // The redacted Runtime call trace.
     runtimeCalls: runtimeCalls.slice(-40),
+    stageACausalTrace: stageACausalTrace?.snapshot() ?? null,
     startedAtUtc, finishedAtUtc: new Date().toISOString(),
   });
   // The SAME audit set as the success path: a failure never loses the
@@ -3856,6 +5167,37 @@ try {
   }
   // Don't rethrow — the sequencer collects per-BVID dispositions.
 } finally {
+  // The NAMED cleanup hold: the owner publishes that it entered its
+  // cleanup and it waits for the release of the case.  The administrative
+  // stop never skips the cleanup and it never waits for the release.
+  if (process.env.NAVIA_B5_TEST_HOLD_STAGE === "cleanup") {
+    writeOwnedAcknowledgement("cleanup");
+    const release = b6PrivateRoot ? path.join(b6PrivateRoot, "stage-release-cleanup.json") : null;
+    const until = Date.now() + 10_000;
+    while (release && !fs.existsSync(release) && Date.now() < until && !stopState.observed) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  // An ADMINISTRATIVE STOP is never a positive source: the disposition of a
+  // stopped source is `failed`, the completion accounting stays zero and
+  // the terminal exit is non-zero.  An EARLIER, STRONGER failure is never
+  // erased by the stop.
+  if (stopState.observed) {
+    if (finalDisposition === "complete" || finalDisposition === "limited") {
+      finalDisposition = "failed";
+    }
+    failureCode = failureCode ?? "B6_RUNNER_UNEXPECTED_FAILURE";
+    finishReason = finishReason ?? "the source was stopped by an administrative signal";
+    process.exitCode = 1;
+  }
+  // The CANCELLATION of an ACCEPTED display operation is reconciled by the
+  // SINGLE shutdown owner of this source, for EVERY stop window.  The abort
+  // of the HTTP request alone is NOT a producer cancellation: the EXISTING
+  // DELETE route of the product is reused, the REQUEST and the
+  // ACKNOWLEDGEMENT are two different facts and the ACTUAL terminal of the
+  // operation is a third one.  The owned Runtime is still alive here: the
+  // cancellation is issued BEFORE the Runtime cleanup.
+  await reconcileDisplayCancellation();
   // Cleanup regardless of outcome. An injected cleanup fault is CAUGHT: the
   // cleanup continues and the finalizer still writes the audit set.
   try {
@@ -3873,11 +5215,40 @@ try {
     batchScratch: "unknown",
   };
   const chromeCleanupStarted = Date.now();
+  let browserOwnerClosed = (!browserLaunchAttempted && !browserHandle && !chromeCleanup)
+    || browserStartupCustodyClosed(browserStartupFailure);
   try {
-    if (chromeCleanup) await chromeCleanup();
+    if (chromeCleanup) {
+      if (b6PrivateRoot && args["human-preview"] === "1" && args["order"] === "5") {
+        const closeStopAt = process.env[PREVIEW_BROWSER_CLOSE_STOP_ENV];
+        if (closeStopAt !== undefined) {
+          await waitForPreviewBrowserCloseAck({ privateRoot: b6PrivateRoot, runId: args["run-id"],
+            stopAt: Number(closeStopAt), signal: stopController.signal });
+        } else {
+          try {
+            const stat = fs.readFileSync("/proc/self/stat", "utf8");
+            const startTicks = stat.slice(stat.lastIndexOf(")") + 2).split(/\s+/)[19];
+            if (/^\d+$/.test(startTicks ?? "") && privateDirectoryIdentity(b6PrivateRoot)) {
+              fs.writeFileSync(path.join(b6PrivateRoot, "preview-browser-closing.json"), JSON.stringify({
+                schemaVersion: "navia-preview-browser-closing/v1", runId: args["run-id"],
+                runnerPid: process.pid, startTicks,
+              }), { flag: "wx", mode: 0o600 });
+            }
+          } catch { /* Without this evidence the supervisor retains its stop policy. */ }
+        }
+      }
+      await chromeCleanup();
+      browserOwnerClosed = true;
+    }
   } catch (cleanupError) {
     cleanupFailure = cleanupFailure ?? "owned_browser_cleanup_failed";
     log("Owned browser cleanup failed");
+  }
+  if (browserHandle?.cleanupFailure) {
+    browserOwnerClosed = false;
+    // The cleanup failure of the OWNED browser is RETAINED: it is never
+    // swallowed into a successful close.
+    cleanupFailure = cleanupFailure ?? "owned_browser_cleanup_failed";
   }
   cleanupPhases.chrome = cleanupDurationBucket(Date.now() - chromeCleanupStarted);
   // The OFFICIAL browser scratch CHILD of THIS source is removed and its
@@ -3924,6 +5295,11 @@ try {
     }
   }
   const runtimeCleanupStarted = Date.now();
+  // The SECOND stop window: a stop that arrived during the browser cleanup
+  // is reconciled BEFORE the owned Runtime is closed, because the Runtime
+  // hosts the accepted operation.
+  await reconcileDisplayCancellation();
+  let runtimeClosed = runtime === null || runtime.naviaClosed !== false;
   try {
     if (runtime && runtime.naviaClosed === false) {
       const awaitClosed = () => new Promise((resolve) => {
@@ -3932,23 +5308,52 @@ try {
         const timer = setTimeout(() => finish(false), 4000);
         runtime.once("close", closed);
       });
-      let close = awaitClosed();
+      // The close is AWAITED and the OBSERVED boolean is what is
+      // classified: a promise is never compared with true.
+      // The owned live child is signalled PROMPTLY: the cleanup never waits
+      // for a close that was never asked for, and no extra grace is spent
+      // to obtain a green result.
       if (runtime.exitCode === null && runtime.signalCode == null) runtime.kill("SIGINT");
-      if (!await close) {
-        close = awaitClosed();
+      let observedClose = await awaitClosed();
+      if (!observedClose) {
         if (runtime.exitCode === null && runtime.signalCode == null) runtime.kill("SIGKILL");
-        if (!await close) cleanupFailure = cleanupFailure ?? "owned_runtime_cleanup_failed";
+        // The POST-KILL OBSERVATION: the actual lifecycle facts of the
+        // owned child are awaited inside the existing bound.
+        observedClose = await awaitClosed();
+        if (!observedClose) cleanupFailure = cleanupFailure ?? "owned_runtime_cleanup_failed";
       }
+      // The TEST-ONLY unobserved terminal of the declared OS observation
+      // boundary: the runner behaves as if the terminal could not be
+      // observed, so the UNKNOWN path and the retention of the possibly used
+      // resources are exercised.
+      if (process.env.NAVIA_B5_TEST_RUNTIME_TERMINAL_UNOBSERVED === "1") {
+        observedClose = false;
+      }
+      runtimeClosed = observedClose === true;
     }
   } catch (cleanupError) {
     cleanupFailure = cleanupFailure ?? "owned_runtime_cleanup_failed";
     log("Owned Runtime cleanup failed");
   }
   cleanupPhases.runtime = cleanupDurationBucket(Date.now() - runtimeCleanupStarted);
+  // The THIRD stop window: a stop that arrived during the Runtime cleanup
+  // is reconciled after it.  The owned Runtime hosts the accepted
+  // operation, so the request is only issued when the Runtime is still
+  // alive and the refusal stays an explicit negative fact otherwise.
+  await reconcileDisplayCancellation({ runtimeAlive: !runtimeClosed });
   // Wipe per-BVID scratch (sqlite/profile/tmp) on exit.
   const scratchCleanupStarted = Date.now();
   for (const dir of [runtimeScratch, profileRoot]) {
-    if (dir === runtimeScratch && runtime?.naviaClosed === false) continue;
+    // The scratch of the owned Runtime is removed ONLY when its terminal was
+    // OBSERVED: an UNKNOWN terminal keeps the possibly used resources.
+    if (dir === runtimeScratch && runtimeClosed !== true) continue;
+    if (phaseOwnedScratch) {
+      if (!removePreviewPhaseAllocation({ phase: "runner", directory: dir, identity: phaseOwnedScratch.get(dir),
+        descendantsClosed: browserOwnerClosed && runtimeClosed })) {
+        cleanupFailure ??= "owned_source_scratch_cleanup_failed";
+      }
+      continue;
+    }
     try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
     catch (cleanupError) { log(`scratch rm failed ${dir}: ${cleanupError?.message ?? cleanupError}`); }
   }
@@ -3966,8 +5371,13 @@ try {
   }
   if (cleanupFailure !== null) {
     finalDisposition = "failed";
-    failureCode = failureCode === "B6_BROWSER_SCRATCH_CLEANUP_FAILED"
-      ? failureCode : CAUSAL_OPERATION_CODE[CAUSAL_OPERATION.CLEANUP];
+    // The INITIATING cause is ABSORBED by the cleanup severity but it is
+    // never REPLACED by it: the browser-scratch cleanup code and the
+    // capture refusal both travel with the terminal and the cleanup
+    // receipt carries the cleanup severity beside them.
+    if (failureCode === null) {
+      failureCode = CAUSAL_OPERATION_CODE[CAUSAL_OPERATION.CLEANUP];
+    }
     process.exitCode = 1;
   }
   // GC-B6C: the ORDER-2 DIAGNOSTIC CANARY observations are written HERE, in
@@ -4006,11 +5416,39 @@ try {
   } catch (closureError) {
     log(`closure verification error (ignored): ${closureError?.message ?? closureError}`);
   }
+  // The FIRST stop is reconciled AGAIN after the cleanup: a stop that
+  // arrived DURING the browser or the Runtime cleanup never leaves a
+  // complete disposition or a zero exit behind.  Suppressing the
+  // completion accounting alone is not enough.
+  if (stopState.observed) {
+    if (finalDisposition === "complete" || finalDisposition === "limited") {
+      finalDisposition = "failed";
+    }
+    failureCode = failureCode ?? "B6_RUNNER_UNEXPECTED_FAILURE";
+    finishReason = finishReason ?? "the source was stopped by an administrative signal";
+    process.exitCode = 1;
+  }
+  // The CUSTODY failure is ABSORBING: it is reapplied AFTER the quality and
+  // the cleanup changed the disposition and BEFORE the final evidence is
+  // written.  A source whose durable identity could not be persisted never
+  // completes and its disposition is never the quality of the derivative.
+  if (recoverableIdentityFailure) {
+    if (finalDisposition === "complete" || finalDisposition === "limited") {
+      finalDisposition = "failed";
+    }
+    failureCode = custodyFailureCode ?? failureCode ?? "B6_RUNNER_UNEXPECTED_FAILURE";
+    finishReason = finishReason ?? "the recoverable resource identity could not be persisted";
+    process.exitCode = 1;
+  }
   // The finalizer runs ONCE more in the finally path. It is idempotent: it
   // merges the facts and never overwrites a stronger durable fact with null.
   try {
     finalizeAuditEvidence();
-    if (sourceReadyForCompletion && cleanupFailure === null
+    // A candidate-positive publication is NEVER recorded after an
+    // administrative stop: the cleanup evidence may finalize, the positive
+    // completion accounting may not.
+    if (sourceReadyForCompletion && cleanupFailure === null && !stopState.observed
+        && !recoverableIdentityFailure
         && (finalDisposition === "complete" || (displayMode !== "v2" && finalDisposition === "limited"))) {
       ledger.record("sourceCompletion", 1, { stage: "synthesis_published" });
     }
@@ -4032,6 +5470,36 @@ try {
     process.exitCode = 1;
     try { finalizeAuditEvidence(); } catch { /* Keep the failed process disposition. */ }
   }
+  // The ADMINISTRATIVE interruption facts are published into the PRIVATE
+  // owned scope AFTER the cleanup: the cleanup evidence may finalize after
+  // a stop and the interruption facts are retained with it.
+  try {
+    writeInterruptionFacts("post_cleanup", {
+      // The TERMINAL of the owned validation child: an UNKNOWN terminal
+      // stays an unknown fact.
+      displayValidationTerminal: displayValidationTerminal ?? null,
+      ...(displayCancellation ? {
+      displayCancellation: {
+        requested: displayCancellation.requested === true,
+        acknowledged: displayCancellation.acknowledged === true,
+        status: displayCancellation.status ?? null,
+        // The ACTUAL terminal of the operation as the product answered it.
+        operationState: displayCancellation.operationState ?? null,
+        // The LAST KNOWN state of the operation before the cancellation.
+        lastKnownOperationState: displayOperationState ?? null,
+        operationIdentityKnown: Boolean(displayCancellation.operationId),
+      },
+      } : {}),
+    });
+  } catch { /* the private scope refused the record */ }
+  // The stop handlers are RELEASED with the owner: a signal that arrives
+  // after the source is closed is not owned by this run.
+  try {
+    recordPreviewPhaseClosed("runner", args["run-id"],
+      browserOwnerClosed && runtimeClosed && cleanupFacts.runtimeScratchDeleted
+        && cleanupFacts.profileRootDeleted && cleanupFailure === null);
+  } catch { process.exitCode = 1; }
+  releaseStopHandlers();
 }
 
 function writeText(target, text) {

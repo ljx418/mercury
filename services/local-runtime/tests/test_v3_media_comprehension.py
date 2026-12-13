@@ -12,6 +12,8 @@ from semantic_head_fixtures import (
     semantic_publication_snapshot,
 )
 
+from synthesis_provider_fixtures import observed_synthesis_double
+
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
 from navia_runtime.modules.media_companion.comprehension.synthesis import DeepSeekStrictGroundedSynthesisProvider, GroundedSynthesisReceipt, MiniMaxGroundedSynthesisProvider, _parse_json_object, synthesis_style, validate_synthesis
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
@@ -170,6 +172,7 @@ def test_grounded_synthesis_replaces_preview_without_uploading_raw_media(tmp_pat
     store, private, task, _ = build(tmp_path)
     observed = {}
 
+    @observed_synthesis_double(provider_id='minimax-cn-openai-vision', model_id='MiniMax-M3', sends={'synthesize': 2})
     class Provider:
         def synthesize(self, *, title, evidence, style):
             observed["title"] = title
@@ -548,6 +551,7 @@ def test_grounded_answer_rejects_unknown_or_non_visual_citations():
 def test_stage_b_v2_1_is_revision_hash_bound_and_preserves_v1(tmp_path: Path):
     store, private, task, _ = build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M2.1', sends={'synthesize_v2': 2})
     class Provider:
         def synthesize_v2(self, *, title, evidence, style):
             groups = stage_b_groups(evidence)
@@ -589,6 +593,7 @@ def test_stage_b_invalid_provider_preserves_published_v2_1_bytes(tmp_path: Path)
     store, private, task, _ = build(tmp_path)
     state = {"invalid": False}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M2.1')
     class Provider:
         def synthesize_v2(self, *, title, evidence, style):
             if state["invalid"]:
@@ -644,6 +649,7 @@ def test_stage_b_route_2_repairs_once_then_composes_closed_brief(tmp_path: Path)
             "unresolvedEvidenceConflict": False,
         }
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def synthesize_v2(self, *, title, evidence, style):
             calls["initial"] += 1
@@ -666,6 +672,7 @@ def test_stage_b_route_2_repairs_once_then_composes_closed_brief(tmp_path: Path)
 def test_stage_b_route_2_does_not_mask_non_brief_repair_failure(tmp_path: Path):
     store, private, task, _ = build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def synthesize_v2(self, *, title, evidence, style):
             groups = stage_b_groups(evidence)
@@ -701,6 +708,7 @@ def test_stage_b_route_2_does_not_mask_non_brief_repair_failure(tmp_path: Path):
 def test_stage_b_route_2_changed_authority_before_commit_publishes_nothing(tmp_path: Path, monkeypatch):
     store, private, task, _ = build(tmp_path)
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def synthesize_v2(self, *, title, evidence, style):
             groups = stage_b_groups(evidence)
@@ -737,6 +745,7 @@ def test_stage_b_route_2_has_no_hidden_retry_when_no_claim_subset_is_valid(tmp_p
     store, private, task, _ = build(tmp_path)
     calls = {"initial": 0, "repair": 0}
 
+    @observed_synthesis_double(provider_id='minimax', model_id='MiniMax-M3')
     class Provider:
         def _candidate(self, evidence):
             groups = stage_b_groups(evidence)

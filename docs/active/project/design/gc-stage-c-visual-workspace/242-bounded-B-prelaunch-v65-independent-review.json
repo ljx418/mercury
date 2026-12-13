@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "navia-hpreview-operation-independent-review/v1",
+  "independent": true,
+  "result": "IMPLEMENTATION_REVIEW_PASS",
+  "implementationReady": true,
+  "stagePass": false,
+  "liveActions": false,
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v65-reviewed.json",
+  "reviewedPlanSha256": "499073658ed982098ad62f62168f11ad30c09de3a274257a2f5742c2e0557879",
+  "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+    "name": "Godel"
+  },
+  "reviewedImplementation": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+  "reviewedImplementationSha256": "a3e60b147b1c518dc895b307436a9e4d373a791cf8e38114682e3247d91bad4e",
+  "reviewedTests": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+  "reviewedTestsSha256": "d2a7af8d9cebf7c3a6fcff25a9681b5c904cc1c388d70da71ff28646318b4648",
+  "reviewedSupportingFiles": {
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3be8ac6c21723c579f25633ab5359e896ad28a58fccac23c470966e9382bf291",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "e8f111c2a6006eec1e4d56b5273655005e5203df907bb777ed2e6c7fc9325830",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "b10838b98a8618aac8262fed4d5cc27aaf351da3d2c27d8cc297f8150562b524",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "8de11c3f9e1c48f0dd353872af3cd908397c8634e431e1a788bf6f5199658212",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "6e15e55e7d869dfb15cda805799a83cdfbf831c387c03f11d28e6072d8122b66",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "adb57dbce8fdc014beb9f6d7bfcd5d4cd4b4157b5c256036bbaf7820613f33ee",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "2433ef227d30e65efbc3b321050ea67d61db5b1155ea03672c4d14180ea87874",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9e14a28ec0e383c183c3830dc3df70cae31a6fce7d805729528d639eeaa465ed",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "7f9a6aa0438fa00586d1dbf45a9eed0f020139da9f2d437a3f7d653230f3cff0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "5a963557f85ca2b37fe69c1ee4adce3fbb1b9bbeecc5f568c40779962b12f930"
+  },
+  "reviewedGateCode": {
+    "scripts/verify_v3_execution_control.py": "f83bdc61e814a926d15f59545d1905fcab6bbe7c7b418788446f6948b0e4eb80",
+    "scripts/test_verify_v3_execution_control.py": "58b626165762c84ba42d6763b5d9c7351b08280852d1bca08b97a403a34d624f",
+    "scripts/test_verify_stage_c_web_scope.py": "5212ac77c501b38156841e2f5f523b6512d57b9c93c1b938821128de82ecfbb4",
+    "scripts/verify_v3_stage_packet.py": "a41d8ceacb3c36f2f1666042dc5f63ef7a2fb18ccb05921e9b406ca9e6f57aa9",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9fe58aa291bfe27896033f6e7bb7620f672d1ab135cb0f44e6e6bd562c08c55c"
+  },
+  "activation": {
+    "authorized": false
+  },
+  "reviewedControlFacts": {
+    "state": "bounded_preview_admission",
+    "implementationAllowed": false,
+    "productSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "operationRunId": "gc-b6b-20261206T150309Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261206T150309Z",
+    "operationPlanSha256": "499073658ed982098ad62f62168f11ad30c09de3a274257a2f5742c2e0557879",
+    "reviewDoesNotAuthorizeActivation": true,
+    "targetAdmission": {
+      "state": "bounded_preview_operation",
+      "visibleActionAllowed": true,
+      "requiresIndependentReviewResult": "IMPLEMENTATION_REVIEW_PASS",
+      "requiresFreshControlHashBinding": true
+    }
+  },
+  "findings": [
+    "IMPLEMENTATION_REVIEW_PASS for exact v65 ordinal 4; r21 SOURCE_READY for the sealed execution source only.",
+    "v64 plan, terminal and controller establish exit and owned cleanup. Identified single-container proof defect is independently validated, not retrospective attribution; v64 inner predicate UNKNOWN.",
+    "Targeted native 10/10. Wider native file 31/32; one existing six-minute non-profile time_exhausted under unchanged budget. This precludes broad qualification, not the exact bounded preview; fail closed and do not retry unchanged.",
+    "Fresh IDs, source order, caps, delegated consent, cleanup and asynchronous C0-C4 independently checked. Zero live actions in this review."
+  ],
+  "graphDelegationReviewed": true,
+  "reviewedStandingAttempt": {
+    "ordinal": 4,
+    "previous": {
+      "plan": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v64-reviewed.json",
+        "sha256": "a4258b598c7fd1ab2da09a55f2e9065f9ae04c11f9e0f264bca324a3fbb823d9"
+      },
+      "terminal": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261206T143604Z/preview-terminal.json",
+        "sha256": "a02e01d5e7cfa0b43c1099b62d73c2e472f66b7cc89db33d6d53025208e99bed"
+      },
+      "controller": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261206T143604Z/controller-exit.json",
+        "sha256": "8016cf7af7ecea61c54014f400ac76df21509f4250c0f539a4a780c46ed1973b"
+      }
+    },
+    "changeEvidence": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-change-v65.json",
+      "sha256": "ca516ee251b581755d5cd854b24bef37f821f4dbca0a2d270b0499d3cdc43327"
+    }
+  },
+  "reviewedCorrectiveFiles": {
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py": "a0fce65f9baeeeae6d8a0bd03751c99e85001d945056607a406935e0f33680a2",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py": "accd254f4c49e04d1646c8817abcc553dacc0e3ee127c9ebd440cbaf47dc9f9a"
+  }
+}

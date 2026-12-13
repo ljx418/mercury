@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "navia-hpreview-after-v81-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T002729Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-reviewed.json",
+      "sha256": "0000ee10e90f27187bbb267865bde3f8822b3e8df30df90fd3efc59ce00831dc"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v81-independent-review.json",
+      "sha256": "0d0e0a99bda8ef6055a1d9a83c2d9e0f0c80fbfa7db13e55ce0b0d530a3a969b"
+    },
+    "localQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T001929Z/qualification.json",
+      "sha256": "ed6651df7c16e9c51942d707e65ee678f1aa6ba7f67b02a45d1a0aa83f515310"
+    },
+    "preflight": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261209T002729Z/preflight-failure.json",
+      "sha256": "f4884a29aaaf2fe672f957d6d48cca0d5329bf75dc5775573d929589706864de"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T002729Z/controller-exit.json",
+      "sha256": "af706af941321033ade53a3fc6cd54284b58b5efd6911497bcee312673a3c52b"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "b31dd4feea58e6cf8968fcda2b88fee8049fff943e9c1356294a21522a63f5d8",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "145842eb546308e37ed18de2d317f05fa9d41d5b364ea31754b11289f3715f22",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "07fc60229848c1217c84f6cb966a521e2620ca1514b588eb84e4095b545af0b9",
+    "scripts/verify_v3_execution_control.py": "c3010368694232ce281cf1c4180162d48d2e3d43f48d0d3ec6592b1e83d0a933",
+    "scripts/verify_v3_stage_packet.py": "cf9960f94653bf109e9352419f649abde447e454fe9b106bb93d748ff1bf1b4d",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "c2e51a313bd669ecd26ba32020512d6523d626c4edda2cc302639864725f9ef4",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "14e590ee60f79c58fd1472adf447ae33c3b757a0e27c2378b4de0b89fadda378",
+    "scripts/test_verify_v3_execution_control.py": "b35ef70634bf35a061a70875ba87cec692bf7d80e6f91bf0b27bbe2b87fab950",
+    "scripts/tests/test_verify_v3_stage_packet.py": "096c37e19425d8b5c7b32bb6443cb97539bc8fff485d310907b1e8e5dd64d16d"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

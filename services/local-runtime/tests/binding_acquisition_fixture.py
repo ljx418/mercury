@@ -125,7 +125,7 @@ EXPECTED_SELECTED_MODULE_SHA256 = (
 #: current source and they are never measured at runtime.
 EXPECTED_GUARD_RELATIVE_PATH = "sitecustomize.py"
 EXPECTED_GUARD_SHA256 = (
-    "87d34274aa0d69d0b07db075a9e6ceab4b9a8968cac833f8ede7a7124470ae79"
+    "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e"
 )
 EXPECTED_GUARD_VERSION = "codex-operational-v2"
 
@@ -2124,12 +2124,19 @@ def _classify_native_transport(payload: bytes) -> str:
 
 
 @contextmanager
-def _native_transport_observation():
+def _native_transport_observation(*, owned_root: Path):
     """Observe authored fixture IO only; production inputs/results are unchanged."""
 
     global _ACTIVE_NATIVE_OBSERVATION
     if _ACTIVE_NATIVE_OBSERVATION is not None:
         raise AssertionError("nested native observation is not supported")
+    owned = Path(owned_root)
+    metadata = owned.lstat()
+    if (not owned.is_absolute() or owned.is_symlink()
+            or owned.resolve(strict=True) != owned
+            or not stat.S_ISDIR(metadata.st_mode)
+            or metadata.st_uid != os.geteuid() or metadata.st_mode & 0o022):
+        raise AssertionError("the native observation requires its exact owned root")
     pins = {
         "/usr/bin/ffmpeg": "ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41",
         "/usr/bin/ffprobe": "272f6ebc634a63d9c8b4ca68e964119d980f25154e5aa2c35e5487da48e9a58f",
@@ -2138,7 +2145,8 @@ def _native_transport_observation():
         if _sha256_file(Path(name)) != expected:
             raise AssertionError("the production native tool identity differs")
     state = {"bindings": {}, "bindingCount": 0, "reads": [], "childReports": [], "errors": 0,
-             "overflow": 0, "retainedBytes": 0, "restored": False, "toolPins": pins}
+             "overflow": 0, "retainedBytes": 0, "restored": False, "toolPins": pins,
+             "ownedRoot": owned, "ownedRootIdentity": (metadata.st_dev, metadata.st_ino)}
     original = os.pread
 
     def observing_pread(*args, **kwargs):
@@ -2188,7 +2196,11 @@ def _bind_native_observation(command: list[str]) -> None:
     try:
         from navia_runtime.modules.media_companion.task_store import process_start_token
 
-        owned = Path(os.environ["NAVIA_VALIDATION_ROOT"]).resolve(strict=True)
+        owned = state["ownedRoot"]
+        root_metadata = owned.lstat()
+        if (owned.is_symlink()
+                or (root_metadata.st_dev, root_metadata.st_ino) != state["ownedRootIdentity"]):
+            raise ValueError("native observation root changed")
         metadata = config_path.lstat()
         if (config_path.is_symlink() or not config_path.resolve(strict=True).is_relative_to(owned)
                 or not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.geteuid()
@@ -2197,10 +2209,16 @@ def _bind_native_observation(command: list[str]) -> None:
         config = json.loads(config_path.read_text(encoding="utf-8"))
         legacy = {"executable", "mediaRoot", "factsOwnerPid", "factsOwnerStart", "factsDescriptor"}
         current = legacy | {"invocationId"}
-        if (set(config) not in (legacy, current)
+        bounded = current | {"schemaVersion", "audioTimingProfile"}
+        if (set(config) not in (legacy, current, bounded)
                 or (set(config) == current and (
                     not isinstance(config["invocationId"], str)
                     or re.fullmatch(r"[0-9a-f]{32}", config["invocationId"]) is None))
+                or (set(config) == bounded and (
+                    not isinstance(config["invocationId"], str)
+                    or re.fullmatch(r"[0-9a-f]{32}", config["invocationId"]) is None
+                    or config["schemaVersion"] != "navia-remux-config/bounded-audio-v3"
+                    or config["audioTimingProfile"] != "bounded-audio-10ms/v3"))
                 or config["factsOwnerPid"] != os.getpid()
                 or config["factsOwnerStart"] != process_start_token(os.getpid())
                 or type(config["factsDescriptor"]) is not int
@@ -5500,14 +5518,63 @@ def install_provider_http_boundary(*, responder) -> None:
     """
 
     import httpx
+    from starlette.testclient import TestClient, _TestClientTransport
+    from navia_runtime.modules.media_companion.vision.provider_settings import MINIMAX_CN_API_BASE
 
     original_post = httpx.Client.post
+    endpoint = MINIMAX_CN_API_BASE.rstrip("/") + "/chat/completions"
+    maximum_request_bytes = 1024 * 1024
+
+    def unique_object(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError("duplicate object member")
+            value[key] = item
+        return value
+
+    def reject_constant(_value):
+        raise ValueError("non-finite JSON number")
 
     def post(self, url, *args, **kwargs):
-        payload = kwargs.get("json")
-        response = responder(str(url), payload)
-        if response is None:
+        if isinstance(self, TestClient):
+            base = self.base_url
+            target = self.base_url.join(url)
+            if (type(self._transport) is not _TestClientTransport
+                    or base.scheme != "http" or base.host != "testserver"
+                    or base.port not in (None, 80) or base.path not in ("", "/")
+                    or base.query or base.fragment or base.username or base.password
+                    or target.scheme != "http" or target.host != "testserver"
+                    or target.port not in (None, 80) or target.username or target.password):
+                raise AssertionError("the fixture refused a foreign in-process destination")
             return original_post(self, url, *args, **kwargs)
+        if (str(url) != endpoint or args or not callable(responder)
+                or "data" in kwargs or "files" in kwargs
+                or ("json" in kwargs) == ("content" in kwargs)):
+            raise AssertionError("the fixture refused an unknown Provider request")
+        try:
+            if "content" in kwargs:
+                raw = kwargs["content"]
+                if not isinstance(raw, (bytes, bytearray)) or not 0 < len(raw) <= maximum_request_bytes:
+                    raise ValueError("unexpected request bytes")
+                payload = json.loads(
+                    raw.decode("utf-8"), object_pairs_hook=unique_object,
+                    parse_constant=reject_constant,
+                )
+            else:
+                payload = kwargs["json"]
+                raw = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+                if len(raw) > maximum_request_bytes:
+                    raise ValueError("request too large")
+            if not isinstance(payload, dict):
+                raise ValueError("request is not an object")
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            raise AssertionError("the fixture refused an invalid bounded request object") from None
+        response = responder(str(url), payload)
+        if (not isinstance(response, tuple) or len(response) != 2
+                or type(response[0]) is not int or not 100 <= response[0] <= 599
+                or not isinstance(response[1], dict)):
+            raise AssertionError("the fixture responder did not recognize the request")
         status, body = response
         return httpx.Response(
             status_code=status,
@@ -7653,7 +7720,7 @@ def child_drive(case: str, *, work: Path) -> dict:
     try:
         if case in {"native-observed-dash", "native-observed-single-av", "native-observed-unsupported",
                     "native-observed-dishonest", "mixed-representations"}:
-            with _native_transport_observation() as native:
+            with _native_transport_observation(owned_root=Path(work).parent) as native:
                 result = _drive_body(
                     "subtitle", work=work, observations=observations,
                     single_av=case == "native-observed-single-av",
@@ -8442,11 +8509,11 @@ def _drive_body_inner(
         ),
     }
     if matrix == "cache-reuse":
-        # The SAME acquisition is requested AGAIN.  The REAL cache owner
-        # proves the acquisition and the REAL downloader reuses it without a
-        # credential, a download or another ASR.  The reused proof reaches
-        # no callback and that fact is itself observable.
+        # Exercise proved reuse with and without the original producer trace.
         from navia_runtime.modules.media_companion.acquisition.contracts import MediaIdentity
+        from navia_runtime.modules.media_companion.source_producer_diagnostics import (
+            producer_diagnostic_path,
+        )
 
         try:
             app.media_visual_sandbox.create(task_id)
@@ -8467,32 +8534,44 @@ def _drive_body_inner(
         identity = MediaIdentity(
             "bilibili", FIXTURE_BVID, FIXTURE_PLAYBACK_UNIT, FIXTURE_PART, 1, 1, 1.0
         )
-        downloads_before_reuse = counter["calls"]
-        digests_before_reuse = _source_consumption_digests(
-            app.media_input_authority._private_root, task_id
-        )
-        reuse = {"reused": False, "durationMs": None, "error": None}
-        try:
-            reused = reuse_downloader.acquire_video(task_id, identity, forbidden_access)
-            reuse = {
-                "reused": reused is not None,
-                "durationMs": int(reused[1]) if reused is not None else None,
-                "error": None,
+        private_root = app.media_input_authority._private_root
+        trace_path = producer_diagnostic_path(private_root, task_id)
+
+        def trace_digest():
+            return _sha256_file(trace_path) if trace_path.exists() else None
+
+        def observe_reuse():
+            downloads_before = counter["calls"]
+            credentials_before = credential_requests["count"]
+            source_digests_before = _source_consumption_digests(private_root, task_id)
+            trace_digest_before = trace_digest()
+            trace_before = read_source_producer_diagnostic(task_id)
+            try:
+                reused = reuse_downloader.acquire_video(task_id, identity, forbidden_access)
+                reuse = {
+                    "reused": reused is not None,
+                    "durationMs": int(reused[1]) if reused is not None else None,
+                    "error": None,
+                }
+            except Exception as error:  # noqa: BLE001 - the refusal is the fact
+                reuse = {"reused": False, "durationMs": None, "error": type(error).__name__}
+            return {
+                **reuse,
+                "sourceDocumentDigestsBefore": source_digests_before,
+                "sourceDocumentDigestsAfter": _source_consumption_digests(private_root, task_id),
+                "credentialRequests": credential_requests["count"] - credentials_before,
+                "downloadCallsBefore": downloads_before,
+                "downloadCallsAfter": counter["calls"],
+                "producerDiagnosticDigestBefore": trace_digest_before,
+                "producerDiagnosticDigestAfter": trace_digest(),
+                "producerDiagnosticBefore": trace_before,
+                "producerDiagnosticAfter": read_source_producer_diagnostic(task_id),
             }
-        except Exception as error:  # noqa: BLE001 - the refusal is the fact
-            reuse = {"reused": False, "durationMs": None, "error": type(error).__name__}
-        observations["cacheReuse"] = {
-            **reuse,
-            "sourceDocumentDigestsBefore": digests_before_reuse,
-            "sourceDocumentDigestsAfter": _source_consumption_digests(
-                app.media_input_authority._private_root, task_id
-            ),
-            "credentialRequests": credential_requests["count"],
-            "downloadCallsBefore": downloads_before_reuse,
-            "downloadCallsAfter": counter["calls"],
-            "noNewDownload": counter["calls"] == downloads_before_reuse,
-            "producerDiagnostic": read_source_producer_diagnostic(task_id),
-        }
+
+        observations["cacheReuse"] = observe_reuse()
+        # Remove only the diagnostic in this owned fixture, not the proof.
+        trace_path.unlink()
+        observations["cacheReuseWithoutProducerDiagnostic"] = observe_reuse()
     elif matrix == "cache-refusal":
         # The REAL cache owner refuses a FOREIGN task and a FOREIGN
         # generation for the SAME entry.  The refusals are observed from the

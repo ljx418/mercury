@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "navia-hpreview-offline-scope-review/v1",
+  "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v77-offline-scope-proposal.json",
+  "scopeSha256": "a79da64ed1fa76aedd4d9d0414904b352dd96683732d0066784e6661429b7a7b",
+  "result": "SCOPE_REVIEW_READY",
+  "independent": true,
+  "reviewerRole": "independent_noncontributor",
+  "reviewerAgentId": "orca:ctx_7a45f3b94071",
+  "orchestrationMessageId": "msg_954b8fccfd47",
+  "liveActions": false,
+  "verifiedReferenceCount": 16,
+  "notes": [
+    "Harness and tests only, exact spent V76 basis.",
+    "Candidate experiment proves validator acceptance, not publication or durable journaling.",
+    "No Cookie IPC lifecycle extension and no live admission."
+  ]
+}

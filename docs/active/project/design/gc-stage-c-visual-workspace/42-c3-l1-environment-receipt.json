@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "navia-c3-ordinary-l1-environment/v1",
+  "atUtc": "2026-11-23T03:44:00.101Z",
+  "state": "ordinary_environment_ready_scoped_two_python_L1_admitted",
+  "owner": "Codex",
+  "admission": "docs/active/project/design/gc-stage-c-visual-workspace/39-coordinator-causal-admission.md",
+  "baseRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954",
+  "venvRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954/venv",
+  "python": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954/venv/bin/python",
+  "cacheRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954/cache",
+  "sourceInterpreter": "/home/administrator/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11",
+  "sourceInterpreterSha256": "6ec402210289b1d16bf3440775d3595e93f92e1e0ec808d4607b85f528592159",
+  "requirements": "docs/active/project/design/gc-stage-c-visual-workspace/40-c3-l1-requirements.txt",
+  "requirementsSha256": "7e70860108bed93572fc0002e52ec52e9fa5f328a25011ecc306a83ff4636328",
+  "directPins": [
+    "pytest==8.4.2",
+    "httpx==0.28.1",
+    "fastapi==0.141.1",
+    "jsonschema==4.23.0",
+    "referencing==0.37.0",
+    "starlette==1.7.0",
+    "anyio==4.13.0",
+    "pydantic==2.13.4",
+    "numpy==2.4.4",
+    "opencv-python==5.0.0.93",
+    "pillow==12.2.0"
+  ],
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a"
+    }
+  ],
+  "patchExecutable": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0zs3Spt/apply_patch",
+  "patchExecutableSha256": "b76a027d6b210f9a8da7aaf321dd235c700f0ef7a794d4a5314b9af6c134f0f0",
+  "targetTestsAllowed": true,
+  "preflightPassed": true,
+  "targetTestsRun": false,
+  "networkScope": "HTTPS public PyPI dependency wheels only; no Provider/user data/config/keyring",
+  "packageIndex": "https://pypi.org/simple",
+  "systemVenvsTouched": false,
+  "newInterpreterDownloadAllowed": false,
+  "sourceBuildsAllowed": false,
+  "cleanup": {
+    "ownedExactRoot": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954",
+    "owner": "Codex",
+    "state": "owned_root_retained_for_same_scoped_L1_workpack",
+    "deleteByUtc": "2026-11-27T08:09:59Z"
+  },
+  "stepResults": [
+    {
+      "step": "venv_create",
+      "directExit": 0,
+      "signal": null
+    },
+    {
+      "step": "dependency_install",
+      "directExit": 0,
+      "signal": null,
+      "packagesInstalled": 27,
+      "sourceBuilds": false,
+      "index": "https://pypi.org/simple",
+      "keyringProvider": "disabled"
+    },
+    {
+      "step": "cold_dependency_probe",
+      "directExit": 0,
+      "signal": null,
+      "noRuntimeOrTargetImport": true
+    }
+  ],
+  "preflight": {
+    "python": "3.11.15",
+    "sitecustomizeLoaded": false,
+    "guardMarkersAbsent": true,
+    "targetImported": false,
+    "probePassed": true
+  },
+  "resolvedDistributions": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "recordSha256": "9c1648f7f89ef014acdcad707c95df47f5b1b26c966b4026080f09a9355946c1"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "recordSha256": "8191d3aa1ac93480688819b4db2385606219a3f7a453b85e086646134ded4f96"
+    },
+    {
+      "name": "anyio",
+      "version": "4.13.0",
+      "recordSha256": "5d19a4761ae4d4a40d0297e51bc7833cc5539b279107bb7e7f29bd4b40157c19"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "recordSha256": "6b0b326d4b4ee0fac27909ac7cbb066fc4bdf8e93d87031e27e770db059e5a04"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "recordSha256": "fbcdea6ad41d5b47929700292094404e208ffc707b7f59d318e9a1cdcfb0c0d0"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.141.1",
+      "recordSha256": "81bd25539d7c1af0e6a6211b75d2b5c8e7399f16bbec0ea998a9056d81eb34e3"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "recordSha256": "3779e13c17d8e21c769ed9ee8780af123cc3f8656185f5f8d3af258ff5639b3e"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "recordSha256": "67cb4644d84fef1df8c5a0862c57c3380eff058a153bac7a4ba2722779982554"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "recordSha256": "740073031022376045bf7e1cbde6b2f695d7747a3c9d8676c6a0198b032ec626"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "recordSha256": "d68c2b865f7844a95f912e4dab1c2af5ca52a24ea6b3d851d31e029112948aa7"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "recordSha256": "0000f3396bc6bfd4ddf9c29d9a1f4c099b1b18479ef23a3a6548278c7cf9f48d"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "recordSha256": "1facde720ec77af8209722d2fa5a52b68a0c2f2d29f2e198bdcdcd2984ee409e"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "recordSha256": "0b1047ee6c7d5d7c242b642d689820f4572860ecf7886b2074f821ed85cbe7b6"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.4",
+      "recordSha256": "f64af72b08c2875b8557edbfa686dd5183da0e6499ab8230ba119f0ba3593150"
+    },
+    {
+      "name": "opencv-python",
+      "version": "5.0.0.93",
+      "recordSha256": "7f20757417afc579fee16815274752d63c9dd3ffaadfc21fe17cd6558e5c881d"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "recordSha256": "1b8655965b0d83e9a067fd7f84b977bd1e117e0fb9f2874b2572781bdc9e2147"
+    },
+    {
+      "name": "pillow",
+      "version": "12.2.0",
+      "recordSha256": "1d824f685410b7a67b0c03d3d53005a36b042727eade22a413db2212b0a2a8ff"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "recordSha256": "bab7152cdb6aaa818c2be8786237e032b04022f00e928d71e8dc732b768d6e6d"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.4",
+      "recordSha256": "d0cbe0f34b294885175920bc8f2ece0b3ed6d9874347dc9cfb2caf4931329272"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.46.4",
+      "recordSha256": "1243395bafe50fd7c67523f4246cb79cc5b297801aa25c854ea572883a5dd1a8"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "recordSha256": "7d6cc6359ef0cfbf35dedd53906af9183fb284b05ce0ccaf76efda3326dfd47e"
+    },
+    {
+      "name": "pytest",
+      "version": "8.4.2",
+      "recordSha256": "e2b692351b1b4c507d8b92c17eeaf4f2249e1f169631c8b52622ba917b2f53a2"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "recordSha256": "d7ecf9906a4a4ea4837d16e324e344f9f00b328570cf695a96a8de46b8766982"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "recordSha256": "c4ff34bdbbd3f38b8b297f15ff2f34d051d0c18f17a78b2be01581db1b6d7fbb"
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "recordSha256": "cb7896d9aee395b013249bb4015c7a4ccd87e33268f4261148f97ae4c8eda4b3"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "recordSha256": "8fdad294a7b5fa8c5e09bf85e4f22f9b3e140611b46e8a4d71d551cffde6e0fb"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "recordSha256": "9e07fea845cac76293d927afa7157a14ecba39b318bc8af236b8de530b7656c1"
+    }
+  ],
+  "resolvedMetadataSha256": "4d498b63fb02cc047ba6c51f0997a4d02c64b38f9dff7a86b284feceec9ee70f",
+  "runHome": "/tmp/navia-c3-l1-20261123-50a83dfe-dc2f-4d92-bd4b-03bdc35ed954/run-home",
+  "patchExecutableCanonical": "/home/administrator/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+  "meaning": "Prerequisite readiness only; current card41/control govern exact2 Python L1 after safe fixture repair. Product tests NOT RUN; no broad/full/native/live permission.",
+  "sourceHeldDuringPreparation": true,
+  "targetAuthorization": "docs/active/project/design/gc-stage-c-visual-workspace/41-c3-owner-ordered-workpack.md"
+}

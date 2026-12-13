@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "navia-core-preview-qualification-summary/v1",
+  "atUtc": "2026-11-28T08:22:59.078Z",
+  "scope": "H-PREVIEW-CORE_not_full_or_formal",
+  "corePreviewOwner": {
+    "passed": 35,
+    "wholeFile": true,
+    "graphMaximum": 0,
+    "outputSha256": "ab052e1cacaef8adde8ebe723f612b0b3db2813eb985a059bcd71e8b04091261"
+  },
+  "freshNative": {
+    "passed": 54,
+    "actualModelASR": 1,
+    "display": 52,
+    "selectedDownload": 1,
+    "receiptSha256": "2656be4f938602301ff88a46d32ac0fa0e6b9d5e67751c260f5a5f8c0a51b21b",
+    "outputSha256": "bc10f466101c5db66b2160e240cff7959ba302d2e5aa6146c3eac2c62f752777"
+  },
+  "freshS5": {
+    "positiveAndControlledStopPassed": 2,
+    "unchangedCasesReused": 18,
+    "whole20Rerun": false,
+    "receiptSha256": "6ba9a45bfd49dbeba0072387281ed1ab650ddb77cee25bc68a862cb684f0b3a9"
+  },
+  "freshRuntimeEnvironment": {
+    "passed": 9,
+    "receiptSha256": "f2ca014e08f1ec78c3b91d108299cee9a924d4fa29ba3f23a28e8deeca569d90",
+    "outputSha256": "9b344be532486579ab7a2b959ce81a7841f52620fa600378ea5c89af58e43770"
+  },
+  "freshBuild": {
+    "exitCode": 0,
+    "receiptSha256": "598cbcdc8832ca6a8f9e2bacfd8f60fffa2dfba93ee44e473809bd354641cba7"
+  },
+  "captureFixture": {
+    "closures": 9,
+    "sourceSchemaPassed": true,
+    "notLiveCapture": true,
+    "receiptSha256": "a4f60f48acfc6c2b0a9033e04e8e7cbf27138b3bdd230626bc41ecf6d0920123"
+  },
+  "executionDATA": {
+    "passed": 4
+  },
+  "governance": {
+    "currentExecutionControlPassed": 51,
+    "stagePacketPassed": 13,
+    "directValidatorsPassed": 2,
+    "throwingPrerequisitesPassed": 2,
+    "terminalFaultInjectionPassed": 6,
+    "failuresPreserved": [
+      "initial_extra_runner_test_used_wrong_authorization_symbol",
+      "implementation_card_live_flag_corrected_no_live_authority_in_card",
+      "stage_test_import_path_corrected_only_invocation"
+    ],
+    "notProductFullSuite": true
+  },
+  "sourceQualificationReuse": {
+    "unchangedPins": 49,
+    "changedPreviewPins": 3,
+    "source": "codex-scoped-wire-material-decision-2026-11-28",
+    "oldGraph212NotRealModelPass": true
+  },
+  "independentReview": {
+    "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+    "result": "READY_FOR_COORDINATOR_ACTIVATION",
+    "reviewSha256": "260b8e04e9c93c1497f8e3bb2317b1b19d72db51fb1f2747905a13e5ab97eb2a",
+    "notIndependentlyRerun": true
+  },
+  "candidate": false,
+  "stagePass": false,
+  "humanReviewPerformed": false
+}

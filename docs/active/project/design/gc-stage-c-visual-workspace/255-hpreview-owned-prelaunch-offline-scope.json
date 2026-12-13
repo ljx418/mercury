@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/254-hpreview-owned-prelaunch-boundary-proposal.md",
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/254-hpreview-owned-prelaunch-boundary-proposal.md": "933b2aec3dd8c7230ac4135bd3c79c07513418fb298366c307cae4f1c2a04eff",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "632ae33ebefc9c2dadb796f08ef0277680549eb23c1b0aa8a2ac701017f84fad",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4e2c63ed5e04d8aec48d95d8407ad0a4deaefca53c1258bcd8366bc411637058",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "99ad43ffacfc2f5fef13448b81b89ae17923bcdb8a5a5ee989ca0f42682d6081",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "41b5b97dd1a229c29ea7f36f02d2c62f86134954a829f2705f549cd1558ddbc6",
+    "scripts/verify_v3_execution_control.py": "76931daed45b1e0c7365c0f54649d0815f04fa9423416c9a6cab8337f992dbe2",
+    "scripts/test_verify_v3_execution_control.py": "baa71dbb6e2ce3214499e37e2f2fa5e8a272ece079b7552a84de25916524201a",
+    "scripts/verify_v3_stage_packet.py": "914f67132432490879cb0368b3889396ac9f4517a977eda1b1e416a71ac63f39",
+    "scripts/tests/test_verify_v3_stage_packet.py": "55fa6610cd588af96816f55c652925beb2909a0d9038df6e3fb22594cdc0f87a",
+    "docs/active/project/design/v3-execution-control.json": "b53bf69b0457d2c00d1908baad4cd76740b78576f5d359e60fa3e700897b1c61",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "600b71c044b43c004b62b039f91b16418c31e534e1b9f72bc158159c31837aae",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "c66a728a25fb1a9a029ea45c1de945aafa55b412493001442459c6dce6b63b93"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261204T083500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+    "retryAllowed": false
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-hpreview-controller-closeout/v1",
+  "result": "NO_GO_EXIT_BEFORE_PREFLIGHT",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "runId": "gc-b6b-20261205T051843Z",
+  "authorizationId": "authorization-hpreview-c3b-20261205T051843Z",
+  "planPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v53-reviewed.json",
+  "planSha256": "269985e8809efff004d6c58af8a2aea6d68cc98afcf7341c674f3c196c82d484",
+  "reviewPath": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v53-independent-review.json",
+  "reviewSha256": "e36f8c61171052f4bb8eb8048121ea5af1a6ba22a668a84c8129eb1a661e55fa",
+  "terminalObservation": {
+    "orcaExitObserved": true,
+    "exitCode": 1,
+    "runBoundProcessFound": false,
+    "runtimePortListening": false,
+    "productTerminalPresent": false,
+    "exactCause": "UNKNOWN"
+  },
+  "observed": {
+    "attemptRecordCount": 1,
+    "rootPresent": true,
+    "preflightEvidenceDirectory": false,
+    "stageEntries": 0,
+    "sourceEvidenceEntries": 0,
+    "phasePreflightEntries": 0,
+    "phaseRunnerEntries": 0
+  },
+  "attemptClosed": true,
+  "currentRunAttemptRecord": true,
+  "childGrantEvidencePresent": false,
+  "retryAllowed": false,
+  "previewWindowOpen": false,
+  "graphConfirmationReached": false,
+  "feedbackCollected": false,
+  "cleanup": {
+    "ownedRootStillPresent": true,
+    "safeDisposalHandoffObserved": false,
+    "cleanupComplete": false,
+    "disposalDeadlineUtc": "2026-12-05T05:54:43Z",
+    "policy": "No broad cleanup or deletion without exact custody proof."
+  },
+  "stagePass": false
+}

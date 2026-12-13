@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "navia-order6-supplement-offline-registration/v1",
+  "standingAuthorization": {
+    "path": "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json",
+    "sha256": "6218e944b7b54d075969ce78d38d14d2dc1701a6cbb241fee11613d1d1375a42"
+  },
+  "predecessorResult": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-result.json",
+    "sha256": "811a928b69a30e4884cdb6ebb851a247f1c3c09f2c22d67c7a5bd70af9704154"
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/order6_local_qualification.py",
+    "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs"
+  ],
+  "allowedTestFiles": ["scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs"],
+  "externalActionsMaximum": 0,
+  "activatesAnyOperation": false
+}

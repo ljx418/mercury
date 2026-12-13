@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "navia-test-policy/v1",
+  "developmentLevels": [
+    0,
+    1
+  ],
+  "previewLevels": [
+    0,
+    1,
+    2
+  ],
+  "defaultLevel": 2,
+  "levels": {
+    "0": "Fast smoke and test-selection integrity; no real external resources",
+    "1": "Core deterministic behavior and ordinary failure boundaries; isolated fixtures only",
+    "2": "Complete regression, process faults, stress, lifecycle and native integration; formal release",
+    "3": "Explicitly authorized real browser/media/Provider acceptance; never automatic"
+  },
+  "previewChecks": {
+    "scripts/stage_b_b5_3/test/preview_authority_envelope.node-test.mjs": {
+      "owner": "standing-authority",
+      "proof": "Exact scope, debit, expiry, revocation, unique predecessor and complete local qualification receipt.",
+      "expireWhen": "Authority parser, qualification receipt or ledger ownership changes.",
+      "inputs": [
+        "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs",
+        "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs",
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+        "scripts/verify_v3_execution_control.py",
+        "scripts/verify_v3_stage_packet.py"
+      ]
+    },
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": {
+      "owner": "local-qualification",
+      "proof": "Revocation-aware isolated watchdog, exact exit and root disposal; inactive real CLI refuses before dispatch.",
+      "expireWhen": "Qualifier launcher, isolated watchdog or cleanup contract changes.",
+      "pattern": "standing qualifier watchdog|actual qualification CLI refuses|supervisor removes its exact",
+      "inputs": [
+        "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+        "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs",
+        "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs"
+      ]
+    },
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": {
+      "owner": "bridge",
+      "proof": "Real launcher custody and fail-closed process/root cleanup, exercised with inert children.",
+      "expireWhen": "Bridge, owner closure or process allocation contract changes.",
+      "pattern": "preclaim bridge check|actual bridge and operator refuse|fallback removes only an exact|standing bridge withholds desktop success",
+      "inputs": [
+        "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+        "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs"
+      ]
+    },
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": {
+      "owner": "real-operation",
+      "proof": "Operator admission, source and request accounting, browser closure, and public terminal privacy.",
+      "expireWhen": "Real admission, ledger, source binding or authoritative closeout changes.",
+      "pattern": "standing delivery binds|readiness requires exact source|secondary raw attempts|only bound browser closing|public terminal rejects path leakage",
+      "inputs": [
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+        "scripts/stage_b_b5_3/run_one_bvid.mjs",
+        "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs",
+        "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs"
+      ]
+    },
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": {
+      "owner": "product-preview",
+      "proof": "Order 5 full, order 6 core, evidence return, layout and visible C4 keyboard focus; failure cannot admit the secondary.",
+      "expireWhen": "Product preview observer, source order, graph admission or C4 capture changes.",
+      "pattern": "combination profile runs|primary graph failure|combination cleanup (DELETE|GET) binds|workspace evidence requires C4",
+      "inputs": [
+        "scripts/stage_b_b5_3/lib/human_preview.mjs",
+        "scripts/stage_b_b5_3/run_one_bvid.mjs"
+      ]
+    },
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": {
+      "owner": "preview-closeout",
+      "proof": "Same-run refusal proof, source binding and sanitized negative closeout.",
+      "expireWhen": "Closeout projection, proof binding or diagnostic authority changes.",
+      "pattern": "owned graph refusal|foreign preview task|extra text, paths and Provider",
+      "inputs": ["scripts/stage_b_b5_3/lib/preview_closeout.mjs"]
+    },
+    "scripts/stage_b_b5_3/test/preview_desktop_delivery.node-test.mjs": {
+      "owner": "desktop-delivery",
+      "proof": "Same-run C0-C4 export, payload integrity, and exact rollback when public closeout or desktop write fails.",
+      "expireWhen": "Desktop evidence schema, HTML output or publication protocol changes.",
+      "inputs": [
+        "scripts/stage_b_b5_3/lib/preview_desktop_delivery.mjs",
+        "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+      ]
+    }
+  },
+  "overrides": {
+    "scripts/stage_b_b5_3/test/native_sidepanel_gesture.node-test.mjs": {
+      "level": 1,
+      "reason": "Actual extracted gesture handlers and API doubles; deterministic core ownership and ordinary rejection, no real browser or network"
+    },
+    "scripts/stage_b_b5_3/test/native_entry_control.node-test.mjs": {
+      "level": 1,
+      "reason": "AST/VM native-entry observation, binding and cancellation doubles; no native browser, user data or external calls"
+    },
+    "scripts/stage_b_b5_3/test/chat_provider_metadata.node-test.mjs": {
+      "level": 1,
+      "reason": "Synthetic SQLite plus finite Python fixtures and memory/forbidden secret store; original-source immutability and ordinary metadata rejection, no vault or network"
+    },
+    "scripts/stage_b_b5_3/test/webpage_environment.node-test.mjs": {
+      "level": 1,
+      "reason": "Synthetic environment and production HTTP client construction through finite Python subprocesses; socket connect forbidden, no HTTP request or real credential"
+    },
+    "scripts/stage_b_b5_3/test/webpage_preview.node-test.mjs": {
+      "level": 1,
+      "reason": "Actual AST consumers, abort doubles and owned temporary-file write/cleanup controls; deterministic core success and ordinary failure boundaries, no browser or network"
+    },
+    "scripts/stage_b_b5_3/test/test_web_preview_runtime.py": {
+      "level": 1,
+      "reason": "ASGI request/SSE fixtures and production Provider with HTTP MockTransport; bounded local receipts and ordinary failures, no network, native vault or media"
+    },
+    "scripts/stage_b_b5_3/test/webpage_readiness.node-test.mjs": {
+      "level": 2,
+      "reason": "Actual owned headless Chromium and loopback server for document-readiness causal integration; synthetic content does not make native browser integration L1"
+    },
+    "scripts/stage_b_b5_3/test/vision_provider_metadata.node-test.mjs": {
+      "level": 1,
+      "reason": "Real product credential migration/capability and selected metadata copy, synthetic SQLite plus memory/no-secret and HTTP MockTransport boundaries; bounded Python fixture subprocesses only, no native vault, external network, browser, model or user media. Independent source review accepted."
+    },
+    "scripts/tests/v3_test_policy.node-test.mjs": {
+      "level": 0,
+      "reason": "Selection, inventory and phase safety tests for this policy"
+    },
+    "scripts/stage_b_b5_3/test/task_id.node-test.mjs": {
+      "level": 0,
+      "reason": "Pure task response extraction smoke; no process or private inputs"
+    },
+    "scripts/stage_b_b5_3/test/machine_identity.node-test.mjs": {
+      "level": 1,
+      "reason": "Pure current task/source identity and ordinary invalid input boundaries"
+    },
+    "scripts/stage_b_b5_3/test/schema_keywords.node-test.mjs": {
+      "level": 1,
+      "reason": "Pure frozen schema evaluation and local read-only contract loading"
+    },
+    "scripts/stage_b_b5_3/test/p2_core_smoke.node-test.mjs": {
+      "level": 1,
+      "reason": "Production browser owner and v3 display ledger controls of the P2 core package with in-memory doubles only; no real browser, process, network, Windows host, Cookie or key"
+    },
+    "services/local-runtime/tests/test_v3_asr_srt_normalizer.py": {
+      "level": 1,
+      "reason": "Synthetic subtitle normalization, preservation and ordinary invalid input; no ASR inference"
+    },
+    "services/local-runtime/tests/test_synthesis_fixture_contract.py": {
+      "level": 1,
+      "reason": "Pure in-memory Provider-double contract: pre-send observation, ordinary append refusal, nested delegation and explicit send counts; no Runtime/app import, process, native credential, network or media"
+    },
+    "services/local-runtime/tests/test_asr_sandbox_abi.py": {
+      "level": 1,
+      "reason": "C ABI declarations, resource-policy preservation and ordinary failure release using doubled ctypes/resource/affinity boundaries; no actual sandbox, process, model, credential, network or media"
+    },
+    "services/local-runtime/tests/test_provider_http_fixture_contract.py": {
+      "level": 1,
+      "reason": "Real adapter request-byte observer and strict HTTP test seam with an underlying no-wire MockTransport plus in-process ASGI fixture; no Runtime app, process, credentials, external network or media"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.test.ts": {
+      "level": 1,
+      "reason": "In-memory sessionStorage evidence return navigation and corrupt destination refusal"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/mediaDisplayTarget.test.ts": {
+      "level": 1,
+      "reason": "Pure seek target conversion and chapter boundary behavior"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx": {
+      "level": 1,
+      "reason": "Core concept graph view and layout lifecycle with a doubled Runtime boundary; no real browser, Runtime or media"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts": {
+      "level": 1,
+      "reason": "Pure concept graph client request and response shapes; no Runtime, browser or media"
+    },
+    "services/local-runtime/tests/test_v3_concept_graph.py": {
+      "level": 1,
+      "reason": "Core concept graph discovery, admission, publication, layout and revocation against the real owners with a doubled Provider and player"
+    },
+    "services/local-runtime/tests/test_v3_concept_graph_budget.py": {
+      "level": 1,
+      "reason": "Core shared outbound allowance and durable continuity of the task ledger"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceCore.test.tsx": {
+      "level": 1,
+      "reason": "Core route and query selection of the media workspace against a fake Runtime boundary; no real Runtime, browser or media"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/MediaTimelineCore.test.tsx": {
+      "level": 1,
+      "reason": "Core elapsed time, range and thumbnail lifecycle of the media timeline with in-memory doubles; no real Runtime, browser or media"
+    },
+    "apps/chrome-extension/src/modules/media_companion/product/MediaSeekCore.test.ts": {
+      "level": 1,
+      "reason": "Core playback read and seek of the jumpback owner against a doubled portal bridge; no real browser, Runtime or media"
+    },
+    "scripts/stage_b_b5_3/test/canary_bvid1.node-test.mjs": {
+      "level": 3,
+      "reason": "Real Chrome, authorized Cookie, Runtime and Bilibili media"
+    },
+    "bilibili_learning/test_llm_providers.py": {
+      "level": 3,
+      "reason": "Legacy real chat.completions request; synthetic text does not make the Provider fake"
+    },
+    "bilibili_learning/test_video_outline.py": {
+      "level": 3,
+      "reason": "Legacy real generate_video_outline Provider integration, not an offline fixture"
+    },
+    "scripts/stage_b_b5_3/test/preflight_runtime_clock.node-test.mjs": {
+      "level": 1,
+      "reason": "In-memory child/event/timer doubles for monotonic stop facts and owned timer disposal; no process/network/credentials"
+    },
+    "scripts/stage_b_b5_3/test/c3_execution_data.node-test.mjs": {
+      "level": 1,
+      "reason": "Read-only local frozen contract DATA declaration census; no target import/process/network/credentials"
+    },
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": {
+      "level": 1,
+      "reason": "Actual bounded preview lifecycle and one-shot admission with in-memory filesystem/UI/HTTP boundaries; no process, native credential, real browser, network or media"
+    },
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": {
+      "level": 1,
+      "reason": "Pure passive StageA trace: exact task/origin/privacy/cancellation latch; no OS/network/credentials"
+    },
+    "services/local-runtime/tests/test_v3_bounded_audio_timing.py": {
+      "level": 1,
+      "reason": "SelectedB pure timing/receipt/domain owner checks; no native/process/network/model I/O"
+    },
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py": {
+      "level": 2,
+      "reason": "Concentrated generated-media native/remux/cache/ASR-boundary qualification; no realmedia/model/Provider"
+    },
+    "services/local-runtime/tests/test_v3_asr_input_ownership.py": {
+      "level": 1,
+      "reason": "Real adapter/stager/service/source-proof owners composed with only native inference boundary doubled; owned WAV/SQLite fixtures, AFTER byte-tamper refusal and final caller cleanup; no model/subprocess/network/credential. Independent source review03a8fc.."
+    },
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": {
+      "level": 1,
+      "reason": "Scoped C3 positive and ordinary refusal, real API/receipt/layout composition; HTTP and secret boundaries doubled; no real Provider/media/native credential"
+    }
+  },
+  "selectionRules": {
+    "unit": "complete_test_file",
+    "unknownOrMixedFile": "level_2_until_reviewed",
+    "changedOwnerWithoutLevel1Coverage": "add_or_extract_one_core_positive_and_one_ordinary_failure_test_in_same_workpack",
+    "developmentIsFullAcceptance": false,
+    "classificationGrantsExecutionPermission": false,
+    "preserveExistingAssertionsAndNegativeEvidence": true,
+    "newHeavyTestMustExplainUserRisk": true
+  }
+}

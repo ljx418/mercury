@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "navia-stage-c-governance-binding-correction-scope-review/v1",
+  "status": "SCOPE_REVIEW_READY",
+  "independent": true,
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "cfc40a78-f557-469d-8d7c-63680eed2d93"
+  },
+  "reviewedAtUtc": "2026-12-04T04:49:18Z",
+  "reviewedScope": "docs/active/project/design/gc-stage-c-visual-workspace/242-v48-governance-binding-correction-scope.json",
+  "reviewedScopeSha256": "15ef91e9ca9f1bccbabb8bd1a36d306c6428f40e882790a8f33cc83d62e78eff",
+  "reviewedOperationPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v49-reviewed.json",
+  "reviewedOperationPlanSha256": "dc66e1630945bea1ed43a2b8f14337c30ccefebaf7807c2cf737bc314e3d93c3",
+  "scopeReview": {
+    "result": "READY",
+    "finding": "The proposed governance scope is sufficiently bounded for a scope-only correction. It preserves v48 plan/review artifacts, uses a separate standard v49 plan/review pair, specifies plan-version and current-byte hash binding, enumerates the temporary governance permission set and zero live-action budgets, and requires positive, negative, activation-denial, and restoration proofs.",
+    "allowedFilesReviewed": true,
+    "v48ArtifactsPreserved": true,
+    "v49ReviewPathCompatibleWithExecutionControlValidator": true,
+    "v49ReviewPathCompatibleWithOperationValidator": true,
+    "v49PlanHashMustMatchReviewAndControlBinding": true,
+    "temporaryGatePermissionMutationCoverageRequired": true,
+    "temporaryGateRestoreProofRequired": true
+  },
+  "identityFacts": {
+    "v49RunId": "gc-b6b-20261204T045526Z",
+    "v49AuthorizationId": "authorization-hpreview-c3b-20261204T045526Z",
+    "v48RunId": "gc-b6b-20261204T042723Z",
+    "v48AuthorizationId": "authorization-hpreview-c3b-20261204T042723Z",
+    "currentConsumedRunId": "gc-b6b-20261203T133002Z",
+    "currentConsumedAuthorizationId": "authorization-hpreview-c3b-20261203T133002Z",
+    "v49IdentitiesAreFreshAndUnconsumedPlanOnly": true
+  },
+  "temporaryGateFacts": {
+    "status": "offline_preview_binding_correction",
+    "implementationAllowed": true,
+    "governanceFilesOnly": true,
+    "productSourceChanges": false,
+    "testFixtureChangesOutsideListedGovernanceTests": false,
+    "contractOrThresholdChanges": false,
+    "requiresExplicitUserAuthorization": false,
+    "requiresNewUserAuthorization": false,
+    "automaticTakeoverAllowed": false,
+    "visibleAction": false,
+    "semanticReview": false,
+    "fullGates": false,
+    "claudeDispatch": false,
+    "localSyntheticTests": true,
+    "installationAllowed": false,
+    "budgets": {
+      "providerRequestsMaximum": 0,
+      "graphRequestsMaximum": 0,
+      "cookieReadsMaximum": 0,
+      "browserMaximum": 0,
+      "syntheticHeadlessBrowserMaximum": 0,
+      "mediaTasksMaximum": 0,
+      "downloadsMaximum": 0,
+      "importsMaximum": 0,
+      "audioOutputMaximum": 0,
+      "tabCaptureMaximum": 0,
+      "retryBudget": 0,
+      "reserveBudget": 0
+    },
+    "activationRemainsDenied": true,
+    "restoreState": "bounded_preview_admission"
+  },
+  "executionFacts": {
+    "readOnlyReview": true,
+    "filesWrittenByReview": [
+      "docs/active/project/design/gc-stage-c-visual-workspace/242-v48-governance-binding-correction-independent-review.json"
+    ],
+    "testsRun": false,
+    "validatorsRun": false,
+    "buildsRun": false,
+    "browserStarted": false,
+    "cookieRead": false,
+    "providerAction": false,
+    "mediaAction": false,
+    "liveActions": false
+  },
+  "implementationReview": {
+    "performed": false,
+    "result": "NOT_REVIEWED",
+    "stagePass": false
+  },
+  "result": "SCOPE_REVIEW_READY",
+  "activation": {
+    "authorized": false
+  },
+  "liveActions": false,
+  "stagePass": false,
+  "formalB6B7StageCV3Pass": false
+}

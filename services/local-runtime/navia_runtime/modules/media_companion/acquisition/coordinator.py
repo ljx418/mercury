@@ -2,17 +2,19 @@ from __future__ import annotations
 
 import re
 import json
+import math
 import os
 import secrets
+import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from threading import Event, RLock
+from threading import Event, RLock, current_thread
 from typing import Any
 
-from ..credential_transport import MediaCredentialFailure
+from ..credential_transport import AcquisitionAccessContext, MediaCredentialFailure
 from ..task_store import MediaTaskStoreError, process_start_token
-from .contracts import AcquisitionAudioRef, MediaAcquirer
+from .contracts import AcquisitionAudioRef, MediaAcquirer, MediaIdentity
 from .task_artifacts import ArtifactRef, TASK_ID_RE, TaskArtifactError, TaskArtifactSandbox
 
 
@@ -61,6 +63,26 @@ class MediaAcquisitionRequest:
 AUDIO_INPUT_ROUTES: tuple[str, ...] = ("credentialed_media_asr", "explicit_local_media_asr")
 
 
+@dataclass
+class _Order6InFlight:
+    cancel_requested: bool = False
+    finishing: bool = False
+    stop_event: Event | None = None
+    stop_callback: Callable[[], None] | None = None
+    signal_pending: bool = False
+    signal_failed: bool = False
+    signal_done: Event = field(default_factory=Event)
+
+
+@dataclass(frozen=True)
+class _Order6AcquisitionResult:
+    outcome: str
+    transport: Any = None
+    callback_closed: bool = False
+    binding_closed: bool = False
+    sandbox_removed: bool = False
+
+
 class MediaAcquisitionCoordinator:
     def __init__(
         self,
@@ -95,6 +117,8 @@ class MediaAcquisitionCoordinator:
         self._route_failures: dict[str, list[dict[str, str]]] = {}
         self._cleanup_events: dict[str, Event] = {}
         self._executing: set[str] = set()
+        self._order6_active: dict[str, _Order6InFlight] = {}
+        self._order6_used: set[str] = set()
         self._lock = RLock()
 
     def create(self, request: MediaAcquisitionRequest) -> dict[str, Any]:
@@ -140,6 +164,7 @@ class MediaAcquisitionCoordinator:
                 "V3_MEDIA_TASK_INVALID", "Local import binding is missing a durable manifest.", status=400
             )
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None:
                 raise MediaAcquisitionError(
@@ -476,6 +501,7 @@ class MediaAcquisitionCoordinator:
         if not re.fullmatch(r"V3_MEDIA_[A-Z0-9_]{3,80}", failure_code):
             raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Route failure code is invalid.", status=400)
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None or task["state"] in TERMINAL_STATES:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Task cannot record route failure.", status=409)
@@ -514,6 +540,7 @@ class MediaAcquisitionCoordinator:
           * there is NO terminal or published source authority.
         """
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None:
                 raise MediaAcquisitionError(
@@ -558,6 +585,7 @@ class MediaAcquisitionCoordinator:
 
     def bind_capture_grant(self, task_id: str, grant_id: str) -> dict[str, Any]:
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             failures = self._route_failures.get(task_id, [])
             if task is None or task["state"] in TERMINAL_STATES or len(failures) != len(CAPTURE_FALLBACK_ROUTES):
@@ -568,6 +596,259 @@ class MediaAcquisitionCoordinator:
             task["state"] = "capturing"
             return dict(task)
 
+    def _require_non_diagnostic_task(self, task_id: str) -> None:
+        if task_id in self._order6_active:
+            raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Diagnostic acquisition owns this task.", status=409)
+        if task_id in self._order6_used:
+            raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Diagnostic acquisition task is retired.", status=409)
+
+    def _diagnose_order6_transport(
+        self, *, task_id: str, identity: MediaIdentity, expected_format_ids: tuple[str, ...] | None,
+        access: AcquisitionAccessContext, work_deadline: float, downloader: Any, handoff_owner: Any,
+        selection_policy: str | None = None,
+    ) -> _Order6AcquisitionResult:
+        """One private transport launch; never a normal acquisition result."""
+        from ..processing_handoff import ProcessingHandoffOwner, _order6_selection_scope
+        from .downloaders.yt_dlp import _ORDER6_CHILD_TEARDOWN_SECONDS, YtDlpMediaDownloader, _Order6TransportResult
+
+        def refused() -> MediaAcquisitionError:
+            return MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Diagnostic task binding is invalid.", status=409)
+
+        if not (
+            type(task_id) is str and TASK_ID_RE.fullmatch(task_id)
+            and type(identity) is MediaIdentity and identity.adapter_id == "bilibili"
+            and type(identity.media_id) is str and re.fullmatch(r"BV[A-Za-z0-9]{1,94}", identity.media_id)
+            and type(identity.playback_unit_id) is str and re.fullmatch(r"[1-9][0-9]{0,15}", identity.playback_unit_id)
+            and type(identity.part_index) is int and type(identity.part_count) is int
+            and 1 <= identity.part_index <= identity.part_count <= 65536 and identity.part_id == f"p{identity.part_index}"
+            and type(identity.duration_seconds) in (int, float) and 0 < identity.duration_seconds
+            and math.isfinite(identity.duration_seconds)
+            and _order6_selection_scope(expected_format_ids, selection_policy)
+            and type(work_deadline) in (int, float) and time.monotonic() < work_deadline
+            and math.isfinite(work_deadline)
+            and type(access) is AcquisitionAccessContext and access.is_valid_identity()
+            and access.mode == "task_lease" and access.session_generation is None
+            and type(access.lease_id) is str and bool(access.lease_id)
+            and access.task_id == task_id and access.adapter_id == identity.adapter_id
+            and self._authority_store is not None and self._access_owner is not None
+            and callable(getattr(downloader, "_diagnose_order6_transport", None))
+            and callable(getattr(handoff_owner, "bind_order6_transport", None))
+            and callable(getattr(handoff_owner, "close_order6_transport", None))
+            and callable(getattr(handoff_owner, "order6_transport_invocation", None))
+            and (selection_policy is None or (
+                type(handoff_owner) is ProcessingHandoffOwner and type(downloader) is YtDlpMediaDownloader
+                and downloader._handoff_owner is handoff_owner and downloader._access_owner is self._access_owner
+            ))
+        ):
+            raise refused()
+        source = f"portal:{identity.adapter_id}:{identity.media_id}:{identity.playback_unit_id}:{identity.part_id}"
+        store = self._authority_store
+        owner_start = process_start_token(os.getpid())
+        reservation = _Order6InFlight()
+        worker = current_thread()
+
+        def current_authority(states: tuple[str, ...]) -> bool:
+            authority = store.source_authority(source)
+            return (
+                bool(owner_start) and authority is not None and authority.get("state") in states
+                and authority.get("task_id") == task_id and authority.get("adapter_id") == identity.adapter_id
+                and authority.get("owner_pid") == os.getpid() and authority.get("owner_start") == owner_start
+                and authority.get("authority_epoch") == access.authority_epoch
+                and (authority.get("consent_policy_id"), authority.get("consent_policy_revision"))
+                == (request.consent_policy_id, request.consent_policy_revision)
+            )
+
+        with self._lock:
+            self._require_non_diagnostic_task(task_id)
+            if task_id in self._executing:
+                raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Media acquisition is already running.", status=409)
+            task = self._tasks.get(task_id)
+            request = self._requests.get(task_id)
+            if (task is None or request is None or request.source_identity != source
+                    or task["state"] != "created" or task.get("credentialLeaseId") is not None
+                    or task.get("captureGrantId") is not None or task_id in self._inputs
+                    or task_id in self._local_imports or self._route_failures.get(task_id)
+                    or self._cancel_hooks.get(task_id)
+                    or not current_authority(("active",))):
+                raise refused()
+            acquisition_record_id = task["acquisitionRecordId"]
+            self._executing.add(task_id)
+            self._order6_used.add(task_id)
+            self._order6_active[task_id] = reservation
+
+        def coordinator_check() -> bool:
+            with self._lock:
+                current = self._tasks.get(task_id)
+                return (
+                    current_thread() is worker and self._order6_active.get(task_id) is reservation
+                    and task_id in self._executing
+                    and not reservation.cancel_requested and not reservation.finishing
+                    and current is task and self._requests.get(task_id) is request
+                    and task["state"] == "created" and task["sourceIdentity"] == source
+                    and task["acquisitionRecordId"] == acquisition_record_id
+                    and time.monotonic() < work_deadline and current_authority(("active",))
+                )
+
+        def attach_stop(event: Event, callback: Callable[[], None]) -> bool:
+            with self._lock:
+                if (type(event) is not Event or event.is_set() or not callable(callback)
+                        or reservation.stop_event is not None or not coordinator_check()):
+                    return False
+                reservation.stop_event = event
+                reservation.stop_callback = callback
+                return True
+
+        binding = transport = None
+        callback_closed = binding_closed = local_closed = sandbox_removed = False
+        try:
+            binding = handoff_owner.bind_order6_transport(
+                task_id=task_id, identity=identity, expected_format_ids=expected_format_ids, access=access,
+                acquisition_record_id=acquisition_record_id, coordinator_check=coordinator_check, attach_stop=attach_stop,
+                **({"selection_policy": selection_policy} if selection_policy is not None else {}),
+            )
+        except Exception as exc:
+            # This code means the handoff owner proved nothing was retained.
+            local_closed = callback_closed = binding_closed = (
+                getattr(exc, "code", None) == "V3_MEDIA_ORDER6_BINDING_REFUSED"
+            )
+            if local_closed:
+                with self._lock:
+                    if not reservation.cancel_requested:
+                        del self._order6_active[task_id]
+                        self._order6_used.remove(task_id)
+                        self._executing.remove(task_id)
+                        return _Order6AcquisitionResult(
+                            "binding_refused", callback_closed=True, binding_closed=True,
+                        )
+                # Cancellation won, so retiring the task also requires
+                # releasing its exact lease even though binding never opened.
+                local_closed = False
+                try:
+                    owner = self._access_owner
+                    with owner.commit_guard(access):
+                        selected = owner.select(
+                            task_id=task_id, adapter_id=identity.adapter_id, lease_id=access.lease_id,
+                        )
+                        with self._lock:
+                            current = (
+                                self._order6_active.get(task_id) is reservation and reservation.cancel_requested
+                                and self._tasks.get(task_id) is task and self._requests.get(task_id) is request
+                                and task["state"] == "created" and task["sourceIdentity"] == source
+                                and task["acquisitionRecordId"] == acquisition_record_id
+                                and current_authority(("active", "cancelling"))
+                            )
+                        if selected == access and current:
+                            local_closed = owner._release_task_lease_credentials(access) is True
+                except Exception:
+                    pass
+        teardown_deadline = None
+        if binding is not None:
+            process_closed = True
+            owns_stop = False
+
+            def authorize_selection(proposal: dict[str, Any]) -> tuple[str, ...]:
+                from .selected_download import verify_order6_selection
+
+                if selection_policy is None or not coordinator_check():
+                    raise refused()
+                verified = verify_order6_selection(
+                    downloader._yt_dlp, downloader._yt_dlp_sha256, identity, proposal,
+                )
+                if verified is None:
+                    raise refused()
+                # Replay uses no task locks. Revalidate the live reservation
+                # and lease under the formal owner before granting a send.
+                return handoff_owner._lock_order6_selection(binding, verified_format_ids=verified)
+
+            try:
+                stop_event = binding.stop_event
+                if type(stop_event) is not Event or stop_event is not reservation.stop_event:
+                    raise refused()
+                owns_stop = True
+                with handoff_owner.order6_transport_invocation(binding):
+                    process_closed = False
+                    candidate = downloader._diagnose_order6_transport(
+                        task_id=task_id, identity=identity, expected_format_ids=expected_format_ids, access=access,
+                        stop_event=stop_event, work_deadline=work_deadline,
+                        **({"selection_policy": selection_policy, "authorize_selection": authorize_selection}
+                           if selection_policy is not None else {}),
+                    )
+                if type(candidate) is _Order6TransportResult:
+                    transport = candidate
+                    process_closed = transport.process in {"not_started", "exit_observed"}
+                    local_closed = transport.local_cleanup_proved
+            except Exception:
+                local_closed = False
+            # If the child did not start, the coordinator still owns the
+            # formally bound lease. Never retry an explicit release failure.
+            if process_closed and owns_stop and (
+                transport is None or (local_closed and transport.process == "not_started"
+                                      and transport.lease_credentials_released is None)
+            ):
+                local_closed = False
+                try:
+                    local_closed = self._access_owner._release_task_lease_credentials(access) is True
+                except Exception:
+                    pass
+            elif local_closed and transport is not None and transport.lease_credentials_released is not True:
+                local_closed = False
+            # An unproved child retains its stop registration; removing it
+            # would take away revocation's remaining way to signal the child.
+            teardown_deadline = time.monotonic() + _ORDER6_CHILD_TEARDOWN_SECONDS
+            if process_closed:
+                try:
+                    receipt = handoff_owner.close_order6_transport(binding, deadline=teardown_deadline)
+                    callback_closed = receipt.callback_closed is True
+                    binding_closed = receipt.binding_closed is True
+                except Exception:
+                    pass
+
+        teardown_deadline = teardown_deadline or time.monotonic() + _ORDER6_CHILD_TEARDOWN_SECONDS
+        with self._lock:
+            reservation.finishing = True
+            pending = reservation.signal_pending
+        if pending:
+            reservation.signal_done.wait(max(0.0, teardown_deadline - time.monotonic()))
+        with self._lock:
+            signal_closed = not reservation.signal_pending and not reservation.signal_failed
+        if local_closed and callback_closed and binding_closed and signal_closed:
+            try:
+                sandbox_removed = self.sandbox.cleanup(task_id)["residualCount"] == 0
+            except Exception:
+                pass
+        with self._lock:
+            clean = sandbox_removed
+            cancelled = (
+                reservation.cancel_requested
+                or (reservation.stop_event is not None and reservation.stop_event.is_set())
+                or (transport is not None and transport.outcome == "cancelled")
+            )
+        # The authority store can dispatch post-commit cleanup callbacks.
+        # Do not run it while holding this coordinator's lock.
+        try:
+            if not current_authority(("active", "cancelling", "cancelled")):
+                clean = False
+            else:
+                store.mark_source_authority(task_id, "cancelled" if clean else "cleanup_incomplete")
+        except Exception:
+            clean = False
+        with self._lock:
+            task.update(
+                state="cancelled" if clean else "failed", terminalAt=utc_now(),
+                failureCode=None if clean else "V3_MEDIA_CLEANUP_INCOMPLETE",
+            )
+            if clean:
+                self._order6_active.pop(task_id)
+                self._executing.discard(task_id)
+                self._stop_signals.pop(task_id, None)
+                self._cleanup_events[task_id].set()
+            else:
+                reservation.finishing = False
+        return _Order6AcquisitionResult(
+            ("cancelled" if cancelled else "closed") if clean else "cleanup_incomplete",
+            transport, callback_closed, binding_closed, sandbox_removed,
+        )
+
     def acquire_input(
         self,
         task_id: str,
@@ -577,6 +858,7 @@ class MediaAcquisitionCoordinator:
         preserve_expected_failures: bool = False,
     ) -> dict[str, Any]:
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             if task_id in self._executing:
                 raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Media acquisition is already running.", status=409)
             self._executing.add(task_id)
@@ -857,6 +1139,7 @@ class MediaAcquisitionCoordinator:
         if not callable(callback):
             raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Cancellation hook must be callable.")
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None or task["state"] in TERMINAL_STATES:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Task cannot accept cancellation work.", status=409)
@@ -874,6 +1157,7 @@ class MediaAcquisitionCoordinator:
         if not callable(callback):
             raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Stop signal must be callable.")
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Media acquisition task was not found.", status=404)
@@ -899,32 +1183,55 @@ class MediaAcquisitionCoordinator:
         wait_for_cleanup: Event | None = None
         stop_signals: tuple[Callable[[], None], ...] = ()
         executing = False
+        diagnostic_signal = None
         with self._lock:
             task = self._tasks.get(task_id)
             if task is None:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Media acquisition task was not found.", status=404)
-            if task["state"] == "cancelled":
-                return dict(task)
-            if task["state"] in TERMINAL_STATES:
-                return dict(task)
-            # The signal-only stop callbacks are collected here and emitted
-            # OUTSIDE the coordinator lock.
-            stop_signals = tuple(self._stop_signals.get(task_id, ()))
-            if task_id in self._executing:
+            diagnostic = self._order6_active.get(task_id)
+            if diagnostic is not None:
                 executing = True
-            else:
-                cleanup_event = self._cleanup_events[task_id]
-                if task["state"] == "cleaning":
-                    wait_for_cleanup = cleanup_event
-                    hooks = ()
+                if not diagnostic.cancel_requested and not diagnostic.finishing:
+                    diagnostic.cancel_requested = True
+                    diagnostic.signal_pending = True
+                    diagnostic_signal = diagnostic.stop_callback
+                    stop_signals = tuple(self._stop_signals.get(task_id, ()))
+                    owns_signal = True
                 else:
-                    cleanup_event.clear()
-                    task["state"] = "cleaning"
-                    hooks = tuple(self._cancel_hooks.get(task_id, ()))
-                    self._cancel_hooks[task_id] = []
+                    owns_signal = False
+            else:
+                owns_signal = False
+                if task["state"] in TERMINAL_STATES:
+                    return dict(task)
+                # These callbacks run only after releasing the coordinator lock.
+                stop_signals = tuple(self._stop_signals.get(task_id, ()))
+                if task_id in self._executing:
+                    executing = True
+                else:
+                    cleanup_event = self._cleanup_events[task_id]
+                    if task["state"] == "cleaning":
+                        wait_for_cleanup = cleanup_event
+                        hooks = ()
+                    else:
+                        cleanup_event.clear()
+                        task["state"] = "cleaning"
+                        hooks = tuple(self._cancel_hooks.get(task_id, ()))
+                        self._cancel_hooks[task_id] = []
         # The stop is emitted BEFORE any cleanup hook: a running acquisition
         # is signalled first and its own worker owns its cleanup.
-        self._emit_stop_signals(task_id, stop_signals)
+        if owns_signal:
+            signal_failed = True
+            try:
+                self._emit_stop_signals(task_id, (diagnostic_signal,) if diagnostic_signal else ())
+                self._emit_stop_signals(task_id, stop_signals)
+                signal_failed = False
+            finally:
+                with self._lock:
+                    diagnostic.signal_failed = signal_failed
+                    diagnostic.signal_pending = False
+                    diagnostic.signal_done.set()
+        else:
+            self._emit_stop_signals(task_id, stop_signals)
         if executing:
             raise MediaAcquisitionError("V3_MEDIA_ACQUISITION_IN_PROGRESS", "Acquisition must finish before task cleanup can begin.", status=409)
         if wait_for_cleanup is not None:
@@ -956,6 +1263,7 @@ class MediaAcquisitionCoordinator:
     def complete(self, task_id: str) -> dict[str, Any]:
         wait_for_cleanup: Event | None = None
         with self._lock:
+            self._require_non_diagnostic_task(task_id)
             task = self._tasks.get(task_id)
             if task is None:
                 raise MediaAcquisitionError("V3_MEDIA_TASK_INVALID", "Media acquisition task was not found.", status=404)

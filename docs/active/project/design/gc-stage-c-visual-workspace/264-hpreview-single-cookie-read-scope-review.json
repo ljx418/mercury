@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "navia-hpreview-offline-scope-review/v1",
+  "scopePath": "docs/active/project/design/gc-stage-c-visual-workspace/263-hpreview-single-cookie-read-offline-scope.json",
+  "scopeSha256": "fe0b3c2719063123e920dbb47f2c7024469ae911a8ec896d92816a90ddd1a035",
+  "result": "SCOPE_REVIEW_READY",
+  "independent": true,
+  "reviewerRole": "independent_noncontributor",
+  "reviewerAgentId": "01a2447b-65f5-71f2-820c-54d38f207125",
+  "baselinePinCount": 13,
+  "matchingBaselinePinCount": 13,
+  "allowedPathCount": 13,
+  "integerZeroExternalBudgetCount": 13,
+  "liveActions": false,
+  "implementationReadiness": false,
+  "liveAdmission": false,
+  "registrationStatus": "PROPOSED_NOT_ACTIVATED",
+  "verificationRequirements": [
+    "Count physical reader invocations: at most one on synthetic success or attempted read failure; zero on admission or input refusal.",
+    "Preflight receives safe inspection facts only; owned runner receives input after grant verification; invalid transport cannot fall back to file read.",
+    "No additional read at injection or order 6; ordinary B-5 path unchanged."
+  ]
+}

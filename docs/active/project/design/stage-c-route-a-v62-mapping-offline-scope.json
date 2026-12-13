@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-hpreview-mapping-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T125727Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "activeRealRunsAllowed": false,
+  "objective": "Correct the offline-demonstrated admitted video codec alias parity. Preserve all media bytes, proof budgets, and original mapping policy. Track v62 concrete predicate as unknown.",
+  "priorExecutionEvidence": {
+    "same": true,
+    "sha": "a06ff08d81d1d38bb6ed72c3552a5c94896f5e304f554c5b42db58ede8464758",
+    "entries": [
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+        "sha256": "a7f29d17c3d3afab9f4ed801bc2e856541aa9aec509a6cd721b8f87a9e1816db",
+        "byteCount": 126039
+      },
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+        "sha256": "d5f6db873c3af310fb410d7c87e25cac19faf20de695e0a9281bd0d36d9dce9c",
+        "byteCount": 10079
+      },
+      {
+        "relative": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+        "sha256": "7a773dfb6814d092cf07411f4795c7e4b31b7b0692c071d665e6407955e25a34",
+        "byteCount": 117748
+      }
+    ]
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/video_codec.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/proof_context.py",
+    "services/local-runtime/tests/test_v3_bounded_audio_timing_native.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "docs/active/project/design/stage-c-route-a-v62-mapping-offline-scope.json",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "navia-p2-concentrated-correction-review/v1",
+  "atUtc": "2026-11-21T07:23:47.709Z",
+  "sourceSnapshot": "docs/active/project/design/p2-offline-recovery-2026-11-20/41-actual-stage-correction-return-held.json",
+  "sourceSha256": "7bc5e05919187032bbd621593880659ee08eac1035ca9375fa03a9045141261b",
+  "privateReview": {
+    "agent": "01a1f977-133a-74e3-b039-5d2c5e6be574",
+    "submission": "01a1fcf2-f2ff-7a73-955f-2dc81843c6d6",
+    "noncontributor": true,
+    "decision": "NOT_READY",
+    "actualPrivate2AfterMatched": true,
+    "reportDigestModeOwnerMatched": true,
+    "remaining": [
+      {
+        "finding": "37/private1",
+        "sites": [
+          "recorder_test.py:996",
+          "recorder_test.py:1153",
+          "recorder_test.py:1250",
+          "recorder_test.py:1371",
+          "recorder_test.py:1545",
+          "recorder_test.py:1573",
+          "recorder_test.py:310"
+        ],
+        "facts": "Raw worker/direct test signals lack retained birth/session; group helper discovers current controller group without retained identity, stores birth after signal, no immediate session check."
+      },
+      {
+        "finding": "37/private2",
+        "sites": [
+          "recorder_test.py:218",
+          "run_once.py:495",
+          "recorder_test.py:1036",
+          "recorder_test.py:1071",
+          "recorder_test.py:1327"
+        ],
+        "facts": "Recorder session captured before detachment can go stale; established owner_started not used. Custody write errors swallowed, cleanup failures returned but ignored, facts parse and sequential finalizer can skip cleanup."
+      },
+      {
+        "finding": "37/private3",
+        "sites": [
+          "recorder_test.py:1004",
+          "recorder_test.py:1081",
+          "recorder_test.py:1101"
+        ],
+        "facts": "max(1,remaining) and fixed5s/reused grace remain; false sleep busy-spin; KILL no terminal observation; one cleanup can exhaust budget before second; negative outcomes not asserted."
+      },
+      {
+        "finding": "37/private5_oracle",
+        "facts": "Required pre-spawn write gates implemented, but four required owner_started/owner_session/invocation_spent/spawn_intent refusal controls are unwritten."
+      }
+    ],
+    "closedStatic": [
+      "37/private4 actual Popen boundary count",
+      "37/private5 implementation durable pre-spawn failure gate",
+      "37/private6 exact finalization write-refusal case"
+    ],
+    "priorClosedPreserved": true,
+    "guardUnchanged": true,
+    "targetExecution": 0,
+    "edits": 0,
+    "methodFactSeparate": true,
+    "mode0644NotExecutionProof": true
+  },
+  "repositoryReview": {
+    "agent": "01a1f977-139b-73e0-8e50-e088ada3b133",
+    "submission": "01a1fcf3-5755-7d23-95bc-12331f83cb0e",
+    "noncontributor": true,
+    "status": "completed",
+    "decision": "NOT_READY",
+    "actualRepository14AfterMatched": true,
+    "reportHashMatched": true,
+    "readOnly": true,
+    "targetTests": 0,
+    "edits": 0,
+    "remaining": [
+      {
+        "finding": "37/repository1",
+        "sites": [
+          "candidate_flow.mjs:574",
+          "production_preflight.mjs:1055"
+        ],
+        "facts": "Retention depends on explicit spawned:true; missing receipt/terminal still permits batch deletion; scratch child removed despite UNKNOWN."
+      },
+      {
+        "finding": "37/repository2",
+        "sites": [
+          "preflight_runtime.mjs:205",
+          "production_preflight.mjs:975"
+        ],
+        "facts": "Abort does not settle/break startup loop; ignored SIGINT can loop until180s before4s stop. Health await no independent deadline; subsequent metadata requests lack explicit bounds and final provider fresh-stop check."
+      },
+      {
+        "finding": "37/repository3",
+        "sites": [
+          "run_one_bvid.mjs:4611"
+        ],
+        "facts": "Prompt stop code improved, but claimed cases bypass runner-owned Runtime via TEST_RUNTIME_URL; need real owned benign-child runner graceful/forced/UNKNOWN retention composition."
+      },
+      {
+        "finding": "37/repository4",
+        "sites": [
+          "chrome.mjs:279",
+          "browser_launch.mjs:853",
+          "run_one_bvid.mjs:3097"
+        ],
+        "facts": "Inner chrome close remains boolean/optional adapter rather than acquired browser; double masks gap and extension closes twice; Linux failure swallowed; exact bootstrap goto still unchecked."
+      },
+      {
+        "finding": "37/repository5",
+        "sites": [
+          "run_one_bvid.mjs:678",
+          "run_one_bvid.mjs:3858"
+        ],
+        "facts": "Destination lacks exact task/resource comparison; final custody latch still not reapplied after quality. Need deterministic same-source foreign task/resource and persistence-failure then good-quality controls."
+      },
+      {
+        "finding": "37/repository6",
+        "sites": [
+          "schema_validator.mjs:318",
+          "schema_validator.mjs:403",
+          "display_capture.mjs:1484"
+        ],
+        "facts": "Wall kills but never settles if no close; cancellation grace independent; nonzero omits terminal; display propagates only abort. Need wall/no-close UNKNOWN plus error then tempting valid-close negative."
+      },
+      {
+        "finding": "37/repository7",
+        "sites": [
+          "b6_runtime_double.mjs:96",
+          "run_one_bvid.mjs:3797"
+        ],
+        "facts": "v2 still unreachable: semanticGenerationId/semantic-derivative route absent. Need callback-publication failure zero-poll/exactly-one-cancel and ordering proof, not durable-file presence alone."
+      },
+      {
+        "finding": "37/repository8",
+        "sites": [
+          "real_branches.node-test.mjs:1543",
+          "review_capture.mjs:738"
+        ],
+        "facts": "Unreachable v2; successful install clears staging ownership before removal flag. Must inject post-payload interruption then exact removal refusal; paired green same runner not v1 helper; exact residue/cause/failed finalizer/no install or completion/unrelated survival."
+      },
+      {
+        "finding": "37/repository9",
+        "sites": [
+          "real_branches.node-test.mjs:93"
+        ],
+        "facts": "Benign metadata uses endpointClass but production requires adapterKind; flow missing scratch adapter environment; READY at process acquisition not child/dependency hold; fake batch close counter and no stop/UNKNOWN cases. No actual Runtime service needed."
+      },
+      {
+        "finding": "37/repository10",
+        "sites": [
+          "real_branches.node-test.mjs:257",
+          "real_branches.node-test.mjs:669"
+        ],
+        "facts": "Passive arithmetic not active30s watchdog including cleanup; late timers/no reserve and finalizers close only HTTP double. SQLite same-PID not active-child proof, media-task less; identical adjacent SIGTERMs and missing successful runner cleanup control remain."
+      }
+    ],
+    "methodDisposition": "26 external helpers NONCOMPLIANT, mode0644 not proof never interpreted; current hashes independent but literal/module/guard binding still required without helpers",
+    "priorStaticScopesPreserved": true,
+    "behaviorPass": false
+  },
+  "overallReady": false,
+  "behaviorPass": false,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "nextAction": "Consolidate repository result before SAME-package ordinary correction; no per-bug full gate/new user scope request.",
+  "completedAtUtc": "2026-11-21T07:28:16.746Z",
+  "concentratedCausalDisposition": {
+    "sameRootCauseRepeated": true,
+    "causeSupported": "Helper-local changes did not reach duplicate real consumers/finalizers; fixture identity/route/metadata prerequisites incoherent; report relied on declared case names/comments without actual reachable producer path.",
+    "notClaimed": "No runtime/product cause proved; no tests executed on41.",
+    "minimumRoute": "Same16 correction: complete fixture prerequisites and all-callsite audit, then matched consumer cases, consolidated readiness/guarded qualification. No new framework, owner, thresholds or full Runtime rerun."
+  }
+}

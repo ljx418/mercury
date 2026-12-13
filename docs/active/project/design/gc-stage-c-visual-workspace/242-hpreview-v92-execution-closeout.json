@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-hpreview-controller-before-claim-closeout/v1",
+  "status": "closed_local_consumed_dual_no_debit",
+  "runId": "gc-b6b-20261209T081902Z",
+  "authorizationId": "authorization-hpreview-c3b-20261209T081902Z",
+  "plan": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v92-reviewed.json",
+    "sha256": "7d0eae32afc12e6e04b0df6b2ef06635897da4c84f9eec8f9b88de5fbce10183"
+  },
+  "review": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v92-independent-review.json",
+    "sha256": "20b88bcdbb239f6cbfbe40add2c8ac0e359c60996d402a37f4a5c58d4f5b9662"
+  },
+  "controllerReceipt": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261209T081902Z/controller-exit.json",
+    "sha256": "ec02c92f8934720ba023e47138221c3f0dc0d4aa9bda2e101275a9129a5a5180"
+  },
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v92-standing-local-plan.json",
+      "sha256": "5ad9aa7a2065d5409589bc84c1fe7b2efe2319fb495a7b605af5b76119266fa5"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v92-standing-local-review.json",
+      "sha256": "ed9f4fbac449b7abe6f8a3c8e9d3840dd35cb8cf06e5ee633c1518a70c762650"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T080402Z/qualification.json",
+      "sha256": "8b114665904466f3bc36bac2bd9edd0047b9308d710c260361956fb7aaac283b"
+    }
+  },
+  "localDebit": true,
+  "dualDebit": false,
+  "preflightStarted": false,
+  "order5Started": false,
+  "order6Started": false,
+  "desktopReportPublished": false,
+  "retryUnchangedAllowed": false,
+  "stagePass": false,
+  "rootAbsent": true,
+  "hostMountAbsent": true,
+  "hostBuildUnchanged": true,
+  "stagedBuildRemoved": true,
+  "pathGeometryObservation": {
+    "transport": "owned_pty",
+    "differentCasingMountedGuardRefused": true,
+    "canonicalMountedGuardPassed": true,
+    "exactOperatorFailureCode": "unknown"
+  },
+  "finishedAtUtc": "2026-12-09T08:09:55.966Z",
+  "disposedAtUtc": "2026-12-09T08:12:06Z"
+}

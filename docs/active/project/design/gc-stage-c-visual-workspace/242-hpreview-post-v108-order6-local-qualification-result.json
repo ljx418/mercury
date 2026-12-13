@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "navia-order6-local-qualification-closeout/v1",
+  "runId": "hpreview-o6-local-20261212T121051Z",
+  "planSha256": "d7088f80b32be7ace958a9792e6fd9066b52a832dce9868da54397362027aed9",
+  "debitSha256": "934d976ce0c281130593e9b950de3985590f717899adc9edbb0d5df4bd43b2ec",
+  "supervisorExitCode": 1,
+  "supervisorResult": {
+    "schemaVersion": "navia-order6-local-supervisor-result/v1",
+    "runId": "hpreview-o6-local-20261212T121051Z",
+    "debited": true,
+    "nodeExited": true,
+    "keeperExited": true,
+    "ownedRootRemoved": false,
+    "operation": {
+      "schemaVersion": "navia-order6-local-qualification-worker/v1",
+      "status": "refused",
+      "phase": "prerequisites",
+      "ownedProcessesClosed": false,
+      "browserIsolationProved": false,
+      "brokerRuntimeBound": false,
+      "runtimeResult": null,
+      "effects": null
+    }
+  },
+  "offlineAttribution": {
+    "stage": "extension_fixture_manifest_promotion",
+    "observedFixtureManifestMode": "0555",
+    "fixtureManifestMatchesSealedSource": true,
+    "browserLaunchWrapperPresent": false,
+    "sealedManifestControl": "EACCES",
+    "writableManifestControl": "promoted",
+    "originalWorkerErrorRetained": false
+  },
+  "qualificationPassed": false,
+  "realOrder6Performed": false,
+  "dualPreviewDelivered": false,
+  "retryPerformed": false
+}

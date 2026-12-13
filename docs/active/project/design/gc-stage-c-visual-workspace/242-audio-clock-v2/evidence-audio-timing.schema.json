@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navia.local/contracts/gc-audio-clock/product/evidence-audio-timing/v2",
+  "$comment": "PROPOSED242 ONLY. Not frozen, approved, or production-loaded. Semantic checks in242-audio-clock-v2-proposal.md are mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "taskRevision",
+    "acquisitionRecordId",
+    "sourceIdentity",
+    "cacheEntryGeneration",
+    "dependencyGeneration",
+    "audioClockReceiptSha256",
+    "audioOutputSha256",
+    "asrConsumptionSha256",
+    "evidenceCatalogSha256",
+    "evidence",
+    "asrResultBindingSha256",
+    "validatedSegmentProjectionSha256"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "navia-evidence-audio-timing/v2"
+    },
+    "taskId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/TaskId"
+    },
+    "taskRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "acquisitionRecordId": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/AcquisitionRecordId"
+    },
+    "sourceIdentity": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/SourceIdentity"
+    },
+    "cacheEntryGeneration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Uuid"
+    },
+    "dependencyGeneration": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/DependencyGeneration"
+    },
+    "audioClockReceiptSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "audioOutputSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "asrConsumptionSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "evidenceCatalogSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 65536,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId",
+          "inputIntervals",
+          "nominalSourceSpans",
+          "timestampStartMs",
+          "timestampEndMs",
+          "contentSha256"
+        ],
+        "properties": {
+          "evidenceId": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/EvidenceId"
+          },
+          "inputIntervals": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 65536,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "segmentOrdinal",
+                "startMs",
+                "endMs"
+              ],
+              "properties": {
+                "startMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "endMs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "segmentOrdinal": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            }
+          },
+          "nominalSourceSpans": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 65536,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "runOrdinal",
+                "start",
+                "end"
+              ],
+              "properties": {
+                "runOrdinal": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "start": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/NonnegativeRational"
+                },
+                "end": {
+                  "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/PositiveRational"
+                }
+              }
+            }
+          },
+          "timestampStartMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "timestampEndMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "contentSha256": {
+            "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    "asrResultBindingSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    },
+    "validatedSegmentProjectionSha256": {
+      "$ref": "https://navia.local/contracts/gc-b6ae/product/definitions/v1#/$defs/Sha256"
+    }
+  }
+}

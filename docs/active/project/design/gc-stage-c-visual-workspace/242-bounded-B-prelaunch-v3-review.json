@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v3-reviewed.json",
+  "snapshotSha256": "c195db3b3aee86b81cfd16c54d218963a9b1a247e3ae11a76da9dc82376f8d02",
+  "closureSha256": "eb48069e2f25f5e23cb0b1d5ba20c07776a0eb3f3f69fb099b46fe3266178bca",
+  "runId": "h-preview-B3-20261127T083946775Z-da188148c6",
+  "executionEvidence": "Operator actual215/S5-19/R8-9/closure; reviewer source and governance audit, not an independent rerun",
+  "remainingCondition": "Actual governance unit pass and atomic coordinator admission before08:55; no automatic live activation",
+  "governanceTestsPassedAtReview": false,
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

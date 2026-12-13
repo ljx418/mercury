@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "navia-bounded-preview-implementation-review/v1",
+  "reviewedAtUtc": "2026-12-02T11:21:00Z",
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agent": "Copernicus",
+    "agentId": "01a23666-41aa-7cd2-83a3-fcb10b82f34e"
+  },
+  "independent": true,
+  "result": "IMPLEMENTATION_REVIEW_PASS",
+  "implementationReady": true,
+  "stagePass": false,
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v34-reviewed.json",
+  "reviewedPlanSha256": "7174d172b36472d3bdb5d2a32cd3babcf50db8b4f942dcdca1a73dba2f824d2b",
+  "reviewedImplementation": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+  "reviewedImplementationSha256": "3e07d54c25aeb61841d562e79f73eb77952bea50197e99e8b79cc607e380ccdf",
+  "reviewedTests": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+  "reviewedTestsSha256": "1c495b39c96ad21e7ed0d99adc01ed35a026e085759dd8a143108ab7d1ae196e",
+  "reviewedSupportingFiles": {
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "1ac29570c2b2f8b3e9e3c070eff429fb51dfb2249ef1edfe7545b48c86ccf89d",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9e14a28ec0e383c183c3830dc3df70cae31a6fce7d805729528d639eeaa465ed",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "91275ff1737f43cf209f69365831135d52ff0bf12b1ea97606c04dcf83bfad03"
+  },
+  "reviewedControlFacts": {
+    "state": "offline_scoped_correction",
+    "visibleActionAllowed": false,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "operationRunId": "gc-b6b-20261202T111500Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261202T111500Z",
+    "operationPlanSha256": "7174d172b36472d3bdb5d2a32cd3babcf50db8b4f942dcdca1a73dba2f824d2b",
+    "reviewDoesNotAuthorizeActivation": true,
+    "targetAdmission": {
+      "state": "bounded_preview_operation",
+      "visibleActionAllowed": true,
+      "requiresIndependentReviewResult": "IMPLEMENTATION_REVIEW_PASS",
+      "requiresFreshControlHashBinding": true
+    }
+  },
+  "reviewedGateCode": {
+    "scripts/verify_v3_execution_control.py": "7b2d21071d7560b9f4084e5e320537dc0384185979089275fb253b2455832aa6",
+    "scripts/test_verify_v3_execution_control.py": "55fcd86b1c282694505d7870b9cf5b0f51ef9c82f5362af053e73a895d9d8322",
+    "scripts/verify_v3_stage_packet.py": "fab3f1e03f20387fc49f1d451d83d2ad8689ad8d87d8f541557ced7ba13f0f1a",
+    "scripts/tests/test_verify_v3_stage_packet.py": "3a79dfe958590215bb620aedbcc5afc922c1fd15674b43e05ebd92b6e5fb01c3"
+  },
+  "findings": [],
+  "reviewSummary": "Independent noncontributor review passed the exact terminal-schema correction: supervisor resourceFacts now bind browserIdentityVerified through writer and validator, and an actual-shaped regression fixture covers it while refusing READY after SIGKILL. The consumed order-5 no-go terminal validates with unknown ledger/request totals preserved, no absolute-path leakage, and manifest verified. Its reviewSha256 records the review binding in force at operation time and is intentionally preserved. Current control remains offline and disabled; no retry, new operation or Stage PASS is authorized by this review.",
+  "runtimeAdmissionReview": {
+    "status": "SUPERSEDED_BY_FRESH_OPERATION_REVIEW",
+    "previousReviewSha256": "1b86d60331c105d84c2e0ff7aa1893faaefab88bcf3c8dd5b45f1ebbf8286ae2",
+    "previouslyReviewedImplementationSha256": "ac3517c942420afd83effff28cf5cc35a58d268f4115aaf6407915e99ad995f1",
+    "previouslyReviewedTestsSha256": "fbabf19ea17ccc8c5da881979864592197a7e684569889a99893bb86c885fa36"
+  },
+  "activation": {
+    "authorized": false,
+    "reason": "The bounded run authorization is consumed with a negative result; the current execution control intentionally remains offline and disabled.",
+    "currentGateMustAuthorizeExactPlanAndReviewHashes": true
+  },
+  "limitations": [
+    "The independent review performed no additional live browser, Cookie, Provider or media action; the associated bounded run used an owned browser/Runtime/Cookie and stopped before synthesis.",
+    "S5 inference remains unqualified.",
+    "This does not establish formal Stage C/B6/B7/V3 PASS."
+  ]
+}

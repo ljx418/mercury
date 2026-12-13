@@ -130,7 +130,7 @@ const PRODUCER_CATALOG_RELATIVE = path.join(
   "acquisition", "timeline_refusal_predicates.json",
 );
 const PRODUCER_CATALOG_FROZEN_SHA256 =
-  "3435609908aa34004506aee6227129f1d0eaa2ae3b1f1631a762ae14b984a92b";
+  "73f2c68c93dfbb0efbbcebe3baf54e5ea94202e753becf0bc4821f78c9006f95";
 const PRODUCER_CATALOG_SOURCE_BEFORE_SHA256 =
   "c082625ef14c3244f040c46c177315b82514d34b1d82feba4c0aa431f77ae8ef";
 
@@ -230,6 +230,15 @@ function writeOwnedProducerDiagnostic(mediaTaskRoot, kind) {
   };
   for (const stage of PRODUCER_STAGES) {
     record.stages[stage] = { outcome: "reached", refusal: "none" };
+  }
+  if (kind.startsWith("authority-")) {
+    record.schemaVersion = "navia-media-source-producer-diagnostic/v6";
+    record.stages.qualification = { outcome: "refused", refusal: "qualification_authority_" + kind.slice(10) };
+    record.stages.write_completion = { outcome: "unreached", refusal: "none" };
+    if (kind === "authority-cross-stage") {
+      record.stages.qualification = { outcome: "refused", refusal: "qualification_authority_state" };
+      record.stages.mapping_finalization = { outcome: "refused", refusal: "qualification_authority_state" };
+    }
   }
   if (["transport-failure", "transport-fake-cause", "transport-failure-512", "transport-failure-513",
     "transport-legacy-6", "transport-legacy-7", "transport-legacy-8"].includes(kind)) {
@@ -1111,6 +1120,9 @@ function readinessPayload(binding, controlledStop, map, work) {
     "        for entry in app.media_dependency_manager.dependency_states()",
     "    ],",
     '    "coordinatorContext": route.get("coordinatorContext"),',
+    '    "routeStages": route.get("stages"),',
+    '    "executeRefusal": route.get("executeRefusal"),',
+    '    "materializeRefusal": route.get("materializeRefusal"),',
     '    "sourceDocumentCount": len(route.get("sourceDocumentDigests") or {}),',
     '    "workspaceBindingPresent": (route.get("workspace") or {}).get("bindingPresent"),',
     '    "producerStages": (route.get("sourceProducerDiagnostic") or {}).get("stages"),',
@@ -2218,6 +2230,18 @@ test("the runner reads the current producer facts only through the shared catalo
     const refused = await driveRunner({ producer });
     assert.equal(refused.failure.sourceProducerDiagnostic, null, producer);
     assert.equal(refused.failure.failureCode, "B6_DISPLAY_SOURCE_UNAVAILABLE", producer);
+  }
+});
+
+test("current producer authority enums project exactly and unknown or cross-stage facts refuse", async () => {
+  for (const suffix of ["route", "identity", "adapter", "missing", "task", "source", "consent", "state"]) {
+    const run = await driveRunner({ producer: "authority-" + suffix });
+    assert.equal(run.failure.sourceProducerDiagnostic?.stages.qualification.refusal,
+      "qualification_authority_" + suffix);
+  }
+  for (const suffix of ["unknown", "cross-stage"]) {
+    const run = await driveRunner({ producer: "authority-" + suffix });
+    assert.equal(run.failure.sourceProducerDiagnostic, null);
   }
 });
 

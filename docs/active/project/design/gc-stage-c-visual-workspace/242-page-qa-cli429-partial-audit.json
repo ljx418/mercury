@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "navia-source-owner-block-audit/v1",
+  "taskId": "task_3af1a2177187",
+  "dispatchId": "ctx_e269b9ab781e",
+  "runId": "run_1ea7a478c234",
+  "blocker": "CLAUDE_CLI_TOKEN_PLAN_429",
+  "workerStop": { "state": "stopped", "stage": "process_stopped", "liveness": "exited", "terminalState": "released" },
+  "automaticRetry": false,
+  "automaticTakeover": false,
+  "productProviderRecoveryInferred": false,
+  "sourceReady": false,
+  "editingMethodObserved": "Temporary line-replacement shell helper; not certified apply_patch compliance. Partial changes preserved, not reverted.",
+  "knownPartialFiles": [
+    { "file": "services/local-runtime/navia_runtime/runtime_profile.py", "sha256": "a8286a1366e9dce863c1a362308932208d94b9cbf837472bd60c88940a82c616" },
+    { "file": "services/local-runtime/navia_runtime/app.py", "sha256": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb" },
+    { "file": "scripts/stage_b_b5_3/web_preview_runtime.py", "sha256": "d52ee6f0e7bbefcbef874f0cd4be9b88f59b80413a67bdb3cf05abfea68f70c5" }
+  ],
+  "unchangedConsumer": { "file": "scripts/stage_b_b5_3/webpage_preview.mjs", "sha256": "48f205338d6b2a2f9988ebf732a7edb54930b7daa113a7b7ed5cc63dd57acbdf" },
+  "snapshotScope": "Whole-file hashes include pre-existing dirty work; not attribution of all changes to this task",
+  "findings": [
+    "Grounding exemption also admits explicit real-time weather, code and slide requests; original capability refusals not preserved",
+    "Private producer writes observation/v2 but deferred consumption is unfinished and Node still requires v1",
+    "No complete focused qualification or source READY for this task",
+    "Ad hoc TestClient transcript omitted explicit pre-import database isolation; default persistent DB fixture contamination risk remains UNKNOWN"
+  ],
+  "independentPartialReview": { "reviewer": "Epicurus", "result": "NOT_READY", "method": "Static read-only, no private DB or live actions" },
+  "coordinatorChecks": { "pureFunctionCounterexamples": 3, "counterexamplesUnexpectedlyAllowed": 3, "newExternalCalls": 0, "newCodeEditsInBlockedProductScope": 0 },
+  "oldEvidenceOrDataReused": false,
+  "originalDatabaseCleanupOrRollback": false,
+  "next": "Restore the same task after actual USER recovery notice or explicit source-owner reassignment; finish causal workcard and independent review before new admission"
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-hpreview-async-offline-closeout/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "scope": "docs/active/project/design/gc-stage-c-visual-workspace/274-hpreview-async-admission-proposed-scope.json",
+  "status": "OFFLINE_CAPTURE_READY_LIVE_NOT_STARTED",
+  "userApproval": "docs/active/project/design/gc-stage-c-visual-workspace/276-hpreview-async-admission-receipt.json",
+  "independentFinalDelta": {
+    "reviewerAgentId": "01a2447b-65f5-71f2-820c-54d38f207125",
+    "result": "READY",
+    "sourcePins": {
+      "scripts/stage_b_b5_3/lib/human_preview.mjs": "8a404ad1c7863d2e9ecfb84be5472ef2367102143ab13bab1ae00ebcc0d727d2",
+      "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "18f90d1c98fe2be0b4ad108c5a0e18874f243d76abc1b4d67a8093ee6ad31452"
+    }
+  },
+  "verification": {
+    "focusedNodePassed": 185,
+    "governanceTestsPassed": 85,
+    "executionScopeFocusedPassed": 1,
+    "executionClosureFiles": 763,
+    "unresolvedFiles": 0,
+    "fullPreviewRun": false
+  },
+  "latestUserDirection": "User explicitly delegates future manual graph clicks to Codex. The exact 274 record still requires the user's own bound in-product confirmation and expressly prohibits Codex sending that click; the request is not incorporated as a refreeze.",
+  "qualification": {
+    "graphConsentProductionRuleChanged": false,
+    "liveAuthorizationConsumed": false,
+    "newRunIdentity": null,
+    "realExecution": false,
+    "desktopEvidenceDelivered": false,
+    "stagePass": false
+  },
+  "next": "Use a real user confirmation in the existing run profile, or review a narrowly scoped, explicit delegated-confirmation design before any full live operation. Do not start the batch on a known unmet prerequisite."
+}

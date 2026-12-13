@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v2",
+  "runId": "gc-b6b-20261202T130500Z",
+  "authorizationId": "authorization-hpreview-c3b-20261202T130500Z",
+  "planSha256": "81b421adecc0c0af312072ea97575e88f0ba547deb6b5b17929ddb00ebf3e8c1",
+  "reviewSha256": "6d808b5554f9d55486cacbd5ae54380041bbe1b5efe697adc73f67a900f349d9",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "failed",
+      "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+      "requestCount": 5,
+      "attemptCount": 1
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": false,
+    "observationAvailability": "unavailable",
+    "diagnostic": null
+  },
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": {
+    "sourceAttempt": 1,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 1,
+    "mediaTask": 1,
+    "runtimeSynthesize": 1,
+    "providerCall": 5,
+    "displayOperation": 1,
+    "decodeAttempt": 6,
+    "pngPublished": 6,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0
+  },
+  "actionLedgerIntegrityKnown": true,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": false,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "primaryFullEverReady": false,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": 0,
+    "graphCleanupKnown": true,
+    "layoutDragged": false,
+    "layoutReopened": false
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 36,
+    "initialAvailableBytes": 21854568448,
+    "minimumAvailableBytes": 21648760832,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-02T13:18:52.284Z"
+}

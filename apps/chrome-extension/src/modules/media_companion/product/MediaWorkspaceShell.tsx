@@ -27,10 +27,14 @@ import {
 } from "../../../runtimeClient";
 import { LocalRuntimeAccess } from "../../knowledge_workspace/LocalRuntimeAccess";
 import { MediaJumpbackController, type MediaJumpbackOrigin, type MediaSeekReceipt } from "./MediaJumpbackController";
-import { mediaChapterPath, mediaTaskPath, selectedMediaChapter, type MediaWorkspaceResolution, type MediaWorkspaceRoute } from "./MediaWorkspaceRouter";
-import { FrameThumbnail, InteractiveMindmapView, InteractiveTimelineView, SemanticOutlineView, type MediaDisplayChapterBinding, type MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
+import { mediaChapterPath, mediaTaskPath, mediaWorkspaceSelection, selectedMediaWorkspaceMode, type MediaWorkspaceMode, type MediaWorkspaceResolution, type MediaWorkspaceRoute } from "./MediaWorkspaceRouter";
+import { FrameThumbnail, InteractiveMindmapView, InteractiveTimelineView, MediaConceptSurface, SemanticOutlineView, useFencedSeekReceipt, type MediaDisplayChapterBinding, type MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
 import { canonicalJson } from "./mediaDisplayTarget";
 import { clearEvidenceReturn, readEvidenceReturn, recordEvidenceReturn, type EvidenceReturnBinding } from "./evidenceReturn";
+// The ONE visible elapsed time formatter of the product.  It is imported
+// under the local name of the old helper so that every visible time of the
+// shell is the elapsed video time, including zero and more than one hour.
+import { formatElapsedVideoTime as formatTime } from "./mediaTimelineState";
 
 const LABELS: Record<MediaWorkspaceRoute["kind"], string> = {
   task_library: "视频任务",
@@ -52,6 +56,25 @@ function useElapsedSeconds(active: boolean): number {
     return () => window.clearInterval(timer);
   }, [active]);
   return elapsed;
+}
+
+/**
+ * The CURRENT hash of the workspace.
+ *
+ * The shell owns its own hash subscription and disarms it on unmount: a
+ * query only navigation, a Back and a reload all reach the shell without a
+ * page wide listener.  The MEANING of the hash belongs to the router.
+ */
+function useMediaHash(): string {
+  const [, changed] = useState(0);
+  useEffect(() => {
+    const onHashChange = () => changed((value) => value + 1);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+  // The hash of the CURRENT navigation.  The ROUTER owns its meaning and
+  // the shell re-renders whenever it changes.
+  return typeof window === "undefined" ? "" : window.location.hash;
 }
 
 function mediaBackPath(route: MediaWorkspaceRoute | null): { href: string; label: string } {
@@ -146,6 +169,13 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
   // cancels an operation and a real task change always does.
   const routePathRef = useRef<string | null>(null);
   const route = resolution.ok ? resolution.route : null;
+  // The ROUTER owns the URL and its query: the selected chapter of the
+  // current view is read from the router and never from a raw hash read.
+  const hash = useMediaHash();
+  const selection = useMemo(() => mediaWorkspaceSelection(hash), [hash]);
+  // The concept mode is a QUERY of the existing mindmap path: changing it
+  // never refetches the task and it never creates an operation.
+  const mode = useMemo(() => selectedMediaWorkspaceMode(hash), [hash]);
   routePathRef.current = route?.path ?? null;
 
   useEffect(() => {
@@ -434,7 +464,7 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
         // successful synthesis. A refresh or a read never triggers it.
         void requestDisplayGeneration(visibleTask.taskId);
       }} /> : null}
-      {currentScope && !loading && !error && !comprehensionLoading && route && route.kind !== "task_library" && visibleTask ? <TaskRouteContent route={route} task={visibleTask} comprehension={visibleComprehension} selectedChapterId={selectedMediaChapter(window.location.hash)} displayBinding={visibleDisplayBinding} /> : null}
+      {currentScope && !loading && !error && !comprehensionLoading && route && route.kind !== "task_library" && visibleTask ? <TaskRouteContent route={route} task={visibleTask} comprehension={visibleComprehension} selectedChapterId={selection.chapterId} displayBinding={visibleDisplayBinding} mode={mode} /> : null}
     </main>
   </div>;
 }
@@ -513,7 +543,7 @@ function TaskLibrary({ tasks }: { tasks: MediaOutlineTask[] }) {
   </div></section>;
 }
 
-function TaskRouteContent({ route, task, comprehension, selectedChapterId, displayBinding = null }: { route: Exclude<MediaWorkspaceRoute, { kind: "task_library" }>; task: MediaOutlineTask; comprehension: MediaComprehensionProjection | null; selectedChapterId: string | null; displayBinding?: MediaDisplayChapterBinding | null }) {
+function TaskRouteContent({ route, task, comprehension, selectedChapterId, displayBinding = null, mode = "tree" }: { route: Exclude<MediaWorkspaceRoute, { kind: "task_library" }>; task: MediaOutlineTask; comprehension: MediaComprehensionProjection | null; selectedChapterId: string | null; displayBinding?: MediaDisplayChapterBinding | null; mode?: MediaWorkspaceMode }) {
   const projections = task.projections;
   if (task.policyContext?.status === "historical" && (route.kind === "ask" || route.kind === "export")) {
     return <Recovery title="历史结果仅供查看" detail="请回到当前授权下的视频任务进行新的问答或导出。" />;
@@ -521,6 +551,7 @@ function TaskRouteContent({ route, task, comprehension, selectedChapterId, displ
   if (route.kind === "task_overview") return <MediaTaskOverview task={task} comprehension={comprehension} />;
   if (route.kind === "outline" && comprehension) return <SemanticOutlineView task={task} projection={comprehension} selectedChapterId={selectedChapterId} display={displayBinding} />;
   if (route.kind === "timeline" && comprehension) return <InteractiveTimelineView task={task} projection={comprehension} />;
+  if (route.kind === "mindmap" && mode === "concept") return <MediaConceptSurface task={task} projection={comprehension} />;
   if (route.kind === "mindmap" && comprehension) return <InteractiveMindmapView task={task} projection={comprehension} />;
   if (!projections?.outline) return <Recovery title="该任务没有可用投影" detail={task.terminalFailureCode ?? task.state} />;
   if (route.kind === "outline") return <section className="media-outline-view"><p className="media-legacy-notice">历史任务使用旧版固定投影；重新分析可生成语义章节。</p><h2>{projections.outline.title}</h2>{projections.outline.sections.map((section) => <article key={section.sectionId}><SeekButton task={task} timestampMs={section.startMs} origin="outline" label={formatTime(section.startMs)} /><div><h3>{section.title}</h3><p>{section.summary}</p><EvidenceLinks taskId={task.taskId} ids={section.evidenceIds} originKey={`outline-${section.sectionId}`} /></div></article>)}</section>;
@@ -584,19 +615,23 @@ function EvidenceView({ task, evidence }: { task: MediaOutlineTask; evidence: No
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [task.taskId, evidence.evidenceId]);
-  return <section className="media-evidence-view" data-evidence-kind={evidence.kind} data-testid="media-evidence-view" tabIndex={-1}><a className="media-evidence-back" href={returnHash} onClick={() => { if (binding && binding.taskId === task.taskId && binding.evidenceId === evidence.evidenceId) restoreEvidenceFocus(binding); }}>← 返回证据来源</a><h2>证据详情</h2><p className="media-evidence-kind">{evidenceKindLabel(evidence.kind)}</p>{"excerpt" in evidence ? <div className="media-evidence-excerpt"><strong>证据摘录</strong><p>{evidence.excerpt}</p><small>仅展示摘录；请跳回原片核对完整上下文。</small></div> : null}{evidence.kind === "frame" && "thumbnailAvailable" in evidence && evidence.thumbnailAvailable ? <FrameThumbnail taskId={task.taskId} evidenceId={evidence.evidenceId} alt={`视频画面 ${formatTime(evidence.timestampStartMs)}`} /> : null}<p className="media-evidence-keyboard-hint">按 Esc 返回证据来源</p><dl><div><dt>类型</dt><dd>{evidence.kind}</dd></div><div><dt>来源</dt><dd>B站当前分P · Runtime 私有证据</dd></div><div><dt>时间</dt><dd>{formatTime(evidence.timestampStartMs)} - {formatTime(evidence.timestampEndMs)}</dd></div><div><dt>内容哈希</dt><dd><code>{evidence.contentSha256}</code></dd></div><div><dt>证据 ID</dt><dd><code>{evidence.evidenceId}</code></dd></div><div><dt>反跳状态</dt><dd>通过当前页面 adapter 校验并回读播放器</dd></div></dl><SeekButton task={task} timestampMs={evidence.timestampStartMs} origin="evidence_drawer" label="跳回播放器" /></section>;
+  return <section className="media-evidence-view" data-evidence-kind={evidence.kind} data-testid="media-evidence-view" tabIndex={-1}><a className="media-evidence-back" href={returnHash} title="Esc 返回证据来源" onClick={() => { if (binding && binding.taskId === task.taskId && binding.evidenceId === evidence.evidenceId) restoreEvidenceFocus(binding); }}>← 返回证据来源</a><h2>证据详情</h2><p className="media-evidence-kind">{evidenceKindLabel(evidence.kind)}</p>{"excerpt" in evidence ? <div className="media-evidence-excerpt"><strong>证据摘录</strong><p>{evidence.excerpt}</p><small>仅展示摘录；请跳回原片核对完整上下文。</small></div> : null}{evidence.kind === "frame" && "thumbnailAvailable" in evidence && evidence.thumbnailAvailable ? <FrameThumbnail taskId={task.taskId} evidenceId={evidence.evidenceId} alt={`视频画面 ${formatTime(evidence.timestampStartMs)}`} /> : null}<dl><div><dt>类型</dt><dd>{evidence.kind}</dd></div><div><dt>来源</dt><dd>B站当前分P · Runtime 私有证据</dd></div><div><dt>时间</dt><dd>{formatTime(evidence.timestampStartMs)} - {formatTime(evidence.timestampEndMs)}</dd></div><div><dt>内容哈希</dt><dd><code>{evidence.contentSha256}</code></dd></div><div><dt>证据 ID</dt><dd><code>{evidence.evidenceId}</code></dd></div><div><dt>反跳状态</dt><dd>通过当前页面 adapter 校验并回读播放器</dd></div></dl><SeekButton task={task} timestampMs={evidence.timestampStartMs} origin="evidence_drawer" label="跳回播放器" /></section>;
 }
 
 function SeekButton({ task, timestampMs, origin, label }: { task: MediaOutlineTask; timestampMs: number; origin: MediaJumpbackOrigin; label: string }) {
-  const [receipt, setReceipt] = useState<MediaSeekReceipt | null>(null);
-  const [busy, setBusy] = useState(false);
-  const seek = async () => {
-    setBusy(true);
-    try { setReceipt(await new MediaJumpbackController().seek(task.sourceIdentity, timestampMs, origin)); }
-    catch { setReceipt({ origin, requestedMs: timestampMs, observedMs: 0, deltaMs: timestampMs, outcome: "blocked", pageIdentityMatched: false, observedAt: new Date().toISOString(), failureCode: "V3_MEDIA_PORTAL_UNSUPPORTED" }); }
-    finally { setBusy(false); }
-  };
-  return <span className="media-seek-control"><button type="button" data-seek-ms={timestampMs} data-seek-origin={origin} onClick={() => void seek()} disabled={busy}>{busy ? "跳转中…" : label}</button>{receipt ? <small role="status" data-seek-outcome={receipt.outcome} data-seek-requested-ms={receipt.requestedMs} data-seek-observed-ms={receipt.observedMs} data-seek-delta-ms={receipt.deltaMs} data-seek-observed-at={receipt.observedAt}>{receipt.outcome === "located" ? `已定位 · 误差 ${receipt.deltaMs}ms` : `未定位 · ${receipt.failureCode}`}</small> : null}</span>;
+  // The receipt belongs to the CURRENT identity: the receipt of another
+  // task, revision or target is never shown and a late result is dropped.
+  const identity = `${task.taskId}:${task.revision}:${timestampMs}:${origin}`;
+  const { receipt, busy, run } = useFencedSeekReceipt<MediaSeekReceipt>(identity);
+  const seek = () => run(() => new MediaJumpbackController()
+    .seek(task.sourceIdentity, timestampMs, origin)
+    .catch(() => ({
+      origin, requestedMs: timestampMs, observedMs: 0, deltaMs: timestampMs, outcome: "blocked" as const,
+      pageIdentityMatched: false, observedAt: new Date().toISOString(), failureCode: "V3_MEDIA_PORTAL_UNSUPPORTED",
+    })));
+  // The receipt is reported HONESTLY: a read back of the player time is
+  // never presented as a frame that was shown.
+  return <span className="media-seek-control"><button type="button" data-seek-ms={timestampMs} data-seek-origin={origin} onClick={() => void seek()} disabled={busy}>{busy ? "跳转中…" : label}</button>{receipt ? <small role="status" data-seek-outcome={receipt.outcome} data-seek-requested-ms={receipt.requestedMs} data-seek-observed-ms={receipt.observedMs} data-seek-delta-ms={receipt.deltaMs} data-seek-observed-at={receipt.observedAt} data-seek-failure-code={receipt.failureCode ?? undefined} data-seek-failure-phase={receipt.failurePhase}>{receipt.outcome === "located" ? `已回读 ${formatTime(receipt.observedMs)} · 误差 ${receipt.deltaMs}ms` : receipt.outcome === "fallback" ? `未精确回读 · 误差 ${receipt.deltaMs}ms` : `未定位 · ${receipt.failureCode}`}</small> : null}</span>;
 }
 
 function AskVideoPanel({ task }: { task: MediaOutlineTask }) {
@@ -673,11 +708,6 @@ function sourceLabel(sourceIdentity: string): string {
 
 function sectionTitle(sections: Array<{ sectionId: string; title: string }>, sectionId: string): string {
   return sections.find((item) => item.sectionId === sectionId)?.title ?? "未命名片段";
-}
-
-function formatTime(value: number): string {
-  const seconds = Math.floor(value / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
 function evidenceKindLabel(kind: string): string {

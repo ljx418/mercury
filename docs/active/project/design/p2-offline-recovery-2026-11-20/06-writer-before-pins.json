@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-p2-recovery-writer-before/v1",
+  "atUtc": "2026-11-20T03:47:34.104Z",
+  "repoSourcePins": [
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "67bbc52d28ac9df423a4bd63ab59be4657ce73217ca4192089b59129a4be10ed",
+      "bytes": 189812
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+      "sha256": "c905a15f8e7f7a1980ce70dd4bb110308f122bfbf8d5e0e98366d5542c6b6142",
+      "bytes": 21473
+    },
+    {
+      "file": "scripts/stage_b_b5_3/sequencer.mjs",
+      "sha256": "ed0fc1ec034f0dee7946b0c658ec1e2db17b9459b4cfe30a08943eb74c58fe6a",
+      "bytes": 46825
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "sha256": "dde1d000e16137ba59872aef919d3e2e59b18fe30232e183a72fc65f749cce53",
+      "bytes": 67322
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/review_capture.mjs",
+      "sha256": "83eb48fd80b4868879e73a532f8cea0819e861a57b9bcabfc5ba07dfcd9e4591",
+      "bytes": 36251
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+      "sha256": "a122beabb89e5b68d33b6a3b3e1c127a4773b41005cdf8ab9478c02c04406219",
+      "bytes": 16364
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+      "sha256": "50176f4be1ff2c31752604bd1264e8f4186de76a3da96a71986f2d6623c2e5f3",
+      "bytes": 9677
+    }
+  ],
+  "privateCodePins": {
+    "run_once.py": "472b6158f016f18326244a33602ac7bd5d3efe4c68d2b4a7c23cf715bdc883f0",
+    "recorder_test.py": "bf1b1b69729630fed3c3d18745edd30f801b21f2db528ca74efe9cbb94bb8840"
+  },
+  "source26Protected8BeforeMatched": true,
+  "productRuntimeSourceWritesAllowed": false,
+  "frozenBudgetChangesAllowed": false,
+  "freshAdministrativeRoot": "/home/administrator/navia-private/p2-offline-recovery-20261120T033718Z",
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "sourceCopiesUnexecuted": true
+}

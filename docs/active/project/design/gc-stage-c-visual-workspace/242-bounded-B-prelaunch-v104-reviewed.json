@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "navia-prospective-core-preview-prelaunch/v1",
+  "revision": "risk-v1",
+  "atUtc": "2026-12-11T04:55:05Z",
+  "status": "PREPARED_AWAITING_CONTROL_ACTIVATION",
+  "previewOperation": {
+    "status": "READY_FOR_CONTROL_ACTIVATION",
+    "owner": "Codex",
+    "source": {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "nonCandidate": true
+    },
+    "additionalSources": [
+      {
+        "order": "6",
+        "bvid": "BV1qM9fB8Eb2",
+        "mode": "core"
+      }
+    ],
+    "userOperationSelection": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-full-c3-option-B-user-selection-2026-11-30.json",
+      "sha256": "1581f697903f8baddb85a721a58a4948218f178561fdae7b43b9e7de47bc5584",
+      "decision": "B_single_fresh_order5_full_C3",
+      "graphCompletionsMaximum": 1,
+      "sharedSynthesisFamilyRequestsMaximum": 8,
+      "automaticRetries": 0,
+      "transportRetries": 0,
+      "source": {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi"
+      },
+      "appliesTo": "One future fresh full-C3 order5 operation only; not repeated graph runs or formal six-source authorization",
+      "failurePolicy": "Stop on failure, insufficient budget, 429 or unknown accounting; no replacement or local semantic repair"
+    },
+    "previewMode": "full_primary_core_secondary",
+    "order6Admission": {
+      "mustFollow": 5,
+      "requiresPrimaryDisposition": "complete",
+      "requiresPrimaryArtifactPublishedAndBound": true,
+      "requiresPrimaryDisplayCapturedAndAccountingKnown": true,
+      "requiresPrimaryGraphState": "published",
+      "requiresPrimaryGraphCleanupState": "complete",
+      "requiresKnownLedgerWithinPrimaryBudget": true,
+      "enforcedBeforeOrder6AttemptOrTaskCreation": true,
+      "onAnyMissingCondition": "stop_without_order6"
+    },
+    "productConfirmationPolicy": {
+      "appliesTo": "order5-c3-graph-request",
+      "productAuthenticatedConsentRequired": true,
+      "runBinding": "fresh-run-to-primary-task-via-private-run-source-binding-receipt-validated-before-provider-post; product expected.taskId must equal that task",
+      "sourceBindingFields": [
+        "expected.taskId",
+        "expected.sourceIdentity",
+        "expected.taskRevision"
+      ],
+      "recipientBindingField": "recipient.providerConfigSha256",
+      "inputBindingField": "confirmationInputSha256",
+      "trustedUserClickRequired": false,
+      "harnessGrantIsSeparate": true,
+      "missingOrMismatch": "block-provider-post-and-stop",
+      "delegation": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v76-standing-predecessor.json",
+        "sha256": "894fb705bf620f4c2f77e1257da4ed82a0801efc9e0bdd2eec3ec37ab8a66894",
+        "profile": "route_a_v76_standing_successor_v1",
+        "recipientConfigSha256": "9a99fad9a72b7bb81362c876380c4c8f62a429f67644f40dcb32f7dbfdfe9fdc"
+      }
+    },
+    "runId": "gc-b6b-20261211T045932Z",
+    "authorizationId": "authorization-hpreview-c3b-20261211T045932Z",
+    "rootBinding": {
+      "parent": "operating-system-temporary-directory",
+      "basename": "nhp-60056d32f9ec4ead",
+      "publicPlanStoresAbsolutePath": false,
+      "freshAndAbsentBeforeCreation": true,
+      "privateRuntimePathReceipt": "store the resolved absolute path only inside the new 0700 private root; public terminal contains only a salted path digest"
+    },
+    "deleteByUtc": "2026-12-11T05:30:32Z",
+    "cookieBinding": {
+      "pathSha256": "cefd70cbe7e00765dacd78e02d401b1947a8585ee58b51a5345d84ca4e8798ab",
+      "fileIdentity": {
+        "dev": "73",
+        "ino": "222646706578321121",
+        "size": "9208",
+        "mtimeNs": "1792920916092529000",
+        "ctimeNs": "1792920916092529000"
+      }
+    },
+    "freshIdentities": true,
+    "consumed": false,
+    "visibleActivated": false,
+    "authorizationMechanism": "standing_decision_v1_single_ledger_after_fresh_local_qualification",
+    "runnerInvocation": {
+      "entrypoint": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "argv": [
+        "--order=5",
+        "--bvid=BV1HTbi6LERi",
+        "--run-id=gc-b6b-20261211T045932Z",
+        "--evidence-root=<fresh-owned-root>/evidence",
+        "--grant-id=<order-5-grant-id>",
+        "--authorization-digest=<run-marker-digest>",
+        "--human-preview=1",
+        "--human-preview-scope=full_primary_core_secondary",
+        "--core-preview-additional-order=6",
+        "--display-mode=v2"
+      ],
+      "order6GrantEnvironment": "NAVIA_CORE_PREVIEW_ADDITIONAL_GRANT contains only the exact order-6 grant id and marker digest; no order 1-4 grant is passed to the child",
+      "sourceOrder": "one runner process executes order 5 full, then order 6 core; the six-source sequencer is not invoked",
+      "browserExecutableEnvironment": "NAVIA_BROWSER_EXECUTABLE must explicitly resolve to the existing chromium-1228/chrome-linux64/chrome binary whose size and SHA-256 are pinned below."
+    },
+    "limits": {
+      "sources": 2,
+      "primaryOrder": 5,
+      "secondaryOrder": 6,
+      "primaryGraphCompletions": 1,
+      "primarySynthesisAndGraphRequests": 8,
+      "secondaryGraphCompletions": 0,
+      "secondarySynthesisRequests": 8,
+      "retryBudget": 0,
+      "reserveSources": 0,
+      "substitutions": 0,
+      "queueOrConcurrency": false,
+      "sessionMaximumMilliseconds": 1800000,
+      "latestAdmissibleStartAtUtc": "2026-12-11T05:08:32Z",
+      "sessionStopAtUtc": "2026-12-11T05:26:32Z",
+      "parentCleanupDeadlineUtc": "2026-12-11T05:28:32Z",
+      "totalSynthesisAndGraphRequests": 16,
+      "publicMetadataRequestsMaximum": 2,
+      "cookieReadsMaximum": 1
+    },
+    "sourceBuildBinding": {
+      "sourceReview": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-11-r104.json",
+      "sourceReviewSha256": "2e58015864ae5433f8747e44bb08b79f69ba40e2001791a74928f46fbce69ec6",
+      "sourcePinCount": 63,
+      "allSourcePinsVerifiedAtPlanTime": true,
+      "approvedContracts": [
+        {
+          "root": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7",
+          "freezePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/freeze.json",
+          "freezeSha256": "9c23c9452791d7fa0ccefd32ab8e37626eaad9f4ca80cd1c4abcc5e88a062dbd",
+          "manifestPath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/PAYLOAD_MANIFEST.sha256",
+          "manifestSha256": "311afb5fd28658d3764bc82d8a918a94e6ceb29a9b053526eda9f9a73dcdd535",
+          "status": "approved",
+          "implementationAllowed": true,
+          "visibleActionAllowed": true,
+          "semanticReviewAllowed": false,
+          "fullGatesAllowed": false,
+          "operationScopePath": "docs/active/project/contracts/gc-c3-concept-graph-scoped-v7/operation-scope.json",
+          "operationScopeSha256": "f11ce17d05d518bd76509304d17f342798ac85af2d1cbb26243c7939c7d5491e"
+        }
+      ],
+      "extensionBuildCommand": "Isolated WXT 0.20.26 with NAVIA_E2E_BRIDGE=1",
+      "extensionFileCount": 99,
+      "extensionManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+      "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+      "typecheckExitCode": 0,
+      "targetedFrontendFiles": 5,
+      "targetedFrontendTestsPassed": 97,
+      "targetedFrontendTestsFailed": 0,
+      "s5AssetStatus": "asset_identity_only_inference_unqualified",
+      "previewOperationSha256": "df6d11c2ad464a71f4fb23df6d4bda4e7f4f8a8db2a1e6d8c891065dfebb5aa5",
+      "previewOperationTestSha256": "5eb8f947223b179a4a7d1c053e666d2f3a1a6b4a70be2e60cc102f55078e7aee",
+      "buildMount": {
+        "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+        "directoryIdentity": {
+          "uid": 1000,
+          "dev": 2096,
+          "ino": 4559892
+        }
+      }
+    },
+    "capacityEvidence": {
+      "filesystemRootClass": "wsl-root",
+      "observedAvailableBytes": 14898798592,
+      "observedAtUtc": "2026-12-11T04:55:05Z",
+      "minimumPrelaunchAvailableBytes": 8589934592,
+      "minimumFreeBytesDuringOperation": 8589934592,
+      "userApprovedAmendment": "The USER explicitly changed the prelaunch free-space floor from 16 GiB to 8 GiB; no other operation limit changed.",
+      "logicalTaskArtifactCapIsNotPeakDiskProof": true,
+      "recheckAtLaunchAndEvery5Seconds": true,
+      "currentStatus": "ABOVE_USER_APPROVED_8_GIB_FLOOR_RECHECK_AT_ACTIVATION"
+    },
+    "browserIdentity": {
+      "source": "existing_playwright_cache_chromium-1228",
+      "transportClass": "linux_playwright",
+      "headless": false,
+      "playwrightVersion": "1.60.0",
+      "executableBasename": "chrome",
+      "executableBytes": 278568152,
+      "executableSha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+    },
+    "launcherBinding": {
+      "profile": "owned_ipc_bridge_v1",
+      "entrypoint": "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+      "entrypointSha256": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+      "attemptStoreIdentity": {
+        "dev": 2096,
+        "ino": 106719,
+        "uid": 1000
+      }
+    },
+    "bridgeInvocation": {
+      "entrypoint": "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs",
+      "argv": [
+        "--owned-root=<operating-system-temporary-directory>/nhp-60056d32f9ec4ead"
+      ],
+      "environment": {
+        "set": {
+          "NAVIA_BROWSER_EXECUTABLE": "<reviewed chromium-1228 executable>",
+          "NAVIA_BILIBILI_COOKIE_FILE": "<explicit user path, exact path/file metadata bound above>",
+          "TMPDIR": "/tmp"
+        },
+        "unset": [
+          "NAVIA_V3_BILIBILI_COOKIE_FILE"
+        ]
+      },
+      "launchOrder": [
+        "Mount the exact reviewed extension at the Node-canonical repository path in a private namespace; drop namespace capabilities.",
+        "Owned PTY, local qualification and exact fresh plan readback.",
+        "Metadata-only input identity.",
+        "Debit standing total/effect/predecessor/run once, then sealed execution."
+      ],
+      "cookiePathPersisted": false,
+      "runnerCookieRequestCutoffUtc": "2026-12-11T05:08:32Z",
+      "runnerCookieResponseTimeoutMs": 5000,
+      "mountNamespace": {
+        "profile": "v66_same_uid_private_readonly_v1",
+        "childScript": "mount --bind \"$1\" \"$2\"; mount -o remount,bind,ro \"$2\"; shift 2; exec /usr/bin/setpriv --bounding-set=-all --inh-caps=-all --ambient-caps=-all -- \"$@\"",
+        "hostBeforeAndAfterBackgroundSha256": "4244ab733c692fc53a5b02c97b950f86419f89e6662c5e00f3cdc221a24e9bbf",
+        "closeout": "Require absence of the exact root and host mount, unchanged host build, and this run/plan controller and public terminal receipts."
+      },
+      "controllerTransport": {
+        "mode": "owned_pty",
+        "tty": true,
+        "retainUntilExit": true,
+        "rejectNonTtyBeforeClaim": true
+      }
+    },
+    "stagePass": false,
+    "formalB6B7StageCV3Pass": false,
+    "browserQualification": {
+      "plan": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-plan-r2.json",
+        "sha256": "2a67cfe556cf1ec4c98c56efb7f3ee76da12d3a9fcbbb92083e63a9269279e94"
+      },
+      "review": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-standing-local-review-r2.json",
+        "sha256": "b6c78011b894882f659dbfece6e87fc96c43fb2071aeb04e841e3b6a7657dbd9"
+      },
+      "receipt": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T045312Z/qualification.json",
+        "sha256": "5bb5b3aa6b357240c77c1c7059f9bc70d2a1fe1dd93b9e9775621ba0b9b234de"
+      }
+    },
+    "desktopDelivery": "user_desktop_workspace_evidence_v1",
+    "standingAttempt": {
+      "ordinal": 40,
+      "previous": {
+        "plan": {
+          "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v103-reviewed.json",
+          "sha256": "b4fb80eeb05d019639467e72ae45c07c96104c8d4d06f4486e0756e2589bf109"
+        },
+        "review": {
+          "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v103-independent-review.json",
+          "sha256": "36559130f039d8c92accd6174cae35f0da8728e198544d7c9f2b38ba3efa17f5"
+        },
+        "controller": {
+          "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261211T035404Z/controller-exit.json",
+          "sha256": "17c98eaf651b26ec6916564c505cc5429851bb070c80abbca0a4ae578bba0c58"
+        },
+        "terminalManifest": {
+          "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T035404Z/PAYLOAD_MANIFEST.sha256",
+          "sha256": "0ed775be3bb35134af138f3e2a8f9ca48b34735b7f9342483d99dc375ac77a41"
+        },
+        "terminal": {
+          "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T035404Z/preview-terminal.json",
+          "sha256": "2bfd1ec84bf0d161a9c5e6a813a7a0f15e093c47c466b3ef60ce83452db5433f"
+        },
+        "closeout": {
+          "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-closeout.json",
+          "sha256": "3a6a06dadfd7bd991dae2effada7ecec33f0a9ed6251a8d2cb645e9ff8522c9e"
+        },
+        "localQualification": {
+          "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T034744Z/qualification.json",
+          "sha256": "92201111d59dfc13294b7d918b82417cdc3b5bbaf37201104b84bfa12cf775ad"
+        },
+        "browserObserver": {
+          "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T034744Z/browser-observer.json",
+          "sha256": "632f9e717147fdcd10a38c9db5fcfb3854de39b20218832d5af2aba0d9852942"
+        }
+      },
+      "changeEvidence": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-intent-r2.json",
+        "sha256": "3037195de30171929a09e61fd45ec34c231a5a7b96dd7a3dd4bc5b4da44839be"
+      }
+    },
+    "authoritySpend": {
+      "approval": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-user-decision-r2.json",
+        "sha256": "4f26ef76ff8d3ff6b9f529d2fcc4534c2be240aee9a6fc7f01f510cc9aab8116"
+      },
+      "envelope": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-envelope-r2.json",
+        "sha256": "bbb7242e78fcc56243ddcb222cc8bcddbd6d8a19df30407aa38a5514b085c274"
+      },
+      "slot": 2,
+      "effectSlot": 1
+    },
+    "mappingMaterialCorrection": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v79-mapping-material.json",
+      "sha256": "e6e966d978c8ce63d51e1c926f93b7c45d65e69336abc5139ea6508165f6dba1"
+    },
+    "postV79Admission": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v104-execution-intent-r2.json",
+      "sha256": "3037195de30171929a09e61fd45ec34c231a5a7b96dd7a3dd4bc5b4da44839be"
+    },
+    "strictGraphRouting": {
+      "schemaVersion": "navia-hpreview-strict-graph-route/v1",
+      "recipient": {
+        "providerId": "hpreview-deepseek-graph",
+        "modelId": "deepseek-flash",
+        "endpointClass": "deepseek_strict_tool",
+        "endpointOrigin": "https://api.deepseek.com",
+        "structureMode": "deepseek_beta_strict_tool_v1",
+        "providerConfigSha256": "9f5c9c3c49d057cd51cfafdb69bfc368874456d9f7be03fc8a277173474de285"
+      },
+      "credentialPathSha256": "da8d14607a25f4c49f215459d79a5be5802bb70a4efab50d9dda231371a1062e",
+      "qualification": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+        "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+      }
+    }
+  },
+  "governanceScope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v76-standing-predecessor.json",
+    "sha256": "894fb705bf620f4c2f77e1257da4ed82a0801efc9e0bdd2eec3ec37ab8a66894",
+    "profile": "route_a_v76_standing_successor_v1",
+    "proposalSha256": "894fb705bf620f4c2f77e1257da4ed82a0801efc9e0bdd2eec3ec37ab8a66894",
+    "browserQualification": {
+      "plan": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v99-standing-local-plan.json",
+        "sha256": "9d8b9416297436305cdf6789d669873adac7caa79837606c93042681c7962541"
+      },
+      "review": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v99-standing-local-review.json",
+        "sha256": "de6ad4e2512eeb9801da4dd7842c3248a4185584e67756e66be3444ecf6ed385"
+      },
+      "receipt": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261210T062627Z/qualification.json",
+        "sha256": "6b76b6a7e59698e411726705763ccb6d16ed74a45893d954abb353807da4355a"
+      }
+    },
+    "role": "Post-V98 successor ordinal 35; one conditional full/core operation after verified local qualification. No retries."
+  },
+  "desktopDelivery": {
+    "owner": "Codex host operator",
+    "destinationClass": "explicit Windows user Desktop",
+    "subdirectory": "Navia-H-PREVIEW-gc-b6b-20261211T045932Z",
+    "language": "zh-CN",
+    "cases": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "captureRelativeManifest": "private/async-workspace-capture/manifest.json",
+    "collectionTrigger": "Only read from verified private directory after owned runner exit and before disposal cutoff. Publish offline-readable HTML and bounded scrubbed PNG sequences after scratch and operation root cleanup is proven.",
+    "exportRule": "Trusted owned extension workspace; DOM masking removes consent, audio, video, iframe, details and identifiers. Validate the exact manifest, PNG container and hashes; use real UI evidence only. An incomplete export cannot produce a positive terminal.",
+    "strictRunAndManifestBinding": true,
+    "noAudio": true,
+    "missingFramesAreNotVerified": true,
+    "closeOriginalRootWithoutExtension": true,
+    "doNotExportPrivateManifest": true
+  },
+  "exitConditions": {
+    "previewReadyRequires": [
+      "primaryFullReady",
+      "secondaryCoreReady",
+      "pairReady",
+      "completeMediaFeedbackReady",
+      "knownLedgerWithinBudgets",
+      "cleanupOutcomeKnown"
+    ],
+    "humanWindowIsNotFormalAcceptance": true
+  },
+  "stagePass": false,
+  "formalB6B7StageCV3Pass": false,
+  "preparationEvidence": {
+    "metadataOnly": true,
+    "liveActions": false,
+    "browserQualification": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T045312Z/qualification.json",
+      "sha256": "5bb5b3aa6b357240c77c1c7059f9bc70d2a1fe1dd93b9e9775621ba0b9b234de"
+    },
+    "staticClosure": {
+      "sourcePins": 63,
+      "extensionFiles": 99,
+      "contractFiles": 39,
+      "unresolved": 0
+    },
+    "build": {
+      "manifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+      "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+      "offlineRebuilt": true
+    },
+    "status": "LOCAL_QUALIFIED_DRAFT_NOT_ACTIVATED"
+  }
+}

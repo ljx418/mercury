@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-hpreview-post-v74-qualification-plan/v1",
+  "materialSha256": "4bcecaace4983c67347c288a828bccb3c9a7d392160f445eca4064dd4b7d1c68",
+  "browserIdentity": {
+    "source": "existing_playwright_cache_chromium-1228",
+    "transportClass": "linux_playwright",
+    "headless": false,
+    "playwrightVersion": "1.60.0",
+    "executableBasename": "chrome",
+    "executableBytes": 278568152,
+    "executableSha256": "2d18db9d8608b052b6a552ee00ec1e830f93692e928b65ecc67d693bd33fe801"
+  },
+  "mountBinding": {
+    "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+    "directoryIdentity": {
+      "dev": 2096,
+      "ino": 180959,
+      "uid": 1000
+    }
+  },
+  "extensionManifestSha256": "f450d51e9737dd36af6d166db026a3d88e114700339532f221bd25ff94ac89fb",
+  "backgroundJsSha256": "dfe6bcaeeb70ee13bf1f2435696f9bbd93d75255592f8731d7a5ded86aedbe8c",
+  "rootBasename": "nhp-91d6ec9c78da29c5",
+  "notBeforeUtc": "2026-12-07T15:28:10.000Z",
+  "expiresAtUtc": "2026-12-07T15:58:10.000Z",
+  "sourcePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "22f8642385514dfc45e5403098c4102ac9a6daf024005c0f39f4ff88785ebc39",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "13aff5e39c4d49d5f580125be910fefc0492a605e538b65a0c0aa459769047bb",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "1f5eb460645462ef553e4598ecf4265a78e17d173f4a39e6d9334ab44e437e7c",
+    "scripts/stage_b_b5_3/lib/post_v74_qualification.mjs": "84263e566d21f305ec6abb03c34f3ac664f05f879be8a55012d48044eac26b04",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/lib/extension_fixture.mjs": "0bdee8a7f5e361ef2acbe8e98732884fb362c878f60bf915e86bf62e9cdd8cc0",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "apps/chrome-extension/entrypoints/background/index.ts": "9267b4a7b1c8b5531d48bf4d55b79515916eb3c98dd2554955b049f9ca7dc7e8",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "351d7b4ab57cca7a8417160bd28e503f6cd615ef02f829bdb769cdc6e12df0b0",
+    "scripts/verify_v3_execution_control.py": "3a3b2f8ffaf546dd2ae465b75d9bf995ad5dbc4fbf121dddd870cd397c189908",
+    "scripts/verify_v3_stage_packet.py": "979395ea0bff7e6e53deccc855cfcf5110530a33b45c10cd4f3f50c1b7da4810",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "9ba03f20c53af3bb8b014b60087b24f87bb2ae78730bf33a5ba631eb966c8c26"
+  },
+  "limits": {
+    "browserStarts": 1,
+    "realSiteVisits": 0,
+    "cookieReads": 0,
+    "providerRequests": 0,
+    "runtimeStarts": 0,
+    "mediaTasks": 0,
+    "retries": 0
+  },
+  "intentSha256": "f2129ba70e0b276daeba1bf9374c9c5dbf5cb9d94abf0ae07b9d58344893f556",
+  "approvalSha256": "322fed1d9ed39f750f67cd330995fed3f0c4c7626cfbc4b2e411024f01a0b3cb",
+  "sharedStart": 17
+}

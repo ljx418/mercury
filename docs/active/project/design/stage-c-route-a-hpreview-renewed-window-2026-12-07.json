@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "navia-hpreview-standing-window/v1",
+  "purpose": "full_primary_core_secondary_desktop_acceptance",
+  "startUtc": "2026-12-07T04:12:00Z",
+  "endUtc": "2026-12-07T16:12:00Z",
+  "maximumAttempts": 1,
+  "cycleCeiling": {
+    "sessionMilliseconds": 1800000,
+    "diskReserveBytes": 8589934592,
+    "cookieReads": 1,
+    "publicMetadataRequests": 2,
+    "browsers": 1,
+    "runtimes": 1,
+    "sources": [
+      {
+        "order": 5,
+        "bvid": "BV1HTbi6LERi",
+        "sharedRequests": 8,
+        "graph": 1
+      },
+      {
+        "order": 6,
+        "bvid": "BV1qM9fB8Eb2",
+        "sharedRequests": 8,
+        "graph": 0
+      }
+    ],
+    "unchangedRetries": 0,
+    "reserve": 0,
+    "rawUploads": 0
+  },
+  "diagnosticId": "hpreview-synthesis-neutral-20261207T041500Z",
+  "successorRunId": "gc-b6b-20261207T042000Z",
+  "requiredDiagnosticSharedStart": 9,
+  "candidateSharedStart": 10
+}

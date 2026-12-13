@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "navia-hpreview-post-v106-endpoint-approval/v1",
+  "decision": "批准继续",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v106-graph-endpoint-decision.md",
+    "sha256": "938fdd9455165202ed9e6dea3009b637401e233e7ed304192a4d6fc860af0a25"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v106-execution-closeout.json",
+    "sha256": "ba68d5846c20720ffaf873c4c89afbdcfbb731ebc1ed2f51c293a8cea0579f4a"
+  },
+  "priorQualification": {
+    "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-post-v99-strict-synthetic-20261210T083604Z/qualification.json",
+    "sha256": "ff523d5fe316a108a51df1907cfd0a59649e076f5c54bceb2b09b675cea2771c"
+  },
+  "baselineSourcePins": {
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "e019031e63d7062a74760df2aa4891d0841a5b893fc7d991a73f88ce6a407776",
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py": "b30020acb27ab71d7be83c78448dd109d13327ef772426b6b35860150b71ada6"
+  },
+  "allowedProductFiles": [
+    "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py"
+  ],
+  "allowedTestFiles": [
+    "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py"
+  ],
+  "change": "strict_system_prompt_only",
+  "effectPolicy": {
+    "strictSyntheticProviderMaximum": 1,
+    "strictSyntheticMediaMaximum": 0,
+    "strictSyntheticCookieMaximum": 0,
+    "disconnectedChromiumMaximum": 1,
+    "dualPreviewMaximum": 1,
+    "primaryFamilyRequestsMaximum": 8,
+    "primaryGraphMaximum": 1,
+    "secondaryFamilyRequestsMaximum": 8,
+    "secondaryGraphMaximum": 0,
+    "retries": 0,
+    "reserve": 0,
+    "substitutions": 0
+  },
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

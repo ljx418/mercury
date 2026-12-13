@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "navia-c3-actual-three-group-independent-review/v1",
+  "actualMessageId": "msg_dcff5843a46b",
+  "taskId": "task_71080c1ed247",
+  "dispatchId": "ctx_3f491424d8ad",
+  "verdict": "PARTIAL_NOT_READY",
+  "previewFullPlanningReady": false,
+  "readOnly": true,
+  "targetTestsExecuted": false,
+  "heldSource": "docs/active/project/design/gc-stage-c-visual-workspace/101-c3-public-response-actual-whole-source-hold.json",
+  "kept": [
+    "Actual JSONResponse callback under service fences including final current layoutread/completion; lawful historical exact-ID GET",
+    "Exact per-invocation synthesis intent close and real failedCOMMIT continuation",
+    "Generic PATCH same-transaction retirement",
+    "Fixture acquisition/early-failure controls",
+    "Unchanged extension evidence"
+  ],
+  "findings": [
+    {
+      "id": "R104-1",
+      "severity": "HIGH",
+      "owner": "public authority and admitted-owner handoff",
+      "refs": [
+        "concept_graph.py:823-827,874-910,1025-1031,1212-1219,2843-2851,2905-2923,2946-2982",
+        "task_store.py:2977-2987",
+        "app.py:4827-4846",
+        "test_v3_concept_graph.py:5255-5299"
+      ],
+      "defect": "Occupied discovery emits refs without authority/visible-object proof; replay/operationGET onlypublished-row existence, fallback prefence rows; new admission response doesn'tprove currenthead/catalog; DELETE mutation lacks grant/sourcepredicate and response fallback; materializer failure after slot commit prevents backgroundregistration leaving definitively unscheduled claim",
+      "required": "Exact fresh fenced row/source/grant/reference binding and current/historical modes, DELETE writefence then signaloutside, settle unscheduledclaim failclosed/nosend/nobudgetrefund; independent perroute final-boundarysource/pointer changes + stalePOST/serializerrefusal no refs/HTTP/strandedowner, not chainedgrantbitpoisonedtests"
+    },
+    {
+      "id": "R104-2",
+      "severity": "HIGH",
+      "owner": "transport terminal facts",
+      "refs": [
+        "synthesis.py:390-403,476-521,523-537",
+        "test_v3_concept_graph.py:4844-4922,5063-5148"
+      ],
+      "defect": "httpx timeout/readerror drops knownclose result; completedchild incorrectlycloseproof despiteclient/responseexitraising; testsalloweither closedorunknown or merelyretention",
+      "required": "Actual entry/bodycompletiondigest/responseclientteardown observations separate fromtaskdone, exact errorfinality acrossbothadapters; ordinaryHTTPerror/ReadError/close-raising/resistant doubles assertexactfacts/receipt, no guessedclosed or lostprovedclose"
+    },
+    {
+      "id": "R104-3",
+      "severity": "HIGH",
+      "owner": "revoked custody and ordinary retry",
+      "refs": [
+        "concept_graph.py:3354-3437,3053-3072,3209-3242,3291-3298",
+        "task_store.py:4154-4179,540-567",
+        "app.py:891,4691",
+        "test_v3_concept_graph.py:5050-5060"
+      ],
+      "defect": "Revokecleanup unlinksbeforeworker/resourcechecks and promotesworkerClosedAt alone FINISHED contraryUNKNOWN protection; taskwide rowdelete lacks exactrevokedidentitypredicate; source reserve replacement no postcommithook/startup no sweep; nextlayouttest manuallycallsrecover",
+      "required": "Same exactLIVE/UNKNOWN/revokedrow/file/chargeguards BEFOREunlink, onlyprovenabsence settlement/exactrows/audit; wireexisting ownercompletion/source replacement/startup/nextsave reconciler; admittedresistantchild and temporaryblockedlayout/provenfinalfile tests no earlyunlink/release, actualtriggeredretry onprovedfinality/nextPATCH/purge404 retainedaudit410"
+    }
+  ],
+  "historyRetained": [
+    "Python80/direct0 and unchangedTS22/typecheck scoped",
+    "Prior redNOTRUN/method/custodyUNKNOWN",
+    "New429STOP/Nov27deadline"
+  ],
+  "stagePass": false,
+  "v3Pass": false,
+  "noAutomaticWriterOrRun": true,
+  "atUtc": "2026-11-23T15:23:46.949Z",
+  "all24GuardAnd95And99ReportPinsStillMatch": true,
+  "oldWriter": {
+    "dispatchId": "ctx_61e4d762efe9",
+    "state": "succeeded",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "coordinatorDecision": "SAME24 threecurrent ordinaryboundary completion105; reuse75/78 accepted internalchoices and preservedactualfixes. No redesign/causalplan/perbugfullgate.",
+  "newUserMaterialDecisionRequired": false
+}

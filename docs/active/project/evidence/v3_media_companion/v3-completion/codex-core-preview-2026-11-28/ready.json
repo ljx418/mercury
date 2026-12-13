@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "navia-core-preview-ready-projection/v1",
+  "observedAtUtc": "2026-11-28T08:26:49.801Z",
+  "actualReadyAtUtc": "2026-11-28T08:24:05.152Z",
+  "runId": "gc-b6b-20261128T080908Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi"
+  },
+  "previewMode": "core",
+  "coreReady": true,
+  "fullReady": false,
+  "graphPostsAdmitted": 0,
+  "seekLocated": true,
+  "layoutReopened": false,
+  "candidate": false,
+  "stagePass": false,
+  "humanFeedbackRecorded": false,
+  "displayCapture": {
+    "closure": {
+      "catalogClosed": true,
+      "cleanupClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "identityClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "thumbnailsClosed": true
+    },
+    "counts": {
+      "chapters": 6,
+      "displayFrames": 6,
+      "evidence": 28,
+      "thumbnails": 5
+    },
+    "digests": {
+      "artifactSha256": "eab4c1b3533d30edaf20115209fde29a124cd82cfc0d08b20b6e5c385611ce1f",
+      "bundleSha256": "dfe5e704269fa44a2856c85a0bb415f9d411429e70b43d186fddcfc31b4016ae",
+      "captureManifestSha256": "061bd606d81ec28d26e9d650a6e60236787fcff5b0f26f025973a3aed864e36a",
+      "displayManifestSha256": "e82c600cefc2c09eb24a42b7fdd76a535f11955429886d1120f9ffd485c0ef4f",
+      "evidenceCatalogSha256": "d4eefd3105d0d7634341718f93379a15da59c290879de29beea8726df4d1e36c",
+      "reviewBindingSha256": "6f43abdfc9afb56b10b76a0c8ab75243faf7a080b8bb2ed6ec1459d65c3870f3",
+      "seekMapSha256": "bc22236a88c1bf576f8cdb689f51983a8cbdaba72187a8c689af716f9ce99875"
+    },
+    "schemaVersion": "v3-5.10-b6-capture-receipt/v2",
+    "status": "captured"
+  },
+  "actionAccounting": {
+    "stage": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 2,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 6,
+      "pngPublished": 6,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidate": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 2,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 6,
+      "pngPublished": 6,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidateRunIds": [
+      "gc-b6b-20261128T080908Z"
+    ],
+    "eventCount": 19,
+    "malformedLines": 0,
+    "integrityOk": true
+  },
+  "providerCounterScope": "Runtime comprehension family; not all acquisition or vision traffic",
+  "effectiveStopAtUtc": "2026-11-28T09:00:53.612Z",
+  "privateAssetCapUtc": "2026-11-28T12:00:00Z",
+  "cleanupStatus": "PENDING_INTENTIONAL_ACTIVE_PREVIEW",
+  "terminalReceipt": "codex-core-preview-2026-11-28-terminal.json",
+  "terminalReceiptSeparateFromReadyManifest": true,
+  "noDisposedDataReuse": true,
+  "visualFeedbackDebt": [
+    "chapter_image_region_oversized",
+    "timeline_lower_region_blank"
+  ],
+  "notVisualFullAcceptance": true
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "navia-p2-actual429-preservation/v1",
+  "atUtc": "2026-11-21T13:08:26.516Z",
+  "taskId": "task_5aa92c73e046",
+  "dispatchId": "ctx_6cdf4b4fac95",
+  "runId": "run_1ea7a478c234",
+  "escalation": "msg_stop_1b9e0d45883072920f9bf802",
+  "observedFailure": "HTTP429 Token Plan usage exceeded (2056)",
+  "workerDoneObserved": false,
+  "implementationComplete": false,
+  "qualificationPerformed": false,
+  "coordinatorRetrySent": false,
+  "stopRequestId": "ed5a309c-21a3-4679-9193-8c1485cc56f8",
+  "stopReceipt": {
+    "state": "stopped",
+    "processAction": "closed_agent_terminal",
+    "ptyKilled": true
+  },
+  "actualShowAfterStop": {
+    "state": "stopped",
+    "stage": "process_stopped",
+    "liveness": "exited"
+  },
+  "releaseReceipt": {
+    "state": "released",
+    "processAction": "none",
+    "archivedTranscriptCaptured": true
+  },
+  "before": "docs/active/project/design/p2-offline-recovery-2026-11-20/66-concentrated64-before-admission.json",
+  "partialAfterPins": {
+    "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/chrome.mjs": "65cd9dbb557f80122618d47857e281d155c0a1fd999e092ffd0e8f246bdeec28",
+    "recorder_test.py": "9c2aefa754e31e9aaa54e257f3649bf85114ce87e91b8894a46dee4c30cc9251",
+    "run_once.py": "5e58a925784a36d5691e596e03c180b190af13524496cd9907f2fe77169fc75b",
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "138e07aefa635f22e1fbc937fcc1b6e7c68929b4d6095b611050a0170fe1419e",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4a20e94269b0062eb51a8c45b4514372ee4414ddf29e6cbe39369de3a9735ef3",
+    "scripts/stage_b_b5_3/lib/display_capture.mjs": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+    "scripts/stage_b_b5_3/lib/display_v2.mjs": "70fded6c30e3a76592b31e71ea950a84970e2c3429ced063c8660469cb624bb7",
+    "scripts/stage_b_b5_3/lib/preflight_runtime.mjs": "814a6a54c695dbcc08c74b68940804c2434b00c31248954014199c39a8b36fe1",
+    "scripts/stage_b_b5_3/lib/review_capture.mjs": "8ee5e052bd4d7564569d366f98d98ce8c28c4dc542b9f44490a6f36c5b0add32",
+    "scripts/stage_b_b5_3/lib/schema_validator.mjs": "72a97880a6e5a005d74894b810d222472ef747e23e6fae9373db7bdfa9374761",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "dd7c2cd4d9953b742316247b324bbb97929e335a6b462ce6fa9f42d89edc9e95",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "d21ceada147ccfd3f22dbcd7245cb60d9dadc6131e6c6a86489de119fc224fb2",
+    "scripts/stage_b_b5_3/sequencer.mjs": "a018e315fddfb6b485f892d447a960c8741cc5987835132492d47f704ab45a75",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs": "811e950b6b7b5e127c107d467fb1691e43d89b864d1b082aab6eb52d29a7d813",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "e9f7d46d9c97a93a69859764b5363478d9926b73f69330d8683f4e69fd7c9a84",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "3b827bc962b84f1140636e4d275ea1322213b76a71f4226c020e5066984eeda3"
+  },
+  "changedSinceAdmission": [
+    "recorder_test.py",
+    "run_once.py",
+    "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs"
+  ],
+  "protectedActual": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "sha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2",
+      "actualSha256": "7a109d2067c7ce6e0cfd06d36a906e8ef2531cfd6530b2805fc2b36ce88d00a2",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "sha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7",
+      "actualSha256": "5e7d65a36646f759f5283bce8469a855114cffe8258d234fd528071d3ec779e7",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "sha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9",
+      "actualSha256": "ba0141fb0840b4fef1f8fe1e5793f25941116af388387964df05ed49ffd1b6a9",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "sha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f",
+      "actualSha256": "69bb6b4062ea51dbaacd078ac472bb83a69553a4f86c39985372c0ac601e9a3f",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "sha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220",
+      "actualSha256": "f3df9451254be42d10d49cb6d8f7f4023c235972f895f456940bf04678a2c220",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "sha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+      "actualSha256": "2fb531644ea0304d0b12e82bb8a72d186add590c97f5dada7460e9893ad7cbac",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "sha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+      "actualSha256": "0f0ca0345717fe5f93a1e6b7d0934be4f76e6eecf426cba1347e43dccbb1964b",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "sha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e",
+      "actualSha256": "12c01eba0cc4471d63cbd2cc21a532276eea1da44a9879016b60e9b4e32a255e",
+      "matched": true
+    }
+  ],
+  "protected8Matched": true,
+  "methodObservation": {
+    "atUtc": "2026-11-21T12:36:11.190Z",
+    "source": "exact active terminal screen read",
+    "observedCommandPrefix": "rm -f /tmp/gen_patch.py; python3 in-memory piped into admitted apply_patch",
+    "exactPath": "/tmp/gen_patch.py",
+    "priorExistence": "UNKNOWN",
+    "ownership": "UNKNOWN",
+    "deletionOutcome": "UNKNOWN",
+    "complianceProven": false,
+    "noticeMessage": "msg_b40f57608b4e",
+    "noticeScope": "No further helper creation/deletion, no prefix cleanup; report honest actual facts, no reconstruction/extra probe; SAME16 STATIC unchanged",
+    "newTask": false
+  },
+  "methodNoticeAcknowledged": true,
+  "methodPriorExistenceOwnershipDeletionOutcome": "UNKNOWN pending actual writer report; no completion report received",
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "newDispatchAllowed": false,
+  "requiresExplicitUserSameTaskRestoration": true,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "stagePass": false,
+  "administrativeValidationCorrection": {
+    "initialControlExit": 1,
+    "cause": "Offline gate kind requires authorization-policy boolean false; quota restoration is a separate dispatch restriction, not live authorization",
+    "sourceOrValidatorChanged": false
+  }
+}

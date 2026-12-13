@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "navia-hpreview-operator-role-migration/v1",
+  "package": "post-v108-dual-preview-successor",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "decidedAtUtc": "2026-12-13T00:00:00Z",
+  "approvedBy": "user",
+  "previousOperator": "Codex",
+  "newOperator": "ClaudeCode",
+  "newOperatorRole": "Navia-ClaudeCode主控",
+  "migrationKind": "explicit_role_migration",
+  "authorityBasis": {
+    "kind": "direct_user_handover",
+    "summary": "USER 于 2026-12-13 明确指派本会话为「Navia-ClaudeCode主控」，接管同目录内后续 V3 开发、验收统筹和交付；原 Codex 会话不再并行写入、操作或监督。交接文本同时声明：职责移交不是扩大外部权限；当前门 offline_design_required、所有外部动作零；冻结记录中真实操作者仍写 Codex，不得冒用或绕过；需要变更时须核对本次用户交接授权与现行控制，合法地主控与执行角色分离或显式迁移并独立复核。",
+    "handoverScope": "full_handover_not_subtask_return",
+    "verbatimSource": "user_turn_in_current_session_transcript"
+  },
+  "frozenRecordsUnchanged": true,
+  "frozenRecordsNote": "V79 至 V108 的全部冻结记录（含 plan / review / intent / closeout / envelope / approval / evidence）中的真实操作者仍写 Codex，本包不改写、不重签、不补写。迁移只对本包新产生的记录与本次条件执行生效。",
+  "scope": [
+    "本包离线实现范围（A 至 E 组）的唯一写入者",
+    "本包两份控制与 Stage Packet 的登记与复核",
+    "同一次审批下的一次本地浏览器资格与一次顺序双视频真实运行",
+    "同次中文 HTML、C0–C4、脱敏截图、请求对账、清理证明与人工体验步骤的交付"
+  ],
+  "notAuthorized": [
+    "public release",
+    "deployment",
+    "private upload",
+    "human signoff by agent",
+    "credential、Cookie、密钥、Provider、接收方或模型的更换",
+    "延长授权、扩大预算、并发或重试",
+    "重放 V108 或任何已消费身份、根、扣账与收据",
+    "把 order-6 诊断额度当作双视频额度，或反之"
+  ],
+  "externalActionsAllowed": false,
+  "externalActionsNote": "登记与离线实现阶段外部预算全部为零。真实运行仅在新的 envelope + approval、新的 standing-local 资格收据、两份控制校验通过后，按 USER 一次性验收授权 v3-standing-acceptance-authorization-2026-12-13.json 的既定额度执行一次。",
+  "requiresIndependentReview": true,
+  "independentReviewRequiredBefore": [
+    "两份控制与 Stage Packet 登记",
+    "任何 harness 源码写入",
+    "任何真实运行"
+  ],
+  "activation": "independent_review_pass_and_machine_binding",
+  "invariants": [
+    "externalActionsAllowed == false",
+    "stagePass == false",
+    "formalStagePassClaimed == false",
+    "frozenRecordsUnchanged == true",
+    "requiresIndependentReview == true",
+    "approvedBy == \"user\"",
+    "migrationKind == \"explicit_role_migration\""
+  ],
+  "operatorAttributionBinding": {
+    "rule": "operator_field_change_requires_bound_migration_record",
+    "requiredOn": [
+      "navia-preview-standing-user-decision/v1",
+      "navia-preview-authority-envelope/v1"
+    ],
+    "requiredFields": [
+      "operatorRole",
+      "operatorRoleMigration"
+    ],
+    "operatorRoleValue": "Navia-ClaudeCode主控",
+    "migrationBindingShape": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+      "sha256": "self"
+    },
+    "frozenUserAuthorizationsUnchanged": [
+      "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+      "docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json"
+    ],
+    "frozenUserAuthorizationsNote": "这两份仍然有效的 USER 授权写着 realOperator: Codex，本包保持其原字节不改写、不重签；本条只约束本包新产生的 decision 与 envelope 必须记录迁移后的真实操作者并绑定本记录，使冒用 Codex 身份在机器上不可通过。",
+    "legacyGenerationsUnchanged": "ordinal ≤44 的分支没有 operatorRole 字段，其精确等值断言一字不改；operatorRole 只在 ordinal 45 的分支上被要求。"
+  },
+  "registrationDecisions": {
+    "gateOwner": "ClaudeCode",
+    "gateOwnerRule": "bounded_acceptance_requires_bound_migration_record",
+    "gateOwnerFallback": "Codex",
+    "gateOwnerNote": "两份校验器的 owner 检查改为有界接受：仅当控制中存在按 path + SHA-256 绑定的 postV108OperatorRoleMigration 且其 invariants 逐项成立时才接受 ClaudeCode，其余情况仍只接受 Codex。不得放宽为接受任意字符串。",
+    "allowedProductFiles": [],
+    "productSourceChangesAllowed": false,
+    "allowedHarnessFiles": [
+      "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs",
+      "scripts/stage_b_b5_3/lib/preview_authority_envelope.mjs",
+      "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs",
+      "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs"
+    ],
+    "harnessSourceChangesAllowed": true,
+    "allowedTestFiles": [
+      "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs",
+      "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "scripts/test_verify_v3_execution_control.py",
+      "scripts/tests/test_verify_v3_stage_packet.py"
+    ],
+    "externalBudgetsRemainZero": true,
+    "consumedOperationUnchanged": {
+      "runId": "gc-b6b-20261211T114235Z",
+      "authorizationId": "authorization-hpreview-c3b-20261211T114235Z",
+      "retryAllowed": false
+    },
+    "spentOperationPlanSha256Unchanged": "4b6d6b63167ea72ab868b3d0ad68badb7ccceae4a19f58398cb9e1726cca095f"
+  },
+  "machineBinding": {
+    "controlKey": "postV108OperatorRoleMigration",
+    "reviewControlKey": "postV108OperatorRoleMigrationReview",
+    "stagePacketKeys": [
+      "postV108OperatorRoleMigration",
+      "postV108OperatorRoleMigrationReview"
+    ]
+  },
+  "stagePass": false,
+  "formalStagePassClaimed": false
+}

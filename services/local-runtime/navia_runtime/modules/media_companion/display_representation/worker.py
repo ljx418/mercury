@@ -262,7 +262,7 @@ def _decode_window(
     end_ms = int(request["endMs"])
     start, end = _window_bounds(start_ms, end_ms)
 
-    candidates = []
+    selected = None
     seen_pts = {}
     ordinal = decode_ordinal
     reached_end = False
@@ -324,17 +324,17 @@ def _decode_window(
             # The same presentation timestamp with the same pixels is
             # deduplicated: the minimum ordinal wins.
             continue
-        seen_pts[int(frame.pts)] = entry
-        candidates.append(entry)
+        # Keep one midpoint winner; duplicate detection must retain no RGB.
+        seen_pts[int(frame.pts)] = {"digest": digest}
+        selected = _select_frame((entry,) if selected is None else (selected, entry), start, end)
         ordinal += 1
 
     if overshoot:
         # The seek landed after the window start: the selection would be
         # incomplete, so the caller must decode from the stream start.
         return None, decode_ordinal
-    if not candidates:
+    if selected is None:
         raise WorkerError(ERROR_WINDOW_UNCOVERED, "no frame inside the chapter window")
-    selected = _select_frame(candidates, start, end)
     counters["decodeAttempts"] += 1
     return selected, ordinal
 

@@ -26,6 +26,7 @@ INVALID_FACTS = b"INVALID"
 _PROBES = {("-version",), ("-bsfs",), ("-formats",), ("-codecs",)}
 LEGACY_CONFIG_KEYS = {"executable", "mediaRoot", "factsOwnerPid", "factsOwnerStart", "factsDescriptor"}
 CURRENT_CONFIG_KEYS = LEGACY_CONFIG_KEYS | {"invocationId"}
+BOUNDED_CONFIG_KEYS = CURRENT_CONFIG_KEYS | {"schemaVersion", "audioTimingProfile"}
 
 
 def parse_copy_remux(arguments: list[str], *, media_root: Path) -> tuple[list[Path], dict]:
@@ -123,7 +124,8 @@ OBSERVATION_PHASES = (
 
 
 def observe_merge_inputs(
-    arguments: list[str], *, media_root: Path, _budget=None, _phase_observer=None
+    arguments: list[str], *, media_root: Path, _budget=None, _phase_observer=None,
+    audio_timing_profile="exact-v1"
 ) -> dict:
     """Observe the ACTUAL merge inputs of ONE remux.
 
@@ -137,7 +139,7 @@ def observe_merge_inputs(
     """
 
     from .timeline_provenance import (
-        observe_container, serialize_mapping_observation, start_observation_budget,
+        observe_container, start_observation_budget,
         export_observation_budget,
     )
 
@@ -152,22 +154,20 @@ def observe_merge_inputs(
     inputs, configuration = parse_copy_remux(arguments, media_root=media_root)
     selected_video = next(value for value in configuration["maps"] if ":v:" in value)
     _mark("video_observation")
-    video_observation = observe_container(
+    video_observation, observation = observe_container(
         inputs[int(selected_video[0])], stream_index=0, _budget=budget,
+        _return_serialized=True, _on_serialize=lambda: _mark("video_serialization"),
     )
-    _mark("video_serialization")
-    observation = serialize_mapping_observation(video_observation, _budget=budget)
     selected_audio = next((value for value in configuration["maps"] if ":a:" in value), None)
     audio = None
     if selected_audio is not None:
-        from .timeline_provenance import observe_audio_container, serialize_audio_observation
+        from .timeline_provenance import observe_audio_container
 
         _mark("audio_observation")
-        audio_observation = observe_audio_container(
-            inputs[int(selected_audio[0])], stream_index=0, _budget=budget,
+        audio_observation, audio = observe_audio_container(
+            inputs[int(selected_audio[0])], stream_index=0, _budget=budget, timing_profile=audio_timing_profile,
+            _return_serialized=True, _on_serialize=lambda: _mark("audio_serialization"),
         )
-        _mark("audio_serialization")
-        audio = serialize_audio_observation(audio_observation, _budget=budget)
     _mark("merge_document_encoding")
     document = {
         "schemaVersion": "navia-premux-observation/internal-v1",
@@ -207,9 +207,14 @@ def _load_config(config_path: str) -> dict:
         raise ValueError("oversized wrapper configuration")
     config = json.loads(payload.decode("utf-8", "strict"), object_pairs_hook=_unique_object,
                         parse_constant=_invalid_constant)
-    if not isinstance(config, dict) or set(config) not in (LEGACY_CONFIG_KEYS, CURRENT_CONFIG_KEYS):
+    if not isinstance(config, dict) or set(config) not in (LEGACY_CONFIG_KEYS, CURRENT_CONFIG_KEYS, BOUNDED_CONFIG_KEYS):
         raise ValueError("unexpected wrapper configuration")
-    if set(config) == CURRENT_CONFIG_KEYS and (
+    if set(config) == BOUNDED_CONFIG_KEYS and (
+        config["schemaVersion"] != "navia-remux-config/bounded-audio-v3"
+        or config["audioTimingProfile"] != "bounded-audio-10ms/v3"
+    ):
+        raise ValueError("invalid bounded wrapper profile")
+    if "invocationId" in config and (
         not isinstance(config["invocationId"], str)
         or re.fullmatch(r"[0-9a-f]{32}", config["invocationId"]) is None
     ):
@@ -287,7 +292,7 @@ def _observe_to_transport(config: dict, arguments: list[str]) -> None:
         try:
             size = os.fstat(descriptor).st_size
             if size != 0:
-                if set(config) == CURRENT_CONFIG_KEYS and 0 < size <= PREMUX_FAILURE_MAXIMUM_BYTES:
+                if "invocationId" in config and 0 < size <= PREMUX_FAILURE_MAXIMUM_BYTES:
                     try:
                         prior = os.pread(descriptor, size, 0)
                         previous = json.loads(prior.decode("utf-8", "strict"),
@@ -315,6 +320,7 @@ def _observe_to_transport(config: dict, arguments: list[str]) -> None:
             document = observe_merge_inputs(
                 arguments, media_root=Path(config["mediaRoot"]), _budget=budget,
                 _phase_observer=_phase_observer,
+                audio_timing_profile=config.get("audioTimingProfile", "exact-v1"),
             )
             operation = "encoding"
             payload = budget.encode(document)
@@ -330,7 +336,7 @@ def _observe_to_transport(config: dict, arguments: list[str]) -> None:
         except Exception as error:
             # Best effort only: unavailable/partial/old bytes cannot grant
             # proof. Parent requires the exact trusted PP/completion channel.
-            if set(config) == CURRENT_CONFIG_KEYS:
+            if "invocationId" in config:
                 try:
                     failure = encode_premux_failure(
                         error, operation=operation, invocation_id=config["invocationId"],

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "navia-independent-operation-review/v1",
+  "result": "READY",
+  "independent": true,
+  "noncontributor": true,
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "planSha256": "5d8de0c50d66209676be1e83d5e25c35e87f089a35024b44adc1ec20a3a7f658",
+  "scriptSha256": "02fa168b9162791865f32aef3dc5ceca11ceab552eb490dff3a1848a8d57f749",
+  "pinsVerified": 275,
+  "browserShaVerified": true,
+  "focusedTestsReported": 6,
+  "testsIndependentlyRerun": false,
+  "realActionsPerformedByReviewer": false,
+  "scope": "N2 one genuine Navia click only on exact memory fixture; N1 reason UNKNOWN, no old replay, no ordinary webpage/media/Provider retry",
+  "latestStartAtUtc": "2026-11-29T08:35:47.458Z",
+  "stopAtUtc": "2026-11-29T08:45:47.458Z",
+  "onFailure": "Stop this native-control path, no serial probe"
+}

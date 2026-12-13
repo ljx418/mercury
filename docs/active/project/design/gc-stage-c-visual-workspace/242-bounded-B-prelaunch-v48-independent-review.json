@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "navia-bounded-preview-prelaunch-review/v1",
+  "status": "NOT_READY_CONTROL_BINDING_MISMATCH",
+  "independent": true,
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "01a23f27-b841-7430-bc3b-a471f8e484a2"
+  },
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v48-reviewed.json",
+  "reviewedPlanSha256": "f853c3d4e21effd38a20b969e1fa8ee0ebd878fbff58ebfe994af1944311e145",
+  "planReview": {
+    "result": "READY_FOR_PREVIOUS_PLAN_BYTES_ONLY",
+    "reviewedAtUtc": "2026-12-04T04:27:55Z",
+    "finding": "Plan-only review passed: source freeze and selected scope match; run/auth identifiers are fresh versus the consumed operation; 8 GiB floor, total request cap 16, primary graph cap 1, zero retry/reserve/substitution, conditional order-6 gate, private-data boundary, and no-action status are explicit.",
+    "reviewedPlanSha256": "4788a96c5289ca1527c6c5808218e86bd39820825890958d09ea1f3d4a4c76b6",
+    "reviewDoesNotAuthorizeActivation": true
+  },
+  "implementationReview": {
+    "status": "COMPLETED_NOT_READY",
+    "result": "NOT_READY",
+    "implementationReady": false,
+    "stagePass": false,
+    "reviewedAtUtc": "2026-12-04T04:33:46Z",
+    "reviewedPlanSha256": "f853c3d4e21effd38a20b969e1fa8ee0ebd878fbff58ebfe994af1944311e145",
+    "finding": "Operation source has fail-closed ordering/accounting/cleanup controls, but the prepared-review/current-control binding is inconsistent. The production validator requires offline_scoped_correction while the active gate is bounded_preview_admission; activation must remain denied until governance semantics are corrected and tested.",
+    "sourceHashesChecked": {
+      "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "fa1afee468da7be5031ef9f097bc69763a3f5cdaa5d2e2745851537ae699bbd1",
+      "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "b8d052a72319af8c4a2a0c945728db52db2b588dcb64fcf82bc508a1b2f115b2",
+      "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "4e2c63ed5e04d8aec48d95d8407ad0a4deaefca53c1258bcd8366bc411637058",
+      "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9e14a28ec0e383c183c3830dc3df70cae31a6fce7d805729528d639eeaa465ed",
+      "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "41b5b97dd1a229c29ea7f36f02d2c62f86134954a829f2705f549cd1558ddbc6"
+    }
+  },
+  "reviewedControlFacts": {
+    "state": "bounded_preview_admission",
+    "visibleActionAllowed": false,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "reviewDoesNotAuthorizeActivation": true,
+    "targetAdmission": "bounded_preview_operation requires separate current control binding"
+  },
+  "result": "NOT_READY",
+  "implementationReady": false,
+  "stagePass": false,
+  "activation": { "authorized": false },
+  "liveActions": false,
+  "fullQualificationPassed": false,
+  "s5AssetStatus": "asset_identity_only_inference_unqualified",
+  "findings": [
+    "The initial plan-only READY applied to plan SHA-256 4788a96c5289ca1527c6c5808218e86bd39820825890958d09ea1f3d4a4c76b6 only. After coordination metadata changed, the current plan SHA-256 is f853c3d4e21effd38a20b969e1fa8ee0ebd878fbff58ebfe994af1944311e145; the initial READY is not transferable.",
+    "The current plan review record does not satisfy the implementation-review contract.",
+    "validate_prepared_preview_binding hard-codes reviewedControlFacts.state=offline_scoped_correction and its prior targetAdmission, while the live active gate is bounded_preview_admission. Do not falsify the review facts to satisfy the stale expectation.",
+    "Current control has zero external-action budgets and visibleActionAllowed=false. No activation or operation is authorized."
+  ]
+}

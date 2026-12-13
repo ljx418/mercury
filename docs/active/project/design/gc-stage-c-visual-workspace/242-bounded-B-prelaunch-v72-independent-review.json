@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "navia-hpreview-operation-independent-review/v1",
+  "independent": true,
+  "result": "IMPLEMENTATION_REVIEW_PASS",
+  "implementationReady": true,
+  "stagePass": false,
+  "liveActions": false,
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v72-reviewed.json",
+  "reviewedPlanSha256": "4a9bc7901d959534a9ab74576c11bdb1cd63648bef0cfe98113caabccaddd8f5",
+  "reviewerAgentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "01a249b2-139b-7d61-be82-95ebd6b3e5f4",
+    "name": "Godel"
+  },
+  "reviewedImplementation": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+  "reviewedImplementationSha256": "057d7ccfb01158c9b8d1b9101206210646ffc77b96d264fa4bbcad8f090af573",
+  "reviewedTests": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+  "reviewedTestsSha256": "78af3c76ce4af9792077ab99ee0caaed78deb54dffbc230b672ea557931b4eb5",
+  "reviewedSupportingFiles": {
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "476324ffec14f01aa0379b2889f5ad4a67521f795320607bef1882c7815205b0",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "0ee51e3c51e07227fd41f8c3fc165ffef358730d910141e4d07181abbe3cf784",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "122c8ec22c5da439d4a2d2c62a4b6923dee9758724f8e0b6d08d4c031ffd91b6",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "660f0c57ccb7807275b0dc6f3842ac66a9ef447612f6d65599eb25072fd9858e",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "6e15e55e7d869dfb15cda805799a83cdfbf831c387c03f11d28e6072d8122b66",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "adb57dbce8fdc014beb9f6d7bfcd5d4cd4b4157b5c256036bbaf7820613f33ee",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "a12ccb3f12cca706ed1631a37162e0e17e9861e78c22fe389c6b20829fa62346",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "9e14a28ec0e383c183c3830dc3df70cae31a6fce7d805729528d639eeaa465ed",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "7f9a6aa0438fa00586d1dbf45a9eed0f020139da9f2d437a3f7d653230f3cff0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "f21dc596121f7d8778f2b54cdaf642a1af3967f598a578aa60185313f74a8062",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "3989dc0aa16812b4a6b9663e7259cc3a27a195cbecc79268cd0921d777f0e819",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs": "8708b3c5bb961ce72f253e597bef475112209834021e44ed26fe49ea565ce0b2"
+  },
+  "reviewedGateCode": {
+    "scripts/verify_v3_execution_control.py": "4b1f26d4cddf24623e15349fd644bd79b6a047f71e8f7a0ba85e3c3533949087",
+    "scripts/test_verify_v3_execution_control.py": "b23c1239441612937b0836bfa2941b95278a6b4904e75ed4c8c2d49760c529bd",
+    "scripts/test_verify_stage_c_web_scope.py": "5212ac77c501b38156841e2f5f523b6512d57b9c93c1b938821128de82ecfbb4",
+    "scripts/verify_v3_stage_packet.py": "28889a9e53ea9d7c9dbfc53d67259411bbd4e518652e87a48140efa73ebcecaf",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8880c4a5231dde2afd310e67e945aa5c8d967cd78aa669c5c50ac258ed50072c"
+  },
+  "activation": {
+    "authorized": false
+  },
+  "reviewedControlFacts": {
+    "state": "bounded_preview_admission",
+    "implementationAllowed": false,
+    "productSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "operationRunId": "gc-b6b-20261207T101227Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261207T101227Z",
+    "operationPlanSha256": "4a9bc7901d959534a9ab74576c11bdb1cd63648bef0cfe98113caabccaddd8f5",
+    "reviewDoesNotAuthorizeActivation": true,
+    "targetAdmission": {
+      "state": "bounded_preview_operation",
+      "visibleActionAllowed": true,
+      "requiresIndependentReviewResult": "IMPLEMENTATION_REVIEW_PASS",
+      "requiresFreshControlHashBinding": true
+    }
+  },
+  "findings": [
+    "Independently reviewed exact corrected V72 rebind 4a9bc7901d959534a9ab74576c11bdb1cd63648bef0cfe98113caabccaddd8f5 and all 37 r29 pins. The discarded registration with an extra reference key never admitted a launch. Cache-bound six-minute guard controls retained 1971 and 1678 ms; original limits and source-owner hashes retained.",
+    "V66 immutable browser evidence reused only for the reviewed diagnostic-only runner equivalence. Exact spent V71 product terminal, manifest, controller and durable claim form the predecessor.",
+    "Ordinal 10 / shared start 13 uses the same bounded recipient, a retained owned PTY and canonical absolute bridge. No separate request, retry, source substitution, or formal pass."
+  ],
+  "graphDelegationReviewed": true,
+  "reviewedStandingAttempt": {
+    "ordinal": 10,
+    "previous": {
+      "plan": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v71-reviewed.json",
+        "sha256": "7d9ebcdba78831146111b99d362560348d207c75455930766c0503175ed615d4"
+      },
+      "terminal": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T092058Z/preview-terminal.json",
+        "sha256": "b7c188d60303cdbf3b6c87e0359835ee82830ef97bf21ac2e562d386101384a2"
+      },
+      "controller": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T092058Z/controller-exit.json",
+        "sha256": "6468d78ed8fd974a8c9ac6505b4b18442b2fe369d2e7447011549940eb172148"
+      }
+    },
+    "changeEvidence": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-mapping-successor-user-approval.json",
+      "sha256": "1c6e3ab159c7778ea4a4fe76b38874d390936f86ca9a7f7ed6fae2ce52b66180"
+    }
+  },
+  "reviewedCorrectiveFiles": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "559743a238bb437da907e5eba609138ba1e8e644ec530d7f1c6ee36d1ac65818",
+    "services/local-runtime/navia_runtime/modules/media_companion/acquisition/audio_timing.py": "5f2bb158f75b3c6829a2e63fe30b01f54b14725fe935c15a466273aca6121efd"
+  }
+}

@@ -185,7 +185,7 @@ def _producer_record(private_root, task_id=TASK_ID):
     return producer.read_producer_diagnostic(private_root, task_id)
 
 
-def _run_pending_proof_case(tmp_path, *, context_provider, cache=None, observe=False):
+def _run_pending_proof_case(tmp_path, *, context_provider, cache=None, observe=False, **recorders):
     """Drive the REAL downloader once and return its producer facts."""
     from navia_runtime.modules.media_companion.acquisition.contracts import MediaIdentity
     from navia_runtime.modules.media_companion.acquisition.coordinator import (
@@ -203,6 +203,7 @@ def _run_pending_proof_case(tmp_path, *, context_provider, cache=None, observe=F
         source_producer_root=private_root,
         source_producer_identity_resolver=_producer_owner_tuple,
         audio_extraction_recorder=lambda **facts: None,
+        **recorders,
     )
     owner._sandbox.create(TASK_ID)
     identity = MediaIdentity("bilibili", "BV11fixture", "41828944992", "p1", 1, 1, 1.2)
@@ -309,6 +310,70 @@ def test_the_matched_no_fault_control_acquires_and_binds_the_real_proof(tmp_path
     assert entry is not None, "the real cache must hold the actual downloaded bytes"
     receipt = facts["cache"].acquisition_provenance(SOURCE_A, **proof_arguments(entry))
     assert receipt is not None, "the actual owners must bind the cache proof"
+
+
+@pytest.mark.parametrize(("failure", "refusal"), [
+    ("artifact_exception", "mapping_artifact_unavailable"),
+    ("proof_exception", "mapping_proof_failed"),
+    ("binder_exception", "mapping_cache_binding_failed"),
+    ("binder_refusal", "mapping_receipt_not_bound"),
+])
+def test_mapping_refusals_remain_distinct_through_the_acquisition(tmp_path, monkeypatch, failure, refusal):
+    from navia_runtime.modules.media_companion.acquisition import proof_context
+    from navia_runtime.modules.media_companion.acquisition.timeline_provenance import TimelineProvenanceError
+
+    entered = []
+    proof_failure = []
+
+    def unexpected(*args, **kwargs):
+        entered.append(failure)
+        raise OSError("synthetic payload must not leak")
+
+    def refused(*args, **kwargs):
+        entered.append(failure)
+        return False
+
+    if failure == "artifact_exception":
+        finalize = YtDlpMediaDownloader._finalize_mapping
+
+        def finalize_with_missing_artifact(owner, *args, **kwargs):
+            with monkeypatch.context() as mapping_patch:
+                mapping_patch.setattr(owner._sandbox, "private_path", unexpected)
+                return finalize(owner, *args, **kwargs)
+
+        monkeypatch.setattr(YtDlpMediaDownloader, "_finalize_mapping", finalize_with_missing_artifact)
+    elif failure == "proof_exception":
+        monkeypatch.setattr(proof_context, "finalize_acquisition_proof", unexpected)
+    else:
+        real_proof = proof_context.finalize_acquisition_proof
+
+        def observe_proof(*args, **kwargs):
+            try:
+                return real_proof(*args, **kwargs)
+            except TimelineProvenanceError as error:
+                proof_failure.append((error.code, error.cause, error.predicate_code))
+                raise
+            except Exception as error:
+                proof_failure.append(type(error).__name__)
+                raise
+
+        monkeypatch.setattr(proof_context, "finalize_acquisition_proof", observe_proof)
+        monkeypatch.setattr(MediaDownloadCache, "bind_acquisition_receipt",
+                            unexpected if failure == "binder_exception" else refused)
+    dispatched = []
+    facts = _run_pending_proof_case(
+        tmp_path, context_provider=lambda _task: dict(CONTEXT), observe=True,
+        consumption_recorder=lambda **kwargs: dispatched.append(kwargs),
+    )
+    assert entered == [failure], {"mapping": facts["record"]["stages"]["mapping_finalization"],
+                                  "proofFailure": proof_failure}
+    assert facts["artifact"] is not None and facts["error"] is None
+    stages = facts["record"]["stages"]
+    assert stages["pending_proof"] == {"outcome": "reached", "refusal": "none"}
+    assert stages["mapping_finalization"] == {"outcome": "refused", "refusal": refusal}
+    assert stages["callback_dispatch"] == {"outcome": "refused", "refusal": "callback_no_cache_provenance"}
+    assert dispatched == []
+    assert "synthetic payload" not in json.dumps(facts["record"])
 
 
 def _owned_direct_media(tmp_path):
@@ -738,10 +803,15 @@ def test_cache_lineage_is_per_source_generation_not_last_download(tmp_path):
 
 
 def test_cache_proof_migration_refuses_newer_shared_store_before_ddl(tmp_path):
+    from navia_runtime.modules.media_companion.task_store import _SUPPORTED_SCHEMA_VERSION
+
     path = tmp_path / "newer.sqlite3"
     with sqlite3.connect(path) as connection:
         connection.execute("CREATE TABLE media_outline_schema_versions(version INTEGER PRIMARY KEY, applied_at TEXT)")
-        connection.execute("INSERT INTO media_outline_schema_versions VALUES (6, 'owned-fixture')")
+        connection.execute(
+            "INSERT INTO media_outline_schema_versions VALUES (?, 'owned-fixture')",
+            (_SUPPORTED_SCHEMA_VERSION + 1,),
+        )
     before = path.read_bytes()
     with pytest.raises(MediaTaskStoreError) as rejected:
         MediaDownloadCache(tmp_path / "cache", path)

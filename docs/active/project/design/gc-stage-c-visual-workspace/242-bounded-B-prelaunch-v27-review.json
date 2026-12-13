@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "independent": true,
+  "result": "NOT_READY",
+  "snapshot": "242-bounded-B-prelaunch-v27-reviewed.json",
+  "snapshotSha256": "bd6b09fa5752b711feaac346ba8c4b6e5a16be88c5d796289970798b589c24a3",
+  "reason": "Durable sanitized attribution was only written after disposal; requires before-disposal sidecar and failure/ordering tests",
+  "noActualConsumption": true
+}

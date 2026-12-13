@@ -1,19 +1,27 @@
 # Stage C Feedback-First Route
 
-Authoritative current [roadmap](../v3-delivery-plan-2026-11-20.md) and
-[workflow spec](../development-workflow.spec.md). Machine permission remains
-[execution-control](../v3-execution-control.json); current P2 is paused, not PASS.
+Updated 2026-12-04 after v52 no-go. Authoritative current [roadmap](../v3-delivery-plan-2026-11-20.md),
+[workflow spec](../development-workflow.spec.md), and [risk-based preview policy](../v3-preview-acceptance.spec.md).
+Machine permission remains [execution-control](../v3-execution-control.json); current gate is
+`offline_design_required`, all external budgets are zero, and H-PREVIEW has not been delivered.
 
 ## Critical Path
 
-P2 exact interruption/expired retention -> concentrated actual cause -> only
-necessary admitted repair -> fresh machine-positive -> P3 independent content,
-sentinel and B7 -> P4 C0-C4 continuous development/acceptance -> P5 H-PREVIEW.
+P2 core handoff -> Stage C C0-C4 core-path evidence -> one concentrated
+PREVIEW-CORE admission -> P5 H-PREVIEW and feedback. The USER-selected route is
+one fresh order-5 full-C3 operation with at most one graph completion, shared
+synthesis-family cap 8 and retry 0; order-6 core is conditional on order-5
+publication, identity binding and cleanup. The current zero-budget gate does
+not authorize that operation. Formal six-source machine/host/sentinel/B7 and
+PREVIEW-FULL remain formal release duties, not blanket prerequisites to the
+bounded feedback preview.
 
-Valid P1 evidence is reused without unrelated full-suite reruns. Ordinary issues
-stay in one workpack; review final actual delta in one concentrated round. Existing
-required independent/safety gates remain. Optional partial preview needs an
-explicit USER scope decision and never counts as B6/StageC/E3 acceptance.
+
+Valid P1 evidence is reused only when source identity and digest still match.
+Ordinary issues stay in one workpack; review the final actual delta in one
+concentrated round. Existing preview-critical independent/safety gates remain.
+The USER-selected full-C3 preview is not a formal B6/Stage C/E3 acceptance and
+does not claim those exits.
 
 ## Stage C Scope Preserved
 
@@ -29,8 +37,9 @@ explicit USER scope decision and never counts as B6/StageC/E3 acceptance.
 - H-PREVIEW collects real USER feedback and a consolidated iteration, not a
   substitute for Stage E/E3 formal human signature.
 
-Lookahead source/case planning can run READ-ONLY while P2/P3 execute; it cannot
-write current product files, start another heavy test or implement C prematurely.
+Lookahead next-stage planning may be READ-ONLY. Actual product writes require
+the dynamic admitted scope; current source HOLD does not reopen on prose alone.
+No second writer or simultaneous heavy test.
 Stage D/E, R/K integration, original12-page matrix, V3-7 and final retrospective
 remain in the full plan. Privacy, identity, actual results, budgets, cleanup and
 content-quality rules cannot be traded for speed.

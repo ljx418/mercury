@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-workpack242-internal-diagnostic-design/v1",
+  "status": "OFFLINE_IMPLEMENTATION_INDEPENDENT_READY",
+  "owner": "Codex",
+  "purpose": "Preserve existing task-bound observation and wrapper causes for secondary preview source before disposal",
+  "sourceScope": [
+    "scripts/stage_b_b5_3/lib/source_observation.mjs",
+    "scripts/stage_b_b5_3/lib/secondary_qualification.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs"
+  ],
+  "testScope": [
+    "scripts/stage_b_b5_3/test/source_observation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs",
+    "scripts/stage_b_b5_3/test/source_observation_causal.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs"
+  ],
+  "architecture": [
+    "Mechanical extraction of runner observation constants, catalog loader, transport sanitizer and observation checks into one factory bound to productRoot",
+    "Factory preserves lazy once-per-owner catalog validation and original exact predicates; runner retains independent owner tuple and stage checks",
+    "Secondary v2 validates the already-bound stage projection plus observation via the same strict owner; binding booleans do not replace runner identity verification",
+    "v2 records observationAvailability valid/missing/invalid/unavailable and retains only validated observation; new live admission requires valid observation plus unchanged source-stage qualification",
+    "Historical v1 projector retains exact legacy stage-only semantics; no default observation or retrospective upgrade",
+    "Existing closeout and pre-disposal sidecar receive v2 through projectSecondaryQualification; no raw exception/text/identity body passthrough"
+  ],
+  "proof": [
+    "Extracted original predicates equivalent with current, legacy and malformed observation fixtures",
+    "Known catalog binds predicate, owner code and digest; missing/drifted catalog refused",
+    "Direct and wrapped failures remain distinguishable, not overwritten by outer generic failure",
+    "v1 C4 projection unchanged; v2 missing/invalid observation not admitted; foreign run or binding rejected",
+    "Actual file-to-closeout-to-sidecar before disposal retains v2 cause; controlled privacy/write failure still cleans exact root"
+  ],
+  "publicContractChange": false,
+  "runtimeProductChange": false,
+  "qualityOrBudgetChange": false,
+  "liveActionAllowedByThisDesign": false,
+  "oldDataReadAllowed": false,
+  "implementationReady": true,
+  "independentReview": {
+    "agentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+    "result": "OFFLINE_IMPLEMENTATION_READY",
+    "sourceObservationSha256": "075aae1b92c90233d19d79896015e4ec76889e84d61c9870cc10c5f223366a8c",
+    "runnerSha256": "04b98f1a95cda2ea3ee47f1186aaee6b090f8ebe927faacdc63f96ba71aedc48",
+    "secondarySha256": "04a60d5a0c58e04cfc6ecdaf3a9df2294dabec7c4b9e33465803b51c4fcc5b57",
+    "noncontributor": true,
+    "testsIndependentlyRerun": false,
+    "formattingOnlyConfirmedAgainstPriorReview": true
+  },
+  "actualQualification": { "focusedTests": 57, "actualRunnerTests": 3, "originalPredicateComparisonCases": 195, "allExitZero": true },
+  "preparationNegatives": ["Mechanical extraction initially omitted exactKeySet import", "Mechanical extraction retained one enclosing value.schemaVersion reference; corrected to the same explicit version argument"],
+  "historicalC4CauseStillUnknown": true,
+  "prospectivePrimaryExtensionAfterC5": {
+    "actualC5Cause": "UNKNOWN",
+    "disposedDataRead": false,
+    "sharedOwner": "projectSourceProducerDiagnostic",
+    "machineFields": ["sourceProducerDiagnostic", "sourceObservationAvailability"],
+    "focusedChecks": 47,
+    "consumerStillRequired": "A future reviewed media controller must explicitly include these machine fields in its versioned terminal report before persistAttribution; C5/v30 terminal is immutable",
+    "endToEndLiveProof": false,
+    "newMediaRetryAllowedByThisNote": false
+  }
+}

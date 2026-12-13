@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "navia-preview-package-source-freeze/v1",
+  "recordedAtUtc": "2026-11-30T14:50:53Z",
+  "independent": true,
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "qaSourceReady": true,
+  "mediaSourceReady": true,
+  "actualMediaVerdict": "媒体 SOURCE_READY。此前最后一项残留已闭合，限定 delta 未发现新的阻塞性缺陷。",
+  "implementationDispatch": "ctx_3e33ab8290fc",
+  "implementerTargetTests": 117,
+  "independentTestsRerun": false,
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b6cf360590f1c1132c92d549b44aebefecc70f6be4381d89b35be196c8fd2f87",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "fd501fc8b16afb129cf24583cee085b6646564d1d38aef873758358ec166a6e6",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "8b6f83f764010c29fb80e96b6ceba1608a4d846b1a469bd9e6d5451f9432bf0c",
+    "apps/chrome-extension/src/chatIntent.ts": "1a26aec58fa7767a4037208bd99feeed7e7b0232b92d4fd2db1f4c8cabf798b1",
+    "apps/chrome-extension/entrypoints/sidepanel/main.tsx": "790fe5caf7e86baeecfd5260522a40ee3166ebe57dbbc765e0359d004f08ed57",
+    "services/local-runtime/navia_runtime/runtime_profile.py": "26e3acf4529adeea0c3843dbb5a19cad4b37c9a7d44e170681c4e6ac8ad7cb31",
+    "services/local-runtime/navia_runtime/app.py": "5a2912f8fc3228cd776ead6cd2358ea0361911487b1f58c2a220b0b8ba44b9bb",
+    "scripts/stage_b_b5_3/web_preview_runtime.py": "143d935df70bb3f0cdb40d3d10a72bfe93af1472e08572fa634554565827f471",
+    "scripts/stage_b_b5_3/webpage_preview.mjs": "28e5edcca8f33b05c1d4c693d1d09adacdc0fbef51f5469223d21f6a60c9bfad"
+  },
+  "fullQualificationPassed": false,
+  "realModelOrBrowserPreviewPassed": false,
+  "stagePass": false
+}

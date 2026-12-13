@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-route-a-browser-custody-offline-closeout/v1",
+  "result": "OFFLINE_SOURCE_READY",
+  "independentReview": {
+    "role": "independent_noncontributor",
+    "agentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+    "result": "READY",
+    "liveActions": false
+  },
+  "reviewedPinsAtCloseout": {
+    "scripts/stage_b_b5_3/lib/browser_launch.mjs": "714ab808359a88fd42366f37f38606e6b84c92bd6583adc7908643cab1841a84",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "b10838b98a8618aac8262fed4d5cc27aaf351da3d2c27d8cc297f8150562b524",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "fbdadc5e128df1f8f4fc23cead35ca1cf8120b392694ec266c406d121b93f49c",
+    "scripts/stage_b_b5_3/test/b6l_browser_transport.node-test.mjs": "49d4ef381b3e3e67679161490e8905e67025149f1d51c6070271237c8acf314d",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "9989b3ccd42e6b8ee0193b76b0caa2e7a9d4ce8feae7cbf747811b86a7447d52",
+    "scripts/stage_b_b5_3/test/_fixtures/b6l_browser_scenario.mjs": "dff35fe26b5e2121e98e568ecdba7110c6f1847cac2e63f6b30712240e74b81b",
+    "scripts/verify_v3_execution_control.py": "0c2f9cbb6cc478018b01d8245c00a2cd8cbb6bfb52c0c05e718a0bd829b8788b",
+    "scripts/verify_v3_stage_packet.py": "7518c1f2586ea4d1cab989576d27fe8a07f718f5961f95f3eb92f14de12649dc",
+    "docs/active/project/design/v3-execution-control.json": "bc8aaa1b1a48d5a89c8ac89294f0e366aef75c31cc98b236b552230dc32f84dd",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "2d25603f00261cf557171e8fad3a7f5c96404c80a65e4d6431d82926af482c00",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "f7784e1a0f891b0b417164781221cec51a9306a848aacaa1f88f0b4ac9629dd6",
+    "docs/active/project/design/stage-c-route-a-v59-browser-custody-offline-scope.json": "29b264f9feb3630926650098348442fffa48c041309af2f4d0c9c65cc3ba434d",
+    "docs/active/project/design/stage-c-route-a-v59-browser-custody-workpack.md": "41aa261cb0eaca16ca93e5530774c58f090ece5a72b0cd471936823b0a4e4265"
+  },
+  "verification": {
+    "affectedNodeTests": 123,
+    "affectedNodeTestsFailed": 0,
+    "executionControlExitCode": 0,
+    "stagePacketExitCode": 0,
+    "gitDiffCheckExitCode": 0,
+    "processCases": "Production launch owner, receipt writer, phase guard, removal and public publisher; actual runner wiring statically reviewed."
+  },
+  "actualV59Cause": "UNKNOWN",
+  "v59ReplayAllowed": false,
+  "newLiveActions": 0,
+  "freshRunAuthorized": false,
+  "stagePass": false,
+  "nextAdmissionProposal": "docs/active/project/design/stage-c-route-a-v59-followup-admission.md",
+  "nextAdmissionProposalSha256": "a506209376994087249d20664fbebf64927beafeff8aae7ad0cc0f49e3535761"
+}

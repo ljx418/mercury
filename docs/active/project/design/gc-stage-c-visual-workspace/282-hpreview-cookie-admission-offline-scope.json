@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "navia-hpreview-cookie-admission-offline-scope/v1",
+  "basis": "docs/active/project/design/gc-stage-c-visual-workspace/281-hpreview-v55-execution-no-go.json",
+  "allowedFiles": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "72acdc672ea1b8d6448a794c9c8a4b92dca349569f278f02a004d1ce274b8d4f",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "083b7b83b605825bb5ec8aab483323bca754186fdb1bc819f8f681aff611184e",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "61137ab0b5d695f0b301b307e34bfecec347153b6da33b5f94aa5e5921b4b114",
+    "scripts/verify_v3_execution_control.py": "0cd3c2b09969a5c61a1b397886bee85aac11b0f65d7b5e7ef6e96237e19b9fb3",
+    "scripts/verify_v3_stage_packet.py": "4080232d2cc6664a88bfa5bd676f7bceb9caa03961cc0e3504a255a93e3f5cb1",
+    "docs/active/project/design/v3-execution-control.json": "e4be0252b30f8851c789d86e5bbf7404355abccb79410b1db18b2a4d9017bf7b",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "5b0ed460e0625152cdff103b93d8d44b360ec91299a18c6f6f5115406f8e767a",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "1bf084ed184817764267abd3e614e8e11a79b2e559989d6f01be2431ad51632c"
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 0
+  },
+  "offlineOnly": true
+}

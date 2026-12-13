@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "navia-audio-clock-proposed-shape-cases/v1",
+  "status": "PROPOSED_SHAPE_ONLY_NOT_BEHAVIOR_OR_BOUND_PRODUCTION_RECEIPTS",
+  "note": "Repeated hex hashes are synthetic shape values only. No production oracle uses these placeholders. Numeric example explicitly represents a positive gap, not harmless rounding.",
+  "cases": [
+    {
+      "schema": "audio-clock-receipt.schema.json",
+      "instance": {
+        "schemaVersion": "navia-audio-clock-receipt/v2",
+        "profileId": "decoded-pcm-nominal-clock/v2",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "sourceMediaSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "cacheEntryGeneration": "00000000-0000-4000-8000-000000000009",
+        "inputAudioObservationSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "outputAudioObservationSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "nativeSampleRate": 44100,
+        "nativeSamples": 2048,
+        "runs": [
+          {
+            "ordinal": 0,
+            "nativeStart": 0,
+            "nativeEnd": 1024,
+            "movieStart": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          },
+          {
+            "ordinal": 1,
+            "nativeStart": 1024,
+            "nativeEnd": 2048,
+            "movieStart": {
+              "numerator": "41",
+              "denominator": "1764"
+            }
+          }
+        ],
+        "resamplerIdentitySha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "recipeSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "outputFrameSequenceSha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "outputSampleRate": 16000,
+        "outputChannels": 1,
+        "outputFormat": "s16",
+        "outputSamples": 744,
+        "outputPcmSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "audioOutputSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "supportedVirtualEnd": {
+          "numerator": "512",
+          "denominator": "11025"
+        },
+        "nativeTailDuration": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "outputTailDuration": {
+          "numerator": "53",
+          "denominator": "882000"
+        }
+      },
+      "shapeValid": true
+    },
+    {
+      "schema": "mapping-receipt.schema.json",
+      "instance": {
+        "schemaVersion": "navia-mapping-receipt/v2",
+        "policyId": "bilibili-full-part-video-affine-audio-nominal/v2",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "pageIdentitySha256": "000000000000000000000000000000000000000000000000000000000000000b",
+        "selectedRepresentationSha256": "000000000000000000000000000000000000000000000000000000000000000c",
+        "inputTrackSha256": "000000000000000000000000000000000000000000000000000000000000000d",
+        "outputVideoSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "streamIndex": 0,
+        "inputTimeBase": {
+          "numerator": "1",
+          "denominator": "1000"
+        },
+        "outputTimeBase": {
+          "numerator": "1",
+          "denominator": "1000"
+        },
+        "inputOrigin": {
+          "numerator": "-1",
+          "denominator": "1"
+        },
+        "outputOrigin": {
+          "numerator": "-1",
+          "denominator": "1"
+        },
+        "sectionOffset": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "movieDuration": {
+          "numerator": "12",
+          "denominator": "1"
+        },
+        "packetCount": 12,
+        "inputPresentationSequenceSha256": "000000000000000000000000000000000000000000000000000000000000000e",
+        "outputPresentationSequenceSha256": "000000000000000000000000000000000000000000000000000000000000000e",
+        "samplePayloadSequenceSha256": "000000000000000000000000000000000000000000000000000000000000000f",
+        "transformClass": "identity",
+        "probeIdentitySha256": "000000000000000000000000000000000000000000000000000000000000000a",
+        "remuxIdentitySha256": "0000000000000000000000000000000000000000000000000000000000000010",
+        "audioStreamIndex": 1,
+        "audioTimeBase": {
+          "numerator": "1",
+          "denominator": "44100"
+        },
+        "audioOrigin": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "audioOutputSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "audioClockReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "shapeValid": true
+    },
+    {
+      "schema": "source-consumption-receipt.schema.json",
+      "instance": {
+        "schemaVersion": "navia-source-consumption-receipt/v2",
+        "sourceBindingId": "00000000-0000-4000-8000-000000000001",
+        "taskId": "media_task_11111111111111111111111111111111",
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "route": "portal_cache",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "cacheEntryGeneration": "00000000-0000-4000-8000-000000000009",
+        "sourceMediaSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "byteLength": 1000,
+        "createdAtUtc": "2026-11-04T00:00:00.000Z",
+        "expiresAtUtc": "2026-11-05T00:00:00.000Z",
+        "consentRevision": 1,
+        "dependencyGeneration": "depgen_0000000000000000000000000000000000000000000000000000000000000002",
+        "probeIdentitySha256": "000000000000000000000000000000000000000000000000000000000000000a",
+        "streamIndex": 0,
+        "timelineMapping": {
+          "kind": "affine-v1",
+          "streamIndex": 0,
+          "origin": {
+            "numerator": "-1",
+            "denominator": "1"
+          },
+          "sectionOffset": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "sourceDuration": {
+            "numerator": "12",
+            "denominator": "1"
+          },
+          "mappingReceiptSha256": "0000000000000000000000000000000000000000000000000000000000000006"
+        },
+        "audioClockReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "shapeValid": true
+    },
+    {
+      "schema": "audio-extraction.schema.json",
+      "instance": {
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "sourceMediaSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "cacheEntryGeneration": "00000000-0000-4000-8000-000000000009",
+        "audioOutputSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "schemaVersion": "navia-audio-extraction/private-v2",
+        "taskId": "media_task_11111111111111111111111111111111",
+        "audioClockReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "shapeValid": true
+    },
+    {
+      "schema": "evidence-audio-timing.schema.json",
+      "instance": {
+        "taskId": "media_task_11111111111111111111111111111111",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "cacheEntryGeneration": "00000000-0000-4000-8000-000000000009",
+        "dependencyGeneration": "depgen_0000000000000000000000000000000000000000000000000000000000000002",
+        "schemaVersion": "navia-evidence-audio-timing/v2",
+        "taskRevision": 1,
+        "audioClockReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "audioOutputSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "asrConsumptionSha256": "9999999999999999999999999999999999999999999999999999999999999999",
+        "evidenceCatalogSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence": [
+          {
+            "evidenceId": "mtr_00000000000000000000000000000000",
+            "inputIntervals": [
+              {
+                "startMs": 0,
+                "endMs": 46,
+                "segmentOrdinal": 0
+              }
+            ],
+            "nominalSourceSpans": [
+              {
+                "runOrdinal": 0,
+                "start": {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                "end": {
+                  "numerator": "256",
+                  "denominator": "11025"
+                }
+              },
+              {
+                "runOrdinal": 1,
+                "start": {
+                  "numerator": "41",
+                  "denominator": "1764"
+                },
+                "end": {
+                  "numerator": "2537",
+                  "denominator": "55125"
+                }
+              }
+            ],
+            "timestampStartMs": 0,
+            "timestampEndMs": 47,
+            "contentSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "asrResultBindingSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "validatedSegmentProjectionSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "shapeValid": true
+    },
+    {
+      "schema": "asr-result-binding.schema.json",
+      "shapeValid": true,
+      "instance": {
+        "schemaVersion": "navia-asr-result-binding/private-v2",
+        "resultKind": "primary_asr",
+        "taskId": "media_task_11111111111111111111111111111111",
+        "sourceIdentity": "portal:bilibili:fixture-media:fixture-unit:1",
+        "acquisitionRecordId": "mar_22222222222222222222222222222222",
+        "sourceSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "stagedSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "byteLength": 1488,
+        "validatedSegmentProjectionSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "segmentCount": 1,
+        "segments": [
+          {
+            "segmentId": "synthetic-0",
+            "startMs": 0,
+            "endMs": 46,
+            "contentSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      }
+    }
+  ]
+}

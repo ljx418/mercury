@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "status": "PROPOSED_NOT_ACTIVE",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/249-hpreview-offline-delivery-scope.md",
+  "priorDiagnosticProposal": "docs/active/project/design/gc-stage-c-visual-workspace/248-hpreview-task-terminal-scope-proposal.json",
+  "consumedOperation": {
+    "runId": "gc-b6b-20261204T083500Z",
+    "authorizationId": "authorization-hpreview-c3b-20261204T083500Z",
+    "retryAllowed": false
+  },
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs",
+    "scripts/stage_b_b5_3/lib/audit_finalizer.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "19616bf5b6fa08c67ffa47c004ec911dea65143c1b5d8c4c997175457be810d7",
+    "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "e2b2ba8b62dd6be3f2fea2478c0047679304c1ee1c7faf27b2ee48f4dffb3123",
+    "scripts/stage_b_b5_3/lib/audit_finalizer.mjs": "d4678347ef2ef6559bb11e7b9008dfbb1e0c50e631cde0dc3824d24c0eadf641",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "d596ecb4c54502557845f4862aeee800b8e78b62310e32ee166c7963fdfa7ccd",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "453cc6a2f73551456b006f68eeb61cfde445490bc8a38e01ae2a5346876c2595",
+    "scripts/stage_b_b5_3/test/b6t_stage_a_observation.node-test.mjs": "e4ec0d16c920f2fa06ab1b1a34f02435423112770c2a80f2055011db2da51994",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "ab9de1884a25591efc820007eafffb0bb91353d183cf8aabf53bc23c0df54f5f",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "99ad43ffacfc2f5fef13448b81b89ae17923bcdb8a5a5ee989ca0f42682d6081",
+    "scripts/verify_v3_execution_control.py": "5617fefaffaac35d803b3628c842758b99921b31ed29a8c94504917332e627e3",
+    "scripts/test_verify_v3_execution_control.py": "beaf60d006c673d615a2550f42d3f4b5a5aa763394d0bbd97a83f79f6f0aeb1a",
+    "scripts/verify_v3_stage_packet.py": "cded4fdd3804da870135f009d827d729485ab7072abff13bf38460b8720043b5",
+    "scripts/tests/test_verify_v3_stage_packet.py": "fb8e947b9d61c2c38966068c2f096ece38c0898762e6bc1a8a9ee0c23139bb93",
+    "docs/active/project/design/v3-execution-control.json": "a323622b5a4fe6b4f91702ad1a255d94a3abe0d9fde868474541db48a1cb42aa",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "bd6f8d483848ecdf26b81c25d997a0125a6a3ca2d7aec57030c4e5863ac85129",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "58a4afe6bfa9c1aea22714bf59128499fde9a515f2438f8a2fd1f418908175c0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "011b69e1441e49093891792b375ae94b0864aa6dc1ad0f98d0948531308d1939",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "a242d8344f01a0a2235d4446f840476a261f5ef8a33b17cce44e1d6d16b38bb5",
+    "docs/active/project/design/gc-stage-c-visual-workspace/247-hpreview-next-admission.md": "5c3f326748981bab106614a722bff9f8cf01b33f2f98c67298d0705d71596823",
+    "docs/active/project/design/gc-stage-c-visual-workspace/248-hpreview-task-terminal-scope-proposal.json": "5d77478b8232ffea018b74c682f54e1869b3f2e7a05aa12b5e0d3f59237451cb",
+    "docs/active/project/design/gc-stage-c-visual-workspace/249-hpreview-offline-delivery-scope.md": "19b8b19c2425c3168d6ea58a7a02e9ad848756f5e7d9bf4d246c567ff4fc4f26"
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": false,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "newOperationAllowed": false,
+  "requiredForActivation": [
+    "Independent scope and governance review of exact manifest bytes.",
+    "Exact control and Stage Packet binding with all external maxima including runtimeMaximum zero; both official validators must pass.",
+    "No wildcard path, live operation identity, or grant."
+  ]
+}

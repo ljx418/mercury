@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "navia-webpage-feedback-availability/v1",
+  "runId": "web-core-20261130T061913Z",
+  "observedAtUtc": "2026-11-30T06:33:22.179Z",
+  "observationOnly": true,
+  "candidate": false,
+  "stagePass": false,
+  "humanSignoff": false,
+  "operatorAliveAtObservation": true,
+  "phase": "awaiting-human-webpage-partial",
+  "feedbackReady": true,
+  "ready": true,
+  "fullWebpageAcceptanceComplete": false,
+  "chatStreamRequests": 4,
+  "providerHttpAttempts": "UNKNOWN",
+  "paidAllowanceClosed": true,
+  "sessionStopAtUtc": "2026-11-30T07:04:13.542Z",
+  "rows": [
+    {
+      "kind": "bilibili-page",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "isolation": true,
+      "sourceReturn": {
+        "status": "returned",
+        "reason": "verified_source_return",
+        "tabId": 90527738,
+        "documentUrlMatched": true,
+        "tabActive": true,
+        "windowProof": "single_window_fallback",
+        "pageUnmodified": true
+      }
+    },
+    {
+      "kind": "technical",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "model_stream_complete",
+      "question": "model_stream_complete",
+      "isolation": true,
+      "sourceReturn": {
+        "status": "returned",
+        "reason": "verified_source_return",
+        "tabId": 90527739,
+        "documentUrlMatched": true,
+        "tabActive": true,
+        "windowProof": "single_window_fallback",
+        "pageUnmodified": true
+      }
+    },
+    {
+      "kind": "news",
+      "loaded": true,
+      "captured": true,
+      "submitted": true,
+      "summary": "model_stream_complete",
+      "question": "model_stream_complete",
+      "isolation": true,
+      "sourceReturn": {
+        "status": "returned",
+        "reason": "verified_source_return",
+        "tabId": 90527740,
+        "documentUrlMatched": true,
+        "tabActive": true,
+        "windowProof": "observed_focused",
+        "pageUnmodified": true
+      }
+    },
+    {
+      "kind": "article",
+      "loaded": false,
+      "captured": false,
+      "submitted": false,
+      "summary": "not_exercised",
+      "question": "not_exercised",
+      "isolation": false,
+      "sourceReturn": {
+        "status": "not_exercised",
+        "reason": "not_exercised",
+        "tabId": null,
+        "documentUrlMatched": false,
+        "tabActive": false,
+        "windowProof": "unknown",
+        "pageUnmodified": null
+      },
+      "failureObservation": {
+        "schemaVersion": "navia-webpage-failure-observation/v1",
+        "phase": "navigation",
+        "localCode": "web_deadline",
+        "exceptionFamily": "error"
+      }
+    }
+  ],
+  "chatObservations": [
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261130T061913Z",
+      "sequence": 1,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 897,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    },
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261130T061913Z",
+      "sequence": 2,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 590,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    },
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261130T061913Z",
+      "sequence": 3,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 573,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    },
+    {
+      "schemaVersion": "navia-web-chat-observation/v1",
+      "runId": "web-core-20261130T061913Z",
+      "sequence": 4,
+      "phase": "finished",
+      "httpStatus": 200,
+      "done": true,
+      "error": false,
+      "fallback": false,
+      "deltaCharacters": 39,
+      "invalidStream": false,
+      "providerHttpAttempts": "UNKNOWN",
+      "errorCode": null,
+      "paidStopped": false,
+      "runtimeDiagnosticUnavailable": false
+    }
+  ],
+  "cleanupPending": true,
+  "rawStateSha256": "409e6fccb17a1720ac147e50a00dd1bab6e6aff2444d3c02eaa8d2853dcb3a4f"
+}

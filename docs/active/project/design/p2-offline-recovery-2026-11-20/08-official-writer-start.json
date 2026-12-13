@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-p2-official-writer-start/v1",
+  "date": "2026-11-20",
+  "dispatchId": "ctx_b38266dfc724",
+  "taskId": "task_08326884b9d8",
+  "runId": "run_1ea7a478c234",
+  "runCreated": true,
+  "state": "ready",
+  "agent": "claude",
+  "mode": "terminal",
+  "terminal": "term_fa4f1f53-78b3-4f77-aeda-13ad246a41f1",
+  "workspace": "0a696ba8-f5f5-4b60-8180-1962dd637b7b::C:\\workSpace\\navia",
+  "workCard": "05-claudecode-workpack.md",
+  "sourceScope": "NINE exact files; STATIC only",
+  "targetTestsActivated": false,
+  "liveActivated": false,
+  "backendRecoveryProven": false,
+  "workerDoneReceived": false,
+  "inputDeliveryFailuresPreserved": [
+    {
+      "attempt": "WSL absolute --spec-file path",
+      "exitCode": 1,
+      "phase": "local spec read before Run/Task binding",
+      "errorCode": "ENOENT",
+      "scopeChanged": false
+    },
+    {
+      "attempt": "documented stdin --spec-file -",
+      "exitCode": 1,
+      "phase": "WSL PowerShell bridge argument refusal",
+      "backendFailureOrQuota": false,
+      "scopeChanged": false
+    }
+  ],
+  "recovery": "wslpath verified canonical Windows spec-file path; same scope/default agent configuration; first effective official Run/Task",
+  "noOldTaskRestored": true,
+  "noModelOrKeyRouteChanged": true,
+  "goalComplete": false
+}

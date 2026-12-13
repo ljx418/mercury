@@ -2,7 +2,9 @@
 
 本文件规定剩余工作，**不是立即执行所有批次的授权**。开头历史 I1 阶段
 现已完成指定范围审查；当前事实以 execution-control 为准，不能由旧卡推断。
-近程调度统一执行 `07-stage-c-fast-path.md`：R→B→C→H-preview。
+近程预览按 `07-stage-c-fast-path.md` 执行：R→Stage C 核心路径→风险分级
+H-PREVIEW；正式 B6/B7 与 PREVIEW-FULL 保留为正式发布/Stage 出门义务，
+不作为所有预览反馈的默认前置。
 每批开始先核对 machine gate、授权、文件所有权及合同。
 各包补齐精确 case manifest 后连续完成，不逐文件停回用户。
 
@@ -95,7 +97,8 @@ B7 复算真实链路、分母、身份/哈希、请求/上传计数、review、
 
 ## 3. Stage C：工作台与最近人工预览
 
-前置 B7。C0 将现有 UI 与目标逐项对照；只冻结缺失接口/字段，不另造 TaskStore。
+依2026-11-21预览优先流程，C阶段开发不以前置B7为阻塞；正式C验收仍保留B7依赖。
+C0 将现有 UI 与目标逐项对照；只冻结缺失接口/字段，不另造 TaskStore。
 复用 `src/modules/media_companion/product/`、既有 vis-timeline/React Flow、
 MediaWorkspaceRouter/MediaWorkspaceShell/ComprehensionViews 与 runtimeClient。
 

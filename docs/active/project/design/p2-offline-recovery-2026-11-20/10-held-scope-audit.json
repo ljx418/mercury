@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "navia-p2-held-scope-audit/v1",
+  "atUtc": "2026-11-20T04:24:20.852Z",
+  "selected26": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/execution_closure.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "admittedDelta": true,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/attempt_harness.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6b_semantic_binding_diagnostic.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6d_balance_diagnostic.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6f_candidate_diagnostic.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_failure_evidence.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/structured_failure_evidence.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/verify_gc_b6b_source_proof_policy.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_refusal_predicates.json",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/diagnostics.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_chapter_diagnostics.py",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "admittedDelta": false,
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "admittedDelta": false,
+      "matched": true
+    }
+  ],
+  "protected8": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/timeline_provenance.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/remux_observer.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/acquisition/selected_download.py",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/source_producer_diagnostics.py",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6ae/PAYLOAD_MANIFEST.sha256",
+      "matched": true
+    },
+    {
+      "file": "docs/active/project/contracts/gc-b6b-source-proof/PAYLOAD_MANIFEST.sha256",
+      "matched": true
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6ae_c_selected_download.py",
+      "matched": true
+    }
+  ],
+  "heldNine": [
+    {
+      "file": "run_once.py",
+      "matched": true
+    },
+    {
+      "file": "recorder_test.py",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/candidate_flow.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/sequencer.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/lib/review_capture.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+      "matched": true
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+      "matched": true
+    }
+  ],
+  "allMatched": true,
+  "sourceWritesAllowed": false,
+  "targetTestsAllowed": false,
+  "liveAllowed": false,
+  "behaviorAcceptanceClaimed": false,
+  "reviewStillPending": true
+}

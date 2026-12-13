@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "navia-stage-c-preview-operation-correction/v1",
+  "id": "242-bounded-preview-operation-correction-2026-12-02",
+  "stage": "Stage C",
+  "owner": "Codex",
+  "phase": "implementation",
+  "purpose": "Complete the exact risk-v1 plan/control binding and a bounded order-5/order-6 preview operation supervisor without changing product contracts or product source.",
+  "allowedFiles": [
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v34-reviewed.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v34-independent-review.json",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-c3b-bounded-operation-2026-12-02/preview-terminal.json",
+    "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-c3b-bounded-operation-2026-12-02/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-grant-pruning-offline-proof-2026-12-02.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-preview-operation-correction-2026-12-02.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "permissions": {
+    "implementationAllowed": true,
+    "productSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": true,
+    "governanceChangesAllowed": "only to encode and test this exact offline preview-operation correction and bind the existing Stage Packet",
+    "contractChangeAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "localSyntheticTestsAllowed": true,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "installationAllowed": false,
+    "retryBudget": 0,
+    "reserveBudget": 0
+  },
+  "immutableBoundaries": {
+    "publicContracts": true,
+    "sourceFreeze": true,
+    "historicalEvidence": true,
+    "spentAuthorizations": true,
+    "disposedRootsAndData": true,
+    "providerRegistryAndBudgets": true,
+    "humanQualityClaims": true
+  },
+  "riskPolicy": {
+    "failedOrUnrunQualificationRemainsUnchanged": true,
+    "s5InferenceRemainsUnqualified": true,
+    "planOrTestPassDoesNotGrantVisibleAction": true,
+    "onlyFinalCurrentControlMayEnableTheSelectedFreshOperation": true
+  },
+  "offlineCorrectionOutcome": {
+    "status": "IMPLEMENTED_AND_INDEPENDENTLY_REVIEWED_OFFLINE",
+    "scope": "Future bounded-operation public terminal only: persist the primary task-bound source producer diagnostic after the existing sanitizer, without changing source qualification, provider budgets, contracts, or any consumed evidence.",
+    "implementation": {
+      "file": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+      "sha256": "f9a968811015e6bcfa2f75fce05e358fdbec8ab82d36adecf198d6ff54e079e2",
+      "terminalSchema": "navia-hpreview-bounded-terminal/v2",
+      "legacyV1ValidationPreserved": true
+    },
+    "tests": {
+      "file": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "sha256": "c3926bcd742a412f1e4ea996e735da0318bc8fc643fdf916e438ad9199193f64",
+      "command": "timeout 120s node --test scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+      "exitCode": 0,
+      "passed": 37,
+      "failed": 0
+    },
+    "independentReview": {
+      "reviewer": "Copernicus",
+      "agentId": "01a23666-41aa-7cd2-83a3-fcb10b82f34e",
+      "contributor": false,
+      "result": "IMPLEMENTATION_REVIEW_PASS_FOR_EXACT_CURRENT_CODE_AND_TEST_HASHES",
+      "implementationSha256": "f9a968811015e6bcfa2f75fce05e358fdbec8ab82d36adecf198d6ff54e079e2",
+      "testSha256": "c3926bcd742a412f1e4ea996e735da0318bc8fc643fdf916e438ad9199193f64",
+      "legacyNoGoTerminalAndManifestReadback": true,
+      "permissionScopeReviewedOfflineOnly": true,
+      "stagePass": false,
+      "liveActionAuthorized": false
+    },
+    "preservation": {
+      "consumedNoGoTerminalBytesUnchanged": true,
+      "consumedNoGoManifestUnchanged": true,
+      "disposedRootsOrDataRead": false,
+      "newLiveOperationRun": false,
+      "productSourceOrContractChanged": false
+    },
+    "remaining": "The consumed operation's exact producer-stage diagnostic cannot be recovered from deleted private data; its public terminal remains an honest no-go. A future operation requires a separately current control and fresh bound identity; this correction does not authorize one or permit retry."
+  }
+}

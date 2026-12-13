@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "navia-hpreview-handoff-fresh-admission-proposal/v1",
+  "proposal": 292,
+  "status": "PENDING_USER_APPROVAL",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW",
+  "basis": [
+    "docs/active/project/design/gc-stage-c-visual-workspace/290-hpreview-v57-execution-no-go.json",
+    "docs/active/project/design/gc-stage-c-visual-workspace/291-hpreview-runner-cookie-handoff-correction.md",
+    "docs/active/project/design/gc-stage-c-visual-workspace/286-hpreview-fresh-delegated-admission.md"
+  ],
+  "proposedOfflineWriteSet": [
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/test_verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "scripts/tests/test_verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "61f79adab88c76d31a3e3b65030861e0ce65b027e6586bc6bb4a510273ef0643",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "81a02020f2f5a2da23774a179bb5389014e30fc50b3f139a952a2dc9c2ccc02a",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "b5fda1d6aa2d5f5e4338834946476b531be95189c72d44f44315ddd3e0b16ef8",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "2533aeb1a533fda0d67f1ec17b952272ca2f7c2ae7b155d243b785baf28880a4",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "be9f214711b094e1beb40a40d23ff3905367dee274aac7b9c4023e3e228dbd45",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "4c62bb4e7943fa2a68747d1b2717f04b831c489bf72bfb761855614192a8e63e",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "bb94b1a343ffbb774ec1d1bcd36eb941e9901d7e112cbf185cff47bb787b1de4",
+    "scripts/verify_v3_execution_control.py": "a51296d49f38a3c7a690fcb6813bf972b982bb7538347db515c47145c7e99c45",
+    "scripts/test_verify_v3_execution_control.py": "5ca52d5cf004cc2f7415d111089e2926bbe2fe5c572ae51c40777f5626e25bb1",
+    "scripts/verify_v3_stage_packet.py": "e6571bdfa5fb71ff58528978b59955addf2f97f408642fcf3138d4acc43617d7",
+    "scripts/tests/test_verify_v3_stage_packet.py": "9b64706416a2bb7fecfdc4536c7615b4a630734539bfee5a43ecbec411e03814",
+    "docs/active/project/design/v3-execution-control.json": "e878e4d5b0769cf0b106910fdab2b451ae04363a0a5bde0daf3f320e9e7ba6f0",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "fd791af648c6387cb08e366992694f79fd33e7f2c53f0022ba896aef2d0f4700",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "69055eb78c57bd4fb87602a707f447d767fa35352939202d1b74f9ffaefeaeb0",
+    "docs/active/project/design/gc-stage-c-visual-workspace/290-hpreview-v57-execution-no-go.json": "99c8ea95828a167246f427bc31101ed4a87ecbec466bc8f191158440925f2e4c",
+    "docs/active/project/design/gc-stage-c-visual-workspace/291-hpreview-runner-cookie-handoff-correction.md": "15b62fdba2ccb297dfb7e6a8d85b8529e8190194ab4c58e92ab5de62ca34c558",
+    "docs/active/project/design/gc-stage-c-visual-workspace/286-hpreview-fresh-delegated-admission.md": "314e3338c00e1334e193d85d4f85f547cf86dfd0fc8cbe3f37eec249280e9fed"
+  },
+  "offlineExternalActionsMaximum": 0,
+  "newRunIdentity": null,
+  "timeWindow": null,
+  "liveActivated": false,
+  "previousRun": "gc-b6b-20261206T045645Z",
+  "previousApproval": 286,
+  "replayAllowed": false,
+  "proposedFreshRunsMaximum": 1,
+  "preserve286OperationBounds": true,
+  "proposedChanges": [
+    "Bind runner Cookie handoff to existing owned cutoff and stop, distinguish closed refusal categories, and exercise late but admissible startup through the real process owners. Preserve the one content read and facts-only preflight.",
+    "Bind a distinct single-use approval to the existing delegated order-5 UI confirmation; do not reuse or reset the real v57 or 286 claims.",
+    "After independent review and current gate binding, run order 5 full then conditional order 6 core. Preserve 8 requests per source, graph at most one for order 5 and zero for order 6, one bound Cookie read, two media tasks and downloads, existing 8 GiB floor, 30-minute ceiling, zero retries, substitute, reserve or concurrency. Screen the desktop C0-C4 evidence; preserve actual no-go and clean up."
+  ],
+  "approvalPhrase": "批准 292：按清单离线修复并复核交接，再按原预算与边界执行一次全新受托双视频验证，留存桌面脱敏证据。"
+}

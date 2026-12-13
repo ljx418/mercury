@@ -1,4 +1,5 @@
 import {
+  isMediaSeekToken,
   MEDIA_COLLECT_CONTEXT_MESSAGE_TYPE,
   MEDIA_READ_PLAYBACK_MESSAGE_TYPE,
   MEDIA_SEEK_MESSAGE_TYPE,
@@ -27,6 +28,7 @@ export type MediaSeekReceipt = {
   pageIdentityMatched: boolean;
   observedAt: string;
   failureCode: string | null;
+  failurePhase?: "tab_binding" | "target_validation" | "command" | "observation";
 };
 
 export type MediaDisplaySeekReceipt = {
@@ -42,6 +44,11 @@ export type MediaDisplaySeekReceipt = {
 
 export type MediaDisplayWorkspaceReader = (taskId: string) => Promise<MediaDisplayWorkspace | null>;
 
+const SEEK_OBSERVATION_TIMEOUT_MS = 3_000;
+const SEEK_OBSERVATION_INTERVAL_MS = 100;
+const SEEK_LOCATED_TOLERANCE_MS = 2_000;
+const SEEK_OBSERVATION_DEADLINE = Symbol("seek observation deadline");
+
 export class MediaJumpbackController {
   constructor(private readonly readWorkspace?: MediaDisplayWorkspaceReader) {}
 
@@ -50,7 +57,12 @@ export class MediaJumpbackController {
     const match = await this.boundPortalTab(binding);
     if (!match) return null;
     try {
-      return await this.message<MediaPlaybackSnapshot>(match.tab.id!, { type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE });
+      // The EXPECTED SOURCE IDENTITY travels with the read: the playback
+      // position of another source is never read as the position of this
+      // one.
+      return await this.message<MediaPlaybackSnapshot>(match.tab.id!, {
+        type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: sourceIdentity,
+      });
     } catch {
       return null;
     }
@@ -59,25 +71,53 @@ export class MediaJumpbackController {
   async seek(sourceIdentity: string, requestedMs: number, origin: MediaJumpbackOrigin): Promise<MediaSeekReceipt> {
     const binding = parseSourceIdentity(sourceIdentity);
     const match = await this.boundPortalTab(binding);
-    if (!match) return blocked(origin, requestedMs, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE");
+    if (!match) return blocked(origin, requestedMs, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE", "tab_binding");
     const { tab, context } = match;
     if (!Number.isInteger(requestedMs) || requestedMs < 0 || requestedMs > Math.round(context.durationSeconds * 1000)) {
-      return blocked(origin, requestedMs, "V3_MEDIA_SEEK_INVALID", true);
+      return blocked(origin, requestedMs, "V3_MEDIA_SEEK_INVALID", "target_validation");
     }
+    let failurePhase: "command" | "observation" = "command";
     try {
-      await this.message<MediaPlaybackSnapshot>(tab.id!, { type: MEDIA_SEEK_MESSAGE_TYPE, seconds: requestedMs / 1000 });
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      const playback = await this.message<MediaPlaybackSnapshot>(tab.id!, { type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE });
-      const observedMs = Math.round(playback.currentTimeSeconds * 1000);
-      const deltaMs = Math.abs(observedMs - requestedMs);
+      // The EXPECTED SOURCE IDENTITY is sent at the final content bridge
+      // boundary: the player may only receive a command for the source that
+      // the bound portal tab really shows.
+      const token = await this.sendSeek(tab.id!, sourceIdentity, requestedMs / 1000);
+      failurePhase = "observation";
+      // A seek command is issued exactly once. Player time can settle after
+      // the command acknowledgement, so observe it for a bounded interval
+      // instead of treating the first stale playback sample as final.
+      const deadline = Date.now() + SEEK_OBSERVATION_TIMEOUT_MS;
+      let playback: MediaPlaybackSnapshot | null = null;
+      let observedMs = 0;
+      let deltaMs = Number.POSITIVE_INFINITY;
+      do {
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 0) {
+          if (playback) break;
+          throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+        }
+        // A receiver refusal always propagates, even if it arrives at the deadline.
+        const observed = await withObservationDeadline(this.observeSeek(tab.id!, sourceIdentity, token), remainingMs);
+        if (observed === SEEK_OBSERVATION_DEADLINE || Date.now() >= deadline) {
+          if (playback) break;
+          throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+        }
+        playback = observed;
+        observedMs = Math.round(playback.currentTimeSeconds * 1000);
+        deltaMs = Math.abs(observedMs - requestedMs);
+        if (deltaMs <= SEEK_LOCATED_TOLERANCE_MS) break;
+        const waitMs = deadline - Date.now();
+        if (waitMs <= 0) break;
+        await new Promise((resolve) => setTimeout(resolve, Math.min(SEEK_OBSERVATION_INTERVAL_MS, waitMs)));
+      } while (Date.now() <= deadline);
       return {
         origin, requestedMs, observedMs, deltaMs,
-        outcome: deltaMs <= 2000 ? "located" : "fallback",
+        outcome: deltaMs <= SEEK_LOCATED_TOLERANCE_MS ? "located" : "fallback",
         pageIdentityMatched: true, observedAt: playback.observedAt,
-        failureCode: deltaMs <= 2000 ? null : "V3_MEDIA_SEEK_DELTA_EXCEEDED",
+        failureCode: deltaMs <= SEEK_LOCATED_TOLERANCE_MS ? null : "V3_MEDIA_SEEK_DELTA_EXCEEDED",
       };
     } catch (error) {
-      return blocked(origin, requestedMs, failureCode(error), true);
+      return blocked(origin, requestedMs, failureCode(error), failurePhase);
     }
   }
 
@@ -147,12 +187,11 @@ export class MediaJumpbackController {
     // The UI identity is a detached snapshot. Re-read the authenticated head
     // after portal/hash awaits; comparing the snapshot to itself is not a fence.
     if (!await currentWorkspaceMatches()) return displayBlocked(origin, "V3_MEDIA_PAGE_IDENTITY_INCOMPLETE");
+    let token: string;
     try {
-      await this.message<MediaPlaybackSnapshot>(tab.id!, {
-        type: MEDIA_SEEK_MESSAGE_TYPE, seconds: converted.seconds, expectedSourceIdentity: sourceIdentity,
-      });
+      token = await this.sendSeek(tab.id!, sourceIdentity, converted.seconds);
     } catch (error) {
-      // The COMMAND itself failed: it was never accepted.
+      // No valid acknowledgement was received; the command must not be retried.
       const receipt = displayBlocked(origin, failureCode(error));
       receipt.targetSha256 = targetSha256;
       return receipt;
@@ -161,9 +200,7 @@ export class MediaJumpbackController {
     let observationError: unknown;
     try {
       await new Promise((resolve) => setTimeout(resolve, 150));
-      playback = await this.message<MediaPlaybackSnapshot>(tab.id!, {
-        type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: sourceIdentity,
-      });
+      playback = await this.observeSeek(tab.id!, sourceIdentity, token);
     } catch (error) {
       observationError = error;
     }
@@ -195,6 +232,20 @@ export class MediaJumpbackController {
     };
   }
 
+  private async sendSeek(tabId: number, sourceIdentity: string, seconds: number): Promise<string> {
+    const value = await this.message<{ seekToken?: unknown } | undefined>(tabId, {
+      type: MEDIA_SEEK_MESSAGE_TYPE, seconds, expectedSourceIdentity: sourceIdentity,
+    });
+    if (!isMediaSeekToken(value?.seekToken)) throw new Error("V3_MEDIA_PLAYBACK_UNAVAILABLE");
+    return value.seekToken;
+  }
+
+  private observeSeek(tabId: number, sourceIdentity: string, token: string): Promise<MediaPlaybackSnapshot> {
+    return this.message<MediaPlaybackSnapshot>(tabId, {
+      type: MEDIA_READ_PLAYBACK_MESSAGE_TYPE, expectedSourceIdentity: sourceIdentity, observeSeek: true, seekToken: token,
+    });
+  }
+
   private async boundPortalTab(binding: { mediaId: string; playbackUnitId: string; partIndex: number }): Promise<{ tab: chrome.tabs.Tab; context: MediaPageContext } | null> {
     const tabs = await chrome.tabs.query({ currentWindow: true });
     for (const tab of tabs) {
@@ -224,10 +275,11 @@ function parseSourceIdentity(value: string): { mediaId: string; playbackUnitId: 
   return { mediaId: match[1], playbackUnitId: match[2], partIndex: Number(match[3]) };
 }
 
-function blocked(origin: MediaJumpbackOrigin, requestedMs: number, code: string, matched = false): MediaSeekReceipt {
+function blocked(origin: MediaJumpbackOrigin, requestedMs: number, code: string,
+  failurePhase: NonNullable<MediaSeekReceipt["failurePhase"]>): MediaSeekReceipt {
   return {
     origin, requestedMs, observedMs: 0, deltaMs: Math.max(0, requestedMs), outcome: "blocked",
-    pageIdentityMatched: matched, observedAt: new Date().toISOString(), failureCode: code,
+    pageIdentityMatched: failurePhase !== "tab_binding", observedAt: new Date().toISOString(), failureCode: code, failurePhase,
   };
 }
 
@@ -247,4 +299,14 @@ function displayBlocked(origin: MediaJumpbackOrigin, code: string): MediaDisplay
 function failureCode(error: unknown): string {
   const candidate = error instanceof Error ? error.message.split(":", 1)[0] : "V3_MEDIA_PLAYBACK_UNAVAILABLE";
   return candidate.startsWith("V3_MEDIA_") ? candidate : "V3_MEDIA_PLAYBACK_UNAVAILABLE";
+}
+
+function withObservationDeadline<T>(promise: Promise<T>, timeoutMs: number): Promise<T | typeof SEEK_OBSERVATION_DEADLINE> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<typeof SEEK_OBSERVATION_DEADLINE>((resolve) => {
+      timer = setTimeout(() => resolve(SEEK_OBSERVATION_DEADLINE), timeoutMs);
+    }),
+  ]).finally(() => { if (timer !== undefined) clearTimeout(timer); });
 }

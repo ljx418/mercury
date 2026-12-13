@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "navia-hpreview-bounded-terminal/v6",
+  "runId": "gc-b6b-20261211T035404Z",
+  "authorizationId": "authorization-hpreview-c3b-20261211T035404Z",
+  "planSha256": "b4fb80eeb05d019639467e72ae45c07c96104c8d4d06f4486e0756e2589bf109",
+  "reviewSha256": "36559130f039d8c92accd6174cae35f0da8728e198544d7c9f2b38ba3efa17f5",
+  "registrySha256": "9c2da2f4c4c16fc94e1e0d7dfc9362ab1177d2db53f63d4af5a81a44795c9454",
+  "sources": [
+    {
+      "order": 5,
+      "bvid": "BV1HTbi6LERi",
+      "disposition": "failed",
+      "failureCode": "B6_RUNNER_UNEXPECTED_FAILURE",
+      "requestCount": 2,
+      "attemptCount": 1
+    },
+    {
+      "order": 6,
+      "bvid": "BV1qM9fB8Eb2",
+      "qualified": false,
+      "artifactBound": false,
+      "requestCount": null,
+      "attemptCount": null
+    }
+  ],
+  "primarySourceAttribution": {
+    "qualified": true,
+    "observationAvailability": "valid",
+    "diagnostic": {
+      "schemaVersion": "navia-media-source-producer-diagnostic/v6",
+      "binding": {
+        "taskIdMatched": true,
+        "sourceIdentityMatched": true,
+        "acquisitionMatched": true
+      },
+      "stages": {
+        "pending_proof": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "mapping_finalization": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "callback_dispatch": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "qualification": {
+          "outcome": "reached",
+          "refusal": "none"
+        },
+        "write_completion": {
+          "outcome": "reached",
+          "refusal": "none"
+        }
+      },
+      "observation": {
+        "descriptorState": "ready",
+        "lastObservationPhase": "complete",
+        "exceptionFamily": "none",
+        "causeClass": "none",
+        "enteredCount": 1,
+        "completedCount": 1,
+        "transport": {
+          "readState": "read",
+          "byteCount": 6788735,
+          "payloadClass": "success_envelope",
+          "wrapperFailure": null
+        }
+      }
+    }
+  },
+  "toolIdentityDiagnostics": [],
+  "permissionFieldDiagnostics": [
+    {
+      "field": "permissionNamed",
+      "outcome": "unavailable"
+    },
+    {
+      "field": "permissionHost",
+      "outcome": "unavailable"
+    }
+  ],
+  "mediaTaskTerminal": null,
+  "graphOutboundRequests": 1,
+  "limits": {
+    "primarySynthesisAndGraphRequests": 8,
+    "secondarySynthesisRequests": 8,
+    "graphCompletionsMaximum": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0
+  },
+  "actionLedger": {
+    "sourceAttempt": 2,
+    "browserLaunchAttempt": 1,
+    "chromeLaunch": 1,
+    "visibleWindow": 1,
+    "runtimeStart": 1,
+    "cookieInjection": 28,
+    "focusEvent": 3,
+    "mediaTask": 2,
+    "runtimeSynthesize": 1,
+    "providerCall": 3,
+    "displayOperation": 1,
+    "decodeAttempt": 6,
+    "pngPublished": 6,
+    "download": 0,
+    "import": 0,
+    "audioOutput": 0,
+    "tabCaptureAction": 0,
+    "sourceCompletion": 0
+  },
+  "actionLedgerIntegrityKnown": true,
+  "requestTotalsKnown": false,
+  "previewReadyObserved": false,
+  "previewPredicate": {
+    "primarySourceQualified": true,
+    "primaryArtifactBound": true,
+    "primaryDisplayCaptured": true,
+    "primaryFullEverReady": true,
+    "secondaryCoreEverReady": false,
+    "pairEverReady": false,
+    "completeMediaFeedbackEverReady": false,
+    "graphCompletions": 1,
+    "graphCleanupKnown": true,
+    "layoutDragged": true,
+    "layoutReopened": true
+  },
+  "graphOutcome": {
+    "terminal": "published",
+    "failureCode": null,
+    "cleanupState": "complete"
+  },
+  "operationSucceeded": false,
+  "previewWindowIntact": false,
+  "failureCode": "B6_CANDIDATE_SEQUENCER_FAILED",
+  "preflightPassed": true,
+  "ownedBrowserScratchRemoved": true,
+  "ownedRootRemoved": true,
+  "resourceFacts": {
+    "observed": true,
+    "checks": 82,
+    "initialAvailableBytes": 15474733056,
+    "minimumAvailableBytes": 15067058176,
+    "reserveBreached": false,
+    "deadlineExceeded": false,
+    "runnerOwnershipVerified": true,
+    "sigtermSent": false,
+    "sigkillSent": false,
+    "terminalObserved": true,
+    "browserIdentityVerified": true
+  },
+  "browserIdentityVerified": true,
+  "candidate": false,
+  "stagePass": false,
+  "semanticReviewPerformed": false,
+  "s5InferenceQualified": false,
+  "finishedAtUtc": "2026-12-11T04:03:27.623Z"
+}

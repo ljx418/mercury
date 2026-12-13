@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-order6-runtime-startup-offline-result/v1",
+  "status": "offline_ready",
+  "registrationSha256": "c94a6c312db30a16e248a5ec9b520cc40fe3536349945e5086563772991b51db",
+  "spentRunCauseRemainsUnknown": true,
+  "offlineReproduction": {
+    "loopbackOnly": true,
+    "nonRootNoCapabilities": true,
+    "procIpv4RouteLineCount": 0,
+    "rtnetlinkIpv4AllTablesEmpty": true,
+    "readyAccepted": false,
+    "parentCode": "ready_ipc_lost",
+    "childCode": "confinement_refused",
+    "observedExitCode": 1
+  },
+  "correctedPhysicalControl": {
+    "throughActualNodeSpawnAndPythonApp": true,
+    "browserBindingTestDoubleOnly": true,
+    "testsPassed": 17,
+    "testsFailed": 0,
+    "correctListener": {"childCode": "ready_sent", "readyAccepted": true, "observedExitCode": 1, "claimSent": false},
+    "wrongListenerInode": {"childCode": "listener_refused", "parentCode": "ready_eof", "appRootUntouched": true, "observedExitCode": 1},
+    "ownedProcessesExited": true,
+    "ownedRootRemoved": true
+  },
+  "guardedRuntimePytest": "not_run_original_guard_authority_unavailable",
+  "review": {
+    "independent": true,
+    "reviewerAgentId": "01a2683c-9920-74a1-ae7b-3e929b9d6baf",
+    "result": "READY",
+    "reviewedSha256": {
+      "scripts/stage_b_b5_3/order6_local_qualification.py": "1f82d1713ba3daf40b1f32acebbc5e4a6574f470fac1871ba6c6d0ebcbbc9708",
+      "scripts/stage_b_b5_3/order6_transport_diagnostic.mjs": "0dfdbb162e51145db74f6dd9e0aead594e96f808d25aed096702bb550c17fbd9",
+      "scripts/stage_b_b5_3/test/order6_transport_diagnostic.node-test.mjs": "f495425383b3aa81bb6052440ec288f319289f3e61ccef632b05d3bd3011cddb",
+      "services/local-runtime/navia_runtime/modules/media_companion/acquisition/order6_diagnostic.py": "fe7d871f077fad6371637a8fdc617c880d5cadec1e6eeffca46615861ca0ddac",
+      "services/local-runtime/tests/test_v3_yt_dlp_downloader.py": "2943bb3250b0092d8a432bbde9a2cdab2185ac8b82d6b73e3327efe618f9bea2"
+    }
+  },
+  "effects": {"browserStarts": 0, "userCookieReads": 0, "realWebNavigations": 0, "realMediaTasks": 0, "providerRequests": 0, "graphRequests": 0, "brokerRequests": 0, "privateClaims": 0},
+  "browserQualificationPassed": false,
+  "realOrder6Performed": false,
+  "dualPreviewDelivered": false,
+  "activatesAnyOperation": false
+}

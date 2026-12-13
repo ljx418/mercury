@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "navia-hpreview-v68-preparation-scope-review/v1",
+  "result": "READY_TO_REQUEST_EXACT_OFFLINE_REGISTRATION",
+  "reviewerRole": "independent_noncontributor",
+  "reviewerAgentId": "01a24a09-e6ee-7181-aa17-4b987d4c218b",
+  "independent": true,
+  "scope": {
+    "path": "docs/active/project/design/stage-c-route-a-v68-preparation-scope-proposal.json",
+    "sha256": "6b61df7a9349b5a18ffd3e0bc56428cd207f02984ba7e885a2378be5bc741796"
+  },
+  "workcard": {
+    "path": "docs/active/project/design/stage-c-route-a-v67-synthesis-refusal-design.md",
+    "sha256": "2d4c588782056ddf61c34b3a55d1ddfdeabcbef09647ae7f8199c43cb38f1893"
+  },
+  "findingsClosed": [
+    "Exact offline diagnostic owners, both layers of tests and registration records are named.",
+    "One receipt bound before dispatch to one intended successor with an explicit freshness window; diagnostic and candidate count separately.",
+    "One bound metadata snapshot with no fallback to the original store.",
+    "Minimal receipt written only after observed child exit and cleanup."
+  ],
+  "successorRemainsClosedIfSnapshotBoundaryCannotBeEnforced": true,
+  "scopeRegistered": false,
+  "implementationAuthorized": false,
+  "liveActions": false,
+  "diagnosticLaunchAuthorized": false,
+  "candidateLaunchAuthorized": false
+}

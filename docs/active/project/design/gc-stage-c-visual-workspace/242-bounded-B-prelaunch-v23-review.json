@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v23-reviewed.json",
+  "snapshotSha256": "2b56d2a20a990058c3375d1f4fb778ead88e89293cd89f62af95742b0b647d80",
+  "closureSha256": "4e45f74af0dc8c60dccc68a49142d5b616fd656ccd92f3c44f62b5c4370e95b7",
+  "runId": "gc-b6b-20261128T112445Z",
+  "bootstrapReceiptSha256": "65e4a272848612c810717e37b1ee3d21cad67e669f96b4520961e2b8a27813ba",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "6ede23334fc1fcb369cc5de7947095bce0da08085f17119f856b09022b1d83a5"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "7e6c1be080b4071138302327b94bedcc1160619bcd93ac29fedc9b8b68408552"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "controllerSha256": "0813484f415edaafd241fc0e662cff84b2fd3d236bccd6dd3920a98923703618",
+  "admissionChecksSha256": "ef15d15ad3bcfaa71011a89684dc2dd4c4765452f555bf2d7cef07400623a3d4",
+  "atUtc": "2026-11-28T11:38:02.133Z",
+  "executionEvidence": "Actual noncontributor SOURCE/TEST and prelaunch READY after consolidated corrections. Reported core51/native54/S5controls2/R89/build0/capturefixture9 and parentcurrent-vs-ever7 accepted; no private read, rerun or network by reviewer. SecondaryUI byte/journal proof not B6 capture9; all formal gates open.",
+  "remainingCondition": "Refresh currentgovernancepins then actual governing/direct/throwing checks before original11:50:09.358Z.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

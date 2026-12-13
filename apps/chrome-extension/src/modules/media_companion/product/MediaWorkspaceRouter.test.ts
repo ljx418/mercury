@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaChapterPath, mediaTaskPath, resolveMediaWorkspaceRoute, selectedMediaChapter } from "./MediaWorkspaceRouter";
+import { mediaChapterPath, mediaTaskPath, mediaWorkspaceSelection, resolveMediaWorkspaceRoute, selectedMediaChapter } from "./MediaWorkspaceRouter";
 
 const taskId = `media_task_${"1".repeat(32)}`;
 const evidenceId = `mev_${"2".repeat(32)}`;
@@ -36,6 +36,19 @@ describe("MediaWorkspaceRouter", () => {
     expect(resolution?.ok && resolution.route.kind).toBe("outline");
     expect(selectedMediaChapter(hash)).toBe(chapterId);
     expect(selectedMediaChapter(mediaTaskPath(taskId, "outline") + "?chapter=invalid")).toBeNull();
+  });
+
+  it("owns the selection of the current hash", () => {
+    const chapterId = `chapter_${"a".repeat(16)}`;
+    const hash = mediaChapterPath(taskId, chapterId);
+    expect(mediaWorkspaceSelection(hash)).toEqual({ hash, taskId, chapterId });
+    expect(mediaWorkspaceSelection(mediaTaskPath(taskId, "outline"))).toEqual({
+      hash: mediaTaskPath(taskId, "outline"), taskId, chapterId: null,
+    });
+    expect(mediaWorkspaceSelection(mediaTaskPath(taskId, "outline") + "?chapter=not-a-chapter").chapterId).toBeNull();
+    expect(mediaWorkspaceSelection("#/knowledge/workspaces/ws_default/sources")).toEqual({
+      hash: "#/knowledge/workspaces/ws_default/sources", taskId: null, chapterId: null,
+    });
   });
 
   it.each([

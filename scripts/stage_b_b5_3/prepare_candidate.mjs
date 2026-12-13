@@ -162,6 +162,13 @@ if (flow.preflightReceipt) {
     { mode: 0o600 },
   );
 }
+if (flow.preflightFailure) {
+  fs.writeFileSync(
+    path.join(evidenceRoot, "00-production-preflight-failure.json"),
+    `${JSON.stringify(flow.preflightFailure, null, 2)}\n`,
+    { mode: 0o600, flag: "wx" },
+  );
+}
 
 console.log(JSON.stringify({
   prepared: flow.steps.some((step) => step.step === "prepare" && step.ok === true),

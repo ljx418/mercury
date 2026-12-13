@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v21-reviewed.json",
+  "snapshotSha256": "cf261a279c31431fa7b47945ac56193948aa751ed19e451f1b38c5dac0519998",
+  "closureSha256": "b881b1f7b0711801b8f5d155364d58ed84424c0a552b330354fec3d2221678a8",
+  "runId": "gc-b6b-20261128T031509Z",
+  "bootstrapReceiptSha256": "67e964e87f38e97d923ee69dba55be1ac71cbe412ba0e6fc3c94aee3a4cac7f1",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "89bb4df8caca3f3feedc3232c31607ce091f51abb7b18c74b706d903002c7879"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "5b0d250ddcd0e0fd68ad46679ee34c5f46e47780e465c8c6f2d79286d09fe79e"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "controllerSha256": "14c7e5787904f4d4632cbb22247ccf5a4a18863b8612ae37db41866e857ffe7c",
+  "admissionChecksSha256": "ed44b96884ee988c021e9e844886ae0325af0829ef28d902a3c6348403870466",
+  "atUtc": "2026-11-28T03:21:52.010Z",
+  "executionEvidence": "Actual noncontributor scoped-v4 source/test/prelaunch review. Reported actual scoped212/H17/DATA4/newR89/seal720/capture9/NoSecretsmetadata accepted; no private raw read or independent rerun. Same B22 native54/S5controls2/build0 and only45 unchanged old source pins reused. Real scoped-wire behavior unknown.",
+  "remainingCondition": "Actual governance/direct and throwing prerequisite checks before original reviewed admission window, no probe/retry/key/model switch",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

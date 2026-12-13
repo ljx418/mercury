@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "navia-hpreview-display-admission-offline-scope/v1",
+  "consumedRunId": "gc-b6b-20261206T131250Z",
+  "standingWindow": {
+    "startsAtUtc": "2026-12-06T12:20:12Z",
+    "endsAtUtc": "2026-12-07T00:20:12Z",
+    "maximumRealRuns": 100
+  },
+  "activeRealRunsAllowed": false,
+  "objective": "Preserve the display correction and independently bind the consumed v63 order-5 refusal in both standing admission verifiers. Distinct files and writers. No real operation or relaxed gate.",
+  "priorExecutionEvidence": {
+    "same": true,
+    "sha": "f15d2508ec89c8f3c07005bc39743c455fb348c8da8e0ad1c83a1e35655a2f28",
+    "entries": [
+      {
+        "relative": "scripts/stage_b_b5_3/lib/display_capture.mjs",
+        "sha256": "38591074ed3c9ccf51789d1f49d232efabc8a769d4940a28043234591040fdb5",
+        "byteCount": 77023
+      },
+      {
+        "relative": "scripts/stage_b_b5_3/lib/review_bundle.mjs",
+        "sha256": "dfff005d0d3fc118a7f3d778c369ea15262185370e699d2b0e3862ad3768d3fc",
+        "byteCount": 45564
+      }
+    ]
+  },
+  "allowedProductFiles": [],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/lib/display_capture.mjs",
+    "scripts/stage_b_b5_3/lib/review_bundle.mjs",
+    "scripts/stage_b_b5_3/test/b6ae_c_takeover_capture.node-test.mjs",
+    "scripts/stage_b_b5_3/test/b6ae_c_display_manifest.node-test.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "docs/active/project/design/stage-c-route-a-v63-display-offline-scope.json",
+    "docs/active/project/design/stage-c-route-a-v63-display-claude-workpack.md",
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256",
+    "docs/active/project/design/stage-c-route-a-hpreview-outcome-workpack.md",
+    "docs/active/project/design/stage-c-route-a-v63-admission-offline-scope.json",
+    "scripts/test_verify_v3_execution_control.py"
+  ],
+  "displayScope": {
+    "path": "docs/active/project/design/stage-c-route-a-v63-display-offline-scope.json",
+    "sha256": "df23666ef5c27a181b75fd8359a8fd9289ad4bc66df08a4c0a3b64c797e7652c"
+  }
+}

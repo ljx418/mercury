@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "navia-hpreview-post-v108-operator-role-migration-review/v1",
+  "reviewer": "independent-noncontributor",
+  "reviewedArtifacts": [
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "sha256": "c2e60c7740e334638a7936c8a23a0297a240d9e14bd33e87dccf7b5bc1d506e5"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+      "sha256": "62c0b3c9b29706a7c45269661c34e5578230391afac546bb33d9aba84c2712e4"
+    },
+    {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+      "sha256": "3ca160e99153b77778a018959ca468eba0cf72a68734f5dc34abf0963fa90e40"
+    }
+  ],
+  "predecessorComparison": {
+    "postV107Approval": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v107-combined-approval.json",
+    "postV108Approval": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json"
+  },
+  "verdicts": {
+    "A_shapeParity": "PASS_WITH_ADDITION。postV108 合并批准（9 键）严格镜像 postV107 合并批准（8 键）：schemaVersion / scope / predecessorCloseout / strictSyntheticQualification / offlineExternalActionsAllowed / activatesAnyOperation / conditionalExecutionApproved / finalIndependentReviewRequired 全部保留，未删除、未改名、顺序与类型一致（两个布尔均仍为 false/false/true/true）。唯一新增键为 operatorRoleMigration{path,sha256}，由申请文件第 27 行『操作者角色迁移』与迁移记录 machineBinding.controlKey=postV108OperatorRoleMigration 双重正当化。注意两代批准都没有批准人身份或决定时间字段（属前代既有缺口，非本包新增）。连带约束：新增加的键会破坏 harness 里 readV107Successor 的精确 8 键等值断言（preview_v79_successor.mjs:2436-2439），因此新分支必须写成精确 9 键断言，而不是放宽旧分支。",
+    "B_sha256Integrity": "PASS。我用 sha256sum 亲自重算了申请文件、迁移记录、合并批准，以及它们引用的每一个文件。申请文件第 4/35 行（V108 收尾 2733c789…、strict 合成资格 5a5c6bb2…）、第 33 行（一次性验收授权 73d6467d…）、第 46-54 行（9 个启动前引用）全部逐字命中磁盘实际摘要；合并批准里的 4 个 sha256（scope c2e60c77…、predecessorCloseout 2733c789…、strictSyntheticQualification 5a5c6bb2…、operatorRoleMigration 62c0b3c9…）全部命中。迁移记录本身不含 sha256 字段，故无可校验项。附加核验：concept_graph.py 当前摘要 58d50ba8… 与 strict 合成资格 sourceSha256 相同，strict 原样复用在当前树上成立；order6Supplement03LiveCloseout.result 摘要 2d543aa3… 与磁盘一致。未发现任何 MAJOR 摘要不符。",
+    "C_authorityTruthfulness": "PARTIAL。真实且无越权的一面：迁移记录不改写、不重签任何冻结记录（V79–V108 的 plan/review/intent/closeout/envelope/approval 仍写 Codex），externalActionsAllowed=false，未新增任何外部动作授权，未退还任何预算或计数，未复活任何已消费身份（V108 operationSlotSpent/localSlotSpent=true、retryAllowed=false 保持），notAuthorized 列表明确排除 public release/deployment/私传/人签/换凭据/换 Provider/扩预算/并发重试/重放 V108/order-6 与双视频额度互换；唯一写入者是 ClaudeCode（我作为独立复核方不写任何产品文件）。问题有三处：(1) 授权链仍写 Codex —— 本次条件执行所依赖的两份活的 USER 授权 v3-standing-acceptance-authorization-2026-12-13.json 与 v3-order6-five-additional-diagnostics-2026-12-13.json 都写着 realOperator: \"Codex\"；迁移记录既未修改它们（正确，修改会污染活授权），也未规定新 envelope/decision 必须记录迁移后的真实操作者并绑定迁移引用，运行时签名/收据就有冒用冻结操作者身份的风险。(2) authorityBasis.verbatimSource = \"user_turn_in_current_session_transcript\" 在仓库内不可机检：全仓检索 \"Navia-ClaudeCode主控\" 只命中被审的这两个产物本身，没有任何仓库内记录承载该 USER 交接原文，本复核无法离线确认交接文本确实包含所引述的四句限制。(3) decidedAtUtc \"2026-12-13T00:00:00Z\" 是当日零点的人工时间，不是交接实际时刻（仓库既有惯例见 standing acceptance 的 expiryBasis），未标注为保守占位。结论：迁移的方向与边界表述是诚实的、不扩权，但把它绑定进两份控制与后续 envelope 的机制未定义，见 F1/F2/F3。",
+    "D_offlineScopeConfinement": "PASS_WITH_GAPS。范围确实限定在离线：无新增产品入口（apps/chrome-extension/** 与 services/local-runtime/** 明确排除）、无新下载管道、无新 HTML 生成器（lib/human_preview.mjs、lib/preview_desktop_delivery.mjs 不变）、无真实浏览器/下载/Provider/Cookie 动作（第 17 行要求 Runtime、浏览器桥接入口与公开产品合同不变）；控制登记只涉及两份控制、Stage Packet 的 stage-control.json 与 PAYLOAD_MANIFEST.sha256 以及本包材料。与工作卡的偏差处理是自洽且保守的：工作卡 §一 建议把『每 ordinal 一组布尔开关』改为 ordinal 驱动查表，申请文件第 21-23 行明确不采用，改为纯增量 postV108 兄弟分支，并以『旧分支字节不变、旧断言不改』作为等价性论据——这是更小的回归面，理由成立。缺口三处：(1) 范围声明只针对 JS 旗标梯，但两份 Python 校验器本来就带 ordinal 硬表（STATIC_DUAL_ORDINALS、static_admission_key、MOUNTED_STANDING_PREDECESSORS、Stage Packet 的 ordinal 表），仍须逐 ordinal 扩展，偏差说明没有承认这一点，容易让人误以为 Python 侧无需结构性改动；(2) 第 51-54 行的启动前引用表列出 scripts/tests/test_verify_v3_stage_packet.py（Stage Packet 校验器 1012 行测试套件），但第 15 行 E 组的唯一写入范围只含 scripts/test_verify_v3_execution_control.py，未含该 Stage Packet 测试文件，而 D 组改动 Stage Packet 校验器几乎必然要动它；(3) A 组列出的 8 个新函数未覆盖必备接线（isMountedStandingSuccessor、mountedStandingPrevious、readV79Successor 分派）。",
+    "E_verifierCompatibility": "FAIL_AS_WRITTEN_可按下列行号定点修复。基线已实测：当前 python3 -B scripts/verify_v3_execution_control.py 退出 0（V3 execution control OK），python3 -B scripts/verify_v3_stage_packet.py 退出 0（V3 stage packet OK）。但按『nextClaudeCodeGate 翻成 status=offline_scoped_correction / kind=codex_scoped_offline_correction + 新控制键 + 新 V108_OFFLINE_PROFILES 元组』登记后，现有校验器不会接受未加改动的注册，具体拒绝/误处理点如下（均为文件:行）：scripts/verify_v3_execution_control.py:7931-7933（coordinate.state 必须改为 offline_scoped_correction，现为 offline_design_required）与 :9366（coordinate.state 必须等于 gate.status）；:7934-7937（kind/owner/status，其中 owner 硬编码 == \"Codex\"）；:7939-7959（expected_flags：implementationAllowed、testFixtureChangesAllowed 必须为 true，claudeDispatchAllowed 由 relative 集合推导，新范围路径不在集合内故必须 false）；:7978-7981（新 profile 必须进 V108_OFFLINE_PROFILES 才能被分派，否则落空到通用分支并在 :8025-8034 的路径白名单失败）；:7850-7900 的 harness_files 字典对新 key 走 .get(key, []) 得到空表，配合 :7903-7904 会要求 allowedHarnessFiles == [] 且 harnessSourceChangesAllowed 为 false，与 A/B/C 组要改 3 个 harness 文件直接冲突；:7912-7913 的 productSourceChangesAllowed 由『不在 readonly/runtime_ready/real_transport/projection/claim/supplement 之列即 True』推导，新 key 会被迫取 true，与范围第 58 行冻结产品源码相矛盾；:7906（allowedProductFiles 必须等于登记记录的 allowedProductFiles）、:7907-7910（allowedGovernanceFiles 精确列表不含迁移记录与本复核记录）、:7911（entrypoint 必须等于 allowedTestFiles[0]）、:7918-7924（V108_OFFLINE_ACTIVE_FIELDS 与 browserQualificationAdmission 约束）、:9384-9388（新 key 入 data 后 gate 必须 status=offline_scoped_correction 且 correctionScope 精确等于新范围路径）。scripts/verify_v3_stage_packet.py:97-99（同样硬编码 gate.kind 与 gate.owner == \"Codex\"）、:112-116（packet 必须新增该 registration_key 并镜像 v108PreviewCloseout）、:155-157（必须镜像 V107_OFFLINE_PROJECTION_FIELDS 与 entrypoint 等）、:445-472（ordinal 表无 45，新一代会 KeyError）、:718-721（previousPlan == V108_PREVIOUS[\"plan\"] 无分支，本地资格阶段无法投影）。更关键的是 Python 侧的代际阶梯会静默错绑：:4401 的 `qualification = data.get(\"v107StrictQualification\") if ordinal in (43, 44) else ...` 对 ordinal 45 会落到 v99StrictQualification，而不是本代应有的 v108StrictQualification；:4590-4591 的 static_admission_key 对 45 直接 KeyError；:4619-4621 与 :4641 的静态准入路径/文件名绑定只对 (43,44) 生效，ordinal 45 会放行任意路径；:4541 的 64-pin 可执行冻结比对只对 ordinal 44 存在；:4861-4877 与 :5441 的 ordinal 上下界与投影路径表只到 44。JS 侧同样需要接线：preview_v79_successor.mjs:483-484（isMountedStandingSuccessor 必须含 isV108Successor）、:485-492（mountedStandingPrevious 必须映射 ordinal 45 → V108_PREVIOUS）、:2546-2553（readV79Successor 需新增 postV108 分派且与既有 postVxx 互斥）、:2436-2439（新分支的精确 9 键批准断言）、:2454（新 envelope 的 allowedEffects 必须与前代 V108 envelope 逐字相等）；qualify_post_v74_chromium.mjs 与 bounded_human_preview_operation.mjs 中 postV107 旗标梯需按 :161-172/:243-267/:300/:461/:480/:656-660/:741/:783-785 与 :1025-1031/:1090-1091/:1155-1161/:1238-1239/:1273-1291/:2009-2010/:4882 逐处新增兄弟判定。结论：本次登记在现有校验器下不可直接通过；扩展是增量的、可证的，但必须逐条落位并补齐 45 号 ordinal 的绑定强度。",
+    "F_generationNaming": "PASS。代际换算已用代码事实锁定而不是靠命名推断：isV107Successor = ordinal 44（preview_v79_successor.mjs:456），该分支产出的静态准入文件名为 242-hpreview-v108-dual-static-admission.json、pin proof 为 242-hpreview-v108-execution-pin-proof.json（:452-453），Python 侧 read_static_admission 断言 schemaVersion == f\"navia-hpreview-v{ordinal + 64}-dual-static-admission/v1\"（:4624），即 ordinal + 64 = 代号：44 → V108，故新后继 ordinal 45 → V109，函数名 isV108Successor，静态准入键 postV108StaticAdmission，文件前缀 242-hpreview-v109-*，意图 schema navia-hpreview-v108-successor-intent/v1（与工作卡 §A 完全一致）。申请文件第 11 行给出的 8 个新函数（readClosedV108PreviewBasis / readV108Successor / readV108SnapshotPinProof / v108ExecutionPinsMatch / readV108StrictQualification / v108ControlMatches / v108LocalPlanPinsMatch / isV108Successor）与 V107 同构分支逐名对应，其中 V108 前缀指前代代号（对应 V107 分支里的 V107 前缀指 V107 前代），一致无 off-by-one；标题『V108 后继』、控制键 postV108*、范围包名 post-v108 三者同指 postV108 包（= 产出 V109）。唯一风险是表述可读性：申请文件没有一句写出『本代 = V109』，读者可能把 postV108 误读为 V108 本身。",
+    "G_noOverstatement": "PASS_WITH_GAPS。未发现把未做的验证写成已通过：申请文件第 3 行自述『待登记，未授权实施或启动』，第一组是范围+验收标准而非通过声明，第二组是条件式而非承诺式，全文无『已通过/已验证/已完成』类断言；合并批准保留 conditionalExecutionApproved 与 finalIndependentReviewRequired 两个真值但 offlineExternalActionsAllowed/activatesAnyOperation 均为 false；迁移记录 stagePass=false、formalStagePassClaimed=false、外部动作预算为零。已核实的引用事实均成立：V108 收尾的 operationSlotSpent/localSlotSpent/retryAllowed 与磁盘一致；order-6 补充第 3 槽确为 realTransportReached=true、ownedRootRemoved=true、dualPreviewDelivered=false（242-hpreview-order6-supplement-03-live-result.json，且以 order6Supplement03LiveCloseout 绑定进两份控制）；双视频额度映射（browser 1 / cookie 1 / provider 16 / publicMetadata 2 / sources 两项 / retries 0、maximumStarts {total:2,localQualification:1,dualPreview:1}）与 V108 envelope 的 allowedEffects 逐字段相同，未扩张；strict 合成资格 5a5c6bb2… 的 sourceSha256 与当前 concept_graph.py 摘要一致，原样复用成立。缺失的前置条件（相对『同一次审批下的条件执行』）：(1) 新 envelope/decision 必须声明迁移后的真实操作者并绑定迁移引用，否则条件执行仍以 realOperator=Codex 的授权链署名（见 C 与 F3）；(2) standing acceptance 的 validationPackages 只枚举 order6TransportDiagnostic / dualHumanPreview / formalV3，没有 localQualification 包，零数据本地浏览器（browser 1）的效果额度没有可指名的 USER 包条目，须写明它是 dualHumanPreview 的零凭据前置并绑定；(3) 新 envelope 的 notBefore/expiresAt 必须落在 standing acceptance 的 effectiveExpiryUtcCeiling 2027-01-11T16:00:00Z 内且 session 长度 ≤30 分钟（V108 的 dual session 为 18 分钟，可作同形状先例），并须与 V108 envelope 的 allowedEffects 逐字相同（harness :2454）；(4) 本地资格收据必须全新（工作卡 F3 已证 V108 的 86 个 sourcePins 中 5 个已漂移，含 extension_fixture.mjs、两份校验器与其 Python 测试、yt_dlp.py），且必须是 navia-hpreview-standing-local-receipt/v1 四件套；(5) 扣账只走 previewAttemptStorePath() 的既有四槽，新 decisionId 产生新命名空间，after-<V108 收尾 sha256> 与 after-<新本地收据 sha256> 两键必须新建、不得复用 V108 槽，部分预留视为已消费；(6) 本复核记录与迁移记录必须以 path+sha 绑定进两份控制与 Stage Packet 后才算『已迁移』，否则停在离线范围。"
+  },
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "question": "E",
+      "file": "scripts/verify_v3_execution_control.py",
+      "line": 7912,
+      "summary": "validate_v108_offline_scope 的 productSourceChangesAllowed 由『新 key 不属于 readonly_fixture/runtime_ready/real_transport/projection/runtime_claim/supplement 即 True』推导。新 postV108 后继 profile 不在这些集合内，因此新门会被强制要求 productSourceChangesAllowed=true；而申请文件第 58 行明确冻结 apps/chrome-extension/**、services/local-runtime/**、lib/human_preview.mjs、lib/preview_desktop_delivery.mjs 与公开产品合同。若实现者为通过校验而置 true，控制即谎报允许产品源码变更；若置 false，校验直接拒绝登记。",
+      "requiredCorrection": "在 validate_v108_offline_scope 中为新 profile 增加显式 product-frozen 分支（参照 validate_v107_offline_scope:7724-7725 的 `productSourceChangesAllowed is False`），使新登记可以且必须声明产品源码冻结；不得通过放宽既有分支来实现。同时把 allowedProductFiles 明确置 []。"
+    },
+    {
+      "severity": "MAJOR",
+      "question": "E",
+      "file": "scripts/verify_v3_execution_control.py",
+      "line": 7850,
+      "summary": "harness_files 字典以 .get(key, []) 取值（:7900），新 postV108 profile key 未登记即得到空表；配合 :7903（allowedHarnessFiles == registration.allowedHarnessFiles == harness_files）与 :7904（harnessSourceChangesAllowed is bool(harness_files)），新门会被要求 allowedHarnessFiles == [] 且 harnessSourceChangesAllowed=false，而范围 A/B/C 组要求改 preview_v79_successor.mjs、qualify_post_v74_chromium.mjs、bounded_human_preview_operation.mjs 三个 harness 文件。",
+      "requiredCorrection": "为新 profile key 在 harness_files 字典中显式登记这 3 个 harness 文件（并同步 registration.allowedHarnessFiles 与门上的 allowedHarnessFiles/harnessSourceChangesAllowed=true），使离线实现范围在机器上可检；既有 key 的条目一字不动。"
+    },
+    {
+      "severity": "MAJOR",
+      "question": "E",
+      "file": "scripts/verify_v3_execution_control.py",
+      "line": 4401,
+      "summary": "双视频 strict 资格选择写死 `data.get(\"v107StrictQualification\") if ordinal in (43, 44) else data.get(\"v99StrictQualification\") if ordinal >= 36 else ...`。ordinal 45 不在 (43,44) 内，将静默取到 v99StrictQualification 而不是本代应有的 v108StrictQualification（即 V108 收尾 strictSyntheticQualification = 5a5c6bb2… 那一份），造成 strict 图谱路由绑错凭据且不报错。",
+      "requiredCorrection": "把 ordinal 45 纳入本代 strict 资格分支并改取 data[\"v108StrictQualification\"]（其值应等于 V108 收尾的 strictSyntheticQualification 引用）；同时核对 :4541 的 64-pin 可执行冻结比对需要为 ordinal 45 建立以 V108 本地计划为基准的等价检查（工作卡 F3 已列 5 个漂移文件）。"
+    },
+    {
+      "severity": "MAJOR",
+      "question": "E",
+      "file": "scripts/verify_v3_execution_control.py",
+      "line": 4621,
+      "summary": "read_static_admission 仅在 `if ordinal in (43, 44)` 时校验静态准入记录的 path（:4621-4623），validate_v105_final_static_projection 的候选 plan/review 文件名绑定同样只对 (43,44) 生效（:4641）。ordinal 45 会跳过这两处路径绑定，等于把新一代的静态准入与最终候选文件名校验静默丢弃。",
+      "requiredCorrection": "为 ordinal 45 增加等强度的 path 与文件名绑定（期望 242-hpreview-v109-dual-static-admission.json、242-hpreview-v109-dual-static-projection.json、242-bounded-B-prelaunch-v1090-*.json / v109-*.json），并补 static_admission_key(45) == \"postV108StaticAdmission\"（:4590-4591 目前会 KeyError）与 :5441 的投影路径表条目。"
+    },
+    {
+      "severity": "MAJOR",
+      "question": "E",
+      "file": "scripts/verify_v3_execution_control.py",
+      "line": 7935,
+      "summary": "validate_stage_c_scoped_correction 要求 gate.owner == \"Codex\"（scripts/verify_v3_stage_packet.py:98 同），这是硬编码字符串相等，不接受任何绑定的角色迁移记录；validate_implementation_owner（:144-191）只在 status == \"offline_implementation_awaiting_claudecode\" 时调用（:9441-9443），在 offline_scoped_correction 路径上完全不起作用，因此当前没有任何一行会把迁移记录与门绑定起来。若登记时把 owner 改成 ClaudeCode，两份校验器立即拒绝；若保持 Codex，则门继续宣称 Codex 是主控，而迁移记录宣称 Codex 不再操作。本包三份产物都未说明登记时 owner 字段到底取什么、迁移引用如何被机器绑定。",
+      "requiredCorrection": "在范围内做出并写明二选一的显式决定：(a) 保持 gate.owner == \"Codex\" 作为冻结的权威标签，并新增一条校验：当门为 postV108 后继登记时，必须存在 path+sha 绑定的 postV108OperatorRoleMigration 控制键，且其内容 invariants（externalActionsAllowed=false、stagePass=false、formalStagePassClaimed=false、frozenRecordsUnchanged=true、requiresIndependentReview=true）逐项成立；(b) 或把 owner 检查改成有界接受——仅当绑定迁移记录存在且其 invariants 通过时接受 owner == \"ClaudeCode\"，其余情况仍只接受 \"Codex\"。禁止把 owner 检查改为接受任意新字符串（那是对既有分支的一般性放宽）。"
+    },
+    {
+      "severity": "MAJOR",
+      "question": "C",
+      "file": "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+      "line": 9,
+      "summary": "条件执行所依据的两份活的 USER 授权都写着 realOperator: \"Codex\"（本文件第 9 行，docs/active/project/design/v3-order6-five-additional-diagnostics-2026-12-13.json 第 14 行同）。迁移记录不改写它们是对的（改写活授权本身是污染），但也没有规定新 envelope/decision/收据必须记录迁移后的真实操作者并绑定迁移引用。结果是 ClaudeCode 以 Codex 的授权链发起真实浏览器与 Provider 动作，属于对冻结操作者身份的冒用，正是迁移记录 notAuthorized 声称要避免的情形。",
+      "requiredCorrection": "在新包材料中写明并在实现中执行：新的 navia-preview-standing-user-decision/v1 与 navia-preview-authority-envelope/v1 必须记录迁移后的真实操作者角色，并按 path+sha 绑定 postV108OperatorRoleMigration；两套校验器必须对该操作者字段与迁移引用做一致性检查（例如操作者字段变化时必须有绑定迁移记录），使冒用 Codex 身份在机器上不可通过。冻结的 USER 授权文件保持原字节不改写。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "G",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+      "line": 15,
+      "summary": "authorityBasis.verbatimSource 写为 \"user_turn_in_current_session_transcript\"，所引述的交接内容（职责移交不扩权、当前门 offline_design_required、外部动作为零、冻结记录真实操作者仍写 Codex、需变更时核对交接与现行控制并独立复核）在仓库内没有任何承载物：全仓检索 \"Navia-ClaudeCode主控\" 仅命中被审的这两份产物本身。本复核因此无法离线确认交接原文。",
+      "requiredCorrection": "把 USER 交接的逐字摘录（或其 path+sha 绑定的抄件）纳入本包材料并在两份控制中绑定，使 authorityBasis 可被独立机检；在此之前，authorityBasis 只能标注为『会话自述，待 USER 原文绑定』。同时明确：本包不因该迁移获得任何新外部权限。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "C",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+      "line": 5,
+      "summary": "decidedAtUtc \"2026-12-13T00:00:00Z\" 是当日零点的人工时间戳，作为『决定时刻』会被读成真实交接时刻；仓库既有惯例（v3-standing-acceptance-authorization-2026-12-13.json 的 expiryBasis）明确记录了『精确消息时间不可得』并使用保守上界，本记录未采用同样标注。",
+      "requiredCorrection": "改为显式标注为保守占位（例如 decidedAtUtc 保持不变但加 decidedAtUtcBasis: \"conservative_day_start_placeholder\"，或直接引用 standing acceptance 的 expiryBasis 措辞），避免被当成精确时刻用于任何窗口计算。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "D",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "line": 21,
+      "summary": "偏差说明只针对 JS 的『每 ordinal 一组布尔开关』旗标梯，但两份 Python 校验器本来就带等价的 ordinal 硬表（STATIC_DUAL_ORDINALS :1797、static_admission_key :4590-4591、MOUNTED_STANDING_PREDECESSORS :1823-1840、Stage Packet ordinal 表 :445-472 与 :718-721）。工作卡 §一 原本的查表重构覆盖 3 个 JS + 2 个 Python，本包声明『不采用跨代重构』时只解释了 JS 侧，容易让实施者以为 Python 侧不需要结构性改动与逐条等价性证明。",
+      "requiredCorrection": "在偏差说明中补一句：Python 侧同样采用增量扩展（新增 ordinal 45 条目与分支），既有 ≤44 的断言与表项一字不改，并在 E 组验收中显式加入『ordinal ≤44 的 Python 校验分支与表项逐条等价』的检查项。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "D",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "line": 54,
+      "summary": "启动前引用表列出了 scripts/tests/test_verify_v3_stage_packet.py（当前摘要 ec94fe23…，1012 行，是 Stage Packet 校验器的专属测试套件），但第 15 行 E 组的唯一写入范围只含 scripts/test_verify_v3_execution_control.py，未包含该文件；D 组既然要改 scripts/verify_v3_stage_packet.py，其测试套件几乎必然要同步更新（该套件已硬编码 gate.owner == \"Codex\" 等断言）。",
+      "requiredCorrection": "把 scripts/tests/test_verify_v3_stage_packet.py 补入 E 组可写范围并列入门的 allowedTestFiles；若坚持不改，必须写明理由并证明新登记不需要触碰该套件。同时明确 §三 引用表中其余文件是只读基线引用还是可写对象，避免歧义。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "D",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "line": 11,
+      "summary": "A 组列出 8 个新函数，但未包含把它们接进既有判定的三处必备接线：preview_v79_successor.mjs:483-484 的 isMountedStandingSuccessor 必须含 isV108Successor；:485-492 的 mountedStandingPrevious 必须把 ordinal 45 映射到 V108_PREVIOUS；:2546-2553 的 readV79Successor 必须新增 postV108 分派且与既有 postVxx 互斥。缺任一处，新一代都无法被识别或取到前代谱系。",
+      "requiredCorrection": "在 A 组范围内补列这三处接线（以及 qualify_post_v74_chromium.mjs / bounded_human_preview_operation.mjs 中对应的新兄弟判定点），并要求 E 组正例证明『ordinal 45 被识别为 mounted standing successor 且取到 V108 前代』。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "G",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "line": 34,
+      "summary": "『零数据本地浏览器』的 browser 1 效果额度在所引 USER 授权中没有对应包条目：v3-standing-acceptance-authorization-2026-12-13.json 的 validationPackages 只有 order6TransportDiagnostic / dualHumanPreview / formalV3，无 localQualification。申请文件把该额度与双视频并列为『同一次审批下的条件执行』，但未给出可指名的 USER 授权依据。",
+      "requiredCorrection": "在包内写明并绑定推导依据：localQualification（browser 1 / cookie 0 / provider 0 / publicMetadata 0 / sources [] / retries 0）是 USER 授权的 dualHumanPreview 包的零凭据零数据前置，且不构成新的效果类别；若 USER 授权不含该推导，则须先取得明确的 USER 条目再铸新 envelope。"
+    },
+    {
+      "severity": "MINOR",
+      "question": "F",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-admission-request.md",
+      "line": 1,
+      "summary": "本代实际代号为 V109（ordinal 45 + 64 = 109；对照 preview_v79_successor.mjs:4624 的 schemaVersion 公式），但申请文件全文只写『V108 后继』与 postV108 前缀，未显式声明『本代 = V109』，而产出记录的文件前缀将是 242-hpreview-v109-*。读者可能把 postV108 误读为 V108 本身，从而在后续记录里产生 off-by-one。",
+      "requiredCorrection": "在标题或首段加一句明确：本包代号 postV108 = V109 代后继，产出文件前缀 242-hpreview-v109-*，控制键前缀 postV108*，静态准入键 postV108StaticAdmission，意图 schema navia-hpreview-v108-successor-intent/v1（与工作卡 §A 对齐）。"
+    },
+    {
+      "severity": "OBSERVATION",
+      "question": "A",
+      "file": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-combined-approval.json",
+      "line": 1,
+      "summary": "合并批准与被审的申请文件互为哈希引用（批准.scope.sha256 = 申请文件摘要；申请文件正文不含批准的摘要），因此申请文件一旦为补写复核结论等原因被修改，批准与门上 correctionScopeSha256 同时失效。",
+      "requiredCorrection": "冻结后不得修改申请文件与合并批准；复核结论只通过独立的 review 控制键绑定（迁移记录 machineBinding.reviewControlKey 已预留 postV108OperatorRoleMigrationReview，本复核记录即应写入该键），不得回改被批准的两份字节。"
+    },
+    {
+      "severity": "OBSERVATION",
+      "question": "C",
+      "file": "docs/active/project/design/v3-execution-control.json",
+      "line": 1,
+      "summary": "当前门 nextClaudeCodeGate 携带 browserQualificationAdmission{status: \"consumed_qualified\", dualVideoAllowed: false, receiptPath 指向旧 chromium supervisor 收据}，而 validate_v108_offline_scope:7921-7924 只要求它保持该形状与 consumed 状态。登记后这一旧消费凭据会随门一起带入新包，容易被误读为新一代的浏览器资格；新一代的浏览器资格必须是全新 standing-local 收据四件套。",
+      "requiredCorrection": "在新门与新包材料中显式标注该字段为历史消费凭据且与本代资格无关；本代浏览器资格只认全新 navia-hpreview-standing-local-receipt/v1（plan/review/receipt + PAYLOAD_MANIFEST + browser-observer + BROWSER_OBSERVER），不得以旧 receiptPath 或 order-6 合成收据顶替。"
+    },
+    {
+      "severity": "OBSERVATION",
+      "question": "C",
+      "file": "AGENTS.md",
+      "line": 1,
+      "summary": "仓库内的持久指令文件仍写『Codex 是集成所有者与唯一真实操作者』，且其 Current Coordinate 停在 2026-12-10 / V99 / ordinal 35，已落后于 V108 收尾（2026-12-11）与 order-6 补充第 3 槽闭合（2026-12-13）。该文件不在本包可写范围内。",
+      "requiredCorrection": "由登记方在包外（或在允许范围内显式列入）更新 AGENTS.md 的当前坐标与操作者表述，使其与 USER 交接后的角色一致，避免后续会话按过期坐标与过期所有者行动；本包不得以修改 AGENTS.md 之外的任何方式隐式改写该指令。"
+    }
+  ],
+  "blockingFindings": 6,
+  "registrationRecommended": false,
+  "requiredBeforeRegistration": [
+    "修正 F1（scripts/verify_v3_execution_control.py:7912-7913）：为新 profile 增加显式 product-frozen 分支，使新登记可以且必须声明 productSourceChangesAllowed=false 且 allowedProductFiles=[]，不放宽任何既有分支。",
+    "修正 F2（scripts/verify_v3_execution_control.py:7850-7900）：为新 profile key 登记 3 个 harness 文件，使 allowedHarnessFiles / harnessSourceChangesAllowed 与范围 A/B/C 组一致。",
+    "修正 F3（scripts/verify_v3_execution_control.py:4401）：把 ordinal 45 纳入本代 strict 资格分支并取 v108StrictQualification，禁止落到 v99StrictQualification。",
+    "修正 F4（scripts/verify_v3_execution_control.py:4619-4621、:4641、:4590-4591、:5441、:4861-4877、:4541；scripts/verify_v3_stage_packet.py:445-472、:718-721）：补齐 ordinal 45 的静态准入键、路径/文件名绑定、投影路径与 ordinal 表条目，保持 fail-closed。",
+    "在两份校验器中新增『postV108 后继登记必须绑定 postV108OperatorRoleMigration 与 postV108OperatorRoleMigrationReview』的规则，并逐项校验迁移记录的 invariants（externalActionsAllowed=false、stagePass=false、formalStagePassClaimed=false、frozenRecordsUnchanged=true、requiresIndependentReview=true）；同时明确 gate.owner 的取值决定（保持 Codex 冻结标签，或以有界方式接受绑定迁移记录后的 ClaudeCode），不得一般性放宽 owner 检查（scripts/verify_v3_execution_control.py:7935、scripts/verify_v3_stage_packet.py:98）。",
+    "补齐范围缺口：E 组可写范围加入 scripts/tests/test_verify_v3_stage_packet.py（或证明无需触碰）；A 组补列 isMountedStandingSuccessor / mountedStandingPrevious / readV79Successor 分派三处接线；偏差说明补写 Python 侧 ordinal 硬表同样按增量扩展。",
+    "把 USER 交接的逐字摘录或 path+sha 绑定抄件纳入本包材料并在两份控制中绑定，使 authorityBasis 可独立机检（F7/F8）。",
+    "登记时同步更新两份控制与 Stage Packet 的 coordinate.state/坐标、门的 status/kind/实现与测试标志（implementationAllowed、testFixtureChangesAllowed 置 true，claudeDispatchAllowed 置 false）、allowedGovernanceFiles（含本包计划/批准/迁移/复核/冻结/终态材料）、entrypoint=allowedTestFiles[0]、并重算 Stage Packet 的 PAYLOAD_MANIFEST.sha256。",
+    "冻结纪律：申请文件与合并批准在登记后不得再改字节；后续复核结论只经独立 review 控制键追加。",
+    "两份校验器与各自测试套件在新登记下退出 0，且既有 ≤44 代的断言与表项逐条等价（无放宽、无删除）。"
+  ],
+  "requiredBeforeConditionalExecution": [
+    "新的 navia-preview-standing-user-decision/v1 与 navia-preview-authority-envelope/v1 必须是全新 decisionId、落在 standing acceptance 的 effectiveExpiryUtcCeiling 2027-01-11T16:00:00Z 内，session 长度 ≤30 分钟，且 allowedEffects 与 V108 envelope 逐字段相同（browser 1/cookie 1/provider 16/publicMetadata 2/sources 两项/retries 0；localQualification browser 1/cookie 0/provider 0），不得扩大任何一格。",
+    "新 envelope/decision/收据必须记录迁移后的真实操作者并绑定 postV108OperatorRoleMigration；两份 USER 授权中的 realOperator: Codex 保持原字节不改写，冒用风险由机器检查拦截。",
+    "写明 localQualification（browser 1、零凭据零数据）在 USER 授权中的推导依据；若 USER 授权不覆盖，先取得明确 USER 条目再铸 envelope。",
+    "本地浏览器资格必须全新且为 standing-local 四件套（plan/review/receipt + PAYLOAD_MANIFEST.sha256 + browser-observer.json + BROWSER_OBSERVER.sha256），零数据、不接触 Cookie/真实网页/Provider、自有静音 Chromium、同构建；V108 的 86 个 sourcePins 已漂移 5 个，禁止复用其收据。",
+    "扣账只走 previewAttemptStorePath() 既有四槽：新 decisionId 命名空间下占 total-1/localQualification-1/after-<V108 收尾 sha256>，双视频占 total-2/dualPreview-1/after-<新本地收据 sha256>；部分预留视为已消费、不退款；不新增 *-debit.json 计数文件，不把 order-6 额度当双视频额度。",
+    "order-5 完整视图含一次图谱通过后才启动 order-6 核心视图；order-5 ≤8 请求（图谱 1 且计入 8）、order-6 ≤8 请求且图谱 0、不重试、不替换凭据/模型/来源、不复用旧根、不重放 V108。",
+    "执行前置复核：本独立复核记录与最终字节差异复核均通过、两份控制与 Stage Packet 三方一致且校验器退出 0、静态准入与 pin proof 绑定成立（pin proof 的 approvalSha256 = 新 scope sha、64 个执行 pin 摘要一致）、观察者与清理闭合证明成立。",
+    "失败只交付该次首拒与确定事实，不拼接历史材料、不把诊断收据的 dualPreviewDelivered 复制成预览通过字段；H-PREVIEW 不代替 Stage C 正式出门或 V3 完成，stagePass 保持 false。"
+  ],
+  "externalActionsPerformed": false,
+  "providerCalls": 0,
+  "browserLaunches": 0,
+  "cookieReads": 0,
+  "notes": "本次为独立非贡献者离线复核：只读文件 + 本地只读校验器运行，未执行任何 live/network/browser/Provider/Cookie 动作，未修改除本复核记录以外的任何文件。已实测基线：python3 -B scripts/verify_v3_execution_control.py 退出 0、python3 -B scripts/verify_v3_stage_packet.py 退出 0（在当前未登记状态下通过，说明基线控制本身自洽，但不能证明新登记可通过）。已亲自重算本包及全部被引用文件的 sha256，全部命中；对 USER 交接原文无法离线核验（仓库内无承载物），已在 F7 明确标注为不可验证而非假定通过。结论：包的身份与命名、预算映射、冻结记录未被改写、外部动作未扩权这些核心主张成立；但登记所需的两处校验器扩展点（productSourceChangesAllowed 语义、harness_files 字典）、两处 ordinal 45 静默错绑点（strict 资格选择、静态准入路径绑定）、以及操作者迁移与 gate.owner / live authorization 的机器绑定机制都尚未落实，共 6 项 MAJOR，因此不建议按现状登记；先完成 requiredBeforeRegistration 全部条目并复审，再进入任何条件执行。另注：本包不应被读作 Stage B/B6/B7、Stage C 正式出门、Stage D/E、V3-6/7 的任何一部分，也不构成 Stage PASS。"
+}

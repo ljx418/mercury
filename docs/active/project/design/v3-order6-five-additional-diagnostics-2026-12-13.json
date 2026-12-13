@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-order6-additional-diagnostics-authorization/v1",
+  "userDecision": "追加5次全新的 order 6 定点取证",
+  "parentAuthorization": {
+    "path": "docs/active/project/design/v3-standing-acceptance-authorization-2026-12-13.json",
+    "sha256": "73d6467d43326d4f6269b3d8f037bbbb0fe6a450ca0edef9dcfcb6f7b15d503c"
+  },
+  "effectiveExpiryUtcCeiling": "2027-01-11T16:00:00Z",
+  "terminatesOnUserRevocation": true,
+  "terminatesOnFormalAcceptanceMaterialsReady": true,
+  "packageId": "order6TransportDiagnosticSupplement",
+  "maximumAdditionalStarts": 5,
+  "slotOrdinals": [1, 2, 3, 4, 5],
+  "realOperator": "Codex",
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-public-view-projection-live-result.json",
+    "sha256": "811a928b69a30e4884cdb6ebb851a247f1c3c09f2c22d67c7a5bd70af9704154"
+  },
+  "firstCorrection": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-order6-runtime-claim-offline-result.json",
+    "sha256": "c564cf179ba6aff27b74ad99743b566efdbffadd62d5402a1781c11412548223"
+  },
+  "perStartEffects": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 1,
+    "browserMaximum": 1,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 1,
+    "downloadsMaximum": 1,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "runtimeMaximum": 1,
+    "publicMetadataRequestsMaximum": 1
+  },
+  "serialOnly": true,
+  "stopAfterQualifiedTransportAndOwnedCleanup": true,
+  "requireMaterialReviewedCorrectionBeforeFollowingFailure": true,
+  "activatesAnyOperation": false,
+  "preservesPreviouslySpentDebit": true
+}

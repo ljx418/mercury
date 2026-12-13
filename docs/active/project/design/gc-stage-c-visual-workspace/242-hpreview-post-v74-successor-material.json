@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "navia-hpreview-post-v74-material/v1",
+  "status": "offline_material_only",
+  "liveOperationAuthorized": false,
+  "predecessor": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/preview-terminal.json",
+      "sha256": "1d8001dff418d350ed7dfb3afc7989faf5b949d9b3e491d2ccf05ba0cd4ddc88"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T122230Z/controller-exit.json",
+      "sha256": "adbe4b79bcf7438b32798c2fa0a2402bc9e1c87590c199b55b349c22adab501e"
+    },
+    "cancellationObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/cancellation-observation.json",
+      "sha256": "bae7caaf5dd2e234ab04b95179f2b88addae700773e3be9457cff514bab1013d"
+    },
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v74-reviewed.json",
+      "sha256": "eaaafb567908aea03a62f488c41f11a73fd5e5f815bab44d7ac3de60ac86647e"
+    }
+  },
+  "correction": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-cancellation-result.json",
+    "sha256": "0eea59b4bb72d99bcb1f414356725543c0dc674414603f451841538cfedd5105"
+  },
+  "build": {
+    "fileCount": 99,
+    "baselineManifestSha256": "73d5edd2fad9e0fc47ef8526b4ab1e0cc2a0a47b0a2be87fbbfc729b30d344b8",
+    "manifestSha256": "f450d51e9737dd36af6d166db026a3d88e114700339532f221bd25ff94ac89fb",
+    "backgroundJsSha256": "dfe6bcaeeb70ee13bf1f2435696f9bbd93d75255592f8731d7a5ded86aedbe8c",
+    "changedFiles": [
+      "background.js"
+    ],
+    "realBrowserQualificationReused": false
+  },
+  "attemptAccounting": {
+    "closedSharedStart": 15,
+    "localQualificationSharedStart": 16,
+    "conditionalPreviewSharedStart": 17,
+    "conditionalPreviewOrdinal": 13
+  },
+  "localLimits": {
+    "browserStarts": 1,
+    "realSiteVisits": 0,
+    "cookieReads": 0,
+    "providerRequests": 0,
+    "runtimeStarts": 0,
+    "mediaTasks": 0,
+    "retries": 0
+  }
+}

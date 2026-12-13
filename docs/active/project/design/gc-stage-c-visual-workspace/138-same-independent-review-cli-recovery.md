@@ -1,0 +1,8 @@
+# Scheme A USER-Approved Real CLI Recovery
+
+USER approved scheme A and real-environment verification.137 records actual npm global Codex update0.171.0->0.172.0, exit0; actual codex --version verifies0.172.0. Failed ctx35b exact show stillfailed/exited/released. This materially changes startup cause before ONE SAME review task_d08356ab8bf1 retry-of ctx_35b22183de7d. No new task/model/key/session reroute/implementation takeover, no unchanged-cause repeated retry. Scope original134 READ ONLY against133 actual24/guards/report pins; this update is not readiness or acceptance.
+
+Complete134 whole current claimed owner/caller/ordinary-proof independent review IN MESSAGE worker_done. No source/DATA/helper/memory writes, imports/targettests/full/native/private/Provider/key/Cookie/browser/media/live/Git. Your independent review remains no-code noncontributor; user real-env permission does not turn review into a new product execution packet. Do not self-start PREVIEW-FULL; READY allows coordinator planning and normal next gate only.
+
+Actual tool change:42 apply_patch path now resolves updated Codex binary SHA ad83b94c093f0cdd8176a6bc8005a461bdf23a759863e157d40f562b8a9d664d, not old b76a...;42 immutable receipt is HISTORICAL, not proof for future source patches. No product patch here. Future admitted code edits must bind actual tool normally, not silently claim old digest. Python environment and guards not changed; Nov27 deadline unchanged. All prior errors/UNKNOWN/method/custody history retained. No stage/PREVIEW/V3 PASS.
+Placement: this machine (local), SAME original independent review task and current Navia workspace.

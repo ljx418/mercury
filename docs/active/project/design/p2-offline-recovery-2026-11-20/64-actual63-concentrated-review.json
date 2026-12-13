@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "navia-p2-actual63-review/v1",
+  "atUtc": "2026-11-21T12:21:07.139Z",
+  "sourceHeldReceipt": "docs/active/project/design/p2-offline-recovery-2026-11-20/63-actual-concentrated59-return-held.json",
+  "sourceHeldReceiptSha256": "e7b69352e5e4688bcfdd1458e18c55eeeef9b4a3b07fee7d38066131aa9c99a4",
+  "privateReview": {
+    "reviewer": "01a1f977-133a-74e3-b039-5d2c5e6be574",
+    "submission": "01a1fe0b-a663-77f0-9e83-5d128ad44ab7",
+    "status": "NOT_READY",
+    "actualSourcePinsMatched": true,
+    "findings": [
+      {
+        "id": "private1",
+        "file": "recorder_test.py",
+        "lines": [
+          1648,
+          1307,
+          1420
+        ],
+        "defect": "First signal/worker cleanup still consumes acquisition-time session before established custody reconciliation"
+      },
+      {
+        "id": "private2",
+        "file": "recorder_test.py",
+        "lines": [
+          235
+        ],
+        "defect": "Controller publication-failure cleanup silently returns on mismatch/signal failure, fresh2s loops, no candidate cleanup/UNKNOWN or decisive injected control"
+      },
+      {
+        "id": "private3",
+        "file": "recorder_test.py",
+        "lines": [
+          1362,
+          1461,
+          1473
+        ],
+        "defect": "Any dict accepted as custody; invalid PID can appear gone; TERM errors discarded as empty cleanup success"
+      },
+      {
+        "id": "private4",
+        "file": "run_once.py",
+        "lines": [
+          1046,
+          1103,
+          1109,
+          1124,
+          1161
+        ],
+        "defect": "Lifecycle writes outside deferral can skip later cleanup; body watchdog not captured as pending; source wall/independent tracker grace not shared case wall"
+      },
+      {
+        "id": "private5",
+        "file": "recorder_test.py",
+        "lines": [
+          1071
+        ],
+        "defect": "Early recorder-signal failure finalizer still process-only, not recorder and candidate independent cleanup"
+      }
+    ],
+    "auditAssessment": "Declared110 outer plus15 embedded named-call rows match occurrence set only; annotations classify destructive wrappers as finalizers/n-a and include string joins; not complete semantic lifecycle closure",
+    "preservedImprovements": [
+      "Mandatory identity/fresh KILL in generic helper",
+      "waitable normal waits and actual deadline passed to two finalizers",
+      "Both main independent finalizers",
+      "Group refused/unobserved emptiness and exact signal exits"
+    ],
+    "sourceWrites": false,
+    "targetExecution": false
+  },
+  "repositoryReview": {
+    "reviewer": "01a1f977-139b-73e0-8e50-e088ada3b133",
+    "submission": "01a1fe0b-a68d-7903-9a7d-6973ea8154e9",
+    "status": "NOT_READY",
+    "actualSourcePinsMatched": true,
+    "findings": [
+      {
+        "id": "repo1",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          1336
+        ],
+        "defect": "Direct cancellation-helper finalizer references unbound prepared.privateRootDirectory before closing HTTP double"
+      },
+      {
+        "id": "repo2",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          2574,
+          1140,
+          1217,
+          1282,
+          2606
+        ],
+        "defect": "Excluded preflight harness await not case-bound, barriers restart30s, browser scenario consumes cleanup reserve, runRunner KILL waits indefinitely for exit"
+      },
+      {
+        "id": "repo3",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          851,
+          878,
+          773,
+          1637,
+          1711,
+          591,
+          2234
+        ],
+        "defect": "First arbitrary child not acknowledged Runtime; missing receipt fault too early; descendant cleanup bypassed on failures; fresh5s and parent-only unobserved KILL; ignored cleanup result"
+      },
+      {
+        "id": "repo4",
+        "file": "test/_fixtures/b6l_browser_scenario.mjs",
+        "lines": [
+          849,
+          167
+        ],
+        "defect": "Injected cleanup refusal leaks realOwnedChild; direct Windows rejection cases lack real-runner severity and Linux late-context consumer"
+      },
+      {
+        "id": "repo5",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          2135
+        ],
+        "defect": "Unapproved250ms acceptance widens4s shutdown bound; owner exhausted flag alone does not prove no early escalation"
+      },
+      {
+        "id": "repo6",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          3198
+        ],
+        "defect": "Tempting valid-close schema case lacks encompassing finally for both children; recursive readiness timer unbounded/undisarmed"
+      },
+      {
+        "id": "repo7",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          1758,
+          1837
+        ],
+        "defect": "SQLite alive assertion after close/runner terminal is inverted; child still not actively held; later poll overwrites PID"
+      },
+      {
+        "id": "repo8",
+        "file": "test/real_branches.node-test.mjs",
+        "lines": [
+          2684
+        ],
+        "defect": "Journal producer improved but written green/refusal cases lack operation-vs-journal-vs-projected-ledger agreement and reservation-only assertions"
+      }
+    ],
+    "preservedImprovements": [
+      "SAMEfamily v2 cleanup release/stop coherent; v1 green not extra blocker",
+      "Both initiating failure codes preserved",
+      "startup sleep remaining180s",
+      "UNKNOWN staging retention and no-close encompassing finally",
+      "Journal producer charges real served frames"
+    ],
+    "sourceWrites": false,
+    "targetExecution": false
+  },
+  "implementationWorker": {
+    "state": "succeeded",
+    "stage": "settled",
+    "liveness": "exited",
+    "terminalState": "released"
+  },
+  "administrativeValidation": {
+    "firstExecutionControlExit": 1,
+    "firstStagePacketExit": 1,
+    "cause": "Coordinator projection incorrectly assigned coordinate string rather than existing structured object; no source or validator changed",
+    "correctedCoordinateShape": true,
+    "finalExecutionControlExit": 0,
+    "finalStagePacketExit": 0,
+    "deliveryPlanExit": 0,
+    "diffCheckExit": 0,
+    "productAcceptance": false
+  },
+  "technicalReadiness": false,
+  "targetExecutionAllowed": false,
+  "sourceWritesAllowed": false,
+  "liveAllowed": false,
+  "stagePass": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z",
+  "result": "BOTH_NOT_READY"
+}

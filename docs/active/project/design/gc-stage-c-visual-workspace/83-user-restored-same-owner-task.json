@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "navia-c3-user-owner-task-restoration/v1",
+  "atUtc": "2026-11-23T14:06:46.265Z",
+  "userQuote": "额度已恢复，明确授权恢复同一任务 task_1c17dc285e24。",
+  "taskId": "task_1c17dc285e24",
+  "retryOf": "ctx_3d4c8b568f9b",
+  "previousStop": "docs/active/project/design/gc-stage-c-visual-workspace/82-c3-owner-completion-actual429-partial-stop.json",
+  "oldAttempt": {
+    "state": "stopped",
+    "stage": "process_stopped",
+    "liveness": "exited",
+    "terminalState": "released",
+    "archive": "transcript captured in82"
+  },
+  "sourceRows": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/attempt_journal.py",
+      "sha256": "28191e59eca40c75d89525d63117969a560fb771d488e84932dff1adf850aa09"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/synthesis.py",
+      "sha256": "f93fc70cbadaabb549e4de32a2e76220883cb4a377edbeecb52d768b73812586"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/service.py",
+      "sha256": "51cd0a45350b9aa168aba95f96f7236be150e8bf9e374eef424db5dc50d14295"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/task_store.py",
+      "sha256": "8a767e3b14dd12ef788c58fb03a10af6689316f02d895b84a23c407d0c4d6046"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/product_materializer.py",
+      "sha256": "cfd72e7cd029b902b109fff2a693400e8a8c8da2ab87162b3ce4911f3d98ebad"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/app.py",
+      "sha256": "36e5e0c7801c9a83cbad2e202ed19fd650a3eededdabd493199ccbc40c9ae637"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/provider_settings.py",
+      "sha256": "53fe8a8dea58db4ffa9f242d63e4ed6fba5043659da6aa98f7538f126eb9d6bf"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/vision/provider_settings.py",
+      "sha256": "363b4dce220ace860534d64e955733dbc6c2c36666c88f3d420aea7247cc82ab"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/display_representation/storage.py",
+      "sha256": "0b37afadff33116d202775c0bb748229ad4f6af77cb90ea7d7b2a6eef734e425"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py",
+      "sha256": "d658078f2bc6d4b256dd513b81476ec2aa5ab4531a6bb8de554d6aa1ded35325"
+    },
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph_contracts.py",
+      "sha256": "a06bcf3d92dd7901634aeab3d97071984a881ab57a9aae829d99476c6f538e10"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph.py",
+      "sha256": "e2f49507299b9937282ed228afcb2d659a4b778d4df8eeac0f3b33ff1b0ab5e0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_concept_graph_budget.py",
+      "sha256": "8c5076b08862c71f90990ebd75cbe828059238c3f6cdb5403e10bf09e6b3dec0"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_vision_provider_settings.py",
+      "sha256": "d1ba26916613cc4e561c6a5b9ae2960cd4dbfa8acf20f9a5970b9c5d27706c65"
+    },
+    {
+      "file": "apps/chrome-extension/src/runtimeClient.ts",
+      "sha256": "ada059e6294b135816f7722a0579f0195b8f4fc1d489616b63087e76afc1f789"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx",
+      "sha256": "eadd008507c7ff0193761ef5ea2fdcf4a8e6ed1c4c84b5501dae7187e9647b0e"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx",
+      "sha256": "23490ff18534fab40810f7080df87a7a9fb6eff8c531697047aa1cfd89e70770"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceRouter.ts",
+      "sha256": "e2a992121ad6802b2f7f93555fa03e2fa9ea34b1d75353bbed791c9540135cc1"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/evidenceReturn.ts",
+      "sha256": "725461089f11f737058b659a7ce4365e250c4deee4711dd78a214a0d455e32ac"
+    },
+    {
+      "file": "apps/chrome-extension/entrypoints/workspace/style.css",
+      "sha256": "e243ff8d890c1ff9602bfd9b92617711c9e8f938fae6eab428afdd84071c2ea3"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptGraphCore.test.tsx",
+      "sha256": "eff5c604b922ace9326f055bd72446473f55f3fcf8b8090aec722bbac3ac438e"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/product/MediaConceptClientCore.test.ts",
+      "sha256": "42b767ea6bac4e815c1130291d9ddab844db4b75382846adcc60dcc1a78849ba"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "sha256": "6c3f10f082ae703bdbfc1e4ab91e319ea593335602f889c3817f7e7348fa0900"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "sha256": "2f6f14bcdf0b7959048852e338c3129d4c00b50fb6ea0903539a1bd8ab952774"
+    }
+  ],
+  "all24PartialPinsMatch": true,
+  "partialEditsPreserved": 6,
+  "guardFiles": [
+    {
+      "file": "services/local-runtime/tests/conftest.py",
+      "sha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2",
+      "unchanged": true,
+      "actualSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+      "unchanged": true,
+      "actualSha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a"
+    }
+  ],
+  "ordinaryEnvironment": "docs/active/project/design/gc-stage-c-visual-workspace/42-c3-l1-environment-receipt.json",
+  "ordinaryEnvironmentSha256": "5588f63c1ac02e4b3bb3bc921a265d652cd0b0be1bf8dd21fc255d8ccaa8326d",
+  "interpreterRequirementsPatchAnd27DistributionRecordsMatch": true,
+  "ambientOverridesAndGuardMarkersAbsent": true,
+  "sitecustomizeLoaded": false,
+  "environmentUnexpired": true,
+  "deleteByUtc": "2026-11-27T08:09:59Z",
+  "backendRecoveryProven": false,
+  "newTaskAllowed": false,
+  "codexSourceTakeoverAllowed": false,
+  "oneOfficialSameTaskRetryAllowed": true,
+  "new429RequiresNewUserRestoration": true,
+  "fullGatesAllowed": false,
+  "visibleActionAllowed": false,
+  "stagePass": false,
+  "v3Pass": false
+}

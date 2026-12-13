@@ -15,11 +15,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
+import time
+from collections.abc import Callable
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import Event, RLock
+from threading import TIMEOUT_MAX, Event, RLock, Thread, current_thread
 from typing import Any, Iterator
 
 from .bilibili_policy import (
@@ -30,11 +34,15 @@ from .bilibili_policy import (
     parse_navia_utc_millisecond,
     source_proof_package,
 )
-from .credential_transport import AcquisitionAccessContext, CredentialLeaseStore
-from .task_store import MediaTaskStore, MediaTaskStoreError
+from .credential_transport import AcquisitionAccessContext, CredentialLeaseStore, MediaCredentialFailure, _Order6LeaseStop
+from .task_store import MediaTaskStore, MediaTaskStoreError, process_start_token
 
 
 HANDOFF_SCHEMA_VERSION = "navia-task-local-processing-handoff/private-v1"
+_ORDER6_BINDING_REFUSED = "V3_MEDIA_ORDER6_BINDING_REFUSED"
+_ORDER6_SELECTION_POLICY = "frozen-ingress/v1"
+# The downloader checks the binding at preflight, credential copy and spawn.
+_ORDER6_GUARD_ENTRY_LIMIT = 3
 
 #: The states of the private handoff audit row.
 HANDOFF_STATES = ("committed", "consumed", "stopped", "released")
@@ -63,6 +71,55 @@ class ProcessingHandoffError(RuntimeError):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+@dataclass
+class _Order6Invocation:
+    claimed: bool = False
+    active: bool = False
+    guard_entries: int = 0
+    selected_format_ids: tuple[str, ...] | None = None
+
+
+@dataclass(frozen=True, eq=False, repr=False)
+class _Order6TransportBinding:
+    task_id: str
+    identity: Any
+    acquisition_record_id: str
+    source_identity: str
+    expected_format_ids: tuple[str, ...] | None
+    access: AcquisitionAccessContext
+    owner_start: str
+    runtime_epoch: str
+    coordinator_check: Callable[[], bool]
+    stop_event: Event
+    lease_stop: _Order6LeaseStop
+    worker_thread: Thread
+    selection_policy: str | None = None
+    _invocation: _Order6Invocation = field(default_factory=_Order6Invocation)
+
+
+def _order6_format_pin(value: Any) -> bool:
+    return (
+        type(value) is tuple and 1 <= len(value) <= 2
+        and all(type(item) is str and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", item) for item in value)
+        and len(set(value)) == len(value)
+    )
+
+
+def _order6_selection_scope(expected_format_ids: Any, selection_policy: Any) -> bool:
+    if selection_policy is None:
+        return _order6_format_pin(expected_format_ids)
+    return (
+        type(selection_policy) is str and selection_policy == _ORDER6_SELECTION_POLICY
+        and expected_format_ids is None
+    )
+
+
+@dataclass(frozen=True)
+class _Order6BindingCloseout:
+    callback_closed: bool
+    binding_closed: bool
 
 
 def _sha256_file(path: Path) -> str:
@@ -191,6 +248,8 @@ class ProcessingHandoffOwner:
         # RETAINED selected context of that authority.
         self._early_bindings: dict[str, str] = {}
         self._early_contexts: dict[str, AcquisitionAccessContext] = {}
+        self._order6_bindings: dict[str, _Order6TransportBinding] = {}
+        self._order6_used: set[str] = set()
 
     @property
     def package(self) -> SourceProofPolicyPackage:
@@ -399,6 +458,212 @@ class ProcessingHandoffOwner:
         return handoff
 
     # -- the early acquisition binding --------------------------------------
+
+    @staticmethod
+    def _order6_binding_refused() -> ProcessingHandoffError:
+        return ProcessingHandoffError(_ORDER6_BINDING_REFUSED, "The order-6 transport binding was refused.")
+
+    def _order6_current_source(
+        self, *, task_id: str, source_identity: str, access: AcquisitionAccessContext, owner_start: str,
+    ) -> bool:
+        source = self._store.source_authority_by_task(task_id)
+        return (
+            source is not None
+            and source["task_id"] == task_id and source["source_identity"] == source_identity
+            and source["adapter_id"] == access.adapter_id and source["state"] == "active"
+            and source["authority_epoch"] == access.authority_epoch
+            and source["owner_pid"] == os.getpid() and source["owner_start"] == owner_start
+            and self._store.load_processing_handoff(task_id) is None
+        )
+
+    def bind_order6_transport(
+        self, *, task_id: str, identity: Any, expected_format_ids: tuple[str, ...] | None,
+        access: AcquisitionAccessContext, acquisition_record_id: str,
+        coordinator_check: Callable[[], bool], attach_stop: Callable[[Event, Callable[[], None]], bool],
+        selection_policy: str | None = None,
+    ) -> _Order6TransportBinding:
+        """Bind a fresh coordinator reservation without creating a handoff."""
+        from .acquisition.contracts import MediaIdentity
+
+        if not (
+            type(task_id) is str and type(identity) is MediaIdentity
+            and identity.adapter_id == "bilibili"
+            and type(identity.media_id) is str and re.fullmatch(r"BV[A-Za-z0-9]{1,94}", identity.media_id)
+            and type(identity.playback_unit_id) is str
+            and re.fullmatch(r"[1-9][0-9]{0,15}", identity.playback_unit_id)
+            and type(identity.part_index) is int and type(identity.part_count) is int
+            and 1 <= identity.part_index <= identity.part_count <= 65536
+            and identity.part_id == f"p{identity.part_index}"
+            and type(identity.duration_seconds) in (float, int) and 0 < identity.duration_seconds < float("inf")
+            and _order6_selection_scope(expected_format_ids, selection_policy)
+            and type(acquisition_record_id) is str and re.fullmatch(r"mar_[a-f0-9]{32}", acquisition_record_id)
+            and type(access) is AcquisitionAccessContext and access.mode == "task_lease"
+            and access.task_id == task_id and access.adapter_id == identity.adapter_id
+            and type(access.lease_id) is str and access.session_generation is None
+            and callable(coordinator_check) and callable(attach_stop)
+        ):
+            raise self._order6_binding_refused()
+        source_identity = f"portal:{identity.adapter_id}:{identity.media_id}:{identity.playback_unit_id}:{identity.part_id}"
+        owner_start = process_start_token(os.getpid())
+        runtime_epoch = self._store.runtime_owner_epoch()
+        if not owner_start or not runtime_epoch:
+            raise self._order6_binding_refused()
+        registered = None
+        try:
+            # Keep the established lease -> task -> store order. The
+            # coordinator must never call here holding its reservation lock.
+            with self._access.commit_guard(access), self.publication_guard(task_id):
+                if (
+                    task_id in self._order6_used or task_id in self._early_contexts
+                    or task_id in self._early_bindings or self.stopped(task_id)
+                    or self._access.select(task_id=task_id, adapter_id=access.adapter_id, lease_id=access.lease_id) != access
+                    or not self._order6_current_source(
+                        task_id=task_id, source_identity=source_identity, access=access, owner_start=owner_start,
+                    )
+                    or coordinator_check() is not True
+                ):
+                    raise self._order6_binding_refused()
+                stop_event = self.stop_event(task_id)
+                registered = self._leases._register_order6_stop(
+                    access.lease_id, task_id, lambda: self.request_stop(task_id, "credential_revoke"),
+                )
+                if registered is None:
+                    raise self._order6_binding_refused()
+                binding = _Order6TransportBinding(
+                    task_id, identity, acquisition_record_id, source_identity, expected_format_ids,
+                    access, owner_start, runtime_epoch, coordinator_check, stop_event, registered, current_thread(),
+                    selection_policy=selection_policy,
+                )
+                try:
+                    attached = attach_stop(stop_event, lambda: self.request_stop(task_id, "task_cancel"))
+                except BaseException:
+                    self._leases._withdraw_order6_stop(registered, deadline=time.monotonic())
+                    raise
+                if attached is not True:
+                    if not self._leases._withdraw_order6_stop(registered, deadline=time.monotonic()):
+                        raise ProcessingHandoffError("V3_MEDIA_ORDER6_CLEANUP_INCOMPLETE", "Callback rollback was not proved.")
+                    raise self._order6_binding_refused()
+                self._order6_used.add(task_id)
+                self._order6_bindings[task_id] = binding
+                return binding
+        except MediaCredentialFailure as exc:
+            if registered is not None:
+                raise
+            raise self._order6_binding_refused() from exc
+
+    @contextmanager
+    def order6_transport_invocation(self, binding: _Order6TransportBinding) -> Iterator[None]:
+        """Claim the coordinator's one synchronous download without holding a lock across it."""
+        if type(binding) is not _Order6TransportBinding or binding.worker_thread is not current_thread():
+            raise self._order6_binding_refused()
+        with self.publication_guard(binding.task_id):
+            invocation = binding._invocation
+            if self._order6_bindings.get(binding.task_id) is not binding or invocation.claimed:
+                raise self._order6_binding_refused()
+            invocation.claimed = invocation.active = True
+        try:
+            yield
+        finally:
+            with self.publication_guard(binding.task_id):
+                invocation.active = False
+
+    @contextmanager
+    def guard_order6_transport(
+        self, *, task_id: str, identity: Any, expected_format_ids: tuple[str, ...] | None,
+        access: AcquisitionAccessContext, selection_policy: str | None = None,
+    ) -> Iterator[Event]:
+        """Read and verify the current diagnostic binding; never create one."""
+        if (type(task_id) is not str or type(access) is not AcquisitionAccessContext
+                or access.mode != "task_lease" or access.task_id != task_id
+                or type(access.lease_id) is not str
+                or not _order6_selection_scope(expected_format_ids, selection_policy)):
+            raise self._order6_binding_refused()
+        # Reject foreign or unclaimed callers without touching the lease.
+        # Release the task gate before acquiring the normal lease -> task order.
+        with self.publication_guard(task_id):
+            binding = self._order6_bindings.get(task_id)
+            if (binding is None or binding.worker_thread is not current_thread()
+                    or not binding._invocation.active
+                    or binding.access != access or type(identity) is not type(binding.identity)
+                    or binding.identity != identity or binding.selection_policy != selection_policy
+                    or binding.expected_format_ids != expected_format_ids
+                    or binding._invocation.guard_entries >= _ORDER6_GUARD_ENTRY_LIMIT):
+                raise self._order6_binding_refused()
+            binding._invocation.guard_entries += 1
+        with self._access.commit_guard(access), self.publication_guard(task_id):
+            if not self._order6_binding_is_current(binding):
+                raise self._order6_binding_refused()
+            yield binding.stop_event
+
+    def _order6_binding_is_current(self, binding: _Order6TransportBinding) -> bool:
+        """Called while holding the lease and publication guards in that order."""
+        task_id = binding.task_id
+        return (
+            self._order6_bindings.get(task_id) is binding
+            and binding.worker_thread is current_thread() and binding._invocation.active
+            and not binding.stop_event.is_set() and self._stops.get(task_id) is binding.stop_event
+            and self._store.runtime_owner_epoch() == binding.runtime_epoch
+            and process_start_token(os.getpid()) == binding.owner_start
+            and self._leases._order6_stop_matches(binding.lease_stop)
+            and self._order6_current_source(
+                task_id=task_id, source_identity=binding.source_identity,
+                access=binding.access, owner_start=binding.owner_start,
+            )
+            and binding.coordinator_check() is True
+        )
+
+    def _lock_order6_selection(
+        self, binding: _Order6TransportBinding, *, verified_format_ids: tuple[str, ...],
+    ) -> tuple[str, ...]:
+        """Commit the coordinator's replay result on its sole bound invocation."""
+        if (
+            type(binding) is not _Order6TransportBinding or binding.worker_thread is not current_thread()
+            or binding.selection_policy != _ORDER6_SELECTION_POLICY or not _order6_format_pin(verified_format_ids)
+        ):
+            raise self._order6_binding_refused()
+        with self._access.commit_guard(binding.access), self.publication_guard(binding.task_id):
+            invocation = binding._invocation
+            if (invocation.guard_entries != _ORDER6_GUARD_ENTRY_LIMIT
+                    or invocation.selected_format_ids is not None or not self._order6_binding_is_current(binding)):
+                raise self._order6_binding_refused()
+            invocation.selected_format_ids = verified_format_ids
+        return verified_format_ids
+
+    def read_order6_selected_format_ids(
+        self, *, task_id: str, identity: Any, access: AcquisitionAccessContext, stop_event: Event,
+    ) -> tuple[str, ...] | None:
+        """Recheck the formal pin immediately before the parent releases a permit."""
+        with self.publication_guard(task_id):
+            binding = self._order6_bindings.get(task_id)
+            if (
+                binding is None or binding.worker_thread is not current_thread()
+                or binding.selection_policy != _ORDER6_SELECTION_POLICY or binding.identity != identity
+                or binding.access != access or binding.stop_event is not stop_event
+                or binding._invocation.selected_format_ids is None
+            ):
+                raise self._order6_binding_refused()
+        with self._access.commit_guard(access), self.publication_guard(task_id):
+            if not self._order6_binding_is_current(binding):
+                raise self._order6_binding_refused()
+            return binding._invocation.selected_format_ids
+
+    def close_order6_transport(
+        self, binding: _Order6TransportBinding, *, deadline: float,
+    ) -> _Order6BindingCloseout:
+        """Retire the binding, then verify withdrawal without holding the task gate."""
+        if (type(binding) is not _Order6TransportBinding or type(deadline) not in (int, float)
+                or not 0 < deadline <= time.monotonic() + TIMEOUT_MAX
+                or binding.worker_thread is not current_thread()):
+            return _Order6BindingCloseout(False, False)
+        with self.publication_guard(binding.task_id):
+            if self._order6_bindings.get(binding.task_id) is not binding or binding._invocation.active:
+                return _Order6BindingCloseout(False, False)
+            del self._order6_bindings[binding.task_id]
+        try:
+            callback_closed = self._leases._withdraw_order6_stop(binding.lease_stop, deadline=deadline)
+        except Exception:
+            callback_closed = False
+        return _Order6BindingCloseout(callback_closed, True)
 
     def register_early_acquisition(
         self,

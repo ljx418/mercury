@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import secrets
 import selectors
+import shutil
 import signal
+import socket
 import stat
 import subprocess
 import sys
@@ -14,17 +17,21 @@ import tempfile
 import time
 import wave
 from datetime import datetime
+from enum import Enum
 from fractions import Fraction
-from dataclasses import replace
-from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
+from collections.abc import Callable, Sequence
 from pathlib import Path
-from threading import RLock
+from threading import Event, RLock, Thread
 
 from ...bilibili_policy import BILIBILI_CREDENTIAL_ENVELOPE_POLICY
+from ...credential_transport import AcquisitionAccessContext
 from ...media_cache import MediaDownloadCache
 from ..contracts import AcquiredMedia, MediaIdentity
 from ..coordinator import MediaAcquisitionError
 from ..task_artifacts import ArtifactRef, TaskArtifactError, TaskArtifactSandbox
+from ..audio_timing import BOUNDED, EXACT, extraction_graph, integer, recipe_hash
+from ..video_codec import VIDEO_INGRESS_CODEC_PATTERN
 
 
 def _sha256_file(path: Path) -> str:
@@ -39,6 +46,275 @@ def _sha256_file(path: Path) -> str:
 #: It is captured at the successful spawn, while the PID identity of the
 #: child is still known, and it is the ONLY authority the cleanup uses.
 OWNED_PROCESS_GROUP_ATTRIBUTE = "_navia_owned_process_group"
+
+_ORDER6_CHILD_MARKER = "NAVIA_ORDER6_TRANSPORT:"
+_ORDER6_FACTS_MARKER = "NAVIA_ORDER6_FACTS:"
+_ORDER6_CHILD_OUTCOMES = frozenset({
+    "complete", "configuration_refused", "selection_refused", "request_refused",
+    "http_failed", "response_invalid", "response_read_failed", "native_download_failed",
+    "tool_failed", "remux_failed", "cancelled", "deadline",
+})
+_ORDER6_CHILD_TEARDOWN_SECONDS = 10.0
+_ORDER6_SELECTION_POLICY = "frozen-ingress/v1"
+_ORDER6_SELECTION_SCHEMA = "navia-order6-selection/internal-v1"
+_ORDER6_SELECTION_MAX_BYTES = 16_384
+_ORDER6_SELECTION_PAYLOAD = frozenset({"source", "formats", "selectedFormatIds"})
+
+
+class _Order6SelectionRefused(ValueError):
+    """The private selection exchange cannot grant a permit."""
+
+
+class _Order6SelectionStage(str, Enum):
+    NO_CANDIDATE = "no_candidate"
+    FRAME_REJECTED = "frame_rejected"
+    CANDIDATE_VALIDATED = "candidate_validated"
+    RANKING_REFUSED = "ranking_refused"
+    VERIFIED_PERMIT_NOT_SENT = "verified_permit_not_sent"
+    PERMIT_SENT = "permit_sent"
+
+
+@dataclass(frozen=True)
+class _Order6PhaseFacts:
+    candidate_submitted: bool
+    permit_accepted: bool
+    metadata_sends: int
+    media_sends: int
+    rails_completed: int
+
+
+def _order6_phase_facts(
+    stdout: object, outcome: str, selection: _Order6SelectionExchange,
+) -> _Order6PhaseFacts | None:
+    from ...display_representation.contracts import strict_json_loads
+
+    if type(stdout) is not str or outcome not in _ORDER6_CHILD_OUTCOMES:
+        return None
+    lines = stdout.splitlines()
+    indexes = [i for i, line in enumerate(lines) if line.startswith(_ORDER6_FACTS_MARKER)]
+    if len(indexes) != 1 or lines[indexes[0] + 1:indexes[0] + 2] != [_ORDER6_CHILD_MARKER + outcome]:
+        return None
+    body = lines[indexes[0]][len(_ORDER6_FACTS_MARKER):]
+    if not 0 < len(body) <= 256 or not body.isascii():
+        return None
+    keys = ("candidateSubmitted", "permitAccepted", "metadataSends", "mediaSends", "railsCompleted")
+    try:
+        doc = strict_json_loads(body)
+        if (type(doc) is not dict or doc.keys() != {*keys, "schemaVersion"}
+                or doc["schemaVersion"] != "navia-order6-transport-facts/internal-v1"
+                or json.dumps(doc, separators=(",", ":"), allow_nan=False) != body):
+            return None
+        candidate, permit, metadata, media, rails = (doc[key] for key in keys)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if (type(candidate) is not bool or type(permit) is not bool
+            or any(type(item) is not int for item in (metadata, media, rails))
+            or not (0 <= metadata <= 32 and 0 <= rails <= media <= 2 and media - rails <= 1)):
+        return None
+    stage = selection.stage
+    count = len(selection.permitted_ids or ())
+    if ((candidate and not metadata) or (media and not permit) or media > count
+            or (permit and (not candidate or stage is not _Order6SelectionStage.PERMIT_SENT or not count))
+            or (not candidate and stage in (_Order6SelectionStage.CANDIDATE_VALIDATED,
+                                           _Order6SelectionStage.RANKING_REFUSED,
+                                           _Order6SelectionStage.VERIFIED_PERMIT_NOT_SENT,
+                                           _Order6SelectionStage.PERMIT_SENT))
+            or (outcome in {"complete", "remux_failed"} and (not permit or rails != count))
+            or (outcome == "remux_failed" and count != 2)):
+        return None
+    return _Order6PhaseFacts(candidate, permit, metadata, media, rails)
+
+
+def _order6_format_pin(value: object) -> bool:
+    return (
+        type(value) is tuple and 1 <= len(value) <= 2
+        and all(type(item) is str and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", item) for item in value)
+        and len(set(value)) == len(value)
+    )
+
+
+@dataclass
+class _Order6SelectionExchange:
+    parent: socket.socket
+    child: socket.socket
+    identity: MediaIdentity
+    nonce: str
+    deadline_ns: int
+    authorize: Callable[[dict], tuple[str, ...]]
+    read_locked: Callable[[], tuple[str, ...] | None]
+    received: bytearray = field(default_factory=bytearray)
+    reply: bytes | None = None
+    reply_offset: int = 0
+    verified_ids: tuple[str, ...] | None = None
+    permitted_ids: tuple[str, ...] | None = None
+    child_closed: bool | None = None
+    empty_eof: bool = False
+    stage: _Order6SelectionStage = _Order6SelectionStage.NO_CANDIDATE
+
+    def close_child(self) -> None:
+        if self.child_closed is None:
+            self.child_closed = False
+            self.child.close()
+            self.child_closed = True
+
+    def close(self) -> bool:
+        try:
+            self.close_child()
+        except Exception:
+            pass
+        try:
+            self.parent.close()
+        except Exception:
+            return False
+        return self.child_closed is True
+
+    def advance(self, *, check_live: Callable[[], None]) -> None:
+        """Move nonblocking IPC on the same worker that owns the formal reservation."""
+        if self.permitted_ids is not None or self.empty_eof:
+            return
+        try:
+            if self.reply is None:
+                data = self.parent.recv(5 + _ORDER6_SELECTION_MAX_BYTES - len(self.received))
+                if data:
+                    self.received.extend(data)
+                    if len(self.received) >= 4:
+                        size = int.from_bytes(self.received[:4], "big")
+                        if not 0 < size <= _ORDER6_SELECTION_MAX_BYTES or len(self.received) > 4 + size:
+                            self.stage = _Order6SelectionStage.FRAME_REJECTED
+                            raise _Order6SelectionRefused
+                    return
+                if not self.received:
+                    # The child may have failed before selection. No permit
+                    # is possible, but still drain its real terminal marker.
+                    self.empty_eof = True
+                    return
+                # A valid prefix alone is not enough: a real half-close proves
+                # this direction cannot later make a second request.
+                check_live()
+                self._prepare_reply(check_live=check_live)
+            self._check_locked(check_live)
+            self.stage = _Order6SelectionStage.VERIFIED_PERMIT_NOT_SENT
+            check_live()
+            written = self.parent.send(self.reply[self.reply_offset:])
+            if not written:
+                raise _Order6SelectionRefused
+            self.reply_offset += written
+            if self.reply_offset == len(self.reply):
+                self._check_locked(check_live)
+                check_live()
+                self.parent.shutdown(socket.SHUT_WR)
+                self.permitted_ids = self.verified_ids
+                self.stage = _Order6SelectionStage.PERMIT_SENT
+        except BlockingIOError:
+            return
+        except OSError as exc:
+            raise _Order6SelectionRefused from exc
+
+    def _check_locked(self, check_live: Callable[[], None]) -> None:
+        check_live()
+        try:
+            locked = self.read_locked()
+        except Exception as exc:
+            check_live()
+            raise _Order6SelectionRefused from exc
+        if not _order6_format_pin(locked) or locked != self.verified_ids:
+            raise _Order6SelectionRefused
+
+    def _prepare_reply(self, *, check_live: Callable[[], None]) -> None:
+        from ...display_representation.contracts import strict_json_loads
+        from ..selected_download import Order6SelectionRankingRefused
+
+        header = {
+            "schemaVersion": _ORDER6_SELECTION_SCHEMA, "kind": "candidate",
+            "nonce": self.nonce, "sequence": 1, "deadlineMonotonicNs": self.deadline_ns,
+        }
+        identity = self.identity
+        source = {
+            "adapterId": identity.adapter_id, "bvid": identity.media_id, "cid": identity.playback_unit_id,
+            "partId": identity.part_id, "partIndex": identity.part_index, "partCount": identity.part_count,
+        }
+        try:
+            size = int.from_bytes(self.received[:4], "big")
+            if not 0 < size <= _ORDER6_SELECTION_MAX_BYTES or len(self.received) != 4 + size:
+                raise _Order6SelectionRefused
+            candidate = strict_json_loads(self.received[4:].decode("ascii"))
+            if (type(candidate) is not dict or set(candidate) != header.keys() | _ORDER6_SELECTION_PAYLOAD
+                    or any(type(candidate[key]) is not type(value) or candidate[key] != value
+                           for key, value in header.items())
+                    or type(candidate["source"]) is not dict or candidate["source"].keys() != source.keys()
+                    or any(type(candidate["source"][key]) is not type(value) or candidate["source"][key] != value
+                           for key, value in source.items())
+                    or type(candidate["selectedFormatIds"]) is not list
+                    or not _order6_format_pin(tuple(candidate["selectedFormatIds"]))):
+                raise _Order6SelectionRefused
+            claimed = tuple(candidate["selectedFormatIds"])
+            proposal = {key: candidate[key] for key in _ORDER6_SELECTION_PAYLOAD}
+        except (ValueError, TypeError, RecursionError) as exc:
+            self.stage = _Order6SelectionStage.FRAME_REJECTED
+            raise _Order6SelectionRefused from exc
+
+        self.stage = _Order6SelectionStage.CANDIDATE_VALIDATED
+        check_live()
+        try:
+            allowed = self.authorize(proposal)
+        except Exception as exc:
+            if type(exc) is Order6SelectionRankingRefused:
+                self.stage = _Order6SelectionStage.RANKING_REFUSED
+            check_live()
+            raise _Order6SelectionRefused from None
+        check_live()
+        if not _order6_format_pin(allowed) or allowed != claimed:
+            raise _Order6SelectionRefused
+        permit = {**header, "kind": "permit", "source": source, "selectedFormatIds": allowed}
+        payload = json.dumps(permit, ensure_ascii=True, separators=(",", ":"), allow_nan=False).encode("ascii")
+        self.reply = len(payload).to_bytes(4, "big") + payload
+        self.verified_ids = allowed
+
+
+@dataclass
+class _Order6Process:
+    root: Path
+    work_deadline: float
+    cancel_reader: int
+    cancel_writer: int
+    finality: str = "not_started"
+    selection: _Order6SelectionExchange | None = None
+
+    def signal_cancel(self) -> None:
+        try:
+            os.write(self.cancel_writer, b"\x01")
+        except BlockingIOError:
+            # A full, never drained pipe is already readable.
+            pass
+
+
+@dataclass(frozen=True)
+class _Order6TransportResult:
+    outcome: str
+    observation: str = "not_entered"
+    process: str = "not_started"
+    descriptor_closed: bool | None = None
+    credential_fd_closed: bool | None = None
+    credential_deleted: bool | None = None
+    sandbox_removed: bool | None = None
+    lease_credentials_released: bool | None = None
+    cancellation_channel_closed: bool | None = None
+    selection_channel_closed: bool | None = None
+    selection_stage: _Order6SelectionStage | None = None
+    phase_facts: _Order6PhaseFacts | None = None
+
+    @property
+    def local_cleanup_proved(self) -> bool:
+        """Only downloader custody, never the caller's task lifecycle."""
+        return (
+            self.process in {"not_started", "exit_observed"}
+            and all(fact is not False for fact in (
+                self.descriptor_closed, self.credential_fd_closed, self.credential_deleted,
+                self.sandbox_removed, self.lease_credentials_released,
+                self.cancellation_channel_closed,
+                self.selection_channel_closed,
+            ))
+        )
 
 #: The EXACT ingress selection expression of the bounded video download.
 #:
@@ -61,8 +337,8 @@ OWNED_PROCESS_GROUP_ATTRIBUTE = "_navia_owned_process_group"
 #: selection, no second metadata request and no retry: a source without an
 #: eligible representation is refused by the EXISTING acquisition refusal.
 VIDEO_INGRESS_FORMAT_EXPRESSION = (
-    r'bv*[height<=480][vcodec~="^(avc1|avc3|h264|hev1|hvc1|hevc)(\.[A-Za-z0-9._-]+)?$"]+ba'
-    r'/b[height<=480][vcodec~="^(avc1|avc3|h264|hev1|hvc1|hevc)(\.[A-Za-z0-9._-]+)?$"]'
+    f'bv*[height<=480][vcodec~="{VIDEO_INGRESS_CODEC_PATTERN}"]+ba'
+    f'/b[height<=480][vcodec~="{VIDEO_INGRESS_CODEC_PATTERN}"]'
 )
 
 
@@ -225,6 +501,7 @@ class YtDlpMediaDownloader:
         timeout_seconds: int = 1800,
         source_producer_root: Path | str | None = None,
         source_producer_identity_resolver: object | None = None,
+        audio_timing_profile: str = EXACT,
     ) -> None:
         self._sandbox = sandbox
         self._yt_dlp = Path(yt_dlp).resolve()
@@ -234,6 +511,9 @@ class YtDlpMediaDownloader:
         self._media_cache = media_cache
         self._consumption_recorder = consumption_recorder
         self._audio_extraction_recorder = audio_extraction_recorder
+        if audio_timing_profile not in {EXACT, BOUNDED}:
+            raise ValueError("Unknown audio timing profile")
+        self._audio_timing_profile = audio_timing_profile
         self._acquisition_context_provider = acquisition_context_provider
         # P2: the credential material is resolved by the access owner from an
         # EXPLICIT, task-bound authority.  The caller never holds a naked
@@ -251,6 +531,7 @@ class YtDlpMediaDownloader:
         self._consumption_present = consumption_present
         self._proof_lock = RLock()
         self._pending_proofs: dict[str, dict] = {}
+        self._extraction_timings: dict[str, dict] = {}
         self._timeout_seconds = timeout_seconds
         # The OWNED private root of the PRIVATE producer diagnostics.  It is
         # the same root as the source consumption receipts: the diagnostics
@@ -427,6 +708,31 @@ class YtDlpMediaDownloader:
         # Observe the first final PCM sample, after decoder priming and
         # resampling. Encoded AAC packet timestamps are not WAV origins.
         stop_event = self._handoff_stop_event(task_id) if task_id is not None else None
+        bounded = self._audio_timing_profile == BOUNDED
+        if task_id is not None:
+            with self._proof_lock:
+                self._extraction_timings.pop(task_id, None)
+                pending_proof = self._pending_proofs.get(task_id)
+        else:
+            pending_proof = None
+        native_samples, native_rate, observation_budget = None, None, None
+        if bounded and pending_proof is not None:
+            from ..timeline_provenance import deserialize_audio_observation, import_completed_observation_budget
+
+            transport = pending_proof["lineage"]["transport"]
+            observation_budget = import_completed_observation_budget(transport["initialBudget"], transport["completedBudget"])
+            native = deserialize_audio_observation(transport["inputAudioObservation"], _budget=observation_budget)
+            if native.timing_profile != BOUNDED:
+                raise ValueError("Extraction input profile mismatch")
+            native_samples, native_rate = integer(native.decoded_samples, 1), native.sample_rate
+        else:
+            # Legacy ASR extraction may continue, but cannot issue bounded proof
+            # without the actual acquisition's presented-sample observation.
+            bounded = False
+        def check_extraction():
+            self._raise_if_stopped(command, stop_event)
+            if observation_budget is not None:
+                observation_budget.check()
         command = [str(self._ffmpeg), "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
                    "-protocol_whitelist", "file,pipe,crypto,data", "-i", str(source), "-map", "0:a:0", "-vn",
                    "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
@@ -439,13 +745,15 @@ class YtDlpMediaDownloader:
         map_index = command.index("-map")
         command[map_index:map_index + 2] = [
             "-filter_complex",
-            "[0:a:0]aformat=sample_fmts=s16:sample_rates=16000:channel_layouts=mono,asplit=2[navia_pcm][navia_probe];"
-            "[navia_probe]atrim=end_sample=1,ashowinfo,anullsink",
+            extraction_graph(native_samples) if bounded else (
+                "[0:a:0]aformat=sample_fmts=s16:sample_rates=16000:channel_layouts=mono,asplit=2[navia_pcm][navia_probe];"
+                "[navia_probe]atrim=end_sample=1,ashowinfo,anullsink"
+            ),
             "-map", "[navia_pcm]",
         ]
         command.insert(command.index("-y"), "-nostats")
         # The stop is checked BEFORE the extraction spawn.
-        self._raise_if_stopped(command, stop_event)
+        check_extraction()
         # The EXACT extraction spawn is delegated to the EXISTING spawn
         # seam: the command, the environment, the DEVNULL stdin/stdout,
         # the PIPE stderr, the BINARY text mode, the UNBUFFERED bufsize
@@ -461,15 +769,17 @@ class YtDlpMediaDownloader:
             text=False,
             bufsize=0,
         )
-        deadline = time.monotonic() + self._timeout_seconds
+        deadline = min(time.monotonic() + self._timeout_seconds,
+                       observation_budget.deadline if observation_budget is not None else float("inf"))
         first_line = b""
         pending = b""
         dropping = False
+        output_frames, native_frames, output_metadata_bytes = [], [], 0
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(child.stderr, selectors.EVENT_READ)
                 while selector.get_map():
-                    self._raise_if_stopped(command, stop_event)
+                    check_extraction()
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise subprocess.TimeoutExpired(command, self._timeout_seconds)
@@ -482,6 +792,7 @@ class YtDlpMediaDownloader:
                         # diagnostic line. Neither disk usage nor memory grows
                         # with the number of audio frames.
                         for fragment in chunk.splitlines(keepends=True):
+                            check_extraction()
                             complete = fragment.endswith((b"\n", b"\r"))
                             if not dropping and len(pending) + len(fragment) <= 4096:
                                 pending += fragment
@@ -491,13 +802,29 @@ class YtDlpMediaDownloader:
                             if complete:
                                 if not first_line and not dropping and b"Parsed_ashowinfo_" in pending and re.search(rb"\bn:0\s+pts:", pending):
                                     first_line = pending
+                                if bounded and b"ashowinfo@navia_" in pending:
+                                    is_native = b"ashowinfo@navia_native" in pending
+                                    target = native_frames if is_native else output_frames
+                                    parsed = re.search(rb"\bn:(\d+)\s+pts:(-?\d+)\s+pts_time:.*?\bfmt:(\w+)\s+channels:(\d+).*?\brate:(\d+)\s+nb_samples:(\d+)\b", pending)
+                                    if (dropping or parsed is None or int(parsed[1]) != len(target)
+                                            or (not is_native and (parsed[3] != b"s16" or int(parsed[4]) != 1 or int(parsed[5]) != 16000))
+                                            or (is_native and int(parsed[5]) != native_rate)):
+                                        raise ValueError("Invalid actual extraction frame observation")
+                                    pts = Fraction(int(parsed[2]), native_rate if is_native else 16000)
+                                    frame = {"ordinal": int(parsed[1]), "pts": {"numerator": str(pts.numerator), "denominator": str(pts.denominator)}, "samples": int(parsed[6])}
+                                    if is_native:
+                                        frame.update(rate=int(parsed[5]), channels=int(parsed[4]), format=parsed[3].decode("ascii"))
+                                    output_metadata_bytes += len(json.dumps(frame, separators=(",", ":"))) + 1
+                                    if len(target) >= 65536 or output_metadata_bytes > 16 * 1024 * 1024:
+                                        raise ValueError("Extraction observations exceed their bound")
+                                    target.append(frame)
                                 pending = b""
                                 dropping = False
                 # The EOF-to-wait interval is a BOUNDED poll under the SAME
                 # total deadline: it never waits for the whole remaining
                 # time and it stays cancellable.
                 while True:
-                    self._raise_if_stopped(command, stop_event)
+                    check_extraction()
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise subprocess.TimeoutExpired(command, self._timeout_seconds)
@@ -508,7 +835,7 @@ class YtDlpMediaDownloader:
                         continue
                 # The stop is checked IMMEDIATELY before the successful
                 # return.
-                self._raise_if_stopped(command, stop_event)
+                check_extraction()
                 # The recorded OWNED group is evaluated after the launcher
                 # exited: a residual owned group can never be a success.
                 group = self._owned_group_of(child)
@@ -533,6 +860,14 @@ class YtDlpMediaDownloader:
                     "The owned extraction process could not be cleaned up.",
                     status=502,
                 ) from cleanup_failure
+        if bounded:
+            if task_id is None or not output_frames or not native_frames:
+                raise ValueError("Complete actual extraction observations absent")
+            check_extraction()
+            with self._proof_lock:
+                self._extraction_timings[task_id] = {"frames": output_frames, "nativeFrames": native_frames,
+                    "recipeSha256": recipe_hash(self._ffmpeg_sha256, native_samples)}
+            return Fraction(int(output_frames[0]["pts"]["numerator"]), int(output_frames[0]["pts"]["denominator"]))
         first = re.search(rb"\[Parsed_ashowinfo_[^\]]+\]\s+n:0\s+pts:(-?\d+)\s+pts_time:[^\r\n]+", first_line)
         if first is None or not all(token in first.group(0) for token in (b"fmt:s16", b"channels:1", b"rate:16000")):
             return None
@@ -593,14 +928,11 @@ class YtDlpMediaDownloader:
 
         if self._media_cache is None:
             raise MediaAcquisitionError("V3_MEDIA_RUNTIME_OFFLINE", "Media download cache is unavailable.", status=503)
-        # The PRIVATE trace of THIS acquisition.  It is created before the
-        # reuse decision: a REUSED proof reaches no callback and that fact is
-        # itself observable.
-        producer_trace = self._producer_trace(task_id)
         reused = self._reuse_proved_acquisition(task_id, identity, access)
         if reused is not None:
-            self._persist_producer_trace(producer_trace)
+            # Reuse runs no producer stages. Leave the existing trace untouched.
             return reused
+        producer_trace = self._producer_trace(task_id)
         credentials: list[dict[str, object]] = []
         # The authority context is bound to the ACTUAL selection of this
         # step.  It stays None when the selection itself failed, so the
@@ -1561,6 +1893,7 @@ class YtDlpMediaDownloader:
     def _discard_pending_proof(self, task_id: str) -> None:
         with self._proof_lock:
             self._pending_proofs.pop(task_id, None)
+            self._extraction_timings.pop(task_id, None)
 
     def _cached_video(
         self,
@@ -1659,6 +1992,8 @@ class YtDlpMediaDownloader:
     def _finalize_mapping(self, task_id: str, identity: MediaIdentity, source: Path, *, artifact: ArtifactRef | None = None, audio_pts: Fraction | None = None, producer_trace: Any = None) -> dict | None:
         from ...source_producer_diagnostics import (
             OUTCOME_UNREACHED,
+            REFUSAL_MAPPING_ARTIFACT_UNAVAILABLE,
+            REFUSAL_MAPPING_CACHE_BINDING_FAILED,
             REFUSAL_MAPPING_NOT_BOUND,
             REFUSAL_MAPPING_PROOF_FAILED,
             REFUSAL_PENDING_PROOF_CACHE,
@@ -1668,13 +2003,16 @@ class YtDlpMediaDownloader:
             REFUSAL_PENDING_PROOF_UNEXPECTED,
             STAGE_MAPPING_FINALIZATION,
             STAGE_PENDING_PROOF,
+            mapping_proof_refusal,
         )
         with self._proof_lock:
             pending = self._pending_proofs.pop(task_id, None)
+            extraction_observation = self._extraction_timings.pop(task_id, None)
         if pending is None or self._media_cache is None:
             if producer_trace is not None:
                 producer_trace.refuse(STAGE_PENDING_PROOF, REFUSAL_PENDING_PROOF_MISSING)
             return
+        mapping_refusal = REFUSAL_MAPPING_PROOF_FAILED
         try:
             from ..proof_context import finalize_acquisition_proof
 
@@ -1702,12 +2040,17 @@ class YtDlpMediaDownloader:
                 return
             if producer_trace is not None:
                 producer_trace.reach(STAGE_PENDING_PROOF)
+            mapping_refusal = REFUSAL_MAPPING_ARTIFACT_UNAVAILABLE
             wav_path = self._sandbox.private_path(task_id, artifact) if artifact is not None else None
+            mapping_refusal = REFUSAL_MAPPING_PROOF_FAILED
             receipt, budget = finalize_acquisition_proof(
                 pending=pending, source_path=source, selected=selected,
                 wav_path=wav_path, wav_sha256=artifact.sha256 if artifact else None,
                 audio_output_pts=audio_pts, probe_sha256=pending["probeSha256"], ffmpeg_sha256=self._ffmpeg_sha256,
+                expected_audio_profile=self._audio_timing_profile,
+                extraction_observation=extraction_observation,
             )
+            mapping_refusal = REFUSAL_MAPPING_CACHE_BINDING_FAILED
             context = pending["context"]
             bound = self._media_cache.bind_acquisition_receipt(
                 pending["sourceIdentity"], task_id=task_id, acquisition_record_id=context["acquisitionRecordId"],
@@ -1722,15 +2065,512 @@ class YtDlpMediaDownloader:
             if producer_trace is not None:
                 producer_trace.reach(STAGE_MAPPING_FINALIZATION)
             return receipt
-        except Exception:
+        except Exception as error:
             # Unsupported or exhausted observation cannot fail legacy media
             # acquisition and cannot leave a new mapping authority.
             if producer_trace is not None:
                 if producer_trace.stage_fact(STAGE_PENDING_PROOF)["outcome"] == OUTCOME_UNREACHED:
                     producer_trace.refuse(STAGE_PENDING_PROOF, REFUSAL_PENDING_PROOF_UNEXPECTED)
                 else:
-                    producer_trace.refuse(STAGE_MAPPING_FINALIZATION, REFUSAL_MAPPING_PROOF_FAILED)
+                    refusal = mapping_proof_refusal(error) if mapping_refusal == REFUSAL_MAPPING_PROOF_FAILED else mapping_refusal
+                    producer_trace.refuse(STAGE_MAPPING_FINALIZATION, refusal)
             return None
+
+    def _diagnose_order6_transport(
+        self,
+        *,
+        task_id: str,
+        identity: MediaIdentity,
+        expected_format_ids: tuple[str, ...] | None,
+        access: AcquisitionAccessContext,
+        stop_event: Event,
+        work_deadline: float,
+        selection_policy: str | None = None,
+        authorize_selection: Callable[[dict], tuple[str, ...]] | None = None,
+    ) -> _Order6TransportResult:
+        """Transport only. The formal caller owns the fresh task and its lifecycle."""
+        negotiated = type(selection_policy) is str and selection_policy == _ORDER6_SELECTION_POLICY
+        initial_stage = _Order6SelectionStage.NO_CANDIDATE if negotiated else None
+        if not (
+            type(identity) is MediaIdentity
+            and identity.adapter_id == "bilibili"
+            and isinstance(identity.media_id, str)
+            and re.fullmatch(r"BV[A-Za-z0-9]{1,94}", identity.media_id)
+            and isinstance(identity.playback_unit_id, str)
+            and re.fullmatch(r"[1-9][0-9]{0,15}", identity.playback_unit_id)
+            and type(identity.part_index) is int
+            and type(identity.part_count) is int
+            and 1 <= identity.part_index <= identity.part_count <= 65536
+            and identity.part_id == f"p{identity.part_index}"
+            and type(identity.duration_seconds) in (int, float)
+            and 0 < identity.duration_seconds <= sys.float_info.max
+            and ((negotiated and expected_format_ids is None and callable(authorize_selection))
+                 or (selection_policy is None and authorize_selection is None
+                     and _order6_format_pin(expected_format_ids)))
+            and type(work_deadline) in (int, float)
+            and 0 < work_deadline <= sys.float_info.max
+        ):
+            return _Order6TransportResult("binding_refused", selection_stage=initial_stage)
+
+        owner = self._access_owner
+        # A naked task latch or committed handoff cannot authorize acquisition.
+        binding_guard = getattr(self._handoff_owner, "guard_order6_transport", None)
+        read_selection = getattr(self._handoff_owner, "read_order6_selected_format_ids", None) if negotiated else None
+        if not (
+            owner is not None and callable(binding_guard)
+            and (not negotiated or callable(read_selection))
+            and callable(getattr(owner, "_release_task_lease_credentials", None))
+            and type(access) is AcquisitionAccessContext and access.mode == "task_lease"
+            and type(task_id) is str and access.task_id == task_id
+            and access.adapter_id == identity.adapter_id and access.session_generation is None
+            and type(access.lease_id) is str and access.lease_id
+            and isinstance(stop_event, Event)
+        ):
+            return _Order6TransportResult("binding_refused", selection_stage=initial_stage)
+
+        outcome, observation = "binding_refused", "not_entered"
+        process = descriptor = descriptor_identity = root = root_identity = cookie = None
+        descriptor_closed = credential_fd_closed = credential_deleted = sandbox_removed = lease_released = None
+        cancel_reader = cancel_writer = watcher = watcher_done = cancel_closed = None
+        selection = selection_closed = None
+        child_stdout, child_outcome = None, "child_unproved"
+        release_lease = False
+        try:
+            def formal_binding():
+                # The owner must verify the current source, selection, exact
+                # early lease context and live revocation registration
+                # without creating a latch, registration or handoff.
+                return binding_guard(
+                    task_id=task_id, identity=identity,
+                    expected_format_ids=expected_format_ids, access=access,
+                    **({"selection_policy": selection_policy} if negotiated else {}),
+                )
+
+            with formal_binding() as bound_event:
+                if bound_event is not stop_event:
+                    return _Order6TransportResult(outcome, selection_stage=initial_stage)
+                source_identity = f"portal:{identity.adapter_id}:{identity.media_id}:{identity.playback_unit_id}:{identity.part_id}"
+                source = self._producer_owner_tuple(task_id)
+                if source is None or source["taskId"] != task_id or source["sourceIdentity"] != source_identity:
+                    return _Order6TransportResult(outcome, selection_stage=initial_stage)
+                current = owner.select(task_id=task_id, adapter_id=identity.adapter_id, lease_id=access.lease_id)
+                if current != access:
+                    return _Order6TransportResult(outcome, selection_stage=initial_stage)
+            authority_deadline = self._authority_deadline(access)
+            if authority_deadline is None or not math.isfinite(authority_deadline):
+                return _Order6TransportResult(outcome, selection_stage=initial_stage)
+            release_lease = True
+            now = time.monotonic()
+            deadline = min(work_deadline, now + self._timeout_seconds, now + (authority_deadline - time.time()))
+
+            def check_work() -> None:
+                self._raise_if_stopped([], stop_event)
+                if time.monotonic() >= deadline:
+                    raise subprocess.TimeoutExpired([], 0)
+
+            check_work()
+            outcome = "sandbox_refused"
+            root = Path(tempfile.mkdtemp(prefix=".order6-", dir=self._sandbox.root))
+            info = root.lstat()
+            root_identity = (info.st_dev, info.st_ino)
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o777 != 0o700:
+                raise ValueError("private diagnostic sandbox unavailable")
+
+            outcome = "descriptor_refused"
+            from ...task_store import process_start_token
+
+            owner_start = process_start_token(os.getpid())
+            if not owner_start:
+                raise ValueError("descriptor owner unavailable")
+            descriptor = os.memfd_create("navia-acquisition-proof", os.MFD_CLOEXEC)
+            owned = os.fstat(descriptor)
+            descriptor_identity = (owned.st_dev, owned.st_ino)
+            os.fchmod(descriptor, 0o600)
+            invocation_id = secrets.token_hex(16)
+            wrapper_root = root / "remux"
+            wrapper_root.mkdir(mode=0o700)
+            config = wrapper_root / "config.json"
+            config.write_text(json.dumps({
+                "executable": str(self._ffmpeg), "mediaRoot": str(root),
+                "factsOwnerPid": os.getpid(), "factsOwnerStart": owner_start,
+                "factsDescriptor": descriptor, "invocationId": invocation_id,
+                **({"schemaVersion": "navia-remux-config/bounded-audio-v3", "audioTimingProfile": BOUNDED}
+                   if self._audio_timing_profile == BOUNDED else {}),
+            }), encoding="utf-8")
+            config.chmod(0o600)
+            runtime_root = Path(__file__).resolve().parents[5]
+            module = "navia_runtime.modules.media_companion.acquisition.selected_download"
+            wrapper = wrapper_root / "ffmpeg"
+            wrapper.write_text(
+                f"#!{sys.executable}\nimport sys\nsys.path.insert(0, {str(runtime_root)!r})\n"
+                f"from {module} import transport_remux_main\n"
+                f"raise SystemExit(transport_remux_main({str(config)!r}, sys.argv[1:]))\n",
+                encoding="utf-8",
+            )
+            wrapper.chmod(0o700)
+            before = os.fstat(descriptor)
+            if before.st_size != 0 or not _observation_descriptor_is_bound(descriptor, descriptor_identity, before):
+                raise ValueError("diagnostic descriptor unavailable")
+
+            check_work()
+            # Recheck the exact pin before copying credentials; select() above
+            # used the explicit lease only, and there is no fallback here.
+            outcome = "binding_refused"
+            credentials = None
+            try:
+                with formal_binding() as bound_event:
+                    if bound_event is not stop_event:
+                        raise ValueError("diagnostic binding changed")
+                    outcome = "credential_refused"
+                    with owner.commit_guard(access):
+                        credentials = owner.resolve(access)
+                if type(credentials) is not list or not credentials or any(type(item) is not dict for item in credentials):
+                    raise ValueError("no task credentials")
+                check_work()
+                cookie = root / "cookies.txt"
+                cookie_fd = os.open(cookie, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                credential_fd_closed = False
+                try:
+                    # Keep raw fd ownership even if fdopen cannot construct
+                    # the stream. The stream flushes but never closes this fd.
+                    with os.fdopen(cookie_fd, "w", encoding="utf-8", closefd=False) as handle:
+                        os.fchmod(cookie_fd, 0o600)
+                        handle.write(self._netscape_cookiefile(credentials))
+                finally:
+                    os.close(cookie_fd)
+                    credential_fd_closed = True
+            finally:
+                if type(credentials) is list:
+                    credentials.clear()
+
+            destination = root / "transport.mp4"
+            command = [
+                sys.executable, "-c",
+                f"import sys;sys.path.insert(0,{str(runtime_root)!r});"
+                f"from {module} import transport_main;raise SystemExit(transport_main())",
+                "--tool", str(self._yt_dlp), "--tool-sha256", self._yt_dlp_sha256,
+                "--bvid", identity.media_id, "--cid", identity.playback_unit_id,
+                "--part", identity.part_id, "--part-index", str(identity.part_index),
+                "--part-count", str(identity.part_count), "--duration-seconds", str(identity.duration_seconds),
+                "--cookies", str(cookie), "--ffmpeg-location", str(wrapper_root),
+                "--output", str(destination), "--max-filesize", str(self._sandbox.maximum_video_bytes),
+            ]
+            outcome = "binding_refused"
+            with formal_binding() as bound_event:
+                if bound_event is not stop_event:
+                    raise ValueError("diagnostic binding changed")
+            outcome = "descriptor_refused"
+            before = os.fstat(descriptor)
+            if (process_start_token(os.getpid()) != owner_start or before.st_size != 0
+                    or not _observation_descriptor_is_bound(descriptor, descriptor_identity, before)):
+                raise ValueError("diagnostic descriptor changed before spawn")
+            outcome = "cancellation_channel_refused"
+            cancel_reader, cancel_writer = os.pipe2(os.O_CLOEXEC | os.O_NONBLOCK)
+            process = _Order6Process(root, deadline, cancel_reader, cancel_writer)
+            deadline_ns = int(deadline * 1e9)
+            if negotiated:
+                outcome = "selection_channel_refused"
+                nonce = secrets.token_hex(16)
+                parent_endpoint, child_endpoint = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
+                selection = _Order6SelectionExchange(
+                    parent_endpoint, child_endpoint, identity, nonce, deadline_ns, authorize_selection,
+                    lambda: read_selection(task_id=task_id, identity=identity, access=access, stop_event=stop_event),
+                )
+                selection.parent.setblocking(False)
+                process.selection = selection
+                command.extend((
+                    "--selection-policy", selection_policy,
+                    "--selection-fd", str(child_endpoint.fileno()), "--selection-nonce", nonce,
+                ))
+            else:
+                command.extend(f"--expected-format-id={item}" for item in expected_format_ids)
+            watcher_done = Event()
+
+            def forward_cancel() -> None:
+                # wait() wakes at the formal stop event independently of the
+                # parent's child wait. The timeout only bounds watcher shutdown.
+                while not watcher_done.is_set():
+                    if stop_event.wait(timeout=0.05):
+                        if not watcher_done.is_set():
+                            try:
+                                process.signal_cancel()
+                            except OSError:
+                                # The parent still terminates the owned group on stop.
+                                pass
+                        return
+
+            watcher = Thread(target=forward_cancel, daemon=True)
+            watcher.start()
+            command.extend(("--cancel-fd", str(cancel_reader), "--deadline-monotonic-ns", str(deadline_ns)))
+            outcome = "child_unproved"
+            try:
+                completed = self._run(command, capture_text=True, stop_event=stop_event, order6_process=process)
+            except subprocess.CalledProcessError as failed:
+                child_stdout = failed.output
+                outcome = child_outcome = self._order6_child_outcome(child_stdout, failed.returncode)
+                if outcome == "remux_failed":
+                    if selection is not None and selection.permitted_ids is None:
+                        outcome = "selection_exchange_refused"
+                    elif process.finality == "exit_observed":
+                        check_work()
+                        observation = self._order6_remux_observation(descriptor, descriptor_identity, invocation_id)
+                        check_work()
+                    else:
+                        observation = "child_exit_unproved"
+            else:
+                child_stdout = completed.stdout
+                outcome = child_outcome = self._order6_child_outcome(child_stdout, completed.returncode)
+                effective_ids = selection.permitted_ids if selection is not None else expected_format_ids
+                if outcome == "complete" and not _order6_format_pin(effective_ids):
+                    outcome = "selection_exchange_refused"
+                elif process.finality != "exit_observed":
+                    observation = "child_exit_unproved"
+                elif outcome == "complete":
+                    check_work()
+                    observation = self._order6_observation(
+                        completed, identity, effective_ids, destination, descriptor,
+                        descriptor_identity, invocation_id, deadline,
+                    )
+                    check_work()
+        except _Order6SelectionRefused:
+            outcome = "selection_exchange_refused"
+        except subprocess.TimeoutExpired:
+            if outcome in {"complete", "remux_failed"}:
+                observation = "deadline"
+            else:
+                outcome = "deadline"
+        except MediaAcquisitionError as exc:
+            if exc.code == "V3_MEDIA_TASK_CANCELLED":
+                if outcome == "remux_failed":
+                    observation = "cancelled"
+                else:
+                    outcome = "cancelled"
+        except Exception:
+            # Stage codes describe the last boundary entered, never exception
+            # messages, subprocess diagnostics, identity or paths.
+            pass
+        finally:
+            if cancel_reader is not None:
+                if watcher_done is not None:
+                    watcher_done.set()
+                watcher_closed = False
+                try:
+                    if watcher is not None and watcher.ident is not None:
+                        watcher.join(timeout=0.25)
+                    watcher_closed = watcher is None or not watcher.is_alive()
+                except Exception:
+                    pass
+                cancel_closed = watcher_closed
+                for fd in (cancel_reader, cancel_writer if watcher_closed else None):
+                    if fd is not None:
+                        try:
+                            os.close(fd)
+                        except Exception:
+                            cancel_closed = False
+            if selection is not None:
+                selection_closed = selection.close()
+            if descriptor is not None:
+                descriptor_closed = False
+                try:
+                    # An unidentifiable fd from the fresh create must still
+                    # be closed; an observed substitution must not be.
+                    if descriptor_identity is not None:
+                        info = os.fstat(descriptor)
+                        if (info.st_dev, info.st_ino) != descriptor_identity:
+                            raise ValueError("foreign descriptor")
+                    os.close(descriptor)
+                    descriptor_closed = True
+                except Exception:
+                    pass
+            if cookie is not None:
+                credential_deleted = False
+                try:
+                    self._order6_check_root(root, root_identity)
+                    cookie.unlink(missing_ok=True)
+                    credential_deleted = True
+                except Exception:
+                    pass
+            if root is not None:
+                sandbox_removed = False
+                try:
+                    self._order6_check_root(root, root_identity)
+                    shutil.rmtree(root)
+                    try:
+                        root.lstat()
+                    except FileNotFoundError:
+                        sandbox_removed = True
+                except Exception:
+                    pass
+            if release_lease:
+                lease_released = False
+                try:
+                    lease_released = owner._release_task_lease_credentials(access) is True
+                except Exception:
+                    pass
+        if outcome == "complete" and stop_event.is_set():
+            outcome = "cancelled"
+        return _Order6TransportResult(
+            outcome=outcome, observation=observation,
+            process=process.finality if process is not None else "not_started",
+            descriptor_closed=descriptor_closed, credential_deleted=credential_deleted,
+            credential_fd_closed=credential_fd_closed,
+            sandbox_removed=sandbox_removed, lease_credentials_released=lease_released,
+            cancellation_channel_closed=cancel_closed,
+            selection_channel_closed=selection_closed,
+            selection_stage=selection.stage if selection is not None else initial_stage,
+            phase_facts=_order6_phase_facts(child_stdout, child_outcome, selection)
+            if selection is not None and process.finality == "exit_observed" else None,
+        )
+
+    @staticmethod
+    def _order6_check_root(root: Path, identity: tuple | None) -> None:
+        info = root.lstat()
+        if not stat.S_ISDIR(info.st_mode) or (info.st_dev, info.st_ino) != identity:
+            raise ValueError("foreign diagnostic sandbox")
+
+    @staticmethod
+    def _order6_child_outcome(stdout: object, returncode: int) -> str:
+        if type(stdout) is not str:
+            return "child_unproved"
+        markers = [line.removeprefix(_ORDER6_CHILD_MARKER) for line in stdout.splitlines()
+                   if line.startswith(_ORDER6_CHILD_MARKER)]
+        if (len(markers) != 1 or markers[0] not in _ORDER6_CHILD_OUTCOMES
+                or type(returncode) is not int or returncode < 0
+                or (markers[0] == "complete") != (returncode == 0)):
+            return "child_unproved"
+        return markers[0]
+
+    @staticmethod
+    def _order6_remux_observation(descriptor: int, descriptor_identity: tuple, invocation_id: str) -> str:
+        from ...display_representation.contracts import strict_json_loads
+        from ...source_producer_diagnostics import (
+            OBSERVATION_CAUSE_SIZE_EXHAUSTED, OBSERVATION_CAUSE_TIME_EXHAUSTED,
+            PREMUX_TRANSPORT_MAXIMUM_BYTES, transport_read_fact,
+        )
+        from ..timeline_provenance import import_completed_observation_budget
+
+        phase = "descriptor_unproved"
+        try:
+            info = os.fstat(descriptor)
+            if not _observation_descriptor_is_bound(descriptor, descriptor_identity, info):
+                return phase
+            phase = "remux_invalid"
+            if not info.st_size:
+                return "remux_missing"
+            if info.st_size > PREMUX_TRANSPORT_MAXIMUM_BYTES:
+                return phase
+            payload = os.pread(descriptor, info.st_size + 1, 0)
+            if len(payload) != info.st_size or not _observation_descriptor_is_bound(
+                descriptor, descriptor_identity, info,
+            ):
+                return phase
+            document = strict_json_loads(payload)
+            fact = transport_read_fact(
+                payload, parsed=True, document=document,
+                expected_invocation_id=invocation_id, descriptor_bound=True,
+            )
+            if fact["payloadClass"] == "failure_envelope":
+                cause = fact["wrapperFailure"]["causeClass"]
+                return cause if cause in (OBSERVATION_CAUSE_SIZE_EXHAUSTED, OBSERVATION_CAUSE_TIME_EXHAUSTED) else "remux_failure"
+            if fact["payloadClass"] != "success_envelope":
+                return phase
+            budget = import_completed_observation_budget(document["initialBudget"], document["completedBudget"])
+            budget.encode(document)
+            budget.check()
+            return "complete"
+        except Exception as exc:
+            cause = getattr(exc, "cause", None)
+            return cause if cause in (OBSERVATION_CAUSE_SIZE_EXHAUSTED, OBSERVATION_CAUSE_TIME_EXHAUSTED) else phase
+
+    def _order6_observation(
+        self, completed: subprocess.CompletedProcess, identity: MediaIdentity,
+        expected_format_ids: tuple[str, ...], destination: Path,
+        descriptor: int, descriptor_identity: tuple, invocation_id: str, deadline: float,
+    ) -> str:
+        from ...source_producer_diagnostics import (
+            OBSERVATION_CAUSE_SIZE_EXHAUSTED, OBSERVATION_CAUSE_TIME_EXHAUSTED,
+        )
+        phase = "selection_unproved"
+
+        def observe_phase(name: str) -> None:
+            nonlocal phase
+            phase = {
+                "video_observation": "direct_video_refused",
+                "audio_observation": "direct_audio_refused",
+                "serialization": "direct_serialization_refused",
+            }[name]
+
+        try:
+            formats = self._selected_format_documents(completed.stdout)
+            if formats is None or tuple(item.get("format_id") for item in formats) != expected_format_ids:
+                return phase
+            version = self._selected_source_version(completed.stdout)
+            profile = None
+            if version == "navia-selected-source/internal-v2":
+                profile = self._selected_source_profile(completed.stdout, identity, formats)
+                if profile is None:
+                    return phase
+            elif version != "navia-selected-source/internal-v1" or not self._selected_source_agrees(
+                completed.stdout, identity, formats
+            ):
+                return phase
+            phase = "postprocessor_unproved"
+            mode = self._postprocessor_mode(completed, identity=identity)
+            if mode != ("identity" if len(formats) == 1 else "affine_remux"):
+                return phase
+            phase = "output_unproved"
+            output = destination.lstat()
+            if (not stat.S_ISREG(output.st_mode) or output.st_uid != os.geteuid() or output.st_nlink != 1
+                    or not 0 < output.st_size <= self._sandbox.maximum_video_bytes):
+                return phase
+            if mode == "affine_remux":
+                return self._order6_remux_observation(descriptor, descriptor_identity, invocation_id)
+            phase = "descriptor_unproved"
+            info = os.fstat(descriptor)
+            if not _observation_descriptor_is_bound(descriptor, descriptor_identity, info):
+                return phase
+            if info.st_size or formats[0].get("protocol") not in {"http", "https"}:
+                return phase
+            phase = "direct_video_refused"
+            self._observe_direct_transport(
+                destination, require_single_av=profile is not None, observe_phase=observe_phase, deadline=deadline,
+            )
+            return "complete"
+        except Exception as exc:
+            cause = getattr(exc, "cause", None)
+            return cause if cause in (OBSERVATION_CAUSE_SIZE_EXHAUSTED, OBSERVATION_CAUSE_TIME_EXHAUSTED) else phase
+
+    def _observe_direct_transport(
+        self, destination: Path, *, require_single_av: bool, observe_phase, deadline: float | None = None,
+    ) -> dict:
+        from ..timeline_provenance import (
+            export_observation_budget, observe_audio_container, observe_container,
+            serialize_audio_observation, serialize_mapping_observation, start_observation_budget,
+        )
+
+        budget = start_observation_budget()
+        if deadline is not None:
+            budget.deadline = min(budget.deadline, deadline)
+        initial = export_observation_budget(budget)
+        observe_phase("video_observation")
+        video = observe_container(destination, _budget=budget, require_single_av=require_single_av)
+        audio = None
+        if video.audio_stream_index is not None:
+            observe_phase("audio_observation")
+            audio = serialize_audio_observation(
+                observe_audio_container(destination, _budget=budget, timing_profile=self._audio_timing_profile),
+                _budget=budget,
+            )
+        observe_phase("serialization")
+        transport = {
+            "schemaVersion": "navia-premux-observation/internal-v1",
+            "inputObservation": serialize_mapping_observation(video, _budget=budget),
+            "inputAudioObservation": audio, "configuration": {"mode": "no-remux"},
+            "initialBudget": initial, "completedBudget": export_observation_budget(budget),
+        }
+        budget.encode(transport)
+        budget.check()
+        return transport
 
     def _download_video_file(
         self,
@@ -1807,6 +2647,8 @@ class YtDlpMediaDownloader:
                     "executable": str(self._ffmpeg), "mediaRoot": str(destination.parent),
                     "factsOwnerPid": os.getpid(), "factsOwnerStart": owner_start, "factsDescriptor": observation_descriptor,
                     "invocationId": invocation_id,
+                    **({"schemaVersion": "navia-remux-config/bounded-audio-v3", "audioTimingProfile": BOUNDED}
+                       if self._audio_timing_profile == BOUNDED else {}),
                 }), encoding="utf-8")
                 config.chmod(0o600)
                 runtime_root = Path(__file__).resolve().parents[5]
@@ -1869,6 +2711,9 @@ class YtDlpMediaDownloader:
                 transform_class = None
                 formats = None
                 from ...source_producer_diagnostics import (
+                    OBSERVATION_CAUSE_INVALID,
+                    OBSERVATION_CAUSE_SIZE_EXHAUSTED,
+                    OBSERVATION_CAUSE_TIME_EXHAUSTED,
                     REFUSAL_PENDING_PROOF_OBSERVATION_BUDGET_EXHAUSTED,
                     REFUSAL_PENDING_PROOF_OBSERVATION_INVALID,
                     REFUSAL_PENDING_PROOF_OBSERVATION_POSTPROCESSOR_ABSENT,
@@ -1912,10 +2757,7 @@ class YtDlpMediaDownloader:
                         if processing_mode is None:
                             observation_failure = REFUSAL_PENDING_PROOF_OBSERVATION_POSTPROCESSOR_ABSENT
                             raise ValueError("the postprocessor completion channel is unavailable")
-                        from ..timeline_provenance import (
-                            observe_container, serialize_mapping_observation,
-                            start_observation_budget, export_observation_budget, import_completed_observation_budget,
-                        )
+                        from ..timeline_provenance import import_completed_observation_budget
                         from ...display_representation.contracts import strict_json_loads
 
                         # The transport boundary is entered BEFORE its
@@ -1956,10 +2798,15 @@ class YtDlpMediaDownloader:
                             )
                             _observe_transport(producer_trace, fact)
                             if fact["payloadClass"] == "failure_envelope":
-                                # Parsing succeeded; this is an intentional
-                                # diagnostic refusal, never a success budget.
+                                # Only the descriptor- and invocation-bound
+                                # fact may supply the wrapper's budget cause.
+                                cause = fact["wrapperFailure"]["causeClass"]
+                                if cause in {OBSERVATION_CAUSE_TIME_EXHAUSTED, OBSERVATION_CAUSE_SIZE_EXHAUSTED}:
+                                    observation_failure = REFUSAL_PENDING_PROOF_OBSERVATION_BUDGET_EXHAUSTED
+                                elif cause == OBSERVATION_CAUSE_INVALID:
+                                    observation_failure = REFUSAL_PENDING_PROOF_OBSERVATION_INVALID
                                 raise ValueError("the current wrapper observation was refused")
-                            if set(transport) != {"schemaVersion", "inputObservation", "inputAudioObservation", "configuration", "initialBudget", "completedBudget"} or transport["schemaVersion"] != "navia-premux-observation/internal-v1":
+                            if fact["payloadClass"] != "success_envelope":
                                 observation_failure = REFUSAL_PENDING_PROOF_OBSERVATION_INVALID
                                 raise ValueError("invalid observation")
                             _observe_phase(producer_trace, "budget_import")
@@ -1989,27 +2836,11 @@ class YtDlpMediaDownloader:
                                 raise ValueError("an unobserved transform cannot become a progressive identity")
                             # A progressive download had no mux or fixup. Its
                             # downloaded bytes are the actual unchanged input.
-                            budget = start_observation_budget()
-                            initial = export_observation_budget(budget)
-                            _observe_phase(producer_trace, "video_observation")
-                            video = observe_container(
-                                destination, _budget=budget,
+                            transport = self._observe_direct_transport(
+                                destination,
                                 require_single_av=profile is not None,
+                                observe_phase=lambda phase: _observe_phase(producer_trace, phase),
                             )
-                            audio = None
-                            if video.audio_stream_index is not None:
-                                from ..timeline_provenance import observe_audio_container, serialize_audio_observation
-                                _observe_phase(producer_trace, "audio_observation")
-                                audio = serialize_audio_observation(observe_audio_container(destination, _budget=budget), _budget=budget)
-                            _observe_phase(producer_trace, "serialization")
-                            transport = {
-                                "schemaVersion": "navia-premux-observation/internal-v1",
-                                "inputObservation": serialize_mapping_observation(video, _budget=budget),
-                                "inputAudioObservation": audio, "configuration": {"mode": "no-remux"},
-                                "initialBudget": initial, "completedBudget": export_observation_budget(budget),
-                            }
-                            budget.encode(transport)
-                            budget.check()
                             transform_class = "identity"
                         _observe_phase(producer_trace, "complete")
                         if producer_trace is not None:
@@ -2167,6 +2998,7 @@ class YtDlpMediaDownloader:
         capture_text: bool = False,
         timeout: float | None = None,
         stop_event: Any = None,
+        order6_process: _Order6Process | None = None,
     ) -> subprocess.CompletedProcess:
         """Run ONE owned child process and observe its exact result.
 
@@ -2185,7 +3017,20 @@ class YtDlpMediaDownloader:
         budget = self._timeout_seconds if timeout is None else max(0.0, min(self._timeout_seconds, timeout))
         deadline = time.monotonic() + budget
         env = {"PATH": os.environ.get("PATH", ""), "HOME": "", "XDG_CONFIG_HOME": "", "PYTHONNOUSERSITE": "1"}
+        selection = order6_process.selection if order6_process is not None else None
+        pass_fds = ()
+        if order6_process is not None:
+            deadline = min(deadline, order6_process.work_deadline)
+            env.update(HOME=str(order6_process.root), XDG_CONFIG_HOME=str(order6_process.root),
+                       TMPDIR=str(order6_process.root))
+            pass_fds = (order6_process.cancel_reader,)
+            if selection is not None:
+                pass_fds += (selection.child.fileno(),)
         self._raise_if_stopped(command, stop_event)
+        if order6_process is not None:
+            if time.monotonic() >= deadline:
+                raise subprocess.TimeoutExpired(command, 0)
+            order6_process.finality = "cleanup_unproved"
         process = self._spawn_process(
             command,
             env=env,
@@ -2193,21 +3038,44 @@ class YtDlpMediaDownloader:
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=capture_text,
+            **({"pass_fds": pass_fds} if pass_fds else {}),
         )
         try:
+            if selection is not None:
+                try:
+                    selection.close_child()
+                except Exception as exc:
+                    raise _Order6SelectionRefused from exc
+
+            def check_exchange_live() -> None:
+                self._raise_if_stopped(command, stop_event)
+                if time.monotonic() >= deadline:
+                    raise subprocess.TimeoutExpired(command, budget)
+                if process.poll() is not None:
+                    raise _Order6SelectionRefused
+
             stdout: Any = "" if capture_text else b""
             stderr: Any = "" if capture_text else b""
             while True:
                 self._raise_if_stopped(command, stop_event)
+                awaiting_selection = (
+                    selection is not None and selection.permitted_ids is None and not selection.empty_eof
+                )
+                if awaiting_selection:
+                    selection.advance(check_live=check_exchange_live)
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise subprocess.TimeoutExpired(command, budget)
                 try:
-                    stdout, stderr = process.communicate(timeout=min(0.25, remaining))
+                    # communicate() keeps draining both pipes while the peer's
+                    # request is incomplete or its response socket is full.
+                    stdout, stderr = process.communicate(timeout=min(0.02 if awaiting_selection else 0.25, remaining))
                     break
                 except subprocess.TimeoutExpired:
                     continue
             self._raise_if_stopped(command, stop_event)
+            if order6_process is not None and type(process.returncode) is not int:
+                raise RuntimeError("child exit was not observed")
             returncode = int(process.returncode or 0)
             if returncode != 0:
                 raise subprocess.CalledProcessError(returncode, command, output=stdout, stderr=stderr)
@@ -2221,8 +3089,34 @@ class YtDlpMediaDownloader:
                     "The owned media process left a residual process group.",
                     status=502,
                 )
+            if order6_process is not None:
+                if not self._order6_confirm_process_exit(process):
+                    raise RuntimeError("owned diagnostic child finality unavailable")
+                order6_process.finality = "exit_observed"
             return subprocess.CompletedProcess(command, returncode, stdout, stderr)
         except BaseException as failure:
+            if order6_process is not None:
+                if selection is not None or stop_event.is_set():
+                    try:
+                        # An abnormal IPC teardown must latch the child before
+                        # socket closure can look like a permitted half-close.
+                        order6_process.signal_cancel()
+                    except OSError:
+                        pass
+                try:
+                    if self._order6_confirm_process_exit(process):
+                        order6_process.finality = "exit_observed"
+                    else:
+                        closed = self._close_owned_group(
+                            process, deadline=time.monotonic() + _ORDER6_CHILD_TEARDOWN_SECONDS,
+                        )
+                        if closed is None and self._order6_confirm_process_exit(process):
+                            order6_process.finality = "exit_observed"
+                except Exception:
+                    pass
+                # Do not replace the work result with a cleanup exception.
+                # The independent finality field retains that failed proof.
+                raise
             cleanup_failure = self._close_owned_group(process)
             if cleanup_failure is not None:
                 # The cleanup failure is STRONGER than the earlier failure and
@@ -2233,6 +3127,16 @@ class YtDlpMediaDownloader:
                     status=502,
                 ) from failure
             raise
+
+    @classmethod
+    def _order6_confirm_process_exit(cls, process: Any) -> bool:
+        group = cls._owned_group_of(process)
+        return (
+            group is not None and type(process.returncode) is int
+            and not cls._owned_group_alive(group)
+            and all(stream is None or stream.closed is True
+                    for stream in (process.stdin, process.stdout, process.stderr))
+        )
 
     @staticmethod
     def _raise_if_stopped(command: list[str], stop_event: Any) -> None:
@@ -2258,6 +3162,7 @@ class YtDlpMediaDownloader:
         stderr: Any,
         text: bool,
         bufsize: int = -1,
+        pass_fds: tuple[int, ...] = (),
     ) -> subprocess.Popen:
         """The ONE thin physical-spawn seam.
 
@@ -2284,6 +3189,7 @@ class YtDlpMediaDownloader:
             env=env,
             bufsize=bufsize,
             start_new_session=True,
+            **({"pass_fds": pass_fds} if pass_fds else {}),
         )
         try:
             setattr(process, OWNED_PROCESS_GROUP_ATTRIBUTE, int(process.pid))
@@ -2318,7 +3224,7 @@ class YtDlpMediaDownloader:
         return True
 
     @classmethod
-    def _close_owned_group(cls, process: Any) -> BaseException | None:
+    def _close_owned_group(cls, process: Any, *, deadline: float | None = None) -> BaseException | None:
         """Terminate, drain and reap the EXACT owned group of ONE child.
 
         Only the child's OWN group is signalled: no process name, no process
@@ -2332,6 +3238,10 @@ class YtDlpMediaDownloader:
         """
 
         failure: BaseException | None = None
+
+        def remaining(limit: float) -> float:
+            return limit if deadline is None else max(0.0, min(limit, deadline - time.monotonic()))
+
         group = cls._owned_group_of(process)
         if group is not None:
             for signal_number in (signal.SIGTERM, signal.SIGKILL):
@@ -2342,19 +3252,19 @@ class YtDlpMediaDownloader:
                 except OSError as exc:
                     failure = failure or exc
                     break
-                deadline = time.monotonic() + 5.0
-                while time.monotonic() < deadline:
+                signal_deadline = time.monotonic() + remaining(5.0 if deadline is None else 2.0)
+                while time.monotonic() < signal_deadline:
                     if not cls._owned_group_alive(group):
                         break
-                    time.sleep(0.05)
+                    time.sleep(min(0.05, max(0.0, signal_deadline - time.monotonic())))
         try:
             # The pipes of the dead child are drained and the child is
             # reaped.
-            process.communicate(timeout=5.0)
+            process.communicate(timeout=remaining(5.0))
         except (subprocess.TimeoutExpired, ValueError, OSError) as exc:
             failure = failure or exc
         try:
-            process.wait(timeout=5.0)
+            process.wait(timeout=remaining(5.0))
         except (subprocess.TimeoutExpired, ValueError, OSError) as exc:
             failure = failure or exc
         for stream in (getattr(process, "stdin", None), getattr(process, "stdout", None), getattr(process, "stderr", None)):

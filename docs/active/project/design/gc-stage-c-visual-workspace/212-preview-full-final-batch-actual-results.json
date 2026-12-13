@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "navia-preview-final-batch-results/v1",
+  "atUtc": "2026-11-24T10:33:04.110Z",
+  "status": "ALL_EXECUTABLE_ROWS_TERMINAL_NEGATIVE_NOT_ACCEPTED",
+  "matrix": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json",
+  "sourceFreeze": "docs/active/project/design/gc-stage-c-visual-workspace/204-preview-full-final-source-freeze.json",
+  "execSessionId": 27041,
+  "results": [
+    {
+      "id": "runtime",
+      "start": "2026-11-24T07:35:33.929Z",
+      "finish": "2026-11-24T08:13:09.931Z",
+      "directExit": 1,
+      "signal": null,
+      "error": null,
+      "passed": 2666,
+      "failed": 48,
+      "skipped": 4,
+      "warnings": 60,
+      "stdoutSha256": "bec5f2471d9d3f2e571c8d5cddbba88affe3a8f9b80bafc1f8c48a2290a9c91e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source204AndToolsMatched": true
+    },
+    {
+      "id": "vitest",
+      "start": "2026-11-24T08:13:16.794Z",
+      "finish": "2026-11-24T09:01:05.136Z",
+      "directExit": 1,
+      "signal": null,
+      "error": null,
+      "filesPassed": 95,
+      "filesFailed": 1,
+      "passed": 954,
+      "failed": 1,
+      "pytestSeconds": null,
+      "vitestSeconds": 2719.3,
+      "reportedTransformSeconds": 7.21,
+      "reportedImportSeconds": 40.24,
+      "reportedTestSeconds": 32.38,
+      "reportedEnvironmentSeconds": 2483.69,
+      "stdoutSha256": "8c5779e8ce3dfafa48d9863b27dd1cd12ca067369c4a788e60d07bacada9646a",
+      "stderrSha256": "cebd0cdbeb9e8cfc56fbfc32d2b3ed38584182830f998a9546a8f86492f99749",
+      "source204AndToolsMatched": true,
+      "actualFailure": "MediaJumpbackController.test.ts:90 normal seek expected payload omits production expectedSourceIdentity; readPlayback expectation similarly stale."
+    },
+    {
+      "id": "extensionNode",
+      "start": "2026-11-24T09:01:13.503Z",
+      "finish": "2026-11-24T09:12:55.156Z",
+      "directExit": 1,
+      "signal": null,
+      "error": null,
+      "passed": 160,
+      "failed": 5,
+      "skipped": 0,
+      "reportedMilliseconds": 658258.01399,
+      "stdoutSha256": "c4cd684d15efa6a893d5efe196f32016b3f333559f595110f334c87a33ab9178",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source204AndToolsMatched": true,
+      "groups": [
+        {
+          "cases": 3,
+          "file": "apps/chrome-extension/e2e/lib/v2PxExitAudit.node-test.mjs",
+          "failure": "Frozen September T04 candidate revalidation refuses changed current pnpm-lock.yaml. Immutable historical candidate MUST NOT be re-signed or edited. Preview applicability needs explicit independent agreement; currently FAIL, not automatically NA."
+        },
+        {
+          "cases": 1,
+          "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession.node-test.mjs",
+          "failure": "runVisibleSession awaits memoized chrome.close but does not inspect cleanupFailures, so injected termination failure is falsely successful. Correct actual consumer, preserve owner close/idempotence and continue other cleanup."
+        },
+        {
+          "cases": 1,
+          "file": "apps/chrome-extension/e2e/validate-v2-external-brain-productization-report.test.mjs",
+          "failure": "Imports Vitest but matrix executed with node --test. TypeError runner.config undefined before cases; not behavioral acceptance. Execute with actual Vitest after scope binding, no source/history assertion weakening."
+        }
+      ]
+    },
+    {
+      "id": "stageB",
+      "start": "2026-11-24T09:13:03.250Z",
+      "finish": "2026-11-24T10:17:39.967Z",
+      "directExit": 1,
+      "signal": null,
+      "error": null,
+      "isolatedRuntimeApi": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "main": {
+        "tests": 1560,
+        "passed": 1523,
+        "failed": 37,
+        "skipped": 0,
+        "reportedMilliseconds": 3671187.784877
+      },
+      "stdoutSha256": "0628059fc2418e9813c8d59178c02cc4b2bc282775f5f9a9008ff2e7eb282544",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source204AndToolsMatched": true
+    },
+    {
+      "id": "otherPython",
+      "start": "2026-11-24T10:17:48.445Z",
+      "finish": "2026-11-24T10:17:56.592Z",
+      "directExit": 2,
+      "signal": null,
+      "error": null,
+      "result": "COLLECTION_ERROR_NOT_PASS",
+      "errorDetail": "scripts/tests/test_verify_v3_stage_packet.py imports scripts.verify_v3_stage_packet but this mixed-root Runtime cwd invocation cannot resolve it; all14 module execution unproved.",
+      "stdoutSha256": "739803ea00ee5e9458ed6662f01142e364ea81b36f8654ade4d51b4fa65ed46f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source204AndToolsMatched": true
+    },
+    {
+      "id": "otherNode",
+      "start": "2026-11-24T10:18:02.788Z",
+      "finish": "2026-11-24T10:18:12.017Z",
+      "directExit": 0,
+      "signal": null,
+      "error": null,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "stdoutSha256": "ec4c868c290a5e151abff9da146b7c147e44930d31a9a4e70f8127a3c47cdb0f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source204AndToolsMatched": true
+    },
+    {
+      "id": "build",
+      "start": "2026-11-24T10:18:20.451Z",
+      "finish": "2026-11-24T10:18:41.335Z",
+      "directExit": 0,
+      "signal": null,
+      "error": null,
+      "warning": "Some chunks larger than500kB; retained, warning cap/config unchanged.",
+      "stdoutSha256": "e170bbb2ef30ea167044f2db604e4df62381b16f622224eff80e8b10522523eb",
+      "stderrSha256": "c181157152e5b7c4fdaccaf71faef80951519f78ece445209f3f9b484d3f4e2c",
+      "source204AndToolsMatched": true
+    }
+  ],
+  "typeScriptUnchangedDirectZeroReuse": "docs/active/project/design/gc-stage-c-visual-workspace/205-preview-full-final-admitted-matrix.json",
+  "metadataAndContracts": "docs/active/project/design/gc-stage-c-visual-workspace/210-preview-metadata-and-frozen-contract-results.json",
+  "remaining": [
+    "Coherent corrective source/fixture/matrix package209",
+    "Current-source S5 qualification under actual USER213, not yet activated",
+    "Current metadata/security/auxiliary post-checks",
+    "Independent final acceptance",
+    "Actual one-source real H-PREVIEW purpose206 still pending USER approval"
+  ],
+  "coherentRepairProposal": "docs/active/project/design/gc-stage-c-visual-workspace/209-runtime-residual-coherent-repair-proposal.md",
+  "sourceWritesAllowed": false,
+  "fullAccepted": false,
+  "stagePass": false,
+  "knownSkipsNotPassed": [
+    "S5 readiness not activated",
+    "Three WP-B authorized real-media seed prerequisites absent"
+  ],
+  "realPreviewAuthorization": "docs/active/project/design/gc-stage-c-visual-workspace/206-h-preview-real-authorization-request.json",
+  "workflowCostObservation": "Reported frontend environment setup dominates this one serial96-file full row, not test-body execution. Preserve exact result and inspect safe future environment/pool optimization in retrospective; do not change current matrix or rerun whole frontend for an expected-payload fixture correction.",
+  "independentApplicabilityReview": {
+    "status": "ACTUAL_SCOPED_APPLICABILITY_RETURN_NOT_FINAL_ACCEPTANCE",
+    "taskId": "task_88a5dd872b91",
+    "dispatchId": "ctx_96eb2376e6a5",
+    "terminalId": "term_1908da4e-9394-4ef5-b54d-72df0a2eedf3",
+    "runId": "run_1ea7a478c234",
+    "readOnly": true,
+    "actualProductAcceptance": false,
+    "scope": [
+      "3 historical PX6 failures",
+      "S5 not activated",
+      "3 real-media seed prerequisites absent"
+    ],
+    "sourceWritesAllowed": false,
+    "actualMessageId": "msg_3ca04d5e5acf",
+    "legacyPX6": "ONLY 3 candidate-bound September T04 cases NOT_APPLICABLE_TO_THIS_PREVIEW. Original failures and exit1 retained; formal V2 PX6 human/independent duties remain.",
+    "runtimeS5": "Ordinary off-mode environment instance NOT_APPLICABLE_TO_THIS_PREVIEW in that environment, observed skip retained; applicable current readiness/custody proof REQUIRED, three S5 Node compositions remain required by reviewer, actual results pending.",
+    "realSeedC7": "3 EXTERNAL-INPUT BLOCK skips NOT_APPLICABLE_TO_THIS_PREVIEW offline environment/current-source automatic path only. No PASS; real import release/preview obligations if claimed remain.",
+    "references": [
+      "preview acceptance section4",
+      "V3 stage gate section1",
+      "PRD18,18.12,18.13",
+      "Source Readiness Final I1 S5/S8",
+      "StageB281 distinct actual readiness lane"
+    ],
+    "s5AdmissionConflict": "Read-only clarification requested: exact pinned private carrier vs current ordinary all-four-absent/no-private2 admission and stale whole-file bindings. No automatic authority or waiver inferred.",
+    "finalProductAcceptance": false
+  },
+  "s5ScopeClarification": {
+    "actualMessageId": "msg_f0f074f6311d",
+    "taskId": "task_2076aad6e238",
+    "dispatchId": "ctx_b8cc38c16c48",
+    "kind": "READ_ONLY_AUTHORITY_CLARIFICATION_NOT_ACCEPTANCE",
+    "productDuty": "Current dependency/coordinator readiness, verified assets, normal/stop/early-exit ownership and exact custody.",
+    "testImplementation": "Three included Node cases explicitly require pinned private carrier/guard as written; no alternate/omission admitted.",
+    "currentPermission": "No fresh private/asset qualification admission established. Historical273/277/281 consumed, later custody closure does not renew authority; Nov18 cap unchanged.",
+    "next": "Prospective exact offline qualification admission after terminal27041 and source freeze; actual minimal USER request added to206, no activation or private execution inferred."
+  },
+  "s5ActualUserAuthorization": "docs/active/project/design/gc-stage-c-visual-workspace/213-user-offline-s5-qualification-approval.json",
+  "s5QualificationActivated": false,
+  "batchTerminal": {
+    "execSessionId": 27041,
+    "directExit": 1,
+    "allExecutableRowsFinished": true,
+    "rowsFinished": 7,
+    "rowsRequired": 7,
+    "allExecutableRowsPassed": false
+  },
+  "nextSourceAdmission": "docs/active/project/design/gc-stage-c-visual-workspace/214-residual-source-admission-and-before.json",
+  "meaningOfSourceHold": "205 source snapshot remains immutable;214 admits separate current corrective scope, not edits to historical evidence.",
+  "postBatchAuxiliary207Matched": true,
+  "postBatchAll204RowsMatched": 2083,
+  "postBatchMatchingOwnedEnvironmentProcesses": []
+}

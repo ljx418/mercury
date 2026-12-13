@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "navia-hpreview-offline-causal-scope/v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "coordinate": "V3 / Stage C / H-PREVIEW / V79 C2",
+  "predecessorRunId": "gc-b6b-20261208T092838Z",
+  "workpack": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v79-seek-offline-workpack.md",
+  "historicalAnchorFixture": {
+    "path": "docs/active/project/evidence/a_v1_2_acceptance/chinese-visual/snapshots/cn_bilibili_video.html",
+    "sha256": "6c580e67f8e909806b23899bea69569d1477e9bdd89b6dc90e3fa41551d7ca0d",
+    "currentPortalQualification": false,
+    "use": "Only fixture shape and sanitized structural facts; no private data or raw snapshot export."
+  },
+  "allowedProductBaselinePins": {
+    "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter.ts": "02c53af4afa32c2db15c15f6f0499e2bcea098795bb77a9f7dd75e3216b00496",
+    "apps/chrome-extension/src/modules/media_companion/adapters/bilibili/bilibiliPageState.ts": "b3d110a65904a2396edc645ad7fc99f370e1062fc2ede76f3353216523b847db"
+  },
+  "allowedTestBaselinePins": {
+    "apps/chrome-extension/src/modules/media_companion/tests/BilibiliMediaPortalAdapter.test.ts": "1402d5f3470504428dc06c58319a74748000d0a4cfc935e3e680b57e36d323a7"
+  },
+  "allowedNewTestFiles": [
+    "apps/chrome-extension/src/modules/media_companion/product/MediaLongArticleSeekBinding.test.tsx"
+  ],
+  "invariants": [
+    "Exactly one proved playback element is used for collection playback facts and seek/readback; ambiguity causes no mutation.",
+    "Retain the existing BVID, CID, part and timestamp validation, fail-closed outcomes, single-click semantics and current tolerance.",
+    "Do not expand public diagnostics, schema, publication criteria, Provider budget or graph/retry policy in this product-owner scope.",
+    "A passing synthetic regression is neither current portal qualification nor V79 attribution. No new real admission."
+  ],
+  "validation": [
+    "Network-denied Vitest of the adapter and real long-article C2 composition, using a synthetic document and Chrome-message boundary.",
+    "One command to the right player, fresh matching receipt, zero writes to leading video; ambiguity or stale part must not mutate either player.",
+    "Retain existing single-video and range negatives, and independently review the exact production and test diff."
+  ],
+  "externalBudgets": {"network": 0, "browser": 0, "cookie": 0, "provider": 0, "userMedia": 0, "realStarts": 0},
+  "doNotExecute": true
+}

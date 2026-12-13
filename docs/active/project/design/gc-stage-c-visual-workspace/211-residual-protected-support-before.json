@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "navia-protected-functional-support-before/v1",
+  "atUtc": "2026-11-24T08:36:28.552Z",
+  "status": "BEFORE_ONLY_NOT_SOURCE_ADMISSION",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/173-h-preview-continuous-user-goal.json",
+  "proposal": "docs/active/project/design/gc-stage-c-visual-workspace/209-runtime-residual-coherent-repair-proposal.md",
+  "actualScopeReviewMessage": "msg_f422bc2310b6",
+  "source204MustRemainMatchedUntilBatchFinishes": true,
+  "baseline": {
+    "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+    "sha256": "df23c245e866afdd2f7fd68bc1cf245e88820aef7d38360796b4a9466523e51a",
+    "outsideAllowedFunctionSpansSha256": "dc89e210bdc8ccff410cba954ab4ad9cebb4f8b1a3e1c5f2dbc9d6f2f42ded7f",
+    "orderedOutsideAstSha256": "65b9a6d33a0b1176073a77685d35d2d500f9a770b5d4b466db85c49b3355d519",
+    "allowed": [
+      {
+        "name": "_native_transport_observation",
+        "firstLine": 2127,
+        "lastLine": 2177,
+        "sha256": "8dea6871a4660098e8f9ec71b57c642fc7f1230fcd83b09dda1566e11b713899",
+        "decorators": [
+          "Name(id='contextmanager', ctx=Load())"
+        ],
+        "signature": "arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[])"
+      },
+      {
+        "name": "_bind_native_observation",
+        "firstLine": 2180,
+        "lastLine": 2222,
+        "sha256": "c9fe43cb5acb1381780c153ea37b4e075ad4df6580f742fc900350c4c636158a",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[arg(arg='command', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[])"
+      },
+      {
+        "name": "install_provider_http_boundary",
+        "firstLine": 5494,
+        "lastLine": 5518,
+        "sha256": "31197c1e87118891ac3898b630e51a62fcc254be28fc651857e968c6aad8a01a",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[], kwonlyargs=[arg(arg='responder')], kw_defaults=[None], defaults=[])"
+      },
+      {
+        "name": "child_drive",
+        "firstLine": 7639,
+        "lastLine": 7809,
+        "sha256": "cb56560cb50caae0211f5e2d311dabdd497039280d227b298484838416a61b05",
+        "decorators": [],
+        "signature": "arguments(posonlyargs=[], args=[arg(arg='case', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[arg(arg='work', annotation=Name(id='Path', ctx=Load()))], kw_defaults=[None], defaults=[])"
+      }
+    ],
+    "conftestSha256": "11bb4da7234ead8cab70f38df9451656e0aa1e611b1b88349f1538f7ee519bd2"
+  },
+  "comparison": "UTF-8 bytes: replace only the four top-level function spans by stable named tokens and SHA-256 the resulting exact outside bytes. Independently SHA-256 ordered ast.dump(include_attributes=False) of every other top-level statement. Decorators frozen separately. Only _native_transport_observation signature may acquire explicit owned-root argument; other signatures retained. Every body hunk reviewed. Protect embedded bootstrap/verifier, all constants/imports/module effects/guard and memory bindings unchanged.",
+  "execution": "Static standard-library ast parse only; no target imports/tests/helper files/native/live operations",
+  "privateQualification": "Whole-file private bindings retained as historical, become stale for changed bytes; no private2 execution or automatic rebind",
+  "liveHeavySession": 27041,
+  "sourceWritesAllowed": false,
+  "stagePass": false
+}

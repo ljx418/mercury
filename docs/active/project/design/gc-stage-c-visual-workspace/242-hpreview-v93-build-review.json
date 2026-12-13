@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-hpreview-v92-build-review/v1",
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v92-admission-scope-proposal.json",
+    "sha256": "1c38399bc146cd86b9933bdd38836a9fa5d4b615a9a553b50285ed24b1ac317e"
+  },
+  "independent": true,
+  "reviewerAgentId": "01a25844-1193-7d50-8a01-687a61d6ddae",
+  "result": "OFFLINE_BUILD_READY",
+  "liveActions": false,
+  "sourcePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "045be906256ec0dbd402b0d48b540b95c9be550aa5a9d9f0363a1fa6c5c7ce19",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "08a6e2a85961b3b5d506862653e27c605cea5bc807986d2a1652609665f29fee",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "b4c457d163477e1c110454737828b790461855df9c6e979dfa1017f3c96c62ed",
+    "scripts/verify_v3_execution_control.py": "3f8f0bf2f68918d1688b0657c74384f48f7fe690460a2b6faa6c5ba7e7950ebb",
+    "scripts/verify_v3_stage_packet.py": "79a1d1d10b50281a7e697154abba9f40bbdcd90ab5edb2171a18be7da8b3fe0d",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "d154c49a06eade36e77d3b23b36a6ef4bf5a0cb0ce2b00de89b3ff852e610335",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "f7e70de958e97299dbf824ea897361e0049a197cc65f65f8ff0fd31943b8366a",
+    "scripts/test_verify_v3_execution_control.py": "cf28cde360d55dab78fe6738f773aa535e60f4cd45c455ff9f0b01a990829d77",
+    "scripts/tests/test_verify_v3_stage_packet.py": "8c11d1d116ae1d8003734cf84cf8f035f74bebee7df15a6f2caa23fe141078b9",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02",
+    "scripts/stage_b_b5_3/lib/preview_local_standing_admission.mjs": "5209775e3e51d6cbb09df9e58ae8d419b0c152be98a5e9e27ab209f06f722be3",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "786d157a1af29c09f35b7a1213d24676ea649ebbb5f5305087922a66da4be883",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "e13793f60ba4518e3b987879fe3e871b8ab6a4f26d719d80150bb0ff51878b33",
+    "apps/chrome-extension/entrypoints/background/index.ts": "b17cde23270b99cfb58115c851b9a4b3b140a349de9b87031a7f575f32c37344",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "07eddd271b22f71d1ecb6be5b5aaf8cfb2cf9ef3ccd73eda0e509764c029c7fe",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "3f6b96eec3c31172e7f6b03e920925d815acc6c894311ce99c95e594f6d8a919",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/test/real_branches.node-test.mjs": "520ae22096f08236b8876d9e3038e4857f307512a566494161c6cbc22ab48ebb",
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7"
+  },
+  "build": {
+    "extensionFileCount": 99,
+    "extensionManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
+    "backgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",
+    "buildMount": {
+      "schemaVersion": "navia-hpreview-post-v74-build-mount/v1",
+      "directoryIdentity": {
+        "uid": 1000,
+        "dev": 2096,
+        "ino": 2564089
+      }
+    }
+  }
+}

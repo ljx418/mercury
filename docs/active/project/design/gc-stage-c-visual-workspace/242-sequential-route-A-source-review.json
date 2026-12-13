@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "navia-source-delta-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "SOURCE_TEST_READY",
+  "scope": "current routeA exact3 helper/runner/test paths only",
+  "sourcePins": [
+    {
+      "file": "scripts/stage_b_b5_3/lib/human_preview.mjs",
+      "sha256": "2d2f4edbcb8a1514dea2d81caacd378e2f327da972ad5a6b31c2f6f3856aab81"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "sha256": "5e86fc321bee7558c39e3b493c394ba5ffdb883098de682d6a6d5ee7dcd1f4d1"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/human_preview.node-test.mjs",
+      "sha256": "a82615ed78cd3f55e4fda3a4a3d1c0668c676ab636e15f16b55ab4dcd32c547f"
+    }
+  ],
+  "helperPassedReported": 65,
+  "runnerStaticPassedReused": 4,
+  "reviewerReranTests": false,
+  "reviewerReadPrivateData": false,
+  "reviewerNetwork": false,
+  "findingsClosed": [
+    "fresh clicked-control observedAt/requestedMs/located",
+    "post-await cancellation/global/local deadline rechecked before accepting receipt"
+  ],
+  "notLivePass": true,
+  "atUtc": "2026-11-28T14:01:00.999Z"
+}

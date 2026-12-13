@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "navia-sequential-attributable-result/v1",
+  "coordinate": "V3 / V3-5.10 / Stage C / H-PREVIEW-CORE / route A",
+  "runId": "gc-b6b-20261129T005100Z",
+  "result": "PAIR_NOT_READY_SOURCE_OBSERVATION_REFUSED",
+  "candidate": false,
+  "stagePass": false,
+  "humanPreviewReady": false,
+  "primary": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "publicationStatus": "complete",
+    "artifactBound": true,
+    "taskRevision": 7,
+    "artifactSha256": "01dc10ade6c3c51257100f4e67c660f1f258726ca71150b32ca256d8098154e9",
+    "displayCaptured": true,
+    "displayAccountingKnown": true,
+    "seekLocated": true,
+    "runtimeSynthesizeCount": 1,
+    "providerRequestCount": 3,
+    "isWholePairAcceptance": false
+  },
+  "secondary": {
+    "order": 6,
+    "bvid": "BV1qM9fB8Eb2",
+    "qualificationDiagnosticAvailability": "valid",
+    "qualificationEstablished": false,
+    "failureCode": "B6_DISPLAY_SOURCE_UNAVAILABLE",
+    "pendingProofRefusal": "pending_proof_observation_absent",
+    "callbackRefusal": "callback_no_cache_provenance",
+    "mappingQualificationWriteStages": "unreached",
+    "synthesisNotEnteredByGuardAndLedger": true,
+    "independentProviderTransport": null,
+    "exactUnderlyingException": "UNKNOWN"
+  },
+  "accounting": {
+    "sourceAttempts": 2,
+    "mediaTasks": 2,
+    "runtimeSynthesize": 1,
+    "providerHttpAttempts": 3,
+    "ownedBrowsers": 1,
+    "ownedRuntimes": 1,
+    "displayOperations": 1,
+    "pngPublished": 6,
+    "ledgerIntegrityOk": true,
+    "operatorRetries": 0
+  },
+  "attribution": {
+    "terminalFile": "codex-sequential-core-gc-b6b-20261129T005100Z-terminal.json",
+    "terminalSha256": "fbf04c6ca08281f6ce0495ab9d3a65730df9d9fe1431878e8cbb6579848d4d6f",
+    "sidecarFile": "codex-sequential-core-gc-b6b-20261129T005100Z-terminal.json.attribution.json",
+    "sidecarSha256": "9af2b00afa9ce484ac41fa5855f64cdf27ab9362bafb5f280dc91860b1a75ea1",
+    "persistedBeforePrivateDisposal": true,
+    "diagnosticAvailability": { "machine": "valid", "preview": "valid", "secondaryQualification": "valid" },
+    "projectionFailed": false,
+    "historicalC3Reconstructed": false
+  },
+  "cleanup": { "exactOwnedRootRemoved": true, "ownedLeaks": 0, "stillAlive": 0, "withinOriginalCap": true },
+  "automaticRerun": false
+}

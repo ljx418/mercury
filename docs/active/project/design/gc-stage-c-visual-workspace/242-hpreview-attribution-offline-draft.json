@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "navia-hpreview-attribution-offline-draft/v1",
+  "status": "offline_only",
+  "liveAllowed": false,
+  "purpose": "single_preflight_attribution",
+  "runId": "gc-b6b-20261207T082840Z",
+  "authorizationId": "authorization-hpreview-c3b-20261207T082840Z",
+  "shortRoot": "nhp-8483307289dfb328",
+  "intendedOrdinal": 8,
+  "sharedStart": 11,
+  "preparedAtUtc": "2026-12-07T08:28:40.296Z",
+  "reviewByUtc": "2026-12-07T20:28:40.296Z",
+  "predecessor": {
+    "runId": "gc-b6b-20261207T042000Z",
+    "planSha256": "e6e2c57ca6ef3995a6eeffb8f1ae43d1cdea9e7cf3ccf0e66d4ec6e55707db8d",
+    "sharedStart": 10,
+    "preflight": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T042000Z/preflight-failure.json",
+      "sha256": "d3a4ba537a550a555bd2acee7bec4f434d47b1fffb3201932f37a0ac07b06617"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T042000Z/controller-exit.json",
+      "sha256": "47bd4637b0d2b2342b9d892bd07c77d78fc7cdc823bc9273b346d305e934d3bd"
+    }
+  },
+  "limits": {
+    "stopAfter": "preflight_scope_handshake",
+    "stopOnSuccess": true,
+    "stopOnFailure": true,
+    "cookiePreparation": "none",
+    "cookieReads": 0,
+    "metadataRequests": 0,
+    "browsers": 0,
+    "runtimes": 0,
+    "mediaTasks": 0,
+    "downloads": 0,
+    "providerRequests": 0,
+    "graphRequests": 0,
+    "retries": 0
+  },
+  "previewReferenceLimits": {
+    "sourceOrder": [
+      5,
+      6
+    ],
+    "providerRequests": [
+      8,
+      8
+    ],
+    "graphRequests": [
+      1,
+      0
+    ],
+    "cookieReads": 1,
+    "metadataRequests": 2,
+    "browsers": 1,
+    "runtimes": 1,
+    "retries": 0,
+    "reserves": 0,
+    "substitutions": 0,
+    "concurrentSources": false,
+    "downloads": 2,
+    "imports": 0,
+    "rawUploads": 0,
+    "audioOutput": 0,
+    "tabCapture": 0,
+    "sessionMs": 1800000,
+    "freeBytes": 8589934592
+  }
+}

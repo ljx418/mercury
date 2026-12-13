@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "navia-hpreview-post-v103-secondary-offline-result/v1",
+  "status": "reviewed_offline_diagnostic_ready",
+  "approval": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-secondary-approval.json",
+    "sha256": "952ff7fd42806ee97a8187e937431d54bec5ba72f5524ccff018d5d730e35dbd"
+  },
+  "predecessor": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v103-execution-closeout.json",
+    "sha256": "3a6a06dadfd7bd991dae2effada7ecec33f0a9ed6251a8d2cb645e9ff8522c9e"
+  },
+  "acceptedSources": {
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "481cacd7d39e06c54dca25e12214f2676d17cef3d8305ca7cfa2dbd1c6ac8e9f",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "ce456a5cc76e00f019e4e297446ec99b8661568381f3f593392624ac92e5e489",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "d252ca8e16f4de9881b32ba18cd222892119d13a29fc61b97ecd55fa87744097",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "53a8d301ce45c92818dae6f243dd8fd6b67b2270f8088cb88d67782788dad67b",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "5eb8f947223b179a4a7d1c053e666d2f3a1a6b4a70be2e60cc102f55078e7aee",
+    "scripts/verify_v3_execution_control.py": "28742dff6947c1027233057296d8914e56bcc976f2e1f730beeef342e6f5bc33",
+    "scripts/verify_v3_stage_packet.py": "7d4057435676a737e002903290498c4b7c4f1bdb8982a94a29b9090d61877e89"
+  },
+  "diagnosticPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v103-diagnostic-pin-proof.json",
+    "sha256": "008226f70cbf9974c9137d3c3379a4dbf3e61b9e48888415d221cd1118929aec"
+  },
+  "nextAdmissionRequest": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-after-v103-admission-request.md",
+    "sha256": "7b8f72381b51dabe19358289e57cf1e545f5bc0bc697d229672a0f172e4a5aa8"
+  },
+  "focusedTests": {
+    "passed": 44,
+    "failed": 0
+  },
+  "independentReview": {
+    "agentId": "01a26354-bb97-7e31-86ef-ef4eb7cccaa9",
+    "independent": true,
+    "result": "READY"
+  },
+  "historicalSecondaryFirstFailure": "unknown",
+  "productBehaviorChanged": false,
+  "realOperationActivated": false,
+  "externalActions": 0,
+  "ownedStagedBuildRemoved": true,
+  "stagePass": false
+}

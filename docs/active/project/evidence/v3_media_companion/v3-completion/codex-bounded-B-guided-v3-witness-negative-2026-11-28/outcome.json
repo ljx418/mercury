@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "navia-guided-witness-outcome/v1",
+  "runId": "gc-b6b-20261128T023210Z",
+  "startedAtUtc": "2026-11-28T02:42:38.513Z",
+  "finishedAtUtc": "2026-11-28T02:45:02.230Z",
+  "source": {
+    "order": 5,
+    "bvid": "BV1HTbi6LERi",
+    "nonCandidate": true
+  },
+  "status": "NEGATIVE_EDGE_WITNESS",
+  "candidate": false,
+  "stagePass": false,
+  "wholePreviewReady": false,
+  "sourceTaskReady": true,
+  "summaryPublished": true,
+  "display": {
+    "status": "captured",
+    "closure": {
+      "identityClosed": true,
+      "catalogClosed": true,
+      "thumbnailsClosed": true,
+      "seekClosed": true,
+      "semanticBytesClosed": true,
+      "displayManifestClosed": true,
+      "displayPixelsClosed": true,
+      "generationClosed": true,
+      "cleanupClosed": true
+    },
+    "counts": {
+      "evidence": 28,
+      "thumbnails": 5,
+      "chapters": 8,
+      "displayFrames": 8
+    }
+  },
+  "preview": {
+    "graphPostsAdmitted": 1,
+    "seekLocated": true,
+    "layoutReopened": false,
+    "everReady": false,
+    "graphCleanupKnown": true,
+    "graphState": "failed",
+    "graphTerminal": "failed",
+    "graphFailureCode": "CONCEPT_GRAPH_INVALID",
+    "graphCleanupState": "complete",
+    "failure": {
+      "failureClass": "edge_witness",
+      "nodeCount": 25,
+      "edgeCount": 25,
+      "violations": []
+    }
+  },
+  "retainedUnknown": "Exact rejected edge/citation sets and post-cleanup graph request/response digest not persisted in available safe closeout; do not reconstruct or resend",
+  "frozenProfile": "gc-c3-concept-graph-guided-v3",
+  "sealedFiles": 701,
+  "snapshotSha256": "e47a5dc3b5b070a97af2acc671442413031fd2e437e736d00a8d62bb29ab3f15",
+  "sourceReceiptSha256": "f9bfa949f846262753002cc60e842da620f9ee11283275e19e397111b8c881b5",
+  "runtimeRequestCount": 3,
+  "runtimeSynthesisEndpointCalls": 1,
+  "requestScope": "Runtime comprehension plus graph; not all acquisition/visual traffic",
+  "ledger": {
+    "stage": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 8,
+      "pngPublished": 8,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidate": {
+      "sourceAttempt": 1,
+      "browserLaunchAttempt": 1,
+      "chromeLaunch": 1,
+      "visibleWindow": 1,
+      "runtimeStart": 1,
+      "cookieInjection": 28,
+      "focusEvent": 1,
+      "mediaTask": 1,
+      "runtimeSynthesize": 1,
+      "providerCall": 3,
+      "displayOperation": 1,
+      "decodeAttempt": 8,
+      "pngPublished": 8,
+      "download": 0,
+      "import": 0,
+      "audioOutput": 0,
+      "tabCaptureAction": 0,
+      "sourceCompletion": 0
+    },
+    "candidateRunIds": [
+      "gc-b6b-20261128T023210Z"
+    ],
+    "eventCount": 21,
+    "malformedLines": 0,
+    "integrityOk": true
+  },
+  "cleanup": {
+    "runtimeScratchDeleted": true,
+    "profileRootDeleted": true,
+    "cleanupFailure": null
+  },
+  "ownedLeakSightings": 0,
+  "stillAliveAtCloseout": 0,
+  "retries": 0,
+  "graphPostsAdmitted": 1,
+  "noNew429Observed": true
+}

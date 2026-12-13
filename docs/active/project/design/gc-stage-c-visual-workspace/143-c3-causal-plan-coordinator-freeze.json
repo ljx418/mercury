@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "navia-c3-causal-plan-coordinator-freeze/v1",
+  "atUtc": "2026-11-24T01:52:13.226Z",
+  "actualMessageId": "msg_ffe6da93e716",
+  "taskId": "task_28cbaf615b49",
+  "dispatchId": "ctx_2008b12f1c88",
+  "readOnlyPlanReported": true,
+  "sourceHold": "docs/active/project/design/gc-stage-c-visual-workspace/133-c3-actual-consumer-whole-source-hold.json",
+  "all24GuardReportPinsStillMatch": true,
+  "planRootCauses": [
+    "Twoauthorityfamilies omitgraph/layoutGET",
+    "Observedwirefacts persistedafterfalliblepublicationreserve/conflatedoutcome",
+    "Cleanupownershipproof doesn't encloseeffects; terminalrevoke/layoutretry missing"
+  ],
+  "actualPlanPackage": [
+    "P1commonartifactpredicate",
+    "P2installedlayoutsaveproof",
+    "P3atomicdurablesendreceiptbeforepublication",
+    "P4noinventedcount/frozenaudit",
+    "P5wire/publicationsemantics",
+    "P6fencedeffectprotocol",
+    "P7operationlooprestriction",
+    "P8failedcancelledrevoke",
+    "P9realretryhooks",
+    "P10ordinaryendtoendoracles"
+  ],
+  "coordinatorDecisions": {
+    "P5": "Select(i): preserve identical immutable successfulwire receipt onintent+operation, publicationerror inoperationstate/failureCode; confirmed frozenoperation/receiptschemas, no usergate",
+    "layoutHashCorrection": "CONTENT digest excludes timestamp/digest fields != FULLFILE SHA. Actual existing save installIntent.byteSha256/byteLength is rawbyteproof; use both with completeinstalledsave exactbinding.",
+    "patchCompletionCorrection": "GETs requirecompletesave; currentPATCHfinalization owninstalledsave/token/CAS completes in SAMEtransaction, no pre-complete deadlock",
+    "transactionCorrection": "One transactionowner; RLock doesn't allow nestedBEGIN/COMMIT. SQL cannotrollbackFSunlink. Existing intent/rows+capacityjournal rederiveabsence/settlement onretry, no neweffecttable/schema.",
+    "capacityMapping": "ActualStorageQuotaError maps existing CONCEPT_CAPACITY_UNAVAILABLE",
+    "sourceRevoke": "Match actualOLDsource identity/policy/epoch acrossterminalstates; no replacement/newgrant collateralrevoke"
+  },
+  "toolBinding": {
+    "path": "/home/administrator/.codex/tmp/arg0-linux/codex-arg0zs3Spt/apply_patch",
+    "sha256": "ad83b94c093f0cdd8176a6bc8005a461bdf23a759863e157d40f562b8a9d664d",
+    "replacesHistorical42ToolBindingOnly": true,
+    "pythonEnvironment42Unchanged": true,
+    "guardFilesUnchanged": true
+  },
+  "implementationPlanReady": true,
+  "behaviorAccepted": false,
+  "stagePass": false,
+  "v3Pass": false,
+  "materialUserDecisionRequired": false,
+  "retentionDeadlineUtc": "2026-11-27T08:09:59Z"
+}

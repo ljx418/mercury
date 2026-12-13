@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "navia-hpreview-after-v88-offline-scope/v1",
+  "status": "offline_proposal_not_live_authority",
+  "predecessorRunId": "gc-b6b-20261209T065332Z",
+  "predecessor": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v88-standing-local-plan.json",
+      "sha256": "c21fc83233d22ce4bac776ca66ab6ab2806ddce43a954096913d1821610a6f35"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v88-standing-local-review.json",
+      "sha256": "d86c692225601b550741f152e5b80a35aea0d0250bde28c2cbbeb67b3fbacc5a"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T065332Z/browser-observer.json",
+      "sha256": "6678661ab722e2ec854f187bd4da1873b8569b754317ca3a2049037c6e6a325a"
+    },
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T065332Z/qualification-no-go.json",
+      "sha256": "88228f994d47b1da23ac28e92018cd00b848973b2d1750f644a9a436686ed410"
+    },
+    "observerManifest": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261209T065332Z/BROWSER_OBSERVER.sha256",
+      "sha256": "91b468edbf57cc218a716944013b3fa05f56f098e289c64638abf93bde115471"
+    },
+    "intent": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v88-execution-intent.json",
+      "sha256": "b0ad3e0cb144bd2c0a49c6d32612c65d124800429f1704a42f09356c33bf9948"
+    },
+    "closeout": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v88-local-observer-closeout.json",
+      "sha256": "58b2bc04ef01cc494a636c0a5b656a913b9babfb18776f1391480f7fb586777a"
+    },
+    "previousDualPlan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v86-reviewed.json",
+      "sha256": "f6ff9c2eff5b427b5ac423abd709c42b760d4b565843610263abec502213e68d"
+    }
+  },
+  "proposedBaselinePins": {
+    "scripts/stage_b_b5_3/lib/preview_v79_successor.mjs": "1e7cfa74422cad915974ad153d7da7f12971d1cc9b5777e5deeb47d270d1f908",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "40ed20e4aa56ffa302a73b17bdc882798b595ef804954d8424d7316c22d8a3e2",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "93dd7338cdf1b2e3e1fc23e82968b45f0f9f8d02c00e946d04aaa175399b38ce",
+    "scripts/verify_v3_execution_control.py": "8c806cb22e852e57005389a7418722a756e3e7bc411274df18829f56c8ba24d2",
+    "scripts/verify_v3_stage_packet.py": "4a8728143941e1beb0d7334ffc4d08ef335236d5a47bcc777f609f4c7d0f4927",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "84fba18cdf9fbe17831c164f002f27bc211fe8d985bbf3ad87fbb9c2fbea6a13",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "2cd1d017278f695257021458863b2125a37f0d85def5cc4326ddb1747f22275b",
+    "scripts/test_verify_v3_execution_control.py": "257672a22ba7bb76d2c3925f991b39df28d0229d183b41690feea31a82ab1184",
+    "scripts/tests/test_verify_v3_stage_packet.py": "5b0423ae2e2d848af0e8a04426ffbca9e39e993e614bbf3a81e6bef1d3a5a7a3",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "b2a0e3464ce792368d08c850ba4bb800a87c233014fe6ebd3b901c73eea0acbb",
+    "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "807ec5ea43d76237403cc8574c35783963b37ccb182ce53c4ddaf7ef6cd70214",
+    "apps/chrome-extension/src/modules/media_companion/product/ComprehensionViews.tsx": "3f79622a539666c1bc770f0215cba08cd1dffbc0a5bf1de187f9a1c2b27a66fd",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaJumpbackController.ts": "0188b8956a40d7ccc63b34d6feab302e59c56709ebcbf907c026111333ed609c",
+    "apps/chrome-extension/src/modules/media_companion/product/MediaWorkspaceShell.tsx": "eb2d308ec0bdcf20f494a242ee829026cae590a8c05c69ae9997ba44e347d478",
+    "scripts/stage_b_b5_3/lib/owned_chrome.mjs": "feff6756ad47d3959f12a3d8d42fb40e7b36546877bdc6ab9f7d507da8bc8a02"
+  },
+  "externalBudgets": {
+    "network": 0,
+    "browser": 0,
+    "cookie": 0,
+    "provider": 0,
+    "userMedia": 0,
+    "realStarts": 0
+  },
+  "doNotExecute": true
+}

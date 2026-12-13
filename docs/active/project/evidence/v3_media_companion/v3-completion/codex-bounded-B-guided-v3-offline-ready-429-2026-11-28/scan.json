@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "navia-public-payload-privacy-scan/v1",
+  "atUtc": "2026-11-27T19:19:25.306Z",
+  "rows": [
+    {
+      "file": "README.md",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    },
+    {
+      "file": "cleanup.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    },
+    {
+      "file": "independent-review.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    },
+    {
+      "file": "outcome.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    },
+    {
+      "file": "qualification.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    },
+    {
+      "file": "source-bindings.json",
+      "secretHits": 0,
+      "absolutePathHits": 0,
+      "rawPayloadHits": 0
+    }
+  ],
+  "productionSecretDetector": "detectSecretHits",
+  "productionAbsolutePathDetector": "detectAbsolutePaths",
+  "supplementalRawPayloadChecks": "data URI, PEM and common WAV/PNG payload markers; not proof about absent private roots",
+  "payloadRowsScanned": 6,
+  "secretHits": 0,
+  "absolutePathHits": 0,
+  "rawPayloadHits": 0,
+  "finalScanIncludingThisReceiptAndManifestRequired": true
+}

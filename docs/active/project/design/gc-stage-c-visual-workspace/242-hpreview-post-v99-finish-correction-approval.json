@@ -1,0 +1,22 @@
+{
+  "scope": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v99-finish-correction-scope.md",
+    "sha256": "f9a355221a7dd5cf14b429f81f4b232e96431560fe948dff20370f600fc896a4"
+  },
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v99-execution-closeout.json",
+    "sha256": "3e6a2e02c8a1bead953235ccf6eb683c4b9c7ba5caeb53d9eda813788756fb99"
+  },
+  "section": "A",
+  "independentDesignReview": {
+    "reviewer": "Banach",
+    "agentId": "01a25e9d-f3bf-7dd3-9e86-fe9887a064f6",
+    "scopeSha256": "f9a355221a7dd5cf14b429f81f4b232e96431560fe948dff20370f600fc896a4",
+    "result": "READY_FOR_OFFLINE_DESIGN",
+    "finding": "The explicit graphFailureDiagnosticSchemaVersion marker reaches both projections without a v1 downgrade. Nine source and test hashes match. Section B and all external actions remain outside section A."
+  },
+  "decision": "批准登记并实施工作包 A 段的九文件离线修复，外部动作保持为零。恢复后由 Codex 连续完成实现、定向验证和复核，不逐项确认",
+  "externalActionsAllowed": false,
+  "activatesAnyOperation": false,
+  "finalIndependentReviewRequired": true
+}

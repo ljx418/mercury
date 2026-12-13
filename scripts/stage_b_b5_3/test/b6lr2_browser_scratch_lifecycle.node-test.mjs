@@ -26,7 +26,9 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -56,7 +58,11 @@ import {
   resolveBrowserLaunchPlan,
   resolveBrowserTransportAuthority,
 } from "../lib/browser_launch.mjs";
-import { runOfficialCandidateFlow, validatePreflightReceipt } from "../lib/candidate_flow.mjs";
+import { runOfficialCandidateFlow, settleChildProcess, spawnProductionPreflight,
+  validatePreflightReceipt } from "../lib/candidate_flow.mjs";
+import { createOwnedPreviewPreflight, previewRootRemovalAllowed,
+  startOperationDiskReserveWatchdog } from "../bounded_human_preview_operation.mjs";
+import { launchSequencerFromSnapshot } from "../lib/candidate_prepare.mjs";
 import { buildPregrantedFixture, inspectPregrantedManifest } from "../lib/extension_fixture.mjs";
 import { ACTIVE_REGISTRY_SHA256, FROZEN_SIX } from "../lib/registry.mjs";
 import { makeTempRoot } from "../lib/temp_roots.mjs";
@@ -272,6 +278,8 @@ function greenReceipt() {
     checks: [{ id: "chrome.launchPlan", ok: true }],
     browserTransportAuthority: browserAuthority,
     browserScratchChild: { bound: true, removed: true, cleanupOk: true },
+    // Modeled OS boundary: this unit receipt represents a reaped Runtime.
+    runtimeTerminal: { observed: true, exitCode: 0, signal: null, spawned: true },
     actions,
     browserLaunch: { transportClass: "windows_cdp" },
     dependencies: { schemaVersion: "v3-5.10-b6-candidate-dependencies/v1", identities: {} },
@@ -286,9 +294,16 @@ async function runFlow({
   prepareFails = false,
   preparedHookFails = false,
   preflightFails = false,
+  preflightReceiptMissing = false,
+  runtimeTerminalMissing = false,
   receiptFails = false,
   spawnFails = false,
   sequencerExit = 0,
+  terminalDeadlineMs = null,
+  sequencerNeverExits = false,
+  sequencerNeverSpawns = false,
+  startupDeadlineMs = undefined,
+  stopActiveChild = null,
   cleanupFails = false,
 } = {}) {
   const created = makeBatch();
@@ -303,6 +318,9 @@ async function runFlow({
     sources: SIX,
     environment: { PATH: process.env.PATH ?? "" },
     prepareOnly,
+    terminalDeadlineMs,
+    startupDeadlineMs,
+    stopActiveChild,
     prepare: () => {
       events.push("prepare");
       if (prepareFails) return { ok: false, codes: ["B6_CANDIDATE_PREPARE_FAILED"], batch: null };
@@ -323,17 +341,33 @@ async function runFlow({
     },
     runPreflight: async () => {
       events.push("preflight");
-      if (preflightFails) return { ok: false, code: "B6_CANDIDATE_PREFLIGHT_FAILED", receipt: null };
+      if (preflightReceiptMissing) return { ok: false, receipt: null };
+      if (preflightFails) return {
+        ok: false,
+        code: "B6_CANDIDATE_PREFLIGHT_FAILED",
+        receipt: { ...greenReceipt(), passed: false },
+      };
+      const receipt = receiptFails ? { ...greenReceipt(), passed: false } : greenReceipt();
+      if (runtimeTerminalMissing) delete receipt.runtimeTerminal;
       return {
         ok: true,
         code: null,
         exitCode: 0,
-        receipt: receiptFails ? { ...greenReceipt(), passed: false } : greenReceipt(),
+        receipt,
       };
     },
     launchSequencer: () => {
       events.push("sequencer");
       if (spawnFails) return { ok: false, child: null };
+      if (sequencerNeverExits) {
+        const child = new EventEmitter();
+        child.pid = 987654;
+        child.killedSignals = [];
+        child.kill = signal => { child.killedSignals.push(signal); return true; };
+        child.unref = () => {};
+        if (!sequencerNeverSpawns) setImmediate(() => child.emit("spawn"));
+        return { ok: true, child };
+      }
       const child = spawn(process.execPath, ["-e", `process.exit(${sequencerExit})`], { stdio: "ignore" });
       return { ok: true, child };
     },
@@ -344,10 +378,38 @@ async function runFlow({
   return {
     flow,
     events,
+    batch: created.batch,
     batchRootPresent: fs.existsSync(created.batch.root),
     base: created.base,
   };
 }
+
+test("S2: an unobserved runner terminal returns bounded no-go and retains scratch", async () => {
+  const result = await runFlow({ terminalDeadlineMs: 30, sequencerNeverExits: true });
+  assert.equal(result.flow.exitCode, 1);
+  assert.equal(result.flow.stopReason, "sequencer_terminal_unconfirmed");
+  assert.equal(result.flow.sequencerExit.exitObserved, false);
+  assert.equal(result.flow.cleanup.ok, false);
+  assert.equal(result.flow.cleanup.removed, false);
+  assert.equal(result.batchRootPresent, true, "possibly occupied scratch must be retained");
+  removeScratchBatch({ batch: result.batch });
+  fs.rmSync(result.base, { recursive: true, force: true });
+});
+
+test("S2: startup timeout delegates termination to the shared stop owner", async () => {
+  const requests = [];
+  const result = await runFlow({ terminalDeadlineMs: 100, sequencerNeverExits: true, sequencerNeverSpawns: true,
+    startupDeadlineMs: 10,
+    stopActiveChild: ({ child, reason }) => {
+      requests.push(reason);
+      child.signalCode = "SIGTERM";
+      child.emit("exit", null, "SIGTERM");
+    } });
+  assert.equal(result.flow.exitCode, 1);
+  assert.equal(result.flow.stopReason, "sequencer_startup_timeout");
+  assert.deepEqual(requests, ["sequencer_startup_deadline"]);
+  fs.rmSync(result.base, { recursive: true, force: true });
+});
 
 test("S2: the prepare-only path closes the batch and exits zero", async () => {
   const result = await runFlow({ prepareOnly: true });
@@ -393,6 +455,25 @@ test("S2: an invalid preflight receipt stops the batch", async () => {
   assert.equal(result.batchRootPresent, false);
   fs.rmSync(result.base, { recursive: true, force: true });
 });
+
+for (const missing of ["preflightReceiptMissing", "runtimeTerminalMissing"]) {
+  test(`S2: ${missing} retains custody and never launches a sequencer`, async () => {
+    const result = await runFlow({ [missing]: true });
+    try {
+      assert.notEqual(result.flow.exitCode, 0);
+      assert.equal(result.flow.stopReason, missing === "preflightReceiptMissing"
+        ? "production_preflight_failed" : "preflight_runtime_terminal_unknown");
+      assert.equal(result.flow.cleanup.ok, false);
+      assert.equal(result.flow.cleanup.removed, false);
+      assert.equal(result.events.includes("sequencer"), false);
+      assert.equal(result.batchRootPresent, true, "unknown custody forbids destructive closeout");
+    } finally {
+      // This injected boundary spawned no Runtime; only the fixture owner
+      // may remove its exact root after preserving the flow's refusal facts.
+      fs.rmSync(result.base, { recursive: true, force: true });
+    }
+  });
+}
 
 test("S2: a spawn failure stops the batch and closes the batch root", async () => {
   const result = await runFlow({ spawnFails: true });
@@ -516,7 +597,7 @@ test("S2: a signal closes the batch root and leaves a non-zero exit", async () =
   assert.ok(Array.isArray(facts.events), "the real scenario events are required");
   assert.ok(facts.events.includes("sequencer"), "the sequencer step really ran");
   assert.equal(facts.exitCode, 1, "the flow reports the actual non-zero exit");
-  assert.equal(facts.stopReason, "sequencer_failed", "the signal-driven sequencer refusal is retained");
+  assert.equal(facts.stopReason, "stopped_by_SIGTERM_during_sequencer", "the signal-driven sequencer refusal is retained");
   fs.rmSync(batchRoot, { recursive: true, force: true });
 });
 
@@ -838,6 +919,8 @@ test("S4: a SYMLINKED child and a MISSING child are refused", () => {
 test("S5: the official flow seals, creates the scratch, runs the preflight and only then the sequencer", async () => {
   const created = makeBatch();
   const events = [];
+  let supervisedChild = null;
+  let launchedChild = null;
   const flow = await runOfficialCandidateFlow({
     repoRoot: harnessDir,
     toolRoot: harnessDir,
@@ -847,6 +930,7 @@ test("S5: the official flow seals, creates the scratch, runs the preflight and o
     runId: "b6lr2-flow",
     sources: SIX,
     environment: { PATH: process.env.PATH ?? "" },
+    onChild: (child) => { supervisedChild = child; events.push("child-supervised"); },
     prepare: () => {
       events.push("prepare");
       return {
@@ -870,18 +954,21 @@ test("S5: the official flow seals, creates the scratch, runs the preflight and o
       assert.equal(environment.NAVIA_B6_REQUIRE_SNAPSHOT, "1");
       return { ok: true, code: null, exitCode: 0, receipt: greenReceipt() };
     },
-    launchSequencer: ({ environment }) => {
+    launchSequencer: ({ environment, onChild }) => {
       events.push("sequencer");
       // The sequencer knows the BATCH and NO child: it binds the matching
       // child per source.
       assert.equal(environment[BROWSER_SCRATCH_ENV], created.batch.root);
       assert.equal(environment[BROWSER_SCRATCH_CHILD_ENV], undefined);
       const child = spawn(process.execPath, ["-e", "process.exit(0)"], { stdio: "ignore" });
+      launchedChild = child;
+      onChild(child);
       return { ok: true, child };
     },
   });
   assert.equal(flow.exitCode, 0);
-  assert.deepEqual(events, ["prepare", "preflight", "sequencer"], "the order is the security property");
+  assert.deepEqual(events, ["prepare", "preflight", "sequencer", "child-supervised"], "the order and child custody are the security property");
+  assert.equal(supervisedChild, launchedChild);
   // Every external counter of the preflight receipt is zero.
   const verdict = validatePreflightReceipt({ receipt: greenReceipt() });
   assert.equal(verdict.ok, true);
@@ -891,12 +978,162 @@ test("S5: the official flow seals, creates the scratch, runs the preflight and o
   fs.rmSync(created.base, { recursive: true, force: true });
 });
 
+test("a fractional monotonic deadline bounds even a runner with no exit event", async () => {
+  const child = new EventEmitter();
+  const result = await settleChildProcess({ child, terminalDeadlineAtMonotonicMs: performance.now() + 5.5 });
+  assert.equal(result.terminalUnconfirmed, true);
+  assert.equal(result.exitObserved, false);
+});
+
+test("a post-spawn preflight error is not treated as an observed exit", async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "navia-preflight-process-error-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const script = path.join(root, "synthetic-preflight.mjs");
+  fs.writeFileSync(script, "setTimeout(() => process.exit(17), 50);\n");
+  const result = await spawnProductionPreflight({ snapshotRoot: root, scriptPath: script, evidenceRoot: root,
+    onChild(child) { child.once("spawn", () => child.emit("error", new Error("synthetic signal failure"))); } });
+  assert.equal(result.exitCode, 17);
+  assert.equal(result.childExitObserved, true);
+});
+
+test("preview flow binds cutoff, disconnect and preflight custody to the same dispatch", async t => {
+  for (const mode of ["late_prepare", "late_at_preflight_spawn", "late_after_preflight", "controller_disconnect",
+    "hung_preflight", "late_terminal_proved", "preflight_exception", "missing_runtime_terminal",
+    "missing_phase_closure", "disposal_expired"]) {
+    await t.test(mode, async () => {
+      const created = makeBatch();
+      const operationRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-preflight-custody-"));
+      const registrySha256 = ACTIVE_REGISTRY_SHA256;
+      const events = [], timers = new Map();
+      let custody = "not_dispatched", clock = 0, disconnected = false, watchdog = null, outsideReason = null;
+      const child = new EventEmitter();
+      child.kill = signal => events.push(signal);
+      child.unref = () => events.push("release-wait");
+      let settle;
+      const owner = createOwnedPreviewPreflight({ stopAt: 20, cleanupBy: 30, disposeBy: 40, now: () => clock,
+        schedule: (fn, delay) => { timers.set(delay, fn); return delay; }, cancel: id => timers.delete(id),
+        spawnPreflight(options) {
+          const { onChild } = options;
+          if (mode === "late_at_preflight_spawn") {
+            clock = 10;
+            return spawnProductionPreflight({ ...options, scriptPath: fileURLToPath(import.meta.url),
+              nodeExecutable: path.join(operationRoot, "nonexistent-node"),
+              onChild: () => events.push("unexpected-spawn") });
+          }
+          events.push("preflight");
+          onChild(child);
+          if (mode === "preflight_exception") throw new Error("synthetic preflight exception");
+          return new Promise(resolve => {
+            settle = () => {
+              child.exitCode = mode === "controller_disconnect" ? 1 : 0;
+              resolve({ ok: child.exitCode === 0, exitCode: child.exitCode, childExitObserved: true,
+                receipt: { ...greenReceipt(), activeRegistrySha256: registrySha256,
+                  runtimeTerminal: mode === "missing_runtime_terminal" ? null
+                    : { observed: true, spawned: true, exitCode: 0, signal: null } } });
+            };
+          });
+        },
+      });
+      try {
+        const flow = await runOfficialCandidateFlow({
+          repoRoot: harnessDir, toolRoot: harnessDir, privateRoot: created.base,
+          evidenceRoot: path.join(created.base, "evidence"), stageRoot: path.join(created.base, "stage"),
+          runId: "b6lr2-flow", registrySha256, sources: SIX, environment: { PATH: process.env.PATH ?? "" },
+          prepare() {
+            if (mode === "late_prepare") clock = 10;
+            return { ok: true, codes: [], snapshotRoot: path.join(created.base, "snapshot"),
+              manifestPath: path.join(created.base, "closure.json"), batch: created.batch };
+          },
+          beforePreflight: () => clock < 10,
+          beforeBatchRemoval: () => clock < 40,
+          runPreflight(options) {
+            const pending = owner.run(options);
+            if (mode === "late_after_preflight") { clock = 10; settle(); }
+            if (["missing_runtime_terminal", "missing_phase_closure"].includes(mode)) settle();
+            if (mode === "hung_preflight" || mode === "late_terminal_proved" || mode === "disposal_expired") {
+              clock = 20;
+              timers.get(20)();
+              clock = 30;
+              timers.get(30)();
+              if (mode === "hung_preflight") {
+                clock = 40;
+                timers.get(40)();
+              } else {
+                clock = mode === "late_terminal_proved" ? 35 : 40;
+                settle();
+              }
+            }
+            if (mode === "controller_disconnect") {
+              watchdog = startOperationDiskReserveWatchdog({ filesystemPath: "/unused", initialAvailableBytes: 100,
+                reserveBytes: 1, statfsImpl: () => ({ bsize: 1, bavail: 100 }),
+                sleep: async () => { disconnected = true; },
+                pollAbortReason: () => disconnected ? "controller_disconnect" : null,
+                onBreach: reason => { outsideReason = reason; owner.stop(); owner.stop(); settle(); } });
+            }
+            return pending;
+          },
+          onPreflightCustody: state => { custody = state; },
+          provePreflightPhaseClosed: () => mode !== "missing_phase_closure",
+          stopActiveChild: args => { assert.equal(args.child, child); owner.stop(); },
+          resourceAbortReason: () => outsideReason ?? (clock >= 10 ? "latest_start_elapsed" : null),
+          launchSequencer: () => assert.fail("late, stopped or unproved preflight cannot launch the runner"),
+        });
+        await watchdog?.stop();
+        assert.equal(flow.ok, false);
+        const proved = ["late_prepare", "late_at_preflight_spawn", "late_after_preflight",
+          "controller_disconnect", "late_terminal_proved"].includes(mode);
+        assert.equal(flow.cleanup.removed, proved);
+        assert.equal(fs.existsSync(created.batch.root), !proved);
+        const mayRemove = previewRootRemovalAllowed({
+          browserScratchCleanupOk: flow.cleanup.ok && flow.cleanup.removed,
+          runnerDispatched: false, preflightCustody: custody,
+        });
+        assert.equal(mayRemove, proved);
+        if (mayRemove) fs.rmdirSync(operationRoot);
+        assert.equal(fs.existsSync(operationRoot), !proved);
+        assert.equal(events.includes("unexpected-spawn"), false);
+        assert.equal(events.filter(x => x === "preflight").length, mode.startsWith("late_pre") || mode === "late_at_preflight_spawn" ? 0 : 1);
+        assert.equal(events.filter(x => x === "SIGTERM").length,
+          ["controller_disconnect", "hung_preflight", "late_terminal_proved", "preflight_exception", "disposal_expired"].includes(mode) ? 1 : 0);
+        if (mode === "hung_preflight") assert.ok(events.includes("release-wait"));
+      } finally {
+        fs.rmSync(created.base, { recursive: true, force: true });
+        fs.rmSync(operationRoot, { recursive: true, force: true });
+      }
+    });
+  }
+});
+
 test("S5: the sequencer injects ONLY the matching child into each source process", () => {
   const sequencer = fs.readFileSync(path.join(harnessDir, "sequencer.mjs"), "utf8");
   assert.match(sequencer, /browserScratchChildId\(/);
   assert.match(sequencer, /childEnvironment\[BROWSER_SCRATCH_CHILD_ENV\] = childId/);
   // The sequencer never binds a child of its own.
   assert.equal(/BROWSER_SCRATCH_CHILD_ENV\]\s*=\s*["']preflight["']/.test(sequencer), false);
+});
+
+test("S5: the default snapshot launcher registers its real child exactly once", async (t) => {
+  const snapshotRoot = fs.mkdtempSync(path.join(os.tmpdir(), "navia-b6l-default-launch-"));
+  t.after(() => fs.rmSync(snapshotRoot, { recursive: true, force: true }));
+  const script = path.join(snapshotRoot, "scripts/stage_b_b5_3/sequencer.mjs");
+  fs.mkdirSync(path.dirname(script), { recursive: true });
+  fs.writeFileSync(script, "process.exit(0);\n");
+  let registeredChild = null;
+  let registrations = 0;
+  let exitPromise;
+  const launched = launchSequencerFromSnapshot({
+    snapshotRoot,
+    environment: process.env,
+    onChild: (child) => {
+      registrations += 1;
+      registeredChild = child;
+      exitPromise = new Promise((resolve) => child.once("exit", (code, signal) => resolve({ code, signal })));
+    },
+  });
+  assert.equal(launched.ok, true);
+  assert.equal(registeredChild, launched.child);
+  assert.equal(registrations, 1);
+  assert.deepEqual(await exitPromise, { code: 0, signal: null });
 });
 
 test("S5: the receipt projection carries no path, no cookie and no key", () => {

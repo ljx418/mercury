@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "navia-qualification-causal-triage/v1",
+  "executor": "ClaudeCode",
+  "taskId": "task_3b1272467160",
+  "dispatchId": "ctx_b1949f38a397",
+  "continues": {
+    "taskId": "task_1cd34ee84ba9",
+    "dispatchId": "ctx_1c010f455284"
+  },
+  "observedAtUtc": "2026-11-30T18:40:00Z",
+  "localCalendarLabel": "2026-12-01",
+  "sourceWrites": 0,
+  "testWrites": 0,
+  "guardWrites": 0,
+  "governanceWrites": 0,
+  "l3ModulesExecutedOrCollected": 0,
+  "disposedRootsRead": 0,
+  "frozenInputs": {
+    "productPinsIdenticalBeforeAndAfter": true,
+    "testIsolationPinsIdenticalBeforeAndAfter": true,
+    "persistentOriginalCodeReadOnly": true,
+    "persistentOriginalCodeModified": false
+  },
+  "guardAssets": {
+    "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+    "carrierSha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949",
+    "guardBytes": 28918,
+    "carrierBytes": 6069,
+    "literalRewrites": 2,
+    "bootstrapProvedVerifiedByOriginalOwner": true
+  },
+  "auditCorrections": [
+    {
+      "item": "runtime first failure attribution",
+      "previous": "guard ownership model does not cover in-process listeners",
+      "corrected": "executor environment inherited an ambient local proxy; urllib no_proxy does not support wildcards, so the request was routed to the proxy port and refused",
+      "evidence": "probe: proxy-free owned child GET 200 and in-process GET 200; two Runtime fixture modules 27 passed exit 0",
+      "status": "corrected"
+    },
+    {
+      "item": "coordinator concurrent modification caused the failures",
+      "previous": "asserted from mtime only",
+      "corrected": "historical causal attribution is UNKNOWN without run windows and before/after digests",
+      "currentFact": "the control verifier and its test fixtures are currently out of sync (verifier raises a different message than the fixtures expect)",
+      "status": "downgraded to UNKNOWN with a current fact"
+    },
+    {
+      "item": "recordedAtUtc",
+      "previous": "2026-12-01T00:00:00Z",
+      "corrected": "the label was in the future at delivery; it is a local calendar label, not an observation time",
+      "status": "corrected"
+    },
+    {
+      "item": "other python group selection",
+      "previous": "directory listing included two L3 learning modules",
+      "corrected": "collection happened; actual external call and configuration access are UNKNOWN",
+      "nextSelection": {
+        "source": "docs/active/project/design/v3-test-inventory.json",
+        "total": 414,
+        "selectedPreview": 411,
+        "deferred": 3,
+        "directoryGlobUsed": false
+      },
+      "status": "corrected"
+    },
+    {
+      "item": "frontend pass wording",
+      "previous": "PASS",
+      "corrected": "executor reported 102 files / 1026 tests and both build exits 0; complete traceable evidence is not claimed and the frontend was not rerun",
+      "status": "bounded"
+    }
+  ],
+  "probes": [
+    {
+      "id": "B1",
+      "subject": "original guard against an owned child http fixture and the in-process contrast",
+      "root": "/dev/shm owned 0700",
+      "allocationCapMiB": 256,
+      "actualBlocks": 57344,
+      "exit": 0,
+      "result": {
+        "withAmbientProxy": "both refused",
+        "proxyFree": {
+          "ownedChild": 200,
+          "inProcess": 200
+        }
+      },
+      "conclusion": "the guard accepts both; the previous batch refusal was the ambient proxy"
+    },
+    {
+      "id": "B1b",
+      "subject": "the two Runtime http fixture modules under the original guard, proxy free",
+      "root": "/dev/shm owned 0700",
+      "allocationCapMiB": 256,
+      "actualBlocks": 1249280,
+      "exit": 0,
+      "counts": {
+        "passed": 27,
+        "failed": 0
+      },
+      "conclusion": "no source or test change is required for those two fixtures"
+    },
+    {
+      "id": "B2",
+      "subject": "governance and history source proof minimal reproduction",
+      "root": "/dev/shm owned 0700",
+      "allocationCapMiB": 256,
+      "actualBlocks": 249856,
+      "exit": 1,
+      "counts": {
+        "passed": 74,
+        "failed": 9
+      },
+      "assertions": [
+        "ValueError: historical D1 reference drift",
+        "AssertionError: Regex pattern did not match."
+      ],
+      "conclusion": "the checker historical D1 reference no longer matches the current tree; the byte binding assertions are unreachable"
+    },
+    {
+      "id": "B3",
+      "subject": "action_ledger lexical dependency",
+      "method": "read-only extraction analysis of the frozen runner",
+      "capturedBodyChars": 1244,
+      "missingIdentifier": "additionalTasks",
+      "declaredAt": "scripts/stage_b_b5_3/run_one_bvid.mjs:4378",
+      "outsideExtractionWindow": true,
+      "conclusion": "the test needs the missing lexical context; the frozen runner must not change"
+    },
+    {
+      "id": "B4",
+      "subject": "harness contrast in a RAM root, proxy free",
+      "root": "/dev/shm owned 0700",
+      "allocationCapMiB": 256,
+      "actualBlocks": 61440,
+      "exit": 0,
+      "counts": {
+        "tests": 44,
+        "passed": 33,
+        "failed": 11
+      },
+      "conclusion": "the snapshot family passes with space, so its earlier failures were space; the J2/J3/J5 family still fails, so it needs the prepared qualification environment"
+    }
+  ],
+  "probeRoots": {
+    "count": 5,
+    "filesystem": "/dev/shm",
+    "owner": "current user",
+    "mode": "0700",
+    "deadlineRule": "start plus 1800 seconds",
+    "deadlineExtended": false,
+    "perRoot": [
+      {
+        "id": "B1-a",
+        "ownedExit": 0,
+        "preciseDeletion": true,
+        "residualScan": 0
+      },
+      {
+        "id": "B1-b",
+        "ownedExit": 0,
+        "preciseDeletion": true,
+        "residualScan": 0
+      },
+      {
+        "id": "B1c",
+        "ownedExit": 0,
+        "preciseDeletion": true,
+        "residualScan": 0
+      },
+      {
+        "id": "B2",
+        "ownedExit": 1,
+        "preciseDeletion": true,
+        "residualScan": 0
+      },
+      {
+        "id": "B4",
+        "ownedExit": 0,
+        "preciseDeletion": true,
+        "residualScan": 0
+      }
+    ],
+    "liveOwnedDescendantsBeforeDeletion": 0,
+    "mountsChanged": false,
+    "userDataCleared": false,
+    "diskGateLowered": false
+  },
+  "proposedTestOnlyAllowlist": [
+    {
+      "priority": 0,
+      "file": "scripts/stage_b_b5_3/test/action_ledger.node-test.mjs",
+      "reason": "the extracted callback body misses the additionalTasks lexical context"
+    },
+    {
+      "priority": 0,
+      "file": "scripts/test_verify_v3_execution_control.py",
+      "reason": "the fixtures expect the previous verifier messages"
+    },
+    {
+      "priority": 0,
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "reason": "the fixtures expect the previous verifier messages"
+    },
+    {
+      "priority": 0,
+      "file": "scripts/tests/test_verify_v3_stage_packet.py",
+      "reason": "the fixtures expect the previous verifier messages"
+    },
+    {
+      "priority": 1,
+      "file": "scripts/test_verify_gc_b6b_source_proof_policy.py",
+      "reason": "the checker historical D1 reference drifted; use a controlled source fixture and keep the frozen evidence"
+    },
+    {
+      "priority": 1,
+      "file": "services/local-runtime/tests/ (one minimal owned child test helper)",
+      "reason": "only if a case genuinely needs an owned child http fixture; the two current Runtime fixtures do not"
+    }
+  ],
+  "notInTestOnlyAllowlist": [
+    {
+      "item": "ambient proxy variables",
+      "kind": "qualification environment",
+      "action": "scrub http_proxy, https_proxy, HTTP_PROXY, HTTPS_PROXY, all_proxy, ALL_PROXY"
+    },
+    {
+      "item": "WSL root filesystem capacity",
+      "kind": "machine capacity",
+      "action": "use a RAM root or free the root filesystem"
+    },
+    {
+      "item": "J2 J3 J5 prepared identities",
+      "kind": "prepared qualification environment",
+      "action": "coordinator provides the candidate lock, dependency identities and preflight binding"
+    }
+  ],
+  "unknowns": [
+    "the exact clock times of the previous batch domain roots and their destroyed log bodies",
+    "the import time behaviour of the two L3 learning modules",
+    "the exact share of the previous harness and other failures beyond the reproduced families",
+    "the historical causal attribution of the concurrent governance update"
+  ],
+  "claims": {
+    "sourceChanged": false,
+    "testsChanged": false,
+    "guardChanged": false,
+    "governanceChanged": false,
+    "historicalResultChanged": false,
+    "l3Executed": false,
+    "realBrowserOrMediaOrProvider": false,
+    "bGraph1Consumed": false,
+    "independentPass": false,
+    "humanPass": false,
+    "stageCPass": false
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "navia-hpreview-offline-delivery-scope-proposal/v1",
+  "owner": "Codex",
+  "workcard": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-cancellation-workcard.md",
+  "allowedProductFiles": [
+    "apps/chrome-extension/entrypoints/background/index.ts",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts",
+    "apps/chrome-extension/src/modules/media_companion/session/credential/bilibili/BilibiliCredentialEnvelopeBroker.ts"
+  ],
+  "allowedTestFiles": [
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts",
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/BilibiliCredentialEnvelopeBroker.test.ts",
+    "services/local-runtime/tests/test_v3_media_acquisition_core.py",
+    "services/local-runtime/tests/test_v3_sensevoice_transcript.py"
+  ],
+  "allowedHarnessFiles": [
+    "scripts/stage_b_b5_3/run_one_bvid.mjs",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs"
+  ],
+  "allowedGovernanceFiles": [
+    "scripts/verify_v3_execution_control.py",
+    "scripts/verify_v3_stage_packet.py",
+    "docs/active/project/design/v3-execution-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256"
+  ],
+  "baselinePins": {
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v74-cancellation-workcard.md": "d7769be9582d17bb8f05ffcc6defd31269ee979403082a515eeb8990c1be5c09",
+    "services/local-runtime/tests/test_v3_media_acquisition_core.py": "706e15ea2cd09b037994ea63eacf4165929beb5761d32dbf939bdae30dcb8718",
+    "services/local-runtime/tests/test_v3_sensevoice_transcript.py": "f238feb2d2191ca325d57225c2d7aac69b44b7328b30176e32891c6f7c735993",
+    "apps/chrome-extension/entrypoints/background/index.ts": "23d1caebdfe79056ee0835f1e172457f96496d6107f4247905b189748b9fd7e1",
+    "apps/chrome-extension/src/modules/media_companion/PortalProcessingOwnerGuard.ts": "3eed2e15a4d70cf47cc2d9dde1b535e02b486ba04c72c30e8ce6c918e8aafd3a",
+    "apps/chrome-extension/src/modules/media_companion/session/credential/bilibili/BilibiliCredentialEnvelopeBroker.ts": "0269c3e8f980dc5a99b4ec70325a2037dbe1d4050e3f1d95df33147bc98e9435",
+    "apps/chrome-extension/src/modules/media_companion/tests/PortalProcessingOwnerGuard.test.ts": "e88c88241fbaafb887334a3b7c447312b86af09e7bbbf7880c68530f7a817f80",
+    "apps/chrome-extension/src/modules/media_companion/session/credential/tests/BilibiliCredentialEnvelopeBroker.test.ts": "7066ea68df93de2780a943bfc7f4050aca5c97147f7d3cd0328a6de2bd508fd5",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "4249d20c3dd511f3b5d45caafb5c39a3868c3371f31f28a31f6492d45002d662",
+    "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs": "68a4821bb26d459c83fd4f5c6420046015be703484a35ff3ed1261bdb8614af9",
+    "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "26c687b90c4bc6613f72f6059f2500925d1aef3a0556ad5e7922318597db2f68",
+    "scripts/stage_b_b5_3/lib/preview_closeout.mjs": "d218daa5d09f1f6cfd59cc079723971c0dd15612c77a6e7f0d83562329bfba26",
+    "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "d87f44c4400f4a7b97f44a374deef8390b6d78aabdc4580bffa9c83feddebccd",
+    "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "105daa382eba6281a21db279c718fb51eb5bf02fa8687e3aade9f5220ee2dbff",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "281b840de29679154501106cdd201327ddbdf03cae28e82de29ecf8b1b1c397e",
+    "scripts/verify_v3_execution_control.py": "a70b571b6f88b70b663ba86209d7da905a5e6834da112f8348a707c5a8f3f9a8",
+    "scripts/verify_v3_stage_packet.py": "d3f36fba6c5e26f3d7c9a3fe3788984a8aa91df92fc8842d6bc9d2095c7220fd",
+    "docs/active/project/design/v3-execution-control.json": "d463959fc4a5c2dfb04543bcf3d3366ccf9c2ad72aa17d26a6ee715aeb6143be",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/stage-control.json": "05a601a2a56ee44f52a1de01a8d60a32f40ca3c579cb8896d2c0e5ddea29ac75",
+    "docs/active/project/stage-packets/v3-stage-b-closeout-2026-10-31/PAYLOAD_MANIFEST.sha256": "50c9227b8018bfc669c65478f5a83594ca114e0c378c3a59dd11ca73d0d1a4f6"
+  },
+  "consumedOperation": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "authorizationId": "authorization-hpreview-c3b-20261207T122230Z",
+    "retryAllowed": false
+  },
+  "basis": {
+    "runId": "gc-b6b-20261207T122230Z",
+    "terminal": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/preview-terminal.json",
+      "sha256": "1d8001dff418d350ed7dfb3afc7989faf5b949d9b3e491d2ccf05ba0cd4ddc88"
+    },
+    "controller": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261207T122230Z/controller-exit.json",
+      "sha256": "adbe4b79bcf7438b32798c2fa0a2402bc9e1c87590c199b55b349c22adab501e"
+    },
+    "cancellationObservation": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261207T122230Z/cancellation-observation.json",
+      "sha256": "bae7caaf5dd2e234ab04b95179f2b88addae700773e3be9457cff514bab1013d"
+    }
+  },
+  "proposedGate": {
+    "kind": "codex_scoped_offline_correction",
+    "status": "offline_scoped_correction",
+    "owner": "Codex",
+    "contractPolicy": "none",
+    "implementationAllowed": true,
+    "harnessSourceChangesAllowed": true,
+    "testFixtureChangesAllowed": true,
+    "localSyntheticTestsAllowed": true,
+    "productSourceChangesAllowed": true,
+    "privateToolImplementationAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "installationAllowed": false
+  },
+  "externalBudgets": {
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "runtimeMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "publicMetadataRequestsMaximum": 0
+  },
+  "newOperationAllowed": false
+}

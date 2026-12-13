@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "navia-current-preview-source-freeze/v1",
+  "atUtc": "2026-11-24T12:30:06.377Z",
+  "authority": "docs/active/project/design/gc-stage-c-visual-workspace/222-user-codex-continuous-closeout-admission.json",
+  "baseManifest": {
+    "file": "docs/active/project/design/gc-stage-c-visual-workspace/204-preview-full-final-source-freeze.json",
+    "sha256": "ccd9df045b8dcd34fee0eb46cd69a489cd7a63a10b2dac1007312f2d3de5126e",
+    "sourceFiles": 2083
+  },
+  "overridesAndAdditions": [
+    {
+      "file": "services/local-runtime/navia_runtime/modules/media_companion/asr/asr_sandbox_launcher.py",
+      "bytes": 2420,
+      "sha256": "dd1d50c7bbf54aa2329b876abe7928e5aa35e88a8b3e9624c618a301aa1afe06"
+    },
+    {
+      "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+      "bytes": 397990,
+      "sha256": "faf33384eaf30553e40d754b8a8428a5f4d3cdfe7dd0f204758792c002d6098d"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+      "bytes": 261919,
+      "sha256": "677131db3f6abf38781f1e6418896c3a0e09cef5d8d997b00a8113ea313916af"
+    },
+    {
+      "file": "services/local-runtime/tests/test_v3_gc_b5r_corrective_authority.py",
+      "bytes": 27819,
+      "sha256": "66c8456ea4b4a4537a5ed3f022f9ec07b574d31927716f12cdf0bfa2e39e490c"
+    },
+    {
+      "file": "services/local-runtime/tests/test_asr_sandbox_abi.py",
+      "bytes": 3296,
+      "sha256": "aa388ad057b0a67f85445dcaa0b8599dbdad65d5070f1482b99559ce9a22ce49"
+    },
+    {
+      "file": "services/local-runtime/tests/test_provider_http_fixture_contract.py",
+      "bytes": 4464,
+      "sha256": "9f45758770a87c9092cfac2268c5656733ef7b89393e2bc653019e05a612712e"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-policy.json",
+      "bytes": 5294,
+      "sha256": "ed2bcb6f6de2108518da30bdedcd3938f2ab2b05892d1a7b84815312457b4619"
+    },
+    {
+      "file": "docs/active/project/design/v3-test-inventory.json",
+      "bytes": 91140,
+      "sha256": "7cfe9f161cbf1820bb1a2710378c1c2463f2811da46b9857b7648b0663e22065"
+    },
+    {
+      "file": "apps/chrome-extension/src/modules/media_companion/tests/MediaJumpbackController.test.ts",
+      "bytes": 21466,
+      "sha256": "2abfc31eb9c924bf12c661b0ffa8dc108e5fb48d67c75fc7744b62304ee310b0"
+    },
+    {
+      "file": "apps/chrome-extension/e2e/lib/v3WpBVisibleSession/index.mjs",
+      "bytes": 12993,
+      "sha256": "25f7870403b4121b774c5c929bdf8ccc9e369fe016bd90972b54cd6e73a84aad"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6ae_c_p5_resources.node-test.mjs",
+      "bytes": 25368,
+      "sha256": "24d42d4cca9f93ebb400619e9b403b5fe3618ade8ed03350402d533235d02f16"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6_runtime_double.mjs",
+      "bytes": 30286,
+      "sha256": "7ee43d27dbb5e743fad42b1f8c3dfba32f8bb28986cf6e52b8f697bbe5b32812"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs",
+      "bytes": 49601,
+      "sha256": "84585bbb0c24cc157cf4983ecf1054f7dfdeef4aec28c017e19077195635bf78"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_flow_scenario.mjs",
+      "bytes": 5100,
+      "sha256": "87c7ef5845067ddbe709ec5e10cfaf2956f159c4129625968c11f57688951979"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr2_runner_driver.mjs",
+      "bytes": 6729,
+      "sha256": "7b52b24c6c4ed3ce832dac10b03e8284f8b388c5864031cee9945c8304cb94cf"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/_fixtures/b6lr4_preflight_harness.mjs",
+      "bytes": 8013,
+      "sha256": "14ff68db95bc57e91b43693b266fd6601d3cdb171f74215eeb4572b486280651"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr3_scratch_authority.node-test.mjs",
+      "bytes": 50078,
+      "sha256": "4f808153064cb5a53fb979410acdc4db4b57d889e6d37e6ee55b5341ec78e20a"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/b6lr5_scratch_identity.node-test.mjs",
+      "bytes": 15562,
+      "sha256": "f2119088c94ad1da95db65624e048ea6859dd9728613c100e29c4809d64c53f4"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/real_branches.node-test.mjs",
+      "bytes": 179108,
+      "sha256": "9a49489d1925586d13de7e1d3deadcd4761acd2bde83a936306548743632cb20"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/test/runner_static_check.node-test.mjs",
+      "bytes": 8705,
+      "sha256": "dc4908010dfbe29e1f6808eccc9f00a1f588843a1c66ab2e1e019979790baa6b"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/production_preflight.mjs",
+      "bytes": 55760,
+      "sha256": "9336666d0578c50cda110f3a450fb6ae3b4d343dad16e6cca129ec874c647046"
+    },
+    {
+      "file": "scripts/stage_b_b5_3/run_one_bvid.mjs",
+      "bytes": 235491,
+      "sha256": "546a6d6ce7ac122e7764f0b1dc6ec6f90623b2a0f9ea08f29d9baa43ed944912"
+    }
+  ],
+  "effectiveFiles": 2085,
+  "effectiveOrderedSourceSetSha256": "f4f919fe29ec4a3942bf1865e82d9cb0bb2ea9f16a56f47c2e7a71e90c19fc53",
+  "allActualBytesMatched": true,
+  "consumerMigration": {
+    "rows": [
+      {
+        "file": "services/local-runtime/tests/binding_acquisition_fixture.py",
+        "sha256": "faf33384eaf30553e40d754b8a8428a5f4d3cdfe7dd0f204758792c002d6098d",
+        "bytes": 397990,
+        "exactOneLiteralDelta": true,
+        "restoredLocationInclusiveAstSha256": "eb9a0fc4847b1f0389acc07144038e9eb9307ce9de4ffa83f68913db7e817d35"
+      },
+      {
+        "file": "services/local-runtime/tests/test_v3_b6b_source_producer_closure.py",
+        "sha256": "677131db3f6abf38781f1e6418896c3a0e09cef5d8d997b00a8113ea313916af",
+        "bytes": 261919,
+        "exactOneLiteralDelta": true,
+        "restoredLocationInclusiveAstSha256": "7a407e5eb11d4e3c94c1ef248e3ab1b684ac3c315aa639cff5bd507ba8462eec"
+      }
+    ],
+    "actualCodeExecuted": false
+  },
+  "protectedException": "USER222 exact constant-only211 exception; restore reviewed guard digest to old and use211 outside-function comparison. All other protected verifier/bootstrap/conftest bytes unchanged.",
+  "guardVersion": "docs/active/project/design/gc-stage-c-visual-workspace/219-actual-new-guard-version.json",
+  "tools": [
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/sitecustomize.py",
+      "sha256": "ff9c5de30d0d21dd8a5c6db54cde02c919a2c71a404cc8cdfaa9e77fe3aea60e"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_s5_20261124T112753-f22786fb/isolated_entry.py",
+      "sha256": "c49fbcbb15f1a2c0005573ec98141d89b04a0f5897510f73aa647aec03fd2949"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/stageb_assets.py",
+      "sha256": "2bb130da9ab12e86b053977c7186049430c8c9752b90dc4634289fb2f847b9c1"
+    },
+    {
+      "file": "/home/administrator/navia-private/b6ae-c/wrappers/operator_isolation_probe.py",
+      "sha256": "eb16494a7a72453ee4b9101354596ef052eee11d5c76c9e0e57006a4f9680fd1"
+    },
+    {
+      "file": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/native312/venv/bin/python",
+      "sha256": "3411f16d843e0bddf31f0e2c40c07295d0c84fbe0cb15cc339e3f8fc47399d1f"
+    },
+    {
+      "file": "/usr/bin/node",
+      "sha256": "243fd8938011479f41b3de101842150fa990f33fbbb3f7aabd330857f2d79e1d"
+    }
+  ],
+  "buildReuse": {
+    "source": "docs/active/project/design/gc-stage-c-visual-workspace/214-residual-source-admission-and-before.json",
+    "root": "/tmp/navia-preview-full-20261124-525528b6-b209-44df-8357-f4bba8714c38/extension-build",
+    "files": 99,
+    "allActualBytesMatched": true,
+    "artifactSetSha256": "39288c86d166612d338409b0321e0876ae4bddf146d5dc9ad2df13399a0cc58a",
+    "frontendProductionUnchanged": true,
+    "notWholeStageAcceptance": true
+  },
+  "priorNegatives": "docs/active/project/design/gc-stage-c-visual-workspace/212-preview-full-final-batch-actual-results.json",
+  "sourceWritesAllowed": false,
+  "stagePass": false
+}

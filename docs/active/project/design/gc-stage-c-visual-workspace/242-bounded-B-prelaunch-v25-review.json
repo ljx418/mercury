@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a21b9b-b24c-7421-9ca8-90e9e6017062",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v25-reviewed.json",
+  "snapshotSha256": "5b5cd5248e3424d339996b52f89e9f01290d46dffc0c7e11aa15569c92b98e48",
+  "closureSha256": "b99901aa6b8408c8e71c202d8d97f007a35fdf56671a8191aa6254682c7c9465",
+  "runId": "gc-b6b-20261128T132500Z",
+  "bootstrapReceiptSha256": "a6a739d192e85eebd12cc4a509115d82cf88f118d3ac8bf1cc93a2ab72d9d259",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "a1e85cca44cd8d9399bc43976b2a802e3f4dcaf99e70886a4bc2761b2ac6b39a"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "e5b398222d6f9a2239d428aed08f6bff82a25d0ec634bfdc49a7ab8ec6da63db"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "controllerSha256": "58c6343c1b4bb23855c9cf084b052ee48be208f1e0b8b1057aed86f2bd62cba4",
+  "admissionChecksSha256": "f5fda320551a54253cc8fb8b90c1243b5a18902a9e3e185462f3c5a3e9b2a130",
+  "atUtc": "2026-11-28T14:19:46.876Z",
+  "executionEvidence": "Actual independent final v25 READY_FOR_COORDINATOR_ACTIVATION from existing noncontributor. Reviewer checked final plan/controllers/governance, accepted reported6 descriptor plus7 continuation checks without private reads or reruns. Product source/snapshot unchanged; all prior qualification remains scoped, not live PASS.",
+  "remainingCondition": "Actual54 governance plus13 packet, direct and throwing gates and refreshed exact workcard pins before consume; latest14:29:15.251Z. Original activation14:07:32.237Z stop14:50 cleanup14:55 cap17 unchanged.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

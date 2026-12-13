@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "navia-prelaunch-independent-review/v1",
+  "reviewerAgentId": "01a224c9-22eb-7e63-8104-cb98156245a0",
+  "independent": true,
+  "result": "READY_FOR_COORDINATOR_ACTIVATION",
+  "snapshot": "242-bounded-B-prelaunch-v29-reviewed.json",
+  "snapshotSha256": "6959307350543da61acca5c554a5fd0b7140f4fed2c41a6441f67c5003d6ec01",
+  "closureSha256": "90530f4f1f5bbb479d9608f2e87f6498bbd5d53d683657afbfc8fabf8d45bb6f",
+  "runId": "gc-b6b-20261129T005100Z",
+  "bootstrapReceiptSha256": "c83f6d6eda00af8ba70ec422b3554794f999c9f1dedb5908cd7a6c79c5d993e3",
+  "guardSha256": "25919611986ac5c45406b81d36d5aef9fe27485d5c736ec9e6b01cab1259cd5e",
+  "controllerSha256": "49a716f9fbd53f86546d30cd8d408d49aa16fc1a5da698ec4925b0929db2ea26",
+  "admissionChecksSha256": "a6fe491e1db4b4fb0579d9f381715238157ec20ed2b910fb8c6d5b6b1c719747",
+  "governancePins": [
+    {
+      "file": "scripts/verify_v3_execution_control.py",
+      "sha256": "616e2a7b88c56bf4a4a299d468cb6fdb9be43e8c792aa6a1d4fdd6889f3423cf"
+    },
+    {
+      "file": "scripts/test_verify_v3_execution_control_current_fixture.py",
+      "sha256": "3f7729513d821ad4b580d9c7b4442953e1a52ccca41e5cacc594800e49490036"
+    },
+    {
+      "file": "scripts/verify_v3_stage_packet.py",
+      "sha256": "669d191c8c35831234779b4be225d33048b32674976ccb0b3f4bd122681c3409"
+    }
+  ],
+  "qualificationPins": [
+    {
+      "file": "scripts/stage_b_b5_3/test/preview_attribution_order.node-test.mjs",
+      "sha256": "02b96058fc2cada76dc3ffc683f0cd7276c4f48a5299321b533221935a34ed07"
+    }
+  ],
+  "atUtc": "2026-11-29T01:17:58.399Z",
+  "remainingCondition": "Actual58/13/directthrowing gates; preserve actualactivation01:15:09.114Z and originallatest01:28:14.073Z/stop01:58:14.073Z/cleanup02:03:14.073Z/cap03; no sourceorbudgetchange",
+  "executionEvidence": "Actualnoncontributor v29READY accepted filename-only controllerchange and fixtureactivation semantics; v28actual57negativepreserved. Source94/producer3/native41/R89/build0/capture9/operator3 remain scoped actualproof, not health/livePASS.",
+  "activationByCoordinatorRequired": true,
+  "stagePass": false
+}

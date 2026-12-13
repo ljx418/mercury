@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "navia-exact-expired-data-disposal/v1",
+  "operation": "p2-recovery-20261120-expiry-continuation",
+  "admission": "00-work-card.md",
+  "inventorySha256": "7e809c71b2485e7cff9aa5213332cb658c8b69ac131b770d5b53139108eaa68c",
+  "originalDeadlineUtc": "2026-11-18T08:09:59.689Z",
+  "startedAtUtc": "2026-11-20T03:36:43.639689Z",
+  "lateDeletion": true,
+  "oldRetentionExtended": false,
+  "payloadContentRead": false,
+  "copiedPrivatePayload": false,
+  "originalRecorderExit": "UNKNOWN",
+  "allPrivateRootsClaimedClean": false,
+  "privateCodeRootsDeleted": false,
+  "state": "complete_bounded24",
+  "priorPartialReceipt": "02-disposal-receipt.json",
+  "identityRule": "dev/inode/type/mode/uid/size/mtime; self-unlink hardlink ctime/nlink changes excluded",
+  "rows": [
+    {
+      "rootId": "b6-method-custody-20261115T091308Z",
+      "rootReference": "3ef41d0606179c6e34a19dca85e9b1fe4303054156f4507b5b9d447364159f40",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6b-20261115T133115Z",
+      "rootReference": "3f96fdcafbc43dd83758a1cc699527d0079bcdd19b93463714fc27e1d2c3f8a8",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6b-r3-authority-20261115T145647Z",
+      "rootReference": "88406e96ecf904e617e124c0d4f773771f2249a309c87545ab0d4aae73ea70ce",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6b-20261114T025715Z",
+      "rootReference": "3caac666ea252cbfec83e6e168a255fff3c92e5dfe9378fbea1f7717dd3fcb79",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6b-r3-authority-20261114T034716Z",
+      "rootReference": "b23958da3f5d2ddcc611e675c8b84f4ce0b8260ee8876acc056cbe16b80b980a",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T084100Z",
+      "rootReference": "f07b5dd7d37087f7d72fc32f92f0377eddb14236f4ffefb82148e98e84b309ef",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T125116Z",
+      "rootReference": "08cdfdad6ea96ffaa137e5609345827eb02e9dc3f324f4c9d5f47183552e5cc1",
+      "state": "already_absent",
+      "payloadContentRead": false,
+      "absenceVerified": true
+    },
+    {
+      "rootId": "b6-t107-qualification-20261114T131508Z",
+      "rootReference": "bc858a7f4bbd2cb80a515df07a8a737cbf1914a7d08fd7edd68a7d8b3375ce34",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 6199,
+        "directory": 6666,
+        "symlink": 817,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "b4e13c4a052110272d55bb3204b075b0e045b232408e38dc9f039d38008d0c9e",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:12.167669Z"
+    },
+    {
+      "rootId": "b6-t107-causal-qualification-20261115T025449Z",
+      "rootReference": "9e422f3dcf5d756ee9b3740c1f982f587aeb33293c7775d1cee775911919fdb5",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 47,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "3d25983bac98fc4be454d5ffa9e114f54d2635b9386f3a49be0834da6666c308",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:12.544592Z"
+    },
+    {
+      "rootId": "b6-t107-attribution-qualification-20261115T032256Z",
+      "rootReference": "6697d7aa5107aa52efb78a613621d427a54661314f1c1906ec74e185311718e3",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 47,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "8814b295a393c5cdcac3f7ce6c85613cc052a782c8b9ee47ababb2bc32d8d3c8",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:12.919277Z"
+    },
+    {
+      "rootId": "b6-t107-census-qualification-20261115T054306Z",
+      "rootReference": "58e7e3cc2e8f519b6ce066d22330e7879a7a36b5cdce3915f87e9a5719e42cce",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 48,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "9db7caaed597068e373d1b43cfda72fc0b985f7c49cf827e6fab7d1cc33f5af8",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:13.304311Z"
+    },
+    {
+      "rootId": "b6-t107-v6-qualification-20261115T061708Z",
+      "rootReference": "60159e7f38e4c3c703e8a39a6a4625e24a32366e5aa8caa70838c74b82817cc5",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 48,
+        "directory": 90,
+        "symlink": 13,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "1b9bf50cacab652956561d20bd4b532874a451baf3ff1b2d0aeb335b93cfc097",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:13.686776Z"
+    },
+    {
+      "rootId": "b6-t107-v6-full-runtime-20261115T062436Z",
+      "rootReference": "bb835c41fb49218eafe84ce9e344fdb1cdb5c77deb678a7241e5daee2a0e4fdb",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 8670,
+        "directory": 8655,
+        "symlink": 1024,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "e6771bef4b42c116277dac0a98fb4f76e2c0439995b7ebcc6d8f62005e81507b",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:55.828947Z"
+    },
+    {
+      "rootId": "b6-t107-v6-readiness-20261115T075049Z",
+      "rootReference": "063b86931564013d4153605b13fda0db808c82b01537d1f2bd56e47715d048af",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 55,
+        "directory": 41,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "6fb597881d0201154347baaeb976906e8f80d0e47406a4fc01fbd377616f88e5",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:56.201408Z"
+    },
+    {
+      "rootId": "b6-signal-finality-qualification-20261113T155148Z",
+      "rootReference": "e409fbff855c019cff4d041e34169205632f68f896afae439071ac36c0e29fc8",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 205,
+        "directory": 74,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "8bf111af0b8af23bf161e4785b600db946cc2069da4dae740574753e52911b51",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:57.434212Z"
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-f0",
+      "rootReference": "29bb2855b49a4b230f5a01c2cc70f9d0466ac462136364dd9fe16c3d70329b9c",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 53,
+        "directory": 58,
+        "symlink": 4,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "78d35dc4c52cff088736d43747dac2bf298986a463181bc58416ceded632fbcd",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:37:57.880506Z"
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-codex28",
+      "rootReference": "8e386306994d525fb153b03a71fa7baa45f5795246818ef2a41f3eac4f26eff4",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 28693,
+        "directory": 29997,
+        "symlink": 3401,
+        "fifo": 6,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "9e9a8e149acd3e30afb8b4d6c0894719d8e38a028e4118dc5c8f2e53d3de5373",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:41:45.284942Z"
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-final18",
+      "rootReference": "8bb5b5364b7e6eb8a1b3df8a97fb84716930bbbdfcf0186b7245bd5a15a273dd",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 120,
+        "directory": 298,
+        "symlink": 21,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "665a9a566074e805711f324b2a5e04e33134c8fd710ddcb9e04e98a852c54f88",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:41:47.582482Z"
+    },
+    {
+      "rootId": "b6-causal-verification-20261112-final22",
+      "rootReference": "b5e640a8ad81a91877e7e27213f36e07ab8c0a1b3ad75bd2356c29d01c4a3bcd",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 21,
+        "directory": 16,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "afeb059d4984a5bd41357a243d75a9738df24568f9da67fe63a8d12d8a70dbb4",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:41:47.735029Z"
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z-metadata02",
+      "rootReference": "0ba11c6817159bc88afe65d903528d1b032295598e5bcab9660fac3aa0ef90c7",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 9533,
+        "directory": 10024,
+        "symlink": 1178,
+        "fifo": 2,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "6778a630374a8dce90bcf9e93a38b9031fc52cf380a8378fc482a582da2812cd",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:43:02.729812Z"
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z-bridge03",
+      "rootReference": "766ea277a098356f11b555596d8c5346167fd22dda8e1321f750379b667cbd74",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 205,
+        "directory": 74,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "d379cc8fc897371758eecb227c2500f18369aa91b1b44bd5fba605c058b7b714",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:43:03.054593Z"
+    },
+    {
+      "rootId": "b6-n2-qualification-20261113T032842Z",
+      "rootReference": "73b86c590457ba021e2284e72b82e159787fd6088e16408992e226c22d3313bc",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 8,
+        "directory": 1,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "c0dd710638a2bbbdd7e593ed0a211cc356aa91b95acdca7722e4eed19ff3c177",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:43:03.084021Z"
+    },
+    {
+      "rootId": "b6-order2-v5-observation-20261112T171839Z",
+      "rootReference": "9186a402f5d1323e8db135cc4c26a12bebb346fe170ab06aa0e965af571502c2",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 36,
+        "directory": 12,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "07858c4d4ed2c00fa9f532e5d3d43d1c321c433718876b142da8e40454505fd3",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:43:03.159793Z"
+    },
+    {
+      "rootId": "b6-order2-causal-observation-20261112T112526Z",
+      "rootReference": "3cbb90f77a7c2dca06e5fb7d70c907381a62bea5256486d7cf53cda05c18a1e4",
+      "state": "deleted",
+      "payloadContentRead": false,
+      "beforeCounts": {
+        "file": 36,
+        "directory": 12,
+        "symlink": 0,
+        "fifo": 0,
+        "socket": 0,
+        "other": 0
+      },
+      "beforeIdentityInventorySha256": "52c976bacb13e543e22e622a2353ef34d6175c275e22f6969f42e3c7824f9645",
+      "absenceVerified": true,
+      "finishedAtUtc": "2026-11-20T03:43:03.235929Z"
+    }
+  ],
+  "all24RootsAbsent": true,
+  "finishedAtUtc": "2026-11-20T03:43:03.246397Z",
+  "rootCount": 24
+}

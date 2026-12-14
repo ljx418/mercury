@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "navia-hpreview-v109-local-only-closeout-addendum/v1",
+  "atUtc": "2026-12-14T05:59:32Z",
+  "closeout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-local-only-closeout.json",
+    "sha256": "00948bc8cad354569da4c5a8f5a562549b0f95f200c8aca6f1c92098ac57b6f9"
+  },
+  "dualWindowExpired": {
+    "latestStartUtc": "2026-12-14T05:56:53Z",
+    "observedAtUtc": "2026-12-14T05:59:32Z",
+    "consequence": "The ordinal-45 dual target can no longer be started; the intent is expired."
+  },
+  "localLineageExhausted": {
+    "lineageIdentity": "hpreview-after-v108-local-2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5",
+    "markerSha256": "826263a536da81047c116e8fe4ca7c1c1f0fd6d342d5d5d1e6fe558bf07e124a",
+    "claimedByRunId": "gc-b6b-20261214T042153Z",
+    "consequence": "claimPreviewAttempt refuses any record whose runSha256 or authorizationSha256 already exists, and the ordinal-45 lineage identity is both. A second standing-local qualification under ordinal 45 can never be claimed, so this package cannot deliver a dual preview."
+  },
+  "packageState": {
+    "localStart": "consumed_and_verified",
+    "dualStart": "never_dispatched",
+    "retryAllowed": false,
+    "stagePass": false
+  },
+  "nextPackageRequirements": [
+    "a new offline scope and combined approval for the post-V109 successor (a USER decision record)",
+    "validator support for the next ordinal in every ordinal-indexed table and branch, plus the V109 predecessor constants",
+    "a full new record chain with independent reviews and its own source freeze",
+    "a new standing-local qualification under a fresh lineage identity (one more browser start)",
+    "then one bounded dual preview"
+  ],
+  "independentReviewerAgentIds": [
+    "aa597a02ce1e3a6ec",
+    "aae5ea7019d4301e5"
+  ],
+  "notPerformed": "No retry, model switch, credential switch, replacement session or Codex reroute followed the reviewer token-plan limit, and the writer of the reviewed bytes did not review them."
+}

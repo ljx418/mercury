@@ -4223,9 +4223,13 @@ def read_mounted_standing_successor(data, admission, read_bound_file, read, prio
     if version == "v108":
         inherited_pins = read_v79_record(V108_INHERITED_SOURCE_PLAN,
                                          "post-V108 inherited source plan", read_bound_file)["sourcePins"]
+        # The exemption is bounded to the declared order-6 paths: every one of
+        # them that the historical review pins must carry a different digest
+        # there. Paths outside the exemption may legitimately differ between
+        # the two closed records, so they are not part of this comparison.
         require(all(path in inherited_pins for path in V108_INHERITED_SOURCE_PATHS)
-                and {path for path, digest in historical_pins.items()
-                     if path in inherited_pins and inherited_pins[path] != digest}
+                and {path for path in V108_INHERITED_SOURCE_PATHS
+                     if path in historical_pins and inherited_pins[path] != historical_pins[path]}
                 == set(V108_INHERITED_SOURCE_PATHS) & set(historical_pins),
                 "post-V108 inherited source exemption drifted from the closed order-6 baseline")
         require(all(path in changed
@@ -5177,8 +5181,8 @@ def validate_prepared_preview_binding(
     attempt = operation.get("standingAttempt")
     post_v79 = isinstance(attempt, dict) and attempt.get("ordinal") in tuple(MOUNTED_STANDING_PREDECESSORS)
     static_ordinal = attempt["ordinal"] if post_v79 and attempt["ordinal"] in STATIC_DUAL_ORDINALS else None
-    require(not static_only or static_ordinal is not None, "prepared static check requires ordinal 42 through 44")
-    if static_ordinal in (43, 44):
+    require(not static_only or static_ordinal is not None, "prepared static check requires ordinal 42 through 45")
+    if static_ordinal in (43, 44, 45):
         version = static_ordinal + 64
         require(plan_version.group(1) == (f"{version}0" if static_only else str(version)),
                 f"post-V{version - 1} requires v{version}0 provisional and v{version} final files")

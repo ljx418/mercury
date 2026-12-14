@@ -116,11 +116,17 @@ const V108_EXECUTION_SOURCE_CAPS = new Map([
   ["scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs", 192 * 1024],
   ["scripts/test_verify_v3_execution_control.py", 512 * 1024],
   ["scripts/tests/test_verify_v3_stage_packet.py", 192 * 1024],
+  // The order-6 supplement grew this source past the V104 cap; ordinal 45
+  // reads the current bytes of the closed order-6 baseline, not the old size.
+  ["services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py", 192 * 1024],
 ]);
 
 export function readMountedStandingBytes(ref, repositoryRoot = ROOT, { ordinal } = {}) {
   const latest = [39, 40, 41, 42, 43, 44, 45].includes(ordinal);
-  const maximumBytes = (ordinal === 45 ? V108_EXECUTION_SOURCE_CAPS.get(ref?.path) : undefined)
+  // Ordinal 45 verifies the extended freeze, which still contains the three
+  // larger sources ordinal 44 already had to admit.
+  const maximumBytes = (ordinal === 45
+    ? (V108_EXECUTION_SOURCE_CAPS.get(ref?.path) ?? V107_EXECUTION_SOURCE_CAPS.get(ref?.path)) : undefined)
     ?? (ordinal === 44 ? V107_EXECUTION_SOURCE_CAPS.get(ref?.path) : undefined)
     ?? ([43, 44, 45].includes(ordinal) && ref?.path === "services/local-runtime/tests/test_v3_concept_graph_scoped_wire.py"
     ? 80 * 1024 : undefined)

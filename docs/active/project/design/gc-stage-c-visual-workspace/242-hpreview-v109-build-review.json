@@ -5,7 +5,7 @@
     "sha256": "303398a59db70da1b37b33d0bdd39048436037b71a5c5155d71fb59dab415f30"
   },
   "independent": true,
-  "reviewerAgentId": "b7d41e0c9a2f5386",
+  "reviewerAgentId": "aa597a02ce1e3a6ec",
   "result": "OFFLINE_BUILD_READY",
   "liveActions": false,
   "sourcePins": {
@@ -25,18 +25,18 @@
     "scripts/stage_b_b5_3/lib/secondary_qualification.mjs": "93a2dcd2480236143f4b696b0738762d2abd94df8029e24acd122b9b06beef56",
     "scripts/stage_b_b5_3/lib/stage_a_causal_trace.mjs": "c885f1e998ae5f9d5f2ab0980d3e8e3b54244376860232551855f6af359512eb",
     "scripts/stage_b_b5_3/lib/stage_a_diagnostics.mjs": "5e270eebeda887d61310e65bfd8fd52a840f795bbb82c4c4ea1808db1a5b0b33",
-    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "775a723fbdcea354423c0e69a97f78d80d6ebdd918202d02fe6902407f0ad8a2",
+    "scripts/stage_b_b5_3/qualify_post_v74_chromium.mjs": "8d2177d4ff4b679ac5c829510269645f9d893aa9dc22f8fc7712b2b075d644cb",
     "scripts/stage_b_b5_3/run_one_bvid.mjs": "47c66628bd6b8a73238f9cf0bdf8999c4215e303040feba86d0946f566935b24",
     "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs": "04726fb6fc112f80fa8d6077925f89bb13e1d99cd08c8323b49e78e6f78d5614",
     "scripts/stage_b_b5_3/test/human_preview.node-test.mjs": "53a8d301ce45c92818dae6f243dd8fd6b67b2270f8088cb88d67782788dad67b",
-    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "9b6a1fcbd63ec501b707366dcd6c41d1999add1747700b4d6d677370ea24d961",
+    "scripts/stage_b_b5_3/test/post_v74_qualification.node-test.mjs": "fd152563a80620016d1a44b6851fded120016c2b8693f728d28e7b4e9c907c26",
     "scripts/stage_b_b5_3/test/preview_closeout.node-test.mjs": "40bc9eb074665a5261911c4dd9f5373d7b2380cc31b83c237ca426a6b1f7e8d1",
     "scripts/stage_b_b5_3/test/secondary_qualification.node-test.mjs": "7d8b4e954848237d356de1934e8a605633b014870027e7fca8af1c14d4e38b1d",
     "scripts/stage_b_b5_3/test/stage_a_causal_trace.node-test.mjs": "43d1428f2533f27250a86c9e6da681da7e6448911c7a7b63423c003b88fda330",
-    "scripts/test_verify_v3_execution_control.py": "3e022d069c5eb174fa45f475df15fc73ba75b1e61d159ff050d8c6b538cf4acc",
-    "scripts/tests/test_verify_v3_stage_packet.py": "2d841b93bf2fab72040eb63f01ae8db4a9cf81f339318b36c17224d3f3636915",
-    "scripts/verify_v3_execution_control.py": "c43d71eddc0816d8a810811bd940e632b8d7c32420cfc48dba30365bfd17c003",
-    "scripts/verify_v3_stage_packet.py": "4adb3b20b471691c0a91154d518d7d0e3304b477b60c995a3fd65ca5ea3a4604",
+    "scripts/test_verify_v3_execution_control.py": "648942ff2f1fe63ed16a838a813021e44601c12c6c55c5a54a7c801f1ac7f7aa",
+    "scripts/tests/test_verify_v3_stage_packet.py": "80fe0ea23da9b4fcc9c9a1eb918c2cfea69667921d50d1387e585992eadb82ec",
+    "scripts/verify_v3_execution_control.py": "f23987b171e22746ec4b171deae0feff86a08ab2d0936935b6644f64753d5c1f",
+    "scripts/verify_v3_stage_packet.py": "2af80139eb5ae5ccdcf715a7e95a76561a7913090b20a2f1c2759d8330a54d2c",
     "services/local-runtime/navia_runtime/app.py": "cc5c1e9c98d42be10043d23fc75b4fa482eca0d4c0e8570a00c1a98cb9e03b27",
     "services/local-runtime/navia_runtime/modules/media_companion/acquisition/downloaders/yt_dlp.py": "189d42fd82422c17eed1b20f4bcb84871bd2f00aa0e3fbf17fe41f5ccebead7f",
     "services/local-runtime/navia_runtime/modules/media_companion/comprehension/concept_graph.py": "58d50ba810e704c54230f8fccf879aa80d47a20f075cd3f758f24eeffec59b4a",
@@ -57,11 +57,11 @@
       "directoryIdentity": {
         "uid": 1000,
         "dev": 2096,
-        "ino": 814214
+        "ino": 1184206
       }
     },
     "rebuildReproduction": {
-      "command": "rm -rf /tmp/navia-v109-build-review-v109reissue && mkdir -p /tmp/navia-v109-build-review-v109reissue/ext && cp -a /tmp/navia-build-v109/ext/. /tmp/navia-v109-build-review-v109reissue/ext/ && rm -rf /tmp/navia-v109-build-review-v109reissue/ext/chrome-mv3-unpacked && rsync -a --delete --exclude node_modules --exclude chrome-mv3-unpacked --exclude .output /mnt/c/workSpace/navia/apps/chrome-extension/ /tmp/navia-v109-build-review-v109reissue/ext/ && cd /tmp/navia-v109-build-review-v109reissue/ext && NAVIA_E2E_BRIDGE=1 node_modules/.bin/wxt build",
+      "command": "rm -rf /tmp/navia-s2-rebuild/ext && mkdir -p /tmp/navia-s2-rebuild/ext && cp -a /mnt/c/workSpace/navia/apps/chrome-extension/. /tmp/navia-s2-rebuild/ext/ && rm -rf /tmp/navia-s2-rebuild/ext/chrome-mv3-unpacked /tmp/navia-s2-rebuild/ext/.output && cd /tmp/navia-s2-rebuild/ext && NAVIA_E2E_BRIDGE=1 node_modules/.bin/wxt build && node /tmp/navia-s2-rebuild/facts.mjs /tmp/navia-s2-rebuild/ext/chrome-mv3-unpacked",
       "rebuiltFileCount": 99,
       "rebuiltManifestSha256": "e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e",
       "rebuiltBackgroundJsSha256": "da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313",

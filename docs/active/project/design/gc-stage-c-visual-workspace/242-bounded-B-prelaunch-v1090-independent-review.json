@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "navia-hpreview-operation-independent-review/v1",
+  "independent": true,
+  "result": "IMPLEMENTATION_REVIEW_PASS",
+  "implementationReady": true,
+  "stagePass": false,
+  "liveActions": false,
+  "reviewedPlan": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v1090-reviewed.json",
+  "reviewedPlanSha256": "ed1e2642ac20b67cbff0ec6c15d922449ebb5f3d36499e6e7615c77f4aa3cce9",
+  "reviewerAgentId": "aae5ea7019d4301e5",
+  "reviewer": {
+    "role": "independent_noncontributor",
+    "agentId": "aae5ea7019d4301e5",
+    "name": "S3-Independent-Reviewer"
+  },
+  "reviewedImplementation": "scripts/stage_b_b5_3/bounded_human_preview_operation.mjs",
+  "reviewedImplementationSha256": "45be2ccc778b4858f4e81c08aeeecaf196fba9042c2592beb06388b0340bd68a",
+  "reviewedTests": "scripts/stage_b_b5_3/test/bounded_human_preview_operation.node-test.mjs",
+  "reviewedTestsSha256": "04726fb6fc112f80fa8d6077925f89bb13e1d99cd08c8323b49e78e6f78d5614",
+  "reviewedSupportingFiles": {
+    "scripts/stage_b_b5_3/bounded_human_preview_bridge.mjs": "3f75699b65f4bb4c48fde8f2acbafe151b03230cec05b611512b450fc8f085b7",
+    "scripts/stage_b_b5_3/lib/preview_operation_custody.mjs": "2b7b52bf3294d4ac633cfa5494ef2fafbb15875fd40578c98ad7a4ec9d50808b",
+    "scripts/stage_b_b5_3/production_preflight.mjs": "cb0414273f23ed8f0478616b7581c5e3d60f7fc6f47c539df9d3d1e212cf4879",
+    "scripts/stage_b_b5_3/run_one_bvid.mjs": "47c66628bd6b8a73238f9cf0bdf8999c4215e303040feba86d0946f566935b24",
+    "scripts/stage_b_b5_3/test/bounded_human_preview_bridge.node-test.mjs": "278ef5a15458de6960ade9a674bcf01e127a0b931026fa39fa32741ab90a0f2f",
+    "scripts/stage_b_b5_3/lib/owned_session.mjs": "b5cb7816e6b4319f1799e4ada58ee92945207a7bd5ce352c89b27610d202765b",
+    "scripts/stage_b_b5_3/test/hpreview_single_cookie_read.node-test.mjs": "adb57dbce8fdc014beb9f6d7bfcd5d4cd4b4157b5c256036bbaf7820613f33ee",
+    "scripts/stage_b_b5_3/lib/candidate_flow.mjs": "7d01af3924ed4aa6ee1144900ed6d9dbd682de67820ff328bac89ab7b54c3d38",
+    "scripts/stage_b_b5_3/lib/candidate_prepare.mjs": "3e1243da6537180d24d24e904353d5bea0f6a6c009ff09634e6d93d187c11123",
+    "scripts/stage_b_b5_3/test/b6lr2_browser_scratch_lifecycle.node-test.mjs": "7f9a6aa0438fa00586d1dbf45a9eed0f020139da9f2d437a3f7d653230f3cff0",
+    "scripts/stage_b_b5_3/lib/human_preview.mjs": "481cacd7d39e06c54dca25e12214f2676d17cef3d8305ca7cfa2dbd1c6ac8e9f",
+    "scripts/stage_b_b5_3/lib/preview_attribution_draft.mjs": "4f1c79998af67f064cd1c479e33e92cd46aa43e46c748143f8aa13e31a64e8f0",
+    "scripts/stage_b_b5_3/test/preview_attribution_draft.node-test.mjs": "7942b368a4a7684135bcd16911542d3afb1e3e4a861d6e35e3136a0a3eb17cbf"
+  },
+  "reviewedGateCode": {
+    "scripts/verify_v3_execution_control.py": "f23987b171e22746ec4b171deae0feff86a08ab2d0936935b6644f64753d5c1f",
+    "scripts/test_verify_v3_execution_control.py": "648942ff2f1fe63ed16a838a813021e44601c12c6c55c5a54a7c801f1ac7f7aa",
+    "scripts/test_verify_stage_c_web_scope.py": "5212ac77c501b38156841e2f5f523b6512d57b9c93c1b938821128de82ecfbb4",
+    "scripts/verify_v3_stage_packet.py": "2af80139eb5ae5ccdcf715a7e95a76561a7913090b20a2f1c2759d8330a54d2c",
+    "scripts/tests/test_verify_v3_stage_packet.py": "80fe0ea23da9b4fcc9c9a1eb918c2cfea69667921d50d1387e585992eadb82ec"
+  },
+  "activation": {
+    "authorized": false
+  },
+  "reviewedControlFacts": {
+    "state": "bounded_preview_admission",
+    "implementationAllowed": false,
+    "productSourceChangesAllowed": false,
+    "testFixtureChangesAllowed": false,
+    "visibleActionAllowed": false,
+    "semanticReviewAllowed": false,
+    "fullGatesAllowed": false,
+    "claudeDispatchAllowed": false,
+    "providerRequestsMaximum": 0,
+    "graphRequestsMaximum": 0,
+    "cookieReadsMaximum": 0,
+    "browserMaximum": 0,
+    "syntheticHeadlessBrowserMaximum": 0,
+    "userMediaTasksMaximum": 0,
+    "downloadsMaximum": 0,
+    "importsMaximum": 0,
+    "audioOutputMaximum": 0,
+    "tabCaptureMaximum": 0,
+    "retryBudget": 0,
+    "reserveBudget": 0,
+    "operationRunId": "gc-b6b-20261214T054153Z",
+    "operationAuthorizationId": "authorization-hpreview-c3b-20261214T054153Z",
+    "operationPlanSha256": "ed1e2642ac20b67cbff0ec6c15d922449ebb5f3d36499e6e7615c77f4aa3cce9",
+    "reviewDoesNotAuthorizeActivation": true,
+    "targetAdmission": {
+      "state": "bounded_preview_operation",
+      "visibleActionAllowed": true,
+      "requiresIndependentReviewResult": "IMPLEMENTATION_REVIEW_PASS",
+      "requiresFreshControlHashBinding": true
+    }
+  },
+  "findings": [
+    "Recomputed the candidate sha256 from disk: 242-bounded-B-prelaunch-v1090-reviewed.json = f8c36166484409c60b2f1a3722e48d804297791eb23ca2d1c4e8cbc49cd7f715, identical to the reported value; reviewedPlan and reviewedPlanSha256 are bound to that exact file.",
+    "Identity and scope re-derived from the candidate bytes: runId gc-b6b-20261214T054153Z and authorizationId authorization-hpreview-c3b-20261214T054153Z both match their required patterns and carry the same timestamp; source is exactly {order 5, bvid BV1HTbi6LERi, nonCandidate true}; additionalSources is exactly [{order 6, bvid BV1qM9fB8Eb2, mode core}]; previewMode is full_primary_core_secondary; plan.status PREPARED_AWAITING_CONTROL_ACTIVATION, revision risk-v1, schemaVersion navia-prospective-core-preview-prelaunch/v1, previewOperation.status READY_FOR_CONTROL_ACTIVATION.",
+    "Every non-time limits key in the candidate is byte-equal to the V108 candidate limits (sources 2, primaryOrder 5, secondaryOrder 6, primaryGraphCompletions 1, primarySynthesisAndGraphRequests 8, secondaryGraphCompletions 0, secondarySynthesisRequests 8, retryBudget 0, reserveSources 0, substitutions 0, queueOrConcurrency false, sessionMaximumMilliseconds 1800000, totalSynthesisAndGraphRequests 16, publicMetadataRequestsMaximum 2, cookieReadsMaximum 1); only the three time-window fields differ, as required for a fresh window.",
+    "Time window ordering recomputed from the candidate and from live UTC: plan.atUtc 2026-12-14T02:13:34Z <= now <= latestAdmissibleStartAtUtc 2026-12-14T05:56:53Z < sessionStopAtUtc 2026-12-14T06:09:53Z <= parentCleanupDeadlineUtc 2026-12-14T06:11:53Z <= deleteByUtc 2026-12-14T06:13:53Z; the run identity timestamp 2026-12-14T05:41:53Z lies inside [atUtc, latestAdmissibleStartAtUtc]. The successor intent dual block (runId, authorizationId, root basename nhp-d814a7f78d10303d, latestStart, sessionStop, cleanupBy, deleteBy) equals the candidate limits and rootBinding.",
+    "sourceBuildBinding verified against disk: sourceReview points at 242-preview-package-source-freeze-2026-12-13-r109.json with sha256 2b6b29b851a76ce76c47dc832eefbb9e72c392795ec610eedee33a2b288ae10a equal to the current file bytes; sourcePinCount 64 equals the freeze pinCount and the freeze actually carries 64 pins, and all 64 pinned paths were re-hashed from disk with zero drift.",
+    "extensionFileCount 99, extensionManifestSha256 e0e64160d33262c459340e48e8a9345c001a9fc494907e41d61952d34bdaba8e, backgroundJsSha256 da01c234040d2ec1f7f775a6b3d2af522b56c164f42feed84b06cf2a14ec3313, buildMount and rebuildReproduction are byte-equal to the build block of 242-hpreview-v109-build-review.json; previewOperationSha256 and previewOperationTestSha256 in the same block equal the digests recorded below for the implementation and its review-only test.",
+    "Reference integrity re-checked on disk: postV79Admission and standingAttempt.changeEvidence both point at 242-hpreview-v109-execution-intent.json sha256 15c236bf5c6ff0d6a5bc669d0f8393ebd9ce05d0d40c44efd5f6212491382316; authoritySpend.approval points at 242-hpreview-v109-execution-user-decision.json sha256 dd656d0b2e1b7f91f50219eb734b7fdf6db7053cdd1fe43acad0722516b9fa49 and authoritySpend.envelope at 242-hpreview-v109-execution-envelope.json sha256 4bb4898f252c419446ba6f9759a074f39cceb413f9c86f5eb6a3ce6a756b9b12; the envelope approvalSha256 equals the user decision digest and the envelope effects match the candidate budgets (provider 16, cookie 1, publicMetadata 2, retries 0, order 5 full/8/1 and order 6 core/8/0).",
+    "browserQualification is a provisional placeholder exactly as expected at this stage: key set is {plan, review}, paths 242-hpreview-v109-standing-local-plan.json and 242-hpreview-v109-standing-local-review.json with 64-zero digests, and no third receipt key; the referenced local plan/review are not yet produced on disk.",
+    "standingAttempt is ordinal 45; its previous block is byte-equal to the V108 predecessor basis (plan, review, controller, terminal, terminalManifest, localQualification, browserObserver, closeout) and to the previous block of the V109 successor intent; changeEvidence is identical to postV79Admission; the browserObserver entry inside previous is a predecessor reference, not a candidate-owned key.",
+    "launcherBinding, cookieBinding, strictGraphRouting and productConfirmationPolicy are byte-equal to the V108 candidate with no drift; cookieBinding exposes only pathSha256 and fileIdentity with no plaintext path, and the bridge environment block only carries an explicit placeholder for the user cookie path, never the path itself.",
+    "The candidate previewOperation contains neither browserObserver nor postV108StaticAdmission (nor browserQualificationDelta), so it remains a valid provisional static candidate that does not refer to its own admission.",
+    "Supporting-file digests: the 13 reviewedSupportingFiles paths are the template key set and every digest was recomputed from disk and matched; the implementation and review-only test digests were recomputed and are consistent with the pinned values inside the candidate sourceBuildBinding.",
+    "reviewedGateCode is recorded from the current working-tree bytes, and four of the five entries differ from the V108 template values because the execution-control and stage-packet validators are modified in this tree (verify_v3_execution_control.py f23987b171e22746ec4b171deae0feff86a08ab2d0936935b6644f64753d5c1f, test_verify_v3_execution_control.py 648942ff2f1fe63ed16a838a813021e44601c12c6c55c5a54a7c801f1ac7f7aa, verify_v3_stage_packet.py 2af80139eb5ae5ccdcf715a7e95a76561a7913090b20a2f1c2759d8330a54d2c, scripts/tests/test_verify_v3_stage_packet.py 80fe0ea23da9b4fcc9c9a1eb918c2cfea69667921d50d1387e585992eadb82ec, test_verify_stage_c_web_scope.py unchanged at 5212ac77c501b38156841e2f5f523b6512d57b9c93c1b938821128de82ecfbb4); the later final v109 review must repeat these exact digests or the dual static projection will diverge.",
+    "Projection invariant checked against the stored precedent: recomputing the documented dual_static_projection exclusion set over the V108 provisional plan and review reproduces the stored 242-hpreview-v108-dual-static-projection.json byte for byte, confirming that only reviewedPlan, reviewedPlanSha256 and reviewedControlFacts.operationPlanSha256 are excluded from the review side; this review therefore introduces no additional projected-field divergence and the final v109 review may differ from it only in those three fields.",
+    "Reviewer scope limits observed: no browser was started, no network was used, no Cookie, credential, Provider or media action was taken, no test suite was executed, and no reviewed file, source, control or Stage Packet was modified; this review does not authorize activation (activation.authorized false, reviewDoesNotAuthorizeActivation true, stagePass false, liveActions false)."
+  ],
+  "graphDelegationReviewed": true,
+  "reviewedStandingAttempt": {
+    "ordinal": 45,
+    "previous": {
+      "plan": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v108-reviewed.json",
+        "sha256": "4b6d6b63167ea72ab868b3d0ad68badb7ccceae4a19f58398cb9e1726cca095f"
+      },
+      "review": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v108-independent-review.json",
+        "sha256": "53bcba90f24cd4fef741925fbf06efbdbf7d5363060e1b29ccc4bf8756a84f39"
+      },
+      "controller": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-controller-gc-b6b-20261211T114235Z/controller-exit.json",
+        "sha256": "521c878d2950005b724f3ea3d0023b65babfc268c4820ca7f1c5fd66bc041064"
+      },
+      "terminal": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T114235Z/preview-terminal.json",
+        "sha256": "8ea59f403af5a23cfca263d7a60a740548eb7d3af3c5f62f2db8cf415e52067d"
+      },
+      "terminalManifest": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-gc-b6b-20261211T114235Z/PAYLOAD_MANIFEST.sha256",
+        "sha256": "372636314a2acfeeedcc86c0c27de054464768d6d2cd29f0b2575f8142749242"
+      },
+      "localQualification": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T113315Z/qualification.json",
+        "sha256": "053f36ed204ab62e1c944d3836b7d5c9f685012b6ac1052a84749fc404c977ed"
+      },
+      "browserObserver": {
+        "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261211T113315Z/browser-observer.json",
+        "sha256": "d73036e0346be4d913d6b7a2bf5ae6281d07af31496ee13f5927be0c0be36e06"
+      },
+      "closeout": {
+        "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+        "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+      }
+    },
+    "changeEvidence": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-execution-intent.json",
+      "sha256": "15c236bf5c6ff0d6a5bc669d0f8393ebd9ce05d0d40c44efd5f6212491382316"
+    }
+  },
+  "reviewedPostV79Admission": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-execution-intent.json",
+    "sha256": "15c236bf5c6ff0d6a5bc669d0f8393ebd9ce05d0d40c44efd5f6212491382316"
+  },
+  "strictGraphRoutingReviewed": true
+}

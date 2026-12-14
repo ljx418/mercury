@@ -626,6 +626,7 @@ def validate_bounded_preview_operation_binding(data: dict[str, Any], execution_c
                 and (attempt["ordinal"] not in (41, 42) or attempt.get("previous") == execution_control_module().V104_PREVIOUS)
                 and (attempt["ordinal"] != 43 or attempt.get("previous") == execution_control_module().V106_PREVIOUS)
                 and (attempt["ordinal"] != 44 or attempt.get("previous") == execution_control_module().V107_PREVIOUS)
+                and (attempt["ordinal"] != 45 or attempt.get("previous") == execution_control_module().V108_PREVIOUS)
                 and all("browserQualificationDelta" not in row for row in (data, gate)),
                 "post-V79 dual packet admission disagrees")
         if attempt["ordinal"] == 18:
@@ -739,6 +740,8 @@ def validate_standing_local_qualification_binding(data: dict[str, Any], executio
             validate_successor_standing_projection(data, execution_control, 43)
         if admission.get("previousPlan") == execution_control_module().V107_PREVIOUS["plan"]:
             validate_successor_standing_projection(data, execution_control, 44)
+        if admission.get("previousPlan") == execution_control_module().V108_PREVIOUS["plan"]:
+            validate_successor_standing_projection(data, execution_control, 45)
 
 
 def validate_neutral_diagnostic_binding(data: dict[str, Any], execution_control: dict[str, Any]) -> None:

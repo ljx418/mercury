@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "navia-preview-authority-envelope/v1",
+  "approvalSha256": "dd656d0b2e1b7f91f50219eb734b7fdf6db7053cdd1fe43acad0722516b9fa49",
+  "decisionId": "decision_15c236bf5c6ff0d6a5bc669d0f8393eb",
+  "purpose": "stage-c-hpreview",
+  "notBeforeUtc": "2026-12-14T02:10:53Z",
+  "expiresAtUtc": "2026-12-14T07:11:53Z",
+  "maximumStarts": {
+    "total": 2,
+    "localQualification": 1,
+    "dualPreview": 1
+  },
+  "allowedEffects": {
+    "localQualification": {
+      "browser": 1,
+      "cookie": 0,
+      "provider": 0,
+      "publicMetadata": 0,
+      "sources": [],
+      "retries": 0
+    },
+    "dualPreview": {
+      "browser": 1,
+      "cookie": 1,
+      "provider": 16,
+      "publicMetadata": 2,
+      "retries": 0,
+      "sources": [
+        {
+          "order": 5,
+          "bvid": "BV1HTbi6LERi",
+          "mode": "full",
+          "requests": 8,
+          "graph": 1
+        },
+        {
+          "order": 6,
+          "bvid": "BV1qM9fB8Eb2",
+          "mode": "core",
+          "requests": 8,
+          "graph": 0
+        }
+      ]
+    }
+  },
+  "operatorRole": "Navia-ClaudeCode主控",
+  "operatorRoleMigration": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-post-v108-operator-role-migration.json",
+    "sha256": "6995f55b74ea8b4f78bc665fe428d8a9f353a09ba7517254332614440d807f7a"
+  }
+}

@@ -197,6 +197,26 @@ test("ordinal 45 proof binds this generation's build review and its reproduced b
     malformedRead, legacyReview, V108_SCOPE), null);
 });
 
+test("ordinal 45 reads every executable freeze source within its bound", () => {
+  const root = path.resolve(fileURLToPath(import.meta.url), "../../../..");
+  const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+  const freeze = JSON.parse(readFileSync(path.join(root,
+    "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-11-r108.json"),
+    "utf8"));
+  const paths = Object.keys(freeze.sourcePins);
+  assert.equal(paths.length, 64);
+  // The ordinal-45 reader must admit every path of the executable closure at
+  // its current bytes. A cap that silently regressed for this ordinal would
+  // only fail at the live standing-local gate, where the read error is
+  // swallowed into a null basis and the reported cause is unrelated.
+  for (const relative of paths) {
+    const bytes = readFileSync(path.join(root, relative));
+    assert.doesNotThrow(
+      () => readMountedStandingBytes({ path: relative, sha256: sha(bytes) }, root, { ordinal: 45 }),
+      relative);
+  }
+});
+
 for (const ordinal of [36, 37, 38, 39]) test(`ordinal ${ordinal} local reader bounds the oversized reviewed test by its exact path`, t => {
   const root = mkdtempSync("/tmp/navia-v99-reviewed-test-pin-");
   t.after(() => rmSync(root, { recursive: true }));

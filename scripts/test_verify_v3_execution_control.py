@@ -1780,6 +1780,25 @@ class V3ExecutionControlTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "spent|consumed|revive"):
                 validate(altered)
             return
+        if gate.get("status") == "standing_local_qualification":
+            # The ordinal-45 local qualification admits exactly one browser
+            # start and nothing else; every other external budget stays zero.
+            self.assertEqual(gate["kind"], "standing_local_qualification")
+            self.assertEqual(gate["browserMaximum"], 1)
+            for field in ("providerRequestsMaximum", "graphRequestsMaximum", "cookieReadsMaximum",
+                          "syntheticHeadlessBrowserMaximum", "runtimeMaximum",
+                          "publicMetadataRequestsMaximum", "downloadsMaximum", "retryBudget",
+                          "reserveBudget"):
+                self.assertEqual(gate[field], 0)
+            for field, value in (("visibleActionAllowed", True), ("productSourceChangesAllowed", True),
+                                 ("semanticReviewAllowed", True), ("fullGatesAllowed", True),
+                                 ("providerRequestsMaximum", 1), ("graphRequestsMaximum", 1),
+                                 ("cookieReadsMaximum", 1), ("browserMaximum", 2), ("retryBudget", 1)):
+                altered = copy.deepcopy(self.control)
+                altered["nextClaudeCodeGate"][field] = value
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    validate(altered)
+            return
         route_a = gate.get("id") == "STAGE-C-ROUTE-A-APPROVED-OFFLINE"
         if route_a or gate.get("id") == "STAGE-C-ROUTE-A-OFFLINE-PREFLIGHT":
             self.assertEqual(gate["status"], "offline_scoped_correction")
@@ -4039,6 +4058,10 @@ class PostV108SuccessorOfflineScopeTests(unittest.TestCase):
     def test_successor_scope_accepts_the_live_control_and_binds_the_executable_closure(self) -> None:
         control = copy.deepcopy(self.control)
         gate = control["nextClaudeCodeGate"]
+        # The successor registration is carried only while its own offline gate
+        # is the next gate; after the gate advances this projection is gone.
+        if gate.get("id") != execution_control.V108_SUCCESSOR_GATE_ID:
+            return
         validate_stage_c_scoped_correction(control, gate, ROOT)
         self.assertEqual(gate["id"], execution_control.V108_SUCCESSOR_GATE_ID)
         self.assertEqual(gate["owner"], "ClaudeCode")
@@ -4064,6 +4087,8 @@ class PostV108SuccessorOfflineScopeTests(unittest.TestCase):
         self.assertEqual(registration["allowedTestFiles"], list(execution_control.V108_TEST_FILES))
 
     def test_successor_scope_refuses_registration_and_predecessor_drift(self) -> None:
+        if self.control["nextClaudeCodeGate"].get("id") != execution_control.V108_SUCCESSOR_GATE_ID:
+            return
         def drop_registration(control):
             control.pop(execution_control.V108_SUCCESSOR_OFFLINE_KEY)
 

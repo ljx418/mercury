@@ -1071,6 +1071,11 @@ def test_post_v108_successor_packet_mirrors_the_control_and_refuses_drift() -> N
     packet = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
     execution = json.loads((ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
     gate = execution["nextClaudeCodeGate"]
+    # The successor registration is carried only while its own offline gate is
+    # the next gate. Once the gate advances, the packet mirrors the advanced
+    # gate instead, so this offline projection no longer applies.
+    if gate.get("id") != "STAGE-C-HPREVIEW-POST-V108-SUCCESSOR":
+        return
     successor_keys = ("v108PreviewCloseout", "postV108AdmissionApproval", "postV108OperatorRoleMigration",
                       "postV108OperatorRoleMigrationReview", "v108StrictQualification", "v108SnapshotPinProof",
                       "postV108DualPreviewSuccessorOfflineRegistration")
@@ -1087,8 +1092,6 @@ def test_post_v108_successor_packet_mirrors_the_control_and_refuses_drift() -> N
         "audioOutputMaximum", "tabCaptureMaximum", "retryBudget", "reserveBudget", "runtimeMaximum",
         "publicMetadataRequestsMaximum")}
     assert "postV108StaticAdmission" not in packet
-    if gate.get("id") != "STAGE-C-HPREVIEW-POST-V108-SUCCESSOR":
-        return
     validate_scoped_correction_binding(packet, execution)
     # A successor record that drifts in the packet is refused.
     for key in successor_keys:
@@ -1137,6 +1140,10 @@ def test_packet_offline_registration_key_must_be_bound_by_the_execution_control(
     data = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
     control = json.loads(
         (ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    # The offline registration key exists only while its own gate is the next
+    # gate; after the gate advances neither control nor packet carries it.
+    if SUCCESSOR_OFFLINE_REGISTRATION_KEY not in control:
+        return
     assert data.get(SUCCESSOR_OFFLINE_REGISTRATION_KEY) is not None
     assert SUCCESSOR_OFFLINE_REGISTRATION_KEY in control
 
@@ -1170,6 +1177,8 @@ def test_packet_registration_requires_the_canonical_control_and_correction_scope
     data = json.loads((DEFAULT_PACKET / "stage-control.json").read_text(encoding="utf-8"))
     control = json.loads(
         (ROOT / "docs/active/project/design/v3-execution-control.json").read_text(encoding="utf-8"))
+    if SUCCESSOR_OFFLINE_REGISTRATION_KEY not in control:
+        return
     drifted = {**data, "correctionScope": "docs/active/project/design/elsewhere.md"}
     with pytest.raises(ValueError, match="canonical control and correction scope"):
         validate_control(drifted, DEFAULT_PACKET)

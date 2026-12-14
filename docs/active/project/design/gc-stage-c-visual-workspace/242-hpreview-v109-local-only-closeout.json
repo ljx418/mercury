@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "navia-hpreview-v109-local-only-closeout/v1",
+  "status": "closed_local_qualified_dual_not_admitted",
+  "atUtc": "2026-12-14T04:35:24Z",
+  "predecessorCloseout": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v108-execution-closeout.json",
+    "sha256": "2733c78981a702378b4482457ebc0384be3a3c005e19d62cee40fd903a24f4f5"
+  },
+  "qualifiedLocalRunId": "gc-b6b-20261214T042153Z",
+  "dualDraftRunId": "gc-b6b-20261214T054153Z",
+  "localQualification": {
+    "plan": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-standing-local-plan.json",
+      "sha256": "4d92235d7eca920e723214e8105ac65e1f40229ece7fb7ca83da846479c5a724"
+    },
+    "review": {
+      "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-standing-local-review.json",
+      "sha256": "c3c5cc66d2fa3e48bb75a11fc5eee847e16ea4e58f4d0dc74e42cae7f4166b52"
+    },
+    "receipt": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261214T042153Z/qualification.json",
+      "sha256": "18644d92483a295688238aab14a73f14c88ef6819cf9d723e59c0eda78b89eb9"
+    },
+    "browserObserver": {
+      "path": "docs/active/project/evidence/v3_media_companion/v3-completion/hpreview-standing-local-gc-b6b-20261214T042153Z/browser-observer.json",
+      "sha256": "443601ff6b7088a0460ca7c0e12da7bd625ac0a51327179af1ab838673789f59"
+    }
+  },
+  "localSlotSpent": true,
+  "dualSlotSpent": false,
+  "retryAllowed": false,
+  "stagePass": false,
+  "actual": {
+    "localQualificationDispatched": true,
+    "localBrowserStarts": 1,
+    "localExitCode": 0,
+    "localLaunchAttempts": 1,
+    "cookieReads": 0,
+    "providerRequests": 0,
+    "realSiteVisits": 0,
+    "mediaTasks": 0,
+    "dualPreviewDispatched": false,
+    "desktopDelivery": false,
+    "stagePass": false
+  },
+  "disposal": {
+    "localOwnedRootAbsent": true,
+    "localBrowserScratchRemoved": true,
+    "hostBuildUnchanged": true,
+    "dualOwnedRootNeverCreated": true
+  },
+  "dualDraft": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-bounded-B-prelaunch-v109-reviewed.json",
+    "sha256": "e40c358b31ef2736a8265e4f5aa9f8312ba4db3dc8323e5b098000428e41b6f7"
+  },
+  "dualStaticAdmission": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-dual-static-admission.json",
+    "sha256": "fade6e4649eb122f7acab294642d9d23d521653974be1c346cbbf34f538ab302"
+  },
+  "dualFreezeDraft": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-preview-package-source-freeze-2026-12-13-r109.json",
+    "sha256": "2b6b29b851a76ce76c47dc832eefbb9e72c392795ec610eedee33a2b288ae10a"
+  },
+  "snapshotPinProof": {
+    "path": "docs/active/project/design/gc-stage-c-visual-workspace/242-hpreview-v109-execution-pin-proof.json",
+    "sha256": "179e29d65de3b9f7955faaea6971e61a2f47f5557b99cc2c3d2bcc53c96419a1"
+  },
+  "dualWindow": {
+    "latestStartUtc": "2026-12-14T05:56:53Z",
+    "sessionStopUtc": "2026-12-14T06:09:53Z",
+    "deleteByUtc": "2026-12-14T06:13:53Z"
+  },
+  "notAdmittedReason": "The final candidate review could not be signed: the independent reviewer sub-agent was terminated by an account token-plan limit (HTTP 429) before writing 242-bounded-B-prelaunch-v109-independent-review.json. No retry, model switch, replacement session or Codex reroute was performed, and the writer of the reviewed bytes did not review them.",
+  "nextAction": "An independent reviewer must sign the final candidate review; then the bounded dual gate can be switched and one dual preview dispatched inside the dual window. If the window expires first, a fresh intent, decision and envelope and a new local qualification are required, because this envelope's local start is spent.",
+  "independentReviewerAgentIds": [
+    "aa597a02ce1e3a6ec",
+    "aae5ea7019d4301e5"
+  ],
+  "reviewerScopeLimits": "The build review and the executable freeze were signed by an independent reviewer that rebuilt the extension and re-hashed every pin from disk. The candidate and local-plan reviews were signed by a second independent reviewer. No reviewer started a browser, used the network, read a Cookie or ran a test suite."
+}

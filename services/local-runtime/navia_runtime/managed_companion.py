@@ -465,9 +465,14 @@ class ManagedWorkProbe:
 
     def _loop_task_modules(self) -> list[str | None]:
         loop = self._gate.loop
-        if loop is None:
+        if loop is None or not loop.is_running():
             raise RuntimeError("the managed event loop is not observable yet")
-        future = asyncio.run_coroutine_threadsafe(_collect_task_modules(), loop)
+        collecting = _collect_task_modules()
+        try:
+            future = asyncio.run_coroutine_threadsafe(collecting, loop)
+        except RuntimeError:
+            collecting.close()
+            raise
         return list(future.result(timeout=self._loop_timeout))
 
 
@@ -630,7 +635,7 @@ def _supervise(
                     gate.begin_stop()
                 key: tuple[str, str | None] = (STATE_STOPPING, None)
                 # 忙或未知一律不退出；只有确证空闲才允许优雅关闭。
-                if started and probe.state() == WORK_IDLE:
+                if started and not server.should_exit and probe.state() == WORK_IDLE:
                     server.should_exit = True
             elif not started:
                 key = (STATE_STARTING, None)

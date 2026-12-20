@@ -72,6 +72,11 @@ def test_runtime_session_bootstrap_and_media_auth_share_ephemeral_session(monkey
     assert response.headers["cache-control"] == "no-store"
     status = client.get("/v1/companion/status", headers={"Origin": ORIGIN})
     assert status.json()["data"]["runtimeInstanceId"] == session["runtimeInstanceId"]
+    probe = client.post("/v1/companion/status", headers={"Origin": ORIGIN})
+    assert probe.status_code == 200 and probe.json() == status.json()
+    assert probe.headers["cache-control"] == "no-store"
+    assert client.post("/v1/companion/status").status_code == 403
+    assert client.post("/v1/companion/status", headers={"Origin": "chrome-extension://" + "b" * 32}).status_code == 403
     revoked = client.delete(
         "/v1/companion/sessions/current",
         headers={"Origin": ORIGIN, "Authorization": f"Bearer {session['token']}"},

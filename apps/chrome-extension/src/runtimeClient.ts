@@ -673,7 +673,9 @@ export async function readCompanionStatus(): Promise<CompanionStatusSnapshot> {
   let response: Response;
   try {
     response = await fetch(`${RUNTIME_URL}/v1/companion/status`, {
-      method: "GET",
+      // Chrome omits Origin on extension GETs. An empty POST supplies the
+      // browser-controlled Origin without a bearer or a session mutation.
+      method: "POST",
       cache: "no-store",
       credentials: "omit",
       redirect: "error",

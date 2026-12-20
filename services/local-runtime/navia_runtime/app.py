@@ -1227,6 +1227,7 @@ def companion_error_response(error: CompanionFailure, origin: str | None = None)
 
 
 @app.get("/v1/companion/status")
+@app.post("/v1/companion/status")
 def companion_status(request: Request):
     if not companion_session_broker.is_exact_origin(request.headers.get("origin")):
         return companion_error_response(CompanionFailure("V3_COMPANION_ORIGIN_MISMATCH", 403), request.headers.get("origin"))

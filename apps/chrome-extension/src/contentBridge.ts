@@ -168,9 +168,8 @@ export function ensureInPageSidebar(documentRef: Document = document): HTMLEleme
     border: "1px solid rgba(209, 232, 228, 0.82)",
     borderRadius: "26px",
     boxShadow: "-22px 0 62px rgba(5, 84, 75, 0.16), -6px 0 18px rgba(4, 24, 21, 0.07), inset 1px 0 0 rgba(255,255,255,0.66)",
-    background: "linear-gradient(180deg, rgba(255,255,255,0.82), rgba(245,251,249,0.7))",
-    backdropFilter: "blur(28px) saturate(160%)",
-    WebkitBackdropFilter: "blur(28px) saturate(160%)",
+    background: "linear-gradient(160deg, rgba(225,255,248,.16), rgba(158,205,196,.08))",
+    backdropFilter: "blur(20px) saturate(115%)",
     overflow: "visible",
     transition: "transform 360ms cubic-bezier(0.16, 1, 0.3, 1), width 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, opacity 220ms ease",
     willChange: "transform,width"
@@ -223,7 +222,7 @@ function mountPanelFrame(documentRef: Document, host: HTMLElement, ticket?: stri
     height: "100%",
     border: "0",
     display: "block",
-    background: "#fff",
+    background: "transparent",
     borderRadius: "25px",
     overflow: "hidden"
   });

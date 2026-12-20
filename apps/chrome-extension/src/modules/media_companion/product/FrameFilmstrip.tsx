@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { MediaComprehensionChapter, MediaComprehensionEvidence } from "../../../runtimeClient";
 import { chapterIdAtElapsed, clampElapsedMs, formatElapsedVideoTime as formatTime } from "./mediaTimelineState";
 import "./FrameFilmstrip.css";
@@ -77,10 +77,12 @@ export const FILMSTRIP_VIEWER_MAX_ZOOM = 4;
  * Only show the recognised text covering this instant, never a previous segment.
  */
 export function subtitleAt(items: MediaComprehensionEvidence[], timestampMs: number): string {
-  const transcripts = items.filter((item) => item.kind === "transcript");
-  if (!transcripts.length) return "";
-  const covering = transcripts.filter((item) => item.timestampStartMs <= timestampMs && timestampMs <= item.timestampEndMs);
-  return covering.map((item) => item.excerpt.trim()).filter(Boolean).join(" ").slice(0, 90);
+  const covering = items.filter((item) => item.kind === "transcript" && item.timestampStartMs <= timestampMs && timestampMs <= item.timestampEndMs);
+  // At a shared boundary the new caption replaces the one that just ended.
+  const startsHere = covering.some((item) => item.timestampStartMs === timestampMs);
+  return covering.filter((item) => !startsHere || item.timestampEndMs > timestampMs || item.timestampStartMs === timestampMs)
+    .sort((a, b) => a.timestampStartMs - b.timestampStartMs)
+    .map((item) => item.excerpt.trim()).filter(Boolean).join(" ");
 }
 
 /** The next zoom width of the strip, inside its bounds. */
@@ -123,7 +125,7 @@ export function buildFrameFilmstripCells(
       timestampMs: frame.timestampStartMs,
       chapterId,
       chapterLabel: label,
-      title: frame.excerpt?.trim() || label,
+      title: frame.excerpt?.trim() || projection.timeline.moments.find((moment) => moment.frameEvidenceId === frame.evidenceId)?.title || label,
       url,
       loading: isLoading,
       missing: url === null && !isLoading,
@@ -168,7 +170,8 @@ export function FrameFilmstrip({
   );
   const [cellWidth, setCellWidth] = useState(168);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const contextId = useId();
   const [viewerZoom, setViewerZoom] = useState(1);
   const [viewerOffset, setViewerOffset] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
@@ -181,7 +184,10 @@ export function FrameFilmstrip({
   // The cells of a previous task never survive a task change.
   useEffect(() => {
     setSelectedId(null);
-    setViewerIndex(null);
+    setViewerOpen(false);
+    restoreFocusRef.current = null;
+    dragRef.current = null;
+    setDragging(false);
     setViewerZoom(1);
     setViewerOffset({ x: 0, y: 0 });
   }, [taskId]);
@@ -193,23 +199,30 @@ export function FrameFilmstrip({
       ? -1
       : cells.reduce((best, cell, index) => (best < 0 || Math.abs(cell.timestampMs - cursorMs) < Math.abs(cells[best].timestampMs - cursorMs) ? index : best), -1);
   const activeCell = activeIndex >= 0 ? cells[activeIndex] : null;
-  const viewerCell = viewerIndex !== null ? cells[viewerIndex] ?? null : null;
+  const viewerIndex = viewerOpen ? selectedIndex : -1;
+  const viewerCell = cells[viewerIndex] ?? null;
   const missingCount = cells.filter((cell) => cell.missing).length;
+
+  useEffect(() => {
+    if (!viewerOpen && cells[selectedIndex]?.timestampMs !== cursorMs) setSelectedId(null);
+  }, [cursorMs]);
 
   // The ACTIVE cell stays in view; the strip is never scrolled by a render.
   useEffect(() => {
     const element = activeCell ? cellRefs.current.get(activeCell.id) : null;
     if (element && typeof element.scrollIntoView === "function") element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [activeCell?.id]);
+  }, [activeCell?.id, cellWidth]);
 
   const select = useCallback((index: number) => {
     const cell = cells[index];
     if (!cell) return;
     setSelectedId(cell.id);
+    cellRefs.current.get(cell.id)?.querySelector<HTMLButtonElement>(".media-filmstrip-frame")?.focus({ preventScroll: true });
     onInspect?.(clampElapsedMs(cell.timestampMs, durationMs));
   }, [cells, durationMs, onInspect]);
 
   const seek = useCallback((cell: FrameFilmstripCell) => {
+    setSelectedId(cell.id);
     onInspect?.(clampElapsedMs(cell.timestampMs, durationMs));
     onSeekToVideo(clampElapsedMs(cell.timestampMs, durationMs), "frame");
   }, [durationMs, onInspect, onSeekToVideo]);
@@ -219,26 +232,36 @@ export function FrameFilmstrip({
     if (!cell) return;
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setSelectedId(cell.id);
-    setViewerIndex(index);
+    setViewerOpen(true);
     setViewerZoom(1);
     setViewerOffset({ x: 0, y: 0 });
     onInspect?.(clampElapsedMs(cell.timestampMs, durationMs));
   }, [cells, durationMs, onInspect]);
 
   const closeViewer = useCallback(() => {
-    setViewerIndex(null);
+    setViewerOpen(false);
+    dragRef.current = null;
     setViewerZoom(1);
     setViewerOffset({ x: 0, y: 0 });
-    restoreFocusRef.current?.focus();
+    const figure = selectedId ? cellRefs.current.get(selectedId) : null;
+    const opener = restoreFocusRef.current;
+    const target = opener && figure?.contains(opener) ? opener : figure?.querySelector<HTMLButtonElement>(".media-filmstrip-frame");
+    (target ?? trackRef.current)?.focus({ preventScroll: true });
     restoreFocusRef.current = null;
-  }, []);
+  }, [selectedId]);
+
+  const seekFromViewer = () => {
+    if (!viewerCell) return;
+    closeViewer();
+    seek(viewerCell);
+  };
 
   const stepViewer = useCallback((direction: -1 | 1) => {
-    if (viewerIndex === null) return;
+    if (viewerIndex < 0) return;
     const next = viewerIndex + direction;
     const cell = cells[next];
     if (!cell) return;
-    setViewerIndex(next);
+    dragRef.current = null;
     setSelectedId(cell.id);
     setViewerZoom(1);
     setViewerOffset({ x: 0, y: 0 });
@@ -246,9 +269,14 @@ export function FrameFilmstrip({
   }, [cells, durationMs, onInspect, viewerIndex]);
 
   useEffect(() => {
-    if (viewerIndex === null) return;
-    viewerRef.current?.focus();
-  }, [viewerIndex !== null]);
+    if (!viewerOpen) return;
+    if (!viewerCell) {
+      closeViewer();
+      return;
+    }
+    const dialog = viewerRef.current;
+    if (dialog && (!dialog.contains(document.activeElement) || document.activeElement?.matches(":disabled"))) dialog.focus();
+  }, [viewerOpen, viewerCell, viewerZoom, closeViewer]);
 
   const zoomStrip = (direction: -1 | 1) => setCellWidth((width) => nextFilmstripWidth(width, direction));
   const panStrip = (direction: -1 | 1) => {
@@ -267,7 +295,12 @@ export function FrameFilmstrip({
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
     if (event.key === "+" || event.key === "=") { event.preventDefault(); zoomStrip(1); return; }
     if (event.key === "-" || event.key === "_") { event.preventDefault(); zoomStrip(-1); return; }
-    const current = activeIndex < 0 ? 0 : activeIndex;
+    const focusedId = target?.closest<HTMLElement>("[data-filmstrip-cell]")?.dataset.filmstripCell;
+    const focusedIndex = cells.findIndex((cell) => cell.id === focusedId);
+    const current = focusedIndex >= 0 ? focusedIndex : Math.max(0, activeIndex);
+    if (target === trackRef.current && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault(); openViewer(current); return;
+    }
     if (event.key === "ArrowRight") { event.preventDefault(); select(Math.min(cells.length - 1, current + 1)); return; }
     if (event.key === "ArrowLeft") { event.preventDefault(); select(Math.max(0, current - 1)); return; }
     if (event.key === "Home") { event.preventDefault(); select(0); return; }
@@ -284,7 +317,7 @@ export function FrameFilmstrip({
       if (focusable.length) {
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        if (event.shiftKey && (document.activeElement === dialog || document.activeElement === first || !dialog?.contains(document.activeElement))) {
           event.preventDefault(); last.focus();
         } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
           event.preventDefault(); first.focus();
@@ -297,7 +330,7 @@ export function FrameFilmstrip({
     if (event.key === "+" || event.key === "=") { event.preventDefault(); zoomViewer(1); return; }
     if (event.key === "-" || event.key === "_") { event.preventDefault(); zoomViewer(-1); return; }
     if (event.key === "0") { event.preventDefault(); setViewerZoom(1); setViewerOffset({ x: 0, y: 0 }); return; }
-    if ((event.key === "Enter" || event.key === " ") && !onControl && viewerCell) { event.preventDefault(); seek(viewerCell); }
+    if ((event.key === "Enter" || event.key === " ") && !onControl && viewerCell) { event.preventDefault(); seekFromViewer(); }
   };
 
   // The PAN of the strip: a drag scrolls the track and never selects a cell.
@@ -337,7 +370,7 @@ export function FrameFilmstrip({
 
   return <section className="media-frame-filmstrip" data-testid="media-frame-filmstrip" aria-label="画面胶片条">
     <header className="media-filmstrip-bar">
-      <div><p>FRAME FILMSTRIP</p><h3>画面胶片</h3></div>
+      <div><h3>画面胶片</h3></div>
       <span>{cells.length} 帧{missingCount ? ` · ${missingCount} 帧缺失` : ""}</span>
       <div className="media-filmstrip-tools" role="toolbar" aria-label="胶片缩放与平移">
         <button type="button" aria-label="向左平移" title="向左平移" onClick={() => panStrip(-1)}>◀</button>
@@ -364,10 +397,13 @@ export function FrameFilmstrip({
       >
         {cells.map((cell, index) => {
           const active = activeCell?.id === cell.id;
+          const reachable = active || (activeCell === null && index === 0);
+          const captionId = `${contextId}-caption-${index}`;
           const chapterActive = Boolean(activeChapterId && cell.chapterId === activeChapterId);
           return <figure
             className={`media-filmstrip-cell${active ? " active is-selected" : ""}${!active && chapterActive ? " is-chapter-active" : ""}`}
             key={cell.id}
+            style={{ width: cellWidth }}
             data-filmstrip-cell={cell.id}
             data-filmstrip-missing={String(cell.missing)}
             data-filmstrip-loading={String(cell.loading)}
@@ -377,7 +413,10 @@ export function FrameFilmstrip({
             <button
               type="button"
               className="media-filmstrip-frame"
-              tabIndex={active || (activeCell === null && index === 0) ? 0 : -1}
+              tabIndex={reachable ? 0 : -1}
+              aria-current={active ? "time" : undefined}
+              aria-haspopup="dialog"
+              aria-describedby={captionId}
               aria-label={`${formatTime(cell.timestampMs)} ${cell.title}，${cell.loading ? "加载中" : cell.missing ? "画面缺失" : "全屏查看"}`}
               onClick={() => openViewer(index)}
             >
@@ -389,13 +428,13 @@ export function FrameFilmstrip({
             </button>
             <figcaption>
               <time>{formatTime(cell.timestampMs)}</time>
-              <span className="media-filmstrip-chapter">{cell.chapterLabel}</span>
-              {cell.subtitle
-                ? <p className="media-filmstrip-subtitle">{cell.subtitle}</p>
-                : <p className="media-filmstrip-subtitle muted">无字幕</p>}
+              <div id={captionId}>
+                <span className="media-filmstrip-chapter" title={cell.chapterLabel}>{cell.chapterLabel}</span>
+                <p className={`media-filmstrip-subtitle${cell.subtitle ? "" : " muted"}`}>{cell.subtitle || "无字幕"}</p>
+              </div>
               <span className="media-filmstrip-actions">
-                <button type="button" onClick={() => seek(cell)}>跳到视频</button>
-                <button type="button" onClick={() => openViewer(index)}>全屏</button>
+                <button type="button" tabIndex={reachable ? 0 : -1} aria-label={`跳到视频 ${formatTime(cell.timestampMs)}`} onClick={() => seek(cell)}>跳到视频</button>
+                <button type="button" tabIndex={reachable ? 0 : -1} aria-haspopup="dialog" aria-label={`全屏查看 ${formatTime(cell.timestampMs)}`} onClick={() => openViewer(index)}>全屏</button>
               </span>
             </figcaption>
           </figure>;
@@ -406,6 +445,7 @@ export function FrameFilmstrip({
       role="dialog"
       aria-modal="true"
       aria-label="画面全屏查看"
+      aria-describedby={contextId}
       data-testid="media-filmstrip-viewer"
       tabIndex={-1}
       ref={viewerRef}
@@ -432,17 +472,18 @@ export function FrameFilmstrip({
             : <p className="media-filmstrip-missing large">画面缺失</p>}
       </div>
       <footer>
-        <p className="media-filmstrip-viewer-status" aria-live="polite">
-          {viewerIndex !== null ? viewerIndex + 1 : 0} / {cells.length} · {formatTime(viewerCell.timestampMs)} · {viewerCell.chapterLabel} · {Math.round(viewerZoom * 100)}%
-        </p>
+        <div id={contextId} className="media-filmstrip-viewer-status" aria-live="polite" aria-atomic="true">
+          <strong>{viewerIndex + 1} / {cells.length} · {formatTime(viewerCell.timestampMs)} · {viewerCell.chapterLabel} · {Math.round(viewerZoom * 100)}%</strong>
+          {viewerCell.title !== viewerCell.chapterLabel && <p>{viewerCell.title}</p>}
+          <p className={`media-filmstrip-viewer-subtitle${viewerCell.subtitle ? "" : " is-empty"}`}>{viewerCell.subtitle || "无字幕"}</p>
+        </div>
         <button type="button" onClick={() => stepViewer(-1)} disabled={viewerIndex === 0} aria-label="上一帧">‹ 上一帧</button>
         <button type="button" onClick={() => stepViewer(1)} disabled={viewerIndex === cells.length - 1} aria-label="下一帧">下一帧 ›</button>
         <button type="button" onClick={() => zoomViewer(-1)} disabled={viewerZoom <= FILMSTRIP_VIEWER_MIN_ZOOM} aria-label="缩小">−</button>
         <button type="button" onClick={() => zoomViewer(1)} disabled={viewerZoom >= FILMSTRIP_VIEWER_MAX_ZOOM} aria-label="放大">＋</button>
         <button type="button" onClick={() => { setViewerZoom(1); setViewerOffset({ x: 0, y: 0 }); }} aria-label="复位">复位</button>
-        <button type="button" onClick={() => seek(viewerCell)}>跳到视频该帧</button>
+        <button type="button" className="media-filmstrip-seek" onClick={seekFromViewer}>跳到视频该帧 · {formatTime(viewerCell.timestampMs)}</button>
         <button type="button" onClick={closeViewer} aria-label="关闭全屏">关闭</button>
-        <p className={`media-filmstrip-viewer-subtitle${viewerCell.subtitle ? "" : " is-empty"}`}>{viewerCell.subtitle || "无字幕"}</p>
       </footer>
     </div> : null}
   </section>;

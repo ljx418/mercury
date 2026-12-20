@@ -130,6 +130,48 @@
 
 .media-concept-entity-edge.is-focused .react-flow__edge-path {
   filter: drop-shadow(0 1px 2px rgba(173, 113, 21, 0.35));
+  stroke: #ad7115;
+  stroke-width: 2;
+}
+
+/* --- edge labels: the DIRECTION text must stay readable ------------------ */
+
+.media-concept-entity-edge .react-flow__edge-text {
+  fill: #173a33;
+  font-size: 11.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.media-concept-entity-edge .react-flow__edge-textbg {
+  fill: rgba(255, 255, 255, 0.9);
+  stroke: #dbe7e3;
+  stroke-width: 1px;
+}
+
+.media-concept-entity-edge.is-focused .react-flow__edge-text {
+  fill: #7c4f0a;
+  stroke: #fdf5e7;
+}
+
+.media-concept-entity-edge.is-focused .react-flow__edge-textbg {
+  fill: #fdf5e7;
+  stroke: #ad7115;
+}
+
+.media-concept-entity-edge.is-dimmed .react-flow__edge-text,
+.media-concept-entity-edge.is-dimmed .react-flow__edge-textbg {
+  opacity: 0.55;
+}
+
+/* Focus: a focused edge keeps its arrowhead and its label legible while
+ * the rest of the graph recedes. */
+.media-concept-entity-edge.is-focused .react-flow__arrowhead {
+  fill: #ad7115;
 }
 
 /* --- the detail of one entity ------------------------------------------- */
@@ -604,4 +646,19 @@
 
 [data-theme="dark"] .media-concept-explorer.is-fullscreen {
   background: var(--nv-bg-canvas);
+}
+
+[data-theme="dark"] .media-concept-entity-edge .react-flow__edge-text {
+  fill: var(--nv-ink);
+  stroke: var(--nv-bg-canvas);
+}
+
+[data-theme="dark"] .media-concept-entity-edge .react-flow__edge-textbg {
+  fill: var(--nv-bg-surface);
+  stroke: var(--nv-border);
+}
+
+[data-theme="dark"] .media-concept-entity-edge.is-focused .react-flow__edge-text {
+  fill: var(--nv-amber, #f0c27a);
+  stroke: var(--nv-bg-surface);
 }

@@ -385,9 +385,12 @@ function layoutLayered(
     }
   }
 
-  // Assign coordinates per layer (vertically centered)
-  const colGap = 320;
-  const rowGap = 44;
+  // Assign coordinates per layer (vertically centered).
+  // The gaps leave room for the relation label of an edge: a label is
+  // ~16px tall plus its halo, so a stacked pair needs more than the
+  // previous 44px to keep "A —关系→ B" readable without overlap.
+  const colGap = 360;
+  const rowGap = 56;
   const layerHeights = layers.map((layer) =>
     layer.reduce((sum, id) => sum + (sizes.get(id)?.height ?? 90), 0) + Math.max(0, layer.length - 1) * rowGap
   );

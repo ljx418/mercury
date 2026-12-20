@@ -54,6 +54,90 @@ def _ceil_div(value: int, step: int) -> int:
     return -(-int(value) // int(step))
 
 
+#: The DETERMINISTIC qualifier vocabulary of a bounded text. A clause that
+#: carries a data unit, a time bound, a causal/conditional limit or a visual
+#: evidence reference is a qualifier: a blind tail cut drops exactly these
+#: clauses first, because they are written last.
+_QUALIFIER_DATA_PATTERN = re.compile(r"\d")
+_QUALIFIER_TIME_PATTERN = re.compile(
+    r"(之后|之前|同时|当时|随后|此后|最终|开始|结束|截至|最早|最晚|开头|结尾|"
+    r"分钟|秒钟|小时|当天|昨天|明天|今年|去年)"
+)
+_QUALIFIER_CAUSAL_PATTERN = re.compile(
+    r"(因为|所以|因此|因而|导致|引起|造成|如果|若|除非|前提|只有|只要|否则|取决于|"
+    r"但是|然而|不过|虽然|尽管|反之|限制|条件|不得|禁止|仅限|只在|仅在|必须)"
+)
+_QUALIFIER_VISUAL_PATTERN = re.compile(
+    r"(画面|字幕|OCR|截图|图表|屏幕|视觉|显示|标注|冲突|不一致|互相作证)"
+)
+_ELISION_MARK = "…"
+
+
+def qualifier_bearing(value: str) -> bool:
+    """Whether ONE clause carries a data unit, a time bound, a causal limit
+    or a visual evidence reference."""
+
+    text = str(value or "")
+    return bool(
+        _QUALIFIER_DATA_PATTERN.search(text)
+        or _QUALIFIER_TIME_PATTERN.search(text)
+        or _QUALIFIER_CAUSAL_PATTERN.search(text)
+        or _QUALIFIER_VISUAL_PATTERN.search(text)
+    )
+
+
+def bounded_qualifier_text(value: str, limit: int) -> str:
+    """Keep the opening sentence, then prioritize late qualifiers over filler."""
+    text = " ".join(str(value or "").split())
+    if limit <= 0:
+        return ""
+    if len(text) <= limit:
+        return text
+    clauses = [item for item in re.split(r"(?<=[。！？；!?;])|(?<=\.)(?=\s)", text) if item]
+    if len(clauses) == 1 or len(clauses[0]) >= limit:
+        return text[:limit]
+
+    # Start with one omitted suffix. Inserting a clause splits a gap,
+    # shortens it, or closes it, depending on its retained neighbors.
+    kept = {0}
+    used = len(clauses[0]) + 1
+    for indices in (range(len(clauses) - 1, 0, -1), range(1, len(clauses))):
+        for i in indices:
+            if i in kept or (indices.step < 0 and not qualifier_bearing(clauses[i])):
+                continue
+            left_gap = i - 1 not in kept
+            right_gap = i + 1 < len(clauses) and i + 1 not in kept
+            cost = len(clauses[i]) + left_gap + right_gap - 1
+            if used + cost <= limit:
+                kept.add(i)
+                used += cost
+
+    parts = []
+    for i, clause in enumerate(clauses):
+        if i in kept:
+            parts.append(clause)
+        elif i - 1 in kept:
+            parts.append(_ELISION_MARK)
+    return "".join(parts)
+
+
+def select_key_points(points: list[str], limit: int = 5) -> list[str]:
+    """Keep at most the limit key points, preferring qualifier-bearing ones.
+
+    The kept points stay in their ORIGINAL relative order and no point is
+    ever created, merged or rewritten: trimming still only removes claims.
+    """
+
+    items = list(points)
+    if len(items) <= limit:
+        return items
+    chosen = sorted(
+        range(len(items)),
+        key=lambda index: (0 if qualifier_bearing(items[index]) else 1, index),
+    )[:limit]
+    return [items[index] for index in sorted(chosen)]
+
+
 def _evidence_time_bounds(evidence: list[dict[str, Any]]) -> tuple[int, int]:
     """The AVAILABLE time span of the evidence catalog and its distinct starts.
 
@@ -2339,12 +2423,15 @@ class MiniMaxGroundedSynthesisProvider:
                 chapters.append({
                     "title": title,
                     "thesis": thesis,
-                    "keyPoints": points[:5],
+                    "keyPoints": select_key_points(points),
                     "evidenceIds": evidence_ids,
                     "evidenceNote": section.get("evidenceNote", ""),
                     "relationToPrevious": "opening" if not chapters else "continuation",
                 })
-        return {"summary": "；".join(item for item in summaries if item)[:4000], "chapters": chapters}
+        return {
+            "summary": bounded_qualifier_text("；".join(item for item in summaries if item), 4000),
+            "chapters": chapters,
+        }
 
     def _compress_chapters(
         self,
@@ -2365,22 +2452,22 @@ class MiniMaxGroundedSynthesisProvider:
                 " ".join(str(point).split())
                 for chapter in group
                 for point in (chapter.get("keyPoints") or [])
-            ))[:5]
+            ))
             notes = list(dict.fromkeys(
                 " ".join(str(chapter.get("evidenceNote") or "").split())
                 for chapter in group
                 if str(chapter.get("evidenceNote") or "").strip()
             ))
             output.append({
-                "title": " / ".join(titles)[:80],
-                "thesis": "；".join(theses)[:1000],
-                "keyPoints": points,
+                "title": bounded_qualifier_text(" / ".join(titles), 80),
+                "thesis": bounded_qualifier_text("；".join(theses), 1000),
+                "keyPoints": select_key_points(points),
                 "evidenceIds": list(dict.fromkeys(
                     evidence_id
                     for chapter in group
                     for evidence_id in (chapter.get("evidenceIds") or [])
                 )),
-                "evidenceNote": "；".join(notes)[:500],
+                "evidenceNote": bounded_qualifier_text("；".join(notes), 500),
                 "relationToPrevious": group[0].get("relationToPrevious", "continuation"),
             })
         return {"summary": result.get("summary"), "chapters": output}
@@ -2841,9 +2928,10 @@ def validate_synthesis(value: dict[str, Any], evidence: list[dict[str, Any]]) ->
             raise MediaTaskStoreError("V352_SYNTHESIS_EVIDENCE_UNCLOSED", "Synthesis cited unknown evidence.", status=502)
         points = [" ".join(str(item).split()).strip() for item in chapter.get("keyPoints", [])]
         points = [item for item in dict.fromkeys(points) if 4 <= len(item) <= 240]
-        # Trimming excess model detail removes claims but never creates or rewrites one.
+        # Trimming excess model detail removes claims but never creates or rewrites one;
+        # the qualifier-bearing points are the ones that survive the trim.
         # Unknown evidence, missing support and temporal conflicts still fail closed below.
-        points = points[:5]
+        points = select_key_points(points)
         title = " ".join(str(chapter.get("title") or "").split()).strip()
         thesis = " ".join(str(chapter.get("thesis") or "").split()).strip()
         relation = str(chapter.get("relationToPrevious") or ("opening" if index == 0 else "continuation"))
@@ -2865,7 +2953,9 @@ def validate_synthesis(value: dict[str, Any], evidence: list[dict[str, Any]]) ->
             "thesis": thesis,
             "keyPoints": points,
             "evidenceIds": ids,
-            "evidenceNote": " ".join(str(chapter.get("evidenceNote") or "").split())[:500],
+            "evidenceNote": bounded_qualifier_text(
+                " ".join(str(chapter.get("evidenceNote") or "").split()), 500
+            ),
             "relationToPrevious": relation,
             "startMs": start_ms,
             "endMs": 0,

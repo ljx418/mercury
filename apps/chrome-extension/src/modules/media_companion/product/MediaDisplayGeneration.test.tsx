@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MediaComprehensionProjection, MediaDisplayManifest, MediaDisplayWorkspace, MediaOutlineTask } from "../../../runtimeClient";
 import type { MediaComprehensionViewProjection } from "./ComprehensionViews";
 import { MediaWorkspaceShell } from "./MediaWorkspaceShell";
+import { ReadingBrief } from "./ReadingBrief";
 import { resolveMediaWorkspaceRoute } from "./MediaWorkspaceRouter";
 import { SemanticOutlineView } from "./ComprehensionViews";
 
@@ -268,6 +269,26 @@ describe("the chapter display generation", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     await new Promise((resolve) => setTimeout(resolve, 0));
   };
+  it("reads the latest published brief without generating or showing a mismatched source", async () => {
+    const stale = deferred<MediaDisplayWorkspace>();
+    getDisplayWorkspace.mockReturnValueOnce(stale.promise);
+    const beforeCalls = synthesizeComprehension.mock.calls.length;
+    const root = createRoot(host);
+    await act(async () => root.render(<ReadingBrief task={task} />));
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+      await flush();
+    });
+    expect(host.textContent).toContain("核心观点");
+    expect(host.querySelectorAll("article")).toHaveLength(2);
+    await act(async () => stale.resolve(workspace));
+    expect(host.textContent).toContain("核心观点");
+    await act(async () => root.render(<ReadingBrief key="other" task={{ ...task, sourceIdentity: "other" }} />));
+    expect(host.textContent).toBe("");
+    expect(synthesizeComprehension.mock.calls.length).toBe(beforeCalls);
+    await act(async () => root.unmount());
+  });
+
   const mountShell = async () => {
     const root = createRoot(host);
     await act(async () => {

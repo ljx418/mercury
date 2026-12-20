@@ -331,7 +331,7 @@ function OutlinePresentationContent({ task, projection, presentation, display = 
   if (presentation === "article") return <div className="media-knowledge-article" data-outline-layout="article">
     {chapters.map((chapter, index) => <article key={chapter.chapterId}>
       <header><span>{String(index + 1).padStart(2, "0")}</span><div><time>{formatTime(chapter.startMs)}</time><h3>{chapter.title}</h3></div></header>
-      <div className="media-knowledge-article-body"><ChapterFrameStack task={task} projection={projection} chapter={chapter} compact /><div><p className="media-article-thesis">{chapter.thesis}</p>{chapter.keyPoints.map((point) => <p key={point}>{point}</p>)}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="回到原片核对" compact /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`article-${chapter.chapterId}`} /></div></div></div>
+      <div className="media-knowledge-article-body"><ChapterFrameStack task={task} projection={projection} chapter={chapter} compact /><div><p className="media-article-thesis">{chapter.thesis}</p>{chapter.keyPoints.filter(point => point !== chapter.thesis).map((point) => <p key={point}>{point}</p>)}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="回到原片核对" compact /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`article-${chapter.chapterId}`} /></div></div></div>
     </article>)}
   </div>;
   if (presentation === "note") return <div className="media-visual-notes" data-outline-layout="note">
@@ -342,7 +342,7 @@ function OutlinePresentationContent({ task, projection, presentation, display = 
   </div>;
   return <div className="media-deep-column" data-outline-layout="column">
     <aside><strong>本期论述路径</strong>{chapters.map((chapter, index) => <button type="button" className="media-column-toc-btn" key={chapter.chapterId} onClick={() => document.getElementById(`column-${chapter.chapterId}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}><span>{index + 1}</span><span>{chapter.title}</span></button>)}</aside>
-    <div>{chapters.map((chapter, index) => <section id={`column-${chapter.chapterId}`} key={chapter.chapterId}><header><span>第 {String(index + 1).padStart(2, "0")} 节</span><time>{formatTime(chapter.startMs)}–{formatTime(chapter.endMs)}</time></header><h3>{chapter.title}</h3><p className="media-column-thesis">{chapter.thesis}</p><ChapterFrameStack task={task} projection={projection} chapter={chapter} compact /><ol>{chapter.keyPoints.map((point) => <li key={point}>{point}</li>)}</ol>{chapter.evidenceNote ? <blockquote>{chapter.evidenceNote}</blockquote> : null}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="从本节播放" compact /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`column-${chapter.chapterId}`} /></div></section>)}</div>
+    <div>{chapters.map((chapter, index) => <section id={`column-${chapter.chapterId}`} key={chapter.chapterId}><header><span>第 {String(index + 1).padStart(2, "0")} 节</span><time>{formatTime(chapter.startMs)}–{formatTime(chapter.endMs)}</time></header><h3>{chapter.title}</h3><p className="media-column-thesis">{chapter.thesis}</p><ChapterFrameStack task={task} projection={projection} chapter={chapter} compact />{chapter.keyPoints.some(point => point !== chapter.thesis) && <ol>{chapter.keyPoints.filter(point => point !== chapter.thesis).map((point) => <li key={point}>{point}</li>)}</ol>}{chapter.evidenceNote ? <blockquote>{chapter.evidenceNote}</blockquote> : null}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="从本节播放" compact /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`column-${chapter.chapterId}`} /></div></section>)}</div>
   </div>;
 }
 
@@ -470,7 +470,7 @@ function DisplaySeekAction({
 }
 
 function ChapterCopy({ task, chapter }: { task: MediaOutlineTask; chapter: MediaComprehensionChapter }) {
-  return <div className="media-chapter-copy"><p>{chapter.thesis}</p><ol>{chapter.keyPoints.map((point) => <li key={point}>{point}</li>)}</ol>{chapter.evidenceNote ? <p className="media-evidence-note"><strong>证据校核</strong>{chapter.evidenceNote}</p> : null}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="从本章播放" /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`chapter-${chapter.chapterId}`} /></div></div>;
+  return <div className="media-chapter-copy"><p>{chapter.thesis}</p>{chapter.keyPoints.some(point => point !== chapter.thesis) && <ol>{chapter.keyPoints.filter(point => point !== chapter.thesis).map((point) => <li key={point}>{point}</li>)}</ol>}{chapter.evidenceNote ? <p className="media-evidence-note"><strong>证据校核</strong>{chapter.evidenceNote}</p> : null}<div className="media-chapter-actions"><ComprehensionSeekButton task={task} timestampMs={chapter.startMs} origin="chapter" label="从本章播放" /><EvidenceLinks taskId={task.taskId} ids={chapter.evidenceIds} originKey={`chapter-${chapter.chapterId}`} /></div></div>;
 }
 
 

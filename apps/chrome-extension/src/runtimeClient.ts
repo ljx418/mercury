@@ -1448,7 +1448,14 @@ export function synthesizeMediaWorkspaceComprehension(taskId: string, expectedRe
     "POST",
     { expectedRevision, consent: true, style, ...(options && "automaticRecipient" in options
       ? {automatic: true, providerConfigSha256: options.automaticRecipient} : options?.firstOnly ? {firstOnly: true} : {}) }
-  ).then((value) => value.projection);
+  ).then((value) => {
+    try {
+      const channel = new BroadcastChannel("navia:reading-ready");
+      channel.postMessage(taskId);
+      channel.close();
+    } catch { /* Read again when the panel becomes visible. */ }
+    return value.projection;
+  });
 }
 
 export async function downloadMediaEvidenceThumbnail(taskId: string, evidenceId: string): Promise<Blob> {

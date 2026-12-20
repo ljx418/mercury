@@ -60,4 +60,23 @@ describe("graphLayouts (V3-UX-002 D6)", () => {
     expect(smartEdgeSides({ x: 0, y: 0 }, { x: 20, y: 260 }, box, box)).toEqual({ sourceSide: "bottom", targetSide: "top" });
     expect(smartEdgeSides({ x: 20, y: 260 }, { x: 0, y: 0 }, box, box)).toEqual({ sourceSide: "top", targetSide: "bottom" });
   });
+
+  it("keeps vertical room for the relation label between stacked entities in layered mode", () => {
+    const pos = layoutConceptEntities(sample, "layered");
+    const byColumn = new Map<number, { id: string; y: number; h: number }[]>();
+    for (const entity of sample.entities) {
+      const p = pos[entity.nodeIds[0]];
+      const size = estimateEntityNodeSize(entity);
+      const list = byColumn.get(p.x) ?? [];
+      list.push({ id: entity.entityId, y: p.y, h: size.height });
+      byColumn.set(p.x, list);
+    }
+    for (const column of byColumn.values()) {
+      column.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < column.length; i += 1) {
+        const gap = column[i].y - (column[i - 1].y + column[i - 1].h);
+        expect(gap).toBeGreaterThanOrEqual(54);
+      }
+    }
+  });
 });

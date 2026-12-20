@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, us
 import { createRoot } from "react-dom/client";
 import "../../src/styles/tokens.css";
 import "./style.css";
+import "./mist.css";
+import { ReadingBrief } from "../../src/modules/media_companion/product/ReadingBrief";
 import { ThemeToggle, applyThemeToDocument, readStoredThemePreference } from "../../src/styles/theme";
 
 applyThemeToDocument(readStoredThemePreference());
@@ -2623,9 +2625,18 @@ function App() {
                 <div className="brand-row">
                   <span className="brand-title">Navia</span>
                   <span className="brand-badge">伴读</span>
+                  {document.documentElement.dataset.naviaMist && <label className="mist-choice">
+                    <input type="checkbox" defaultChecked={document.documentElement.dataset.naviaMist === "glass"
+                      || (document.documentElement.dataset.naviaMist !== "solid" && !window.matchMedia("(prefers-reduced-transparency: reduce), (update: slow)").matches)}
+                      onChange={event => {
+                        const mode = event.currentTarget.checked ? "glass" : "solid";
+                        document.documentElement.dataset.naviaMist = mode;
+                        try { localStorage.setItem("navia.mist", mode); } catch { /* session only */ }
+                      }} />云雾
+                  </label>}
                 </div>
                 <span className={`runtime-status-pill runtime-status-${runtimeStatus}`}>
-                  Runtime {runtimeStatus === "online" ? "连通正常" : runtimeStatus === "checking" ? "检查中" : "离线"}
+                  本机伴侣{runtimeStatus === "online" ? "已连接" : runtimeStatus === "checking" ? "检查中" : "离线"}
                 </span>
               </div>
               <div className="session-picker-wrap topbar-session-picker">
@@ -2715,6 +2726,11 @@ function App() {
                 }} />
               </div>
             ) : null}
+            {mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
+              && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
+              && (mediaOutlineTask.state === "ready" || mediaOutlineTask.state === "degraded")
+              ? <ReadingBrief key={JSON.stringify([restoredOutlineTaskId, mediaOutlineTask.revision, mediaOutlineTask.sourceIdentity])} task={mediaOutlineTask} />
+              : null}
             <details className="chat-context-dock" data-testid="chat-context-dock">
               <summary>
                 <span className={`chat-context-pulse is-${chatActivityTone(runtimeStatus, chatTurnState, mediaActivity)}`} aria-hidden="true" />
@@ -3933,4 +3949,12 @@ function isSamePageUrl(restoredUrl: string, currentUrl: string): boolean {
 }
 
 
+if (window.parent !== window && new URLSearchParams(location.search).get("naviaInPage") === "1") {
+  let mode = "auto";
+  try {
+    const saved = localStorage.getItem("navia.mist");
+    if (saved === "glass" || saved === "solid") mode = saved;
+  } catch { /* use the system preference */ }
+  document.documentElement.dataset.naviaMist = mode;
+}
 createRoot(document.getElementById("root")!).render(<LaunchGate><App /></LaunchGate>);

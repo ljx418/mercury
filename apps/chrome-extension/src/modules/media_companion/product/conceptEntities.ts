@@ -198,6 +198,23 @@ export function conceptContextConflicts(left: NodeContext, right: NodeContext, a
       if (polarityRight !== polarityLeft) return true;
     }
   }
+
+  // Compare roles as sets: parallel relations can describe the same entity.
+  const roles = (links: typeof linksLeft) => {
+    const groups = new Map<string, Set<string>>();
+    for (const link of links) {
+      const key = link.direction + ":" + link.otherNodeId;
+      const group = groups.get(key) ?? new Set<string>();
+      group.add(link.relation);
+      groups.set(key, group);
+    }
+    return groups;
+  };
+  const rightRoles = roles(linksRight);
+  for (const [key, group] of roles(linksLeft)) {
+    const other = rightRoles.get(key);
+    if (other && (group.size !== other.size || [...group].some(role => !other.has(role)))) return true;
+  }
   return false;
 }
 

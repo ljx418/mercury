@@ -213,4 +213,45 @@ describe("the concept entity layer", () => {
     expect(conceptRelationLabel("supports")).toBe("支持");
     expect(conceptRelationLabel("unknown_relation")).toBe("unknown_relation");
   });
+
+  it("keeps two same-named concepts apart when they play DIFFERENT roles towards the same node", () => {
+    const graph = buildConceptEntities({
+      nodes: [
+        node("n1", "洪江", "concept", ["e1"]),
+        node("n2", "洪江", "concept", ["e2"]),
+        node("n3", "怀化", "concept", ["e3"]),
+      ],
+      edges: [edge("x1", "n1", "n3", "causes", ["e1"]), edge("x2", "n2", "n3", "qualifies", ["e2"])],
+    });
+    expect(graph.entities).toHaveLength(3);
+    expect(graph.entities.filter((entity) => entity.label === "洪江")).toHaveLength(2);
+    // Nothing is lost: both raw edges survive as two directed aggregated edges.
+    expect(graph.rawEdgeCount).toBe(2);
+    expect(graph.edges).toHaveLength(2);
+  });
+
+  it("compares parallel roles independently of order", () => {
+    const graph = buildConceptEntities({
+      nodes: [node("n1", "洪江", "concept", ["e1"]), node("n2", "洪江", "concept", ["e2"]), node("n3", "怀化", "concept", ["e3"])],
+      edges: [edge("a", "n1", "n3", "causes", ["e1"]), edge("b", "n1", "n3", "precedes", ["e1"]),
+        edge("c", "n2", "n3", "precedes", ["e2"]), edge("d", "n2", "n3", "causes", ["e2"])],
+    });
+    expect(graph.entities).toHaveLength(2);
+    expect(graph.edges).toHaveLength(2);
+  });
+
+  it("still merges two same-named concepts that play the SAME role towards the same node", () => {
+    const graph = buildConceptEntities({
+      nodes: [
+        node("n1", "洪江", "concept", ["e1"]),
+        node("n2", "洪江", "concept", ["e2"]),
+        node("n3", "怀化", "concept", ["e3"]),
+      ],
+      edges: [edge("x1", "n1", "n3", "causes", ["e1"]), edge("x2", "n2", "n3", "causes", ["e2"])],
+    });
+    expect(graph.entities).toHaveLength(2);
+    expect(graph.edges).toHaveLength(1);
+    expect(graph.edges[0].count).toBe(2);
+    expect(graph.edges[0].evidenceIds).toEqual(["e1", "e2"]);
+  });
 });

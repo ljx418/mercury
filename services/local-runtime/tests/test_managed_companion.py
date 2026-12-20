@@ -15,6 +15,7 @@ import signal
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -595,6 +596,56 @@ def test_stdin_eof_never_interrupts_work(tmp_path):
     thread.join(timeout=5)
     assert result["code"] == managed.EXIT_FAILED
     assert harness.stream.writes[-1] == "NAVIA_STATE failed\n"
+
+
+def test_broken_tray_pipe_drains_work_before_return(tmp_path):
+    harness = Harness(tmp_path, probe_state=managed.WORK_BUSY)
+    broken = threading.Event()
+    def fail_write(_):
+        broken.set()
+        raise BrokenPipeError()
+    harness.stream.write = fail_write
+    thread, result = harness.start()
+    try:
+        assert broken.wait(2)
+        assert _wait(lambda: harness.probe.gate.stopping)
+        assert thread.is_alive() and not harness.socket.closed
+    finally:
+        harness.probe.force_idle()
+        harness.stdin.feed("stop\n")
+        thread.join(timeout=5)
+    assert result["code"] == managed.EXIT_OK and harness.socket.closed
+
+
+def test_native_thread_pool_distinguishes_idle_and_busy():
+    finish = threading.Event()
+    started = threading.Event()
+    def job():
+        started.set()
+        finish.wait()
+    with ThreadPoolExecutor(1) as pool:
+        tid = pool.submit(threading.get_ident).result()
+        probe = managed.ManagedWorkProbe(
+            StubGate(), task_modules=lambda: [],
+            thread_enumerator=lambda: [t for t in threading.enumerate() if t.ident == tid],
+        )
+        assert _wait(lambda: probe.state() == managed.WORK_IDLE)
+        future = pool.submit(job)
+        try:
+            assert started.wait(2)
+            assert probe.state() == managed.WORK_BUSY
+        finally:
+            finish.set()
+        future.result()
+        assert _wait(lambda: probe.state() == managed.WORK_IDLE)
+
+
+def test_idle_anyio_pool_is_not_a_waiting_job():
+    def waiting(caller):
+        return FakeFrame("/usr/lib/threading.py", "wait", FakeFrame("/usr/lib/queue.py", "get", caller))
+    worker = FakeFrame("/lib/anyio/_backends/_asyncio.py", "run")
+    assert managed._is_idle_pool_worker(waiting(worker))
+    assert not managed._is_idle_pool_worker(waiting(FakeFrame("/app/job.py", "run", worker)))
 
 
 def test_managed_run_never_exits_while_busy(tmp_path):

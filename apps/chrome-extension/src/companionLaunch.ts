@@ -15,8 +15,7 @@
  * 4. A native call is only ever reachable from a TRUSTED extension surface
  *    (sidepanel.html / workspace.html). An ordinary web page, a content
  *    script and an embedded hidden page are refused before any native call.
- * 5. `ensureRunning` is sent at most once automatically; afterwards only
- *    `getStatus` is used, with a bounded wait.
+ * 5. At most one ensure per surface launch; status polling never launches.
  * 6. Nothing here authorizes media, a Provider, a paid call or a capture.
  *    Launching the companion starts a local process; it grants nothing.
  *
@@ -69,12 +68,6 @@ export const COMPANION_STATUS_POLL = Object.freeze({
 
 /** A single native message must never hang the Background. */
 export const COMPANION_NATIVE_TIMEOUT_MS = 8_000;
-
-/**
- * Hard cap of ensureRunning per Background lifetime. The automatic path uses
- * exactly one; an explicit user retry may use one more, never more.
- */
-export const COMPANION_MAX_ENSURE_ATTEMPTS = 2;
 
 export function isCompanionRuntimeInstanceId(value: unknown): value is string {
   return typeof value === "string" && COMPANION_RUNTIME_INSTANCE_ID_PATTERN.test(value);
@@ -212,7 +205,6 @@ export type CompanionCoordinatorDeps = {
   now: () => number;
   delay: (ms: number) => Promise<void>;
   nativeTimeoutMs?: number;
-  maxEnsureAttempts?: number;
   poll?: { intervalMs: number; maxAttempts: number; deadlineMs: number };
 };
 
@@ -225,6 +217,7 @@ function classifyNativeFailure(failure: unknown): CompanionNativeOutcomeKind {
 
 /** States for which an explicit user retry may ask the host to launch again. */
 const RELAUNCHABLE_STATES: readonly CompanionNativeState[] = Object.freeze([
+  "pairing_required",
   "starting",
   "offline",
   "failed",
@@ -237,13 +230,12 @@ const RELAUNCHABLE_STATES: readonly CompanionNativeState[] = Object.freeze([
  *
  * - Unmanaged extension id: nothing is ever sent.
  * - Concurrent requests share ONE in-flight run (de-duplication).
- * - `auto` ensures exactly once; afterwards only `getStatus` is used.
+ * - New surfaces check first after the initial ensure and restart only if offline.
  * - Every run is bounded: one native timeout, a bounded status poll.
  */
 export function createCompanionNativeCoordinator(deps: CompanionCoordinatorDeps) {
   const poll = deps.poll ?? COMPANION_STATUS_POLL;
   const nativeTimeoutMs = deps.nativeTimeoutMs ?? COMPANION_NATIVE_TIMEOUT_MS;
-  const maxEnsureAttempts = deps.maxEnsureAttempts ?? COMPANION_MAX_ENSURE_ATTEMPTS;
   let inFlight: Promise<CompanionNativeReport> | null = null;
   let ensureAttempts = 0;
   let lastReport: CompanionNativeReport | null = null;
@@ -289,15 +281,14 @@ export function createCompanionNativeCoordinator(deps: CompanionCoordinatorDeps)
   function nextAction(command: CompanionLaunchCommand): CompanionNativeAction {
     if (command === "recheck") return "getStatus";
     if (command === "auto") return ensureAttempts === 0 ? "ensureRunning" : "getStatus";
-    // retry: only an explicit user retry may launch again, only when the last
-    // answer did not prove a live instance, and only below the hard cap.
+    // A deliberate retry after a repair must work regardless of worker age.
     const lastProvedLive = lastReport?.outcome === "native_state"
       && lastReport.state !== null
       && companionStateCarriesInstanceId(lastReport.state);
     const relaunchable = !lastReport
       || lastReport.outcome !== "native_state"
       || (lastReport.state !== null && RELAUNCHABLE_STATES.includes(lastReport.state));
-    return !lastProvedLive && relaunchable && ensureAttempts < maxEnsureAttempts ? "ensureRunning" : "getStatus";
+    return !lastProvedLive && relaunchable ? "ensureRunning" : "getStatus";
   }
 
   async function run(command: CompanionLaunchCommand): Promise<CompanionNativeReport> {
@@ -326,6 +317,17 @@ export function createCompanionNativeCoordinator(deps: CompanionCoordinatorDeps)
 
     let statusPolls = 0;
     let lastAction: CompanionNativeAction = firstAction;
+    // A newly opened surface may outlive a manually stopped tray. Reuse a
+    // healthy instance, but ensure once on confirmed absence, never on timeout.
+    if (command === "auto" && firstAction === "getStatus" && current.state === "offline") {
+      lastAction = "ensureRunning";
+      ensureAttempts += 1;
+      try {
+        current = await nativeCall(lastAction);
+      } catch (failure) {
+        return build(classifyNativeFailure(failure), null, null, "native_call_failed", lastAction, 0);
+      }
+    }
     if (current.state === "starting") {
       const startedAt = deps.now();
       for (;;) {
@@ -570,6 +572,7 @@ export type CompanionStatusCopy = Readonly<{
 }>;
 
 const RETRYABLE_STATUSES: readonly CompanionLaunchStatus[] = Object.freeze([
+  "pairing_required",
   "offline",
   "failed",
   "timeout",

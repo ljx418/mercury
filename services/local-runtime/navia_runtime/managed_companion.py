@@ -23,6 +23,7 @@ import argparse
 import asyncio
 import contextlib
 import json
+import linecache
 import logging
 import os
 import re
@@ -269,11 +270,14 @@ class ManagedRequestGate:
     def _is_business(self, scope: dict[str, Any]) -> bool:
         return str(scope.get("path") or "") not in self._control_paths
 
-    def _enter(self, business: bool) -> None:
+    def _enter(self, business: bool) -> bool:
         with self._lock:
+            if self._stopping:
+                return False
             self._inflight_total += 1
             if business:
                 self._inflight_business += 1
+            return True
 
     def _leave(self, business: bool) -> None:
         with self._lock:
@@ -294,11 +298,10 @@ class ManagedRequestGate:
         if scope.get("type") not in ("http", "websocket"):
             await self._app(scope, receive, send)
             return
-        if self.stopping:
+        business = self._is_business(scope)
+        if not self._enter(business):
             await self._reject(scope, receive, send)
             return
-        business = self._is_business(scope)
-        self._enter(business)
         try:
             await self._app(scope, receive, send)
         finally:
@@ -355,11 +358,9 @@ async def _collect_task_modules() -> list[str | None]:
 
 
 def _is_idle_pool_worker(frame: Any) -> bool:
-    """线程池空闲线程（停在 `queue.get` 且栈里有 `_worker`）不算后台工作。"""
+    """只认线程池本身在取下一个任务，不能把业务代码中的队列等待当作空闲。"""
     try:
         innermost_file = ""
-        has_worker = False
-        has_queue_get = False
         current = frame
         first = True
         while current is not None:
@@ -368,13 +369,23 @@ def _is_idle_pool_worker(frame: Any) -> bool:
             if first:
                 innermost_file = filename
                 first = False
-            if filename.endswith("concurrent/futures/thread.py") and code.co_name == "_worker":
-                has_worker = True
+                # CPython SimpleQueue.get blocks in C, leaving _worker as
+                # the top frame. Never exempt a running job or queued work.
+                if filename.endswith("/concurrent/futures/thread.py") and code.co_name == "_worker":
+                    line = linecache.getline(code.co_filename, current.f_lineno).strip()
+                    return (
+                        line == "work_item = work_queue.get(block=True)"
+                        and current.f_locals["work_queue"].empty()
+                    )
             if filename.endswith("/queue.py") and code.co_name == "get":
-                has_queue_get = True
+                caller = current.f_back.f_code
+                path = caller.co_filename.replace("\\", "/")
+                return innermost_file.endswith(("/queue.py", "/threading.py")) and (
+                    (path.endswith("/concurrent/futures/thread.py") and caller.co_name == "_worker")
+                    or (path.endswith("/anyio/_backends/_asyncio.py") and caller.co_name == "run")
+                )
             current = current.f_back
-        innermost_base = innermost_file.rsplit("/", 1)[-1]
-        return has_worker and has_queue_get and innermost_base in {"queue.py", "threading.py", "_thread.py"}
+        return False
     except Exception:  # noqa: BLE001 - 看不清就当作在干活
         return False
 
@@ -608,6 +619,7 @@ def _supervise(
         started = False
         last_key: tuple[str, str | None] | None = None
         last_push = 0.0
+        channel_open = True
         while True:
             if failures:
                 return _refuse(channel, ManagedRefusal(STATE_FAILED, f"runtime server failed: {failures[0]!r}"))
@@ -628,8 +640,13 @@ def _supervise(
                     (STATE_READY if work == WORK_IDLE else STATE_BUSY, runtime_instance_id)
                 )
             now = time.monotonic()
-            if key != last_key or (now - last_push) >= push_interval:
-                channel.publish(key[0], key[1])
+            if channel_open and (key != last_key or (now - last_push) >= push_interval):
+                try:
+                    channel.publish(key[0], key[1])
+                except (OSError, ValueError):
+                    # The tray owns this pipe. Drain active work before releasing the lock.
+                    channel_open = False
+                    stop_requested.set()
                 last_key = key
                 last_push = now
             if not server_thread.is_alive():

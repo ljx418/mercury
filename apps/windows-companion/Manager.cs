@@ -262,10 +262,8 @@ namespace Navia
 
             var process = new Process();
             process.StartInfo = info;
-            process.EnableRaisingEvents = true;
             process.OutputDataReceived += delegate(object sender, DataReceivedEventArgs e) { OnOutputLine(generation, e.Data); };
             process.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs e) { /* 只排空，不保存内容 */ };
-            process.Exited += delegate(object sender, EventArgs e) { OnChildExited(generation, process); };
             try
             {
                 process.Start();
@@ -290,6 +288,10 @@ namespace Navia
             }
             try { process.BeginOutputReadLine(); process.BeginErrorReadLine(); }
             catch (InvalidOperationException) { }
+            // The parameterless wait also drains async stdout. An Exited event
+            // can race the final refusal line or even the assignment of _child.
+            process.WaitForExit();
+            OnChildExited(generation, process);
             TrimGraveyard();
         }
 
@@ -332,6 +334,13 @@ namespace Navia
             }
         }
 
+        internal static string TerminalState(string reported, bool requested)
+        {
+            if (requested) return "offline";
+            if (reported == "pairing_required" || reported == "port_conflict") return reported;
+            return "failed";
+        }
+
         private static void OnChildExited(int generation, Process process)
         {
             int code;
@@ -342,11 +351,12 @@ namespace Navia
             {
                 if (generation != _generation) return;
                 unexpected = !_stopRequested;
+                if (_stopRequested) _quitting = true;
                 if (_child == process) _child = null;
                 _spawnPending = false;
                 _childExited = true;
                 _stopRequested = false;
-                _state = "offline"; // 清状态，不自动重试
+                _state = TerminalState(_state, !unexpected);
                 _instanceId = null;
                 _lastExitCode = code;
                 _lastStateUtc = DateTime.UtcNow;
@@ -396,7 +406,7 @@ namespace Navia
             string state;
             lock (Gate)
             {
-                if (_quitting) return;
+                if (_quitting || _stopRequested) return;
                 child = _child;
                 state = _state;
                 if (child == null && !_spawnPending)
@@ -404,9 +414,9 @@ namespace Navia
                     _quitting = true;
                     return;
                 }
+                if (child != null && state == "ready") _stopRequested = true;
             }
-            bool stoppable = child != null
-                && (state == "ready" || state == "pairing_required" || state == "port_conflict" || state == "failed");
+            bool stoppable = child != null && state == "ready";
             if (!stoppable)
             {
                 Notify("当前状态未知或正在处理任务，未停止本机伴侣，托盘保持运行。");
@@ -414,16 +424,16 @@ namespace Navia
             }
             if (!TryWriteStop(child))
             {
+                lock (Gate) { if (_child == child) _stopRequested = false; }
                 Notify("未能通知本机伴侣退出，托盘保持运行。");
                 return;
             }
-            lock (Gate) { _stopRequested = true; }
             bool exited;
             try { exited = child.WaitForExit(StopConfirmMs); }
             catch (InvalidOperationException) { exited = false; }
             if (!exited)
             {
-                Notify("尚未确认本机伴侣退出，托盘保持运行，可稍后重试。");
+                Notify("正在等待本机伴侣安全退出，完成后托盘会自动关闭。");
                 return;
             }
             lock (Gate) { _quitting = true; }

@@ -137,6 +137,32 @@ describe("background native coordinator", () => {
     expect(sent).toEqual(["ensureRunning", "getStatus", "getStatus"]);
   });
 
+  it("reopens after tray exit without letting a status check start it", async () => {
+    const sent: string[] = [];
+    const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async action => {
+      sent.push(action);
+      return action === "getStatus" ? { state: "offline", runtimeInstanceId: null }
+        : { state: "ready", runtimeInstanceId: INSTANCE };
+    }));
+    await coordinator.request("auto");
+    expect((await coordinator.request("recheck")).state).toBe("offline");
+    expect((await coordinator.request("auto")).state).toBe("ready");
+    expect(sent).toEqual(["ensureRunning", "getStatus", "getStatus", "ensureRunning"]);
+  });
+
+  it("allows an explicit retry after repairing pairing in the same worker", async () => {
+    let calls = 0;
+    const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async action => {
+      expect(action).toBe("ensureRunning");
+      return ++calls < 3 ? {state: "pairing_required", runtimeInstanceId: null}
+        : {state: "ready", runtimeInstanceId: INSTANCE};
+    }));
+    await coordinator.request("auto");
+    await coordinator.request("retry");
+    expect((await coordinator.request("retry")).state).toBe("ready");
+    expect(calls).toBe(3);
+  });
+
   it("de-duplicates concurrent requests into one native run", async () => {
     const sent: string[] = [];
     const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async (action) => {

@@ -38,6 +38,10 @@ namespace Navia
                 Require(Parse(bad,0)==null);
             Require(Parse("{\"action\":\"getStatus\"}",1)==null);
             Require(Bootstrap.Reply("ready",null)==Bootstrap.Reply("failed",null));
+            Require(Manager.TerminalState("pairing_required",false)=="pairing_required");
+            Require(Manager.TerminalState("port_conflict",false)=="port_conflict");
+            Require(Manager.TerminalState("ready",false)=="failed");
+            Require(Manager.TerminalState("stopping",true)=="offline");
             Require(Setup.HostJson("Navia.exe").Contains(Bootstrap.Origin));
             foreach (var state in new[]{"offline","busy","ready"})
                 using (var icon = Bootstrap.Icon(state)) Require(icon.Width == 32);

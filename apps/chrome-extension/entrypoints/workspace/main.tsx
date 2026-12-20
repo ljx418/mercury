@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import "../../src/styles/tokens.css";
 import "./style.css";
+import { applyThemeToDocument, readStoredThemePreference } from "../../src/styles/theme";
+
+applyThemeToDocument(readStoredThemePreference());
 import {
   WorkspaceRouter,
   type WorkspaceRoute,

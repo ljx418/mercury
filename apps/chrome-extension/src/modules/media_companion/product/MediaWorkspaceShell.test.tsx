@@ -74,6 +74,26 @@ describe("MediaWorkspaceShell", () => {
   });
   afterEach(() => host.remove());
 
+  it("stops replaying a conflicting task read until the workspace is reopened", async () => {
+    const resolution = resolveMediaWorkspaceRoute(`#/media/tasks/${taskId}/outline`)!;
+    const root = createRoot(host);
+    getTask.mockRejectedValueOnce(new RuntimeRequestError({ kind: "api", httpStatus: 409, message: "Task conflict" }));
+    vi.useFakeTimers();
+    try {
+      await act(async () => root.render(<MediaWorkspaceShell resolution={resolution} />));
+      await act(async () => { await vi.advanceTimersByTimeAsync(9000); });
+      expect(getTask).toHaveBeenCalledTimes(1);
+      expect(host.textContent).toContain("Task conflict");
+      await act(async () => root.render(null));
+      await act(async () => root.render(<MediaWorkspaceShell resolution={resolution} />));
+      expect(getTask).toHaveBeenCalledTimes(2);
+      expect(host.textContent).not.toContain("Task conflict");
+    } finally {
+      await act(async () => root.unmount());
+      vi.useRealTimers();
+    }
+  });
+
   it("reads a direct task route from Runtime and exposes stable route identity", async () => {
     const resolution = resolveMediaWorkspaceRoute(`#/media/tasks/${taskId}/outline`);
     expect(resolution).not.toBeNull();

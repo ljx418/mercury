@@ -24,7 +24,7 @@ TERMINAL_STATES = {"ready", "degraded", "blocked", "failed", "cancelled"}
 #: A database that already carries a NEWER version is refused instead of
 #: being migrated downwards, so an old binary can never destroy a newer
 #: format.
-_SUPPORTED_SCHEMA_VERSION = 7
+_SUPPORTED_SCHEMA_VERSION = 8
 
 #: The GC-C3 (V6) ADDITIVE schema: the shared outbound budget lineage and
 #: the concept graph durable state.  The tables are additive: no existing
@@ -328,20 +328,6 @@ class MediaTaskStore:
                     revoked INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL,
                     FOREIGN KEY(task_id) REFERENCES media_tasks(task_id)
                 );
-                CREATE TABLE IF NOT EXISTS media_processing_handoffs(
-                    task_id TEXT PRIMARY KEY, generation_id TEXT NOT NULL, state TEXT NOT NULL,
-                    policy_id TEXT NOT NULL, consent_policy_id TEXT NOT NULL,
-                    consent_policy_revision INTEGER NOT NULL, source_identity TEXT NOT NULL,
-                    acquisition_record_id TEXT NOT NULL, dependency_generation TEXT NOT NULL,
-                    authority_epoch INTEGER NOT NULL, credential_mode TEXT NOT NULL,
-                    credential_binding_sha256 TEXT NOT NULL, runtime_owner_epoch TEXT NOT NULL,
-                    input_kind TEXT NOT NULL, input_sha256 TEXT NOT NULL, byte_length INTEGER NOT NULL,
-                    cache_entry_generation TEXT NOT NULL, original_source_created_at TEXT NOT NULL,
-                    original_source_expires_at TEXT NOT NULL, handed_off_at TEXT NOT NULL,
-                    credential_material_released INTEGER NOT NULL, verified_local_input INTEGER NOT NULL,
-                    updated_at TEXT NOT NULL,
-                    FOREIGN KEY(task_id) REFERENCES media_tasks(task_id)
-                );
                 CREATE TABLE IF NOT EXISTS media_source_policy_switches(
                     new_task_id TEXT PRIMARY KEY, source_identity TEXT NOT NULL,
                     old_task_id TEXT NOT NULL, old_policy_id TEXT NOT NULL,
@@ -454,10 +440,45 @@ class MediaTaskStore:
                     "INSERT OR IGNORE INTO media_outline_schema_versions(version, applied_at) VALUES (7, ?)",
                     (utc_now(),),
                 )
+                self._migrate_processing_handoffs()
+                self._conn.execute(
+                    "INSERT OR IGNORE INTO media_outline_schema_versions(version, applied_at) VALUES (8, ?)",
+                    (utc_now(),),
+                )
                 self._conn.execute("COMMIT")
             except Exception:
                 self._conn.execute("ROLLBACK")
                 raise
+
+    def _migrate_processing_handoffs(self) -> None:
+        # Acquisition precedes outline creation. record_processing_handoff checks
+        # the current source owner, consent and epoch in its write transaction.
+        legacy = self._conn.execute("PRAGMA foreign_key_list(media_processing_handoffs)").fetchall()
+        if legacy:
+            if len(legacy) != 1 or tuple(legacy[0])[2:5] != ("media_tasks", "task_id", "task_id"):
+                raise MediaTaskStoreError("V3_MEDIA_STORE_VERSION_UNSUPPORTED", "Unexpected handoff schema.", status=409)
+            self._conn.execute("ALTER TABLE media_processing_handoffs RENAME TO media_processing_handoffs_v7")
+        self._conn.execute("""
+            CREATE TABLE IF NOT EXISTS media_processing_handoffs(
+                task_id TEXT PRIMARY KEY, generation_id TEXT NOT NULL, state TEXT NOT NULL,
+                policy_id TEXT NOT NULL, consent_policy_id TEXT NOT NULL,
+                consent_policy_revision INTEGER NOT NULL, source_identity TEXT NOT NULL,
+                acquisition_record_id TEXT NOT NULL, dependency_generation TEXT NOT NULL,
+                authority_epoch INTEGER NOT NULL, credential_mode TEXT NOT NULL,
+                credential_binding_sha256 TEXT NOT NULL, runtime_owner_epoch TEXT NOT NULL,
+                input_kind TEXT NOT NULL, input_sha256 TEXT NOT NULL, byte_length INTEGER NOT NULL,
+                cache_entry_generation TEXT NOT NULL, original_source_created_at TEXT NOT NULL,
+                original_source_expires_at TEXT NOT NULL, handed_off_at TEXT NOT NULL,
+                credential_material_released INTEGER NOT NULL, verified_local_input INTEGER NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+        """)
+        if legacy:
+            columns = ", ".join(row["name"] for row in self._conn.execute("PRAGMA table_info(media_processing_handoffs)"))
+            self._conn.execute(
+                f"INSERT INTO media_processing_handoffs ({columns}) SELECT {columns} FROM media_processing_handoffs_v7"
+            )
+            self._conn.execute("DROP TABLE media_processing_handoffs_v7")
 
     def _require_writable_schema_version(self) -> None:
         """Refuse to write through a storage format that is newer than this code.

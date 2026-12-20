@@ -1,0 +1,184 @@
+/* ============================================================================
+ * Navia V3 Unified Design Tokens & Theme System (D1)
+ *
+ * Light-first palette with full [data-theme="dark"] parity driven by the
+ * 3-way theme controller (light / dark / system). Single source of truth
+ * shared across Sidepanel, Media Workspace, and all media_companion views.
+ * ========================================================================== */
+
+:root {
+  --nv-bg-canvas: #f3f6f5;
+  --nv-bg-surface: #ffffff;
+  --nv-bg-subtle: #f7faf9;
+  --nv-bg-elevated: #ffffff;
+  --nv-bg-muted: #ebf2ef;
+  --nv-bg-grid-dot: #cddcd7;
+
+  --nv-border: #d2dfdb;
+  --nv-border-strong: #a7beb7;
+
+  --nv-ink: #13221f;
+  --nv-ink-2: #3a4f4a;
+  --nv-ink-muted: #5e726c;
+
+  --nv-brand: #066356;
+  --nv-brand-hover: #044d43;
+  --nv-brand-soft: #e3f3ee;
+  --nv-brand-border: #96c4b8;
+  --nv-brand-contrast: #ffffff;
+
+  --nv-amber: #9c620b;
+  --nv-amber-soft: #fff6e4;
+  --nv-amber-border: #e5c689;
+
+  --nv-danger: #a63228;
+  --nv-danger-soft: #fdeeed;
+  --nv-danger-border: #e7b5b0;
+
+  --nv-ok: #176c3f;
+  --nv-ok-soft: #e6f6ec;
+  --nv-ok-border: #9fd8b7;
+
+  --nv-info: #225a8c;
+  --nv-info-soft: #edf4fb;
+  --nv-info-border: #b1cde8;
+
+  --nv-purple: #6f4289;
+  --nv-purple-soft: #f5eff9;
+  --nv-purple-border: #d1b7e0;
+
+  --nv-shadow-sm: 0 2px 8px rgba(9, 32, 27, 0.06);
+  --nv-shadow-md: 0 12px 28px rgba(9, 32, 27, 0.1);
+
+  --nv-radius-sm: 8px;
+  --nv-radius-md: 12px;
+  --nv-radius-lg: 16px;
+
+  --nv-font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nv-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --nv-bg-canvas: #0e1514;
+  --nv-bg-surface: #16201e;
+  --nv-bg-subtle: #1c2825;
+  --nv-bg-elevated: #21302c;
+  --nv-bg-muted: #22322e;
+  --nv-bg-grid-dot: #2b3f3a;
+
+  --nv-border: #2c403b;
+  --nv-border-strong: #415d55;
+
+  --nv-ink: #e8f1ee;
+  --nv-ink-2: #c1d3ce;
+  --nv-ink-muted: #8ea59f;
+
+  --nv-brand: #32b89f;
+  --nv-brand-hover: #49cdb4;
+  --nv-brand-soft: rgba(50, 184, 159, 0.15);
+  --nv-brand-border: rgba(50, 184, 159, 0.38);
+  --nv-brand-contrast: #091714;
+
+  --nv-amber: #f2b44e;
+  --nv-amber-soft: rgba(242, 180, 78, 0.15);
+  --nv-amber-border: rgba(242, 180, 78, 0.4);
+
+  --nv-danger: #f27e74;
+  --nv-danger-soft: rgba(242, 126, 116, 0.15);
+  --nv-danger-border: rgba(242, 126, 116, 0.4);
+
+  --nv-ok: #5cd393;
+  --nv-ok-soft: rgba(92, 211, 147, 0.15);
+  --nv-ok-border: rgba(92, 211, 147, 0.38);
+
+  --nv-info: #7ab5ed;
+  --nv-info-soft: rgba(122, 181, 237, 0.15);
+  --nv-info-border: rgba(122, 181, 237, 0.38);
+
+  --nv-purple: #c59ae0;
+  --nv-purple-soft: rgba(197, 154, 224, 0.15);
+  --nv-purple-border: rgba(197, 154, 224, 0.38);
+
+  --nv-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --nv-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+
+  /* Bridge legacy sidepanel --navia-* variables into dark theme */
+  --navia-page-bg: #0e1514;
+  --navia-panel: rgba(22, 32, 30, 0.92);
+  --navia-panel-strong: rgba(28, 40, 37, 0.96);
+  --navia-border: rgba(120, 180, 165, 0.2);
+  --navia-border-strong: rgba(120, 180, 165, 0.36);
+  --navia-ink: #e8f1ee;
+  --navia-muted: #93aba5;
+  --navia-brand: #32b89f;
+  --navia-brand-dark: #49cdb4;
+  --navia-brand-soft: rgba(50, 184, 159, 0.16);
+  --navia-ok: #5cd393;
+  --navia-ok-soft: rgba(92, 211, 147, 0.16);
+  --navia-amber: #f2b44e;
+  --navia-amber-soft: rgba(242, 180, 78, 0.16);
+  --navia-red: #f27e74;
+  --navia-red-soft: rgba(242, 126, 116, 0.16);
+  --navia-shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.35);
+  --navia-shadow-lift: 0 18px 42px rgba(0, 0, 0, 0.46);
+}
+
+/* Reusable 3-way Theme Toggle */
+.nv-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--nv-bg-muted);
+  border: 1px solid var(--nv-border);
+}
+
+.nv-theme-toggle button {
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nv-ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nv-theme-toggle button:hover {
+  color: var(--nv-ink);
+}
+
+.nv-theme-toggle button.active,
+.nv-theme-toggle button[aria-checked="true"] {
+  background: var(--nv-bg-surface);
+  color: var(--nv-brand);
+  box-shadow: var(--nv-shadow-sm);
+}
+
+.nv-theme-toggle-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--nv-border);
+  border-radius: 8px;
+  background: var(--nv-bg-surface);
+  color: var(--nv-ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.nv-theme-toggle-compact:hover {
+  border-color: var(--nv-brand);
+  background: var(--nv-brand-soft);
+  color: var(--nv-brand);
+}

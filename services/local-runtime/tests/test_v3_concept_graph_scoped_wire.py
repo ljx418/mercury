@@ -22,6 +22,7 @@ from jsonschema import Draft202012Validator
 
 from navia_runtime.modules.media_companion.comprehension.concept_graph import (
     ConceptGraphError, ConceptGraphService, STRICT_ROUTE_SYSTEM_PROMPT, strip_annotations,
+    _without_repeated_node_evidence, _assemble_facts,
 )
 from navia_runtime.modules.media_companion.comprehension.concept_graph_contracts import (
     APPROVED_PACKAGE_SCHEMAS, ConceptGraphContractError, ConceptGraphContractPackage,
@@ -233,6 +234,39 @@ def test_post_v97_strict_qualification_rejects_schema_drift_and_node_rows():
     v8 = ConceptGraphContractPackage(ROOT / "gc-c3-concept-graph-scoped-v8")
     with pytest.raises(ConceptGraphContractError, match="strict projection requires scoped objects"):
         StrictConceptGraphTransport(v8, full)
+
+
+def test_c3_001_minimax_node_example_validates_and_wrong_object_stays_rejected():
+    package = ConceptGraphContractPackage(ROOT / "gc-c3-concept-graph-scoped-v6")
+    service = object.__new__(ConceptGraphService)
+    service._package, service._policy = package, package.policy()
+    evidence = [{"evidenceId": FIRST, "timestampStartMs": 0, "timestampEndMs": 1000},
+                {"evidenceId": SECOND, "timestampStartMs": 1000, "timestampEndMs": 2000}]
+    outbound = service.outbound({}, evidence, 2000)
+    recipient = {"structureMode": "openai_chat_object", "modelId": "synthetic-graph-model"}
+    body = json.loads(service._request_bytes(outbound, recipient))
+    function = body["tools"][0]["function"]
+    # Reproduce the observed keywords and path, not the unknown model text.
+    candidate = wire()
+    group = candidate["assertions"][0]
+    group["nodes"][0] = {"unexpected": "fixture"}
+    with pytest.raises(ConceptGraphContractError) as error:
+        package.decode_candidate(candidate)
+    assert error.value.diagnostic_stage == "wire_validation"
+    violations = list(package.validator(CONTRACT_TRANSPORT).iter_errors(candidate))
+    assert all(list(v.path) == ["assertions", 0, "nodes", 0] for v in violations)
+    assert sorted(v.validator for v in violations) == ["additionalProperties"] + ["required"] * 4
+
+    description = function["description"]
+    node, _ = json.JSONDecoder().raw_decode(description, description.index("{"))
+    assert set(node) == set(NODE_FIELDS) and node["seekMs"] is None
+    group["nodes"][0] = node
+    group["edges"][0]["sourceKey"] = node["candidateKey"]
+    nodes, edges = service._validate_candidate(package.decode_candidate(candidate), evidence, 2000)
+    assert len(nodes) == 2 and len(edges) == 1
+    assert function["parameters"] == outbound["candidateContract"]
+    assert json.loads(body["messages"][1]["content"]) == outbound
+    assert body["messages"][0]["content"] == package.system_prompt()
 
 
 @pytest.mark.parametrize("revision", ["v4", "v6"])
@@ -495,8 +529,98 @@ def composed(request):
             yield core, app, client, session, task, status
 
 
-def test_actual_request_decode_publication_receipt_and_layout_reopen(composed):
+def test_c3_001_only_identical_node_citations_are_redundant():
+    package = ConceptGraphContractPackage(ROOT / "gc-c3-concept-graph-scoped-v6")
+    original = wire()
+    enriched = copy.deepcopy(original)
+    node = enriched["assertions"][0]["nodes"][0]
+    node["evidenceIds"] = [FIRST, SECOND]
+    assert _without_repeated_node_evidence(enriched) == original
+    assert node["evidenceIds"] == [FIRST, SECOND]
+    for other in ([SECOND, FIRST], [FIRST], [], None):
+        node["evidenceIds"] = other
+        with pytest.raises(ConceptGraphContractError):
+            package.decode_candidate(_without_repeated_node_evidence(enriched))
+    node["evidenceIds"] = [FIRST, SECOND]
+    node["unknown"] = True
+    with pytest.raises(ConceptGraphContractError):
+        package.decode_candidate(_without_repeated_node_evidence(enriched))
+    del node["unknown"], node["seekMs"]
+    with pytest.raises(ConceptGraphContractError):
+        package.decode_candidate(_without_repeated_node_evidence(enriched))
+
+
+def test_c3_001_fact_pool_is_order_independent_and_checks_even_unselected_rows():
+    package = ConceptGraphContractPackage(ROOT / "gc-c3-concept-graph-scoped-v6")
+    service = object.__new__(ConceptGraphService)
+    service._package, service._policy = package, package.policy()
+    evidence = [{"evidenceId": FIRST, "timestampStartMs": 0, "timestampEndMs": 1000}]
+    rows = [dict(ref="E1", source=f"a{i}", relation="supports", target=f"b{i}") for i in range(57)]
+    rows[-1]["source"] = rows[0]["source"]
+    assert len({row[k] for row in rows for k in ("source", "target")}) == 113
+    candidate = package.decode_candidate(_assemble_facts({"facts": rows[:24]}, evidence, 1000))
+    nodes, edges = service._validate_candidate(candidate, evidence, 1000)
+    assert (len(nodes), len(edges)) == (48, 24)
+    evidence.append({"evidenceId": SECOND, "timestampStartMs": 1500, "timestampEndMs": 2000})
+    rows[-2]["ref"] = "E2"
+    def assemble(values):
+        return _assemble_facts({"facts": values}, evidence, 2000)
+    chosen = assemble(rows)
+    assert chosen == assemble(rows[::-1])
+    nodes, edges = service._validate_candidate(package.decode_candidate(chosen), evidence, 2000)
+    assert len(nodes) <= 48 and len(edges) == 24
+    assert {n["evidenceIds"][0] for n in nodes} == {FIRST, SECOND}
+    assert any(n["label"] == "b56" for n in nodes)
+    for bad in (rows[0], dict(rows[0], ref="E3"), dict(rows[0], target="a0"), dict(rows[0], relation="invented")):
+        with pytest.raises(ConceptGraphContractError):
+            assemble(rows + [bad])
+    dense = [dict(rows[0], source=f"x{i}", target=f"y{j}") for i in range(12) for j in range(10)]
+    nodes, edges = service._validate_candidate(package.decode_candidate(assemble(dense)), evidence, 2000)
+    assert len(edges) == 96 and len(nodes) <= 22
+    with pytest.raises(ConceptGraphContractError) as error:
+        assemble(dense * 3)
+    assert error.value.diagnostic_stage == "wire_validation"
+
+
+def test_c3_001_facts_require_exact_scope_and_valid_edges():
+    package = ConceptGraphContractPackage(ROOT / "gc-c3-concept-graph-scoped-v6")
+    service = object.__new__(ConceptGraphService)
+    service._package, service._policy = package, package.policy()
+    evidence = [{"evidenceId": FIRST, "timestampStartMs": 0, "timestampEndMs": 1000},
+                {"evidenceId": SECOND, "timestampStartMs": 1000, "timestampEndMs": 2000}]
+    fact = dict(ref="E2", source="a", relation="supports", target="b")
+
+    def assemble(rows):
+        candidate = package.decode_candidate(_assemble_facts({"facts": rows}, evidence, 2000))
+        return service._validate_candidate(candidate, evidence, 2000)
+
+    nodes, edges = assemble([fact, dict(fact, target="c")])
+    assert len(nodes) == 3 and len(edges) == 2
+    assert all(n["seekMs"] == 1000 and n["evidenceIds"] == [SECOND] for n in nodes)
+    assert all(e["evidenceIds"] == [SECOND] for e in edges)
+    for bad in [dict(ref="E3"), dict(ref=1), dict(target="a"), dict(relation="guessed"),
+                dict(source=" "), dict(evidenceIds=[FIRST]), {}]:
+        with pytest.raises((ConceptGraphContractError, ConceptGraphError)):
+            assemble([fact, dict(fact, **bad)])
+    with pytest.raises(ConceptGraphError) as error:
+        assemble([])
+    assert error.value.code == "CONCEPT_EVIDENCE_INSUFFICIENT"
+
+
+@pytest.mark.parametrize(("composed", "repeat_scope"), [("v4", False), ("v4", True), ("v6", False)], indirect=["composed"])
+def test_actual_request_decode_publication_receipt_and_layout_reopen(composed, repeat_scope):
     core, app, client, session, task, status = composed
+    package = app.media_concept_graph_service._package
+    facts = package.root.name.endswith("-v6")
+    if facts:
+        core._answer_concept({"facts": [dict(ref="E1", source=f"a{i}", relation="supports", target=f"b{i}")
+                                        for i in range(57)]})
+    if repeat_scope:
+        candidate = copy.deepcopy(core._DOUBLED.concept)
+        for group in candidate["assertions"]:
+            for node in group["nodes"]:
+                node["evidenceIds"] = list(group["evidenceIds"])
+        core._answer_concept(candidate)
     request = core._request_body(status)
     route = f"/v2/media/tasks/{task}/concept-representations"
     response = client.post(route, headers=session, json=request)
@@ -507,18 +631,26 @@ def test_actual_request_decode_publication_receipt_and_layout_reopen(composed):
     assert core._DOUBLED.concept_sends == 1
     sent = core._DOUBLED.requests[-1]
     body = json.loads(sent)
-    assert body["tools"][0]["function"]["parameters"]["properties"]["assertions"]
+    schema = body["tools"][0]["function"]["parameters"]
+    assert schema["properties"]["facts" if facts else "assertions"]
+    if facts:
+        user = json.loads(body["messages"][1]["content"])
+        assert user["candidateContract"] == schema
+        assert schema["properties"]["facts"]["maxItems"] == 256
+        assert user["evidence"][0]["ref"] == "E1"
+        assert all(set(row) == {"ref", "text"} for row in user["evidence"])
     receipt = operation["receipt"]
     package = app.media_concept_graph_service._package
     assert receipt["requestSha256"] == hashlib.sha256(sent).hexdigest()
-    assert receipt["systemPromptSha256"] == package.system_prompt_sha256()
-    assert receipt["transportSchemaSha256"] == package.transport_schema_sha256()
+    assert receipt["systemPromptSha256"] == hashlib.sha256(body["messages"][0]["content"].encode()).hexdigest()
+    assert receipt["transportSchemaSha256"] == (hashlib.sha256(canonical_bytes(schema)).hexdigest()
+                                                if facts else package.transport_schema_sha256())
     assert receipt["inputSha256"] == operation["inputSha256"]
     assert receipt["httpAttempts"] == 1
     generation = operation["graphGenerationId"]
     graph_route = f"/v2/media/tasks/{task}/concept-generations/{generation}"
     graph = client.get(graph_route, headers=session).json()["data"]["graph"]
-    assert len(graph["nodes"]) == 2 and len(graph["edges"]) == 1
+    assert (len(graph["nodes"]), len(graph["edges"])) == ((48, 24) if facts else (2, 1))
     assert graph["edges"][0]["evidenceIds"] == graph["nodes"][0]["evidenceIds"] == graph["nodes"][1]["evidenceIds"]
     layout = {"schemaVersion": "navia-concept-layout-request/v1", "taskId": task,
               "graphGenerationId": generation, "expectedLayoutPayloadSha256": None,
@@ -526,6 +658,10 @@ def test_actual_request_decode_publication_receipt_and_layout_reopen(composed):
               "viewport": {"x": 0, "y": 0, "zoom": 1}}
     saved = client.patch(graph_route + "/layout", headers=session, json=layout)
     assert saved.status_code == 200, saved.text
+    replay = client.post(route, headers=session, json=request)
+    assert replay.status_code == 200
+    assert replay.json()["data"]["operation"]["operationId"] == operation["operationId"]
+    assert client.get(graph_route, headers=session).json()["data"]["graph"] == graph
     assert client.get(graph_route + "/layout", headers=session).json()["data"]["layout"] == saved.json()["data"]["layout"]
     assert core._DOUBLED.concept_sends == 1
 

@@ -968,7 +968,7 @@ def build_stage_b_diagnostic(
         "schemaVersion": STAGE_SCHEMA_VERSION,
         "stage": str(stage),
         "failureCode": str(failure_code) if failure_code else None,
-        "candidateShape": candidate_shape_diagnostic(candidate),
+        "candidateShape": candidate_shape_diagnostic(candidate, evidence),
         "evidenceCapacity": evidence_capacity_diagnostic(evidence or []),
         "anchors": anchor_diagnostic(candidate, evidence or []),
         "chapterBalance": chapter_balance_diagnostic(candidate, evidence or []),

@@ -150,6 +150,21 @@ const publishedStatus: MediaConceptStatus = {
   layout: { layoutPayloadSha256: layout.layoutPayloadSha256 },
 };
 
+const failedStatus: MediaConceptStatus = {
+  ...absentStatus,
+  state: "failed",
+  availability: { canGenerate: false, failureCode: null },
+  operation: {
+    ...operation, state: "failed", failureCode: "CONCEPT_GRAPH_INVALID",
+    graphGenerationId: null, graphPayloadSha256: null, graphBytesSha256: null,
+    counters: { ...operation.counters, nodesPublished: 0, edgesPublished: 0 },
+  },
+};
+const pendingStatus: MediaConceptStatus = {
+  ...failedStatus, state: "pending",
+  operation: { ...failedStatus.operation!, state: "generating", failureCode: null, cleanupState: "pending" },
+};
+
 // The AUTHORIZED null: the graph exists and its layout is legitimately
 // absent.  It is a different state than an UNKNOWN layout.
 const nullLayoutStatus: MediaConceptStatus = {
@@ -183,7 +198,7 @@ describe("the concept graph surface", () => {
     host = document.createElement("div");
     document.body.append(host);
     getStatus.mockReset().mockImplementation(async () => absentStatus);
-    requestGeneration.mockClear();
+    requestGeneration.mockReset().mockImplementation(async () => operation);
     getOperation.mockReset().mockImplementation(async () => operation);
     cancelOperation.mockClear();
     getGeneration.mockReset().mockImplementation(async () => ({ graph, graphBytesSha256: "7".repeat(64) }));
@@ -205,6 +220,89 @@ describe("the concept graph surface", () => {
     await act(async () => { root.render(<MediaConceptSurface task={task} projection={projection} />); await flush(); });
     return root;
   };
+
+  const button = (name: string) => host.querySelector<HTMLButtonElement>(`[data-testid="media-concept-${name}"]`);
+  const click = async (name: string) => {
+    await act(async () => { button(name)!.click(); await flush(); });
+  };
+
+  it("explains a failed graph and refreshes status without resubmitting the occupied slot", async () => {
+    getStatus.mockResolvedValue(failedStatus);
+    const root = await mount();
+    try {
+      expect(host.textContent).toContain("概念图未通过校验");
+      expect(host.textContent).not.toContain("CONCEPT_GRAPH_INVALID");
+      expect(host.textContent).toContain("不会重新生成");
+      expect(button("request")).toBeNull();
+      await click("refresh");
+      expect(getStatus).toHaveBeenCalledTimes(2);
+      expect(requestGeneration).not.toHaveBeenCalled();
+      expect(button("request")).toBeNull();
+    } finally { await act(async () => root.unmount()); }
+  });
+
+  it("reconciles a lost POST reply with a published graph and sends only once on double click", async () => {
+    getStatus.mockResolvedValueOnce(absentStatus).mockResolvedValue(publishedStatus);
+    requestGeneration.mockRejectedValueOnce(new Error("private transport details"));
+    const root = await mount();
+    try {
+      await click("request");
+      const confirm = button("confirm-send")!;
+      await act(async () => { confirm.click(); confirm.click(); await flush(); });
+      expect(requestGeneration).toHaveBeenCalledTimes(1);
+      expect(host.textContent).toContain("证据支撑的概念");
+      expect(host.textContent).not.toContain("private transport details");
+      expect(button("confirm-send")).toBeNull();
+    } finally { await act(async () => root.unmount()); }
+  });
+
+  it("requires a fresh eligible read and new confirmation after an uncertain submission", async () => {
+    requestGeneration.mockRejectedValueOnce(new Error("private failure"));
+    getStatus.mockResolvedValueOnce(absentStatus).mockRejectedValueOnce(new Error("private status"));
+    const root = await mount();
+    try {
+      await click("request");
+      await click("confirm-send");
+      expect(button("confirm-send")).toBeNull();
+      expect(button("request")).toBeNull();
+      expect(host.textContent).not.toContain("private");
+      await click("refresh");
+      expect(button("request")?.disabled).toBe(false);
+      expect(button("confirm-send")).toBeNull();
+      expect(requestGeneration).toHaveBeenCalledTimes(1);
+    } finally { await act(async () => root.unmount()); }
+  });
+
+  it("resumes a pending operation on reopen and reads its terminal status without POST", async () => {
+    getStatus.mockResolvedValueOnce(pendingStatus).mockResolvedValue(failedStatus);
+    getOperation.mockResolvedValue(failedStatus.operation!);
+    const root = await mount();
+    try {
+      expect(getOperation).toHaveBeenCalledWith(taskId, operation.operationId);
+      expect(host.textContent).toContain("概念图未通过校验");
+      expect(button("cancel")).toBeNull();
+      expect(requestGeneration).not.toHaveBeenCalled();
+    } finally { await act(async () => root.unmount()); }
+  });
+
+  it("ignores a late POST reply after switching tasks", async () => {
+    let finish!: (value: MediaConceptOperation) => void;
+    requestGeneration.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    const root = await mount();
+    try {
+      await click("request");
+      await click("confirm-send");
+      const next = { ...task, taskId: `media_task_${"2".repeat(32)}` };
+      getStatus.mockResolvedValue({ ...absentStatus, taskId: next.taskId,
+        expectedInput: { ...absentStatus.expectedInput!, taskId: next.taskId } });
+      await act(async () => { root.render(<MediaConceptSurface task={next} projection={null} />); await flush(); });
+      expect(button("request")?.disabled).toBe(false);
+      await act(async () => { finish(operation); await flush(); });
+      expect(getStatus).toHaveBeenCalledTimes(2);
+      expect(getOperation).not.toHaveBeenCalled();
+      expect(button("confirm-send")).toBeNull();
+    } finally { await act(async () => root.unmount()); }
+  });
 
   it("offers an EXPLICIT confirmation before ONE generation", async () => {
     const root = await mount();
@@ -433,10 +531,9 @@ describe("the concept graph surface", () => {
       // evidence link and no player call.
       expect(host.querySelector("[data-evidence-return-id]")).toBeNull();
       expect(host.querySelector("[data-seek-origin='mindmap_node']")).toBeNull();
-      const buttons = [...host.querySelectorAll(".media-concept-accessible button")];
-      const concept = buttons.find((button) => button.textContent?.includes("证据支撑的概念")) as HTMLButtonElement;
-      expect(concept).toBeTruthy();
-      await act(async () => { concept.dispatchEvent(new MouseEvent("click", { bubbles: true })); await flush(); });
+      expect(host.textContent).not.toContain("证据支撑的概念");
+      expect(host.querySelector("[data-concept-entity-id]")).toBeNull();
+      expect(host.querySelector("[data-testid='media-concept-save-layout']")).toBeNull();
       expect(host.querySelector("[data-testid='media-concept-seek-status']")).toBeNull();
       expect(window.location.hash).toBe("");
     } finally { await act(async () => root.unmount()); }

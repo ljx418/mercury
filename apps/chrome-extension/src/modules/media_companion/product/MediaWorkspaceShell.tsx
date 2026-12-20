@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AutomaticUnderstanding, preference as readingPreference } from "./AutomaticUnderstanding";
+import { BriefHighlights } from "./BriefHighlights";
+import { friendlyFailure } from "../MediaCompanionLaunchCard";
+import { ThemeToggle } from "../../../styles/theme";
 import {
   askMediaOutlineTask,
   createMediaOutlineExport,
@@ -77,10 +81,17 @@ function useMediaHash(): string {
   return typeof window === "undefined" ? "" : window.location.hash;
 }
 
-function mediaBackPath(route: MediaWorkspaceRoute | null): { href: string; label: string } {
-  if (!route || route.kind === "task_library") return { href: "#/", label: "返回 Navia" };
-  if (route.kind === "task_overview") return { href: "#/media/tasks", label: "返回视频任务" };
-  return { href: mediaTaskPath(route.taskId), label: "返回任务概览" };
+function mediaBackPath(route: MediaWorkspaceRoute | null): { href: string; label: string } | null {
+  if (!route || route.kind === "task_library") return null;
+  if (route.kind === "task_overview") return { href: "#/media/tasks", label: "← 返回视频任务" };
+  return { href: mediaTaskPath(route.taskId), label: "← 返回任务概览" };
+}
+
+function formatExportBytes(value: number): string {
+  if (!Number.isFinite(value) || value < 0) return "0 B";
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+  return `${(value / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 function restoreEvidenceFocus(binding: EvidenceReturnBinding): void {
@@ -261,7 +272,9 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
         if (!cancelled) {
           setComprehensionLoading(false);
           setError(failure instanceof Error ? failure.message : "媒体任务读取失败");
-          if (route.kind !== "task_library") pollTimer = window.setTimeout(() => void read(false), 3000);
+          if (route.kind !== "task_library" && !(failure instanceof RuntimeRequestError && failure.httpStatus === 409)) {
+            pollTimer = window.setTimeout(() => void read(false), 3000);
+          }
         }
       } finally {
         if (initial && !cancelled) setLoading(false);
@@ -372,7 +385,13 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
           return;
         }
         timer = window.setTimeout(() => void poll(), 500);
-      } catch {
+      } catch (failure) {
+        if (cancelled || displayScopeRef.current !== scope) return;
+        if (failure instanceof RuntimeRequestError && failure.httpStatus === 409) {
+          setDisplayOperationId(null);
+          setDisplayWorkspace((current) => current ? { ...current, display: { ...current.display, state: "unavailable" } } : current);
+          return;
+        }
         // A failed poll never changes the semantic result of the task; the
         // operation is left to the runtime.
         if (!cancelled && displayScopeRef.current === scope) timer = window.setTimeout(() => void poll(), 3000);
@@ -443,26 +462,37 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
       <a className="media-product-brand" href="#/media/tasks"><span aria-hidden="true">N</span><strong>Navia Media</strong></a>
       <a data-testid="media-route-task-library" className={route?.kind === "task_library" ? "active" : ""} href="#/media/tasks">视频任务</a>
       {visibleTask ? <TaskNavigation task={visibleTask} active={route?.kind ?? "task_overview"} /> : null}
-      <small>知识导入将在 V4 提供</small>
+      <div className="media-product-nav-footer">
+        <ThemeToggle />
+        <small>知识导入将在 V4 提供</small>
+      </div>
     </aside>
     <main className="media-product-main">
-      <header className="media-product-header"><div><a className="media-product-back" href={back.href}>{back.label}</a><p>MEDIA COMPANION</p><h1>{title}</h1></div><span className={`media-runtime-beacon ${runtimeConnected ? "is-online" : "is-connecting"}`}>{runtimeConnected ? "本机伴侣已连接" : "正在连接本机伴侣"}</span></header>
-      <details className="media-runtime-details"><summary>连接与运行状态</summary><LocalRuntimeAccess title="本机 Runtime 安全会话" onChange={(change) => { if (change.status !== "connected") setReadScope(null); setRuntimeConnected(change.status === "connected"); }} /></details>
+      <header className="media-product-header">
+        <div>
+          {back ? <a className="media-product-back" href={back.href}>{back.label}</a> : null}
+          <h1>{title}</h1>
+        </div>
+        <div className="media-product-header-right">
+          <span className={`media-runtime-beacon ${runtimeConnected ? "is-online" : "is-connecting"}`}>{runtimeConnected ? "本机伴侣已连接" : "正在连接本机伴侣"}</span>
+        </div>
+      </header>
+      <details className={`media-runtime-details${runtimeConnected ? " is-connected" : ""}`}><summary>连接与运行状态</summary><LocalRuntimeAccess title="本机 Runtime 安全会话" onChange={(change) => { if (change.status !== "connected") setReadScope(null); setRuntimeConnected(change.status === "connected"); }} /></details>
       {!runtimeConnected ? <section className="media-product-loading" role="status">本机伴侣未连接，历史任务内容已暂时隐藏；连接恢复后将重新读取当前任务。</section> : null}
       {!resolution.ok ? <Recovery title="无法打开该媒体页面" detail={resolution.attemptedPath} /> : null}
       {currentScope && loading ? <section className="media-product-loading" role="status">正在从本机 Runtime 恢复任务权威状态…</section> : null}
       {currentScope && error ? <Recovery title="无法读取该媒体任务" detail={error} /> : null}
       {visibleTask?.policyContext?.status === "historical" ? <p className="media-legacy-notice" role="status">历史授权结果：仅供查看，不会作为当前授权下的新任务证据。</p> : null}
       {currentScope && !loading && !error && route?.kind === "task_library" ? <TaskLibrary tasks={tasks} /> : null}
-      {currentScope && !loading && !error && route && route.kind !== "task_library" && !visibleTask && visibleAcquisition ? <section className="media-task-overview" role="status"><div className="media-task-state"><span>{visibleAcquisition.state}</span><strong>{sourceLabel(visibleAcquisition.sourceIdentity)}</strong></div><p>{["blocked", "failed", "cancelled"].includes(visibleAcquisition.state) ? `采集已停止：${visibleAcquisition.failureCode ?? visibleAcquisition.state}` : "正在处理当前视频；大纲尚未发布，页面会在同一任务完成后自动更新。"}</p></section> : null}
+      {currentScope && !loading && !error && route && route.kind !== "task_library" && !visibleTask && visibleAcquisition ? <section className="media-task-overview" role="status"><div className="media-task-state"><span>{visibleAcquisition.state}</span><strong>{sourceLabel(visibleAcquisition.sourceIdentity)}</strong></div><p>{["blocked", "failed", "cancelled"].includes(visibleAcquisition.state) ? visibleAcquisition.state === "cancelled" ? "已取消采集。" : friendlyFailure(visibleAcquisition.failureCode ?? "unknown") : "正在处理当前视频；大纲尚未发布，页面会在同一任务完成后自动更新。"}</p>{visibleAcquisition.failureCode && <details><summary>诊断信息</summary><code>{visibleAcquisition.failureCode}</code></details>}</section> : null}
       {currentScope && !loading && !error && comprehensionLoading && visibleTask ? <section className="media-product-loading" role="status">正在读取当前任务的理解结果…</section> : null}
-      {currentScope && !loading && !error && route && route.kind !== "task_library" && visibleTask && visibleComprehension && visibleTask.policyContext?.status !== "historical" ? <ComprehensionQualityControl task={visibleTask} projection={visibleComprehension} onUpdate={(value) => {
-        if (displayWorkspace?.semanticState !== "current") {
+      {currentScope && !loading && !error && route && route.kind !== "task_library" && visibleTask && visibleComprehension && visibleTask.policyContext?.status !== "historical" ? <ComprehensionQualityControl key={visibleTask.taskId + visibleTask.revision} task={visibleTask} projection={visibleComprehension} onUpdate={(value, observed) => {
+        if (observed || displayWorkspace?.semanticState !== "current") {
           setComprehension((current) => current?.task.taskId === value.task.taskId && current.task.taskRevision === value.task.taskRevision ? value : current);
         }
         // The display request is an EXPLICIT product action after a
         // successful synthesis. A refresh or a read never triggers it.
-        void requestDisplayGeneration(visibleTask.taskId);
+        if (!observed) void requestDisplayGeneration(visibleTask.taskId);
       }} /> : null}
       {currentScope && !loading && !error && !comprehensionLoading && route && route.kind !== "task_library" && visibleTask ? <TaskRouteContent route={route} task={visibleTask} comprehension={visibleComprehension} selectedChapterId={selection.chapterId} displayBinding={visibleDisplayBinding} mode={mode} /> : null}
     </main>
@@ -472,9 +502,13 @@ export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspace
 function ComprehensionQualityControl({ task, projection, onUpdate }: {
   task: MediaOutlineTask;
   projection: MediaComprehensionProjection;
-  onUpdate: (value: MediaComprehensionProjection) => void;
+  onUpdate: (value: MediaComprehensionProjection, observed?: boolean) => void;
 }) {
+  const [manualDisabled, setManualDisabled] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  useEffect(() => {
+    if (manualDisabled) setConfirming(false);
+  }, [manualDisabled]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [style, setStyle] = useState<MediaSynthesisStyle>(projection.quality?.style ?? "structured");
@@ -509,9 +543,13 @@ function ComprehensionQualityControl({ task, projection, onUpdate }: {
     return () => { document.removeEventListener("keydown", onKeyDown); openerRef.current?.focus(); };
   }, [confirming]);
   const run = async () => {
+    if (manualDisabled || readingPreference() === "local" || busyRef.current) {
+      setConfirming(false);
+      return;
+    }
     setBusy(true); setError(null);
     try {
-      onUpdate(await synthesizeMediaWorkspaceComprehension(task.taskId, task.revision, style));
+      onUpdate(await synthesizeMediaWorkspaceComprehension(task.taskId, task.revision, style, {firstOnly: !grounded}));
       setConfirming(false);
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "高质量理解生成失败");
@@ -519,7 +557,9 @@ function ComprehensionQualityControl({ task, projection, onUpdate }: {
   };
   return <section className={`media-quality-control ${grounded ? "ready" : "preview"}`} data-testid="media-quality-control" data-quality-mode={grounded ? "grounded_model" : "local_extract_only"}>
     <div><strong>{grounded ? `高质量${projection.quality?.styleRisk?.label ?? "结构化"}理解` : "本地提取预览"}</strong><p>{grounded ? `已根据全片派生文本建立章节、逻辑关系和证据引用。${projection.quality?.styleRisk?.riskDescription ?? "仍需人工抽查。"}` : "当前结果只做本地切分和摘录，可能出现章节失真、回答无关或概括不足。"}</p></div>
-    <button type="button" ref={openerRef} onClick={() => setConfirming(true)}>{grounded ? "更换结果风格" : "生成高质量图文大纲"}</button>
+    <AutomaticUnderstanding taskId={task.taskId} revision={task.revision} grounded={grounded}
+      onState={setManualDisabled} onResult={onUpdate} manualFailed={error !== null} />
+    <button type="button" ref={openerRef} disabled={manualDisabled} onClick={() => setConfirming(true)}>{grounded ? "更换结果风格" : "生成高质量图文大纲"}</button>
     {grounded ? <span>{projection.authorization.modelId}</span> : null}
     {confirming ? <div ref={dialogRef} className="media-synthesis-dialog" role="dialog" aria-modal="true" aria-labelledby="media-synthesis-title">
       <div><h2 id="media-synthesis-title">允许本次视频进行结构化理解？</h2><p>将发送带时间戳的派生字幕、OCR/画面描述和随机证据 ID 到已验证模型。不会发送 Cookie、原始音视频、截图二进制或本地路径。</p><label htmlFor="media-synthesis-style">结果风格</label><select id="media-synthesis-style" value={style} onChange={(event) => setStyle(event.target.value as MediaSynthesisStyle)} disabled={busy}><option value="structured">结构化（推荐，风险最低）</option><option value="concise">精简（可能遗漏次要信息）</option><option value="detailed">详细（内容更长、可能冗余）</option><option value="tutorial">教程（仅适合操作型视频）</option></select><p>风格只改变组织和篇幅，不改变证据来源。模型输出会经过证据 ID、时间范围和字段校验；失败不会覆盖当前结果。</p>{busy ? <p className="media-live-progress" role="status"><span aria-hidden="true" />正在分析全片证据 · {elapsed} 秒</p> : null}{error ? <p role="alert">{error}</p> : null}<div><button type="button" onClick={() => void run()} disabled={busy}>{busy ? `正在理解 · ${elapsed}s` : "允许并生成"}</button><button type="button" onClick={() => setConfirming(false)} disabled={busy}>取消</button></div></div>
@@ -576,9 +616,13 @@ function MediaTaskOverview({ task, comprehension }: { task: MediaOutlineTask; co
   const groundedClaims = comprehension?.grounded?.claims ?? [];
   const limited = comprehension?.quality?.status === "limited";
   return <section className="media-task-overview media-overview-report">
-    <div className="media-task-state"><span>{task.state}</span><strong>{sourceLabel(task.sourceIdentity)}</strong><small>rev {task.revision} · {task.knowledgeImportStatus}</small></div>
+    <div className="media-task-state">
+      <span>{task.state === "ready" ? "已就绪" : task.state}</span>
+      <strong>{sourceLabel(task.sourceIdentity)}</strong>
+      <small>版本 v{task.revision}</small>
+    </div>
     <header className="media-overview-hero">
-      <p>VIDEO BRIEF</p>
+      <p>视频摘要</p>
       <h2>{outline.title}</h2>
       <div>{outline.summary}</div>
       {comprehension?.grounded?.brief.origin ? <small
@@ -589,10 +633,11 @@ function MediaTaskOverview({ task, comprehension }: { task: MediaOutlineTask; co
           : "由模型直接生成"}</small> : null}
     </header>
     {comprehension ? <>
+      <BriefHighlights task={task} projection={comprehension} />
       {limited ? <div className="media-grounded-limited" role="status"><strong>证据覆盖受限</strong><span>当前结果不能代表完整视频理解。</span><small>{comprehension.quality?.failureCodes?.join(" · ")}</small></div> : null}
       <section className="media-overview-structure" aria-labelledby="media-overview-structure-title"><h3 id="media-overview-structure-title">视频结构</h3><ol>{comprehension.outline.chapters.map((chapter) => <li key={chapter.chapterId}><a href={mediaChapterPath(task.taskId, chapter.chapterId)}><time>{formatTime(chapter.startMs)}</time><span><strong>{chapter.title}</strong><small>{chapter.thesis}</small></span></a></li>)}</ol></section>
       <section className="media-overview-evidence" aria-labelledby="media-overview-evidence-title"><h3 id="media-overview-evidence-title">主要表达与关键依据</h3><div>{groundedClaims.length > 0 ? groundedClaims.map((claim) => <article key={claim.claimId}><strong>{claim.text}</strong><p>{claim.regions.map((region) => ({ opening: "开篇", middle: "中段", ending: "结尾" })[region]).join(" · ")}</p><a data-evidence-return-id={claim.evidenceIds[0]} onClick={() => recordEvidenceReturn(task.taskId, claim.evidenceIds[0], claim.claimId)} href={`#/media/tasks/${task.taskId}/evidence/${claim.evidenceIds[0]}`}>查看 {claim.evidenceIds.length} 条直接证据</a></article>) : comprehension.outline.chapters.slice(0, 6).map((chapter) => <article key={chapter.chapterId}><strong>{chapter.title}</strong><p>{chapter.keyPoints.slice(0, 2).join("；")}</p><small>{chapter.evidenceIds.length} 条证据 · {formatTime(chapter.startMs)}–{formatTime(chapter.endMs)}</small></article>)}</div></section>
-      <details className="media-overview-transcript"><summary><span>按时间查看识别文字</span><small>{transcript.length} 段 · 当前为单轨识别，未启用多人声纹分离</small></summary><ol>{transcript.map((item) => <li key={item.evidenceId}><time>{formatTime(item.timestampStartMs)}–{formatTime(item.timestampEndMs)}</time><strong>说话人（单轨）</strong><p>{item.excerpt}</p></li>)}</ol></details>
+      <details className="media-overview-transcript"><summary><span>按时间查看识别文字</span><small>{transcript.length} 段 · 单轨语音识别（未启用多人声纹分离）</small></summary><ol>{transcript.map((item) => <li key={item.evidenceId}><div className="media-transcript-time-col"><time>{formatTime(item.timestampStartMs)}–{formatTime(item.timestampEndMs)}</time><SeekButton task={task} timestampMs={item.timestampStartMs} origin="timeline" label="定位" /></div><p>{item.excerpt}</p></li>)}</ol></details>
     </> : <p className="media-legacy-notice">该历史任务尚无新版理解投影；重新分析后可查看章节结构与时间戳文字。</p>}
     <div className="media-overview-actions"><a className="primary-link" href={mediaTaskPath(task.taskId, "outline")}>查看图文大纲</a><a href={mediaTaskPath(task.taskId, "timeline")}>打开证据时间线</a><a href={mediaTaskPath(task.taskId, "mindmap")}>打开逻辑导图</a></div>
   </section>;
@@ -615,7 +660,25 @@ function EvidenceView({ task, evidence }: { task: MediaOutlineTask; evidence: No
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [task.taskId, evidence.evidenceId]);
-  return <section className="media-evidence-view" data-evidence-kind={evidence.kind} data-testid="media-evidence-view" tabIndex={-1}><a className="media-evidence-back" href={returnHash} title="Esc 返回证据来源" onClick={() => { if (binding && binding.taskId === task.taskId && binding.evidenceId === evidence.evidenceId) restoreEvidenceFocus(binding); }}>← 返回证据来源</a><h2>证据详情</h2><p className="media-evidence-kind">{evidenceKindLabel(evidence.kind)}</p>{"excerpt" in evidence ? <div className="media-evidence-excerpt"><strong>证据摘录</strong><p>{evidence.excerpt}</p><small>仅展示摘录；请跳回原片核对完整上下文。</small></div> : null}{evidence.kind === "frame" && "thumbnailAvailable" in evidence && evidence.thumbnailAvailable ? <FrameThumbnail taskId={task.taskId} evidenceId={evidence.evidenceId} alt={`视频画面 ${formatTime(evidence.timestampStartMs)}`} /> : null}<dl><div><dt>类型</dt><dd>{evidence.kind}</dd></div><div><dt>来源</dt><dd>B站当前分P · Runtime 私有证据</dd></div><div><dt>时间</dt><dd>{formatTime(evidence.timestampStartMs)} - {formatTime(evidence.timestampEndMs)}</dd></div><div><dt>内容哈希</dt><dd><code>{evidence.contentSha256}</code></dd></div><div><dt>证据 ID</dt><dd><code>{evidence.evidenceId}</code></dd></div><div><dt>反跳状态</dt><dd>通过当前页面 adapter 校验并回读播放器</dd></div></dl><SeekButton task={task} timestampMs={evidence.timestampStartMs} origin="evidence_drawer" label="跳回播放器" /></section>;
+  return <section className="media-evidence-view" data-evidence-kind={evidence.kind} data-testid="media-evidence-view" tabIndex={-1}>
+    <a className="media-evidence-back" href={returnHash} title="Esc 返回证据来源" onClick={() => { if (binding && binding.taskId === task.taskId && binding.evidenceId === evidence.evidenceId) restoreEvidenceFocus(binding); }}>← 返回证据来源</a>
+    <div className="media-evidence-header-row">
+      <div>
+        <h2>证据详情</h2>
+        <div className="media-evidence-meta-pills">
+          <span className="media-evidence-kind">{evidenceKindLabel(evidence.kind)}</span>
+          <time className="media-evidence-time">{formatTime(evidence.timestampStartMs)} – {formatTime(evidence.timestampEndMs)}</time>
+        </div>
+      </div>
+      <SeekButton task={task} timestampMs={evidence.timestampStartMs} origin="evidence_drawer" label="跳回播放器" />
+    </div>
+    {"excerpt" in evidence ? <div className="media-evidence-excerpt"><strong>证据摘录</strong><p>{evidence.excerpt}</p><small>仅展示摘录；请跳回原片核对完整上下文。</small></div> : null}
+    {evidence.kind === "frame" && "thumbnailAvailable" in evidence && evidence.thumbnailAvailable ? <FrameThumbnail taskId={task.taskId} evidenceId={evidence.evidenceId} alt={`视频画面 ${formatTime(evidence.timestampStartMs)}`} /> : null}
+    <details className="media-tech-details">
+      <summary>技术与校验详情</summary>
+      <dl><div><dt>类型</dt><dd>{evidence.kind}</dd></div><div><dt>来源</dt><dd>B站当前分P · Runtime 私有证据</dd></div><div><dt>时间</dt><dd>{formatTime(evidence.timestampStartMs)} - {formatTime(evidence.timestampEndMs)}</dd></div><div><dt>内容哈希</dt><dd><code>{evidence.contentSha256}</code></dd></div><div><dt>证据 ID</dt><dd><code>{evidence.evidenceId}</code></dd></div><div><dt>反跳状态</dt><dd>通过当前页面 adapter 校验并回读播放器</dd></div></dl>
+    </details>
+  </section>;
 }
 
 function SeekButton({ task, timestampMs, origin, label }: { task: MediaOutlineTask; timestampMs: number; origin: MediaJumpbackOrigin; label: string }) {
@@ -684,7 +747,7 @@ function MediaExportPanel({ task }: { task: MediaOutlineTask }) {
     } catch (failure) { setError(failure instanceof Error ? failure.message : "本地导出失败"); }
     finally { setBusy(null); }
   };
-  return <section className="media-export-view"><h2>本地导出</h2><p>导出不会写入知识库。知识导入将在 V4 提供。</p><div className="media-export-actions"><button type="button" data-testid="media-export-json" disabled={busy !== null} onClick={() => void run("json_bundle")}>导出 JSON</button><button type="button" data-testid="media-export-zip" disabled={busy !== null} onClick={() => void run("markdown_zip")}>导出 Markdown ZIP</button></div>{busy ? <p role="status">正在生成本地文件…</p> : null}{error ? <p role="alert">{error}</p> : null}{manifests.map((manifest) => <article key={manifest.exportId} data-export-format={manifest.format}><strong>{manifest.filename}</strong><span>{manifest.byteLength} bytes · {manifest.memberIndex.length} 项</span><code>{manifest.artifactSha256}</code><small>knowledgeImportStatus: deferred_to_v4</small></article>)}</section>;
+  return <section className="media-export-view"><h2>本地导出</h2><p>导出不会写入知识库。知识导入将在 V4 提供。</p><div className="media-export-actions"><button type="button" data-testid="media-export-json" disabled={busy !== null} onClick={() => void run("json_bundle")}>导出 JSON</button><button type="button" data-testid="media-export-zip" disabled={busy !== null} onClick={() => void run("markdown_zip")}>导出 Markdown ZIP</button></div>{busy ? <p role="status">正在生成本地文件…</p> : null}{error ? <p role="alert">{error}</p> : null}{manifests.map((manifest) => <article key={manifest.exportId} data-export-format={manifest.format}><strong>{manifest.filename}</strong><span>{formatExportBytes(manifest.byteLength)} · 包含 {manifest.memberIndex.length} 项内容</span><details className="media-tech-details"><summary>校验摘要</summary><code>{manifest.artifactSha256}</code><small>知识库导入将在 V4 提供</small></details></article>)}</section>;
 }
 
 function EvidenceLinks({ taskId, ids, originKey }: { taskId: string; ids: string[]; originKey: string }) {

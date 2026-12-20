@@ -144,6 +144,9 @@ describe("AsrModelSettingsPanel", () => {
 
   it("shows requested/effective models, fallback and quality boundary", async () => {
     const mounted = await renderPanel(async (url) => response(url.endsWith("/catalog") ? catalog : selection));
+    expect(mounted.container.querySelector("select")).toBeNull();
+    expect(mounted.container.textContent).toContain("当前本机伴侣不支持选择转写设备");
+    expect(mounted.container.textContent).not.toContain("上次转写实际设备");
     expect(mounted.container.textContent).toContain("8 核 CPU · 8.0 GiB 内存 · 无需 GPU");
     expect(mounted.container.textContent).toContain("faster-whisper-small");
     expect(mounted.container.textContent).toContain("faster-whisper-tiny");
@@ -159,6 +162,60 @@ describe("AsrModelSettingsPanel", () => {
     expect(baselineCard.textContent).toContain("V3 本地转写基线");
     expect(baselineCard.textContent).toContain("Linux 252 MiB · Windows 249 MiB");
     expect((Array.from(baselineCard.querySelectorAll("button")).find((item) => item.textContent === "安装后可选") as HTMLButtonElement).disabled).toBe(true);
+    await act(async () => mounted.root.unmount());
+  });
+
+  it("patches only the device preference and refreshes the last actual device independently", async () => {
+    const requests: Array<{ method?: string; body?: BodyInit | null }> = [];
+    const mounted = await renderPanel(async (url, init) => {
+      if (url.endsWith("/catalog")) return response(catalog);
+      if (!url.endsWith("/v1/asr/settings")) throw new Error("Unexpected endpoint");
+      requests.push({ method: init?.method, body: init?.body });
+      if (requests.length === 1) return response({ ...selection, devicePreference: "auto", lastDevice: null });
+      if (init?.method === "PATCH") {
+        return response({ ...selection, devicePreference: "cuda", lastDevice: "cpu", deviceFallbackReason: "显存不足，已使用 CPU。" });
+      }
+      return response({ ...selection, devicePreference: "cuda", lastDevice: "cuda", deviceFallbackReason: null });
+    });
+    const panel = mounted.container.querySelector<HTMLElement>('section[aria-label="转写设备"]')!;
+    const select = panel.querySelector("select")!;
+    expect(Array.from(select.options, option => option.value)).toEqual(["auto", "cpu", "cuda"]);
+    expect(select.value).toBe("auto");
+    expect(panel.textContent).toContain("上次转写实际设备：暂无记录");
+
+    await act(async () => {
+      select.value = "cuda";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(select.value).toBe("cuda");
+    expect(panel.textContent).toContain("上次转写实际设备：CPU");
+    expect(panel.textContent).toContain("显存不足，已使用 CPU。");
+
+    await act(async () => { panel.querySelector("button")!.click(); });
+    expect(panel.textContent).toContain("上次转写实际设备：CUDA");
+    expect(panel.textContent).not.toContain("设备回退原因");
+    expect(requests).toEqual([
+      { method: "GET", body: undefined },
+      { method: "PATCH", body: JSON.stringify({ devicePreference: "cuda" }) },
+      { method: "GET", body: undefined }
+    ]);
+    await act(async () => mounted.root.unmount());
+  });
+
+  it("keeps the confirmed preference when a device change fails", async () => {
+    const mounted = await renderPanel(async (url, init) => {
+      if (url.endsWith("/catalog")) return response(catalog);
+      if (init?.method === "PATCH") return response(null, 503);
+      return response({ ...selection, devicePreference: "auto", lastDevice: "cpu" });
+    });
+    const select = mounted.container.querySelector("select")!;
+    await act(async () => {
+      select.value = "cpu";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(select.value).toBe("auto");
+    expect(select.disabled).toBe(false);
+    expect(mounted.container.textContent).toContain("未能确认设备偏好");
     await act(async () => mounted.root.unmount());
   });
 

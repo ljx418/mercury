@@ -5,10 +5,12 @@ import {
   getAsrModelInstallation,
   getAsrSettings,
   importAsrModelPackage,
+  patchAsrDevicePreference,
   patchAsrSettings,
   startAsrModelInstallation,
   uninstallAsrModel,
   type AsrCatalog,
+  type AsrDevicePreference,
   type AsrInstallationJob,
   type AsrModelDescriptor,
   type AsrSelection,
@@ -223,6 +225,7 @@ type Props = { runtimeStatus: RuntimeStatus };
 export function AsrModelSettingsPanel({ runtimeStatus }: Props) {
   const [catalog, setCatalog] = useState<AsrCatalog | null>(null);
   const [selection, setSelection] = useState<AsrSelection | null>(null);
+  const [deviceMessage, setDeviceMessage] = useState("");
   const [job, setJob] = useState<AsrInstallationJob | null>(null);
   const [message, setMessage] = useState("正在读取本地 ASR 配置...");
   const [loading, setLoading] = useState(false);
@@ -252,6 +255,25 @@ export function AsrModelSettingsPanel({ runtimeStatus }: Props) {
   }
 
   useEffect(() => { void refresh(); }, [runtimeStatus]);
+
+  async function updateDevice(preference?: AsrDevicePreference) {
+    if (loading || runtimeStatus !== "online") return;
+    setLoading(true);
+    setDeviceMessage("");
+    try {
+      const next = preference === undefined
+        ? await getAsrSettings()
+        : await patchAsrDevicePreference(preference);
+      setSelection(next);
+      setDeviceMessage(preference === undefined
+        ? "设备状态已刷新。"
+        : next.devicePreference === preference ? "设备偏好已保存。" : "未能确认设备偏好，请刷新。");
+    } catch {
+      setDeviceMessage(preference === undefined ? "设备状态刷新失败。" : "未能确认设备偏好，请刷新。");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
     if (!job || TERMINAL_STATES.has(job.state)) return;
@@ -419,6 +441,36 @@ export function AsrModelSettingsPanel({ runtimeStatus }: Props) {
         <div><dt>实际生效</dt><dd data-testid="asr-effective-model">{asrEffectiveModelLabel(selection?.effectiveModelId ?? null, selection?.requestedModelId ?? null)}</dd></div>
         <div><dt>Fallback</dt><dd>{selection?.fallbackActive ? `已启用：${selection.fallbackReason}` : "未启用"}</dd></div>
       </dl>
+
+      {selection && runtimeStatus === "online" ? (
+        <section aria-label="转写设备">
+          <div className="asr-model-actions">
+            {selection.devicePreference !== undefined ? (
+              <label>转写设备偏好{" "}
+                <select
+                  value={selection.devicePreference}
+                  disabled={loading}
+                  onChange={(event) => void updateDevice(event.currentTarget.value as AsrDevicePreference)}
+                >
+                  <option value="auto">自动</option>
+                  <option value="cpu">CPU</option>
+                  <option value="cuda">CUDA</option>
+                </select>
+              </label>
+            ) : <span className="muted">当前本机伴侣不支持选择转写设备。</span>}
+            <button type="button" className="secondary" disabled={loading} onClick={() => void updateDevice()}>
+              刷新设备状态
+            </button>
+          </div>
+          <div role="status">
+            {selection.lastDevice !== undefined ? (
+              <p>上次转写实际设备：{selection.lastDevice?.toUpperCase() ?? "暂无记录"}</p>
+            ) : null}
+            {selection.deviceFallbackReason ? <p>设备回退原因：{selection.deviceFallbackReason}</p> : null}
+            {deviceMessage ? <p className="muted">{deviceMessage}</p> : null}
+          </div>
+        </section>
+      ) : null}
 
       <div className="asr-model-list" aria-busy={loading}>
         {(catalog?.models ?? []).map((model) => {

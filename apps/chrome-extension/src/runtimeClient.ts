@@ -167,12 +167,17 @@ export type AsrCatalog = {
   lowResourceBaseline: { cpuCores: number; ramBytes: number; gpuRequired: boolean };
 };
 
+export type AsrDevicePreference = "auto" | "cpu" | "cuda";
+
 export type AsrSelection = {
   schemaVersion: "v3-asr-selection/v1";
   requestedModelId: string;
   effectiveModelId: string | null;
   fallbackActive: boolean;
   fallbackReason: string | null;
+  devicePreference?: AsrDevicePreference;
+  lastDevice?: "cpu" | "cuda" | null;
+  deviceFallbackReason?: string | null;
   updatedAt: string;
 };
 
@@ -1284,11 +1289,24 @@ export function getMediaWorkspaceComprehension(taskId: string, revision: number)
   ).then((value) => value.projection);
 }
 
-export function synthesizeMediaWorkspaceComprehension(taskId: string, expectedRevision: number, style: MediaSynthesisStyle) {
+export type MediaSynthesisStatus = {
+  budgetExhausted?: boolean;
+  state: "eligible" | "pending" | "published" | "blocked" | "unavailable";
+  recipient: {providerId: string; modelId: string; providerConfigSha256: string} | null;
+};
+
+export function getMediaSynthesisStatus(taskId: string, revision: number) {
+  return privilegedMediaJson<{status: MediaSynthesisStatus}>(
+    `/v1/media/tasks/${encodeURIComponent(taskId)}/comprehension/synthesis-status?revision=${revision}`, "GET"
+  ).then(value => value.status);
+}
+
+export function synthesizeMediaWorkspaceComprehension(taskId: string, expectedRevision: number, style: MediaSynthesisStyle, options?: {automaticRecipient: string} | {firstOnly: boolean}) {
   return privilegedMediaJson<{ projection: MediaComprehensionProjection }>(
     `/v1/media/tasks/${encodeURIComponent(taskId)}/comprehension/synthesize`,
     "POST",
-    { expectedRevision, consent: true, style }
+    { expectedRevision, consent: true, style, ...(options && "automaticRecipient" in options
+      ? {automatic: true, providerConfigSha256: options.automaticRecipient} : options?.firstOnly ? {firstOnly: true} : {}) }
   ).then((value) => value.projection);
 }
 
@@ -2095,6 +2113,18 @@ export async function getAsrCatalog(): Promise<AsrCatalog> {
   return unwrapApiResponse(await runtimeJson<AsrCatalog>({ path: "/v1/asr/catalog" }));
 }
 
+export const mediaDependencyTransport = {
+  async get<T>(path: string) {
+    return privilegedMediaJson<T>(path, "GET");
+  },
+  async post<T>(path: string, body: unknown) {
+    return privilegedMediaJson<T>(path, "POST", body);
+  },
+  async delete<T>(path: string) {
+    return privilegedMediaJson<T>(path, "DELETE");
+  }
+};
+
 export async function getAsrSettings(): Promise<AsrSelection> {
   return unwrapApiResponse(await runtimeJson<AsrSelection>({ path: "/v1/asr/settings" }));
 }
@@ -2105,6 +2135,15 @@ export async function patchAsrSettings(requestedModelId: string): Promise<AsrSel
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: { requestedModelId }
+  }));
+}
+
+export async function patchAsrDevicePreference(devicePreference: AsrDevicePreference): Promise<AsrSelection> {
+  return unwrapApiResponse(await runtimeJson<AsrSelection>({
+    path: "/v1/asr/settings",
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: { devicePreference }
   }));
 }
 

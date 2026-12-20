@@ -5404,3 +5404,269 @@ body {
   z-index: 31;
   max-height: min(50vh, 360px);
 }
+
+/* ============================================================================
+ * V3-UX-002 D1 & D2: Unified Design Tokens, Compact Companion Dock,
+ * Structured Settings Cards & Full Dark Theme Parity
+ * ========================================================================== */
+
+.topbar-session-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.media-companion-dock {
+  display: grid;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.media-launch-heading-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.media-launch-workspace-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--nv-brand, #066356);
+  border-radius: 999px;
+  background: var(--nv-brand, #066356);
+  color: var(--nv-brand-contrast, #ffffff);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.media-launch-workspace-btn:hover {
+  background: var(--nv-brand-hover, #044d43);
+  border-color: var(--nv-brand-hover, #044d43);
+}
+
+.media-launch-card.is-compact {
+  padding: 8px 11px;
+  gap: 4px;
+}
+
+.media-launch-card.is-compact .media-launch-heading h2 {
+  font-size: 13px;
+}
+
+.media-launch-card.is-compact .media-consent-kicker {
+  display: none;
+}
+
+.media-launch-card.is-compact .media-launch-settings {
+  margin-top: 2px;
+}
+
+.media-launch-card.is-compact .media-launch-settings > summary {
+  font-size: 11px;
+  padding: 2px 0;
+}
+
+.media-companion-dock .media-setup-guide[data-state="ready"] {
+  padding: 6px 10px;
+}
+
+.media-companion-dock .media-setup-guide[data-state="ready"] .media-setup-guide-heading h3 {
+  font-size: 12px;
+}
+
+/* Settings step cards & quick jump nav (D2) */
+.settings-steps-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-step-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: var(--nv-radius-md, 12px);
+  background: var(--nv-bg-surface, #ffffff);
+  box-shadow: var(--nv-shadow-sm, 0 2px 8px rgba(9, 32, 27, 0.06));
+}
+
+.settings-step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.settings-step-header h3 {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--nv-ink, #13221f);
+}
+
+.settings-step-header p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+}
+
+.settings-step-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--nv-brand-soft, #e3f3ee);
+  color: var(--nv-brand, #066356);
+  border: 1px solid var(--nv-brand-border, #96c4b8);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.settings-btn-primary {
+  background: var(--nv-brand, #066356) !important;
+  border-color: var(--nv-brand, #066356) !important;
+  color: var(--nv-brand-contrast, #ffffff) !important;
+}
+
+.settings-btn-danger {
+  color: var(--nv-danger, #a63228) !important;
+  border-color: var(--nv-danger-border, #e7b5b0) !important;
+}
+
+.settings-diagnostics-drawer {
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: var(--nv-radius-sm, 8px);
+  background: var(--nv-bg-subtle, #f7faf9);
+  overflow: hidden;
+}
+
+.settings-diagnostics-drawer > summary {
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nv-ink-2, #3a4f4a);
+  cursor: pointer;
+}
+
+.settings-diagnostics-body {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.settings-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.settings-quick-jump button {
+  padding: 4px 10px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: 999px;
+  background: var(--nv-bg-surface, #ffffff);
+  color: var(--nv-ink-2, #3a4f4a);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-quick-jump button:hover {
+  border-color: var(--nv-brand, #066356);
+  background: var(--nv-brand-soft, #e3f3ee);
+  color: var(--nv-brand, #066356);
+}
+
+/* Full Sidepanel Dark Theme Parity (D1) */
+[data-theme="dark"] body {
+  background: var(--nv-bg-canvas);
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] .main-pane {
+  background:
+    radial-gradient(circle at 22px 22px, rgba(50, 184, 159, 0.06) 0 1px, transparent 1px),
+    linear-gradient(180deg, var(--nv-bg-canvas), #111b19);
+  background-size: 22px 22px, auto;
+}
+
+[data-theme="dark"] .tool-rail {
+  background: var(--nv-bg-surface);
+  border-left-color: var(--nv-border);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .tool-button.active {
+  background: var(--nv-brand);
+  color: var(--nv-brand-contrast);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .topbar-view-title,
+[data-theme="dark"] .brand-title,
+[data-theme="dark"] .session-picker-trigger,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] .session-picker-trigger,
+[data-theme="dark"] .chat-context-dock,
+[data-theme="dark"] .current-page-card,
+[data-theme="dark"] .media-launch-card,
+[data-theme="dark"] .media-transcript-quick-card,
+[data-theme="dark"] .composer-container,
+[data-theme="dark"] .settings-summary,
+[data-theme="dark"] .settings-feedback,
+[data-theme="dark"] .debug-card,
+[data-theme="dark"] .debug-log,
+[data-theme="dark"] .knowledge-draft-panel,
+[data-theme="dark"] .knowledge-items-workspace,
+[data-theme="dark"] .knowledge-item-list button,
+[data-theme="dark"] .knowledge-trace-preview,
+[data-theme="dark"] .asr-model,
+[data-theme="dark"] .asr-baseline,
+[data-theme="dark"] .asr-storage,
+[data-theme="dark"] .asr-selection-summary {
+  background: var(--nv-bg-surface);
+  border-color: var(--nv-border);
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--nv-bg-subtle);
+  border-color: var(--nv-border-strong);
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] .toolbar.panel-strip button,
+[data-theme="dark"] .settings-section-tabs button,
+[data-theme="dark"] .quick-actions button,
+[data-theme="dark"] .ghost-button {
+  background: var(--nv-bg-subtle);
+  border-color: var(--nv-border-strong);
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] .settings-section-tabs button.active,
+[data-theme="dark"] .toolbar.panel-strip button.primary-quick-action {
+  background: var(--nv-brand);
+  border-color: var(--nv-brand);
+  color: var(--nv-brand-contrast);
+}
+
+[data-theme="dark"] .assistant-message,
+[data-theme="dark"] .message-assistant {
+  background: var(--nv-bg-surface);
+  border-color: var(--nv-border);
+  color: var(--nv-ink);
+}
+
+[data-theme="dark"] .user-message,
+[data-theme="dark"] .message-user {
+  background: var(--nv-brand-soft);
+  border-color: var(--nv-brand-border);
+  color: var(--nv-ink);
+}

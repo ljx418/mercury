@@ -458,12 +458,18 @@ export class StageAOrchestrator {
         this.#settle("terminal");
         return this.#result();
       }
-      if (capability.value.capability.status !== "available") {
+      const session = capability.value.capability;
+      // Only the leased path needs a browser login. Runtime validates its own session.
+      const missingBrowserLogin = session.status === "unavailable"
+        && session.failureCode === "V3_MEDIA_SESSION_COOKIE_MISSING"
+        && session.permissionState?.namedPermissionGranted === true
+        && session.permissionState.hostPermissionGranted === true;
+      if (session.status !== "available" && !(options.mode === "configured" && missingBrowserLogin)) {
         this.#publish({
           phase: "denied",
           credential: "idle",
           acquisition: "idle",
-          failureCode: "V3_MEDIA_SESSION_PERMISSION_REQUIRED",
+          failureCode: missingBrowserLogin ? "V3_MEDIA_SESSION_COOKIE_MISSING" : "V3_MEDIA_SESSION_PERMISSION_REQUIRED",
         });
         this.#settle("terminal");
         return this.#result();

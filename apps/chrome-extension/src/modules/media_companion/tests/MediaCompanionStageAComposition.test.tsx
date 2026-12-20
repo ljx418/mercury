@@ -180,8 +180,8 @@ function createDoubles(overrides: Partial<{
       return {
         ok: true,
         value: {
-          ok: options.capabilityStatus === "available",
-          failureCode: options.capabilityStatus === "available" ? null : "V3_MEDIA_SESSION_COOKIE_MISSING",
+          // A successful inspection can report an unavailable browser session.
+          ok: true,
           capability: {
             adapterId: message.adapterId,
             status: options.capabilityStatus,
@@ -475,13 +475,23 @@ describe("the Stage A production composition", () => {
     expect(observations.at(-1)?.failureCode).toBe("V3_MEDIA_SESSION_READ_FAILED");
   });
 
-  it("fails closed when the capability is unavailable", async () => {
+  it("requires a browser login for a leased session", async () => {
     const { counters, composition, observations } = createDoubles({ capabilityStatus: "unavailable" });
     composition.authorize();
-    await vi.waitFor(() => expect(observations.at(-1)?.phase).toBe("failed"));
+    await vi.waitFor(() => expect(observations.at(-1)?.phase).toBe("denied"));
     expect(counters.resolves).toBe(0);
     expect(observations.at(-1)?.capability).toBe("unavailable");
     expect(observations.at(-1)?.failureCode).toBe("V3_MEDIA_SESSION_COOKIE_MISSING");
+  });
+
+  it("uses the configured Runtime session without a browser login", async () => {
+    const { counters, composition, observations, results } = createDoubles({
+      capabilityStatus: "unavailable", credentialMode: { value: "configured" }
+    });
+    composition.authorize();
+    await vi.waitFor(() => expect(observations.at(-1)?.phase).toBe("acquired"));
+    expect(results.at(-1)?.lease).toBeNull();
+    expect(counters.executes).toBe(1);
   });
 
   it("PAUSES in the non-terminal waiting state when the Runtime is not connected", async () => {

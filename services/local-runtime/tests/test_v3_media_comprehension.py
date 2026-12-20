@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 
 from semantic_head_fixtures import (
@@ -15,6 +16,7 @@ from semantic_head_fixtures import (
 from synthesis_provider_fixtures import observed_synthesis_double
 
 from navia_runtime.modules.media_companion.comprehension import MediaComprehensionService
+from navia_runtime.modules.media_companion.comprehension.service import recipient_snapshot
 from navia_runtime.modules.media_companion.comprehension.synthesis import DeepSeekStrictGroundedSynthesisProvider, GroundedSynthesisReceipt, MiniMaxGroundedSynthesisProvider, _parse_json_object, synthesis_style, validate_synthesis
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
 from navia_runtime.modules.media_companion.product_services import MediaAskService
@@ -168,7 +170,8 @@ def test_synthesis_api_requires_session_consent_and_provider(tmp_path: Path, mon
     assert no_provider.json()["error"]["code"] == "V352_SYNTHESIS_PROVIDER_MISSING"
 
 
-def test_grounded_synthesis_replaces_preview_without_uploading_raw_media(tmp_path: Path):
+@pytest.mark.parametrize("style,risk", [("detailed", "over_inclusion"), ("structured", "balanced_default")])
+def test_grounded_synthesis_replaces_preview_without_uploading_raw_media(tmp_path: Path, style, risk):
     store, private, task, _ = build(tmp_path)
     observed = {}
 
@@ -207,21 +210,37 @@ def test_grounded_synthesis_replaces_preview_without_uploading_raw_media(tmp_pat
             }
             return result, GroundedSynthesisReceipt("minimax-cn-openai-vision", "MiniMax-M3", "9" * 64, 2, {"inputTokens": 100, "outputTokens": 50})
 
-    service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider)
-    projection = service.synthesize(TASK, task["revision"], True, "detailed")
+    metadata = recipient_snapshot(Provider())
+    service = MediaComprehensionService(store, private, synthesis_provider_factory=Provider,
+                                        synthesis_recipient_factory=lambda: metadata)
+    auto = {"automatic": True, "provider_config_sha256": metadata["providerConfigSha256"]}
+    projection = service.synthesize(TASK, task["revision"], True, style, **(auto if style == "structured" else {}))
 
     assert projection["schemaVersion"] == "v3-media-workspace-comprehension-projection/v2"
     assert projection["quality"]["mode"] == "grounded_model"
-    assert projection["quality"]["style"] == "detailed"
-    assert projection["quality"]["styleRisk"]["riskCode"] == "over_inclusion"
+    assert projection["quality"]["style"] == style
+    assert projection["quality"]["styleRisk"]["riskCode"] == risk
     assert projection["authorization"]["groundedTextCloudStatus"] == "granted"
     assert projection["authorization"]["rawMediaUploadCount"] == 0
     assert projection["outline"]["summary"].startswith("视频先建立")
     assert observed["evidence"]
-    assert observed["style"] == "detailed"
+    assert observed["style"] == style
     assert all(set(item) == {"evidenceId", "kind", "timestampStartMs", "timestampEndMs", "text"} for item in observed["evidence"])
     assert not any("path" in key.lower() or "cookie" in key.lower() for item in observed["evidence"] for key in item)
     assert service.get(TASK, task["revision"])["outline"]["contentSha256"] == projection["outline"]["contentSha256"]
+    reopened = MediaComprehensionService(MediaTaskStore(tmp_path / "runtime.sqlite3"), private)
+    assert reopened.synthesis_status(TASK, task["revision"]) == {"state": "published", "recipient": None}
+    with pytest.raises(MediaTaskStoreError) as published:
+        reopened.synthesize(TASK, task["revision"], True, **auto)
+    assert published.value.status == 409
+    assert published.value.code == "V3510B_TASK_REVISION_CONFLICT"
+    with pytest.raises(MediaTaskStoreError) as stale_dialog:
+        service.synthesize(TASK, task["revision"], True, first_only=True)
+    assert stale_dialog.value.status == 409
+    assert stale_dialog.value.code == "V3510B_TASK_REVISION_CONFLICT"
+    cached = reopened.get(TASK, task["revision"])
+    assert cached["outline"]["contentSha256"] == projection["outline"]["contentSha256"]
+
     class AskProvider:
         def answer(self, *, question, category, chapters, evidence):
             assert question == "视频首先说明了什么？"
@@ -253,6 +272,96 @@ def test_grounded_synthesis_replaces_preview_without_uploading_raw_media(tmp_pat
     ending = ask_service.ask(TASK, task["revision"], "概括开头：视频最后得到什么结论？")
     assert ending["executionMode"] == "grounded_model"
     assert "最后一章" in ending["answer"]
+
+
+def test_synthesis_status_distinguishes_exhaustion_from_previous_attempts(tmp_path: Path):
+    from navia_runtime.modules.media_companion.comprehension.attempt_journal import ProviderAttemptJournal
+
+    store, private, task, _ = build(tmp_path)
+    journal = ProviderAttemptJournal(private, TASK)
+    journal.ensure()
+    for _ in range(7):
+        journal.record_attempt()
+    service = MediaComprehensionService(store, private)
+    assert service.synthesis_status(TASK, task["revision"]) == {"state": "blocked", "recipient": None}
+    journal.record_attempt()
+    assert service.synthesis_status(TASK, task["revision"]) == {
+        "state": "blocked", "recipient": None, "budgetExhausted": True,
+    }
+    assert journal.state().count == 8
+
+
+def test_automatic_synthesis_checks_consent_and_actual_recipient_before_send(tmp_path: Path):
+    store, private, task, _ = build(tmp_path)
+    revision = task["revision"]
+
+    @observed_synthesis_double()
+    class Provider:
+        def synthesize(self, **kwargs):
+            pytest.fail("recipient drift must not dispatch")
+
+    provider = Provider()
+    metadata = recipient_snapshot(provider)
+    provider.provider = {**provider.provider, "baseUrl": "https://changed.invalid/v1"}
+    resolved = []
+    service = MediaComprehensionService(
+        store, private, synthesis_provider_factory=lambda: resolved.append(True) or provider,
+        synthesis_recipient_factory=lambda: {**metadata, "extra": "not-for-projection"},
+    )
+    expected = {key: metadata[key] for key in ("providerId", "modelId", "providerConfigSha256")}
+    assert service.synthesis_status(TASK, revision) == {"state": "eligible", "recipient": expected}
+    digest = metadata["providerConfigSha256"]
+    for consent, style, binding in ((False, "structured", digest), (True, "detailed", digest),
+                                    (True, "structured", None), (True, "structured", "0" * 64)):
+        with pytest.raises(MediaTaskStoreError) as denied:
+            service.synthesize(TASK, revision, consent, style, automatic=True, provider_config_sha256=binding)
+        assert denied.value.status == 403
+    assert not resolved
+    with pytest.raises(MediaTaskStoreError) as changed:
+        service.synthesize(TASK, revision, True, automatic=True, provider_config_sha256=digest)
+    assert changed.value.status == 403
+    assert resolved == [True] and provider.provider_outbound_http_attempts == 0
+    assert service.synthesis_status(TASK, revision)["state"] == "blocked"
+    assert_no_semantic_publication(store, private, TASK)
+
+
+def test_automatic_synthesis_pending_then_timeout_blocks_restart_but_preserves_local(tmp_path: Path):
+    store, private, task, _ = build(tmp_path)
+    revision = task["revision"]
+
+    @observed_synthesis_double()
+    class Provider:
+        def synthesize_v2(self, **kwargs):
+            assert other.synthesis_status(TASK, revision) == {"state": "pending", "recipient": None}
+            for options in (auto, {}):
+                with pytest.raises(MediaTaskStoreError) as busy:
+                    other.synthesize(TASK, revision, True, **options)
+                assert busy.value.status == 409
+            raise MediaTaskStoreError("V352_SYNTHESIS_TIMEOUT", "timeout", status=504)
+
+    provider = Provider()
+    metadata = recipient_snapshot(provider)
+    auto = {"automatic": True, "provider_config_sha256": metadata["providerConfigSha256"]}
+    service = MediaComprehensionService(store, private, lambda: provider, synthesis_recipient_factory=lambda: metadata)
+
+    def reopen():
+        return MediaComprehensionService(
+            MediaTaskStore(tmp_path / "runtime.sqlite3"), private, lambda: pytest.fail("duplicate dispatch"),
+            synthesis_recipient_factory=lambda: metadata,
+        )
+
+    other = reopen()
+    with pytest.raises(MediaTaskStoreError) as timeout:
+        service.synthesize(TASK, revision, True, **auto)
+    assert timeout.value.code == "V3510B_PROVIDER_TIMEOUT"
+    assert provider.provider_outbound_http_attempts == 1
+    reopened = reopen()
+    assert reopened.synthesis_status(TASK, revision) == {"state": "blocked", "recipient": None}
+    with pytest.raises(MediaTaskStoreError) as blocked:
+        reopened.synthesize(TASK, revision, True, **auto)
+    assert blocked.value.status == 409
+    assert reopened.get(TASK, revision)["quality"]["mode"] == "local_extract_only"
+    assert_no_semantic_publication(store, private, TASK)
 
 
 def test_synthesis_validation_rejects_unknown_evidence_and_overlap():

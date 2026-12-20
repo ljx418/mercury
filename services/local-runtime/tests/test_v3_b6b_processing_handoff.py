@@ -276,11 +276,14 @@ def _handoff_owner(tmp_path, store, leases):
     )
 
 
-def test_the_handoff_commits_only_while_the_authority_is_valid(tmp_path):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_the_handoff_commits_only_while_the_authority_is_valid(tmp_path, legacy):
     from navia_runtime.modules.media_companion.task_store import MediaTaskStore
 
     store = MediaTaskStore(tmp_path / "navia.sqlite3")
-    store.create(TASK_ID, "portal:bilibili:BV11handoff:1:p1")
+    # Real audio acquisition hands off before transcription creates an outline.
+    if legacy:
+        store.create(TASK_ID, "portal:bilibili:BV11handoff:1:p1")
     # The CURRENT source authority owns the task with the SAME consent
     # revision: the handoff fence compares them.
     store.reserve_source_authority(
@@ -330,6 +333,25 @@ def test_the_handoff_commits_only_while_the_authority_is_valid(tmp_path):
     # The handoff is READ back with its identity.
     loaded = owner.load(TASK_ID)
     assert loaded is not None and loaded.input_sha256 == digest
+    if legacy:
+        # Restore the v7 constraint around a populated audit row.
+        conn = store._conn
+        ddl = conn.execute("SELECT sql FROM sqlite_master WHERE name='media_processing_handoffs'").fetchone()[0]
+        conn.execute("ALTER TABLE media_processing_handoffs RENAME TO populated")
+        conn.execute(ddl.rsplit(")", 1)[0] + ", FOREIGN KEY(task_id) REFERENCES media_tasks(task_id))")
+        conn.execute("INSERT INTO media_processing_handoffs SELECT * FROM populated")
+        conn.execute("DROP TABLE populated")
+        conn.execute("DELETE FROM media_outline_schema_versions WHERE version=8")
+    else:
+        assert store._conn.execute("SELECT COUNT(*) FROM media_tasks").fetchone()[0] == 0
+        store.create(TASK_ID, "portal:bilibili:BV11handoff:1:p1")
+    store.close()
+    reopened = MediaTaskStore(tmp_path / "navia.sqlite3")
+    assert reopened.load_processing_handoff(TASK_ID) == row
+    assert reopened._conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+    assert not reopened._conn.execute("PRAGMA foreign_key_list(media_processing_handoffs)").fetchall()
+    assert not reopened._conn.execute("PRAGMA foreign_key_check").fetchall()
+    reopened.close()
 
 
 def test_a_handoff_with_a_changed_input_is_refused(tmp_path):

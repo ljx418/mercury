@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import "../../src/styles/tokens.css";
 import "./style.css";
+import { ThemeToggle, applyThemeToDocument, readStoredThemePreference } from "../../src/styles/theme";
+
+applyThemeToDocument(readStoredThemePreference());
 import type { ExtractedPageContext } from "../../src/pageContext";
 import type { AgentEvent } from "../../src/sse";
 import { AssistantMessage } from "../../src/modules/chat_renderer/AssistantMessage";
@@ -21,6 +25,9 @@ import { MediaCompanionLaunchCard } from "../../src/modules/media_companion/Medi
 import type { MediaPageContext } from "../../src/modules/media_companion/contracts";
 import { resolveMediaActivity, type MediaActivity } from "../../src/modules/media_companion/acquisition/mediaActivity";
 import type { MediaCredentialLeaseUiState } from "../../src/modules/media_companion/MediaCredentialLeaseCard";
+import { MediaSetupGuide } from "../../src/modules/media_companion/settings/MediaSetupGuide";
+import { MediaDependencySettingsPanel } from "../../src/modules/media_companion/settings/MediaDependencySettingsPanel";
+import { mediaDependencyTransport } from "../../src/runtimeClient";
 import { AsrModelSettingsPanel } from "../../src/modules/media_companion/settings/AsrModelSettingsPanel";
 import { VisionProviderSettingsPanel } from "../../src/modules/media_companion/settings/VisionProviderSettingsPanel";
 import { MediaPortalSettingsPanel } from "../../src/modules/media_companion/settings/MediaPortalSettingsPanel";
@@ -405,7 +412,9 @@ function App() {
   }, [activeMediaTaskId, mediaRuntimeConnected]);
 
   const mediaMaterializationSingleFlightRef = useRef(createTaskSingleFlight());
+  const failedOutlineTasksRef = useRef(new Map<string, string>());
   const materializeCurrentMediaTask = useCallback((taskId: string) => mediaMaterializationSingleFlightRef.current(taskId, async () => {
+    failedOutlineTasksRef.current.delete(taskId);
     setMediaOutlineState("materializing");
     setMediaOutlineError(null);
     let visualLease: PortalCredentialLease | null = null;
@@ -439,9 +448,11 @@ function App() {
         setMediaOutlineError(visualFailure);
       } catch (fallbackError) {
         if (cancelledMediaTaskIdsRef.current.has(taskId)) return;
+        const message = fallbackError instanceof Error ? fallbackError.message : visualFailure;
+        failedOutlineTasksRef.current.set(taskId, message);
         setMediaOutlineTask(null);
         setMediaOutlineState("failed");
-        setMediaOutlineError(fallbackError instanceof Error ? fallbackError.message : visualFailure);
+        setMediaOutlineError(message);
       }
     } finally {
       if (visualLease) await mediaCredentialMessageClient.revokeLease(visualLease.leaseId);
@@ -451,6 +462,15 @@ function App() {
   useEffect(() => {
     const projection = mediaTaskAuthority.projection;
     if (projection?.state !== "succeeded" || mediaOutlineTask?.taskId === projection.taskId || mediaOutlineState === "materializing") return;
+    // A successful transcript survives an outline failure. Only the retry button
+    // may resubmit that task; a new transcript must still start automatically.
+    if (cancelledMediaTaskIdsRef.current.has(projection.taskId)) return;
+    const failure = failedOutlineTasksRef.current.get(projection.taskId);
+    if (failure !== undefined) {
+      setMediaOutlineState("failed");
+      setMediaOutlineError(failure);
+      return;
+    }
     void materializeCurrentMediaTask(projection.taskId);
   }, [mediaTaskAuthority.projection?.taskId, mediaTaskAuthority.projection?.state, mediaOutlineState, mediaOutlineTask?.taskId, materializeCurrentMediaTask]);
   const [knowledgeStatus, setKnowledgeStatus] = useState<KnowledgeServiceStatus | null>(null);
@@ -2600,7 +2620,7 @@ function App() {
               <div className="topbar-brand-lockup">
                 <div className="brand-row">
                   <span className="brand-title">Navia</span>
-                  <span className="brand-badge">V1 MVP</span>
+                  <span className="brand-badge">伴读</span>
                 </div>
                 <span className={`runtime-status-pill runtime-status-${runtimeStatus}`}>
                   Runtime {runtimeStatus === "online" ? "连通正常" : runtimeStatus === "checking" ? "检查中" : "离线"}
@@ -2624,6 +2644,7 @@ function App() {
                   <span className="session-title-text">{getSessionDisplayTitle(currentSession)}</span>
                   <span className="session-caret">⌄</span>
                 </button>
+                <ThemeToggle compact />
               </div>
             </>
           ) : (
@@ -2657,25 +2678,39 @@ function App() {
         {activeView === "chat" ? (
           <section className="chat-stage" data-testid="chat-scroll-panel" tabIndex={0}>
             {mediaSessionAdapterId ? (
-              <MediaCompanionLaunchCard
-                portalLabel={mediaSessionAdapterId === "bilibili" ? "B站" : mediaSessionAdapterId}
-                policy={mediaConsentPolicy}
-                capability={mediaSessionCapability}
-                scopes={mediaSessionAdapterId === "bilibili" ? BILIBILI_CONSENT_SCOPE_ITEMS : []}
-                sessionBusy={mediaSessionBusy}
-                sessionError={mediaSessionError}
-                runtimeStatus={mediaRuntimeStatus}
-                runtimeError={mediaRuntimeError}
-                credentialState={mediaCredentialState}
-                credentialError={mediaCredentialError}
-                acquisitionState={mediaActivity.state}
-                acquisitionError={visibleMediaFailure ?? (restoredOutlineTaskId ? null : mediaTaskAuthority.error)}
-                persistentSessionEnabled={mediaPortalSettings?.enabled === true}
-                stageAObservation={stageAObservation}
-                onEnable={authorizeMediaSession}
-                onRetry={retryAutomaticMediaFlow}
-                onRevoke={() => void revokeMediaSession()}
-              />
+              <div className="media-companion-dock" data-testid="media-companion-dock">
+                <MediaCompanionLaunchCard
+                  portalLabel={mediaSessionAdapterId === "bilibili" ? "B站" : mediaSessionAdapterId}
+                  policy={mediaConsentPolicy}
+                  capability={mediaSessionCapability}
+                  scopes={mediaSessionAdapterId === "bilibili" ? BILIBILI_CONSENT_SCOPE_ITEMS : []}
+                  sessionBusy={mediaSessionBusy}
+                  sessionError={mediaSessionError}
+                  runtimeStatus={mediaRuntimeStatus}
+                  runtimeError={mediaRuntimeError}
+                  credentialState={mediaCredentialState}
+                  credentialError={mediaCredentialError}
+                  acquisitionState={mediaActivity.state}
+                  acquisitionError={visibleMediaFailure ?? (restoredOutlineTaskId ? null : mediaTaskAuthority.error)}
+                  persistentSessionEnabled={mediaPortalSettings?.enabled === true}
+                  stageAObservation={stageAObservation}
+                  onEnable={authorizeMediaSession}
+                  onRetry={retryAutomaticMediaFlow}
+                  onRevoke={() => void revokeMediaSession()}
+                  onOpenWorkspace={(() => {
+                    const workspaceTaskId = mediaTaskAuthority.projection?.taskId ?? restoredOutlineTaskId;
+                    if (!workspaceTaskId) return undefined;
+                    return () => void chrome.tabs.create({
+                      url: chrome.runtime.getURL(`workspace.html#/media/tasks/${workspaceTaskId}`)
+                    });
+                  })()}
+                />
+                <MediaSetupGuide connected={runtimeStatus === "online"} onSettings={(section) => {
+                  setSettingsSection(section === "provider" ? "chat" : "media");
+                  syncView(section === "runtime" ? "debug" : "settings");
+                  requestAnimationFrame(() => document.getElementById("setup-" + section)?.scrollIntoView({ block: "start" }));
+                }} />
+              </div>
             ) : null}
             <details className="chat-context-dock" data-testid="chat-context-dock">
               <summary>
@@ -2939,7 +2974,7 @@ function App() {
                 <h2>Debug</h2>
                 <p className="muted">用于查看运行状态、页面提交与消息流。</p>
               </div>
-              <button className="ghost-button" onClick={checkRuntime} type="button">重连</button>
+              <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>
             </div>
             <div className="debug-grid">
               <div className="debug-card" data-testid="debug-runtime">
@@ -3011,202 +3046,230 @@ function App() {
             <div className="panel-heading panel-heading-tight">
               <div>
                 <h2>{settingsSection === "chat" ? "模型设置" : "媒体与语音"}</h2>
-                <p className="muted">{settingsSection === "chat" ? "配置聊天 Provider 与模型。" : "管理本地 ASR 模型、资源占用和离线恢复。"}</p>
+                <p className="muted">{settingsSection === "chat" ? "按两步完成：先保存服务商凭据，再选择对话生效模型。" : "管理 B 站登录态、下载工具、画面理解与本地语音转写。"}</p>
               </div>
+              <ThemeToggle />
             </div>
             <div className="settings-section-tabs" role="tablist" aria-label="设置分类">
               <button type="button" role="tab" aria-selected={settingsSection === "chat"} className={settingsSection === "chat" ? "active" : ""} onClick={() => setSettingsSection("chat")}>聊天模型</button>
               <button type="button" role="tab" aria-selected={settingsSection === "media"} className={settingsSection === "media" ? "active" : ""} onClick={() => setSettingsSection("media")}>媒体与语音</button>
             </div>
             {settingsSection === "media" ? <>
-              <MediaPortalSettingsPanel runtimeStatus={runtimeStatus} onSettingsChange={(settings) => {
+              <nav className="settings-quick-jump" aria-label="媒体设置快速跳转">
+                <button type="button" onClick={() => document.getElementById("setup-portal")?.scrollIntoView({ behavior: "smooth", block: "start" })}>B站登录态</button>
+                <button type="button" onClick={() => document.getElementById("setup-tools")?.scrollIntoView({ behavior: "smooth", block: "start" })}>下载工具</button>
+                <button type="button" onClick={() => document.getElementById("setup-vision")?.scrollIntoView({ behavior: "smooth", block: "start" })}>画面模型</button>
+                <button type="button" onClick={() => document.getElementById("setup-asr")?.scrollIntoView({ behavior: "smooth", block: "start" })}>本地语音</button>
+              </nav>
+              <div id="setup-portal" className="settings-step-card"><MediaPortalSettingsPanel runtimeStatus={runtimeStatus} onSettingsChange={(settings) => {
                 mediaPortalSettingsEnabledRef.current = settings?.enabled === true;
                 setMediaPortalSettings(settings);
-              }} />
-              <VisionProviderSettingsPanel runtimeStatus={runtimeStatus} />
-              <AsrModelSettingsPanel runtimeStatus={runtimeStatus} />
+              }} /></div>
+              <div id="setup-tools" className="settings-step-card"><MediaDependencySettingsPanel runtimeStatus={runtimeStatus === "checking" ? "connecting" : runtimeStatus} transport={mediaDependencyTransport} /></div>
+              <div id="setup-vision" className="settings-step-card"><VisionProviderSettingsPanel runtimeStatus={runtimeStatus} /></div>
+              <div id="setup-asr" className="settings-step-card"><AsrModelSettingsPanel runtimeStatus={runtimeStatus} /></div>
             </> : (
-            <>
-            <div className="settings-summary">
-              <div>
-                <dt>当前 Provider</dt>
-                <dd>{getDefaultProvider(settings)?.name ?? "未配置"}</dd>
+            <div className="settings-steps-stack">
+            <section id="setup-provider" className="settings-step-card" aria-labelledby="settings-step-1-title">
+              <div className="settings-step-header">
+                <span className="settings-step-badge">步骤 1</span>
+                <div>
+                  <h3 id="settings-step-1-title">服务商与凭据管理</h3>
+                  <p className="muted">保存 API Key 到本机凭据库，不会自动切换当前对话模型。</p>
+                </div>
               </div>
-              <div>
-                <dt>默认模型</dt>
-                <dd>{getDefaultProvider(settings)?.defaultModel ?? providerDraft.defaultModel}</dd>
+              <div className="settings-summary">
+                <div>
+                  <dt>当前 Provider</dt>
+                  <dd>{getDefaultProvider(settings)?.name ?? "未配置"}</dd>
+                </div>
+                <div>
+                  <dt>默认模型</dt>
+                  <dd>{getDefaultProvider(settings)?.defaultModel ?? providerDraft.defaultModel}</dd>
+                </div>
+                <div>
+                  <dt>API Key</dt>
+                  <dd>{getProviderById(settings, managedProviderId)?.apiKeyMasked ?? "未配置"}</dd>
+                </div>
+                <div>
+                  <dt>连接状态</dt>
+                  <dd>{getProviderById(settings, managedProviderId)?.testStatus?.status ?? "untested"}</dd>
+                </div>
               </div>
-            </div>
-            <div className="settings-grid">
-              <label>
-                <span>服务商</span>
-                <select
-                  value={providerDraft.providerType}
-                  onChange={(event) => {
-                    const providerType = event.target.value as "" | keyof typeof LLM_PROVIDER_PRESETS;
-                    const preset = providerType ? LLM_PROVIDER_PRESETS[providerType] : null;
-                    setProviderDraft({
-                      providerType,
-                      displayName: preset?.displayName ?? "",
-                      baseUrl: preset?.baseUrl ?? "",
-                      apiKey: "",
-                      defaultModel: preset?.models[0] ?? ""
-                    });
-                    setManagedProviderId(null);
-                    setSettingsMessage(providerType ? "填写密钥只会保存配置，不会切换当前 Chat 模型。" : "请选择要配置的服务商。");
-                  }}
-                >
-                  <option value="">请选择服务商</option>
-                  <option value="minimax">MiniMax</option>
-                  <option value="deepseek">DeepSeek</option>
-                </select>
-              </label>
-              <label>
-                <span>显示名称</span>
-                <input
-                  value={providerDraft.displayName}
-                  onChange={(event) => setProviderDraft((current) => ({ ...current, displayName: event.target.value }))}
-                  autoComplete="off"
-                />
-              </label>
-              <label>
-                <span>Base URL</span>
-                <input
-                  value={providerDraft.baseUrl}
-                  onChange={(event) => setProviderDraft((current) => ({ ...current, baseUrl: event.target.value }))}
-                  autoComplete="off"
-                />
-              </label>
-              <label>
-                <span>API Key</span>
-                <input
-                  type="password"
-                  value={providerDraft.apiKey}
-                  onChange={(event) => setProviderDraft((current) => ({ ...current, apiKey: event.target.value }))}
-                  autoComplete="off"
-                  placeholder="仅保存在本机；保存不会自动切换"
-                />
-              </label>
-              <label>
-                <span>默认模型</span>
-                <select
-                  value={providerDraft.defaultModel}
-                  onChange={(event) => setProviderDraft((current) => ({ ...current, defaultModel: event.target.value }))}
-                >
-                  {(providerDraft.providerType ? LLM_PROVIDER_PRESETS[providerDraft.providerType].models : []).map((model) => (
-                    <option value={model} key={model}>{model}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <div className="settings-summary">
-              <div>
-                <dt>API Key</dt>
-                <dd>{getProviderById(settings, managedProviderId)?.apiKeyMasked ?? "未配置"}</dd>
+              <div className="settings-grid">
+                <label>
+                  <span>服务商</span>
+                  <select
+                    value={providerDraft.providerType}
+                    onChange={(event) => {
+                      const providerType = event.target.value as "" | keyof typeof LLM_PROVIDER_PRESETS;
+                      const preset = providerType ? LLM_PROVIDER_PRESETS[providerType] : null;
+                      setProviderDraft({
+                        providerType,
+                        displayName: preset?.displayName ?? "",
+                        baseUrl: preset?.baseUrl ?? "",
+                        apiKey: "",
+                        defaultModel: preset?.models[0] ?? ""
+                      });
+                      setManagedProviderId(null);
+                      setSettingsMessage(providerType ? "填写密钥只会保存配置，不会切换当前 Chat 模型。" : "请选择要配置的服务商。");
+                    }}
+                  >
+                    <option value="">请选择服务商</option>
+                    <option value="minimax">MiniMax</option>
+                    <option value="deepseek">DeepSeek</option>
+                  </select>
+                </label>
+                <label>
+                  <span>显示名称</span>
+                  <input
+                    value={providerDraft.displayName}
+                    onChange={(event) => setProviderDraft((current) => ({ ...current, displayName: event.target.value }))}
+                    autoComplete="off"
+                  />
+                </label>
+                <label>
+                  <span>Base URL</span>
+                  <input
+                    value={providerDraft.baseUrl}
+                    onChange={(event) => setProviderDraft((current) => ({ ...current, baseUrl: event.target.value }))}
+                    autoComplete="off"
+                  />
+                </label>
+                <label>
+                  <span>API Key</span>
+                  <input
+                    type="password"
+                    value={providerDraft.apiKey}
+                    onChange={(event) => setProviderDraft((current) => ({ ...current, apiKey: event.target.value }))}
+                    autoComplete="off"
+                    placeholder="仅保存在本机；保存不会自动切换"
+                  />
+                </label>
+                <label>
+                  <span>默认模型</span>
+                  <select
+                    value={providerDraft.defaultModel}
+                    onChange={(event) => setProviderDraft((current) => ({ ...current, defaultModel: event.target.value }))}
+                  >
+                    {(providerDraft.providerType ? LLM_PROVIDER_PRESETS[providerDraft.providerType].models : []).map((model) => (
+                      <option value={model} key={model}>{model}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
-              <div>
-                <dt>连接状态</dt>
-                <dd>{getProviderById(settings, managedProviderId)?.testStatus?.status ?? "untested"}</dd>
+              <div className="quick-actions settings-actions">
+                <button className="settings-btn-primary" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveProvider} type="button">
+                  保存 Provider
+                </button>
+                <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={runProviderTest} type="button">
+                  测试连接
+                </button>
+                <button className="settings-btn-danger" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || !getProviderById(settings, managedProviderId ?? chatProviderDraft.llmProviderId)} onClick={removeProvider} type="button">
+                  删除 Provider
+                </button>
               </div>
-            </div>
-            <div className="panel-heading panel-heading-tight settings-subheading">
-              <div>
-                <h2>Chat Provider</h2>
-                <p className="muted">选择聊天使用的 CoreProvider / LLM Provider / Model。</p>
+            </section>
+
+            <section className="settings-step-card" aria-labelledby="settings-step-2-title">
+              <div className="settings-step-header">
+                <span className="settings-step-badge">步骤 2</span>
+                <div>
+                  <h3 id="settings-step-2-title">当前对话生效模型（Chat Provider）</h3>
+                  <p className="muted">选择聊天与视频结构化理解实际使用的引擎、服务商与模型。</p>
+                </div>
               </div>
-            </div>
-            <div className="settings-summary">
-              <div>
-                <dt>Core</dt>
-                <dd>{formatCoreProvider(settings?.profiles?.chat?.coreProvider ?? settings?.chatProvider?.coreProvider ?? settings?.coreProvider ?? chatProviderDraft.coreProvider)}</dd>
+              <div className="settings-summary">
+                <div>
+                  <dt>Core</dt>
+                  <dd>{formatCoreProvider(settings?.profiles?.chat?.coreProvider ?? settings?.chatProvider?.coreProvider ?? settings?.coreProvider ?? chatProviderDraft.coreProvider)}</dd>
+                </div>
+                <div>
+                  <dt>Runtime 当前生效配置</dt>
+                  <dd>
+                    {getProviderById(settings, settings?.profiles?.chat?.llmProviderId ?? settings?.chatProvider?.llmProviderId)?.name ?? "未配置"} / {settings?.profiles?.chat?.model ?? settings?.chatProvider?.model ?? "未配置"}
+                  </dd>
+                </div>
               </div>
-              <div>
-                <dt>Runtime 当前生效配置</dt>
-                <dd>
-                  {getProviderById(settings, settings?.profiles?.chat?.llmProviderId ?? settings?.chatProvider?.llmProviderId)?.name ?? "未配置"} / {settings?.profiles?.chat?.model ?? settings?.chatProvider?.model ?? "未配置"}
-                </dd>
+              <div className="settings-grid">
+                <label>
+                  <span>Core Provider</span>
+                  <select
+                    value={chatProviderDraft.coreProvider}
+                    onChange={(event) => setChatProviderDraft((current) => ({ ...current, coreProvider: event.target.value as CoreProviderId }))}
+                  >
+                    {CORE_PROVIDERS.map((provider) => (
+                      <option value={provider} key={provider}>{formatCoreProvider(provider)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>LLM Provider</span>
+                  <select
+                    value={chatProviderDraft.llmProviderId ?? ""}
+                    onChange={(event) => {
+                      const provider = getProviderById(settings, event.target.value);
+                      setChatProviderDraft((current) => ({
+                        ...current,
+                        llmProviderId: provider?.id,
+                        model: provider?.defaultModel ?? current.model
+                      }));
+                    }}
+                  >
+                    <option value="">未配置</option>
+                    {(settings?.providers ?? []).map((provider) => (
+                      <option value={provider.id} key={provider.id}>{provider.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <span>Chat Model</span>
+                  <select
+                    value={chatProviderDraft.model ?? ""}
+                    onChange={(event) => setChatProviderDraft((current) => ({ ...current, model: event.target.value }))}
+                  >
+                    {(getProviderById(settings, chatProviderDraft.llmProviderId)?.models ?? DEFAULT_DEEPSEEK_MODELS).map((model) => (
+                      <option value={model} key={model}>{model}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
-            </div>
-            <div className="settings-summary">
-              <div>
-                <dt>草稿 Core</dt>
-                <dd>{formatCoreProvider(chatProviderDraft.coreProvider)}</dd>
+              <div className="quick-actions settings-actions">
+                <button className="settings-btn-primary" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveChatProvider} type="button">
+                  保存 Chat Provider
+                </button>
+                <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={testChatProvider} type="button">
+                  测试 Chat Provider
+                </button>
               </div>
-              <div>
-                <dt>草稿 Model</dt>
-                <dd>{getProviderById(settings, chatProviderDraft.llmProviderId)?.name ?? "未配置"} / {chatProviderDraft.model ?? "未配置"}</dd>
+            </section>
+
+            <details className="settings-diagnostics-drawer">
+              <summary>高级状态与 Pi Sidecar 诊断</summary>
+              <div className="settings-diagnostics-body">
+                <div className="settings-summary">
+                  <div>
+                    <dt>草稿 Core</dt>
+                    <dd>{formatCoreProvider(chatProviderDraft.coreProvider)}</dd>
+                  </div>
+                  <div>
+                    <dt>草稿 Model</dt>
+                    <dd>{getProviderById(settings, chatProviderDraft.llmProviderId)?.name ?? "未配置"} / {chatProviderDraft.model ?? "未配置"}</dd>
+                  </div>
+                </div>
+                <div className="settings-summary" data-testid="settings-sidecar-health">
+                  <div>
+                    <dt>Pi Sidecar</dt>
+                    <dd>{sidecarHealthLabel(sidecarHealth)}</dd>
+                  </div>
+                  <div>
+                    <dt>PiAgent 下一步</dt>
+                    <dd>{sidecarNextStepText(sidecarHealth)}</dd>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="settings-summary" data-testid="settings-sidecar-health">
-              <div>
-                <dt>Pi Sidecar</dt>
-                <dd>{sidecarHealthLabel(sidecarHealth)}</dd>
-              </div>
-              <div>
-                <dt>PiAgent 下一步</dt>
-                <dd>{sidecarNextStepText(sidecarHealth)}</dd>
-              </div>
-            </div>
-            <div className="settings-grid">
-              <label>
-                <span>Core Provider</span>
-                <select
-                  value={chatProviderDraft.coreProvider}
-                  onChange={(event) => setChatProviderDraft((current) => ({ ...current, coreProvider: event.target.value as CoreProviderId }))}
-                >
-                  {CORE_PROVIDERS.map((provider) => (
-                    <option value={provider} key={provider}>{formatCoreProvider(provider)}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>LLM Provider</span>
-                <select
-                  value={chatProviderDraft.llmProviderId ?? ""}
-                  onChange={(event) => {
-                    const provider = getProviderById(settings, event.target.value);
-                    setChatProviderDraft((current) => ({
-                      ...current,
-                      llmProviderId: provider?.id,
-                      model: provider?.defaultModel ?? current.model
-                    }));
-                  }}
-                >
-                  <option value="">未配置</option>
-                  {(settings?.providers ?? []).map((provider) => (
-                    <option value={provider.id} key={provider.id}>{provider.name}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>Chat Model</span>
-                <select
-                  value={chatProviderDraft.model ?? ""}
-                  onChange={(event) => setChatProviderDraft((current) => ({ ...current, model: event.target.value }))}
-                >
-                  {(getProviderById(settings, chatProviderDraft.llmProviderId)?.models ?? DEFAULT_DEEPSEEK_MODELS).map((model) => (
-                    <option value={model} key={model}>{model}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <div className="quick-actions settings-actions">
-              <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveProvider} type="button">
-                保存 Provider
-              </button>
-              <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={runProviderTest} type="button">
-                测试连接
-              </button>
-              <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || !getProviderById(settings, managedProviderId ?? chatProviderDraft.llmProviderId)} onClick={removeProvider} type="button">
-                删除 Provider
-              </button>
-              <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveChatProvider} type="button">
-                保存 Chat Provider
-              </button>
-              <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={testChatProvider} type="button">
-                测试 Chat Provider
-              </button>
-            </div>
+            </details>
+
             <div className="settings-feedback" role="status" aria-live="polite">
               <p className="muted settings-feedback-message">{settingsMessage}</p>
               {providerTestResult ? (
@@ -3215,7 +3278,7 @@ function App() {
                 </p>
               ) : null}
             </div>
-            </>
+            </div>
             )}
           </section>
         ) : null}
@@ -3228,9 +3291,12 @@ function App() {
           type="button"
           aria-current={activeView === "chat" ? "true" : undefined}
           onClick={() => syncView("chat")}
+          title="伴读与对话"
         >
-          <span className="tool-glyph" aria-hidden="true">C</span>
-          <span className="tool-label">Chat</span>
+          <span className="tool-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span className="tool-label">伴读</span>
         </button>
         <button
           className={`tool-button ${activeView === "knowledge" ? "active" : ""}`}
@@ -3238,9 +3304,12 @@ function App() {
           type="button"
           aria-current={activeView === "knowledge" ? "true" : undefined}
           onClick={() => syncView("knowledge")}
+          title="本地知识条目"
         >
-          <span className="tool-glyph" aria-hidden="true">K</span>
-          <span className="tool-label">Know</span>
+          <span className="tool-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span className="tool-label">知识</span>
         </button>
         {showDevelopmentNavigation ? <button
           className={`tool-button ${activeView === "agent" ? "active" : ""}`}
@@ -3248,8 +3317,11 @@ function App() {
           type="button"
           aria-current={activeView === "agent" ? "true" : undefined}
           onClick={() => syncView("agent")}
+          title="Agent 模式"
         >
-          <span className="tool-glyph" aria-hidden="true">A</span>
+          <span className="tool-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+          </span>
           <span className="tool-label">Agent</span>
         </button> : null}
         {showDevelopmentNavigation ? <button
@@ -3258,9 +3330,12 @@ function App() {
           type="button"
           aria-current={activeView === "debug" ? "true" : undefined}
           onClick={() => syncView("debug")}
+          title="运行诊断"
         >
-          <span className="tool-glyph" aria-hidden="true">D</span>
-          <span className="tool-label">Debug</span>
+          <span className="tool-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </span>
+          <span className="tool-label">诊断</span>
         </button> : null}
         <button
           className={`tool-button ${activeView === "settings" ? "active" : ""}`}
@@ -3268,9 +3343,12 @@ function App() {
           type="button"
           aria-current={activeView === "settings" ? "true" : undefined}
           onClick={() => syncView("settings")}
+          title="设置"
         >
-          <span className="tool-glyph" aria-hidden="true">S</span>
-          <span className="tool-label">Set</span>
+          <span className="tool-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span className="tool-label">设置</span>
         </button>
       </aside>
     </main>

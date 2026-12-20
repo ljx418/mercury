@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import os
 import shutil
+import sys
 import threading
 import time
 import wave
@@ -261,6 +264,184 @@ def test_funasr_adapter_builds_platform_specific_executable_name(tmp_path: Path)
     with pytest.raises(AsrProviderError) as unsupported:
         FunAsrLlamaCppProviderAdapter(install, tasks, platform_name="darwin")
     assert unsupported.value.code == "V3_ASR_PLATFORM_UNSUPPORTED"
+
+
+_VAD = "[sensevoice] VAD ready: 1 segments\n[sensevoice] 1 vad segments\n"
+_GPU = ("cuda backend ready on CUDA0\n[sensevoice] VAD ready: 1 segments\n"
+        "[sensevoice] compute starting\n[sensevoice] compute complete: status=0\n[sensevoice] 1 vad segments\n")
+_INIT_ERROR = "failed to initialize cuda backend on CUDA0\n"
+
+
+@pytest.fixture
+def sensevoice_devices(tmp_path, monkeypatch):
+    if not sys.platform.startswith("linux"):
+        pytest.skip("Linux-only CUDA build")
+    from navia_runtime.modules.media_companion.asr import native_process
+    from navia_runtime.modules.media_companion.asr.model_manager import AsrModelManager
+
+    manager = AsrModelManager(tmp_path / "asr")
+    install = manager.models_root / "sensevoice"
+    install.mkdir()
+    for name in ("sensevoice-small-q8.gguf", "fsmn-vad.gguf"):
+        (install / name).write_bytes(b"model")
+    name = "llama-funasr-sensevoice"
+    cpu = install / name
+    cuda = manager.root / "cuda" / name
+    cuda.parent.mkdir()
+    for path in (cpu, cuda):
+        path.write_bytes(b"fixture")
+        path.chmod(0o700)
+    monkeypatch.setattr(native_process, "CUDA_EXECUTABLE_SHA256", hashlib.sha256(b"fixture").hexdigest())
+    tasks = tmp_path / "tasks"
+    audio = make_task(tasks)
+    adapter = FunAsrLlamaCppProviderAdapter(
+        install, tasks, model_id="funasr-sensevoice-small-q8", device_settings=manager,
+    )
+    adapter.load()
+    calls = []
+    responses = []
+    cancel = threading.Event()
+
+    class Finished:
+        def poll(self):
+            return self.returncode
+
+    def spawn(command, task_root, environment):
+        calls.append(command)
+        assert Path(command[1]).name == "asr_sandbox_launcher.py"
+        assert task_root == tasks / audio.task_id
+        assert set(environment) == {"HOME", "PATH", "LANG", "LC_ALL"}
+        status, stderr = responses.pop(0)
+        if status == "cancel":
+            cancel.set()
+            status = 1
+        process = Finished()
+        process.stdout = io.BytesIO(b"transcript")
+        process.stderr = io.BytesIO(stderr.encode())
+        process.returncode = status
+        return process
+
+    monkeypatch.setattr(NativeAsrProcessHost, "_spawn", staticmethod(spawn))
+    yield manager, adapter, audio, cancel, calls, responses, cpu, cuda
+    adapter.close()
+
+
+@pytest.mark.parametrize("preference", ["cpu", "auto", "cuda"])
+def test_device_executable_and_actual_receipt(sensevoice_devices, preference):
+    manager, adapter, audio, cancel, calls, responses, cpu, cuda = sensevoice_devices
+    manager.patch_settings({"devicePreference": preference})
+    device = "cpu" if preference == "cpu" else "cuda"
+    responses.append((0, _VAD if device == "cpu" else _GPU))
+    adapter.transcribe(audio, timeout=2, cancel_event=cancel)
+    command, = calls
+    assert command[-3:] == ["--backend", device, "--srt"]
+    assert command[2:command.index("-m")] == (
+        [str(cpu)] if device == "cpu" else ["--sha256", hashlib.sha256(b"fixture").hexdigest(), str(cuda)]
+    )
+    settings = type(manager)(manager.root).settings()
+    assert settings["lastDevice"] == device
+    assert settings["deviceFallbackReason"] is None
+
+
+@pytest.mark.parametrize("error", [
+    _INIT_ERROR,
+    "CUDA backend requested, but no GPU backend is available; build with -DGGML_CUDA=ON\n",
+    "cuda backend ready on CUDA0\nggml_backend_cuda_buffer_type_alloc_buffer: allocating 64.00 MiB on device 0: "
+    "cudaMalloc failed: out of memory\nfailed to allocate model weights buffer\n",
+])
+def test_device_auto_fallback_once(sensevoice_devices, error):
+    manager, adapter, audio, cancel, calls, responses, cpu, cuda = sensevoice_devices
+    responses.extend([(1, error), (0, _VAD)])
+    adapter.transcribe(audio, timeout=2)
+    assert [cmd[-2] for cmd in calls] == ["cuda", "cpu"]
+    assert str(cuda) in calls[0] and str(cpu) in calls[1]
+    assert manager.settings()["lastDevice"] == "cpu"
+    assert manager.settings()["deviceFallbackReason"]
+    assert manager.device_preference == "auto"
+
+
+def test_device_auto_missing_driver(sensevoice_devices):
+    manager, adapter, audio, _, calls, responses, *_ = sensevoice_devices
+    responses.extend([(127, "sensevoice: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory"), (0, _VAD)])
+    adapter.transcribe(audio, timeout=2)
+    assert [cmd[-2] for cmd in calls] == ["cuda", "cpu"]
+    assert manager.settings()["lastDevice"] == "cpu"
+
+
+@pytest.mark.parametrize(("preference", "status", "stderr", "code"), [
+    ("cuda", 1, _INIT_ERROR, "V3_ASR_PROCESS_FAILED"),
+    ("auto", 1, "cuda backend ready on CUDA0\nread audio failed", "V3_ASR_PROCESS_FAILED"),
+    ("auto", 1, "failed to allocate model weights buffer", "V3_ASR_PROCESS_FAILED"),
+    ("auto", 125, _INIT_ERROR, "V3_ASR_PROCESS_FAILED"),
+    ("auto", "cancel", _INIT_ERROR, "V3_ASR_PROCESS_CANCELLED"),
+    ("auto", 0, _VAD, "V3_ASR_DEVICE_RECEIPT_INVALID"),
+    ("auto", 0, _GPU.replace("status=0", "status=-1"), "V3_ASR_COMPUTE_FAILED"),
+    ("auto", 0, _GPU.replace("1 vad", "2 vad"), "V3_ASR_VAD_RECEIPT_INVALID"),
+])
+def test_device_no_retry(sensevoice_devices, preference, status, stderr, code):
+    manager, adapter, audio, cancel, calls, responses, *_ = sensevoice_devices
+    manager.patch_settings({"devicePreference": preference})
+    responses.append((status, stderr))
+    with pytest.raises(AsrProviderError) as error:
+        adapter.transcribe(audio, timeout=2, cancel_event=cancel)
+    assert error.value.code == code
+    assert len(calls) == 1
+    assert manager.settings()["lastDevice"] is None
+
+
+def test_device_unsafe_missing_and_cancelled(sensevoice_devices):
+    manager, adapter, audio, cancel, calls, responses, cpu, cuda = sensevoice_devices
+    cuda.unlink()
+    cuda.symlink_to(cpu)
+    with pytest.raises(AsrProviderError) as error:
+        adapter.transcribe(audio, timeout=2)
+    assert error.value.code == "V3_ASR_INSTALL_FILE_UNSAFE"
+    cuda.unlink()
+    cancel.set()
+    with pytest.raises(AsrProviderError) as error:
+        adapter.transcribe(audio, timeout=2, cancel_event=cancel)
+    assert error.value.code == "V3_ASR_PROCESS_CANCELLED"
+    assert not calls
+    responses.append((0, _VAD))
+    adapter.transcribe(audio, timeout=2)
+    assert [cmd[-2] for cmd in calls] == ["cpu"]
+
+
+def test_device_sandbox_pins_open_file(sensevoice_devices, monkeypatch):
+    from navia_runtime.modules.media_companion.asr import asr_sandbox_launcher as launcher
+
+    *_, cuda = sensevoice_devices
+    events = []
+    pin = hashlib.sha256(cuda.read_bytes()).hexdigest()
+    argv = [str(cuda), "--backend", "cuda"]
+    monkeypatch.setattr(launcher, "apply_limits", lambda: events.append("limits"))
+    monkeypatch.setattr(launcher.sys, "argv", ["launcher", "--sha256", pin, *argv])
+
+    class ExecIntercepted(Exception):
+        pass
+
+    def intercept(fd, command, env):
+        assert command == argv
+        assert os.fstat(fd).st_ino == cuda.stat().st_ino
+        events.append("exec")
+        raise ExecIntercepted
+
+    monkeypatch.setattr(launcher.os, "execve", intercept)
+    with pytest.raises(ExecIntercepted):
+        launcher.main()
+    cuda.write_bytes(b"tampered")
+    assert launcher.main() == 125
+    assert events == ["limits", "exec", "limits"]
+
+
+def test_device_auto_cpu_failure_is_final(sensevoice_devices):
+    manager, adapter, audio, cancel, calls, responses, *_ = sensevoice_devices
+    responses.extend([(1, _INIT_ERROR), (1, _INIT_ERROR)])
+    with pytest.raises(AsrProviderError) as error:
+        adapter.transcribe(audio, timeout=2)
+    assert error.value.code == "V3_ASR_PROCESS_FAILED"
+    assert [cmd[-2] for cmd in calls] == ["cuda", "cpu"]
+    assert manager.settings()["lastDevice"] is None
 
 
 def test_sensevoice_adapter_uses_frozen_binary_model_and_cpu_arguments(tmp_path: Path):

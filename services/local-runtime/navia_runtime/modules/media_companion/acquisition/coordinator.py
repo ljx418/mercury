@@ -1000,7 +1000,16 @@ class MediaAcquisitionCoordinator:
                 raise MediaAcquisitionError("V3_MEDIA_CLEANUP_INCOMPLETE", "Acquisition cleanup failed.", status=500) from exc
             raise MediaAcquisitionError(exc.code, "Credential lease is unavailable.", status=exc.status) from exc
         except Exception as exc:
-            if not self._fail_acquisition(task_id, "V3_MEDIA_PLATFORM_REJECTED"):
+            # The projection is read again after the panel reopens. Keep local
+            # handoff conflicts distinct from an upstream platform refusal.
+            failure_code = "V3_MEDIA_PLATFORM_REJECTED"
+            if isinstance(exc, MediaAcquisitionError) and exc.code in {
+                "V3_MEDIA_HANDOFF_AUTHORITY_CHANGED", "V3_MEDIA_HANDOFF_IDENTITY_MISMATCH",
+                "V3_MEDIA_HANDOFF_INPUT_INVALID", "V3_MEDIA_HANDOFF_INVALID",
+                "V3_MEDIA_HANDOFF_REVISION_MISMATCH", "V3_MEDIA_HANDOFF_STOPPED",
+            }:
+                failure_code = exc.code
+            if not self._fail_acquisition(task_id, failure_code):
                 raise MediaAcquisitionError("V3_MEDIA_CLEANUP_INCOMPLETE", "Acquisition cleanup failed.", status=500) from exc
             raise
         with self._lock:

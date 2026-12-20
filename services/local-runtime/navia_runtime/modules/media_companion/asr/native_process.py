@@ -18,11 +18,16 @@ from .provider import AsrProviderError, TaskAudioRef
 SENSITIVE_ENV_FRAGMENTS = ("TOKEN", "COOKIE", "AUTH", "PROXY", "HF_", "HUGGINGFACE", "AWS_", "AZURE_", "GOOGLE_")
 
 
+# Only a reviewed Linux SenseVoice build may be selected. Never read a pin from settings.
+CUDA_EXECUTABLE_SHA256 = "7e2eb27bcdd9c9fd7c66f8a5e031257ca434b63c89de6a560b6d34fe8fddb935"
+
+
 @dataclass(frozen=True)
 class NativeProcessSpec:
     executable_name: str
     arguments: tuple[str, ...]
     task_id: str
+    cuda: bool = False
 
 
 @dataclass(frozen=True)
@@ -43,7 +48,9 @@ class NativeAsrProcessHost:
         allowed_executables: frozenset[str],
         max_output_bytes: int = 4 * 1024 * 1024,
         terminate_grace_seconds: float = 1.0,
+        cuda_root: Path | None = None,
     ):
+        self._cuda_root = cuda_root
         self.install_root = install_root.resolve(strict=True)
         self.tasks_root = tasks_root.resolve()
         self.allowed_executables = allowed_executables
@@ -92,6 +99,23 @@ class NativeAsrProcessHost:
             raise AsrProviderError("V3_ASR_INSTALL_FILE_UNSAFE", "ASR install file must be a single-link regular file.")
         return resolved
 
+    def _cuda_executable(self, name: str) -> Path:
+        root = self._cuda_root
+        if name != "llama-funasr-sensevoice" or root is None or not sys.platform.startswith("linux") or not CUDA_EXECUTABLE_SHA256:
+            raise AsrProviderError("V3_ASR_CUDA_UNAVAILABLE", "No approved CUDA executable is available.")
+        candidate = root / name
+        try:
+            if root.is_symlink() or root.resolve(strict=True) != root:
+                raise AsrProviderError("V3_ASR_INSTALL_FILE_UNSAFE", "Invalid CUDA installation directory.")
+            metadata = candidate.lstat()
+        except FileNotFoundError as exc:
+            raise AsrProviderError("V3_ASR_CUDA_UNAVAILABLE", "CUDA executable is not installed.") from exc
+        except OSError as exc:
+            raise AsrProviderError("V3_ASR_INSTALL_FILE_UNSAFE", "Cannot inspect CUDA installation.") from exc
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1 or not os.access(candidate, os.X_OK):
+            raise AsrProviderError("V3_ASR_INSTALL_FILE_UNSAFE", "Invalid CUDA executable.")
+        return candidate
+
     def run(
         self,
         spec: NativeProcessSpec,
@@ -103,7 +127,7 @@ class NativeAsrProcessHost:
             raise AsrProviderError("V3_ASR_PROVIDER_CLOSED", "Native ASR process host is closed.")
         if spec.executable_name not in self.allowed_executables:
             raise AsrProviderError("V3_ASR_EXECUTABLE_NOT_ALLOWED", "Native ASR executable is not allowlisted.")
-        executable = self.validate_install_file(spec.executable_name)
+        executable = self._cuda_executable(spec.executable_name) if spec.cuda else self.validate_install_file(spec.executable_name)
         task_root = self._task_root(spec.task_id, require_exists=True)
         if timeout <= 0:
             raise AsrProviderError("V3_ASR_TIMEOUT_INVALID", "ASR timeout must be positive.")
@@ -126,24 +150,12 @@ class NativeAsrProcessHost:
             metadata = launcher.stat()
             if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
                 raise AsrProviderError("V3_ASR_INSTALL_FILE_UNSAFE", "ASR sandbox launcher is not a trusted regular file.")
-            command = [sys.executable, str(launcher), *command]
-        try:
-            process = subprocess.Popen(
-                command,
-                cwd=task_root,
-                env=environment,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                shell=False,
-                start_new_session=True,
-            )
-        except OSError as exc:
-            raise AsrProviderError("V3_ASR_PROCESS_START_FAILED", "Native ASR process could not start.") from exc
+            pin = ["--sha256", CUDA_EXECUTABLE_SHA256] if spec.cuda else []
+            command = [sys.executable, str(launcher), *pin, *command]
         with self._process_lock:
-            if self._closed:
-                self._stop_process(process)
-                raise AsrProviderError("V3_ASR_PROVIDER_CLOSED", "Native ASR process host is closed.")
+            if self._closed or (cancel_event and cancel_event.is_set()):
+                raise AsrProviderError("V3_ASR_PROCESS_CANCELLED", "Native ASR process cancelled before start.")
+            process = self._spawn(command, task_root, environment)
             self._processes.add(process)
 
         stdout_buffer = bytearray()
@@ -181,6 +193,10 @@ class NativeAsrProcessHost:
             if overflow.is_set() and failure_code is None:
                 failure_code = "V3_ASR_PROCESS_OUTPUT_LIMIT"
             elapsed = time.monotonic() - started
+            if self._closed or (cancel_event and cancel_event.is_set()):
+                failure_code = "V3_ASR_PROCESS_CANCELLED"
+            elif elapsed > timeout and not failure_code:
+                failure_code = "V3_ASR_PROCESS_TIMEOUT"
             if failure_code:
                 raise AsrProviderError(failure_code, "Native ASR process did not complete safely.")
             if process.returncode != 0:
@@ -205,6 +221,22 @@ class NativeAsrProcessHost:
         finally:
             with self._process_lock:
                 self._processes.discard(process)
+
+    @staticmethod
+    def _spawn(command: list[str], task_root: Path, environment: dict[str, str]) -> subprocess.Popen[bytes]:
+        try:
+            return subprocess.Popen(
+                command,
+                cwd=task_root,
+                env=environment,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                shell=False,
+                start_new_session=True,
+            )
+        except OSError as exc:
+            raise AsrProviderError("V3_ASR_PROCESS_START_FAILED", "Native ASR process could not start.") from exc
 
     def close(self) -> None:
         with self._process_lock:

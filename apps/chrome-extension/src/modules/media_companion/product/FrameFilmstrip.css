@@ -1,0 +1,302 @@
+.media-frame-filmstrip {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: var(--nv-radius-md, 12px);
+  background: var(--nv-bg-subtle, #f7faf9);
+}
+
+.media-filmstrip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.media-filmstrip-bar p {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.media-filmstrip-bar h3 {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--nv-ink, #13221f);
+}
+
+.media-filmstrip-bar > span {
+  font-size: 12px;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.media-filmstrip-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.media-filmstrip-tools button,
+.media-filmstrip-actions button,
+.media-filmstrip-viewer footer button {
+  padding: 4px 10px;
+  border: 1px solid var(--nv-border-strong, #a7beb7);
+  border-radius: 6px;
+  background: var(--nv-bg-surface, #ffffff);
+  color: var(--nv-ink, #13221f);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.media-filmstrip-tools button:hover:not(:disabled),
+.media-filmstrip-actions button:hover:not(:disabled),
+.media-filmstrip-viewer footer button:hover:not(:disabled) {
+  border-color: var(--nv-brand, #066356);
+  color: var(--nv-brand, #066356);
+}
+
+.media-filmstrip-tools button:disabled,
+.media-filmstrip-viewer footer button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.media-filmstrip-tools output {
+  min-width: 52px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--nv-ink-2, #3a4f4a);
+  font-variant-numeric: tabular-nums;
+}
+
+.media-filmstrip-track {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scroll-behavior: smooth;
+  cursor: grab;
+}
+
+.media-filmstrip-track.dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.media-filmstrip-cell {
+  flex: 0 0 auto;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: 8px;
+  background: var(--nv-bg-surface, #ffffff);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.media-filmstrip-cell.is-chapter-active {
+  background: var(--nv-brand-soft, #e3f3ee);
+  border-color: var(--nv-brand-border, #96c4b8);
+}
+
+.media-filmstrip-cell.active,
+.media-filmstrip-cell.is-selected {
+  border-color: var(--nv-amber, #9c620b);
+  box-shadow: 0 0 0 2px var(--nv-amber-soft, #fff6e4), 0 0 0 1px var(--nv-amber, #9c620b) inset;
+}
+
+.media-filmstrip-frame {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--nv-bg-muted, #ebf2ef);
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.media-filmstrip-frame img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.media-filmstrip-loading {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  color: var(--nv-ink-muted, #5e726c);
+  font-size: 11.5px;
+  background: linear-gradient(90deg, var(--nv-bg-muted, #ebf2ef) 25%, var(--nv-bg-subtle, #f7faf9) 50%, var(--nv-bg-muted, #ebf2ef) 75%);
+  background-size: 200% 100%;
+  animation: media-filmstrip-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes media-filmstrip-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-filmstrip-loading { animation: none; }
+}
+
+.media-filmstrip-missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  color: var(--nv-ink-muted, #5e726c);
+  font-size: 12px;
+  background: repeating-linear-gradient(45deg, var(--nv-bg-muted, #ebf2ef), var(--nv-bg-muted, #ebf2ef) 6px, var(--nv-bg-subtle, #f7faf9) 6px, var(--nv-bg-subtle, #f7faf9) 12px);
+}
+
+.media-filmstrip-missing.large,
+.media-filmstrip-loading.large {
+  width: min(70vw, 720px);
+  font-size: 14px;
+}
+
+.media-filmstrip-cell figcaption {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--nv-ink-2, #3a4f4a);
+}
+
+.media-filmstrip-cell time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--nv-ink, #13221f);
+}
+
+.media-filmstrip-chapter {
+  color: var(--nv-amber, #9c620b);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.media-filmstrip-subtitle {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+  color: var(--nv-ink-2, #3a4f4a);
+}
+
+.media-filmstrip-subtitle.muted {
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.media-filmstrip-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.media-filmstrip-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.media-filmstrip-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: rgba(11, 24, 21, .94);
+  color: #f2f7f5;
+}
+
+.media-filmstrip-viewer-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+}
+
+.media-filmstrip-viewer-stage.is-pannable {
+  cursor: grab;
+}
+
+.media-filmstrip-viewer-stage.is-pannable:active {
+  cursor: grabbing;
+}
+
+.media-filmstrip-viewer-close-top {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  background: rgba(10, 22, 19, .78);
+  color: #f2f7f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.media-filmstrip-viewer-close-top:hover {
+  border-color: #ffffff;
+  background: rgba(10, 22, 19, .95);
+}
+
+.media-filmstrip-viewer-stage img {
+  max-width: 86vw;
+  max-height: 72vh;
+  transform-origin: center center;
+  user-select: none;
+}
+
+.media-filmstrip-viewer footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  background: rgba(9, 24, 21, .88);
+  font-size: 12px;
+}
+
+.media-filmstrip-viewer footer button {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .28);
+  color: #f2f7f5;
+}
+
+.media-filmstrip-viewer footer button:hover:not(:disabled) {
+  border-color: #fff;
+  color: #fff;
+}
+
+.media-filmstrip-viewer-status {
+  margin: 0 auto 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.media-filmstrip-viewer-subtitle {
+  flex: 1 1 100%;
+  margin: 2px 0 0;
+  line-height: 1.5;
+  color: #d5e2de;
+}
+
+.media-filmstrip-viewer-subtitle.is-empty {
+  color: #8ea59f;
+}

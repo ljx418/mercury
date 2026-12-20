@@ -19,6 +19,7 @@ from ..outline import canonical_hash
 from ..task_store import MediaTaskStore, MediaTaskStoreError, process_start_token
 from .attempt_journal import (
     JOURNAL_STATE_INVALID,
+    PROVIDER_ATTEMPT_JOURNAL_MAX_RECORDS,
     ProviderAttemptJournal,
     bind_attempt_observer,
 )
@@ -168,10 +169,12 @@ class MediaComprehensionService:
         synthesis_provider_factory: Callable[[], MiniMaxGroundedSynthesisProvider] | None = None,
         input_authority: Any | None = None,
         storage_accountant: Any | None = None,
+        synthesis_recipient_factory: Callable[[], dict[str, Any] | None] | None = None,
     ) -> None:
         self._store = store
         self._private_root = Path(private_evidence_root).resolve()
         self._synthesis_provider_factory = synthesis_provider_factory
+        self._synthesis_recipient_factory = synthesis_recipient_factory
         # GC-B6AE-C (F1): the durable capacity owner. The published semantic
         # bytes are charged against the SAME persistent quota as the display
         # generations, so a semantic publication is never free.
@@ -732,7 +735,89 @@ class MediaComprehensionService:
             except MediaTaskStoreError:
                 pass
 
-    def synthesize(self, task_id: str, expected_revision: int, consent: bool, style: str = "structured") -> dict[str, Any]:
+    def _synthesis_recipient(self) -> dict[str, str] | None:
+        """Discovery uses only verified metadata, never the credential-bearing adapter."""
+        if self._synthesis_recipient_factory is None or self._synthesis_provider_factory is None:
+            return None
+        try:
+            recipient = self._synthesis_recipient_factory()
+        except MediaTaskStoreError:
+            return None
+        if not isinstance(recipient, dict):
+            return None
+        keys = ("providerId", "modelId", "providerConfigSha256")
+        if not all(isinstance(recipient.get(key), str) and recipient[key].strip() for key in keys):
+            return None
+        if not re.fullmatch(r"[a-f0-9]{64}", recipient["providerConfigSha256"]):
+            return None
+        return {key: recipient[key] for key in keys}
+
+    @contextmanager
+    def _synthesis_slot(self, task_id: str, revision: int, *, claim: bool):
+        # Separate from the outbound journal lock: its observer runs inside this section.
+        # A nonempty slot survives process death; flock alone identifies a live owner.
+        flags = os.O_RDWR | os.O_CREAT if claim else os.O_RDONLY
+        try:
+            path = self._semantic_owned_path(f"diagnostics/{task_id}/synthesis-{revision}.claim")
+            if claim:
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            fd = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        except OSError as error:
+            if claim or not isinstance(error, FileNotFoundError):
+                raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "无法核实任务的生成记录。", status=409) from error
+            yield None
+            return
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid():
+                raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "无法核实任务的生成记录。", status=409)
+            try:
+                fcntl.flock(fd, (fcntl.LOCK_EX if claim else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+            except BlockingIOError:
+                if claim:
+                    raise MediaTaskStoreError("V3510B_TASK_REVISION_CONFLICT", "当前任务正在生成理解结果。", status=409)
+                yield "pending"
+                return
+            yield fd
+        finally:
+            os.close(fd)
+
+    def _synthesis_state(self, task_id: str, projection: dict[str, Any], slot: int | None) -> str:
+        if projection["quality"]["mode"] == "grounded_model":
+            return "published"
+        # Include work predating automatic synthesis, and never treat a missing
+        # derivative for an existing semantic head as permission to send again.
+        if (slot is not None and os.fstat(slot).st_size) or (self._store.head(task_id) or {}).get("semanticGenerationId"):
+            return "blocked"
+        journal = ProviderAttemptJournal(self._private_root, task_id).state()
+        lineage = self._store.budget_lineage(task_id)
+        if journal.is_invalid or journal.count or (lineage and (
+            lineage["state"] == "blocked" or lineage.get("recipient") or
+            (journal.is_absent and lineage["state"] != "virgin")
+        )):
+            return "blocked"
+        return "eligible"
+
+    def synthesis_status(self, task_id: str, expected_revision: int) -> dict[str, Any]:
+        self._store.require_current_authority(task_id)
+        self._require_current_input(task_id, expected_revision)
+        with self._synthesis_slot(task_id, expected_revision, claim=False) as slot:
+            if slot == "pending":
+                return {"state": "pending", "recipient": None}
+            state = self._synthesis_state(task_id, self.get(task_id, expected_revision), slot)
+            if state in ("blocked", "published"):
+                journal = ProviderAttemptJournal(self._private_root, task_id).state()
+                if not journal.is_invalid and journal.count == PROVIDER_ATTEMPT_JOURNAL_MAX_RECORDS:
+                    return {"state": state, "recipient": None, "budgetExhausted": True}
+            recipient = self._synthesis_recipient() if state == "eligible" else None
+            if state == "eligible" and not recipient:
+                state = "unavailable"
+            return {"state": state, "recipient": recipient}
+
+    def synthesize(
+        self, task_id: str, expected_revision: int, consent: bool, style: str = "structured",
+        *, automatic: bool = False, provider_config_sha256: str | None = None, first_only: bool = False,
+    ) -> dict[str, Any]:
         self._store.require_current_authority(task_id)
         # G1: the input must be the current task's own input BEFORE any
         # Provider is asked.
@@ -743,8 +828,32 @@ class MediaComprehensionService:
                 "发送派生字幕与画面描述前需要本次任务授权。",
                 status=403,
             )
-        if self._synthesis_provider_factory is None:
+        if not automatic and self._synthesis_provider_factory is None:
             raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_MISSING", "没有可用的高质量理解模型。", status=409)
+        if type(expected_revision) is not int or type(automatic) is not bool or (
+            automatic and (style != "structured" or not isinstance(provider_config_sha256, str)
+                           or not re.fullmatch(r"[a-f0-9]{64}", provider_config_sha256))
+        ) or (not automatic and provider_config_sha256 is not None):
+            raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "请确认本次结构化理解的接收方。", status=403)
+        with self._synthesis_slot(task_id, expected_revision, claim=True) as slot:
+            recipient = None
+            if first_only and (self.get(task_id, expected_revision).get("quality") or {}).get("mode") == "grounded_model":
+                raise MediaTaskStoreError("V3510B_TASK_REVISION_CONFLICT", "其他窗口已生成理解，请刷新查看。", status=409)
+            if automatic:
+                projection = self.get(task_id, expected_revision)
+                state = self._synthesis_state(task_id, projection, slot)
+                if state == "published":
+                    raise MediaTaskStoreError("V3510B_TASK_REVISION_CONFLICT", "理解结果已发布，请重新读取。", status=409)
+                if state != "eligible":
+                    raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "已尝试生成，请检查结果后手动确认。", status=409)
+                recipient = self._synthesis_recipient()
+                if not recipient or recipient["providerConfigSha256"] != provider_config_sha256:
+                    raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "理解模型配置已变化，请重新授权。", status=403)
+            return self._synthesize_owned(task_id, expected_revision, style, slot, recipient)
+
+    def _synthesize_owned(
+        self, task_id: str, expected_revision: int, style: str, slot: int, recipient_binding: dict[str, str] | None,
+    ) -> dict[str, Any]:
         style_risk = synthesis_style(style)
         task = self._store.get(task_id)
         if task["revision"] != expected_revision:
@@ -768,7 +877,22 @@ class MediaComprehensionService:
             "timestampEndMs": item["timestampEndMs"],
             "text": item["text"],
         } for item in ordered]
+        # Persist before provider resolution. Neither a lost reply nor a failed publication
+        # authorizes an automatic replay. Manual regeneration remains explicit.
+        try:
+            if not os.fstat(slot).st_size:
+                if os.write(slot, b"1") != 1:
+                    raise OSError("Incomplete synthesis claim")
+                os.fsync(slot)
+                self._semantic_sync_directory(ProviderAttemptJournal(self._private_root, task_id).directory)
+        except OSError as error:
+            raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "无法保存任务的生成记录。", status=409) from error
         provider = self._synthesis_provider_factory()
+        if recipient_binding is not None:
+            resolved = self._recipient_snapshot(provider)
+            if (not resolved["endpointOrigin"].startswith("https://") or "@" in resolved["endpointOrigin"]
+                    or any(resolved[key] != value for key, value in recipient_binding.items())):
+                raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "实际接收方与授权不一致，请重新确认。", status=403)
         # The intents of THIS invocation: the completion closes exactly
         # them and never another owner of the same lineage.
         owned_intent_ids: list[str] = []

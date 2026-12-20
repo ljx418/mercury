@@ -474,6 +474,7 @@ def create_sensevoice_provider(snapshot: Any = None):
         model_root,
         default_media_asr_task_root(),
         model_id=V3_BASELINE_ASR_MODEL_ID,
+        device_settings=asr_model_manager,
     )
 
 
@@ -746,7 +747,7 @@ def _composed_grounded_provider(
             "id": selected_llm["id"],
             "model": selected_llm["defaultModel"],
             "baseUrl": selected_llm["baseUrl"],
-            "apiKey": selected_llm["apiKey"],
+            **({"apiKey": selected_llm["apiKey"]} if "apiKey" in selected_llm else {}),
         })
     if not vision_provider:
         raise MediaTaskStoreError("V352_SYNTHESIS_PROVIDER_MISSING", "请先在设置中配置并验证 MiniMax 画面理解模型。", status=409)
@@ -848,10 +849,25 @@ media_input_authority = MediaInputAuthority(
 # GC-B6AE: the display representation owner. It publishes a SEPARATE
 # immutable generation that is bound to the unchanged V2.1 semantic bytes.
 media_display_storage = DisplayStorageAccountant(default_media_task_root())
+def current_synthesis_recipient() -> dict[str, Any] | None:
+    """Preview only verified recipient metadata, never resolve a credential here."""
+    selected = (settings_store.get_settings().get("chatProvider") or {}).get("llmProviderId")
+    llm = settings_store.verified_configuration(selected) if selected else None
+    if selected and llm is None:
+        return None
+    vision_id = vision_provider_store.selected_provider_id()
+    vision = vision_provider_store.verified_configuration(vision_id) if vision_id else None
+    try:
+        return recipient_snapshot(_composed_grounded_provider(selected_llm=llm, vision_provider=vision))
+    except MediaTaskStoreError:
+        return None
+
+
 media_comprehension_service = MediaComprehensionService(
     media_outline_task_store,
     default_media_task_root() / "product-evidence",
     synthesis_provider_factory=create_grounded_media_synthesis_provider,
+    synthesis_recipient_factory=current_synthesis_recipient,
     input_authority=media_input_authority,
     storage_accountant=media_display_storage,
 )
@@ -2145,6 +2161,20 @@ def get_media_workspace_comprehension(task_id: str, request: Request, revision: 
         return media_outline_error_response(error, request)
 
 
+@app.get("/v1/media/tasks/{task_id}/comprehension/synthesis-status")
+def media_synthesis_status(task_id: str, revision: int, request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    try:
+        media_outline_task_store.require_current_authority(task_id)
+        status = media_comprehension_service.synthesis_status(task_id, revision)
+        return JSONResponse(content=success({"status": status}, request_id=request.headers.get("x-request-id")),
+                            headers={"Cache-Control": "no-store"})
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+
+
 @app.post("/v1/media/tasks/{task_id}/comprehension/synthesize")
 async def synthesize_media_workspace_comprehension(task_id: str, request: Request):
     denied = authenticate_media_outline_request(request)
@@ -2153,7 +2183,14 @@ async def synthesize_media_workspace_comprehension(task_id: str, request: Reques
     try:
         media_outline_task_store.require_current_authority(task_id)
         body = await request_json_or_empty(request)
-        if set(body) != {"expectedRevision", "consent", "style"} or type(body.get("expectedRevision")) is not int or body.get("consent") is not True or not isinstance(body.get("style"), str):
+        fields = {"expectedRevision", "consent", "style"}
+        digest = body.get("providerConfigSha256")
+        auto = (set(body) == fields | {"automatic", "providerConfigSha256"}
+                and body["automatic"] is True and body["style"] == "structured"
+                and isinstance(digest, str) and len(digest) == 64
+                and all(c in "0123456789abcdef" for c in digest))
+        first_only = set(body) == fields | {"firstOnly"} and body["firstOnly"] is True
+        if (set(body) != fields and not auto and not first_only) or type(body.get("expectedRevision")) is not int or body.get("consent") is not True or not isinstance(body.get("style"), str):
             raise MediaTaskStoreError(
                 "V3510B_CONSENT_REQUIRED",
                 "expectedRevision and explicit task consent are required.",
@@ -2165,6 +2202,8 @@ async def synthesize_media_workspace_comprehension(task_id: str, request: Reques
             body["expectedRevision"],
             True,
             body["style"],
+            first_only=first_only,
+            **({"automatic": True, "provider_config_sha256": digest} if auto else {}),
         )
         media_ask_service.invalidate(task_id, body["expectedRevision"])
         response = JSONResponse(content=success({"projection": projection}, request_id=request.headers.get("x-request-id")))
@@ -2832,8 +2871,8 @@ def get_asr_settings(request: Request):
 async def patch_asr_settings(request: Request):
     try:
         body = await request_json_or_empty(request)
-        if set(body) != {"requestedModelId"}:
-            raise AsrModelManagerError("V3_ASR_REQUEST_INVALID", "Only requestedModelId may be changed.")
+        if set(body) not in ({"requestedModelId"}, {"devicePreference"}):
+            raise AsrModelManagerError("V3_ASR_REQUEST_INVALID", "Change either requestedModelId or devicePreference.")
         return success(asr_model_manager.patch_settings(body), request_id=request.headers.get("x-request-id"))
     except AsrModelManagerError as error:
         return asr_model_error_response(error, request)

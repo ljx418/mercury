@@ -40,6 +40,76 @@ from .quality import (
 _MAX_CHUNK_CHARS = 18_000
 _MAX_EVIDENCE_ITEMS = 240
 
+#: The DYNAMIC chapter budget of the V2 routes. It is GUIDANCE only: the hard
+#: contract of 2 to 12 chapters, the quality contract and the request budget
+#: are unchanged, and nothing here refuses a candidate.
+_CHAPTER_BUDGET_FLOOR = 2
+_CHAPTER_BUDGET_CEILING = 12
+_CHAPTER_BUDGET_BASE = 3
+_CHAPTER_BUDGET_MAX_STEP_MS = 4 * 60 * 1000
+_CHAPTER_BUDGET_TARGET_STEP_MS = 3 * 60 * 1000
+
+
+def _ceil_div(value: int, step: int) -> int:
+    return -(-int(value) // int(step))
+
+
+def _evidence_time_bounds(evidence: list[dict[str, Any]]) -> tuple[int, int]:
+    """The AVAILABLE time span of the evidence catalog and its distinct starts.
+
+    The span is the largest end minus the earliest start, in milliseconds; a
+    row whose end is missing falls back to its own start.
+    """
+    starts: set[int] = set()
+    ends: list[int] = []
+    for item in evidence:
+        if not isinstance(item, dict):
+            continue
+        try:
+            start = int(item["timestampStartMs"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        starts.add(start)
+        try:
+            end = int(item["timestampEndMs"])
+        except (KeyError, TypeError, ValueError):
+            end = start
+        ends.append(end)
+    if not starts:
+        return 0, 0
+    earliest = min(starts)
+    latest = max(max(ends), earliest)
+    return max(0, latest - earliest), len(starts)
+
+
+def chapter_budget_policy(evidence: list[dict[str, Any]]) -> dict[str, Any]:
+    """The SHARED dynamic chapter budget of the initial route and the repairs.
+
+    suggested maximum = min(12, distinct starts, 3 + ceil(span / 4 min)),
+    never below 2; target = min(suggested maximum, max(2, ceil(span / 3 min))).
+    """
+    span_ms, distinct_starts = _evidence_time_bounds(evidence)
+    suggested_maximum = max(
+        _CHAPTER_BUDGET_FLOOR,
+        min(
+            _CHAPTER_BUDGET_CEILING,
+            distinct_starts,
+            _CHAPTER_BUDGET_BASE + _ceil_div(span_ms, _CHAPTER_BUDGET_MAX_STEP_MS),
+        ),
+    )
+    target = min(
+        suggested_maximum,
+        max(_CHAPTER_BUDGET_FLOOR, _ceil_div(span_ms, _CHAPTER_BUDGET_TARGET_STEP_MS)),
+    )
+    return {
+        "spanMs": span_ms,
+        "distinctStartCount": distinct_starts,
+        "suggestedMaximumChapterCount": suggested_maximum,
+        "targetChapterCount": target,
+        "minimumChapterCount": _CHAPTER_BUDGET_FLOOR,
+        "maximumChapterCount": _CHAPTER_BUDGET_CEILING,
+    }
+
 #: The HARD request bound of ONE adapter instance (one task). Every
 #: regeneration by the SAME selected Provider consumes it. The bound is
 #: exposed in the receipt's request count and in the tests.
@@ -1032,8 +1102,12 @@ class MiniMaxGroundedSynthesisProvider:
                 status=409,
             )
         style_spec = synthesis_style(style)
+        # Long outlines share one short, reversible citation namespace across
+        # chunks and repairs. Never infer a citation from a title or timestamp.
+        originals, evidence = self._short_citation_namespace(evidence)
         groups = self._groups(evidence)
         partials = [self._extract_chunk(title, group, index, len(groups), style_spec) for index, group in enumerate(groups)]
+        chapter_guidance = chapter_budget_policy(evidence)
         index = [{
             "evidenceId": item["evidenceId"],
             "kind": item["kind"],
@@ -1050,6 +1124,8 @@ class MiniMaxGroundedSynthesisProvider:
                 "lastEvidenceId": evidence[-1]["evidenceId"],
             },
             "chunkCandidates": partials,
+            # The DYNAMIC chapter budget: guidance only, never a refusal.
+            "chapterGuidance": chapter_guidance,
             # The COMPLETE frozen candidate invariants: every request that
             # can produce a candidate carries them, so a targeted repair may
             # never regress an invariant it does not address.
@@ -1059,6 +1135,7 @@ class MiniMaxGroundedSynthesisProvider:
                 "claims 必须为 2 至 8 条互不重复的核心表达，每条只引用直接支持它的 evidenceId。",
                 "chapters 必须为 2 至 12 章，按时间严格递增，首章必须引用最早证据，末章必须引用最晚证据。",
                 "章节 evidenceIds 只放本章时间范围内的直接证据，禁止用跨章引用伪造时间覆盖。",
+                f"分块不是章节，禁止按分块机械切分。按主题、论证阶段或叙事转折划分章节；章节数为软建议而非强制：可参考 {chapter_guidance['targetChapterCount']} 章左右、不超过 {chapter_guidance['suggestedMaximumChapterCount']} 章，硬限制仍为 2 至 12 章；优先保持各章均衡，不得为凑章数拆分章节。所有引用逐字复制 evidenceIndex 中的 evidenceId。",
                 "发现字幕、OCR 或画面描述存在无法解释的冲突时，将 unresolvedEvidenceConflict 设为 true。",
                 "不得输出 Markdown、内部推理、外部知识、原始媒体、路径、Cookie 或密钥。",
             ],
@@ -1118,7 +1195,7 @@ class MiniMaxGroundedSynthesisProvider:
             regenerate=regenerate,
             stage="initial_candidate",
         )
-        return candidate, self._receipt()
+        return self._restore_external_citations(candidate, originals), self._receipt()
 
     def repair_v2(
         self,
@@ -1131,10 +1208,20 @@ class MiniMaxGroundedSynthesisProvider:
     ) -> tuple[dict[str, Any], GroundedSynthesisReceipt]:
         """Ask the provider to regenerate the entire contract after one rejection."""
         style_spec = synthesis_style(style)
+        # The SAME short, reversible citation namespace as the initial route:
+        # a multi-chunk outline sends short ids OUT and receives them BACK.
+        # An ambiguous namespace is never guessed: the external ids are kept.
+        originals, short_evidence = self._short_citation_namespace(evidence)
+        if originals and not self._short_namespace_is_unambiguous(originals, evidence, candidate):
+            originals = {}
+        if originals:
+            evidence = short_evidence
+            candidate = self._short_citations(candidate, originals)
         index = [{
             "evidenceId": item["evidenceId"], "kind": item["kind"],
             "startMs": item["timestampStartMs"], "endMs": item["timestampEndMs"],
         } for item in evidence]
+        chapter_guidance = chapter_budget_policy(evidence)
         repaired = self._complete({
             "task": "repair_rejected_grounded_comprehension_v2",
             "videoTitle": title,
@@ -1142,6 +1229,8 @@ class MiniMaxGroundedSynthesisProvider:
             "machineFailureCode": failure_code,
             "rejectedCandidate": candidate,
             "evidenceIndex": index,
+            # The DYNAMIC chapter budget: guidance only, never a refusal.
+            "chapterGuidance": chapter_guidance,
             # The COMPLETE frozen candidate invariants: the repair rules below
             # are TARGETED context and may never replace or weaken this
             # block.
@@ -1159,7 +1248,7 @@ class MiniMaxGroundedSynthesisProvider:
                 "brief.evidenceIds 必须覆盖所有有内容的开头、中段、结尾区域。",
                 "claims 为 2 至 8 条不重复核心表达，每条 8 至 240 字且只引用直接证据。",
                 f"第一章必须引用最早证据 {evidence[0]['evidenceId']}，最后一章必须引用最晚证据 {evidence[-1]['evidenceId']}。",
-                "章节为 2 至 12 章；各章最早证据时间严格递增，避免开头聚集和超长尾章。",
+                f"章节为 2 至 12 章（硬合同不变）；章节数为软建议而非强制：可参考 {chapter_guidance['targetChapterCount']} 章左右、不超过 {chapter_guidance['suggestedMaximumChapterCount']} 章，按主题划分，禁止按分块机械切分，不得为凑章数拆分章节；优先保持各章均衡，各章最早证据时间严格递增，避免开头聚集和超长尾章。",
                 "只能使用 evidenceIndex 中的 ID；不得输出 Markdown、内部推理或额外字段。",
             ],
             "outputSchema": {
@@ -1213,7 +1302,143 @@ class MiniMaxGroundedSynthesisProvider:
             regenerate=regenerate_repair,
             stage="bounded_repair",
         )
-        return repaired, self._receipt()
+        return self._restore_external_citations(repaired, originals), self._receipt()
+
+    # -- the short, reversible citation namespace of a LONG outline ----------
+
+    def _short_citation_namespace(
+        self, evidence: list[dict[str, Any]]
+    ) -> tuple[dict[str, str], list[dict[str, Any]]]:
+        """The short ids of a MULTI-CHUNK outline and the rewritten catalog.
+
+        The mapping is EXACT and positional: a short id is never inferred
+        from a title, a timestamp or a text, and a duplicated external id is
+        refused instead of being collapsed. A single-chunk outline keeps its
+        external ids, so the namespace never changes an existing behavior.
+        """
+        if len(self._groups(evidence)) <= 1:
+            return {}, evidence
+        originals = {f"E{i:04d}": row["evidenceId"] for i, row in enumerate(evidence, 1)}
+        if len(set(originals.values())) != len(evidence):
+            raise MediaTaskStoreError("V352_SYNTHESIS_INPUT_INVALID", "证据编号重复。", status=409)
+        return originals, [dict(row, evidenceId=key) for key, row in zip(originals, evidence, strict=True)]
+
+    @staticmethod
+    def _short_citations(candidate: Any, originals: dict[str, str]) -> Any:
+        """The candidate expressed in the short namespace.
+
+        A reference that is NOT an external id of this catalog is copied
+        VERBATIM: it stays unknown, so the citation validation still refuses
+        it. Nothing is guessed, renamed, dropped or invented, and the shape of
+        the candidate is never changed.
+        """
+        if not originals or not isinstance(candidate, dict):
+            return candidate
+        short_by_external = {value: key for key, value in originals.items()}
+
+        def convert(value: Any) -> Any:
+            if not isinstance(value, list):
+                return value
+            return [
+                short_by_external.get(item, item) if isinstance(item, str) else item
+                for item in value
+            ]
+
+        converted = dict(candidate)
+        brief = converted.get("brief")
+        if isinstance(brief, dict):
+            brief = dict(brief)
+            if "evidenceIds" in brief:
+                brief["evidenceIds"] = convert(brief["evidenceIds"])
+            converted["brief"] = brief
+        for field in ("claims", "chapters"):
+            rows = converted.get(field)
+            if not isinstance(rows, list):
+                continue
+            rewritten = []
+            for row in rows:
+                if isinstance(row, dict):
+                    row = dict(row)
+                    if "evidenceIds" in row:
+                        row["evidenceIds"] = convert(row["evidenceIds"])
+                rewritten.append(row)
+            converted[field] = rewritten
+        return converted
+
+    @staticmethod
+    def _restore_external_citations(
+        candidate: Any, originals: dict[str, str]
+    ) -> Any:
+        """The candidate expressed back in the EXTERNAL ids.
+
+        The external id of a short id is the catalog's own value; a reference
+        that is not a short id of this namespace is copied VERBATIM and stays
+        unknown, so an unknown citation is never resolved by a guess.
+        """
+        if not originals or not isinstance(candidate, dict):
+            return candidate
+        rows: list[Any] = []
+        brief = candidate.get("brief")
+        if isinstance(brief, dict):
+            rows.append(brief)
+        for field in ("claims", "chapters"):
+            value = candidate.get(field)
+            if isinstance(value, list):
+                rows.extend(value)
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            ids = row.get("evidenceIds")
+            if not isinstance(ids, list):
+                continue
+            row["evidenceIds"] = [
+                originals.get(key, key) if isinstance(key, str) else key for key in ids
+            ]
+        return candidate
+
+    @staticmethod
+    def _cited_ids(candidate: Any) -> list[str]:
+        """Every cited id of a candidate, as it stands."""
+        ids: list[str] = []
+        if not isinstance(candidate, dict):
+            return ids
+        rows: list[Any] = []
+        brief = candidate.get("brief")
+        if isinstance(brief, dict):
+            rows.append(brief)
+        for field in ("claims", "chapters"):
+            value = candidate.get(field)
+            if isinstance(value, list):
+                rows.extend(row for row in value if isinstance(row, dict))
+        for row in rows:
+            values = row.get("evidenceIds")
+            if isinstance(values, list):
+                ids.extend(item for item in values if isinstance(item, str))
+        return ids
+
+    @classmethod
+    def _short_namespace_is_unambiguous(
+        cls, originals: dict[str, str], evidence: list[dict[str, Any]], candidate: Any
+    ) -> bool:
+        """TRUE only when the short namespace cannot validate a wrong citation.
+
+        A short id that already exists as an external id, or a candidate
+        reference that is NOT an external id but IS a short id of this
+        namespace, would turn an unknown citation into an accepted one. In
+        that case the external ids are kept and the validation is unchanged.
+        """
+        external = {
+            row.get("evidenceId")
+            for row in evidence
+            if isinstance(row, dict) and isinstance(row.get("evidenceId"), str)
+        }
+        if any(key in external for key in originals):
+            return False
+        short_by_external = {value: key for key, value in originals.items()}
+        return not any(
+            value not in short_by_external and value in originals
+            for value in cls._cited_ids(candidate)
+        )
 
     def resolve_conflict_v2(
         self,
@@ -1239,12 +1464,16 @@ class MiniMaxGroundedSynthesisProvider:
             "endMs": item["timestampEndMs"],
             "text": item["text"],
         } for item in evidence]
+        chapter_guidance = chapter_budget_policy(evidence)
         resolved = self._complete({
             "task": "resolve_grounded_comprehension_v2_evidence_conflict",
             "videoTitle": title,
             "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
             "evidence": semantic_index,
             "groundedContext": candidate,
+            # The SAME dynamic chapter budget as the initial route: guidance
+            # only, never a refusal and never a reason to split a chapter.
+            "chapterGuidance": chapter_guidance,
             "candidateContract": self._candidate_contract(
                 evidence=evidence,
                 chapter_count=(
@@ -1258,6 +1487,7 @@ class MiniMaxGroundedSynthesisProvider:
                 "若冲突可通过删除不受支持的表达、缩小结论范围或选择一致的直接证据解决，重新生成完整结果并将 unresolvedEvidenceConflict 设为 false。",
                 "若任一影响结论的冲突仍无法由输入证据解释，必须保留 unresolvedEvidenceConflict=true；不得隐藏冲突或编造消解理由。",
                 "不得本地归一化、拼接或改写 evidenceId；只能逐字使用输入中的 ID。",
+                f"章节数为软建议而非强制：可参考 {chapter_guidance['targetChapterCount']} 章左右、不超过 {chapter_guidance['suggestedMaximumChapterCount']} 章；硬限制仍为 2 至 12 章，按主题划分，优先保持各章均衡，不得为凑章数拆分章节。",
                 "不得输出 Markdown、内部推理、路径、Cookie、密钥或原始媒体。",
             ],
             "outputSchema": {
@@ -1446,7 +1676,7 @@ class MiniMaxGroundedSynthesisProvider:
         if not self._request_budget_available():
             raise MediaTaskStoreError(
                 "V352_SYNTHESIS_RESPONSE_INVALID",
-                "The grounded synthesis request budget is exhausted.",
+                "当前视频任务已用完 8 次模型请求，无法继续生成。已有内容已保留，刷新不会重置次数。",
                 status=502,
             )
 
@@ -1556,6 +1786,7 @@ class MiniMaxGroundedSynthesisProvider:
                 final_outcome="recovering",
             )
         regenerations = 0
+        prior_bad_reference = False
         for _ in range(_STAGE_B_MAX_REQUESTS + 1):
             violation = stage_b_candidate_shape_violation(candidate, evidence)
             temporal_invalid = violation is None and not self._stage_b_temporal_candidate_valid(candidate, evidence)
@@ -1595,7 +1826,12 @@ class MiniMaxGroundedSynthesisProvider:
                     failure_code=refused_code,
                     final_outcome="recovering",
                 )
-            if not self._request_budget_available():
+            # A shape that fails only against the catalog has unknown citations.
+            # Allow one correction, not a loop over the same unusable references.
+            bad_reference = (
+                violation is not None and stage_b_candidate_shape_violation(candidate) is None
+            )
+            if (prior_bad_reference and bad_reference) or not self._request_budget_available():
                 self._record_stage_diagnostic(
                     stage=refused_stage,
                     candidate=candidate,
@@ -1605,7 +1841,8 @@ class MiniMaxGroundedSynthesisProvider:
                 )
                 raise MediaTaskStoreError(
                     refused_code,
-                    "Grounded synthesis candidate shape is invalid."
+                    "大纲引用了不存在的证据，已停止生成。原始转写仍可查看。"
+                    if bad_reference else "大纲结构未通过校验，原始转写仍可查看。"
                     if violation is not None
                     else (
                         "Grounded synthesis candidate does not satisfy the temporal contract."
@@ -1614,6 +1851,7 @@ class MiniMaxGroundedSynthesisProvider:
                     ),
                     status=502,
                 )
+            prior_bad_reference = bad_reference
             candidate = regenerate(
                 shape_violation=violation,
                 temporal_invalid=temporal_invalid,
@@ -1685,9 +1923,11 @@ class MiniMaxGroundedSynthesisProvider:
             int(metrics["chapterCount"]),
             int(metrics["substantiveRegionCount"]),
         )
+        chapter_guidance = chapter_budget_policy(evidence)
         balance_requirements = [
             "以 groundedContext 为语义依据重新生成整个结果；不得只修改一个字段，也不得改变已经正确的事实、结论或证据绑定。",
             "章节起点必须按时间严格递增。",
+            f"章节数为软建议而非强制：可参考 {chapter_guidance['targetChapterCount']} 章左右、不超过 {chapter_guidance['suggestedMaximumChapterCount']} 章；硬限制仍为 2 至 12 章，按主题划分，禁止按分块机械切分；优先保持各章均衡，不得为凑章数拆分章节。",
         ]
         if constraints["startConcentrationRuleApplies"]:
             balance_requirements.append(
@@ -1709,6 +1949,9 @@ class MiniMaxGroundedSynthesisProvider:
             "evidenceIndex": index,
             "groundedContext": grounded_context,
             "chapterBalance": {**metrics, "frozenConstraints": constraints},
+            # The SAME dynamic chapter budget as the initial route: guidance
+            # only, never a refusal and never a reason to split a chapter.
+            "chapterGuidance": chapter_guidance,
             # The COMPLETE frozen candidate invariants: the balance rules
             # below are TARGETED context and may never replace or weaken
             # this block.
@@ -1742,7 +1985,8 @@ class MiniMaxGroundedSynthesisProvider:
         arbitrary text), and it never asks for a semantic rewrite.
         """
         temporal_index = self._temporal_index(evidence)
-        target_chapter_count = max(2, min(6, temporal_index["distinctStartCount"]))
+        chapter_guidance = chapter_budget_policy(evidence)
+        target_chapter_count = int(chapter_guidance["targetChapterCount"])
         target_claim_count = 5
         return {
             "task": "regenerate_grounded_comprehension_v2_shape",
@@ -1750,6 +1994,8 @@ class MiniMaxGroundedSynthesisProvider:
             "machineShapeViolation": violation,
             "evidenceIndex": index,
             "temporalIndex": temporal_index,
+            # The DYNAMIC chapter budget: the fixed target of six is gone.
+            "chapterGuidance": chapter_guidance,
             "targetCounts": {
                 "claims": target_claim_count,
                 "chapters": target_chapter_count,
@@ -1769,7 +2015,7 @@ class MiniMaxGroundedSynthesisProvider:
                 "重新输出完整结果，字段集合必须严格为 brief、claims、chapters、unresolvedEvidenceConflict 四个。",
                 "brief 只含 text 与 evidenceIds；text 必须为 40 至 80 个 Unicode 字符，evidenceIds 必须为非空字符串数组。",
                 f"claims 必须恰好为 {target_claim_count} 条，每条只含 text 与 evidenceIds；text 必须为 8 至 240 个 Unicode 字符，evidenceIds 必须为非空字符串数组。",
-                f"chapters 必须恰好为 {target_chapter_count} 章，每章只含 title、thesis、evidenceIds、relationToPrevious 四个字段；title 为 4 至 80 字，thesis 为 8 至 500 字，evidenceIds 必须为非空字符串数组。",
+                f"chapters 章数为软建议而非强制：可参考 {target_chapter_count} 章左右（按主题划分，禁止按分块机械切分；优先保持各章均衡，不得为凑章数拆分章节；硬合同仍为 2 至 12 章），每章只含 title、thesis、evidenceIds、relationToPrevious 四个字段；title 为 4 至 80 字，thesis 为 8 至 500 字，evidenceIds 必须为非空字符串数组。",
                 "relationToPrevious 只能是 opening、continuation、contrast、cause_effect、example、conclusion 之一。",
                 "所有 evidenceId 必须逐字复制 evidenceIndex 中的值，禁止创造、改写或缩写 ID。",
                 "不得输出 Markdown、额外字段、内部推理、路径、Cookie 或密钥。",
@@ -1796,11 +2042,15 @@ class MiniMaxGroundedSynthesisProvider:
         frozen rule is NOT relaxed: the chapters must still strictly increase
         and must still cover the first and the last evidence.
         """
+        chapter_guidance = chapter_budget_policy(evidence)
         return {
             "task": "repair_grounded_comprehension_v2_temporal_contract",
             "videoTitle": title,
             "invalidCandidate": candidate,
             "evidenceIndex": index,
+            # The SAME dynamic chapter budget as the initial route: guidance
+            # only, never a refusal and never a reason to split a chapter.
+            "chapterGuidance": chapter_guidance,
             "temporalIndex": self._temporal_index(evidence),
             "failure": "章节证据锚点不满足全片边界或严格递增合同。",
             # The COMPLETE frozen candidate invariants: the temporal rules
@@ -1818,6 +2068,7 @@ class MiniMaxGroundedSynthesisProvider:
                 f"第一章 evidenceIds 必须包含最早证据 {evidence[0]['evidenceId']}。",
                 f"最后一章 evidenceIds 必须包含最晚证据 {evidence[-1]['evidenceId']}。",
                 "每章最早 evidenceId 的 startMs 必须严格递增；不得删除 brief、claims 或冲突标记。",
+                f"章节数为软建议而非强制：可参考 {chapter_guidance['targetChapterCount']} 章左右、不超过 {chapter_guidance['suggestedMaximumChapterCount']} 章；硬限制仍为 2 至 12 章，按主题划分，优先保持各章均衡，不得为凑章数拆分章节。",
                 "只能重新选择输入中直接支持对应章节的 evidenceId，不得创造 ID 或改写事实来迁就边界。",
                 "严格只返回 brief、claims、chapters、unresolvedEvidenceConflict 四个字段。",
             ],
@@ -2150,12 +2401,7 @@ class MiniMaxGroundedSynthesisProvider:
         """
         last_error: MediaTaskStoreError | None = None
         for attempt in range(3):
-            if not self._request_budget_available():
-                raise MediaTaskStoreError(
-                    "V352_SYNTHESIS_RESPONSE_INVALID",
-                    "The grounded synthesis request budget is exhausted.",
-                    status=502,
-                )
+            self._guard_request_budget()
             try:
                 return self._complete_once(
                     user_payload,
@@ -2166,6 +2412,7 @@ class MiniMaxGroundedSynthesisProvider:
                 last_error = error
                 if error.code not in {"V352_SYNTHESIS_RESPONSE_INVALID", "V352_SYNTHESIS_TIMEOUT"} or attempt == 2:
                     raise
+                self._guard_request_budget()
                 time.sleep(0.5 * (2 ** attempt))
         assert last_error is not None
         raise last_error

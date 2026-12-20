@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-pref="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navia V3 · 前端交互体验审查与确认台</title>
+<style>
+  :root {
+    --bg-canvas: #f3f6f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f7faf9;
+    --bg-elevated: #ffffff;
+    --bg-muted: #ecf2f0;
+    --border: #d4e0dc;
+    --border-strong: #aec2bc;
+    --ink: #13221f;
+    --ink-2: #3b4f4a;
+    --ink-muted: #5d706b;
+    --brand: #066356;
+    --brand-hover: #044d43;
+    --brand-soft: #e4f3ef;
+    --brand-border: #9bc7bc;
+    --amber: #9c620b;
+    --amber-soft: #fff6e4;
+    --amber-border: #e5c88f;
+    --danger: #a63228;
+    --danger-soft: #fdeeed;
+    --danger-border: #e7b5b0;
+    --ok: #18693e;
+    --ok-soft: #e6f5ec;
+    --ok-border: #a7d9bc;
+    --info: #245787;
+    --info-soft: #edf4fb;
+    --info-border: #b6d0ea;
+    --shadow-sm: 0 2px 8px rgba(10, 32, 27, 0.05);
+    --shadow-md: 0 10px 28px rgba(10, 32, 27, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #0f1615;
+    --bg-surface: #17211f;
+    --bg-subtle: #1d2a27;
+    --bg-elevated: #21302d;
+    --bg-muted: #243531;
+    --border: #2c3f3a;
+    --border-strong: #415b54;
+    --ink: #e8f1ee;
+    --ink-2: #c2d3ce;
+    --ink-muted: #8ea59f;
+    --brand: #32b89f;
+    --brand-hover: #47ccb3;
+    --brand-soft: rgba(50, 184, 159, 0.14);
+    --brand-border: rgba(50, 184, 159, 0.36);
+    --amber: #f0b24d;
+    --amber-soft: rgba(240, 178, 77, 0.14);
+    --amber-border: rgba(240, 178, 77, 0.38);
+    --danger: #f07d73;
+    --danger-soft: rgba(240, 125, 115, 0.14);
+    --danger-border: rgba(240, 125, 115, 0.38);
+    --ok: #58cf8f;
+    --ok-soft: rgba(88, 207, 143, 0.14);
+    --ok-border: rgba(88, 207, 143, 0.36);
+    --info: #78b3eb;
+    --info-soft: rgba(120, 179, 235, 0.14);
+    --info-border: rgba(120, 179, 235, 0.36);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--bg-muted);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  /* Top sticky header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .brand-logo { color: #0b1916; }
+  .brand h1 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+  .progress-bar-mini {
+    width: 56px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-muted);
+    overflow: hidden;
+  }
+  .progress-bar-mini > span {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    transition: width 0.25s ease;
+  }
+  .theme-switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+  }
+  .theme-switch button {
+    border: 0;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .theme-switch button.active {
+    background: var(--bg-surface);
+    color: var(--brand);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  [data-theme="dark"] .btn-primary { color: #0a1715; }
+  .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+  [data-theme="dark"] .btn-primary:hover { color: #0a1715; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-danger { color: var(--danger); border-color: var(--danger-border); }
+  .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+  /* Tabs bar */
+  .tabs-bar {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+  }
+  .tabs-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--brand); }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--brand);
+  }
+  .tab-badge {
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg-muted);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .tab-btn.active .tab-badge {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 22px 20px 80px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-border);
+    margin-bottom: 18px;
+  }
+  .banner strong { display: block; font-size: 14px; color: var(--ink); }
+  .banner p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+  /* Filters & toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  [data-theme="dark"] .chip.active { color: #0a1715; }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card.is-decided { border-color: var(--brand-border); }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag-p0 { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+  .tag-p1 { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .tag-cat { background: var(--bg-muted); color: var(--ink-2); border: 1px solid var(--border); }
+  .tag-id { font-family: var(--font-mono); background: var(--brand-soft); color: var(--brand); }
+  .card-desc { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .card-source { font-size: 12px; color: var(--ink-muted); }
+
+  /* Decision buttons */
+  .decision-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .opt-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .opt-btn:hover { border-color: var(--brand); }
+  .opt-btn.selected-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .opt-btn.selected-warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .opt-btn.selected-mute { background: var(--bg-muted); border-color: var(--ink-muted); color: var(--ink); }
+
+  .note-input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 12.5px;
+    resize: vertical;
+    min-height: 36px;
+  }
+  .note-input:focus { background: var(--bg-surface); border-color: var(--brand); }
+
+  /* Interactive Visual Prototypes (Tab 2) */
+  .proto-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .proto-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .proto-header h3 { margin: 0; font-size: 16px; }
+  .proto-header p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 16px;
+  }
+  .mock-frame {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mock-label {
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-label.is-before { background: var(--danger-soft); color: var(--danger); }
+  .mock-label.is-after { background: var(--ok-soft); color: var(--ok); }
+  .mock-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Mock Sidepanel */
+  .sp-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    overflow: hidden;
+    min-height: 330px;
+  }
+  .sp-main { padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .sp-rail {
+    background: var(--bg-subtle);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+  .sp-rail-item {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .sp-rail-item.active { background: var(--brand); color: #fff; }
+  [data-theme="dark"] .sp-rail-item.active { color: #0a1715; }
+  .sp-stack-box {
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .sp-stack-box.dark-glitch {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+  .sp-chat-area {
+    flex: 1;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg-canvas);
+  }
+  .sp-bubble {
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    max-width: 88%;
+  }
+  .sp-bubble.user { align-self: flex-end; background: var(--brand); color: #fff; }
+  [data-theme="dark"] .sp-bubble.user { color: #0a1715; }
+  .sp-bubble.ai { align-self: flex-start; background: var(--bg-surface); border: 1px solid var(--border); }
+  .sp-smart-bar {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--brand-border);
+    background: var(--brand-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sp-smart-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  /* Mock Timeline & Filmstrip */
+  .chapter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chapter-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chapter-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  [data-theme="dark"] .chapter-pill.active { color: #0a1715; }
+  .mini-timeline {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    margin-bottom: 10px;
+  }
+  .mini-track {
+    position: relative;
+    height: 44px;
+    margin-top: 8px;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+  }
+  .mini-dot {
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+  .mini-dot.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .filmstrip-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+  .film-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .film-card.same-chapter { background: var(--brand-soft); border-color: var(--brand-border); }
+  .film-card.selected {
+    border: 2px solid var(--amber);
+    box-shadow: 0 0 0 3px var(--amber-soft);
+  }
+  .film-thumb {
+    aspect-ratio: 16/9;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .film-thumb.ready { background: linear-gradient(135deg, var(--brand-soft), var(--info-soft)); color: var(--brand); }
+  .film-thumb.loading {
+    background: linear-gradient(90deg, var(--bg-muted) 25%, var(--bg-subtle) 50%, var(--bg-muted) 75%);
+    color: var(--ink-muted);
+  }
+  .film-thumb.missing {
+    background: repeating-linear-gradient(45deg, var(--bg-muted), var(--bg-muted) 6px, var(--bg-subtle) 6px, var(--bg-subtle) 12px);
+    color: var(--ink-muted);
+  }
+
+  /* Mock Concept Graph + Inspector + Fullscreen */
+  .graph-stage {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .graph-stage.is-fullscreen {
+    position: fixed;
+    inset: 14px;
+    z-index: 100;
+    box-shadow: var(--shadow-md);
+  }
+  .graph-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .graph-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    min-height: 280px;
+  }
+  .graph-stage.is-fullscreen .graph-split { flex: 1; }
+  @media (max-width: 780px) {
+    .graph-split { grid-template-columns: 1fr; }
+  }
+  .graph-canvas-mock {
+    padding: 18px;
+    position: relative;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .g-node {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--brand-border);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+  }
+  .g-node small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-muted); }
+  .g-node.active {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px var(--amber-soft);
+  }
+  .g-edge-pill {
+    font-size: 11px;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+  }
+  .graph-inspector {
+    border-left: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .graph-drawer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* Tradeoff cards (Tab 3) */
+  .tradeoff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .radio-list { display: grid; gap: 7px; }
+  .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .radio-option:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .radio-option input { margin-top: 3px; accent-color: var(--brand); }
+  .radio-option strong { display: block; color: var(--ink); }
+  .radio-option span { color: var(--ink-muted); font-size: 12px; }
+
+  /* Package cards */
+  .pkg-redline {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--info-soft);
+    border: 1px solid var(--info-border);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .pkg-redline strong { color: var(--info); }
+
+  /* Export tab (Tab 4) */
+  .export-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 900px) {
+    .export-layout { grid-template-columns: 1fr; }
+  }
+  .field-group { display: grid; gap: 6px; margin-bottom: 12px; }
+  .field-group label { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .json-preview {
+    margin: 0;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    max-height: 540px;
+    overflow: auto;
+    white-space: pre;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    text-align: center;
+  }
+  .stat-box strong { display: block; font-size: 20px; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .stat-box span { font-size: 12px; color: var(--ink-muted); }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--bg-surface);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .muted-small { font-size: 12px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">N</div>
+        <div>
+          <h1>Navia V3 · 前端交互体验审查与确认台</h1>
+          <p id="draft-status">只读审查 · 不修改代码 · 意见将导出为 JSON 交接给下一阶段设计/Codex</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div class="progress-pill" title="已表态项统计">
+          <span id="progress-text">已确认 0 / 25</span>
+          <span class="progress-bar-mini"><span id="progress-fill" style="width:0%"></span></span>
+        </div>
+        <div class="theme-switch" role="radiogroup" aria-label="界面主题预览">
+          <button type="button" data-set-theme="light" class="active">浅色</button>
+          <button type="button" data-set-theme="dark">深色</button>
+          <button type="button" data-set-theme="system">跟随系统</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="quick-export-btn">导出 JSON 确认单</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="审查模块切换">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-tab="issues">
+          ① 问题审查 <span class="tab-badge" id="badge-issues">0/15</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="prototype">
+          ② 目标交互预览 <span class="tab-badge">可交互对比</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="solutions">
+          ③ 关键取舍与方案包 <span class="tab-badge" id="badge-solutions">0/10</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="export">
+          ④ 汇总与导出 JSON <span class="tab-badge">保存意见</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: ISSUES -->
+    <section class="panel active" id="panel-issues">
+      <div class="banner">
+        <div>
+          <strong>第一部分：当前前端设计与交互体验问题审查（共 15 项）</strong>
+          <p>每项问题均对应真实代码位置。你可以逐项表态并附简短意见；如果大部分都认同，可先改个别项再点右侧「其余项一键标记认同」。</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="bulk-agree-issues">将其余未表态项标为「认同且优先」</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="severity-filters">
+          <span class="muted-small">严重度：</span>
+          <button type="button" class="chip active" data-sev="ALL">全部 (15)</button>
+          <button type="button" class="chip" data-sev="P0">P0 显性缺陷 (7)</button>
+          <button type="button" class="chip" data-sev="P1">P1 体验与层级 (8)</button>
+        </div>
+        <div class="filter-group" id="category-filters">
+          <span class="muted-small">模块：</span>
+          <button type="button" class="chip active" data-cat="ALL">全部</button>
+          <button type="button" class="chip" data-cat="全局视觉">全局视觉</button>
+          <button type="button" class="chip" data-cat="侧边栏">侧边栏</button>
+          <button type="button" class="chip" data-cat="概览与大纲">概览与大纲</button>
+          <button type="button" class="chip" data-cat="时间线与胶片">时间线与胶片</button>
+          <button type="button" class="chip" data-cat="导图与概念图">导图与概念图</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="issues-container"></div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE PROTOTYPE PREVIEWS -->
+    <section class="panel" id="panel-prototype">
+      <div class="banner">
+        <div>
+          <strong>第二部分：目标体验交互预览（点击下方模拟组件直接体验手感，并可切换顶部浅色/深色主题）</strong>
+          <p>本页所有模拟界面均使用统一的设计令牌（Deep Teal + Warm Amber + Slate），用来直观校验改版后的空间占比与交互流。</p>
+        </div>
+        <button type="button" class="btn btn-sm" data-jump-tab="solutions">去拍板关键取舍 →</button>
+      </div>
+
+      <!-- Preview 1: Sidepanel -->
+      <article class="proto-section">
+        <div class="proto-header">
+          <div>
+            <h3>预览 1 · 侧边栏（B站视频页伴读态）</h3>
+            <p>对比：现状 4 层卡片堆叠 + 暗黑孤岛块 vs 目标单条智能伴读条（异常/缺项才自动展开）+ SVG 图标工具轨</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="toggle-sp-state">模拟切换：已就绪态 / 缺项引导态</button>
+        </div>
+        <div class="compare-grid">
+          <div class="mock-frame">
+            <div class="mock-label is-before"><span>现状问题</span><span>首屏 70% 被卡片占据</span></div>
+            <div class="mock-body">
+              <div class="sp-shell">
+                <div class="sp-main">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+                    <span>Navia <span class="tag tag-p1">V1 MVP</span></span>
+                    <span class="muted-small">会话 ⌄</span>
+                  </div>
+                  <div class="sp-stack-box dark-glitch">媒体功能向导（系统暗色下变黑块孤岛）</div>
+                  <div class="sp-stack-box">视频伴读启动卡（状态 + 授权 + 隐私折叠）</div>
+                  <div class="sp-stack-box">▸ 当前上下文与任务详情（又一层状态条）</div>
+                  <div class="sp-chat-area" style="min-height:66px;">
+                    <div class="sp-bubble ai" style="opacity:.75;">对话空间被严重挤压…</div>
+                  </div>
+                </div>
+                <div class="sp-rail">
+                  <div class="sp-rail-item active">C</div>
+                  <div class="sp-rail-item">K</div>
+                  <div class="sp-rail-item">S</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-frame">
+            <div class="mock-label is-after"><span>目标设计（可点击展开体验）</span><span>对话主区 ≥ 65%</span></div>
+            <div class="mock-body">
+              <div class="sp-shell">
+                <div class="sp-main">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;">
+                    <span>Navia <span style="color:var(--ok);">●</span></span>
+                    <span class="muted-small">洪江市与洪江区 ⌄</span>
+                  </div>
+                  <div class="sp-smart-bar" id="mock-sp-bar">
+                    <div class="sp-smart-bar-top">
+                      <strong id="mock-sp-title">🎬 当前视频已就绪 · 12章</strong>
+                      <div style="display:flex;gap:4px;">
+                        <button type="button" class="btn btn-primary btn-sm" style="padding:2px 7px;font-size:11px;">打开工作台</button>
+                        <button type="button" class="btn btn-sm" id="mock-sp-expand-btn" style="padding:2px 6px;font-size:11px;">详情 ⌄</button>
+                      </div>
+                    </div>
+                    <div id="mock-sp-detail" style="display:none;font-size:11px;color:var(--ink-2);padding-top:4px;border-top:1px dashed var(--brand-border);">
+                      本机伴侣在线 · 语音模型就绪 · B站登录态已验证 · <a href="#panel-prototype" onclick="return false;" style="color:var(--brand);">前往设置</a>
+                    </div>
+                  </div>
+                  <div class="sp-chat-area">
+                    <div class="sp-bubble user">洪江市和洪江区是什么关系？</div>
+                    <div class="sp-bubble ai">两者历史上存在区划调整，属于不同行政实体，视频在 <strong>03:18</strong> 和 <strong>08:42</strong> 分别说明了区别。<div style="margin-top:4px;"><span class="tag tag-id">▶ 03:18 定位</span> <span class="tag tag-cat">查看大纲</span></div></div>
+                  </div>
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <span class="chip" style="font-size:10.5px;padding:2px 7px;">总结当前页</span>
+                    <span class="chip" style="font-size:10.5px;padding:2px 7px;">生成导图</span>
+                    <span class="chip" style="font-size:10.5px;padding:2px 7px;">解释选区</span>
+                  </div>
+                </div>
+                <div class="sp-rail">
+                  <div class="sp-rail-item active" title="伴读">💬</div>
+                  <div class="sp-rail-item" title="知识">📚</div>
+                  <div class="sp-rail-item" title="设置">⚙</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Preview 2: Timeline + Filmstrip -->
+      <article class="proto-section">
+        <div class="proto-header">
+          <div>
+            <h3>预览 2 · 时间线与画面胶片（去重 + 双向联动 + 三态诚实展示）</h3>
+            <p>点击任意「章节胶囊」「时间轴节点」或「胶片帧」，观察三者同步联动、单帧强选中 vs 同章浅高亮，以及加载中/诚实缺失的清晰区分。</p>
+          </div>
+          <span class="tag tag-id" id="tl-status-readout">当前检视：03:18 · 第 02 章</span>
+        </div>
+
+        <div class="chapter-pills" id="demo-chapters">
+          <button type="button" class="chapter-pill" data-ch="ch1" data-ts="00:45">01 历史背景 (00:45)</button>
+          <button type="button" class="chapter-pill active" data-ch="ch2" data-ts="03:18">02 洪江市与洪江区 (03:18)</button>
+          <button type="button" class="chapter-pill" data-ch="ch3" data-ts="07:20">03 行政演变原因 (07:20)</button>
+        </div>
+
+        <div class="mini-timeline">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <strong>交互时间轴（点击节点自动联动下方胶片）</strong>
+            <span class="muted-small">播放位置 03:12 · 键盘 ←/→ 微调</span>
+          </div>
+          <div class="mini-track" id="demo-tl-track">
+            <button type="button" class="mini-dot" data-frame="f1" data-ch="ch1" data-ts="00:45">00:45 开篇</button>
+            <button type="button" class="mini-dot active" data-frame="f2" data-ch="ch2" data-ts="03:18">03:18 洪江市</button>
+            <button type="button" class="mini-dot" data-frame="f3" data-ch="ch2" data-ts="04:55">04:55 洪江区</button>
+            <button type="button" class="mini-dot" data-frame="f4" data-ch="ch3" data-ts="07:20">07:20 演变</button>
+          </div>
+        </div>
+
+        <div class="filmstrip-demo" id="demo-filmstrip">
+          <div class="film-card" data-frame="f1" data-ch="ch1" data-ts="00:45">
+            <div class="film-thumb ready">16:9 画面已就绪</div>
+            <strong style="font-size:12px;">00:45 · 01 历史背景</strong>
+            <span class="muted-small">“先看怀化与洪江的地图位置…”</span>
+          </div>
+          <div class="film-card same-chapter selected" data-frame="f2" data-ch="ch2" data-ts="03:18">
+            <div class="film-thumb ready">16:9 画面已就绪</div>
+            <strong style="font-size:12px;">03:18 · 02 洪江市与洪江区</strong>
+            <span class="muted-small">“洪江市是县级市，由黔阳县改设…”</span>
+          </div>
+          <div class="film-card same-chapter" data-frame="f3" data-ch="ch2" data-ts="04:55">
+            <div class="film-thumb loading">加载中骨架（非缺失）</div>
+            <strong style="font-size:12px;">04:55 · 02 洪江市与洪江区</strong>
+            <span class="muted-small">“洪江区则是原洪江市老城区…”</span>
+          </div>
+          <div class="film-card" data-frame="f4" data-ch="ch3" data-ts="07:20">
+            <div class="film-thumb missing">画面缺失（诚实标注）</div>
+            <strong style="font-size:12px;">07:20 · 03 行政演变原因</strong>
+            <span class="muted-small">无覆盖字幕 · 不伪造高清图</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Preview 3: Concept Graph + Inspector + Fullscreen -->
+      <article class="proto-section">
+        <div class="proto-header">
+          <div>
+            <h3>预览 3 · 章节导图 & 概念关系图（画布 + 右侧检查器 + 完整全屏）</h3>
+            <p>点选画布中的实体查看右侧固定详情；点击「体验全屏」验证工具栏与退出按钮始终留在全屏内部，不再被遮挡。</p>
+          </div>
+        </div>
+
+        <div class="graph-stage" id="demo-graph-stage">
+          <div class="graph-toolbar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="chip active">概念关系图</span>
+              <span class="chip">章节思维导图</span>
+              <span class="muted-small">ReactFlow 原生缩放：100%</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="demo-graph-fs-btn">⛶ 体验全屏（工具栏可见）</button>
+            </div>
+          </div>
+          <div class="graph-split">
+            <div class="graph-canvas-mock">
+              <button type="button" class="g-node active" data-entity="hongjiangshi">
+                洪江市
+                <small>实体 · 3节点聚合 · 5证据</small>
+              </button>
+              <span class="g-edge-pill">对照 ↔</span>
+              <button type="button" class="g-node" data-entity="hongjiangqu">
+                洪江区
+                <small>实体 · 2节点聚合 · 3证据</small>
+              </button>
+              <span class="g-edge-pill">历史区划 →</span>
+              <button type="button" class="g-node" data-entity="huaihua">
+                怀化市
+                <small>实体 · 1节点 · 2证据</small>
+              </button>
+            </div>
+            <aside class="graph-inspector" id="demo-inspector">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:14px;" id="insp-title">洪江市</strong>
+                <span class="tag tag-id">实体</span>
+              </div>
+              <div class="pkg-redline" id="insp-note"><strong>相似词区分保留：</strong>与「洪江区」名称相近，按不同行政概念独立保留。</div>
+              <div>
+                <div class="muted-small" style="margin-bottom:4px;">多时间点证据回跳</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;" id="insp-seeks">
+                  <span class="tag tag-cat">▶ 03:18 定位</span>
+                  <span class="tag tag-cat">▶ 06:04 定位</span>
+                  <span class="tag tag-cat">▶ 08:42 定位</span>
+                </div>
+              </div>
+              <div class="muted-small" id="insp-excerpt">“1997年原洪江市与黔阳县合并设立新洪江市，随后老城区设为洪江区管理委员会…”</div>
+            </aside>
+          </div>
+          <details class="graph-drawer">
+            <summary style="cursor:pointer;font-weight:700;">▸ 展开结构化与键盘大纲列表（默认折叠，保留完整键盘与读屏可达性）</summary>
+            <p style="margin:8px 0 0;" class="muted-small">这里承载完整键盘树（role=tree）、原始节点与边列表，不再在画布下方平铺三屏。</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: KEY TRADEOFFS + PACKAGES D1-D6 -->
+    <section class="panel" id="panel-solutions">
+      <div class="banner">
+        <div>
+          <strong>第三部分：4 项关键交互拍板 + 6 个分模块解决方案包（D1–D6）</strong>
+          <p>请先拍板 4 个核心交互取舍，再确认 6 个落地模块包（可调整优先级或补充修改意见），最终将作为交接给 Codex 的正式设计依据。</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="bulk-approve-pkgs">将未表态方案包全部标为「批准纳入」</button>
+      </div>
+
+      <h2 class="section-title">A. 关键交互取舍（4 项核心拍板）</h2>
+      <div class="tradeoff-grid" id="tradeoffs-container"></div>
+
+      <h2 class="section-title">B. 分模块设计方案包（D1–D6 · 供后续交接 Codex 拆卡）</h2>
+      <div class="card-grid" id="packages-container"></div>
+    </section>
+
+    <!-- TAB 4: SUMMARY & EXPORT JSON -->
+    <section class="panel" id="panel-export">
+      <div class="banner">
+        <div>
+          <strong>第四部分：汇总你的确认结果并保存为 JSON</strong>
+          <p>点击「下载 JSON 文件」保存到本地（例如 <code>docs/active/project/design/</code> 或任意位置），或直接「复制 JSON」发给我，我即可据此产出高保真交互原型与交接给 Codex 的正式 UX 设计说明书。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="download-json-btn">⬇️ 下载 JSON 确认单</button>
+          <button type="button" class="btn" id="copy-json-btn">📋 复制 JSON</button>
+          <label class="btn" style="margin:0;">
+            📂 导入 JSON
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+          </label>
+          <button type="button" class="btn btn-danger" id="reset-form-btn">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><strong id="stat-issues">0 / 15</strong><span>问题审查已表态</span></div>
+        <div class="stat-box"><strong id="stat-tradeoffs">1 / 4</strong><span>关键取舍已拍板</span></div>
+        <div class="stat-box"><strong id="stat-packages">0 / 6</strong><span>方案包已确认</span></div>
+      </div>
+
+      <div class="export-layout">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">总体评审结论与补充意见</h3>
+
+          <div class="field-group">
+            <label for="overall-decision">总体推进结论</label>
+            <select id="overall-decision" class="note-input">
+              <option value="pending">请选择总体结论…</option>
+              <option value="approve_for_prototype">✅ 方向认可：按我的意见产出可交互高保真原型与设计文档</option>
+              <option value="revise_first">🛠 需先调整：根据我填写的意见修订方案后再二次审阅</option>
+              <option value="p0_only">⚡ 先收缩范围：仅针对 P0 缺陷出最小修复设计，其余暂缓</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="fb-top-pain">你在体验 V3-UX-001 时，最影响阅读或操作的一处是什么？</label>
+            <textarea id="fb-top-pain" class="note-input" rows="3" placeholder="例如：侧边栏太挤、概念图节点重叠、字体/对比度问题等…"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="fb-extra">还有哪些本审查漏掉的问题、新交互想法或视觉偏好？</label>
+            <textarea id="fb-extra" class="note-input" rows="3" placeholder="可自由补充任意页面或交互期望…"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="fb-codex">后续交接给 Codex / MiniMax Code 的特别注意事项（排期、范围、禁忌）</label>
+            <textarea id="fb-codex" class="note-input" rows="3" placeholder="例如：先做 D1+D6、不要动某个模块的接口等…"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">实时 JSON 预览</h3>
+            <span class="muted-small">schema: navia-ux-review-feedback/v1</span>
+          </div>
+          <pre class="json-preview" id="json-preview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "navia.v3.ux002.designReview.v1";
+
+  const ISSUES = [
+    {
+      id: "ISS-01", severity: "P0", category: "全局视觉",
+      title: "暗黑模式撕裂（亮白页面中嵌出深色卡片孤岛）",
+      desc: "BriefHighlights、MediaSetupGuide、conceptExplorer 各自写了局部 prefers-color-scheme: dark，但宿主侧边栏和工作台为纯浅色，系统暗色下出现突兀黑块。",
+      source: "BriefHighlights.css:198 · MediaSetupGuide.css:141 · conceptExplorer.css:367"
+    },
+    {
+      id: "ISS-02", severity: "P0", category: "侧边栏",
+      title: "B 站视频页顶部 4 层卡片堆叠，挤压对话主区",
+      desc: "侧边栏顶部连续堆叠 Topbar、媒体功能向导、视频伴读启动卡、上下文折叠条，在常规 700px 高度下对话区域被压成窄缝；且向导与启动卡职责重叠。",
+      source: "entrypoints/sidepanel/main.tsx:2673-2821"
+    },
+    {
+      id: "ISS-03", severity: "P0", category: "概览与大纲",
+      title: "UX2「理解方式（自动结构化理解）」控制条完全缺少 CSS",
+      desc: "AutomaticUnderstanding 渲染的 .media-reading-mode 在全仓库没有任何样式定义，嵌在横向 Flex 横幅中时下拉框与确认区呈裸 HTML 挤压状态。",
+      source: "AutomaticUnderstanding.tsx:98-115 · MediaWorkspaceShell.tsx:539-548"
+    },
+    {
+      id: "ISS-04", severity: "P0", category: "概览与大纲",
+      title: "图文大纲「深度专栏」目录锚点破坏工作台 Hash 路由",
+      desc: "专栏目录链接使用了 href=\"#column-...\"，点击会覆盖工作台基于 location.hash 的路由，触发 hashchange 导致直接跳出媒体工作台或路由失效。",
+      source: "ComprehensionViews.tsx:206"
+    },
+    {
+      id: "ISS-05", severity: "P0", category: "概览与大纲",
+      title: "展示帧（ChapterDisplayFrame）挤坏章节双列网格",
+      desc: "2 列网格 .media-chapter-body 中塞入 3 个子节点且 .media-display-frame 缺少样式，展示帧提交后章节正文掉到第二行左侧 34% 窄列。",
+      source: "ComprehensionViews.tsx:189 · ComprehensionViews.tsx:260"
+    },
+    {
+      id: "ISS-06", severity: "P0", category: "时间线与胶片",
+      title: "胶片带加载中误报「画面缺失」+ 全屏大图字幕重复渲染两次",
+      desc: "missing: url === null 导致异步加载缩略图期间满屏闪现缺失占位；全屏大图底栏重复输出两遍相同字幕；同章所有帧共享同一种高亮无法区分当前选中帧；1x 可误拖出画布且缺滚轮缩放/焦点锁。",
+      source: "FrameFilmstrip.tsx:119 · FrameFilmstrip.tsx:330 · FrameFilmstrip.tsx:389-400"
+    },
+    {
+      id: "ISS-07", severity: "P0", category: "导图与概念图",
+      title: "章节导图全屏后工具栏与退出按钮被盖死 + CSS scale 破坏拖拽",
+      desc: ".media-mindmap-toolbar 在全屏容器外部，全屏 fixed inset:0 把「退出全屏」与缩放控制全部遮死；外层强加 transform: scale() 导致 ReactFlow 拖拽偏移与模糊。",
+      source: "ComprehensionViews.tsx:696-714 · mindmapTree.css:59-69"
+    },
+    {
+      id: "ISS-08", severity: "P1", category: "全局视觉",
+      title: "双端与多页面存在 3 套壳体、2 套字体与十余种杂散青绿色",
+      desc: "侧栏、媒体工作台、知识库/凭据页导航风格各异；7 份 CSS 硬编码十余种相近主色且 sidepanel/style.css 达 5,406 行，缺乏统一设计令牌。",
+      source: "sidepanel/style.css · workspace/style.css · 5 份组件 CSS"
+    },
+    {
+      id: "ISS-09", severity: "P1", category: "全局视觉",
+      title: "侧边栏残留「V1 MVP」过期标牌与低辨识度单字母工具栏",
+      desc: "顶部仍显示 V1 MVP；右侧工具轨仅用单字母 C / K / S 代替直观图标，新用户辨识成本高。",
+      source: "entrypoints/sidepanel/main.tsx:2619 · main.tsx:3246-3297"
+    },
+    {
+      id: "ISS-10", severity: "P1", category: "侧边栏",
+      title: "设置页「聊天模型」平铺冗长，5 个按钮主次不分",
+      desc: "服务商凭据、生效配置、草稿状态、Pi Sidecar 诊断与 5 个操作按钮线性平铺；媒体设置 4 张大卡片无状态总览与折叠入口。",
+      source: "entrypoints/sidepanel/main.tsx:3030-3243"
+    },
+    {
+      id: "ISS-11", severity: "P1", category: "概览与大纲",
+      title: "工作台首屏 chrome 过厚 + 原始转写列宽浪费 + 返回跳往未完成 V2 页",
+      desc: "顶栏、运行状态、理解方式横幅、状态行叠占首屏；单轨转写每行重复 130px「说话人（单轨）」；任务库「返回 Navia」跳到延期至 V4 的 V2 知识库。",
+      source: "MediaWorkspaceShell.tsx:84 · 460-478 · 617"
+    },
+    {
+      id: "ISS-12", severity: "P1", category: "概览与大纲",
+      title: "缩略图堆叠 hover 引发剧烈页面跳动（CLS）+ 标题重复 + 4 视图能力不均",
+      desc: ".media-frame-stack 悬停时从 absolute 变为 relative 撑开文档流导致页面抖动；大纲顶部连续显示两次相同标题；长文/笔记/专栏缺少统一证据链与回跳。",
+      source: "workspace/style.css:373-385 · ComprehensionViews.tsx:158-209"
+    },
+    {
+      id: "ISS-13", severity: "P1", category: "时间线与胶片",
+      title: "时间线页连排 3 套时间视觉带且点击节点未同步胶片带",
+      desc: "章节分镜条 + 430px vis-timeline + 胶片带纵向连排视觉过载；点击时间线节点仅触发播放定位，未更新 inspectedMs 联动胶片带高亮。",
+      source: "ComprehensionViews.tsx:431-450 · 538-566"
+    },
+    {
+      id: "ISS-14", severity: "P1", category: "导图与概念图",
+      title: "画布下方平铺 1~3 份全量长列表，详情面板插入打断看图视线",
+      desc: "概念图下方同时平铺聚合概念、原始节点、原始边三份长列表；点选节点后详情纵向插入画布下方，无法边看图边查证据。",
+      source: "ComprehensionViews.tsx:717-727 · 1355-1388"
+    },
+    {
+      id: "ISS-15", severity: "P1", category: "概览与大纲",
+      title: "工程内部字段直出前台，增加普通用户理解阻力",
+      desc: "界面直接暴露 rev 1 · deferred_to_v4、concept-graph-grounded-v1、12345 bytes、64 位 SHA-256 哈希及中英混排 Kicker。",
+      source: "MediaWorkspaceShell.tsx:600,640,709 · ComprehensionViews.tsx:1302"
+    }
+  ];
+
+  const TRADEOFFS = [
+    {
+      id: "Q1_sidepanel_header",
+      title: "Q1 · 侧边栏 B 站视频页顶部收纳方式",
+      desc: "如何处理顶部的「媒体功能向导 + 视频伴读启动卡 + 上下文状态条」？",
+      options: [
+        { value: "smart_unified_bar", label: "（推荐）合并为单条智能伴读条：就绪态单行紧凑，缺必需项/未授权/报错时自动展开", sub: "最大化释放对话主空间（≥65% 高度），同时不漏关键引导。" },
+        { value: "keep_separate_collapsible", label: "保留独立卡片，但默认全部折叠为单行标题条", sub: "改动较小，但顶部仍会占 2~3 行高度。" },
+        { value: "move_guide_to_settings", label: "将媒体功能向导移入设置页顶部，侧栏仅保留伴读状态卡", sub: "聊天区最干净，首次配置需在未就绪时弹窗或横幅跳转。" }
+      ]
+    },
+    {
+      id: "Q2_timeline_storyboard",
+      title: "Q2 · 时间线页面顶部「章节分镜条」去重方案",
+      desc: "当前时间线页纵向连排 3 套时间带（分镜条 + vis-timeline + 胶片带）。",
+      options: [
+        { value: "compact_chapter_pills", label: "（推荐）将顶部分镜条精简为「紧凑章节胶囊导航」，聚焦时间轴 + 胶片带双向联动", sub: "显著降低视觉重复和页面高度，画面浏览统一收口到胶片带。" },
+        { value: "tabs_switch_view", label: "提供「时间轴视图 / 胶片视图」切换标签，而非上下同屏", sub: "单屏极简，但无法同时对照章节泳道与画面。" },
+        { value: "keep_all_three", label: "保留现有三层结构，仅修复联动与胶片带加载/高亮缺陷", sub: "视觉信息量较大，但保留章节分镜预览。" }
+      ]
+    },
+    {
+      id: "Q3_graph_inspector_and_lists",
+      title: "Q3 · 导图与概念图交互布局（检查器 + 下方长列表）",
+      desc: "宽屏下如何同时兼顾画布探索、实体详情核验与无障碍键盘访问？",
+      options: [
+        { value: "right_inspector_and_drawer", label: "（推荐）宽屏采用「左画布 + 右侧固定详情检查器」，下方长列表默认折叠为抽屉", sub: "边看图边查多时间点证据，全屏内同样可展开/收起检查器。" },
+        { value: "floating_popover", label: "点击节点在画布内弹出浮层详情，下方长列表折叠", sub: "画布最宽，但详情内容多（含多条证据摘录）时可能遮挡邻居节点。" },
+        { value: "keep_vertical_lists", label: "保持纵向详情 + 下方列表常驻，仅修复全屏与缩放 Bug", sub: "变动最小，但阅读动线较长。" }
+      ]
+    },
+    {
+      id: "Q4_theme_strategy",
+      title: "Q4 · 视觉主题方向（已按你上轮选择预选）",
+      desc: "解决局部暗黑孤岛并统一侧边栏与工作台视觉体系。",
+      options: [
+        { value: "light_default_with_3way_toggle", label: "（已选推荐）浅色为主 + 支持一键切换「浅色 / 深色 / 跟随系统」", sub: "通过统一 tokens.css 驱动全端组件，彻底消除暗黑撕裂。" },
+        { value: "light_only", label: "统一锁定精致浅色主题，移除局部暗黑规则", sub: "维护成本最低，不支持暗黑模式。" },
+        { value: "dark_default_with_3way_toggle", label: "默认深色沉浸阅读 + 支持三态切换", sub: "适合夜间长视频研究。" }
+      ]
+    }
+  ];
+
+  const PACKAGES = [
+    {
+      id: "D1", name: "设计令牌与三态主题系统", defaultPriority: "P0",
+      covers: "解决 ISS-01 / ISS-08 / ISS-09",
+      plan: "建立全局 tokens.css（浅色/深色/跟随系统三态联动，双端存储同步）；移除 3 份子 CSS 的孤立暗黑规则；统一侧栏/工作台导航外壳与 SVG 图标，移除 V1 MVP 过期标识。",
+      redline: "保持全部现有 data-testid 与路由不变；明/暗双主题均满足 WCAG AA 对比度（≥ 4.5:1）。"
+    },
+    {
+      id: "D2", name: "侧边栏信息降噪与设置页重组", defaultPriority: "P0",
+      covers: "解决 ISS-02 / ISS-10",
+      plan: "按 Q1 方案收敛 B 站侧栏顶部伴读状态区；将「聊天模型设置」重组为两步卡片（① 服务商凭据 ② 当前生效对话模型）+ 折叠 Sidecar 诊断；「媒体与语音」顶部增设 4 项状态摘要与模块折叠。",
+      redline: "完整保留 MediaCompanionLaunchCard 的 data-media-* / stageAObservation 机器状态属性；严禁新增付费自动探测。"
+    },
+    {
+      id: "D3", name: "工作台首屏收敛与 UX2 控件/文案定型", defaultPriority: "P0",
+      covers: "解决 ISS-03 / ISS-11 / ISS-15",
+      plan: "补齐 .media-reading-mode 完整样式与清晰授权确认弹层；精简工作台顶部状态占用；原始转写去掉重复单轨说话人列并增加时间跳转；证据详情与导出页主操作前置，将 SHA-256/内部码收进「技术详情」折叠层。",
+      redline: "严格保留 UX2 跨窗口授权语义、接收方变更重确认、409 冲突保护与 data-quality-mode / data-brief-origin 契约。"
+    },
+    {
+      id: "D4", name: "图文大纲路由修复与 4 版式视觉统一", defaultPriority: "P0",
+      covers: "解决 ISS-04 / ISS-05 / ISS-12",
+      plan: "修复深度专栏锚点为安全 JS 滚动（不碰 location.hash）；为展示帧与引用缩略图建立统一媒体槽位不破坏双列网格；用无抖动切换器替代 FrameStack 的 hover 布局跳动；消除重复标题，补齐 4 视图证据与回跳。",
+      redline: "严格分离展示帧（frameId）与语义证据缩略图（evidenceId）边界，保留 data-display-seek-* 全部回执属性。"
+    },
+    {
+      id: "D5", name: "时间线/胶片带双向联动与大图查看器升级", defaultPriority: "P0",
+      covers: "解决 ISS-06 / ISS-13",
+      plan: "按 Q2 方案精简顶部分镜条；点击时间线同步更新 inspectedMs 联动胶片带；胶片带区分加载骨架/已就绪/诚实缺失三态及当前帧 vs 同章双层高亮；全屏查看器去重字幕、支持滚轮缩放、1x 禁拖与边界约束、补齐 Focus Trap。",
+      redline: "绝不伪造缺失帧或擅自重下视频；严格区分观测播放位置（observedMs）与用户检视位置（inspectedMs）。"
+    },
+    {
+      id: "D6", name: "思维导图与概念图沉浸式探索重构", defaultPriority: "P0",
+      covers: "解决 ISS-07 / ISS-14",
+      plan: "工具栏置入全屏容器内部确保全屏可退出可操作；移除外层 CSS scale 改用 ReactFlow 原生 viewport 缩放与 fitView；按 Q3 方案实现画布 + 右侧实体检查器与底部折叠大纲列表。",
+      redline: "保留概念图显式确认生成、409 布局冲突恢复/覆盖、相似实体区分保留（洪江市 vs 洪江区）与全部 data-concept-* 契约。"
+    }
+  ];
+
+  function defaultState() {
+    const issues = {};
+    ISSUES.forEach(i => { issues[i.id] = { status: "undecided", comment: "" }; });
+    const tradeoffs = {};
+    TRADEOFFS.forEach(t => {
+      tradeoffs[t.id] = {
+        choice: t.id === "Q4_theme_strategy" ? "light_default_with_3way_toggle" : "",
+        note: ""
+      };
+    });
+    const packages = {};
+    PACKAGES.forEach(p => {
+      packages[p.id] = { decision: "undecided", priority: p.defaultPriority, comment: "" };
+    });
+    return {
+      themePref: "light",
+      overallDecision: "pending",
+      issues,
+      tradeoffs,
+      packages,
+      additionalFeedback: {
+        topReadingPainPoint: "",
+        extraIssuesOrIdeas: "",
+        handoffNotesForCodex: ""
+      },
+      savedAt: null
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      return {
+        ...base,
+        ...parsed,
+        issues: { ...base.issues, ...(parsed.issues || {}) },
+        tradeoffs: { ...base.tradeoffs, ...(parsed.tradeoffs || {}) },
+        packages: { ...base.packages, ...(parsed.packages || {}) },
+        additionalFeedback: { ...base.additionalFeedback, ...(parsed.additionalFeedback || {}) }
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let filterSev = "ALL";
+  let filterCat = "ALL";
+  let spMissingMode = false;
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  function applyTheme(pref) {
+    state.themePref = pref;
+    const isDark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.setTheme === pref);
+    });
+  }
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (state.themePref === "system") applyTheme("system");
+  });
+
+  function persist() {
+    state.savedAt = new Date().toISOString();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    document.getElementById("draft-status").textContent =
+      "只读审查 · 不修改代码 · 草稿已自动保存于 " + new Date(state.savedAt).toLocaleTimeString("zh-CN", { hour12: false });
+    updateStatsAndPreview();
+  }
+
+  function buildExportPayload() {
+    const issuesReviewed = ISSUES.filter(i => state.issues[i.id].status !== "undecided").length;
+    const tradeoffsDecided = TRADEOFFS.filter(t => Boolean(state.tradeoffs[t.id].choice)).length;
+    const packagesReviewed = PACKAGES.filter(p => state.packages[p.id].decision !== "undecided").length;
+
+    return {
+      schemaVersion: "navia-ux-review-feedback/v1",
+      reviewTarget: "Navia V3 Media Companion (V3-UX-001 -> V3-UX-002)",
+      reviewedAt: new Date().toISOString(),
+      overallDecision: state.overallDecision,
+      themePreference: state.tradeoffs.Q4_theme_strategy.choice || "light_default_with_3way_toggle",
+      keyTradeoffDecisions: Object.fromEntries(TRADEOFFS.map(t => [t.id, {
+        title: t.title,
+        choice: state.tradeoffs[t.id].choice || "undecided",
+        note: state.tradeoffs[t.id].note.trim()
+      }])),
+      issues: ISSUES.map(i => ({
+        id: i.id,
+        severity: i.severity,
+        category: i.category,
+        title: i.title,
+        status: state.issues[i.id].status,
+        comment: state.issues[i.id].comment.trim()
+      })),
+      designPackages: PACKAGES.map(p => ({
+        id: p.id,
+        name: p.name,
+        decision: state.packages[p.id].decision,
+        priority: state.packages[p.id].priority,
+        comment: state.packages[p.id].comment.trim()
+      })),
+      additionalFeedback: {
+        topReadingPainPoint: state.additionalFeedback.topReadingPainPoint.trim(),
+        extraIssuesOrIdeas: state.additionalFeedback.extraIssuesOrIdeas.trim(),
+        handoffNotesForCodex: state.additionalFeedback.handoffNotesForCodex.trim()
+      },
+      summary: {
+        issuesReviewed,
+        issuesTotal: ISSUES.length,
+        tradeoffsDecided,
+        tradeoffsTotal: TRADEOFFS.length,
+        packagesReviewed,
+        packagesTotal: PACKAGES.length
+      }
+    };
+  }
+
+  function updateStatsAndPreview() {
+    const payload = buildExportPayload();
+    const s = payload.summary;
+    const totalDone = s.issuesReviewed + s.tradeoffsDecided + s.packagesReviewed;
+    const totalAll = s.issuesTotal + s.tradeoffsTotal + s.packagesTotal;
+    const pct = Math.round((totalDone / totalAll) * 100);
+
+    document.getElementById("progress-text").textContent = `已确认 ${totalDone} / ${totalAll}`;
+    document.getElementById("progress-fill").style.width = `${pct}%`;
+    document.getElementById("badge-issues").textContent = `${s.issuesReviewed}/${s.issuesTotal}`;
+    document.getElementById("badge-solutions").textContent = `${s.tradeoffsDecided + s.packagesReviewed}/${s.tradeoffsTotal + s.packagesTotal}`;
+    document.getElementById("stat-issues").textContent = `${s.issuesReviewed} / ${s.issuesTotal}`;
+    document.getElementById("stat-tradeoffs").textContent = `${s.tradeoffsDecided} / ${s.tradeoffsTotal}`;
+    document.getElementById("stat-packages").textContent = `${s.packagesReviewed} / ${s.packagesTotal}`;
+    document.getElementById("json-preview").textContent = JSON.stringify(payload, null, 2);
+  }
+
+  function renderIssues() {
+    const host = document.getElementById("issues-container");
+    host.innerHTML = "";
+    const list = ISSUES.filter(item =>
+      (filterSev === "ALL" || item.severity === filterSev) &&
+      (filterCat === "ALL" || item.category === filterCat)
+    );
+    list.forEach(item => {
+      const cur = state.issues[item.id];
+      const el = document.createElement("article");
+      el.className = `card${cur.status !== "undecided" ? " is-decided" : ""}`;
+      el.innerHTML = `
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="tag tag-id">${item.id}</span>
+            <span class="tag ${item.severity === "P0" ? "tag-p0" : "tag-p1"}">${item.severity}</span>
+            <span class="tag tag-cat">${item.category}</span>
+          </div>
+        </div>
+        <h3 class="card-title">${item.title}</h3>
+        <p class="card-desc">${item.desc}</p>
+        <div class="card-source">源码定位：<code>${item.source}</code></div>
+        <div class="decision-row">
+          <button type="button" class="opt-btn ${cur.status === "agree_priority" ? "selected-ok" : ""}" data-issue="${item.id}" data-val="agree_priority">✅ 认同且优先</button>
+          <button type="button" class="opt-btn ${cur.status === "agree_defer" ? "selected-warn" : ""}" data-issue="${item.id}" data-val="agree_defer">🟡 认同可延后</button>
+          <button type="button" class="opt-btn ${cur.status === "reject" ? "selected-mute" : ""}" data-issue="${item.id}" data-val="reject">⚪ 暂不处理</button>
+        </div>
+        <input type="text" class="note-input" data-issue-note="${item.id}" placeholder="补充意见（可选，如具体表现或调整要求）" value="${escapeAttr(cur.comment)}">
+      `;
+      host.appendChild(el);
+    });
+  }
+
+  function renderTradeoffs() {
+    const host = document.getElementById("tradeoffs-container");
+    host.innerHTML = "";
+    TRADEOFFS.forEach(t => {
+      const cur = state.tradeoffs[t.id];
+      const el = document.createElement("article");
+      el.className = `card${cur.choice ? " is-decided" : ""}`;
+      el.innerHTML = `
+        <h3 class="card-title">${t.title}</h3>
+        <p class="card-desc">${t.desc}</p>
+        <div class="radio-list">
+          ${t.options.map(opt => `
+            <label class="radio-option">
+              <input type="radio" name="tradeoff-${t.id}" value="${opt.value}" ${cur.choice === opt.value ? "checked" : ""}>
+              <div><strong>${opt.label}</strong><span>${opt.sub}</span></div>
+            </label>
+          `).join("")}
+        </div>
+        <input type="text" class="note-input" data-tradeoff-note="${t.id}" placeholder="补充说明或自定义想法（可选）" value="${escapeAttr(cur.note)}">
+      `;
+      host.appendChild(el);
+    });
+  }
+
+  function renderPackages() {
+    const host = document.getElementById("packages-container");
+    host.innerHTML = "";
+    PACKAGES.forEach(p => {
+      const cur = state.packages[p.id];
+      const el = document.createElement("article");
+      el.className = `card${cur.decision !== "undecided" ? " is-decided" : ""}`;
+      el.innerHTML = `
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="tag tag-id">${p.id}</span>
+            <h3 class="card-title">${p.name}</h3>
+          </div>
+          <span class="tag tag-cat">${p.covers}</span>
+        </div>
+        <p class="card-desc">${p.plan}</p>
+        <div class="pkg-redline"><strong>契约红线：</strong>${p.redline}</div>
+        <div class="decision-row" style="justify-content:space-between;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="opt-btn ${cur.decision === "approve" ? "selected-ok" : ""}" data-pkg="${p.id}" data-val="approve">✅ 批准纳入</button>
+            <button type="button" class="opt-btn ${cur.decision === "modify" ? "selected-warn" : ""}" data-pkg="${p.id}" data-val="modify">🛠 需微调</button>
+            <button type="button" class="opt-btn ${cur.decision === "defer" ? "selected-mute" : ""}" data-pkg="${p.id}" data-val="defer">⏸ 暂缓</button>
+          </div>
+          <label class="muted-small" style="display:inline-flex;align-items:center;gap:5px;">
+            优先级
+            <select data-pkg-prio="${p.id}" style="padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-subtle);">
+              <option value="P0" ${cur.priority === "P0" ? "selected" : ""}>P0 最高</option>
+              <option value="P1" ${cur.priority === "P1" ? "selected" : ""}>P1 高</option>
+              <option value="P2" ${cur.priority === "P2" ? "selected" : ""}>P2 普通</option>
+            </select>
+          </label>
+        </div>
+        <input type="text" class="note-input" data-pkg-note="${p.id}" placeholder="对该方案包的微调要求或补充（可选）" value="${escapeAttr(cur.comment)}">
+      `;
+      host.appendChild(el);
+    });
+  }
+
+  function syncExportInputs() {
+    document.getElementById("overall-decision").value = state.overallDecision;
+    document.getElementById("fb-top-pain").value = state.additionalFeedback.topReadingPainPoint;
+    document.getElementById("fb-extra").value = state.additionalFeedback.extraIssuesOrIdeas;
+    document.getElementById("fb-codex").value = state.additionalFeedback.handoffNotesForCodex;
+  }
+
+  function escapeAttr(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabName}`));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Tab switching
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
+  });
+  document.getElementById("quick-export-btn").addEventListener("click", () => switchTab("export"));
+
+  // Theme switch
+  document.querySelectorAll("[data-set-theme]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.setTheme);
+      persist();
+    });
+  });
+
+  // Filters
+  document.getElementById("severity-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-sev]");
+    if (!btn) return;
+    filterSev = btn.dataset.sev;
+    document.querySelectorAll("#severity-filters .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderIssues();
+  });
+  document.getElementById("category-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    filterCat = btn.dataset.cat;
+    document.querySelectorAll("#category-filters .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderIssues();
+  });
+
+  // Issue interactions
+  document.getElementById("issues-container").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-issue]");
+    if (!btn) return;
+    const id = btn.dataset.issue;
+    state.issues[id].status = btn.dataset.val;
+    renderIssues();
+    persist();
+  });
+  document.getElementById("issues-container").addEventListener("input", (e) => {
+    const input = e.target.closest("[data-issue-note]");
+    if (!input) return;
+    state.issues[input.dataset.issueNote].comment = input.value;
+    persist();
+  });
+  document.getElementById("bulk-agree-issues").addEventListener("click", () => {
+    let count = 0;
+    ISSUES.forEach(i => {
+      if (state.issues[i.id].status === "undecided") {
+        state.issues[i.id].status = "agree_priority";
+        count++;
+      }
+    });
+    renderIssues();
+    persist();
+    showToast(count ? `已将 ${count} 项未表态问题标为「认同且优先」` : "所有问题均已表态");
+  });
+
+  // Tradeoffs interactions
+  document.getElementById("tradeoffs-container").addEventListener("change", (e) => {
+    const radio = e.target.closest('input[type="radio"]');
+    if (!radio) return;
+    const id = radio.name.replace("tradeoff-", "");
+    state.tradeoffs[id].choice = radio.value;
+    renderTradeoffs();
+    persist();
+  });
+  document.getElementById("tradeoffs-container").addEventListener("input", (e) => {
+    const input = e.target.closest("[data-tradeoff-note]");
+    if (!input) return;
+    state.tradeoffs[input.dataset.tradeoffNote].note = input.value;
+    persist();
+  });
+
+  // Packages interactions
+  document.getElementById("packages-container").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pkg]");
+    if (!btn) return;
+    state.packages[btn.dataset.pkg].decision = btn.dataset.val;
+    renderPackages();
+    persist();
+  });
+  document.getElementById("packages-container").addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-pkg-prio]");
+    if (!sel) return;
+    state.packages[sel.dataset.pkgPrio].priority = sel.value;
+    persist();
+  });
+  document.getElementById("packages-container").addEventListener("input", (e) => {
+    const input = e.target.closest("[data-pkg-note]");
+    if (!input) return;
+    state.packages[input.dataset.pkgNote].comment = input.value;
+    persist();
+  });
+  document.getElementById("bulk-approve-pkgs").addEventListener("click", () => {
+    let count = 0;
+    PACKAGES.forEach(p => {
+      if (state.packages[p.id].decision === "undecided") {
+        state.packages[p.id].decision = "approve";
+        count++;
+      }
+    });
+    renderPackages();
+    persist();
+    showToast(count ? `已将 ${count} 个未表态方案包标为「批准纳入」` : "所有方案包均已表态");
+  });
+
+  // Additional feedback
+  document.getElementById("overall-decision").addEventListener("change", (e) => {
+    state.overallDecision = e.target.value;
+    persist();
+  });
+  document.getElementById("fb-top-pain").addEventListener("input", (e) => {
+    state.additionalFeedback.topReadingPainPoint = e.target.value;
+    persist();
+  });
+  document.getElementById("fb-extra").addEventListener("input", (e) => {
+    state.additionalFeedback.extraIssuesOrIdeas = e.target.value;
+    persist();
+  });
+  document.getElementById("fb-codex").addEventListener("input", (e) => {
+    state.additionalFeedback.handoffNotesForCodex = e.target.value;
+    persist();
+  });
+
+  // Prototype 1 interactions
+  document.getElementById("mock-sp-expand-btn").addEventListener("click", () => {
+    const detail = document.getElementById("mock-sp-detail");
+    const open = detail.style.display !== "none";
+    detail.style.display = open ? "none" : "block";
+    document.getElementById("mock-sp-expand-btn").textContent = open ? "详情 ⌄" : "收起 ⌃";
+  });
+  document.getElementById("toggle-sp-state").addEventListener("click", () => {
+    spMissingMode = !spMissingMode;
+    const bar = document.getElementById("mock-sp-bar");
+    const title = document.getElementById("mock-sp-title");
+    const detail = document.getElementById("mock-sp-detail");
+    if (spMissingMode) {
+      bar.style.background = "var(--amber-soft)";
+      bar.style.borderColor = "var(--amber-border)";
+      title.textContent = "⚠ 还差 1 项必需配置（本地语音模型未就绪）";
+      detail.style.display = "block";
+      detail.innerHTML = '检测到语音模型尚未自检通过，无法开始转写。<strong style="color:var(--amber);">[一键前往语音模型设置]</strong>';
+      document.getElementById("mock-sp-expand-btn").textContent = "收起 ⌃";
+    } else {
+      bar.style.background = "";
+      bar.style.borderColor = "";
+      title.textContent = "🎬 当前视频已就绪 · 12章";
+      detail.style.display = "none";
+      detail.innerHTML = '本机伴侣在线 · 语音模型就绪 · B站登录态已验证 · <a href="#panel-prototype" onclick="return false;" style="color:var(--brand);">前往设置</a>';
+      document.getElementById("mock-sp-expand-btn").textContent = "详情 ⌄";
+    }
+  });
+
+  // Prototype 2 interactions (Timeline + Filmstrip sync)
+  function syncTimelineDemo(frameId, chId, tsLabel) {
+    const chMap = { ch1: "第 01 章", ch2: "第 02 章", ch3: "第 03 章" };
+    document.getElementById("tl-status-readout").textContent = `当前检视：${tsLabel} · ${chMap[chId] || ""}`;
+    document.querySelectorAll("#demo-chapters .chapter-pill").forEach(p => {
+      p.classList.toggle("active", p.dataset.ch === chId);
+    });
+    document.querySelectorAll("#demo-tl-track .mini-dot").forEach(d => {
+      d.classList.toggle("active", d.dataset.frame === frameId);
+    });
+    document.querySelectorAll("#demo-filmstrip .film-card").forEach(c => {
+      c.classList.toggle("same-chapter", c.dataset.ch === chId);
+      c.classList.toggle("selected", c.dataset.frame === frameId);
+    });
+  }
+  document.getElementById("demo-chapters").addEventListener("click", (e) => {
+    const pill = e.target.closest(".chapter-pill");
+    if (!pill) return;
+    const firstFrame = { ch1: "f1", ch2: "f2", ch3: "f4" }[pill.dataset.ch];
+    syncTimelineDemo(firstFrame, pill.dataset.ch, pill.dataset.ts);
+  });
+  document.getElementById("demo-tl-track").addEventListener("click", (e) => {
+    const dot = e.target.closest(".mini-dot");
+    if (!dot) return;
+    syncTimelineDemo(dot.dataset.frame, dot.dataset.ch, dot.dataset.ts);
+  });
+  document.getElementById("demo-filmstrip").addEventListener("click", (e) => {
+    const card = e.target.closest(".film-card");
+    if (!card) return;
+    syncTimelineDemo(card.dataset.frame, card.dataset.ch, card.dataset.ts);
+  });
+
+  // Prototype 3 interactions (Concept Graph + Inspector + Fullscreen)
+  const ENTITIES = {
+    hongjiangshi: {
+      title: "洪江市",
+      note: "<strong>相似词区分保留：</strong>与「洪江区」名称相近，按不同行政概念独立保留。",
+      seeks: ["▶ 03:18 定位", "▶ 06:04 定位", "▶ 08:42 定位"],
+      excerpt: "“1997年原洪江市与黔阳县合并设立新洪江市，随后老城区设为洪江区管理委员会…”"
+    },
+    hongjiangqu: {
+      title: "洪江区",
+      note: "<strong>相似词区分保留：</strong>与「洪江市」按不同实体保留，不因名称相似误合并。",
+      seeks: ["▶ 04:55 定位", "▶ 08:42 定位"],
+      excerpt: "“洪江区位于原洪江古商城老城片区，与新洪江市政府驻地安江镇并不在同一处…”"
+    },
+    huaihua: {
+      title: "怀化市",
+      note: "<strong>关联上级行政区：</strong>2 条关系指向下辖洪江市与洪江区。",
+      seeks: ["▶ 00:45 定位", "▶ 07:20 定位"],
+      excerpt: "“地级怀化市代管洪江市，同时直接管辖洪江区，形成了全国罕见的区市并存格局…”"
+    }
+  };
+  document.querySelectorAll(".g-node").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".g-node").forEach(n => n.classList.toggle("active", n === btn));
+      const data = ENTITIES[btn.dataset.entity];
+      if (!data) return;
+      document.getElementById("insp-title").textContent = data.title;
+      document.getElementById("insp-note").innerHTML = data.note;
+      document.getElementById("insp-seeks").innerHTML = data.seeks.map(s => `<span class="tag tag-cat">${s}</span>`).join("");
+      document.getElementById("insp-excerpt").textContent = data.excerpt;
+    });
+  });
+  const graphStage = document.getElementById("demo-graph-stage");
+  const fsBtn = document.getElementById("demo-graph-fs-btn");
+  function setGraphFs(on) {
+    graphStage.classList.toggle("is-fullscreen", on);
+    fsBtn.textContent = on ? "✕ 退出全屏（Esc 也可退出）" : "⛶ 体验全屏（工具栏可见）";
+  }
+  fsBtn.addEventListener("click", () => setGraphFs(!graphStage.classList.contains("is-fullscreen")));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && graphStage.classList.contains("is-fullscreen")) setGraphFs(false);
+  });
+
+  // Export / Copy / Import / Reset
+  document.getElementById("download-json-btn").addEventListener("click", () => {
+    const payload = buildExportPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `navia-v3-ux-review-decision-${stamp}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+    showToast("JSON 确认单已开始下载");
+  });
+
+  document.getElementById("copy-json-btn").addEventListener("click", async () => {
+    const text = JSON.stringify(buildExportPayload(), null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("JSON 已复制到剪贴板");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("JSON 已复制到剪贴板");
+    }
+  });
+
+  document.getElementById("import-json-input").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const next = defaultState();
+      if (data.overallDecision) next.overallDecision = data.overallDecision;
+      if (data.themePreference) next.tradeoffs.Q4_theme_strategy.choice = data.themePreference;
+      if (data.keyTradeoffDecisions) {
+        Object.entries(data.keyTradeoffDecisions).forEach(([k, v]) => {
+          if (next.tradeoffs[k] && v) {
+            next.tradeoffs[k].choice = v.choice === "undecided" ? "" : (v.choice || "");
+            next.tradeoffs[k].note = v.note || "";
+          }
+        });
+      }
+      if (Array.isArray(data.issues)) {
+        data.issues.forEach(item => {
+          if (next.issues[item.id]) {
+            next.issues[item.id] = { status: item.status || "undecided", comment: item.comment || "" };
+          }
+        });
+      }
+      if (Array.isArray(data.designPackages)) {
+        data.designPackages.forEach(item => {
+          if (next.packages[item.id]) {
+            next.packages[item.id] = {
+              decision: item.decision || "undecided",
+              priority: item.priority || next.packages[item.id].priority,
+              comment: item.comment || ""
+            };
+          }
+        });
+      }
+      if (data.additionalFeedback) {
+        next.additionalFeedback = { ...next.additionalFeedback, ...data.additionalFeedback };
+      }
+      state = next;
+      renderAll();
+      persist();
+      showToast(`已导入 ${file.name}`);
+    } catch {
+      showToast("导入失败：不是有效的 JSON 文件");
+    } finally {
+      e.target.value = "";
+    }
+  });
+
+  let resetArmed = false;
+  let resetTimer = null;
+  const resetBtn = document.getElementById("reset-form-btn");
+  resetBtn.addEventListener("click", () => {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.textContent = "确认清空全部已填意见？";
+      resetTimer = setTimeout(() => {
+        resetArmed = false;
+        resetBtn.textContent = "↺ 重置";
+      }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = "↺ 重置";
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    applyTheme(state.themePref);
+    renderAll();
+    updateStatsAndPreview();
+    showToast("已重置全部表单内容");
+  });
+
+  function renderAll() {
+    renderIssues();
+    renderTradeoffs();
+    renderPackages();
+    syncExportInputs();
+  }
+
+  applyTheme(state.themePref);
+  renderAll();
+  updateStatsAndPreview();
+})();
+</script>
+</body>
+</html>

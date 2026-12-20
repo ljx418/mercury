@@ -22,6 +22,11 @@ from .catalog import ASR_MODEL_BY_ID, ASR_MODELS, ASR_PROVIDERS, DEFAULT_ASR_MOD
 
 
 TERMINAL_JOB_STATES = {"ready", "failed", "corrupt", "cancelled"}
+DEVICE_REASONS = {
+    "unavailable": "CUDA 不可用，已使用 CPU。",
+    "initialization": "CUDA 设备初始化失败，已使用 CPU。",
+    "memory": "显存不足，已使用 CPU。",
+}
 ACTIVE_JOB_STATES = {"checking", "downloading", "verifying", "installing", "self_testing", "cancelling"}
 MAX_OFFLINE_PACKAGE_BYTES = 2_200_000_000
 MAX_OFFLINE_PACKAGE_FILES = 32
@@ -104,12 +109,33 @@ class AsrModelManager:
                 "lowResourceBaseline": {"cpuCores": 8, "ramBytes": 8 * 1024**3, "gpuRequired": False},
             }
 
+    @property
+    def device_preference(self) -> str:
+        with self._lock:
+            value = self._state.get("devicePreference")
+            return value if value in ("cpu", "cuda") else "auto"
+
+    def record_device(self, device: str, reason: str | None) -> None:
+        with self._lock:
+            self._state.update(lastDevice=device, deviceReason=reason)
+            try:
+                self._write_state()
+            except OSError:
+                # A status write failure must not discard a completed transcription.
+                pass
+
     def settings(self) -> dict[str, Any]:
         with self._lock:
             requested = self._state.get("requestedModelId", DEFAULT_ASR_MODEL_ID)
             effective, reason = self._resolve_effective(requested)
+            device = self._state.get("lastDevice")
+            device_reason = self._state.get("deviceReason")
             return {
                 "schemaVersion": "v3-asr-selection/v1",
+                "devicePreference": self.device_preference,
+                "lastDevice": device if device in ("cpu", "cuda") else None,
+                "deviceFallbackReason": DEVICE_REASONS.get(device_reason)
+                if device == "cpu" and isinstance(device_reason, str) else None,
                 "requestedModelId": requested,
                 "effectiveModelId": effective,
                 "fallbackActive": effective is not None and effective != requested,
@@ -118,6 +144,18 @@ class AsrModelManager:
             }
 
     def patch_settings(self, payload: dict[str, Any]) -> dict[str, Any]:
+        if set(payload) == {"devicePreference"} and payload["devicePreference"] in ("auto", "cpu", "cuda"):
+            with self._lock:
+                previous = self._state
+                self._state = dict(previous, devicePreference=payload["devicePreference"], updatedAt=utc_now())
+                try:
+                    self._write_state()
+                except OSError as exc:
+                    self._state = previous
+                    raise AsrModelManagerError("V3_ASR_SETTINGS_WRITE_FAILED", "Could not save ASR settings.", status=500) from exc
+                return self.settings()
+        if set(payload) != {"requestedModelId"}:
+            raise AsrModelManagerError("V3_ASR_REQUEST_INVALID", "Invalid ASR settings patch.")
         model_id = payload.get("requestedModelId")
         descriptor = ASR_MODEL_BY_ID.get(model_id) if isinstance(model_id, str) else None
         if descriptor is None:

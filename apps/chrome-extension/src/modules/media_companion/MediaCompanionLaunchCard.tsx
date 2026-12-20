@@ -30,10 +30,14 @@ export type MediaCompanionLaunchCardProps = {
   onEnable: () => void;
   onRetry: () => void;
   onRevoke: () => void;
+  onOpenWorkspace?: () => void;
 };
 
-function friendlyFailure(code: string | null) {
+export function friendlyFailure(code: string | null) {
   if (!code) return null;
+  if (code === "V3_MEDIA_PLATFORM_REJECTED") return "视频平台拒绝了本次获取。请确认当前账号能播放该视频，并在媒体与语音设置中检查登录状态。";
+  if (code.includes("DEPENDENCY")) return "本机依赖未就绪，请在媒体与语音设置中检查下载工具。";
+  if (code.includes("TRANSCRIPT_MODEL")) return "语音模型未就绪，请在媒体与语音设置中检查本地模型。";
   if (code === "V3_MEDIA_POLICY_NOT_GRANTED") return "授权状态已变化，请重新启用当前视频伴读。";
   if (code === "V3_MEDIA_SESSION_COOKIE_MISSING") return "未检测到可用的 B站登录会话，请先在当前浏览器登录 B站。";
   if (code === "V3_MEDIA_PAGE_CONTEXT_UNAVAILABLE") return "暂时无法读取当前视频页。请确认视频已打开，然后重试。";
@@ -55,7 +59,7 @@ function launchStatus(props: MediaCompanionLaunchCardProps) {
   if (props.runtimeStatus === "connecting") return { label: "正在连接", detail: "正在自动连接 Navia 本机伴侣。", tone: "progress" };
   if (props.runtimeStatus !== "connected") return { label: "需要本机伴侣", detail: friendlyFailure(props.runtimeError) ?? "请先启动 Navia 本机伴侣。", tone: "error" };
   if (props.sessionError === "V3_MEDIA_PAGE_CONTEXT_UNAVAILABLE") return { label: "当前视频未就绪", detail: friendlyFailure(props.sessionError), tone: "error" };
-  if (props.credentialState === "failed") return { label: "准备失败", detail: friendlyFailure(props.credentialError), tone: "error" };
+  if (props.credentialState === "failed") return { label: "准备失败", detail: friendlyFailure(props.sessionError ?? props.credentialError), tone: "error" };
   if (props.acquisitionState === "failed" || props.acquisitionState === "blocked") return { label: "分析受阻", detail: friendlyFailure(props.acquisitionError), tone: "error" };
   if (props.acquisitionState === "succeeded") return { label: "视频已就绪", detail: "当前视频内容已准备完成，可以继续伴读和提问。", tone: "success" };
   if (props.acquisitionState === "awaiting_capture") return { label: "当前输入不可用", detail: "字幕和本机媒体获取均失败。浏览器音频采集仍为实验能力，本版本不会自动启动。", tone: "error" };
@@ -83,8 +87,9 @@ export function MediaCompanionLaunchCard(props: MediaCompanionLaunchCardProps) {
   // no title, no URL, no response body, no Cookie and no token. The
   // acceptance harness observes them instead of inferring a permission from
   // a click.
+  const isCompactSuccess = granted && status.tone === "success" && !failed;
   return <section
-    className={`media-launch-card is-${status.tone}`}
+    className={`media-launch-card is-${status.tone}${isCompactSuccess ? " is-compact" : ""}`}
     data-testid="media-companion-launch"
     aria-labelledby="media-launch-title"
     data-media-policy-status={props.policy?.status ?? "absent"}
@@ -102,9 +107,16 @@ export function MediaCompanionLaunchCard(props: MediaCompanionLaunchCardProps) {
         <span className="media-consent-kicker">视频伴读</span>
         <h2 id="media-launch-title">{props.portalLabel} 当前视频</h2>
       </div>
-      <span className={`media-launch-status is-${status.tone}`} role="status" aria-live="polite">{status.label}</span>
+      <div className="media-launch-heading-actions">
+        <span className={`media-launch-status is-${status.tone}`} role="status" aria-live="polite">{status.label}</span>
+        {isCompactSuccess && props.onOpenWorkspace ? (
+          <button className="media-launch-workspace-btn" data-testid="media-companion-open-workspace" type="button" onClick={props.onOpenWorkspace}>
+            打开工作台
+          </button>
+        ) : null}
+      </div>
     </div>
-    <p className="media-launch-detail">{status.detail}</p>
+    {!isCompactSuccess ? <p className="media-launch-detail">{status.detail}</p> : null}
 
     {!granted ? <button className="media-launch-primary" data-testid="media-companion-enable" type="button" disabled={props.sessionBusy} onClick={props.onEnable}>
       {props.sessionBusy ? "正在启用" : "启用并分析当前视频"}

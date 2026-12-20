@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navia V3 · 思维导图与概念图交互优化原型</title>
+<style>
+  :root {
+    --bg-canvas: #f3f6f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f7faf9;
+    --bg-muted: #ebf2ef;
+    --bg-grid-dot: #cddcd7;
+    --border: #d2dfdb;
+    --border-strong: #a7beb7;
+    --ink: #13221f;
+    --ink-2: #3a4f4a;
+    --ink-muted: #5e726c;
+    --brand: #066356;
+    --brand-hover: #044d43;
+    --brand-soft: #e3f3ee;
+    --brand-border: #96c4b8;
+    --amber: #a36508;
+    --amber-soft: #fff6e3;
+    --amber-border: #e5c689;
+    --danger: #b53429;
+    --danger-soft: #fdeeed;
+    --danger-border: #e8b4af;
+    --ok: #176c3f;
+    --ok-soft: #e6f6ec;
+    --ok-border: #9fd8b7;
+    --info: #225a8c;
+    --info-soft: #edf4fb;
+    --info-border: #b1cde8;
+    --purple: #6f4289;
+    --purple-soft: #f5eff9;
+    --purple-border: #d1b7e0;
+    --shadow-sm: 0 2px 8px rgba(9, 32, 27, 0.06);
+    --shadow-md: 0 10px 28px rgba(9, 32, 27, 0.1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #0e1514;
+    --bg-surface: #16201e;
+    --bg-subtle: #1c2825;
+    --bg-muted: #22322e;
+    --bg-grid-dot: #2b3f3a;
+    --border: #2c403b;
+    --border-strong: #415d55;
+    --ink: #e8f1ee;
+    --ink-2: #c1d3ce;
+    --ink-muted: #8ea59f;
+    --brand: #32b89f;
+    --brand-hover: #49cdb4;
+    --brand-soft: rgba(50, 184, 159, 0.15);
+    --brand-border: rgba(50, 184, 159, 0.38);
+    --amber: #f2b44e;
+    --amber-soft: rgba(242, 180, 78, 0.15);
+    --amber-border: rgba(242, 180, 78, 0.4);
+    --danger: #f27e74;
+    --danger-soft: rgba(242, 126, 116, 0.15);
+    --danger-border: rgba(242, 126, 116, 0.4);
+    --ok: #5cd393;
+    --ok-soft: rgba(92, 211, 147, 0.15);
+    --ok-border: rgba(92, 211, 147, 0.38);
+    --info: #7ab5ed;
+    --info-soft: rgba(122, 181, 237, 0.15);
+    --info-border: rgba(122, 181, 237, 0.38);
+    --purple: #c59ae0;
+    --purple-soft: rgba(197, 154, 224, 0.15);
+    --purple-border: rgba(197, 154, 224, 0.38);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--bg-muted);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  }
+  [data-theme="dark"] .brand-logo { color: #091714; }
+  .brand h1 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+
+  .controls-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .theme-switch {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--bg-muted); border: 1px solid var(--border);
+  }
+  .theme-switch button {
+    border: 0; background: transparent; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; color: var(--ink-muted);
+  }
+  .theme-switch button.active {
+    background: var(--bg-surface); color: var(--brand); box-shadow: var(--shadow-sm);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 6px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--bg-surface);
+    color: var(--ink); font-size: 12.5px; font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  [data-theme="dark"] .btn-primary { color: #091714; }
+  .btn-primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+  [data-theme="dark"] .btn-primary:hover:not(:disabled) { color: #091714; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+  .tabs-bar { background: var(--bg-subtle); border-top: 1px solid var(--border); }
+  .tabs-inner {
+    max-width: 1360px; margin: 0 auto; padding: 0 20px;
+    display: flex; gap: 6px; overflow-x: auto;
+  }
+  .tab-btn {
+    position: relative; border: 0; background: transparent;
+    padding: 11px 16px; font-size: 13px; font-weight: 700; color: var(--ink-muted);
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--brand); }
+  .tab-btn.active::after {
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: 0;
+    height: 3px; border-radius: 3px 3px 0 0; background: var(--brand);
+  }
+  .tab-badge {
+    padding: 1px 7px; border-radius: 999px; font-size: 11px;
+    background: var(--bg-muted); color: var(--ink-2);
+  }
+  .tab-btn.active .tab-badge { background: var(--brand-soft); color: var(--brand); }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 64px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .callout {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-radius: var(--radius-md);
+    background: var(--brand-soft); border: 1px solid var(--brand-border);
+    margin-bottom: 14px;
+  }
+  .callout.is-warn { background: var(--amber-soft); border-color: var(--amber-border); }
+  .callout strong { display: block; font-size: 13.5px; }
+  .callout p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+  /* Interactive Stage Shell */
+  .stage-shell {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage-shell.is-fullscreen {
+    position: fixed;
+    inset: 12px;
+    z-index: 120;
+    box-shadow: var(--shadow-md);
+  }
+  .stage-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 14px;
+    background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .segmented {
+    display: inline-flex; padding: 3px; border-radius: 9px;
+    background: var(--bg-muted); border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .segmented button {
+    border: 0; background: transparent; padding: 5px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; color: var(--ink-2);
+  }
+  .segmented button.active {
+    background: var(--bg-surface); color: var(--brand); box-shadow: var(--shadow-sm);
+  }
+  .segmented button.is-bad.active { color: var(--danger); }
+
+  .sub-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .search-box {
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--bg-subtle); min-width: 190px; font-size: 12.5px;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rel-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-subtle); font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .rel-chip.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+  .rel-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Split: Canvas + Right Inspector */
+  .stage-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    height: 600px;
+    min-height: 520px;
+  }
+  .stage-shell.is-fullscreen .stage-body { flex: 1; height: auto; min-height: 0; }
+  .stage-body.inspector-hidden { grid-template-columns: minmax(0, 1fr); }
+  .stage-body.inspector-hidden .inspector { display: none; }
+  @media (max-width: 960px) {
+    .stage-body { grid-template-columns: 1fr; height: auto; }
+    .canvas-viewport { height: 480px; }
+  }
+
+  .canvas-viewport {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--bg-grid-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+    cursor: grab;
+    user-select: none;
+  }
+  .canvas-viewport.panning { cursor: grabbing; }
+
+  .canvas-world {
+    position: absolute;
+    left: 0; top: 0;
+    width: 2400px; height: 1500px;
+    transform-origin: 0 0;
+  }
+  .edges-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .nodes-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Swimlane backdrop for Lane layout */
+  .lane-backdrop {
+    position: absolute;
+    border-radius: 14px;
+    border: 1.5px dashed var(--border-strong);
+    background: rgba(6, 99, 86, 0.035);
+    pointer-events: none;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  [data-theme="dark"] .lane-backdrop { background: rgba(50, 184, 159, 0.05); }
+
+  /* Floating HUD inside canvas */
+  .canvas-hud {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+  }
+  .canvas-hint-pill {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 10;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mode-banner-float {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    z-index: 10;
+    max-width: min(560px, calc(100% - 28px));
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .mode-banner-float.is-bad {
+    border-color: var(--danger-border);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Concept Graph Nodes */
+  .cg-node {
+    position: absolute;
+    width: 210px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    cursor: grab;
+    transition: box-shadow 0.16s ease, opacity 0.18s ease, border-color 0.16s ease;
+  }
+  .cg-node:active { cursor: grabbing; }
+  .cg-node.kind-concept { border-left: 4px solid var(--brand); }
+  .cg-node.kind-hub {
+    border-color: var(--brand);
+    border-left: 5px solid var(--brand);
+    background: linear-gradient(180deg, var(--bg-surface), var(--brand-soft));
+  }
+  .cg-node.kind-claim {
+    width: 230px;
+    border-left: 4px solid var(--amber);
+    background: linear-gradient(180deg, var(--bg-surface), var(--amber-soft));
+  }
+  .cg-node.is-focused {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px var(--amber-soft), var(--shadow-md);
+    z-index: 5;
+  }
+  .cg-node.is-match {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .cg-node.is-dimmed { opacity: 0.24; }
+  .cg-node-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 4px;
+  }
+  .cg-kind-pill {
+    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--bg-muted); color: var(--ink-2);
+  }
+  .cg-node.kind-hub .cg-kind-pill { background: var(--brand); color: #fff; }
+  [data-theme="dark"] .cg-node.kind-hub .cg-kind-pill { color: #091714; }
+  .cg-node.kind-claim .cg-kind-pill { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .cg-title { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .cg-meta {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+    font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+  }
+  .cg-ambig-dot {
+    padding: 1px 6px; border-radius: 999px;
+    background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border);
+    font-size: 10px; font-weight: 700;
+  }
+
+  /* Mindmap Nodes */
+  .mm-node {
+    position: absolute;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .mm-node.kind-root {
+    width: 220px; padding: 14px 16px;
+    background: var(--brand); border-color: var(--brand); color: #fff;
+    text-align: center; font-weight: 800; font-size: 14.5px;
+    box-shadow: 0 8px 24px rgba(6, 99, 86, 0.25);
+  }
+  [data-theme="dark"] .mm-node.kind-root { color: #091714; }
+  .mm-node.kind-chapter {
+    width: 224px; padding: 10px 12px;
+    border-left: 5px solid var(--branch-color, var(--brand));
+    font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mm-node.kind-chapter.is-collapsed {
+    border-style: dashed; opacity: 0.86;
+  }
+  .mm-node.kind-point {
+    width: 248px; padding: 8px 11px;
+    border-left: 3px solid var(--branch-color, var(--border-strong));
+    background: var(--bg-subtle);
+    font-size: 12px; color: var(--ink-2);
+    cursor: pointer;
+  }
+  .mm-node.kind-point:hover { border-color: var(--brand); background: var(--bg-surface); }
+  .mm-node.is-selected { box-shadow: 0 0 0 3px var(--amber-soft); border-color: var(--amber); }
+  .mm-collapse-btn {
+    flex-shrink: 0;
+    min-width: 26px; height: 24px; padding: 0 6px;
+    border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--bg-subtle); color: var(--ink);
+    font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .mm-collapse-btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+  [data-theme="dark"] .mm-collapse-btn:hover { color: #091714; }
+  .mm-ts {
+    display: inline-block; margin-top: 4px;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    color: var(--brand); background: var(--brand-soft);
+    padding: 1px 6px; border-radius: 5px;
+  }
+
+  /* Inspector */
+  .inspector {
+    border-left: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .inspector-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .inspector-head h3 { margin: 3px 0 0; font-size: 16px; }
+  .insp-section h4 {
+    margin: 0 0 6px; font-size: 11.5px; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .insp-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .insp-item {
+    padding: 8px 10px; border-radius: 8px;
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    font-size: 12px; display: grid; gap: 4px;
+  }
+  .insp-rel-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .insp-link-btn {
+    border: 1px solid var(--border-strong); background: var(--bg-surface);
+    border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700;
+    color: var(--brand);
+  }
+  .insp-link-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
+  .ambig-box {
+    padding: 8px 10px; border-radius: 8px;
+    background: var(--amber-soft); border: 1px solid var(--amber-border);
+    font-size: 12px; color: var(--ink);
+  }
+  .drawer-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* Tab 3: Open-source comparison + JSON Decision */
+  .compare-table-wrap {
+    overflow-x: auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-subtle); font-weight: 700; color: var(--ink); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .tag {
+    display: inline-flex; align-items: center; padding: 2px 8px;
+    border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .tag-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+  .tag-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .tag-bad { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .decision-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 13px; font-weight: 700; }
+  .radio-row { display: grid; gap: 6px; }
+  .radio-opt {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-subtle);
+    cursor: pointer; font-size: 12.5px;
+  }
+  .radio-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+  .radio-opt input { margin-top: 3px; accent-color: var(--brand); }
+  .text-input {
+    width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-subtle); font-size: 12.5px;
+  }
+  .json-pre {
+    margin: 0; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-subtle);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55;
+    max-height: 520px; overflow: auto; white-space: pre;
+  }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 250;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--ink); color: var(--bg-surface);
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">N</div>
+        <div>
+          <h1>Navia V3 · 思维导图 & 概念图交互布局原型</h1>
+          <p>真实样例（BV1eP1kzzEgo 洪江市 vs 洪江区）· 现状 vs 开源优化方案实时切换体验 · 不改业务代码</p>
+        </div>
+      </div>
+      <div class="controls-right">
+        <div class="theme-switch" role="radiogroup" aria-label="主题切换">
+          <button type="button" data-set-theme="light" class="active">浅色</button>
+          <button type="button" data-set-theme="dark">深色</button>
+          <button type="button" data-set-theme="system">跟随系统</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="jump-decision-btn">选型拍板 & 导出 JSON</button>
+      </div>
+    </div>
+    <nav class="tabs-bar">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-tab="concept">
+          ① 概念关系图原型 <span class="tab-badge">4种布局实时对比</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="mindmap">
+          ② 章节思维导图原型 <span class="tab-badge">3种树形态实时对比</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="decision">
+          ③ 开源方案对比与确认导出 <span class="tab-badge">JSON 保存</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CONCEPT GRAPH PROTOTYPE -->
+    <section class="panel active" id="panel-concept">
+      <div class="callout">
+        <div>
+          <strong>为什么当前概念图体验不好？可点击下方「现状 3 列网格」与「ELK 分层 / 枢纽辐射 / 概念-论断泳道」直接对比</strong>
+          <p>当前代码用死板的 <code>index % 3</code> 网格排布，无有向箭头、无动态贴边连接、关系全灰且双向边重叠；优化后支持确定性拓扑布局 + 语义箭头边 + 节点直接拖拽 + 右侧固定证据检查器。</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="cg-reset-layout-btn">↺ 重排为当前算法布局</button>
+        </div>
+      </div>
+
+      <div class="stage-shell" id="cg-stage">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">布局模式：</span>
+            <div class="segmented" id="cg-layout-switch">
+              <button type="button" data-cg-layout="legacy" class="is-bad">现状：3列硬网格</button>
+              <button type="button" data-cg-layout="layered" class="active">推荐：分层因果流（ELK Layered）</button>
+              <button type="button" data-cg-layout="radial">核心枢纽辐射（ELK Stress）</button>
+              <button type="button" data-cg-layout="lanes">概念 ↔ 论断泳道</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="cg-toggle-insp-btn">隐藏右侧检查器</button>
+            <button type="button" class="btn btn-sm" id="cg-fs-btn">⛶ 全屏体验</button>
+          </div>
+        </div>
+
+        <div class="sub-toolbar">
+          <div class="toolbar-group">
+            <input type="search" class="search-box" id="cg-search" placeholder="搜索概念/论断（如：洪江、黔阳）">
+            <span id="cg-search-count" style="color:var(--ink-muted);font-variant-numeric:tabular-nums;">9 个实体 · 11 条聚合关系</span>
+          </div>
+          <div class="legend-row" id="cg-rel-filters">
+            <button type="button" class="rel-chip active" data-rel="ALL">全部关系</button>
+            <button type="button" class="rel-chip" data-rel="causes"><span class="rel-dot" style="background:var(--amber)"></span>导致</button>
+            <button type="button" class="rel-chip" data-rel="supports"><span class="rel-dot" style="background:var(--ok)"></span>支持</button>
+            <button type="button" class="rel-chip" data-rel="contradicts"><span class="rel-dot" style="background:var(--danger)"></span>冲突</button>
+            <button type="button" class="rel-chip" data-rel="specializes"><span class="rel-dot" style="background:var(--info)"></span>细化/管辖</button>
+            <button type="button" class="rel-chip" data-rel="precedes"><span class="rel-dot" style="background:var(--purple)"></span>演进/先于</button>
+          </div>
+        </div>
+
+        <div class="stage-body" id="cg-body">
+          <div class="canvas-viewport" id="cg-viewport">
+            <div class="mode-banner-float" id="cg-mode-banner"></div>
+            <div class="canvas-world" id="cg-world">
+              <div id="cg-lanes-layer"></div>
+              <svg class="edges-svg" id="cg-svg"></svg>
+              <div class="nodes-layer" id="cg-nodes"></div>
+            </div>
+            <div class="canvas-hud">
+              <button type="button" class="btn btn-sm" id="cg-zoom-out" title="缩小">−</button>
+              <span id="cg-zoom-val" style="min-width:44px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;">100%</span>
+              <button type="button" class="btn btn-sm" id="cg-zoom-in" title="放大">＋</button>
+              <button type="button" class="btn btn-sm" id="cg-fit">适应画布</button>
+            </div>
+            <div class="canvas-hint-pill">滚轮缩放 · 空白处拖动平移 · 节点可自由拖拽重连 · 点击节点查证据</div>
+          </div>
+
+          <aside class="inspector" id="cg-inspector">
+            <div class="inspector-head">
+              <div>
+                <span class="tag tag-ok" id="cg-insp-kind">核心概念</span>
+                <h3 id="cg-insp-title">洪江市</h3>
+              </div>
+              <button type="button" class="btn btn-sm" id="cg-clear-focus">取消聚焦</button>
+            </div>
+            <div id="cg-insp-ambig" class="ambig-box"></div>
+            <div class="insp-section">
+              <h4>聚合节点与权重</h4>
+              <div id="cg-insp-stats" style="font-size:12.5px;color:var(--ink-2);"></div>
+            </div>
+            <div class="insp-section">
+              <h4>有向关系（点击跳转聚焦）</h4>
+              <ul class="insp-list" id="cg-insp-rels"></ul>
+            </div>
+            <div class="insp-section">
+              <h4>多时间点证据回跳</h4>
+              <ul class="insp-list" id="cg-insp-ev"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <details class="drawer-footer">
+          <summary style="cursor:pointer;font-weight:700;">▸ 展开结构化与键盘大纲（默认折叠，替代原画布下方 3 份平铺长列表，保留完整键盘/读屏可达性）</summary>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">所有 9 个聚合实体、14 个原始节点及 11 条有向关系均按原有无障碍语义保留于此抽屉内，且不干扰主画布阅读。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: MINDMAP PROTOTYPE -->
+    <section class="panel" id="panel-mindmap">
+      <div class="callout">
+        <div>
+          <strong>为什么当前思维导图不像“树”？可切换对比「现状串行链」vs「d3-flextree 单侧逻辑树 / 左右均衡导图」</strong>
+          <p>当前导图把第 2、3、4 章串在前一章下方形成竖直糖葫芦，且未设左右连接点、节点上不能直接折叠。下方原型支持<strong>直接在画布章节节点点击 `[−] / [+N]` 实时收展并自动紧凑重排</strong>！</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="mm-expand-all">全部展开</button>
+          <button type="button" class="btn btn-sm" id="mm-collapse-all">全部折叠</button>
+        </div>
+      </div>
+
+      <div class="stage-shell" id="mm-stage">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">导图形态：</span>
+            <div class="segmented" id="mm-layout-switch">
+              <button type="button" data-mm-layout="legacy" class="is-bad">现状：章节串行糖葫芦</button>
+              <button type="button" data-mm-layout="tree-right" class="active">推荐：逻辑树（d3-flextree 向右）</button>
+              <button type="button" data-mm-layout="mindmap-balanced">推荐：左右均衡导图（XMind 风格）</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="mm-fs-btn">⛶ 全屏体验（工具栏内置不遮挡）</button>
+          </div>
+        </div>
+
+        <div class="stage-body inspector-hidden" id="mm-body">
+          <div class="canvas-viewport" id="mm-viewport">
+            <div class="mode-banner-float" id="mm-mode-banner"></div>
+            <div class="canvas-world" id="mm-world">
+              <svg class="edges-svg" id="mm-svg"></svg>
+              <div class="nodes-layer" id="mm-nodes"></div>
+            </div>
+            <div class="canvas-hud">
+              <button type="button" class="btn btn-sm" id="mm-zoom-out">−</button>
+              <span id="mm-zoom-val" style="min-width:44px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;">100%</span>
+              <button type="button" class="btn btn-sm" id="mm-zoom-in">＋</button>
+              <button type="button" class="btn btn-sm" id="mm-fit">适应全图</button>
+            </div>
+            <div class="canvas-hint-pill" id="mm-seek-toast">点击章节上的 [− / +N] 实时折叠 · 点击要点模拟跳回视频</div>
+          </div>
+        </div>
+
+        <details class="drawer-footer">
+          <summary style="cursor:pointer;font-weight:700;">▸ 展开键盘树视图（role="tree"，支持方向键导航与读屏）</summary>
+          <p style="margin:6px 0 0;color:var(--ink-muted);">与画布折叠状态完全同步，平时收起避免一屏重复出现两份导图。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 3: OPEN SOURCE COMPARISON & JSON DECISION -->
+    <section class="panel" id="panel-decision">
+      <div class="callout">
+        <div>
+          <strong>开源技术路线对比与你的交互方案确认（保存为 JSON 后交接给 Codex）</strong>
+          <p>所有推荐方案均完全离线运行、兼容 Chrome MV3 CSP 策略，且 100% 保留现有 ReactFlow 节点拖拽保存、409 冲突恢复与证据回跳契约。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="dl-json-btn">⬇️ 下载 JSON 确认单</button>
+          <button type="button" class="btn" id="cp-json-btn">📋 复制 JSON</button>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>技术方案</th>
+              <th>适用视图</th>
+              <th>核心开源库与协议</th>
+              <th>布局/连线优势</th>
+              <th>适配 Navia 结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>方案 A（首选推荐）</strong><br>现有 ReactFlow + 专业布局引擎</td>
+              <td>概念图 + 思维导图</td>
+              <td><code>@xyflow/react</code>（已有）<br>+ <code>elkjs</code>（EPL-2.0）或 <code>@dagrejs/dagre</code>（MIT）<br>+ <code>d3-flextree</code>（MIT）</td>
+              <td>• 概念图用 ELK <code>layered</code>/<code>stress</code> 实现确定性分层、最小交叉、多连通分量隔离<br>• 思维导图用 <code>d3-flextree</code> 实现不等高中文卡片紧凑树 + 左右均衡导图<br>• 支持动态贴边连线、双向边弧度分离、语义色箭头、自定义富节点</td>
+              <td><span class="tag tag-ok">强烈推荐</span><br>零渲染引擎迁移风险；100% 保留持久化坐标、409 冲突保护与 <code>data-concept-*</code> 测试契约。</td>
+            </tr>
+            <tr>
+              <td><strong>方案 B（极轻同步版）</strong><br>ReactFlow + Dagre + d3-flextree</td>
+              <td>概念图 + 思维导图</td>
+              <td><code>@dagrejs/dagre</code>（~30KB, MIT）<br>+ <code>d3-flextree</code>（&lt;10KB, MIT）</td>
+              <td>纯同步无 Worker，包体增量极小；非常适合 8~40 节点的单视频概念图分层，只需自行处理双向边弧度与独立子图间距。</td>
+              <td><span class="tag tag-ok">轻量备选</span><br>若 Codex 希望严格控制扩展包体积，优先选此组合。</td>
+            </tr>
+            <tr>
+              <td><strong>方案 C</strong><br>专用思维导图库</td>
+              <td>仅思维导图</td>
+              <td><code>markmap</code> / <code>simple-mind-map</code></td>
+              <td>XMind 风格开箱即用，分支动画顺滑。</td>
+              <td><span class="tag tag-warn">不建议主推</span><br>无法承载有环/有向概念图，会导致双引擎割裂且增加包体积。</td>
+            </tr>
+            <tr>
+              <td><strong>方案 D</strong><br>Canvas 大图引擎</td>
+              <td>概念图</td>
+              <td>AntV <code>G6</code> v5 / <code>Cytoscape.js</code></td>
+              <td>擅长 500+ 节点大规模力导向与社区聚类。</td>
+              <td><span class="tag tag-bad">不契合当前阶段</span><br>Navia 单视频多为 8~40 个中文富卡片，Canvas 在中文清晰度、HTML 证据徽章与键盘无障碍上远不如 ReactFlow DOM 节点。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="decision-grid">
+        <div class="card">
+          <h3 style="margin:0;">拍板你的图谱与导图优化偏好</h3>
+
+          <div class="field">
+            <label>1. 开源布局技术路线选择</label>
+            <div class="radio-row" data-radio-group="engineChoice">
+              <label class="radio-opt"><input type="radio" name="engineChoice" value="reactflow_elk_flextree" checked><div><strong>（推荐）ReactFlow + ELK.js（分层+辐射双布局）+ d3-flextree（导图树）</strong><br><span style="color:var(--ink-muted)">布局质量最高，支持多布局一键切换与复杂环路最小交叉。</span></div></label>
+              <label class="radio-opt"><input type="radio" name="engineChoice" value="reactflow_dagre_flextree"><div><strong>轻量组合：ReactFlow + @dagrejs/dagre + d3-flextree</strong><br><span style="color:var(--ink-muted)">包体积增量 &lt; 40KB，纯同步分层，满足中小规模单视频概念图。</span></div></label>
+              <label class="radio-opt"><input type="radio" name="engineChoice" value="split_markmap_for_mindmap"><div><strong>思维导图改用 Markmap / simple-mind-map，概念图继续用 ReactFlow + ELK</strong></div></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>2. 概念关系图默认布局</label>
+            <div class="radio-row" data-radio-group="conceptDefaultLayout">
+              <label class="radio-opt"><input type="radio" name="conceptDefaultLayout" value="layered" checked><div><strong>（推荐）分层因果流（左→右有向分层）+ 工具栏支持切换「核心辐射」「概念-论断泳道」</strong></div></label>
+              <label class="radio-opt"><input type="radio" name="conceptDefaultLayout" value="radial"><div><strong>默认核心枢纽辐射（高连接度实体居中）+ 支持切换分层流</strong></div></label>
+              <label class="radio-opt"><input type="radio" name="conceptDefaultLayout" value="lanes"><div><strong>默认概念 ↔ 论断泳道分组布局</strong></div></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>3. 章节思维导图默认形态</label>
+            <div class="radio-row" data-radio-group="mindmapDefaultLayout">
+              <label class="radio-opt"><input type="radio" name="mindmapDefaultLayout" value="mindmap-balanced" checked><div><strong>（推荐）左右均衡思维导图（XMind 风格，支持切回单侧逻辑树）</strong></div></label>
+              <label class="radio-opt"><input type="radio" name="mindmapDefaultLayout" value="tree-right"><div><strong>默认向右逻辑树（d3-flextree，支持切换左右均衡）</strong></div></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>4. 节点与连线视觉增强项（勾选你认同的）</label>
+            <div class="radio-row" id="enhancements-checks">
+              <label class="radio-opt"><input type="checkbox" value="directed_arrows_and_floating_handles" checked><span>补齐有向箭头（ArrowClosed）+ 依拓扑方向动态贴边连接（告别底部绕线）</span></label>
+              <label class="radio-opt"><input type="checkbox" value="semantic_edge_colors_and_curve_separation" checked><span>按关系类型区分连线颜色/虚实线（因果/支持/冲突/细化/演进），双向边自动弧度错开</span></label>
+              <label class="radio-opt"><input type="checkbox" value="rich_node_badges_and_ambiguous_warning" checked><span>节点显示类型徽章、聚合数/证据数，以及相似实体区分提示（如洪江市 vs 洪江区）</span></label>
+              <label class="radio-opt"><input type="checkbox" value="inline_mindmap_collapse_chips" checked><span>思维导图章节节点内置 [+N / −] 折叠按钮，实时收展并紧凑重排</span></label>
+              <label class="radio-opt"><input type="checkbox" value="re_layout_button_with_saved_layout_protection" checked><span>新增「一键按算法重排」按钮（仅更新画布草稿，不静默覆盖用户已保存布局，需显式保存或拖动触发）</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="graph-notes">补充意见（对原型手感、配色、节点密度或交互细节的任何建议）</label>
+            <textarea id="graph-notes" class="text-input" rows="3" placeholder="例如：默认展开到第 2 层、连线标签鼠标悬停才高亮、节点宽度更紧凑等…"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">实时 JSON 确认单</h3>
+            <span style="font-size:11.5px;color:var(--ink-muted);">schema: navia-graph-ux-decision/v1</span>
+          </div>
+          <pre class="json-pre" id="graph-json-preview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  /* =========================================================================
+   * 1. Realistic Sample Data (BV1eP1kzzEgo: 洪江市 vs 洪江区)
+   * ======================================================================= */
+  const CG_ENTITIES = [
+    {
+      id: "huaihua", label: "怀化市", kind: "concept", hub: true, mergedCount: 2, evidenceCount: 3,
+      ambiguousWith: [],
+      seeks: [{ ts: "00:42", text: "地级怀化市同时代管洪江市并直辖洪江区。" }, { ts: "06:50", text: "怀化市行政区划历史沿革总览。" }]
+    },
+    {
+      id: "old_hongjiang", label: "原洪江市（老城区）", kind: "concept", hub: false, mergedCount: 1, evidenceCount: 2,
+      ambiguousWith: ["洪江市", "洪江区"],
+      seeks: [{ ts: "01:35", text: "1997年前的县级洪江市以古商城老城区为核心。" }]
+    },
+    {
+      id: "qianyang", label: "原黔阳县（安江镇）", kind: "concept", hub: false, mergedCount: 2, evidenceCount: 2,
+      ambiguousWith: [],
+      seeks: [{ ts: "02:10", text: "原黔阳县治所安江镇成为合并后的行政中心。" }]
+    },
+    {
+      id: "hongjiangshi", label: "洪江市", kind: "concept", hub: true, mergedCount: 3, evidenceCount: 5,
+      ambiguousWith: ["洪江区"],
+      seeks: [
+        { ts: "03:18", text: "1997年原洪江市与黔阳县合并设立新的县级洪江市。" },
+        { ts: "05:44", text: "新洪江市政府驻地设在黔城镇/安江片区，以农业和生态旅游为主。" },
+        { ts: "08:42", text: "统计与地图上洪江市与洪江区经常被外地人混淆。" }
+      ]
+    },
+    {
+      id: "hongjiangqu", label: "洪江区", kind: "concept", hub: true, mergedCount: 3, evidenceCount: 4,
+      ambiguousWith: ["洪江市"],
+      seeks: [
+        { ts: "04:20", text: "1999年后老城区恢复独立管理，设立怀化市洪江区管理委员会。" },
+        { ts: "07:12", text: "洪江区并非标准民政市辖区，而是怀化市正县级派出管理区。" }
+      ]
+    },
+    {
+      id: "ancient_town", label: "洪江古商城", kind: "concept", hub: false, mergedCount: 2, evidenceCount: 3,
+      ambiguousWith: [],
+      seeks: [{ ts: "04:55", text: "著名的明清商道建筑群位于洪江区，而非洪江市驻地。" }]
+    },
+    {
+      id: "claim_merge_tension", label: "合并后城区定位差异引发管理分离", kind: "claim", hub: false, mergedCount: 1, evidenceCount: 3,
+      ambiguousWith: [],
+      seeks: [{ ts: "03:50", text: "老工业商贸城区与农业县发展诉求不同，导致两地短暂合并后分治。" }]
+    },
+    {
+      id: "claim_distinct_admin", label: "洪江市与洪江区现为平级独立行政单元", kind: "claim", hub: false, mergedCount: 1, evidenceCount: 4,
+      ambiguousWith: [],
+      seeks: [{ ts: "07:45", text: "两者财政、党政班子均相互独立，均受怀化市直接领导。" }]
+    },
+    {
+      id: "claim_travel_trap", label: "导航搜“洪江市”易错去安江而非古商城", kind: "claim", hub: false, mergedCount: 1, evidenceCount: 2,
+      ambiguousWith: [],
+      seeks: [{ ts: "09:10", text: "游客去洪江古商城必须定位“洪江区”，否则会绕路 40 多公里。" }]
+    }
+  ];
+
+  const CG_EDGES = [
+    { id: "e1", source: "old_hongjiang", target: "hongjiangshi", relation: "precedes", label: "合并为", count: 1 },
+    { id: "e2", source: "qianyang", target: "hongjiangshi", relation: "precedes", label: "合并为", count: 2 },
+    { id: "e3", source: "old_hongjiang", target: "hongjiangqu", relation: "precedes", label: "演变为", count: 2 },
+    { id: "e4", source: "huaihua", target: "hongjiangshi", relation: "specializes", label: "代管", count: 1 },
+    { id: "e5", source: "huaihua", target: "hongjiangqu", relation: "specializes", label: "直辖管理", count: 2 },
+    { id: "e6", source: "hongjiangshi", target: "claim_merge_tension", relation: "causes", label: "引发", count: 1 },
+    { id: "e7", source: "claim_merge_tension", target: "hongjiangqu", relation: "causes", label: "催生分治", count: 2 },
+    { id: "e8", source: "hongjiangshi", target: "hongjiangqu", relation: "contradicts", label: "易混/互不隶属", count: 2 },
+    { id: "e9", source: "hongjiangqu", target: "hongjiangshi", relation: "contradicts", label: "名称相近需区分", count: 1 },
+    { id: "e10", source: "hongjiangqu", target: "ancient_town", relation: "specializes", label: "所在地", count: 2 },
+    { id: "e11", source: "hongjiangqu", target: "claim_distinct_admin", relation: "supports", label: "佐证", count: 1 },
+    { id: "e12", source: "hongjiangshi", target: "claim_distinct_admin", relation: "supports", label: "佐证", count: 1 },
+    { id: "e13", source: "ancient_town", target: "claim_travel_trap", relation: "causes", label: "导致误区", count: 1 }
+  ];
+
+  const REL_STYLE = {
+    causes:      { color: "var(--amber)",  dash: "",    name: "导致" },
+    supports:    { color: "var(--ok)",     dash: "",    name: "支持" },
+    contradicts: { color: "var(--danger)", dash: "6 4", name: "冲突/区分" },
+    specializes: { color: "var(--info)",   dash: "",    name: "细化/管辖" },
+    precedes:    { color: "var(--purple)", dash: "3 3", name: "演进/先于" }
+  };
+
+  const MM_DATA = {
+    root: { id: "root", label: "为什么湖南同时存在「洪江市」和「洪江区」？" },
+    chapters: [
+      {
+        id: "c1", order: 1, label: "地理与名称困惑", ts: "00:42", color: "#066356",
+        points: [
+          { id: "p11", label: "同一地级市（怀化）下并存洪江市与洪江区", ts: "00:55" },
+          { id: "p12", label: "两地相距约 40 公里，外地游客极易导航出错", ts: "01:12" }
+        ]
+      },
+      {
+        id: "c2", order: 2, label: "1997 年区划合并始末", ts: "01:35", color: "#a36508",
+        points: [
+          { id: "p21", label: "原县级洪江市（古商城老城）体量偏小", ts: "01:50" },
+          { id: "p22", label: "与周边农业大县黔阳县合并组建新洪江市", ts: "02:24" },
+          { id: "p23", label: "行政中心迁往原黔阳县安江/黔城片区", ts: "03:05" }
+        ]
+      },
+      {
+        id: "c3", order: 3, label: "分治与“洪江区”诞生", ts: "03:50", color: "#225a8c",
+        points: [
+          { id: "p31", label: "工业商贸城区与农业县治理模式产生张力", ts: "04:05" },
+          { id: "p32", label: "老城区获批设立怀化市洪江区管理委员会", ts: "04:32" },
+          { id: "p33", label: "成为全国罕见的“非标准市辖区”正县级管理区", ts: "05:18" }
+        ]
+      },
+      {
+        id: "c4", order: 4, label: "现状对比与出行避坑", ts: "07:12", color: "#6f4289",
+        points: [
+          { id: "p41", label: "两者平级独立，均直属怀化市管理", ts: "07:45" },
+          { id: "p42", label: "打卡洪江古商城应直接搜“洪江区”", ts: "09:10" }
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
+   * 2. Toast & Theme
+   * ======================================================================= */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  let themePref = "light";
+  function applyTheme(pref) {
+    themePref = pref;
+    const isDark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b.dataset.setTheme === pref));
+  }
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (themePref === "system") applyTheme("system");
+  });
+
+  // Tab switch
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${name}`));
+    if (name === "concept") setTimeout(fitConcept, 30);
+    if (name === "mindmap") setTimeout(fitMindmap, 30);
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("jump-decision-btn").addEventListener("click", () => switchTab("decision"));
+
+  /* =========================================================================
+   * 3. Concept Graph Engine (4 Layouts + Real Drag + Pan/Zoom + Arrows)
+   * ======================================================================= */
+  let cgLayout = "layered";
+  let cgPositions = {};
+  let cgFocusId = "hongjiangshi";
+  let cgSearch = "";
+  let cgRelFilter = "ALL";
+  let cgCam = { x: 40, y: 60, zoom: 0.92 };
+
+  function computeCgLayout(mode) {
+    if (mode === "legacy") {
+      // Exact reproduction of current autoLayoutConceptEntities (3-col blind grid)
+      const pos = {};
+      CG_ENTITIES.forEach((e, idx) => {
+        pos[e.id] = { x: 60 + (idx % 3) * 300, y: 80 + Math.floor(idx / 3) * 185 };
+      });
+      return pos;
+    }
+    if (mode === "layered") {
+      // ELK Layered / Dagre Left-to-Right topological ranks minimizing edge crossings
+      return {
+        huaihua:             { x: 60,  y: 70 },
+        old_hongjiang:       { x: 60,  y: 230 },
+        qianyang:            { x: 60,  y: 380 },
+        hongjiangshi:        { x: 370, y: 120 },
+        claim_merge_tension: { x: 370, y: 295 },
+        hongjiangqu:         { x: 690, y: 220 },
+        claim_distinct_admin:{ x: 690, y: 55 },
+        ancient_town:        { x: 990, y: 220 },
+        claim_travel_trap:   { x: 990, y: 385 }
+      };
+    }
+    if (mode === "radial") {
+      // Hub-centric stress layout: high-degree core entities in center cluster
+      return {
+        hongjiangshi:        { x: 420, y: 150 },
+        hongjiangqu:         { x: 420, y: 345 },
+        huaihua:             { x: 140, y: 120 },
+        old_hongjiang:       { x: 120, y: 270 },
+        qianyang:            { x: 140, y: 420 },
+        claim_merge_tension: { x: 730, y: 245 },
+        claim_distinct_admin:{ x: 730, y: 85 },
+        ancient_town:        { x: 420, y: 510 },
+        claim_travel_trap:   { x: 730, y: 465 }
+      };
+    }
+    // Lanes: Concept Entities (top/left lane) -> Synthesized Claims (right lane)
+    return {
+      huaihua:             { x: 70,  y: 100 },
+      old_hongjiang:       { x: 70,  y: 255 },
+      qianyang:            { x: 70,  y: 400 },
+      hongjiangshi:        { x: 375, y: 125 },
+      hongjiangqu:         { x: 375, y: 295 },
+      ancient_town:        { x: 375, y: 455 },
+      claim_distinct_admin:{ x: 740, y: 105 },
+      claim_merge_tension: { x: 740, y: 275 },
+      claim_travel_trap:   { x: 740, y: 445 }
+    };
+  }
+
+  const CG_BANNERS = {
+    legacy: {
+      bad: true,
+      text: "⚠ 当前线上实现复现：按数组顺序 3 列硬排（忽略所有连线）、无箭头看不出方向、默认底部出线顶部进线穿越节点、双向边重叠。"
+    },
+    layered: {
+      bad: false,
+      text: "✅ 推荐（ELK Layered / Dagre）：按历史演进与因果拓扑自动从左到右分层；动态左右贴边 + 语义箭头 + 双向边弧度错开，一眼看懂来龙去脉。"
+    },
+    radial: {
+      bad: false,
+      text: "✅ 核心枢纽辐射（ELK Stress）：高连接度核心实体（洪江市 / 洪江区）自然聚拢居中，上下游背景与衍生论断分置两侧，适合探索主题中心。"
+    },
+    lanes: {
+      bad: false,
+      text: "✅ 概念 ↔ 论断泳道：左侧集中呈现实体与历史区划，右侧对齐展示视频核心论断，清晰对照「哪些事实支撑了哪个结论」。"
+    }
+  };
+
+  function getCgNeighborhood(entityId) {
+    if (!entityId) return null;
+    const nodeIds = new Set([entityId]);
+    const edgeIds = new Set();
+    CG_EDGES.forEach(e => {
+      if (cgRelFilter !== "ALL" && e.relation !== cgRelFilter) return;
+      if (e.source === entityId || e.target === entityId) {
+        edgeIds.add(e.id);
+        nodeIds.add(e.source);
+        nodeIds.add(e.target);
+      }
+    });
+    return { nodeIds, edgeIds };
+  }
+
+  function applyCgTransform() {
+    const world = document.getElementById("cg-world");
+    world.style.transform = `translate(${cgCam.x}px, ${cgCam.y}px) scale(${cgCam.zoom})`;
+    document.getElementById("cg-zoom-val").textContent = `${Math.round(cgCam.zoom * 100)}%`;
+  }
+
+  function renderCg() {
+    const banner = document.getElementById("cg-mode-banner");
+    const info = CG_BANNERS[cgLayout];
+    banner.textContent = info.text;
+    banner.classList.toggle("is-bad", info.bad);
+
+    // Swimlane backdrops
+    const lanesLayer = document.getElementById("cg-lanes-layer");
+    if (cgLayout === "lanes") {
+      lanesLayer.innerHTML = `
+        <div class="lane-backdrop" style="left:45px;top:52px;width:585px;height:525px;">实体概念区（历史沿革与行政关系）</div>
+        <div class="lane-backdrop" style="left:705px;top:52px;width:300px;height:525px;border-color:var(--amber-border);">核心论断区（视频关键结论）</div>
+      `;
+    } else {
+      lanesLayer.innerHTML = "";
+    }
+
+    const q = cgSearch.trim().toLowerCase();
+    const matched = new Set(CG_ENTITIES.filter(e => !q || e.label.toLowerCase().includes(q)).map(e => e.id));
+    document.getElementById("cg-search-count").textContent = q
+      ? `${matched.size} / ${CG_ENTITIES.length} 个实体匹配`
+      : `${CG_ENTITIES.length} 个实体 · ${CG_EDGES.length} 条聚合关系`;
+
+    const focusSet = getCgNeighborhood(cgFocusId);
+    const nodesHost = document.getElementById("cg-nodes");
+    nodesHost.innerHTML = "";
+
+    CG_ENTITIES.forEach(e => {
+      const p = cgPositions[e.id] || { x: 0, y: 0 };
+      const el = document.createElement("div");
+      const isFocused = cgFocusId === e.id;
+      const isDimmed = (focusSet && !focusSet.nodeIds.has(e.id)) || (q && !matched.has(e.id));
+      el.className = [
+        "cg-node",
+        e.kind === "claim" ? "kind-claim" : (e.hub ? "kind-hub" : "kind-concept"),
+        isFocused ? "is-focused" : "",
+        q && matched.has(e.id) ? "is-match" : "",
+        isDimmed ? "is-dimmed" : ""
+      ].filter(Boolean).join(" ");
+      el.style.left = `${p.x}px`;
+      el.style.top = `${p.y}px`;
+      el.dataset.entityId = e.id;
+
+      const kindLabel = e.kind === "claim" ? "论断" : (e.hub ? "核心概念" : "概念");
+      el.innerHTML = `
+        <div class="cg-node-top">
+          <span class="cg-kind-pill">${kindLabel}</span>
+          ${e.ambiguousWith.length && cgLayout !== "legacy" ? `<span class="cg-ambig-dot" title="与「${e.ambiguousWith.join("、")}」区分保留">⚠ 区分保留</span>` : ""}
+        </div>
+        <div class="cg-title">${e.label}</div>
+        ${cgLayout === "legacy" ? "" : `<div class="cg-meta"><span>${e.mergedCount > 1 ? `聚合 ${e.mergedCount} 节点` : "单节点"}</span><span>·</span><span>${e.evidenceCount} 条证据</span></div>`}
+      `;
+      nodesHost.appendChild(el);
+    });
+
+    renderCgEdges(focusSet);
+    renderCgInspector();
+    applyCgTransform();
+  }
+
+  function renderCgEdges(focusSet) {
+    const svg = document.getElementById("cg-svg");
+    const isLegacy = cgLayout === "legacy";
+    const visibleEdges = CG_EDGES.filter(e => cgRelFilter === "ALL" || e.relation === cgRelFilter);
+
+    // Detect opposite pairs for curve separation
+    const pairKey = (a, b) => [a, b].sort().join("|");
+    const pairCounts = new Map();
+    visibleEdges.forEach(e => pairCounts.set(pairKey(e.source, e.target), (pairCounts.get(pairKey(e.source, e.target)) || 0) + 1));
+    const pairSeen = new Map();
+
+    // Build arrowheads per relation color
+    const defs = `
+      <defs>
+        ${Object.entries(REL_STYLE).map(([k, v]) => `
+          <marker id="arrow-${k}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="${v.color}"></path>
+          </marker>
+        `).join("")}
+        <marker id="arrow-focus" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--amber)"></path>
+        </marker>
+      </defs>
+    `;
+
+    const paths = visibleEdges.map(edge => {
+      const sPos = cgPositions[edge.source];
+      const tPos = cgPositions[edge.target];
+      if (!sPos || !tPos) return "";
+      const sEnt = CG_ENTITIES.find(x => x.id === edge.source);
+      const tEnt = CG_ENTITIES.find(x => x.id === edge.target);
+      const sw = sEnt.kind === "claim" ? 230 : 210, sh = isLegacy ? 64 : 88;
+      const tw = tEnt.kind === "claim" ? 230 : 210, th = isLegacy ? 64 : 88;
+
+      const focused = focusSet ? focusSet.edgeIds.has(edge.id) : false;
+      const dimmed = focusSet !== null && !focused;
+      const rel = REL_STYLE[edge.relation] || { color: "var(--ink-muted)", dash: "" };
+
+      let x1, y1, x2, y2, cx1, cy1, cx2, cy2, lx, ly;
+      if (isLegacy) {
+        // Legacy bug: always exits bottom center and enters top center!
+        x1 = sPos.x + sw / 2; y1 = sPos.y + sh;
+        x2 = tPos.x + tw / 2; y2 = tPos.y;
+        const midY = (y1 + y2) / 2;
+        cx1 = x1; cy1 = y1 + 55;
+        cx2 = x2; cy2 = y2 - 55;
+        lx = (x1 + x2) / 2; ly = midY;
+      } else {
+        // Smart floating handles based on relative angle
+        const scx = sPos.x + sw / 2, scy = sPos.y + sh / 2;
+        const tcx = tPos.x + tw / 2, tcy = tPos.y + th / 2;
+        const dx = tcx - scx, dy = tcy - scy;
+        const pk = pairKey(edge.source, edge.target);
+        const totalInPair = pairCounts.get(pk) || 1;
+        const seenIdx = pairSeen.get(pk) || 0;
+        pairSeen.set(pk, seenIdx + 1);
+        const curveSign = totalInPair > 1 ? (seenIdx === 0 ? -1 : 1) : 0;
+        const offset = curveSign * 26;
+
+        if (Math.abs(dx) >= Math.abs(dy) * 0.72) {
+          // Horizontal attach: right -> left or left -> right
+          const goRight = dx >= 0;
+          x1 = goRight ? sPos.x + sw : sPos.x;
+          y1 = scy + offset * 0.45;
+          x2 = goRight ? tPos.x : tPos.x + tw;
+          y2 = tcy + offset * 0.45;
+          const bend = Math.max(55, Math.abs(x2 - x1) * 0.42);
+          cx1 = x1 + (goRight ? bend : -bend); cy1 = y1 + offset;
+          cx2 = x2 + (goRight ? -bend : bend); cy2 = y2 + offset;
+        } else {
+          // Vertical attach: bottom -> top or top -> bottom
+          const goDown = dy >= 0;
+          x1 = scx + offset * 0.7;
+          y1 = goDown ? sPos.y + sh : sPos.y;
+          x2 = tcx + offset * 0.7;
+          y2 = goDown ? tPos.y : tPos.y + th;
+          const bend = Math.max(45, Math.abs(y2 - y1) * 0.42);
+          cx1 = x1 + offset * 1.3; cy1 = y1 + (goDown ? bend : -bend);
+          cx2 = x2 + offset * 1.3; cy2 = y2 + (goDown ? -bend : bend);
+        }
+        lx = 0.125 * x1 + 0.375 * cx1 + 0.375 * cx2 + 0.125 * x2;
+        ly = 0.125 * y1 + 0.375 * cy1 + 0.375 * cy2 + 0.125 * y2;
+      }
+
+      const strokeColor = isLegacy ? (focused ? "var(--amber)" : "#8aa09a") : (focused ? "var(--amber)" : rel.color);
+      const strokeW = focused ? 2.5 : 1.7;
+      const dash = isLegacy ? "" : rel.dash;
+      const marker = isLegacy ? "" : `marker-end="url(#${focused ? "arrow-focus" : "arrow-" + edge.relation})"`;
+      const opacity = dimmed ? 0.16 : 0.92;
+      const labelText = `${edge.label}${edge.count > 1 ? ` ×${edge.count}` : ""}`;
+      const labelW = Math.max(44, labelText.length * 10.5 + 14);
+
+      return `
+        <g opacity="${opacity}">
+          <path d="M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}"
+                fill="none" stroke="${strokeColor}" stroke-width="${strokeW}"
+                ${dash ? `stroke-dasharray="${dash}"` : ""} ${marker}></path>
+          <rect x="${lx - labelW / 2}" y="${ly - 10}" width="${labelW}" height="20" rx="10"
+                fill="var(--bg-surface)" stroke="${focused ? "var(--amber)" : "var(--border)"}" stroke-width="1"></rect>
+          <text x="${lx}" y="${ly + 3.5}" text-anchor="middle" font-size="10.5" font-weight="${focused ? 700 : 600}"
+                fill="${focused ? "var(--amber)" : "var(--ink-2)"}">${labelText}</text>
+        </g>
+      `;
+    }).join("");
+
+    svg.innerHTML = defs + paths;
+  }
+
+  function renderCgInspector() {
+    const entity = CG_ENTITIES.find(e => e.id === cgFocusId) || CG_ENTITIES[3];
+    document.getElementById("cg-insp-kind").textContent = entity.kind === "claim" ? "核心论断" : (entity.hub ? "核心概念枢纽" : "概念实体");
+    document.getElementById("cg-insp-title").textContent = entity.label;
+    const ambigEl = document.getElementById("cg-insp-ambig");
+    if (entity.ambiguousWith.length) {
+      ambigEl.style.display = "block";
+      ambigEl.innerHTML = `<strong>⚠ 相似概念区分保留：</strong>与「${entity.ambiguousWith.join("」「")}」名称相近，系统严格按独立实体保留，不误合并。`;
+    } else {
+      ambigEl.style.display = "none";
+    }
+    const rels = CG_EDGES.filter(e => e.source === entity.id || e.target === entity.id);
+    document.getElementById("cg-insp-stats").textContent =
+      `${entity.mergedCount > 1 ? `聚合自 ${entity.mergedCount} 个同名原始节点` : "单个原始节点"} · ${rels.length} 条聚合关系 · ${entity.evidenceCount} 条视频证据`;
+
+    const relList = document.getElementById("cg-insp-rels");
+    relList.innerHTML = rels.map(e => {
+      const out = e.source === entity.id;
+      const otherId = out ? e.target : e.source;
+      const other = CG_ENTITIES.find(x => x.id === otherId);
+      const rs = REL_STYLE[e.relation] || { color: "var(--ink-muted)" };
+      return `
+        <li class="insp-item">
+          <div class="insp-rel-row">
+            <span style="font-weight:700;color:${rs.color};">${out ? "→" : "←"} ${e.label}${e.count > 1 ? ` ×${e.count}` : ""}</span>
+            <button type="button" class="insp-link-btn" data-jump-entity="${otherId}">${other.label}</button>
+          </div>
+        </li>
+      `;
+    }).join("");
+
+    const evList = document.getElementById("cg-insp-ev");
+    evList.innerHTML = entity.seeks.map(s => `
+      <li class="insp-item">
+        <div class="insp-rel-row">
+          <code style="font-weight:700;color:var(--brand);">${s.ts}</code>
+          <button type="button" class="insp-link-btn" data-mock-seek="${s.ts}">▶ 跳回原片</button>
+        </div>
+        <span style="color:var(--ink-2);">${s.text}</span>
+      </li>
+    `).join("");
+  }
+
+  function fitConcept() {
+    const vp = document.getElementById("cg-viewport");
+    const rect = vp.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const xs = CG_ENTITIES.map(e => cgPositions[e.id].x);
+    const ys = CG_ENTITIES.map(e => cgPositions[e.id].y);
+    const minX = Math.min(...xs) - 30;
+    const maxX = Math.max(...xs) + 260;
+    const minY = Math.min(...ys) - 60;
+    const maxY = Math.max(...ys) + 120;
+    const w = Math.max(300, maxX - minX);
+    const h = Math.max(240, maxY - minY);
+    const zoom = Math.max(0.45, Math.min(1.1, Math.min((rect.width - 40) / w, (rect.height - 60) / h)));
+    cgCam = {
+      zoom: Number(zoom.toFixed(2)),
+      x: Math.round((rect.width - w * zoom) / 2 - minX * zoom),
+      y: Math.round((rect.height - h * zoom) / 2 - minY * zoom + 14)
+    };
+    applyCgTransform();
+  }
+
+  // Concept graph node drag + click + canvas pan/zoom
+  let cgDrag = null;
+  const cgVp = document.getElementById("cg-viewport");
+  cgVp.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".canvas-hud, .mode-banner-float")) return;
+    const nodeEl = e.target.closest(".cg-node");
+    if (nodeEl) {
+      const id = nodeEl.dataset.entityId;
+      cgDrag = {
+        type: "node", id, startX: e.clientX, startY: e.clientY,
+        origX: cgPositions[id].x, origY: cgPositions[id].y, moved: false
+      };
+      cgVp.setPointerCapture(e.pointerId);
+      return;
+    }
+    cgDrag = {
+      type: "pan", startX: e.clientX, startY: e.clientY,
+      origX: cgCam.x, origY: cgCam.y, moved: false
+    };
+    cgVp.classList.add("panning");
+    cgVp.setPointerCapture(e.pointerId);
+  });
+  cgVp.addEventListener("pointermove", (e) => {
+    if (!cgDrag) return;
+    const dx = e.clientX - cgDrag.startX;
+    const dy = e.clientY - cgDrag.startY;
+    if (Math.hypot(dx, dy) > 4) cgDrag.moved = true;
+    if (cgDrag.type === "node") {
+      cgPositions[cgDrag.id] = {
+        x: Math.round(cgDrag.origX + dx / cgCam.zoom),
+        y: Math.round(cgDrag.origY + dy / cgCam.zoom)
+      };
+      const nodeEl = cgVp.querySelector(`.cg-node[data-entity-id="${cgDrag.id}"]`);
+      if (nodeEl) {
+        nodeEl.style.left = `${cgPositions[cgDrag.id].x}px`;
+        nodeEl.style.top = `${cgPositions[cgDrag.id].y}px`;
+      }
+      renderCgEdges(getCgNeighborhood(cgFocusId));
+    } else {
+      cgCam.x = cgDrag.origX + dx;
+      cgCam.y = cgDrag.origY + dy;
+      applyCgTransform();
+    }
+  });
+  cgVp.addEventListener("pointerup", () => {
+    if (!cgDrag) return;
+    if (cgDrag.type === "node") {
+      if (!cgDrag.moved) {
+        cgFocusId = cgFocusId === cgDrag.id ? null : cgDrag.id;
+        renderCg();
+      } else {
+        showToast("节点位置已更新（实装版将自动防抖保存布局，支持一键重排）");
+      }
+    }
+    cgVp.classList.remove("panning");
+    cgDrag = null;
+  });
+  cgVp.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    cgCam.zoom = Number(Math.max(0.4, Math.min(1.8, cgCam.zoom * factor)).toFixed(2));
+    applyCgTransform();
+  }, { passive: false });
+
+  document.getElementById("cg-layout-switch").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cg-layout]");
+    if (!btn) return;
+    cgLayout = btn.dataset.cgLayout;
+    document.querySelectorAll("#cg-layout-switch button").forEach(b => b.classList.toggle("active", b === btn));
+    cgPositions = computeCgLayout(cgLayout);
+    renderCg();
+    fitConcept();
+  });
+  document.getElementById("cg-reset-layout-btn").addEventListener("click", () => {
+    cgPositions = computeCgLayout(cgLayout);
+    renderCg();
+    fitConcept();
+    showToast("已按当前布局算法重新排布");
+  });
+  document.getElementById("cg-search").addEventListener("input", (e) => {
+    cgSearch = e.target.value;
+    renderCg();
+  });
+  document.getElementById("cg-rel-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-rel]");
+    if (!btn) return;
+    cgRelFilter = btn.dataset.rel;
+    document.querySelectorAll("#cg-rel-filters .rel-chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderCg();
+  });
+  document.getElementById("cg-inspector").addEventListener("click", (e) => {
+    const jump = e.target.closest("[data-jump-entity]");
+    if (jump) { cgFocusId = jump.dataset.jumpEntity; renderCg(); return; }
+    const seek = e.target.closest("[data-mock-seek]");
+    if (seek) showToast(`模拟回跳原视频 → ${seek.dataset.mockSeek}`);
+  });
+  document.getElementById("cg-clear-focus").addEventListener("click", () => { cgFocusId = null; renderCg(); });
+  document.getElementById("cg-zoom-in").addEventListener("click", () => { cgCam.zoom = Number(Math.min(1.8, cgCam.zoom + 0.15).toFixed(2)); applyCgTransform(); });
+  document.getElementById("cg-zoom-out").addEventListener("click", () => { cgCam.zoom = Number(Math.max(0.4, cgCam.zoom - 0.15).toFixed(2)); applyCgTransform(); });
+  document.getElementById("cg-fit").addEventListener("click", fitConcept);
+
+  document.getElementById("cg-toggle-insp-btn").addEventListener("click", () => {
+    const body = document.getElementById("cg-body");
+    const hidden = body.classList.toggle("inspector-hidden");
+    document.getElementById("cg-toggle-insp-btn").textContent = hidden ? "显示右侧检查器" : "隐藏右侧检查器";
+    setTimeout(fitConcept, 30);
+  });
+  document.getElementById("cg-fs-btn").addEventListener("click", () => {
+    const stage = document.getElementById("cg-stage");
+    const on = stage.classList.toggle("is-fullscreen");
+    document.getElementById("cg-fs-btn").textContent = on ? "✕ 退出全屏 (Esc)" : "⛶ 全屏体验";
+    setTimeout(fitConcept, 30);
+  });
+
+  /* =========================================================================
+   * 4. Mindmap Engine (3 Layouts + Real Inline Collapse + Pan/Zoom)
+   * ======================================================================= */
+  let mmLayout = "tree-right";
+  const mmCollapsed = new Set();
+  let mmSelectedId = null;
+  let mmCam = { x: 40, y: 60, zoom: 0.9 };
+
+  const MM_BANNERS = {
+    legacy: {
+      bad: true,
+      text: "⚠ 当前线上实现复现：章节 2→3→4 串在前一章下方形成竖直糖葫芦（只有第 1 章连着根节点），默认底→顶锚点绕线，且画布节点上不能直接折叠。"
+    },
+    "tree-right": {
+      bad: false,
+      text: "✅ 推荐（d3-flextree 向右逻辑树）：根节点放射连接全部章节；右出左进平滑贝塞尔曲线；点击章节上的 [− / +N] 实时紧凑收展，绝无空白断层。"
+    },
+    "mindmap-balanced": {
+      bad: false,
+      text: "✅ 推荐（XMind 风格左右均衡导图）：主题居中，前半章节向左展开、后半章节向右展开，一屏视野利用率最高，分支颜色清晰区分。"
+    }
+  };
+
+  function computeMindmap() {
+    const nodes = [];
+    const edges = [];
+    const POINT_H = 68;
+    const CH_GAP = 26;
+
+    if (mmLayout === "legacy") {
+      // Legacy serial chain: root -> c1 -> c2 -> c3 -> c4
+      let y = 70;
+      const tops = [];
+      MM_DATA.chapters.forEach(ch => {
+        const pts = mmCollapsed.has(ch.id) ? [] : ch.points;
+        const h = Math.max(76, pts.length * POINT_H);
+        tops.push({ ch, pts, y, h });
+        y += h + 38;
+      });
+      const totalH = y - 38;
+      nodes.push({ id: "root", kind: "root", label: MM_DATA.root.label, x: 40, y: totalH / 2 - 20, w: 220, h: 74 });
+      tops.forEach((b, idx) => {
+        nodes.push({ id: b.ch.id, kind: "chapter", label: `0${b.ch.order} ${b.ch.label}`, ts: b.ch.ts, x: 320, y: b.y, w: 224, h: 58, color: b.ch.color, pointCount: b.ch.points.length, side: "right" });
+        const prev = idx === 0 ? "root" : tops[idx - 1].ch.id;
+        edges.push({ from: prev, to: b.ch.id, color: "#829b94", legacy: true, label: idx === 0 ? "主题展开" : "继续论述" });
+        b.pts.forEach((p, pi) => {
+          nodes.push({ id: p.id, kind: "point", label: p.label, ts: p.ts, x: 620, y: b.y + pi * POINT_H, w: 248, h: 58, color: b.ch.color });
+          edges.push({ from: b.ch.id, to: p.id, color: "#aec1bc", legacy: true });
+        });
+      });
+      return { nodes, edges };
+    }
+
+    if (mmLayout === "tree-right") {
+      let y = 70;
+      const blocks = MM_DATA.chapters.map(ch => {
+        const collapsed = mmCollapsed.has(ch.id);
+        const pts = collapsed ? [] : ch.points;
+        const h = Math.max(66, pts.length * POINT_H - 8);
+        const top = y;
+        y += h + CH_GAP;
+        return { ch, collapsed, pts, top, h };
+      });
+      const rootY = (blocks[0].top + blocks[blocks.length - 1].top + blocks[blocks.length - 1].h) / 2 - 38;
+      nodes.push({ id: "root", kind: "root", label: MM_DATA.root.label, x: 50, y: rootY, w: 220, h: 76 });
+      blocks.forEach(b => {
+        const chY = b.top + b.h / 2 - 29;
+        nodes.push({ id: b.ch.id, kind: "chapter", label: `0${b.ch.order} ${b.ch.label}`, ts: b.ch.ts, x: 350, y: chY, w: 224, h: 58, color: b.ch.color, pointCount: b.ch.points.length, side: "right" });
+        edges.push({ from: "root", to: b.ch.id, color: b.ch.color, dir: "right" });
+        b.pts.forEach((p, pi) => {
+          nodes.push({ id: p.id, kind: "point", label: p.label, ts: p.ts, x: 655, y: b.top + pi * POINT_H, w: 248, h: 58, color: b.ch.color });
+          edges.push({ from: b.ch.id, to: p.id, color: b.ch.color, dir: "right" });
+        });
+      });
+      return { nodes, edges };
+    }
+
+    // Balanced Mindmap: ch1 & ch2 left, ch3 & ch4 right
+    const leftChs = MM_DATA.chapters.slice(0, 2);
+    const rightChs = MM_DATA.chapters.slice(2);
+    const layoutSide = (list) => {
+      let y = 80;
+      const blocks = list.map(ch => {
+        const collapsed = mmCollapsed.has(ch.id);
+        const pts = collapsed ? [] : ch.points;
+        const h = Math.max(68, pts.length * POINT_H - 8);
+        const top = y;
+        y += h + CH_GAP + 10;
+        return { ch, collapsed, pts, top, h };
+      });
+      return { blocks, totalH: y - CH_GAP - 10 };
+    };
+    const L = layoutSide(leftChs);
+    const R = layoutSide(rightChs);
+    const maxH = Math.max(L.totalH, R.totalH);
+    const lShift = (maxH - L.totalH) / 2;
+    const rShift = (maxH - R.totalH) / 2;
+    const rootX = 640;
+    const rootY = 80 + (maxH - 80) / 2 - 38;
+    nodes.push({ id: "root", kind: "root", label: MM_DATA.root.label, x: rootX, y: rootY, w: 220, h: 76 });
+
+    L.blocks.forEach(b => {
+      const top = b.top + lShift;
+      const chY = top + b.h / 2 - 29;
+      nodes.push({ id: b.ch.id, kind: "chapter", label: `0${b.ch.order} ${b.ch.label}`, ts: b.ch.ts, x: 345, y: chY, w: 224, h: 58, color: b.ch.color, pointCount: b.ch.points.length, side: "left" });
+      edges.push({ from: "root", to: b.ch.id, color: b.ch.color, dir: "left" });
+      b.pts.forEach((p, pi) => {
+        nodes.push({ id: p.id, kind: "point", label: p.label, ts: p.ts, x: 30, y: top + pi * POINT_H, w: 248, h: 58, color: b.ch.color });
+        edges.push({ from: b.ch.id, to: p.id, color: b.ch.color, dir: "left" });
+      });
+    });
+
+    R.blocks.forEach(b => {
+      const top = b.top + rShift;
+      const chY = top + b.h / 2 - 29;
+      nodes.push({ id: b.ch.id, kind: "chapter", label: `0${b.ch.order} ${b.ch.label}`, ts: b.ch.ts, x: 935, y: chY, w: 224, h: 58, color: b.ch.color, pointCount: b.ch.points.length, side: "right" });
+      edges.push({ from: "root", to: b.ch.id, color: b.ch.color, dir: "right" });
+      b.pts.forEach((p, pi) => {
+        nodes.push({ id: p.id, kind: "point", label: p.label, ts: p.ts, x: 1230, y: top + pi * POINT_H, w: 248, h: 58, color: b.ch.color });
+        edges.push({ from: b.ch.id, to: p.id, color: b.ch.color, dir: "right" });
+      });
+    });
+
+    return { nodes, edges };
+  }
+
+  function applyMmTransform() {
+    const world = document.getElementById("mm-world");
+    world.style.transform = `translate(${mmCam.x}px, ${mmCam.y}px) scale(${mmCam.zoom})`;
+    document.getElementById("mm-zoom-val").textContent = `${Math.round(mmCam.zoom * 100)}%`;
+  }
+
+  function renderMindmap() {
+    const banner = document.getElementById("mm-mode-banner");
+    const info = MM_BANNERS[mmLayout];
+    banner.textContent = info.text;
+    banner.classList.toggle("is-bad", info.bad);
+
+    const { nodes, edges } = computeMindmap();
+    const byId = new Map(nodes.map(n => [n.id, n]));
+    const nodesHost = document.getElementById("mm-nodes");
+    nodesHost.innerHTML = "";
+
+    nodes.forEach(n => {
+      const el = document.createElement("div");
+      const collapsed = mmCollapsed.has(n.id);
+      el.className = `mm-node kind-${n.kind}${collapsed ? " is-collapsed" : ""}${mmSelectedId === n.id ? " is-selected" : ""}`;
+      el.style.left = `${n.x}px`;
+      el.style.top = `${n.y}px`;
+      if (n.color) el.style.setProperty("--branch-color", n.color);
+
+      if (n.kind === "root") {
+        el.textContent = n.label;
+      } else if (n.kind === "chapter") {
+        el.innerHTML = `
+          <div>
+            <div>${n.label}</div>
+            <span class="mm-ts">▶ ${n.ts}</span>
+          </div>
+          ${mmLayout !== "legacy" ? `<button type="button" class="mm-collapse-btn" data-mm-toggle="${n.id}" title="${collapsed ? "展开分支" : "折叠分支"}">${collapsed ? `+${n.pointCount}` : "−"}</button>` : ""}
+        `;
+      } else {
+        el.dataset.mmPointTs = n.ts;
+        el.dataset.mmPointId = n.id;
+        el.innerHTML = `<div>${n.label}</div><span class="mm-ts">▶ ${n.ts} 定位原片</span>`;
+      }
+      nodesHost.appendChild(el);
+    });
+
+    const svg = document.getElementById("mm-svg");
+    svg.innerHTML = edges.map(e => {
+      const a = byId.get(e.from), b = byId.get(e.to);
+      if (!a || !b) return "";
+      let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+      if (e.legacy) {
+        x1 = a.x + a.w / 2; y1 = a.y + a.h;
+        x2 = b.x + b.w / 2; y2 = b.y;
+        cx1 = x1; cy1 = y1 + 36;
+        cx2 = x2; cy2 = y2 - 36;
+      } else if (e.dir === "left") {
+        x1 = a.x; y1 = a.y + a.h / 2;
+        x2 = b.x + b.w; y2 = b.y + b.h / 2;
+        const dx = Math.abs(x1 - x2) * 0.5;
+        cx1 = x1 - dx; cy1 = y1;
+        cx2 = x2 + dx; cy2 = y2;
+      } else {
+        x1 = a.x + a.w; y1 = a.y + a.h / 2;
+        x2 = b.x; y2 = b.y + b.h / 2;
+        const dx = Math.abs(x2 - x1) * 0.5;
+        cx1 = x1 + dx; cy1 = y1;
+        cx2 = x2 - dx; cy2 = y2;
+      }
+      const w = a.kind === "root" ? 2.4 : 1.7;
+      return `<path d="M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}" fill="none" stroke="${e.color}" stroke-width="${w}" opacity="0.82"></path>`;
+    }).join("");
+
+    applyMmTransform();
+  }
+
+  function fitMindmap() {
+    const vp = document.getElementById("mm-viewport");
+    const rect = vp.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const { nodes } = computeMindmap();
+    const minX = Math.min(...nodes.map(n => n.x)) - 25;
+    const maxX = Math.max(...nodes.map(n => n.x + n.w)) + 25;
+    const minY = Math.min(...nodes.map(n => n.y)) - 60;
+    const maxY = Math.max(...nodes.map(n => n.y + n.h)) + 40;
+    const w = Math.max(300, maxX - minX);
+    const h = Math.max(240, maxY - minY);
+    const zoom = Math.max(0.45, Math.min(1.05, Math.min((rect.width - 36) / w, (rect.height - 60) / h)));
+    mmCam = {
+      zoom: Number(zoom.toFixed(2)),
+      x: Math.round((rect.width - w * zoom) / 2 - minX * zoom),
+      y: Math.round((rect.height - h * zoom) / 2 - minY * zoom + 16)
+    };
+    applyMmTransform();
+  }
+
+  let mmPan = null;
+  const mmVp = document.getElementById("mm-viewport");
+  mmVp.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, .canvas-hud, .mode-banner-float")) return;
+    const pt = e.target.closest("[data-mm-point-ts]");
+    if (pt) {
+      mmSelectedId = pt.dataset.mmPointId;
+      renderMindmap();
+      showToast(`模拟跳回原视频 → ${pt.dataset.mmPointTs}`);
+      return;
+    }
+    mmPan = { startX: e.clientX, startY: e.clientY, origX: mmCam.x, origY: mmCam.y };
+    mmVp.classList.add("panning");
+    mmVp.setPointerCapture(e.pointerId);
+  });
+  mmVp.addEventListener("pointermove", (e) => {
+    if (!mmPan) return;
+    mmCam.x = mmPan.origX + (e.clientX - mmPan.startX);
+    mmCam.y = mmPan.origY + (e.clientY - mmPan.startY);
+    applyMmTransform();
+  });
+  mmVp.addEventListener("pointerup", () => { mmVp.classList.remove("panning"); mmPan = null; });
+  mmVp.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    mmCam.zoom = Number(Math.max(0.4, Math.min(1.8, mmCam.zoom * factor)).toFixed(2));
+    applyMmTransform();
+  }, { passive: false });
+
+  document.getElementById("mm-nodes").addEventListener("click", (e) => {
+    const toggle = e.target.closest("[data-mm-toggle]");
+    if (!toggle) return;
+    e.stopPropagation();
+    const id = toggle.dataset.mmToggle;
+    if (mmCollapsed.has(id)) mmCollapsed.delete(id);
+    else mmCollapsed.add(id);
+    renderMindmap();
+  });
+  document.getElementById("mm-layout-switch").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mm-layout]");
+    if (!btn) return;
+    mmLayout = btn.dataset.mmLayout;
+    document.querySelectorAll("#mm-layout-switch button").forEach(b => b.classList.toggle("active", b === btn));
+    renderMindmap();
+    fitMindmap();
+  });
+  document.getElementById("mm-expand-all").addEventListener("click", () => { mmCollapsed.clear(); renderMindmap(); fitMindmap(); });
+  document.getElementById("mm-collapse-all").addEventListener("click", () => { MM_DATA.chapters.forEach(c => mmCollapsed.add(c.id)); renderMindmap(); fitMindmap(); });
+  document.getElementById("mm-zoom-in").addEventListener("click", () => { mmCam.zoom = Number(Math.min(1.8, mmCam.zoom + 0.15).toFixed(2)); applyMmTransform(); });
+  document.getElementById("mm-zoom-out").addEventListener("click", () => { mmCam.zoom = Number(Math.max(0.4, mmCam.zoom - 0.15).toFixed(2)); applyMmTransform(); });
+  document.getElementById("mm-fit").addEventListener("click", fitMindmap);
+  document.getElementById("mm-fs-btn").addEventListener("click", () => {
+    const stage = document.getElementById("mm-stage");
+    const on = stage.classList.toggle("is-fullscreen");
+    document.getElementById("mm-fs-btn").textContent = on ? "✕ 退出全屏 (Esc)" : "⛶ 全屏体验（工具栏内置不遮挡）";
+    setTimeout(fitMindmap, 30);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const cgStage = document.getElementById("cg-stage");
+    if (cgStage.classList.contains("is-fullscreen")) {
+      cgStage.classList.remove("is-fullscreen");
+      document.getElementById("cg-fs-btn").textContent = "⛶ 全屏体验";
+      setTimeout(fitConcept, 30);
+    }
+    const mmStage = document.getElementById("mm-stage");
+    if (mmStage.classList.contains("is-fullscreen")) {
+      mmStage.classList.remove("is-fullscreen");
+      document.getElementById("mm-fs-btn").textContent = "⛶ 全屏体验（工具栏内置不遮挡）";
+      setTimeout(fitMindmap, 30);
+    }
+  });
+
+  /* =========================================================================
+   * 5. Decision Form & JSON Export
+   * ======================================================================= */
+  const DECISION_KEY = "navia.v3.ux002.graphPrototypeDecision.v1";
+
+  function readDecisionPayload() {
+    const getRadio = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+    const enhancements = Array.from(document.querySelectorAll("#enhancements-checks input:checked")).map(i => i.value);
+    return {
+      schemaVersion: "navia-graph-ux-decision/v1",
+      reviewTarget: "Navia V3 Mindmap & Concept Graph Layout Optimization",
+      reviewedAt: new Date().toISOString(),
+      themePreviewed: themePref,
+      engineChoice: getRadio("engineChoice"),
+      conceptDefaultLayout: getRadio("conceptDefaultLayout"),
+      mindmapDefaultLayout: getRadio("mindmapDefaultLayout"),
+      enhancements,
+      notes: document.getElementById("graph-notes").value.trim()
+    };
+  }
+
+  function refreshDecisionJson() {
+    const payload = readDecisionPayload();
+    document.getElementById("graph-json-preview").textContent = JSON.stringify(payload, null, 2);
+    try { localStorage.setItem(DECISION_KEY, JSON.stringify(payload)); } catch {}
+  }
+
+  function restoreDecision() {
+    try {
+      const raw = localStorage.getItem(DECISION_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      ["engineChoice", "conceptDefaultLayout", "mindmapDefaultLayout"].forEach(name => {
+        if (!d[name]) return;
+        const el = document.querySelector(`input[name="${name}"][value="${d[name]}"]`);
+        if (el) el.checked = true;
+      });
+      if (Array.isArray(d.enhancements)) {
+        const set = new Set(d.enhancements);
+        document.querySelectorAll("#enhancements-checks input").forEach(i => { i.checked = set.has(i.value); });
+      }
+      if (typeof d.notes === "string") document.getElementById("graph-notes").value = d.notes;
+    } catch {}
+  }
+
+  document.getElementById("panel-decision").addEventListener("change", refreshDecisionJson);
+  document.getElementById("graph-notes").addEventListener("input", refreshDecisionJson);
+
+  document.getElementById("dl-json-btn").addEventListener("click", () => {
+    const payload = readDecisionPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `navia-v3-graph-ux-decision-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+    showToast("图谱优化 JSON 确认单已开始下载");
+  });
+
+  document.getElementById("cp-json-btn").addEventListener("click", async () => {
+    const text = JSON.stringify(readDecisionPayload(), null, 2);
+    try { await navigator.clipboard.writeText(text); } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    showToast("JSON 已复制到剪贴板");
+  });
+
+  // Init
+  restoreDecision();
+  cgPositions = computeCgLayout(cgLayout);
+  renderCg();
+  renderMindmap();
+  refreshDecisionJson();
+  setTimeout(() => { fitConcept(); }, 40);
+})();
+</script>
+</body>
+</html>

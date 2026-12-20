@@ -1573,6 +1573,26 @@ def test_coordinator_falls_back_to_real_audio_only_after_subtitle_unavailable(tm
     assert cancelled["state"] == "cancelled" and sandbox.active_task_count() == 0
 
 
+def test_audio_handoff_conflict_survives_task_readback(tmp_path: Path):
+    sandbox = TaskArtifactSandbox(tmp_path / "tasks")
+    pinned = fixture.compose_pinned_access_owner(TASK_ID, root=tmp_path, issue_lease=True)
+    coordinator = MediaAcquisitionCoordinator(sandbox, access_owner=pinned.owner)
+    coordinator.create(request())
+
+    class RefusedHandoff(FakeAcquirer):
+        def acquire_audio(self, task_id, identity, access):
+            raise MediaAcquisitionError("V3_MEDIA_HANDOFF_INVALID", "Local handoff refused.", status=409)
+
+    with pytest.raises(MediaAcquisitionError) as error:
+        coordinator.acquire_input(
+            TASK_ID, lease_store=FakeLeaseStore(), preserve_expected_failures=True,
+            acquirers={"bilibili": RefusedHandoff(sandbox, candidates=False)},
+        )
+    assert error.value.status == 409
+    assert coordinator.get(TASK_ID)["failureCode"] == "V3_MEDIA_HANDOFF_INVALID"
+    assert sandbox.active_task_count() == 0
+
+
 def test_coordinator_missing_task_lease_fails_before_platform_call(tmp_path: Path):
     sandbox = TaskArtifactSandbox(tmp_path / "tasks")
     # The REAL access owner with a REAL pinned selected lease: the

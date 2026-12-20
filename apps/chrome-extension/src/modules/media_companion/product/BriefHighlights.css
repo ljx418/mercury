@@ -1,0 +1,208 @@
+.brief-highlights {
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: var(--nv-radius-md, 12px);
+  padding: 12px 14px;
+  background: var(--nv-bg-subtle, #f7faf9);
+}
+
+.brief-highlights-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brief-highlights-kicker {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.brief-highlights-header h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--nv-ink, #13221f);
+}
+
+.brief-highlights-meta {
+  font-size: 11px;
+  color: var(--nv-ink-muted, #5e726c);
+  white-space: nowrap;
+}
+
+.brief-highlights-frames {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.brief-highlights-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--nv-bg-surface, #ffffff);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brief-highlights-card:hover {
+  border-color: var(--nv-brand-border, #96c4b8);
+  box-shadow: var(--nv-shadow-sm, 0 2px 8px rgba(9, 32, 27, 0.06));
+}
+
+.brief-highlights-thumb {
+  display: block;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--nv-bg-muted, #ebf2ef);
+  aspect-ratio: 16 / 9;
+}
+
+.brief-highlights-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brief-highlights-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 11px;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.brief-highlights-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brief-highlights-chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nv-ink, #13221f);
+  text-decoration: none;
+}
+
+.brief-highlights-chapter span {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--nv-brand, #066356);
+}
+
+.brief-highlights-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--nv-ink-muted, #5e726c);
+}
+
+.brief-highlights-excerpt {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--nv-ink-2, #3a4f4a);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.brief-highlights-retry {
+  align-self: flex-start;
+  border: 1px solid var(--nv-border-strong, #a7beb7);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nv-ink, #13221f);
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.brief-highlights-concepts {
+  margin-top: 10px;
+}
+
+.brief-highlights-concepts h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--nv-ink-2, #3a4f4a);
+}
+
+.brief-highlights-concepts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.brief-highlights-concepts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--nv-border, #d2dfdb);
+  border-radius: 999px;
+  padding: 2px 4px 2px 10px;
+  background: var(--nv-bg-surface, #ffffff);
+}
+
+.brief-highlights-concepts li > a:first-child {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--nv-ink, #13221f);
+}
+
+.brief-highlights-concepts strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.brief-highlights-concepts small {
+  font-size: 10px;
+  color: var(--nv-ink-muted, #5e726c);
+  font-variant-numeric: tabular-nums;
+}
+
+.brief-highlights-concept-chapter {
+  border-left: 1px solid var(--nv-border, #d2dfdb);
+  padding: 0 6px;
+  font-size: 10px;
+  color: var(--nv-brand, #066356);
+  text-decoration: none;
+}
+
+.brief-highlights-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--nv-border, #d2dfdb);
+  font-size: 12px;
+}
+
+.brief-highlights-links a {
+  color: var(--nv-brand, #066356);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.brief-highlights-links a:hover {
+  text-decoration: underline;
+}

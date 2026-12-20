@@ -29,6 +29,26 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def test_device_preference_persists_separately_and_rejects_untrusted_options(tmp_path: Path):
+    manager = AsrModelManager(tmp_path)
+    initial = manager.settings()
+    assert initial["devicePreference"] == "auto"
+    assert initial["lastDevice"] is initial["deviceFallbackReason"] is None
+    for value in ("cpu", "auto", "cuda"):
+        manager.patch_settings({"devicePreference": value})
+        manager = AsrModelManager(tmp_path)
+        assert manager.settings()["devicePreference"] == value
+        assert manager.settings()["requestedModelId"] == initial["requestedModelId"]
+    for patch in (
+        {"devicePreference": True}, {"devicePreference": []}, {"devicePreference": "CUDA"},
+        {"devicePreference": "cpu", "requestedModelId": initial["requestedModelId"]},
+        {"devicePreference": "auto", "path": "/other"}, {"lastDevice": "cuda"},
+    ):
+        with pytest.raises(AsrModelManagerError):
+            manager.patch_settings(patch)
+    assert manager.device_preference == "cuda"
+
+
 def test_public_contract_schema_and_negative_shapes():
     schema = json.loads((ROOT / "docs/active/project/contracts/v3_asr_model_management_contracts.schema.json").read_text(encoding="utf-8"))
     instance = json.loads((ROOT / "docs/active/project/fixtures/v3-asr-model-management-positive.json").read_text(encoding="utf-8"))

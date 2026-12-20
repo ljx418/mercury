@@ -50,7 +50,7 @@ export default defineConfig({
     },
     web_accessible_resources: [
       {
-        resources: [...(managed ? [] : ["sidepanel.html"]), "mermaid-renderer.html", "assets/*", "chunks/*"],
+        resources: ["sidepanel.html", "mermaid-renderer.html", "assets/*", "chunks/*"],
         matches: ["https://www.bilibili.com/*"]
       }
     ]

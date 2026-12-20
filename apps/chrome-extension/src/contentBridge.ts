@@ -1,5 +1,5 @@
 import { extractPageContext, type ExtractedPageContext } from "./pageContext";
-import { OPEN_NAVIA_PANEL, isManagedCompanionExtensionId } from "./companionLaunch";
+import { FLOATING_PANEL_PATH, OPEN_NAVIA_PANEL, isManagedCompanionExtensionId } from "./companionLaunch";
 import { BilibiliMediaPortalAdapter } from "./modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter";
 import { collectBilibiliPageState } from "./modules/media_companion/adapters/bilibili/bilibiliPageState";
 import { parseBilibiliVideoUrl } from "./modules/media_companion/adapters/bilibili/bilibiliUrl";
@@ -159,14 +159,7 @@ export function ensureInPageSidebar(documentRef: Document = document): HTMLEleme
   host.setAttribute("data-testid", "navia-inpage-sidebar");
   host.setAttribute("aria-label", "Navia in-page sidebar");
   host.dataset.naviaMode = SIDEBAR_DEFAULT_MODE;
-  if (isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id)) {
-    // No embedded React app, session bootstrap or Runtime calls on page load.
-    host.hidden = true;
-    documentRef.body.append(host);
-    ensureFloatingLauncher(documentRef, host);
-    applyInPageSidebarLayout(documentRef, host, { ...readSidebarState(documentRef), mode: "collapsed" });
-    return host;
-  }
+  host.hidden = isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id);
   Object.assign(host.style, {
     position: "fixed",
     top: `${IN_PAGE_SIDEBAR_INSET}px`,
@@ -204,10 +197,31 @@ export function ensureInPageSidebar(documentRef: Document = document): HTMLEleme
   });
   host.append(resizeHandle);
 
+  if (!host.hidden) mountPanelFrame(documentRef, host);
+  documentRef.body.append(host);
+  const state = { ...readSidebarState(documentRef), mode: SIDEBAR_DEFAULT_MODE };
+  ensureFloatingLauncher(documentRef, host);
+  bindSidebarInteractions(documentRef, host, resizeHandle);
+  applyInPageSidebarLayout(documentRef, host, state);
+  return host;
+}
+
+function mountPanelFrame(documentRef: Document, host: HTMLElement, ticket?: string) {
   const frame = documentRef.createElement("iframe");
   frame.title = "Navia";
   frame.setAttribute("data-testid", "navia-inpage-sidebar-frame");
-  frame.src = chrome.runtime.getURL("sidepanel.html?naviaInPage=1");
+  frame.src = chrome.runtime.getURL(FLOATING_PANEL_PATH);
+  if (ticket) {
+    const origin = "chrome-extension://" + chrome.runtime.id;
+    frame.addEventListener("load", () => {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = ({ data }) => {
+        if (data === "verified") frame.dataset.naviaReady = "true";
+        channel.port1.close();
+      };
+      frame.contentWindow?.postMessage({ type: OPEN_NAVIA_PANEL, ticket }, origin, [channel.port2]);
+    }, { once: true });
+  }
   Object.assign(frame.style, {
     width: "100%",
     height: "100%",
@@ -218,12 +232,6 @@ export function ensureInPageSidebar(documentRef: Document = document): HTMLEleme
     overflow: "hidden"
   });
   host.append(frame);
-  documentRef.body.append(host);
-  const state = { ...readSidebarState(documentRef), mode: SIDEBAR_DEFAULT_MODE };
-  ensureFloatingLauncher(documentRef, host);
-  bindSidebarInteractions(documentRef, host, resizeHandle);
-  applyInPageSidebarLayout(documentRef, host, state);
-  return host;
 }
 
 function ensureInPageInteractionStyles(documentRef: Document): void {
@@ -335,7 +343,7 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
     notice?.remove();
     const hint = documentRef.createElement("div");
     hint.setAttribute("role", "status");
-    hint.textContent = "未能打开侧栏，请刷新视频页或点击工具栏上的 Navia。";
+    hint.textContent = "未能打开浮窗，请刷新视频页或点击工具栏上的 Navia。";
     launcher.title = hint.textContent;
     const rect = launcher.getBoundingClientRect();
     Object.assign(hint.style, {
@@ -349,23 +357,32 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
     documentRef.body.append(hint);
     window.setTimeout(() => hint.remove(), 5000);
   }
-  launcher.addEventListener("click", (event) => {
+  let opening = false;
+  launcher.addEventListener("click", async (event) => {
     if (launcher.dataset.naviaDragging === "true") return;
+    const expand = host.dataset.naviaMode !== "expanded";
     if (managed) {
-      if (!event.isTrusted) return;
+      if (!event.isTrusted || opening) return;
       notice?.remove();
-      try {
-        void chrome.runtime.sendMessage({ type: OPEN_NAVIA_PANEL }).then(
-          reply => { if (!reply?.ok) showOpenFailure(); else launcher.title = "打开 Navia"; }, showOpenFailure
-        );
-      } catch {
-        // A tab left open across an extension reload has an invalidated runtime.
-        showOpenFailure();
+      const frame = host.querySelector("iframe");
+      if (expand && !frame) {
+        opening = true;
+        try {
+          const reply = await chrome.runtime.sendMessage({ type: OPEN_NAVIA_PANEL });
+          if (!reply?.ticket || !host.isConnected) return showOpenFailure();
+          host.hidden = false;
+          mountPanelFrame(documentRef, host, reply.ticket);
+        } catch {
+          return showOpenFailure();
+        } finally {
+          opening = false;
+        }
       }
-      return;
+      if (!expand && frame?.dataset.naviaReady !== "true") frame?.remove();
+      launcher.title = expand ? "收起 Navia" : "打开 Navia";
     }
     const next = readSidebarState(documentRef);
-    next.mode = next.mode === "expanded" ? "collapsed" : "expanded";
+    next.mode = expand ? "expanded" : "collapsed";
     writeSidebarState(documentRef, next);
     applyInPageSidebarLayout(documentRef, host, next);
   });

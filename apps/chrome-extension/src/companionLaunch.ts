@@ -30,7 +30,9 @@ export const MANAGED_COMPANION_EXTENSION_ID = "jmjganemebepphmnhidpgfkflgbpeapf"
 
 /** The single Background message type of the launch path. */
 export const COMPANION_LAUNCH_MESSAGE_TYPE = "navia.companion.launch";
-export const OPEN_NAVIA_PANEL = "navia.openNativePanel";
+export const OPEN_NAVIA_PANEL = "navia.openFloatingPanel";
+export const CLAIM_FLOATING_PANEL = "navia.claimFloatingPanel";
+export const FLOATING_PANEL_PATH = "sidepanel.html?naviaInPage=1";
 
 function isBilibiliVideoPage(value?: string): boolean {
   if (!value) return false;
@@ -53,6 +55,32 @@ export function canOpenPortalPanel(message: unknown, sender: chrome.runtime.Mess
     && isBilibiliVideoPage(sender.url) && isBilibiliVideoPage(sender.tab.url)
     && typeof message === "object" && message !== null && Object.keys(message).length === 1
     && (message as {type?: unknown}).type === OPEN_NAVIA_PANEL;
+}
+
+// The page can embed a web-accessible resource itself. Only the clicked
+// launcher receives a short-lived ticket, passed directly to its own frame.
+export function createFloatingPanelTickets(id: string) {
+  const pending = new Map<number, { ticket: string; expires: number }>();
+  return {
+    issue(message: unknown, sender: chrome.runtime.MessageSender) {
+      if (!canOpenPortalPanel(message, sender, id)) return null;
+      const ticket = crypto.randomUUID();
+      pending.set(sender.tab!.id!, { ticket, expires: Date.now() + 30000 });
+      return ticket;
+    },
+    claim(ticket: unknown, sender: chrome.runtime.MessageSender) {
+      const tabId = sender.tab?.id;
+      if (typeof tabId !== "number" || !sender.tab?.active || !isBilibiliVideoPage(sender.tab.url)
+        || sender.id !== id || !sender.frameId || sender.frameId < 0
+        || (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active")
+        || sender.url !== `chrome-extension://${id}/${FLOATING_PANEL_PATH}`) return false;
+      const record = pending.get(tabId);
+      if (!record || record.ticket !== ticket) return false;
+      pending.delete(tabId);
+      return Date.now() < record.expires;
+    },
+    forget(tabId: number) { pending.delete(tabId); }
+  };
 }
 
 /** The only extension documents allowed to ask for a launch. */

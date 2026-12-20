@@ -4,6 +4,8 @@ import {
   COMPANION_NATIVE_HOST_NAME,
   OPEN_NAVIA_PANEL,
   canOpenPortalPanel,
+  createFloatingPanelTickets,
+  FLOATING_PANEL_PATH,
   MANAGED_COMPANION_EXTENSION_ID,
   buildCompanionNativeRequest,
   companionStatusCopy,
@@ -41,6 +43,34 @@ it("accepts only an active top-level Bilibili sender and no launch arguments", (
   for (const bad of [{ id: EXTENSION_ID }, { frameId: 1 }, { tab: { ...tab, active: false } },
     { url: "https://www.bilibili.com.example.org/video/a" }, { tab: undefined }]) {
     expect(canOpenPortalPanel(message, { ...sender, ...bad }, id)).toBe(false);
+  }
+});
+
+it("binds each floating click to one active tab and one exact extension frame", () => {
+  const id = MANAGED_COMPANION_EXTENSION_ID;
+  const url = "https://www.bilibili.com/video/BV1234567890";
+  const tab = { active: true, id: 9, url } as chrome.tabs.Tab;
+  const top = { id, frameId: 0, url, tab };
+  const frame = { id, frameId: 7, url: `chrome-extension://${id}/${FLOATING_PANEL_PATH}`, tab };
+  const tickets = createFloatingPanelTickets(id);
+  const issue = () => tickets.issue({ type: OPEN_NAVIA_PANEL }, top);
+  expect(tickets.issue({ type: OPEN_NAVIA_PANEL }, frame)).toBeNull();
+  const ticket = issue();
+  expect(tickets.claim("forged", frame)).toBe(false);
+  expect(tickets.claim(ticket, { ...frame, tab: { ...tab, id: 10 } })).toBe(false);
+  expect(tickets.claim(ticket, { ...frame, url: frame.url + "#changed" })).toBe(false);
+  expect(tickets.claim(ticket, { ...frame, frameId: 0 })).toBe(false);
+  expect(tickets.claim(ticket, frame)).toBe(true);
+  expect(tickets.claim(ticket, frame)).toBe(false);
+  const abandoned = issue();
+  tickets.forget(9);
+  expect(tickets.claim(abandoned, frame)).toBe(false);
+  const expired = issue();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 31000);
+  try {
+    expect(tickets.claim(expired, frame)).toBe(false);
+  } finally {
+    clock.mockRestore();
   }
 });
 

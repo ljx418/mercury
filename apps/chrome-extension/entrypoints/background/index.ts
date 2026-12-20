@@ -67,7 +67,8 @@ import {
   COMPANION_LAUNCH_MESSAGE_TYPE,
   COMPANION_NATIVE_HOST_NAME,
   OPEN_NAVIA_PANEL,
-  canOpenPortalPanel,
+  CLAIM_FLOATING_PANEL,
+  createFloatingPanelTickets,
   createCompanionNativeCoordinator,
   isTrustedCompanionSurfaceSender,
   parseCompanionLaunchMessage
@@ -519,6 +520,7 @@ export default defineBackground(() => {
     delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   });
 
+  const floatingPanels = createFloatingPanelTickets(chrome.runtime.id);
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     ensureMediaCookieChangeListener();
     if (__NAVIA_E2E_BRIDGE__) e2eRuntimeMessageReceivedCount += 1;
@@ -683,11 +685,17 @@ export default defineBackground(() => {
       return true;
     }
     if (message?.type === OPEN_NAVIA_PANEL) {
-      if (!canOpenPortalPanel(message, sender, chrome.runtime.id) || !sender.tab || !chrome.sidePanel?.open) {
+      sendResponse({ ticket: floatingPanels.issue(message, sender) });
+      return false;
+    }
+    if (message?.type === CLAIM_FLOATING_PANEL) {
+      if (!floatingPanels.claim(message.ticket, sender)) {
         sendResponse({ ok: false });
         return false;
       }
-      void openSidePanelForTab(sender.tab).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+      void companionNativeCoordinator.request("auto")
+        .then(report => sendResponse({ ok: true, report }))
+        .catch(() => sendResponse({ ok: false }));
       return true;
     }
     if (message?.type === COMPANION_LAUNCH_MESSAGE_TYPE) {
@@ -761,6 +769,7 @@ export default defineBackground(() => {
   });
 
   chrome.tabs.onRemoved.addListener((tabId) => {
+    floatingPanels.forget(tabId);
     sidePanelPreparations.delete(tabId);
     localImportNavigationGuard.onTabRemoved(tabId);
     // The tab event epoch advances on the removal too: a registration that

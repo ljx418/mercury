@@ -27,8 +27,6 @@ const JUMPBACK_MARKER_ID = ["navia", "jumpback", "marker"].join("-");
 const IN_PAGE_SIDEBAR_DEFAULT_WIDTH = 440;
 const IN_PAGE_SIDEBAR_MIN_WIDTH = 360;
 const IN_PAGE_SIDEBAR_MAX_VIEWPORT_RATIO = 0.8;
-const IN_PAGE_SIDEBAR_OVERLAY_RATIO = 0.52;
-const IN_PAGE_NARROW_OVERLAY_WIDTH = 900;
 const IN_PAGE_SIDEBAR_INSET = 12;
 const LAUNCHER_DEFAULT_TOP = 0.9;
 const LAUNCHER_VISIBLE_SIZE = 54;
@@ -42,13 +40,11 @@ const pendingSidebarReadyDocuments = new WeakSet<Document>();
 const MEDIA_SEEK_TOKEN_TTL_MS = 5_000;
 
 type SidebarMode = "expanded" | "collapsed";
-type SidebarLayoutMode = "push" | "overlay";
 type LauncherSide = "left" | "right";
 export type ContentBridgeMode = "portal_auto" | "bridge_only";
 
 type SidebarInteractionState = {
   mode: SidebarMode;
-  layoutMode: SidebarLayoutMode;
   width: number;
   launcherTopRatio: number;
   launcherSide: LauncherSide;
@@ -406,7 +402,6 @@ function bindSidebarInteractions(documentRef: Document, host: HTMLElement, resiz
     const onMove = (moveEvent: PointerEvent) => {
       const next = { ...readSidebarState(documentRef), mode: "expanded" as SidebarMode };
       next.width = clampSidebarWidth(documentRef, startWidth + (startX - moveEvent.clientX));
-      next.layoutMode = resolveLayoutMode(documentRef, next.width);
       writeSidebarState(documentRef, next);
       applyInPageSidebarLayout(documentRef, host, next);
     };
@@ -421,7 +416,6 @@ function bindSidebarInteractions(documentRef: Document, host: HTMLElement, resiz
   documentRef.defaultView?.addEventListener("resize", () => {
     const next = readSidebarState(documentRef);
     next.width = clampSidebarWidth(documentRef, next.width);
-    next.layoutMode = resolveLayoutMode(documentRef, next.width);
     writeSidebarState(documentRef, next);
     applyInPageSidebarLayout(documentRef, host, next);
   });
@@ -469,13 +463,11 @@ function bindLauncherDrag(documentRef: Document, host: HTMLElement, launcher: HT
 
 function applyInPageSidebarLayout(documentRef: Document, host: HTMLElement, state: SidebarInteractionState): void {
   const width = clampSidebarWidth(documentRef, state.width);
-  const layoutMode = resolveLayoutMode(documentRef, width);
   const mode = host.hidden ? "collapsed" : state.mode;
-  const nextState = { ...state, width, layoutMode };
+  const nextState = { ...state, width };
   writeSidebarState(documentRef, nextState);
-  documentRef.documentElement.style.setProperty("--navia-inpage-sidebar-width", `${width}px`);
   host.dataset.naviaMode = mode;
-  host.dataset.naviaLayout = layoutMode;
+  host.dataset.naviaLayout = "overlay";
   host.style.width = `${width}px`;
   host.style.transform = mode === "collapsed" ? `translateX(${width + IN_PAGE_SIDEBAR_INSET * 2}px)` : "translateX(0)";
   host.style.opacity = mode === "collapsed" ? "0" : "1";
@@ -510,13 +502,6 @@ function applyInPageSidebarLayout(documentRef: Document, host: HTMLElement, stat
     launcher.style.opacity = mode === "expanded" ? "0.96" : "0.92";
     launcher.setAttribute("aria-label", mode === "expanded" ? "折叠 Navia 阅读助手" : "打开 Navia 阅读助手");
   }
-  if (!documentRef.body.hasAttribute("data-navia-original-margin-right")) {
-    documentRef.body.dataset.naviaOriginalMarginRight = documentRef.body.style.marginRight || "";
-  }
-  const shouldPush = mode === "expanded" && layoutMode === "push";
-  documentRef.body.style.marginRight = shouldPush
-    ? `calc(${documentRef.body.dataset.naviaOriginalMarginRight || "0px"} + var(--navia-inpage-sidebar-width) + ${IN_PAGE_SIDEBAR_INSET * 2}px)`
-    : documentRef.body.dataset.naviaOriginalMarginRight || "";
 }
 
 function readSidebarState(documentRef: Document): SidebarInteractionState {
@@ -529,7 +514,6 @@ function readSidebarState(documentRef: Document): SidebarInteractionState {
   return {
     mode,
     width: clampedWidth,
-    layoutMode: resolveLayoutMode(documentRef, clampedWidth),
     launcherTopRatio: Math.min(0.9, Math.max(0.12, launcherTopRatio)),
     launcherSide
   };
@@ -565,12 +549,6 @@ function clampSidebarWidth(documentRef: Document, width: number): number {
   const viewportWidth = documentRef.defaultView?.innerWidth ?? 1200;
   const max = Math.max(IN_PAGE_SIDEBAR_MIN_WIDTH, Math.floor(viewportWidth * IN_PAGE_SIDEBAR_MAX_VIEWPORT_RATIO));
   return Math.min(max, Math.max(IN_PAGE_SIDEBAR_MIN_WIDTH, Math.floor(width)));
-}
-
-function resolveLayoutMode(documentRef: Document, width: number): SidebarLayoutMode {
-  const viewportWidth = documentRef.defaultView?.innerWidth ?? 1200;
-  if (viewportWidth < IN_PAGE_NARROW_OVERLAY_WIDTH) return "overlay";
-  return width / viewportWidth > IN_PAGE_SIDEBAR_OVERLAY_RATIO ? "overlay" : "push";
 }
 
 function launcherTopPx(documentRef: Document, state: Pick<SidebarInteractionState, "launcherTopRatio">): number {

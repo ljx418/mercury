@@ -272,7 +272,6 @@ describe("content page context bridge", () => {
     document.documentElement.removeAttribute("data-navia-content-bridge-ready");
     document.documentElement.removeAttribute("data-navia-content-bridge-mode");
     document.body.removeAttribute("style");
-    document.body.removeAttribute("data-navia-original-margin-right");
     window.localStorage.removeItem("navia.inpageSidebarState");
   });
 
@@ -474,7 +473,7 @@ describe("content page context bridge", () => {
     }
   });
 
-  it("defaults to a docked launcher and expands the in-page sidebar through the launcher", () => {
+  it("overlays the page without taking ownership of its margins, even with a saved push layout", () => {
     const originalChrome = globalThis.chrome;
     globalThis.chrome = {
       runtime: {
@@ -485,21 +484,27 @@ describe("content page context bridge", () => {
     } as typeof chrome;
 
     try {
+      document.body.style.marginRight = "18px";
+      window.localStorage.setItem("navia.inpageSidebarState", JSON.stringify({ layoutMode: "push", width: 440 }));
       const host = ensureInPageSidebar(document);
       const launcher = document.getElementById(IN_PAGE_LAUNCHER_ID);
       expect(host?.dataset.naviaMode).toBe("collapsed");
       expect(launcher?.dataset.naviaMode).toBe("collapsed");
-      expect(document.body.style.marginRight).toBe("");
+      expect(document.body.style.marginRight).toBe("18px");
 
       launcher?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       expect(host?.dataset.naviaMode).toBe("expanded");
       expect(launcher?.dataset.naviaMode).toBe("expanded");
-      expect(document.body.style.marginRight).toContain("var(--navia-inpage-sidebar-width)");
+      expect(host?.dataset.naviaLayout).toBe("overlay");
+      expect(document.body.style.marginRight).toBe("18px");
+      document.body.style.marginRight = "24px";
+      window.dispatchEvent(new Event("resize"));
+      expect(document.body.style.marginRight).toBe("24px");
 
       launcher?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       expect(host?.dataset.naviaMode).toBe("collapsed");
       expect(launcher?.dataset.naviaMode).toBe("collapsed");
-      expect(document.body.style.marginRight).toBe("");
+      expect(document.body.style.marginRight).toBe("24px");
     } finally {
       globalThis.chrome = originalChrome;
     }
@@ -538,7 +543,7 @@ describe("content page context bridge", () => {
     }
   });
 
-  it("switches to overlay layout for wide resized sidebars without pushing the page", () => {
+  it("keeps wide resized sidebars overlaid without pushing the page", () => {
     const originalChrome = globalThis.chrome;
     globalThis.chrome = {
       runtime: {

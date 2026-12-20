@@ -2574,6 +2574,12 @@ body {
   gap: 7px;
 }
 
+.brand-row::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 24px;
+  background: url("/icons/navia-48.png") center/contain no-repeat;
+}
 .brand-title {
   min-width: 0;
   overflow: hidden;

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navia · 启动体验设计</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193632;background:#f6f8f8;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;padding:32px 22px 64px;margin:auto}header,.row,nav,.marks,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccd9d6;padding-bottom:18px}
+h1{font-size:30px;line-height:1.3;margin:30px 0 8px}h2{font-size:20px;margin:28px 0 12px}h3,p{margin:6px 0}
+small,.muted{color:#576966;font-size:13px}b{font-weight:650}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid #cbd9d5;background:white;border-radius:7px;padding:7px 13px}
+button:hover,button[aria-pressed=true]{border-color:#0b7163;background:#e1f5ef;color:#075547}button:focus-visible{outline:3px solid #b65e10;outline-offset:2px}
+.marks>button{display:flex;align-items:center;gap:12px;flex:1;min-width:215px;text-align:left;padding:16px}
+.marks small{display:block}.icon{display:block;flex-shrink:0;width:var(--s,40px);height:var(--s,40px)}
+.stage{display:grid;grid-template-columns:1fr minmax(330px,40%);border:1px solid #bfcecd;border-radius:8px;overflow:hidden;margin:16px 0 8px;background:white}
+.bar{grid-column:1/-1;padding:9px 16px;background:#e7ebee;border-bottom:1px solid #cdd5da;gap:8px}
+.address{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:white;border-radius:20px;padding:4px 16px;color:#626b72;font-size:13px}
+.tool{padding:7px;border:0;background:transparent}.page{padding:30px;position:relative;background:#f5f7fb}
+.video{aspect-ratio:16/9;background:#172d36;display:grid;place-items:center;position:relative;border-radius:7px;overflow:hidden}
+.video svg{width:100%}.time{position:absolute;left:14px;bottom:10px;font-size:12px;color:white}
+.float{position:absolute;right:8px;top:42%;padding:3px;box-shadow:0 2px 7px #0002}
+aside{padding:22px;border-left:1px solid #dee6e4;min-height:320px}
+.state{font-size:12px;margin-left:auto;color:#7b5311}.state.ready{color:#076554}
+.body{padding:24px 0 12px;border-top:1px solid #e4e9e8;margin-top:15px}
+.body p{color:#596a68;font-size:14px;margin:8px 0 16px}
+.primary,.primary:hover{background:#076559;color:white;border-color:#076559}
+ol{padding-left:22px}li{margin:8px 0}.foot{margin-top:22px;padding:14px 0;border-top:1px solid #ced9d8}
+@media(max-width:720px){main{padding:16px}.stage{grid-template-columns:100%}.page{padding:12px}.video{max-height:145px}.page h3{font-size:14px}aside{min-height:290px;border-left:none}.marks>button{min-width:100%}nav{gap:6px}button{font-size:14px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="fold" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#07584f"/>
+<path d="M13 49V15H23L41 34V15H51V49H41L23 30V49Z" fill="white"/>
+<path d="M13 49L23 39V49ZM41 15H51L41 25Z" fill="#87f3bd"/>
+</symbol>
+<symbol id="book" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#284786"/>
+<path d="M9 15Q23 14 30 21V50Q22 44 9 44Z" fill="#fff"/>
+<path d="M35 21Q43 14 55 15V44Q44 44 35 50Z" fill="#a0dafe"/>
+<path d="M15 24L25 31L15 37Z" fill="#284786"/>
+</symbol>
+<symbol id="needle" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#342647"/>
+<path d="M13 51L25 25L51 13L39 39Z" fill="#ffb962"/>
+<path d="M25 25L51 13L39 39Z" fill="#fff"/>
+<circle cx="32" cy="32" r="5" fill="#342647"/>
+</symbol>
+</defs></svg>
+<main>
+<header><div class="row"><svg class="icon" style="--s:32px"><use href="#fold"/></svg><b>Navia</b> / 启动体验</div><small>UX-003 · 离线交互原型 · 不会启动程序或访问网络</small></header>
+<h1>点开 Navia，回到正在看的内容</h1>
+<p>第一次连接只配置一次。以后从浏览器进入，不再找脚本、抄扩展 ID 或守着命令行。</p>
+<h2>01　选择一个入口标志</h2>
+<div class="marks" id="marks"></div>
+<p class="muted">右侧小图按 16 像素展示。切换方案后，对比工具栏、网页浮钮与侧栏中的实际尺寸。</p>
+<h2>02　试用不同启动场景</h2>
+<nav id="scenes" aria-label="模拟场景"></nav>
+<div class="stage">
+<div class="bar"><span class="address">www.bilibili.com/video/…</span><button class="tool" id="launch" title="模拟点击 Chrome 工具栏中的 Navia" aria-label="打开 Navia"></button><span>⋮</span></div>
+<div class="page">
+<div class="video">
+<svg viewBox="0 0 480 270" aria-label="示意视频画面">
+<path d="M0 90L114 32L245 143L320 75L480 113V270H0" fill="#24646c"/>
+<path d="M0 174L186 98L306 195L480 99V270H0" fill="#499589"/>
+<path d="M0 217L110 178L234 228L480 174V270H0" fill="#183d41"/>
+<path d="M221 107L221 163L265 135Z" fill="white"/>
+</svg>
+<span class="time">08:24 / 25:00</span></div>
+<button class="float" id="floating" aria-label="模拟页面入口" title="页面入口"></button>
+<h3>城市与河流 · 视频示例</h3><small>示意内容，不是真实视频验收结果</small>
+</div>
+<aside>
+<div class="row"><span id="brand"></span><b>Navia</b><span id="state" class="state"></span></div>
+<div class="body" aria-live="polite"><h3 id="headline"></h3><p id="copy"></p><div class="row" id="actions"></div></div>
+<small id="note"></small>
+</aside>
+</div>
+<p class="muted" id="explain"></p>
+<h2>03　首次安装和日常使用</h2>
+<ol>
+<li><b>首次安装：</b>Windows 当前用户安装本机连接组件，校验 WSL 和运行环境。正式版绑定固定的扩展身份；已有预览用户保留原配对，不静默更换 ID。</li>
+<li><b>日常点击：</b>工具栏先展开侧栏，再检查本机伴侣。已在线则复用；未运行则通过本机组件静默启动。多个窗口只启动一个实例。</li>
+<li><b>恢复工作：</b>会话建立后回到当前视频或网页；只恢复已有内容。连接本身不授权下载、读取登录态或调用模型。</li>
+<li><b>关闭与退出：</b>关闭侧栏不取消任务。托盘可查看状态和退出；任务运行时明确提示，不能直接结束进程。</li>
+</ol>
+<div class="foot">评审重点：16 像素下哪个标志最容易认？是否接受点击插件时按需启动？断开后能否看懂下一步？</div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const button=(text,fn)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;return b};
+const icon=(key,size)=>'<svg aria-hidden="true" class="icon" style="--s:'+size+'px"><use href="#'+key+'"/></svg>';
+function mark(key){
+  for(const b of el("marks").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));
+  for(const [k,n] of [["launch",16],["floating",34],["brand",26]])el(k).innerHTML=icon(key,n)
+}
+for(const [key,title,desc] of [["fold","A　折页 N","推荐 · 品牌识别"],["book","B　影音书页","视频与阅读"],["needle","C　导航指针","定位与探索"]]){
+  const b=button("",()=>mark(key));b.dataset.key=key;
+  b.innerHTML=icon(key,52)+"<span><b>"+title+"</b><small>"+desc+"</small></span>"+icon(key,16);el("marks").append(b)
+}
+mark("fold");
+const states={
+ first:["首次使用","未安装","连接这台电脑","安装 Navia 本机伴侣后，点击插件就能自动启动。只需安装一次。","模拟安装","cold","未安装时说明原因，不让用户反复重连。"],
+ cold:["冷启动","正在启动","正在启动本机伴侣…","当前视频已保留，连接完成后可继续阅读。","模拟连接完成","ready","演示停在中间态以便审阅。正式版验证会话后自动进入。"],
+ ready:["已在线","已连接","城市与河流","当前视频 · 08:24　上次阅读到第三章：沿岸聚落的形成。","继续阅读","read","复用健康实例，不重复启动，也不自动重新生成。"],
+ read:["阅读中","已连接","03　沿岸聚落的形成","河道沿线的交通条件改变了聚落的分布。可回到视频对照这一段内容。","返回概览","ready","示例仅展示恢复路径。"],
+ mismatch:["配对失效","需要配对","确认当前扩展","本机记录与当前扩展不一致。请在电脑上核对后重新配对。","模拟本机确认","cold","不自动信任新身份；原有数据保留。"],
+ conflict:["端口占用","连接受阻","其他程序占用了连接端口","请检查是否有旧版伴侣运行。Navia 不会自动结束其他程序。","重新检查","conflict","冲突未解决前保持阻断，不向未知服务发送会话或内容。"],
+ timeout:["启动较慢","等待中","本机伴侣还在启动","可以继续浏览。重新检查只查询状态，不会重复启动。","模拟检查就绪","ready","超时与未安装分开处理，保留原任务。"]
+};
+let current="cold";
+function show(id){
+  current=id;const [,state,title,copy,label,next,hint]=states[id];
+  el("state").textContent=state;el("state").className="state"+(["ready","read"].includes(id)?" ready":"");
+  el("headline").textContent=title;el("copy").textContent=copy;el("explain").textContent=hint;
+  const action=button(label,()=>show(next));action.className="primary";el("actions").replaceChildren(action);
+  el("note").textContent="仅演示 · 不读取账号或视频，不产生模型费用";
+  for(const b of el("scenes").children)b.setAttribute("aria-pressed",String(b.dataset.id===id))
+}
+for(const [id,[label]] of Object.entries(states)){const b=button(label,()=>show(id));b.dataset.id=id;el("scenes").append(b)}
+el("launch").onclick=()=>show(current==="cold"?"ready":current);
+el("floating").onclick=()=>show(current==="cold"?"ready":current);
+show("cold")
+</script>
+</html>

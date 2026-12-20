@@ -653,6 +653,145 @@ export async function stopLocalRuntime(): Promise<void> {
   }
 }
 
+export type CompanionStatusSnapshot = Readonly<{
+  runtimeInstanceId: string;
+  state: string | null;
+}>;
+
+const COMPANION_RUNTIME_INSTANCE_ID = /^runtime_[a-f0-9]{32}$/;
+
+/**
+ * Read the companion status of the fixed local port.
+ *
+ * This request carries NO bearer, NO session and NO credential: it is the
+ * proof of WHICH instance answers on the port, taken BEFORE any authenticated
+ * request may be addressed to it. It is only ever called after the native
+ * host already reported a live instance.
+ */
+export async function readCompanionStatus(): Promise<CompanionStatusSnapshot> {
+  assertExtensionDocument();
+  let response: Response;
+  try {
+    response = await fetch(`${RUNTIME_URL}/v1/companion/status`, {
+      method: "GET",
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "error",
+      referrerPolicy: "no-referrer"
+    });
+  } catch (error) {
+    throw new RuntimeRequestError({
+      kind: "transport",
+      message: error instanceof Error ? error.message : "Navia 本机伴侣状态不可达。",
+      code: "V3_COMPANION_STATUS_UNAVAILABLE",
+      reason: "companion_status_transport_failed"
+    });
+  }
+  let value: ApiResponse<{ runtimeInstanceId?: unknown; state?: unknown }> | null = null;
+  try {
+    value = await response.json() as ApiResponse<{ runtimeInstanceId?: unknown; state?: unknown }>;
+  } catch {
+    value = null;
+  }
+  const data = value?.data;
+  const instanceId = data?.runtimeInstanceId;
+  if (!response.ok || !value?.ok || !data || typeof instanceId !== "string" || !COMPANION_RUNTIME_INSTANCE_ID.test(instanceId)) {
+    throw new RuntimeRequestError({
+      kind: "api",
+      message: value?.error?.message ?? "本机伴侣状态无效。",
+      httpStatus: response.status,
+      code: value?.error?.code ?? "INVALID_RUNTIME_RESPONSE"
+    });
+  }
+  return Object.freeze({
+    runtimeInstanceId: instanceId,
+    state: typeof data.state === "string" ? data.state : null
+  });
+}
+
+export type CompanionInstanceVerification =
+  | { ok: true; runtimeInstanceId: string; source: "existing_session" | "bootstrapped_session" }
+  | {
+    ok: false;
+    reason:
+      | "status_unavailable"
+      | "status_instance_mismatch"
+      | "session_instance_mismatch"
+      | "session_conflict"
+      | "pairing_required"
+      | "session_bootstrap_failed";
+  };
+
+let companionSessionBootstrapInFlight: Promise<CompanionSession> | null = null;
+
+/** One bootstrap at a time: concurrent verifications never create two sessions. */
+async function bootstrapCompanionSessionOnce(): Promise<CompanionSession> {
+  if (companionSessionBootstrapInFlight) return companionSessionBootstrapInFlight;
+  const promise = bootstrapLocalRuntimeSession();
+  companionSessionBootstrapInFlight = promise;
+  void promise.then(
+    () => { if (companionSessionBootstrapInFlight === promise) companionSessionBootstrapInFlight = null; },
+    () => { if (companionSessionBootstrapInFlight === promise) companionSessionBootstrapInFlight = null; }
+  );
+  return promise;
+}
+
+/**
+ * The managed-launch gate: an instance is only "the one" when the native
+ * answer, `/v1/companion/status` and the REAL session identity all agree.
+ *
+ * - Nothing is sent to the port until the status route proves the instance.
+ * - An existing session cache is reused when it belongs to this instance and
+ *   is NEVER silently replaced when it belongs to another one.
+ * - A session is created at most once per concurrent verification.
+ * - This performs no Provider, no paid and no media call of any kind.
+ */
+export async function verifyCompanionRuntimeInstance(
+  expectedRuntimeInstanceId: string
+): Promise<CompanionInstanceVerification> {
+  if (typeof expectedRuntimeInstanceId !== "string" || !COMPANION_RUNTIME_INSTANCE_ID.test(expectedRuntimeInstanceId)) {
+    return { ok: false, reason: "status_instance_mismatch" };
+  }
+
+  let status: CompanionStatusSnapshot;
+  try {
+    status = await readCompanionStatus();
+  } catch {
+    return { ok: false, reason: "status_unavailable" };
+  }
+  if (status.runtimeInstanceId !== expectedRuntimeInstanceId) {
+    return { ok: false, reason: "status_instance_mismatch" };
+  }
+
+  const before = getLocalRuntimeSessionSnapshot();
+  if (before.hasToken) {
+    return before.runtimeInstanceId === expectedRuntimeInstanceId
+      ? { ok: true, runtimeInstanceId: expectedRuntimeInstanceId, source: "existing_session" }
+      : { ok: false, reason: "session_instance_mismatch" };
+  }
+
+  let session: CompanionSession;
+  try {
+    session = await bootstrapCompanionSessionOnce();
+  } catch (error) {
+    if (isRuntimeRequestError(error) && error.kind === "authentication") {
+      return { ok: false, reason: "pairing_required" };
+    }
+    return { ok: false, reason: "session_bootstrap_failed" };
+  }
+
+  // A concurrent writer may have replaced the session while we waited: the
+  // live snapshot is authoritative, never the value this call received.
+  const after = getLocalRuntimeSessionSnapshot();
+  if (after.hasToken && after.runtimeInstanceId !== expectedRuntimeInstanceId) {
+    return { ok: false, reason: "session_conflict" };
+  }
+  if (session.runtimeInstanceId !== expectedRuntimeInstanceId) {
+    return { ok: false, reason: "session_instance_mismatch" };
+  }
+  return { ok: true, runtimeInstanceId: expectedRuntimeInstanceId, source: "bootstrapped_session" };
+}
+
 export async function bootstrapMediaCredentialChannel(
   input: PortalCredentialChannelBootstrap
 ): Promise<PortalCredentialChannelBootstrapResult> {

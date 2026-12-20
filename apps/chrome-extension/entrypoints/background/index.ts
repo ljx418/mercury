@@ -63,6 +63,13 @@ import {
   performSourceReturn,
   type SourceReturnDeps
 } from "./sourceReturn";
+import {
+  COMPANION_LAUNCH_MESSAGE_TYPE,
+  COMPANION_NATIVE_HOST_NAME,
+  createCompanionNativeCoordinator,
+  isTrustedCompanionSurfaceSender,
+  parseCompanionLaunchMessage
+} from "../../src/companionLaunch";
 
 const RUNTIME_URL = "http://127.0.0.1:17861";
 const CONTENT_SCRIPT_FILE = "content-scripts/content.js";
@@ -481,6 +488,31 @@ export default defineBackground(() => {
 
   chrome.permissions.onAdded.addListener(() => ensureMediaCookieChangeListener());
 
+  // The Background is the ONE owner of the native messaging channel.
+  // Only the fixed managed extension id ever reaches the host; every other id
+  // returns `manual` without sending anything. Nothing here starts a Provider,
+  // a paid call or a media authorization — the host only launches a process.
+  const companionNativeCoordinator = createCompanionNativeCoordinator({
+    extensionId: chrome.runtime.id,
+    sendNativeMessage: (request) => new Promise((resolve, reject) => {
+      if (!chrome.runtime?.sendNativeMessage) {
+        reject(new Error("native_messaging_unavailable"));
+        return;
+      }
+      // EXACT payload: { action: "ensureRunning" } or { action: "getStatus" }.
+      chrome.runtime.sendNativeMessage(COMPANION_NATIVE_HOST_NAME, request, (response) => {
+        const lastError = chrome.runtime.lastError;
+        if (lastError) {
+          reject(new Error(lastError.message ?? "native_host_unavailable"));
+          return;
+        }
+        resolve(response);
+      });
+    }),
+    now: () => Date.now(),
+    delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  });
+
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     ensureMediaCookieChangeListener();
     if (__NAVIA_E2E_BRIDGE__) e2eRuntimeMessageReceivedCount += 1;
@@ -642,6 +674,31 @@ export default defineBackground(() => {
           });
           sendResponse(response);
         });
+      return true;
+    }
+    if (message?.type === COMPANION_LAUNCH_MESSAGE_TYPE) {
+      // The ONLY entry point of the native host. An ordinary web page, a
+      // content script and an embedded hidden page are refused here, BEFORE
+      // any native message exists. The toolbar action, the shortcut command
+      // and the armed capture path never call this — they stay user-gesture
+      // first and untouched.
+      const command = parseCompanionLaunchMessage(message);
+      const trusted = isTrustedCompanionSurfaceSender(
+        {
+          senderId: sender.id,
+          senderUrl: sender.url,
+          hasTab: sender.tab !== undefined,
+          tabUrl: sender.tab?.url
+        },
+        { extensionId: chrome.runtime.id, extensionBaseUrl: chrome.runtime.getURL("") }
+      );
+      if (!command || !trusted) {
+        sendResponse({ ok: false, report: null });
+        return false;
+      }
+      void companionNativeCoordinator.request(command)
+        .then((report) => sendResponse({ ok: true, report }))
+        .catch(() => sendResponse({ ok: false, report: null }));
       return true;
     }
     if (message?.type !== "navia.runtimeFetch") return false;

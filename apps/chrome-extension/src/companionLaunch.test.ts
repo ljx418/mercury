@@ -1,0 +1,262 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  COMPANION_LAUNCH_MESSAGE_TYPE,
+  COMPANION_NATIVE_HOST_NAME,
+  MANAGED_COMPANION_EXTENSION_ID,
+  buildCompanionNativeRequest,
+  companionStatusCopy,
+  createCompanionLaunchSession,
+  createCompanionNativeCoordinator,
+  isTrustedCompanionSurfaceSender,
+  parseCompanionLaunchMessage,
+  parseCompanionNativeResponse,
+  type CompanionLaunchCommand,
+  type CompanionNativeReport
+} from "./companionLaunch";
+
+const INSTANCE = `runtime_${"a".repeat(32)}`;
+const OTHER_INSTANCE = `runtime_${"b".repeat(32)}`;
+const EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop";
+const BASE_URL = `chrome-extension://${EXTENSION_ID}/`;
+
+function coordinatorDeps(send: (action: string) => Promise<unknown>) {
+  let clock = 0;
+  return {
+    extensionId: MANAGED_COMPANION_EXTENSION_ID,
+    sendNativeMessage: async (request: { action: string }) => send(request.action),
+    now: () => (clock += 1),
+    delay: () => new Promise<void>((resolve) => setTimeout(resolve, 1)),
+    nativeTimeoutMs: 50,
+    poll: { intervalMs: 1, maxAttempts: 3, deadlineMs: 1_000_000 }
+  };
+}
+
+function report(overrides: Partial<CompanionNativeReport> = {}): CompanionNativeReport {
+  return {
+    managed: true,
+    outcome: "native_state",
+    state: "ready",
+    runtimeInstanceId: INSTANCE,
+    detail: null,
+    action: "ensureRunning",
+    ensureAttempts: 1,
+    statusPolls: 0,
+    ...overrides
+  } as CompanionNativeReport;
+}
+
+describe("native request contract", () => {
+  it("sends exactly one action key and only the two allowed actions", () => {
+    expect(Object.keys(buildCompanionNativeRequest("ensureRunning"))).toEqual(["action"]);
+    expect(buildCompanionNativeRequest("getStatus")).toEqual({ action: "getStatus" });
+    expect(COMPANION_NATIVE_HOST_NAME).toBe("com.navia.companion");
+    expect(MANAGED_COMPANION_EXTENSION_ID).toBe("jmjganemebepphmnhidpgfkflgbpeapf");
+  });
+
+  it("accepts an instance id only on ready/busy and only as 32 lower hex", () => {
+    expect(parseCompanionNativeResponse({ state: "ready", runtimeInstanceId: INSTANCE }))
+      .toEqual({ state: "ready", runtimeInstanceId: INSTANCE });
+    expect(parseCompanionNativeResponse({ state: "busy", runtimeInstanceId: INSTANCE }))
+      .toEqual({ state: "busy", runtimeInstanceId: INSTANCE });
+    expect(parseCompanionNativeResponse({ state: "offline", runtimeInstanceId: null }))
+      .toEqual({ state: "offline", runtimeInstanceId: null });
+    expect(parseCompanionNativeResponse({ state: "ready", runtimeInstanceId: null })).toBeNull();
+    expect(parseCompanionNativeResponse({ state: "ready", runtimeInstanceId: `runtime_${"A".repeat(32)}` })).toBeNull();
+    expect(parseCompanionNativeResponse({ state: "offline", runtimeInstanceId: INSTANCE })).toBeNull();
+    expect(parseCompanionNativeResponse({ state: "launched", runtimeInstanceId: null })).toBeNull();
+  });
+});
+
+describe("sender gate", () => {
+  const trust = { extensionId: EXTENSION_ID, extensionBaseUrl: BASE_URL };
+
+  it("accepts the trusted extension surfaces", () => {
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: `${BASE_URL}sidepanel.html`, hasTab: false, tabUrl: undefined },
+      trust
+    )).toBe(true);
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: `${BASE_URL}workspace.html#/media`, hasTab: true, tabUrl: `${BASE_URL}workspace.html` },
+      trust
+    )).toBe(true);
+  });
+
+  it("refuses a web page, a content script, an embedded page and another extension", () => {
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: "https://example.com/page", hasTab: true, tabUrl: "https://example.com/page" },
+      trust
+    )).toBe(false);
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: `${BASE_URL}sidepanel.html?naviaInPage=1`, hasTab: false, tabUrl: undefined },
+      trust
+    )).toBe(false);
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: `${BASE_URL}sidepanel.html`, hasTab: true, tabUrl: "https://www.bilibili.com/video/BV1" },
+      trust
+    )).toBe(false);
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: "other-extension", senderUrl: `${BASE_URL}sidepanel.html`, hasTab: false, tabUrl: undefined },
+      trust
+    )).toBe(false);
+    expect(isTrustedCompanionSurfaceSender(
+      { senderId: EXTENSION_ID, senderUrl: `${BASE_URL}options.html`, hasTab: false, tabUrl: undefined },
+      trust
+    )).toBe(false);
+  });
+
+  it("parses only the fixed message type and command", () => {
+    expect(parseCompanionLaunchMessage({ type: COMPANION_LAUNCH_MESSAGE_TYPE })).toBe("auto");
+    expect(parseCompanionLaunchMessage({ type: COMPANION_LAUNCH_MESSAGE_TYPE, command: "retry" })).toBe("retry");
+    expect(parseCompanionLaunchMessage({ type: COMPANION_LAUNCH_MESSAGE_TYPE, command: "start" })).toBeNull();
+    expect(parseCompanionLaunchMessage({ type: "navia.runtimeFetch" })).toBeNull();
+  });
+});
+
+describe("background native coordinator", () => {
+  it("never touches the native host for an unmanaged extension id", async () => {
+    const send = vi.fn(async () => ({ state: "ready", runtimeInstanceId: INSTANCE }));
+    const coordinator = createCompanionNativeCoordinator({
+      ...coordinatorDeps(send),
+      extensionId: "some-other-id"
+    });
+    const result = await coordinator.request("auto");
+    expect(result.managed).toBe(false);
+    expect(result.outcome).toBe("manual");
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("ensures once and afterwards only asks for status", async () => {
+    const sent: string[] = [];
+    const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async (action) => {
+      sent.push(action);
+      return { state: "ready", runtimeInstanceId: INSTANCE };
+    }));
+    await coordinator.request("auto");
+    await coordinator.request("auto");
+    await coordinator.request("recheck");
+    expect(sent).toEqual(["ensureRunning", "getStatus", "getStatus"]);
+  });
+
+  it("de-duplicates concurrent requests into one native run", async () => {
+    const sent: string[] = [];
+    const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async (action) => {
+      sent.push(action);
+      return { state: "ready", runtimeInstanceId: INSTANCE };
+    }));
+    const [first, second] = await Promise.all([coordinator.request("auto"), coordinator.request("auto")]);
+    expect(sent).toEqual(["ensureRunning"]);
+    expect(first).toEqual(second);
+  });
+
+  it("waits with bounded getStatus while starting", async () => {
+    const sent: string[] = [];
+    let answer: unknown = { state: "starting", runtimeInstanceId: null };
+    const coordinator = createCompanionNativeCoordinator(coordinatorDeps(async (action) => {
+      sent.push(action);
+      if (action === "ensureRunning") return answer;
+      answer = { state: "ready", runtimeInstanceId: INSTANCE };
+      return answer;
+    }));
+    const result = await coordinator.request("auto");
+    expect(sent).toEqual(["ensureRunning", "getStatus"]);
+    expect(result.outcome).toBe("native_state");
+    expect(result.runtimeInstanceId).toBe(INSTANCE);
+  });
+
+  it("stops the bounded wait instead of polling forever", async () => {
+    const coordinator = createCompanionNativeCoordinator({
+      ...coordinatorDeps(async () => ({ state: "starting", runtimeInstanceId: null })),
+      poll: { intervalMs: 1, maxAttempts: 2, deadlineMs: 1_000_000 }
+    });
+    const result = await coordinator.request("auto");
+    expect(result.outcome).toBe("timeout");
+    expect(result.state).toBe("starting");
+  });
+
+  it("reports an installable host and an upgradeable host without guessing", async () => {
+    const unavailable = createCompanionNativeCoordinator(coordinatorDeps(async () => {
+      throw new Error("Specified native messaging host not found.");
+    }));
+    expect((await unavailable.request("auto")).outcome).toBe("host_unavailable");
+
+    const invalid = createCompanionNativeCoordinator(coordinatorDeps(async () => ({ state: "ready" })));
+    expect((await invalid.request("auto")).outcome).toBe("upgrade_required");
+  });
+});
+
+describe("trusted surface session", () => {
+  it("is online only when native, status and session identity agree", async () => {
+    const session = createCompanionLaunchSession({
+      requestNative: async () => ({ ok: true, report: report() }),
+      verifyInstance: async () => ({ ok: true, runtimeInstanceId: INSTANCE, source: "existing_session" })
+    });
+    const outcome = await session.start("auto");
+    expect(outcome.status).toBe("online");
+    expect(outcome.verified).toBe(true);
+    expect(outcome.online).toBe(true);
+  });
+
+  it("never verifies when the native answer does not prove a live instance", async () => {
+    const verifyInstance = vi.fn(async () => ({ ok: true as const, runtimeInstanceId: INSTANCE, source: "existing_session" }));
+    const session = createCompanionLaunchSession({
+      requestNative: async () => ({ ok: true, report: report({ state: "port_conflict", runtimeInstanceId: null, action: "getStatus" }) }),
+      verifyInstance
+    });
+    const outcome = await session.start("auto");
+    expect(outcome.status).toBe("port_conflict");
+    expect(outcome.online).toBe(false);
+    expect(verifyInstance).not.toHaveBeenCalled();
+  });
+
+  it("refuses to go online on an instance mismatch", async () => {
+    const session = createCompanionLaunchSession({
+      requestNative: async () => ({ ok: true, report: report() }),
+      verifyInstance: async () => ({ ok: false as const, reason: "status_instance_mismatch" })
+    });
+    const outcome = await session.start("auto");
+    expect(outcome.status).toBe("status_mismatch");
+    expect(outcome.online).toBe(false);
+  });
+
+  it("keeps a verified busy instance busy", async () => {
+    const session = createCompanionLaunchSession({
+      requestNative: async () => ({ ok: true, report: report({ state: "busy" }) }),
+      verifyInstance: async () => ({ ok: true, runtimeInstanceId: INSTANCE, source: "bootstrapped_session" })
+    });
+    const outcome = await session.start("auto");
+    expect(outcome.status).toBe("busy");
+    expect(outcome.online).toBe(true);
+  });
+
+  it("refuses an untrusted sender answer and asks automatically only once", async () => {
+    const commands: CompanionLaunchCommand[] = [];
+    const refused = createCompanionLaunchSession({
+      requestNative: async (command) => { commands.push(command); return { ok: false, report: null }; },
+      verifyInstance: async () => ({ ok: true, runtimeInstanceId: OTHER_INSTANCE, source: "existing_session" })
+    });
+    expect((await refused.start("auto")).status).toBe("refused");
+    await refused.start("auto");
+    expect(commands).toEqual(["auto", "recheck"]);
+  });
+
+  it("keeps the manual behaviour for an unmanaged extension id", async () => {
+    const verifyInstance = vi.fn(async () => ({ ok: true as const, runtimeInstanceId: INSTANCE, source: "existing_session" }));
+    const session = createCompanionLaunchSession({
+      requestNative: async () => ({ ok: true, report: report({ managed: false, outcome: "manual", state: null, runtimeInstanceId: null, action: null }) }),
+      verifyInstance
+    });
+    const outcome = await session.start("auto");
+    expect(outcome.status).toBe("manual");
+    expect(verifyInstance).not.toHaveBeenCalled();
+  });
+});
+
+describe("status copy", () => {
+  it("gives install, upgrade, recheck and retry guidance", () => {
+    expect(companionStatusCopy("host_unavailable")).toMatchObject({ showInstall: true, showRecheck: true, showRetry: true });
+    expect(companionStatusCopy("upgrade_required")).toMatchObject({ showUpgrade: true, showRetry: true });
+    expect(companionStatusCopy("online")).toMatchObject({ showRecheck: false, showRetry: false });
+    expect(companionStatusCopy("manual")).toMatchObject({ showInstall: false, showUpgrade: false, showRecheck: false, showRetry: false });
+    expect(companionStatusCopy("timeout").title).toContain("启动");
+  });
+});

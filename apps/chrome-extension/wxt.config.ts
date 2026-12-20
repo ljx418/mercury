@@ -1,5 +1,8 @@
 import { defineConfig } from "wxt";
 
+const managed = process.env.NAVIA_MANAGED_BUILD === "1";
+const icons = Object.fromEntries([16, 20, 24, 32, 48, 64, 128, 256].map(size => [size, `icons/navia-${size}.png`]));
+
 export default defineConfig({
   outDir: "chrome-mv3-unpacked",
   outDirTemplate: ".",
@@ -10,9 +13,11 @@ export default defineConfig({
   }),
   manifest: {
     name: "Navia",
+    icons,
+    ...(managed ? { key: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsnGdjHulM+IxdVmRBOKEMcqcHl2C3XgnHDwFc21mZPwpTgYF7ypWlZV1aUBIzGqkKSmt0pZE2QHAl3Kek10EBoYrTpt/0ZyrlD2OUZ42TG3EOBJ7REC/IFBCkn/YjUkctjCHvXCDlRVjXVXTDpBfVujveuOHe95ctjjHMojWM0m8BcM2K7q6yyPfO4AdjjOGYjPLUq3n3+QpWgLOJISHYb2NMwlr2VhlkfsGhDr2dt5wPPwfI1gSoa5Ba0+sAnb7KUrQOWydefa6xfBpzaWbNufYUBGpcV0D9TwB+Ssi+TgshBl0wJ/Z2H2Rn0YIo98SsffXAk2ork2ev8E1g7aK3QIDAQAB" } : {}),
     description: "In-page companion reading with a local headless runtime.",
     version: "0.1.0",
-    permissions: ["activeTab", "offscreen", "scripting", "sidePanel", "storage", "tabCapture", "tabs"],
+    permissions: ["activeTab", "offscreen", "scripting", "sidePanel", "storage", "tabCapture", "tabs", ...(managed ? ["nativeMessaging" as const] : [])],
     optional_permissions: ["cookies"],
     host_permissions: ["http://127.0.0.1:17861/*", "http://localhost:17861/*"],
     content_security_policy: {
@@ -20,7 +25,8 @@ export default defineConfig({
     },
     optional_host_permissions: ["https://*.bilibili.com/*"],
     action: {
-      default_title: "Open Navia"
+      default_icon: icons,
+      default_title: "打开 Navia"
     },
     commands: {
       _execute_action: {

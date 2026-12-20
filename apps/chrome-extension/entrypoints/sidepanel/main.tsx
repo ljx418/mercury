@@ -168,12 +168,14 @@ import {
   type V3KnowledgeDraft,
   type V3KnowledgeItem
 } from "../../src/runtimeClient";
+import { LaunchGate } from "../../src/LaunchGate";
 import { detectChatIntent, intentRequiresPageContext, isDeferredIntent } from "../../src/chatIntent";
 import { createTaskSingleFlight } from "../../src/modules/media_companion/session/taskSingleFlight";
 
 declare const __NAVIA_E2E_BRIDGE__: boolean;
 import { installLocalImportDiagnostics } from "../../src/modules/media_companion/localImportDiagnostics";
 const showDevelopmentNavigation = import.meta.env.DEV;
+
 
 const mediaSessionRegistry = createBilibiliBrowserSessionRegistry();
 const mediaPermissionClient = new PortalPermissionClient({
@@ -2657,6 +2659,7 @@ function App() {
           )}
         </header>
 
+
         {activeView === "chat" && sessionMenuOpen ? (
           <SessionHistoryOverlay
             sessions={visibleSessionMenuSessions}
@@ -3929,4 +3932,5 @@ function isSamePageUrl(restoredUrl: string, currentUrl: string): boolean {
   }
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+
+createRoot(document.getElementById("root")!).render(<LaunchGate><App /></LaunchGate>);

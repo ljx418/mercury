@@ -13,6 +13,9 @@ from typing import Iterator
 
 _EXTENSION_ID = re.compile(r"^[a-p]{32}$")
 
+#: 托盘托管模式的唯一新增开关；手动模式的参数与行为保持不变。
+MANAGED_FLAG = "--managed"
+
 
 def default_config_path() -> Path:
     configured = os.environ.get("NAVIA_COMPANION_CONFIG")
@@ -81,7 +84,13 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = parser().parse_args(argv)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if MANAGED_FLAG in arguments:
+        # 托盘托管模式：独立托管配置、原锁原端口、受信任 stdout 状态行。
+        from navia_runtime.managed_companion import main as managed_main
+
+        return managed_main(arguments)
+    args = parser().parse_args(arguments)
     if args.install_extension_id:
         write_config(args.config, args.install_extension_id, args.port)
         print(f"Navia companion configured at {args.config}")

@@ -291,11 +291,14 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
   launcher.setAttribute("data-testid", "navia-floating-launcher");
   launcher.setAttribute("aria-label", "打开 Navia 阅读助手");
   launcher.innerHTML = `
-    <svg data-navia-launcher-svg="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M5 12a7 7 0 1 1 14 0c0 1.25-.33 2.42-.9 3.44M12 3v2.5M12 18v3" stroke-linecap="round" stroke-linejoin="round"></path>
-      <path d="M12 7.5l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2 1.2-3.3z" fill="currentColor" stroke="none"></path>
+    <svg data-navia-launcher-svg="true" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#066356"/>
+      <path d="M14 12L24 20V52H14V12Z" fill="#7EE6C3"/>
+      <path d="M40 12H50V52L40 44V12Z" fill="#7EE6C3"/>
+      <path d="M14 12L24 24V34L14 12Z" fill="#3AA88A"/>
+      <path d="M50 52L40 40V30L50 52Z" fill="#3AA88A"/>
+      <path d="M14 12H25L50 52H39L14 12Z" fill="#FFFFFF"/>
     </svg>
-    <span data-navia-launcher-dot="true"></span>
   `;
   Object.assign(launcher.style, {
     position: "fixed",
@@ -316,21 +319,7 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
     justifyContent: "center"
   });
   const svg = launcher.querySelector<SVGElement>("[data-navia-launcher-svg='true']");
-  if (svg) Object.assign(svg.style, { width: "25px", height: "25px", transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)" });
-  const dot = launcher.querySelector<HTMLElement>("[data-navia-launcher-dot='true']");
-  if (dot) {
-    Object.assign(dot.style, {
-      position: "absolute",
-      right: "-3px",
-      top: "-3px",
-      width: "13px",
-      height: "13px",
-      borderRadius: "999px",
-      background: "#2f7b58",
-      border: "4px solid #fff",
-      boxShadow: "0 4px 12px rgba(28, 94, 55, 0.3)"
-    });
-  }
+  if (svg) Object.assign(svg.style, { width: "36px", height: "36px", transition: "transform 0.2s ease" });
   launcher.addEventListener("click", () => {
     if (launcher.dataset.naviaDragging === "true") return;
     const next = readSidebarState(documentRef);

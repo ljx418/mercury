@@ -32,6 +32,7 @@ import {
   type PermissionGrantInput,
   revokeKnowledgePermission
 } from "../../src/runtimeClient";
+import { LaunchGate } from "../../src/LaunchGate";
 import {
   resolveWorkspaceAuthority,
   type WorkspaceAuthorityErrorCode,
@@ -499,4 +500,4 @@ function RouteError({ code, detail, embedded = false, onRecover, onRetry }: { co
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Workspace root element is missing.");
-createRoot(root).render(<App />);
+createRoot(root).render(<LaunchGate><App /></LaunchGate>);

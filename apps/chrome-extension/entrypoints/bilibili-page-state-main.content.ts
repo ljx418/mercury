@@ -1,6 +1,7 @@
 import { writeMediaPortalPageState } from "../src/modules/media_companion/MediaPortalPageStateBridge";
 
 type UnknownRecord = Record<string, unknown>;
+declare const __NAVIA_MANAGED_BUILD__: boolean;
 
 declare global {
   interface Window {
@@ -50,7 +51,8 @@ export default defineContentScript({
       try {
         const response = await fetch(
           `https://api.bilibili.com/x/player/wbi/v2?bvid=${encodeURIComponent(bvid)}&cid=${encodeURIComponent(String(cid))}`,
-          { credentials: "include" }
+          // Passive discovery must not borrow the user's login at startup.
+          { credentials: __NAVIA_MANAGED_BUILD__ ? "omit" : "include" }
         );
         if (!response.ok) return;
         const body = asRecord(await response.json());

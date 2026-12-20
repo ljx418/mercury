@@ -8,6 +8,7 @@ export default defineConfig({
   outDirTemplate: ".",
   vite: () => ({
     define: {
+      __NAVIA_MANAGED_BUILD__: JSON.stringify(managed),
       __NAVIA_E2E_BRIDGE__: JSON.stringify(process.env.NAVIA_E2E_BRIDGE === "1")
     }
   }),
@@ -49,7 +50,7 @@ export default defineConfig({
     },
     web_accessible_resources: [
       {
-        resources: ["sidepanel.html", "mermaid-renderer.html", "assets/*", "chunks/*"],
+        resources: [...(managed ? [] : ["sidepanel.html"]), "mermaid-renderer.html", "assets/*", "chunks/*"],
         matches: ["https://www.bilibili.com/*"]
       }
     ]

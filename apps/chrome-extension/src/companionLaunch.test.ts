@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   COMPANION_LAUNCH_MESSAGE_TYPE,
   COMPANION_NATIVE_HOST_NAME,
+  OPEN_NAVIA_PANEL,
+  canOpenPortalPanel,
   MANAGED_COMPANION_EXTENSION_ID,
   buildCompanionNativeRequest,
   companionStatusCopy,
@@ -18,6 +20,20 @@ const INSTANCE = `runtime_${"a".repeat(32)}`;
 const OTHER_INSTANCE = `runtime_${"b".repeat(32)}`;
 const EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop";
 const BASE_URL = `chrome-extension://${EXTENSION_ID}/`;
+
+it("accepts only an active top-level Bilibili sender and no launch arguments", () => {
+  const id = MANAGED_COMPANION_EXTENSION_ID;
+  const url = "https://www.bilibili.com/video/BV1234567890";
+  const tab = { active: true, id: 9, url } as chrome.tabs.Tab;
+  const sender = { id, frameId: 0, url, tab };
+  const message = { type: OPEN_NAVIA_PANEL };
+  expect(canOpenPortalPanel(message, sender, id)).toBe(true);
+  expect(canOpenPortalPanel({ ...message, action: "ensureRunning" }, sender, id)).toBe(false);
+  for (const bad of [{ id: EXTENSION_ID }, { frameId: 1 }, { tab: { ...tab, active: false } },
+    { url: "https://www.bilibili.com.example.org/video/a" }, { tab: undefined }]) {
+    expect(canOpenPortalPanel(message, { ...sender, ...bad }, id)).toBe(false);
+  }
+});
 
 function coordinatorDeps(send: (action: string) => Promise<unknown>) {
   let clock = 0;

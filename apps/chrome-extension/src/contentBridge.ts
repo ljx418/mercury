@@ -1,4 +1,5 @@
 import { extractPageContext, type ExtractedPageContext } from "./pageContext";
+import { OPEN_NAVIA_PANEL, isManagedCompanionExtensionId } from "./companionLaunch";
 import { BilibiliMediaPortalAdapter } from "./modules/media_companion/adapters/bilibili/BilibiliMediaPortalAdapter";
 import { collectBilibiliPageState } from "./modules/media_companion/adapters/bilibili/bilibiliPageState";
 import { parseBilibiliVideoUrl } from "./modules/media_companion/adapters/bilibili/bilibiliUrl";
@@ -158,6 +159,14 @@ export function ensureInPageSidebar(documentRef: Document = document): HTMLEleme
   host.setAttribute("data-testid", "navia-inpage-sidebar");
   host.setAttribute("aria-label", "Navia in-page sidebar");
   host.dataset.naviaMode = SIDEBAR_DEFAULT_MODE;
+  if (isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id)) {
+    // No embedded React app, session bootstrap or Runtime calls on page load.
+    host.hidden = true;
+    documentRef.body.append(host);
+    ensureFloatingLauncher(documentRef, host);
+    applyInPageSidebarLayout(documentRef, host, { ...readSidebarState(documentRef), mode: "collapsed" });
+    return host;
+  }
   Object.assign(host.style, {
     position: "fixed",
     top: `${IN_PAGE_SIDEBAR_INSET}px`,
@@ -320,8 +329,16 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
   });
   const svg = launcher.querySelector<SVGElement>("[data-navia-launcher-svg='true']");
   if (svg) Object.assign(svg.style, { width: "36px", height: "36px", transition: "transform 0.2s ease" });
-  launcher.addEventListener("click", () => {
+  launcher.addEventListener("click", (event) => {
     if (launcher.dataset.naviaDragging === "true") return;
+    if (isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id)) {
+      if (!event.isTrusted) return;
+      const fallback = () => { launcher.title = "请点击 Chrome 工具栏上的 Navia 打开侧栏"; };
+      void chrome.runtime.sendMessage({ type: OPEN_NAVIA_PANEL }).then(
+        reply => { if (!reply?.ok) fallback(); else launcher.title = "打开 Navia"; }, fallback
+      );
+      return;
+    }
     const next = readSidebarState(documentRef);
     next.mode = next.mode === "expanded" ? "collapsed" : "expanded";
     writeSidebarState(documentRef, next);
@@ -411,7 +428,7 @@ function bindLauncherDrag(documentRef: Document, host: HTMLElement, launcher: HT
 function applyInPageSidebarLayout(documentRef: Document, host: HTMLElement, state: SidebarInteractionState): void {
   const width = clampSidebarWidth(documentRef, state.width);
   const layoutMode = resolveLayoutMode(documentRef, width);
-  const mode = state.mode;
+  const mode = host.hidden ? "collapsed" : state.mode;
   const nextState = { ...state, width, layoutMode };
   writeSidebarState(documentRef, nextState);
   documentRef.documentElement.style.setProperty("--navia-inpage-sidebar-width", `${width}px`);

@@ -54,6 +54,8 @@ namespace Navia
         private static bool _pipeListening;
         private static DateTime _lastSpawnAttemptUtc = DateTime.MinValue;
         private static DateTime _lastStateUtc = DateTime.MinValue;
+        private static readonly Stopwatch Startup = new Stopwatch();
+        private static long? _readyAfterMs;
         private static int? _lastExitCode;
 
         /// <summary>由调用方在 STA 线程上调用；阻塞直到托盘退出。</summary>
@@ -166,12 +168,14 @@ namespace Navia
             bool listening;
             int? exit;
             double age = -1;
+            long? startup;
             lock (Gate)
             {
                 state = _state;
                 running = _child != null;
                 listening = _pipeListening;
                 exit = _lastExitCode;
+                startup = _readyAfterMs;
                 if (_lastStateUtc != DateTime.MinValue) age = (DateTime.UtcNow - _lastStateUtc).TotalSeconds;
             }
             var text = new StringBuilder();
@@ -179,6 +183,7 @@ namespace Navia
             text.AppendLine("运行时进程：" + (running ? "运行中" : "未运行"));
             text.AppendLine("WSL 环境：" + (WslAvailable() ? "可用" : "未检测到"));
             text.AppendLine("本机通道：" + (listening ? "监听中" : "未监听"));
+            text.AppendLine("本次启动至服务就绪（含 WSL）：" + (startup.HasValue ? startup.Value + " 毫秒" : "尚无记录"));
             text.AppendLine("最近状态更新：" + (age < 0 ? "无" : ((int)age) + " 秒前"));
             text.AppendLine("最近退出码：" + (exit.HasValue ? exit.Value.ToString() : "无"));
             return text.ToString();
@@ -221,6 +226,8 @@ namespace Navia
                 DateTime now = DateTime.UtcNow;
                 if (now - _lastSpawnAttemptUtc < TimeSpan.FromMilliseconds(SpawnMinIntervalMs)) return false;
                 _lastSpawnAttemptUtc = now;
+                Startup.Restart();
+                _readyAfterMs = null;
                 _spawnPending = true;
                 _childExited = false;
                 _state = "starting";
@@ -322,6 +329,11 @@ namespace Navia
                 if (generation != _generation || _childExited || _child == null) return;
                 if (live.Success)
                 {
+                    if (!_readyAfterMs.HasValue)
+                    {
+                        Startup.Stop();
+                        _readyAfterMs = Startup.ElapsedMilliseconds;
+                    }
                     _state = live.Groups[1].Value;
                     _instanceId = live.Groups[2].Value;
                 }

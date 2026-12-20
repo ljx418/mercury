@@ -66,6 +66,8 @@ import {
 import {
   COMPANION_LAUNCH_MESSAGE_TYPE,
   COMPANION_NATIVE_HOST_NAME,
+  OPEN_NAVIA_PANEL,
+  canOpenPortalPanel,
   createCompanionNativeCoordinator,
   isTrustedCompanionSurfaceSender,
   parseCompanionLaunchMessage
@@ -500,12 +502,16 @@ export default defineBackground(() => {
         return;
       }
       // EXACT payload: { action: "ensureRunning" } or { action: "getStatus" }.
+      const started = performance.now();
       chrome.runtime.sendNativeMessage(COMPANION_NATIVE_HOST_NAME, request, (response) => {
         const lastError = chrome.runtime.lastError;
         if (lastError) {
           reject(new Error(lastError.message ?? "native_host_unavailable"));
           return;
         }
+        const name = "navia.native." + request.action;
+        performance.clearMeasures(name);
+        performance.measure(name, { start: started });
         resolve(response);
       });
     }),
@@ -674,6 +680,14 @@ export default defineBackground(() => {
           });
           sendResponse(response);
         });
+      return true;
+    }
+    if (message?.type === OPEN_NAVIA_PANEL) {
+      if (!canOpenPortalPanel(message, sender, chrome.runtime.id) || !sender.tab || !chrome.sidePanel?.open) {
+        sendResponse({ ok: false });
+        return false;
+      }
+      void openSidePanelForTab(sender.tab).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
       return true;
     }
     if (message?.type === COMPANION_LAUNCH_MESSAGE_TYPE) {
@@ -879,7 +893,10 @@ async function openSidePanelForTab(tab: chrome.tabs.Tab) {
   if (tab.windowId === undefined || tab.id === undefined || !chrome.sidePanel?.open) return;
   try {
     // Invoke the gesture-gated API before any asynchronous preparation.
+    const requested = performance.now();
     await chrome.sidePanel.open({ tabId: tab.id, windowId: tab.windowId });
+    performance.clearMeasures("navia.panel.openApi");
+    performance.measure("navia.panel.openApi", { start: requested });
     if (__NAVIA_E2E_BRIDGE__) {
       globalThis.__naviaE2ENativeSidePanelOpen = {
         ok: true,

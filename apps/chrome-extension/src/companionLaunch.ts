@@ -30,6 +30,16 @@ export const MANAGED_COMPANION_EXTENSION_ID = "jmjganemebepphmnhidpgfkflgbpeapf"
 
 /** The single Background message type of the launch path. */
 export const COMPANION_LAUNCH_MESSAGE_TYPE = "navia.companion.launch";
+export const OPEN_NAVIA_PANEL = "navia.openNativePanel";
+
+// A content script can request the panel, never a native operation or a target tab.
+export function canOpenPortalPanel(message: unknown, sender: chrome.runtime.MessageSender, id: string): boolean {
+  return isManagedCompanionExtensionId(id) && sender.id === id && sender.frameId === 0
+    && sender.tab?.active === true && typeof sender.tab.id === "number"
+    && sender.url === sender.tab.url && !!sender.url?.startsWith("https://www.bilibili.com/video/")
+    && typeof message === "object" && message !== null && Object.keys(message).length === 1
+    && (message as {type?: unknown}).type === OPEN_NAVIA_PANEL;
+}
 
 /** The only extension documents allowed to ask for a launch. */
 export const COMPANION_TRUSTED_SURFACES: readonly string[] = Object.freeze(["sidepanel.html", "workspace.html"]);
@@ -591,12 +601,12 @@ const STATUS_COPY: Readonly<Record<CompanionLaunchStatus, { title: string; detai
   busy: { title: "本机伴侣正忙", detail: "实例身份已校验通过，但本机伴侣正在处理其他任务，请稍后重新检查。" },
   offline: { title: "本机伴侣未启动", detail: "已唤起但仍未启动，请确认桌面端已安装并允许被唤起。" },
   wsl_missing: { title: "未检测到 WSL 运行环境", detail: "本机伴侣需要 WSL，请先安装或启用后重试。" },
-  pairing_required: { title: "本机伴侣需要完成配对", detail: "请在桌面端完成一次性配对或绑定，然后重新检查。" },
+  pairing_required: { title: "本机伴侣尚未配对", detail: "打开 Navia.exe，选择「安装 / 修复关联」，完成后重新连接。" },
   port_conflict: { title: "无法连接新的伴侣", detail: "请确认旧版伴侣已正常退出，再重新连接。不要关闭不认识的程序。" },
-  failed: { title: "本机伴侣启动失败", detail: "请查看桌面端日志后重试。" },
-  host_unavailable: { title: "未检测到本机伴侣组件", detail: "请安装或更新 Navia 桌面端（本机消息主机 com.navia.companion），安装后重新检查。" },
-  upgrade_required: { title: "本机伴侣版本过旧", detail: "返回的状态不符合当前契约，请升级桌面端后重新检查。" },
-  timeout: { title: "本机伴侣仍在启动", detail: "有界等待已结束，可重新检查或重试启动。" },
+  failed: { title: "本机伴侣启动失败", detail: "右键点击托盘里的 Navia，选择「诊断」查看状态，再重新连接。" },
+  host_unavailable: { title: "无法联系本机伴侣", detail: "组件可能尚未安装或关联已失效。打开 Navia.exe，选择「安装 / 修复关联」，完成后重新连接。" },
+  upgrade_required: { title: "本机伴侣与扩展版本不匹配", detail: "请使用同一安装包中的 Navia.exe 修复关联，并在 Chrome 扩展管理页重新加载 Navia。" },
+  timeout: { title: "本机伴侣启动时间较长", detail: "请稍候，在托盘中查看伴侣状态，再重新连接。" },
   status_mismatch: { title: "实例身份不一致", detail: "本机状态与唤起返回的实例不一致，已停止连接，请重新检查。" },
   session_mismatch: { title: "会话与当前实例不一致", detail: "已有会话绑定到另一个实例，请先断开会话再重新连接。" },
   session_unavailable: { title: "无法建立安全会话", detail: "实例已就绪，但会话建立失败，请重新检查或手动连接。" },

@@ -21,9 +21,11 @@ export function LaunchGate({ children }: { children: ReactNode }) {
     const launch = async () => {
       if (sent || document.visibilityState !== "visible") return;
       sent = true;
+      const started = performance.now();
       try {
         const result = await session.start(command);
         if (!active) return;
+        if (result.verified) performance.measure("navia.session.verified", { start: started });
         setStatus(result.status === "manual" ? "request_failed" : result.status);
         setVerified(result.verified);
       } catch {
@@ -36,14 +38,21 @@ export function LaunchGate({ children }: { children: ReactNode }) {
     void launch();
     return () => { active = false; document.removeEventListener("visibilitychange", launch); };
   }, [managed, verified, command]);
+  useEffect(() => {
+    if (!verified) return;
+    const frame = requestAnimationFrame(() => {
+      performance.measure("navia.surface.mounted", { start: 0 });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [verified]);
   if (!managed || verified) return <>{children}</>;
   const copy = companionStatusCopy(status);
   return <main style={{padding:24, maxWidth:480, margin:"8vh auto", lineHeight:1.6}} aria-live="polite">
     <img width="48" height="48" alt="Navia" src="/icons/navia-48.png"/>
     <h2 style={{fontSize:18}}>{command ? "正在连接本机伴侣…" : copy.title}</h2>
     {!command && <>
-      <p>{copy.showInstall || copy.showUpgrade ? "打开 Navia.exe，选择「安装 / 修复关联」，再回来重新连接。" : copy.detail}</p>
-      <button type="button" onClick={() => setCommand(copy.showRetry || copy.showInstall ? "retry" : "recheck")}>重新连接</button>
+      <p>{copy.detail}</p>
+      <button type="button" onClick={() => setCommand(copy.showRetry ? "retry" : "recheck")}>重新连接</button>
     </>}
   </main>;
 }

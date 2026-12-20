@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MANAGED_COMPANION_EXTENSION_ID } from "./companionLaunch";
 // @ts-expect-error The standalone E2E fixture is JavaScript; importing its projector does not run it.
 import { projectPlayerTrace } from "../e2e/v3-b6ae-local-player.mjs";
 import {
@@ -304,6 +305,23 @@ describe("content page context bridge", () => {
     expect(document.getElementById(LEGACY_INJECTED_HOST_ID)).toBeNull();
     expect(document.getElementById(IN_PAGE_SIDEBAR_HOST_ID)).not.toBeNull();
     expect(listeners).toHaveLength(1);
+  });
+
+  it("managed launcher neither loads an embedded session nor accepts page-generated clicks", () => {
+    const sendMessage = vi.fn();
+    const original = globalThis.chrome;
+    globalThis.chrome = { runtime: { id: MANAGED_COMPANION_EXTENSION_ID, sendMessage } } as unknown as typeof chrome;
+    try {
+      const host = ensureInPageSidebar(document);
+      expect(host?.hidden).toBe(true);
+      expect(host?.querySelector("iframe")).toBeNull();
+      const launcher = document.getElementById(IN_PAGE_LAUNCHER_ID);
+      expect(launcher).not.toBeNull();
+      launcher?.click();
+      expect(sendMessage).not.toHaveBeenCalled();
+    } finally {
+      globalThis.chrome = original;
+    }
   });
 
   it("injects the current V1 in-page right sidebar iframe", () => {

@@ -28,6 +28,15 @@ it("accepts only an active top-level Bilibili sender and no launch arguments", (
   const sender = { id, frameId: 0, url, tab };
   const message = { type: OPEN_NAVIA_PANEL };
   expect(canOpenPortalPanel(message, sender, id)).toBe(true);
+  for (const current of [url + "?spm_id_from=test", url + "?p=2#part", "https://www.bilibili.com/video/BV9999999999/"]) {
+    expect(canOpenPortalPanel(message, { ...sender, tab: { ...tab, url: current } }, id)).toBe(true);
+    expect(canOpenPortalPanel(message, { ...sender, url: current }, id)).toBe(true);
+  }
+  for (const invalid of [undefined, "not a URL", "https://www.bilibili.com/video/../account", "https://www.bilibili.com.example.org/video/a", "http://www.bilibili.com/video/a"]) {
+    expect(canOpenPortalPanel(message, { ...sender, tab: { ...tab, url: invalid } }, id)).toBe(false);
+    expect(canOpenPortalPanel(message, { ...sender, url: invalid }, id)).toBe(false);
+  }
+  expect(canOpenPortalPanel(message, { ...sender, documentLifecycle: "cached" }, id)).toBe(false);
   expect(canOpenPortalPanel({ ...message, action: "ensureRunning" }, sender, id)).toBe(false);
   for (const bad of [{ id: EXTENSION_ID }, { frameId: 1 }, { tab: { ...tab, active: false } },
     { url: "https://www.bilibili.com.example.org/video/a" }, { tab: undefined }]) {

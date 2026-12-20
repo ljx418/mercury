@@ -32,11 +32,25 @@ export const MANAGED_COMPANION_EXTENSION_ID = "jmjganemebepphmnhidpgfkflgbpeapf"
 export const COMPANION_LAUNCH_MESSAGE_TYPE = "navia.companion.launch";
 export const OPEN_NAVIA_PANEL = "navia.openNativePanel";
 
+function isBilibiliVideoPage(value?: string): boolean {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.origin === "https://www.bilibili.com" && !url.username && !url.password
+      && url.pathname.startsWith("/video/") && url.pathname.length > "/video/".length;
+  } catch {
+    return false;
+  }
+}
+
 // A content script can request the panel, never a native operation or a target tab.
 export function canOpenPortalPanel(message: unknown, sender: chrome.runtime.MessageSender, id: string): boolean {
   return isManagedCompanionExtensionId(id) && sender.id === id && sender.frameId === 0
     && sender.tab?.active === true && typeof sender.tab.id === "number"
-    && sender.url === sender.tab.url && !!sender.url?.startsWith("https://www.bilibili.com/video/")
+    // Chrome can retain the document URL after replaceState changes the tab URL.
+    // This authorizes opening UI only, not a media identity or acquisition.
+    && (sender.documentLifecycle === undefined || sender.documentLifecycle === "active")
+    && isBilibiliVideoPage(sender.url) && isBilibiliVideoPage(sender.tab.url)
     && typeof message === "object" && message !== null && Object.keys(message).length === 1
     && (message as {type?: unknown}).type === OPEN_NAVIA_PANEL;
 }

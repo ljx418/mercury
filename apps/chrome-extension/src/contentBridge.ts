@@ -329,14 +329,39 @@ function ensureFloatingLauncher(documentRef: Document, host: HTMLElement): HTMLB
   });
   const svg = launcher.querySelector<SVGElement>("[data-navia-launcher-svg='true']");
   if (svg) Object.assign(svg.style, { width: "36px", height: "36px", transition: "transform 0.2s ease" });
+  const managed = isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id);
+  let notice: HTMLElement | undefined;
+  function showOpenFailure() {
+    notice?.remove();
+    const hint = documentRef.createElement("div");
+    hint.setAttribute("role", "status");
+    hint.textContent = "未能打开侧栏，请刷新视频页或点击工具栏上的 Navia。";
+    launcher.title = hint.textContent;
+    const rect = launcher.getBoundingClientRect();
+    Object.assign(hint.style, {
+      position: "fixed", zIndex: "2147483647", pointerEvents: "none",
+      top: `max(8px, ${rect.top - 86}px)`,
+      [launcher.dataset.naviaSide === "left" ? "left" : "right"]: "12px",
+      background: "#073e36", color: "#fff", padding: "10px 14px", borderRadius: "8px",
+      maxWidth: "min(260px, 80vw)", font: "14px/1.5 sans-serif"
+    });
+    notice = hint;
+    documentRef.body.append(hint);
+    window.setTimeout(() => hint.remove(), 5000);
+  }
   launcher.addEventListener("click", (event) => {
     if (launcher.dataset.naviaDragging === "true") return;
-    if (isManagedCompanionExtensionId(globalThis.chrome?.runtime?.id)) {
+    if (managed) {
       if (!event.isTrusted) return;
-      const fallback = () => { launcher.title = "请点击 Chrome 工具栏上的 Navia 打开侧栏"; };
-      void chrome.runtime.sendMessage({ type: OPEN_NAVIA_PANEL }).then(
-        reply => { if (!reply?.ok) fallback(); else launcher.title = "打开 Navia"; }, fallback
-      );
+      notice?.remove();
+      try {
+        void chrome.runtime.sendMessage({ type: OPEN_NAVIA_PANEL }).then(
+          reply => { if (!reply?.ok) showOpenFailure(); else launcher.title = "打开 Navia"; }, showOpenFailure
+        );
+      } catch {
+        // A tab left open across an extension reload has an invalidated runtime.
+        showOpenFailure();
+      }
       return;
     }
     const next = readSidebarState(documentRef);

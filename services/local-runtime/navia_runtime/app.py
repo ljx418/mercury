@@ -1210,7 +1210,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
-            "readingBuild": "UX005C.2",
+            "readingBuild": "UX006.1",
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -1288,6 +1288,47 @@ def stop_companion(request: Request):
         return response
     except CompanionFailure as error:
         return companion_error_response(error)
+
+
+from navia_runtime.model_registry import ModelRegistry, MINIMAX_CHAT, DEEPSEEK_CHAT
+
+model_registry = ModelRegistry()
+
+
+@app.api_route("/v1/model-catalog", methods=["GET", "POST"])
+def model_catalog(request: Request, source: str, credentialId: str = ""):
+    denied = authenticate_vision_request(request)
+    if denied is not None:
+        return denied
+    refresh = request.method == "POST"
+    if refresh and (not automatic_reading.extension_origin or
+                    request.headers.get("origin") != automatic_reading.extension_origin):
+        return JSONResponse(status_code=403, content={"error": "origin_mismatch"})
+    try:
+        if source in ("minimax", "deepseek"):
+            defaults = MINIMAX_CHAT if source == "minimax" else DEEPSEEK_CHAT
+            base = "https://api.minimax.io/v1" if source == "minimax" else "https://api.deepseek.com"
+            config = settings_store.get_provider(credentialId, include_secret=False) if credentialId else None
+            if config and config["type"] != source:
+                config = None
+
+            def credentials():
+                return settings_store.get_provider(credentialId, include_secret=True)
+        else:
+            spec = next((s for s in vision_provider_store.catalog() if s["id"] == source), None)
+            if not spec:
+                return JSONResponse(status_code=400, content={"error": "unknown_provider"})
+            base, defaults = spec["baseUrl"], spec["models"]
+            config = vision_provider_store.get(source)
+
+            def credentials():
+                return vision_provider_store.get(source, include_secret=True)
+
+        result = model_registry.read(source, base, defaults, config, credentials, refresh)
+        return JSONResponse(content=success(result, request_id=request.headers.get("x-request-id")),
+                            headers={"Cache-Control": "no-store"})
+    except (VisionProviderError, ProviderSettingsError):
+        return JSONResponse(status_code=409, content={"error": "configuration_unavailable"})
 
 
 @app.get("/v1/vision/providers")

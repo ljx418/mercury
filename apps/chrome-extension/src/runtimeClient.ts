@@ -2415,6 +2415,13 @@ export async function testProvider(providerId: string): Promise<ProviderTestResu
   return unwrapApiResponse(body).result;
 }
 
+export async function readModelCatalog(source: string, credentialId?: string, refresh = false) {
+  const query = new URLSearchParams({ source, credentialId: credentialId ?? "" });
+  return unwrapApiResponse(await runtimeJson<{
+    models: import("./ModelPicker").ModelPickerCatalogEntry[]; status: string; failure?: string | null
+  }>({ path: "/v1/model-catalog?" + query.toString(), method: refresh ? "POST" : "GET" }));
+}
+
 export async function listVisionProviders(): Promise<VisionProviderSettings> {
   const body = await runtimeJson<VisionProviderSettings>({ path: "/v1/vision/providers" });
   return unwrapApiResponse(body);
@@ -2429,6 +2436,7 @@ export async function saveVisionProvider(provider: VisionProviderDescriptor, mod
       adapterKind: provider.adapterKind,
       name: provider.name,
       baseUrl: provider.baseUrl,
+      ...(!provider.models.includes(model) ? {customModel: true} : {}),
       model,
       apiKey
     }
@@ -2873,7 +2881,8 @@ async function runtimeJson<T>(request: RuntimeRequest): Promise<ApiResponse<T>> 
   const knowledgeRequest = request.path.startsWith("/v1/knowledge/") || request.path.startsWith("/v3/knowledge/");
   const visionProviderRequest = request.path.startsWith("/v1/vision/providers");
   const mediaSettingsRequest = request.path.startsWith("/v1/media/portal-settings") || request.path.startsWith("/v1/media/cache");
-  const authenticatedRequest = knowledgeRequest || visionProviderRequest || mediaSettingsRequest;
+  const authenticatedRequest = knowledgeRequest || visionProviderRequest || mediaSettingsRequest
+    || request.path.startsWith("/v1/model-catalog?");
   const requestId = `req_${crypto.randomUUID().replace(/-/g, "")}`;
   const generation = localRuntimeSession.generation;
   const controllerId = knowledgeRequest ? ++localRuntimeControllerId : null;

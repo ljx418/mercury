@@ -315,7 +315,11 @@ describe("the chapter display generation", () => {
       await flush();
     });
     expect(host.textContent).toContain("核心观点");
-    expect(host.querySelectorAll("article")).toHaveLength(2);
+    const sections = Array.from(host.querySelectorAll("details"));
+    const items = (name: string) => sections.find(section =>
+      section.querySelector("summary")?.textContent?.includes(name))?.querySelectorAll("article");
+    expect(items("按章节阅读")).toHaveLength(2);
+    expect(items("观点与出处")).toHaveLength(1);
     const card = host.querySelector(".reading-brief-card")!;
     card.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
     card.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));

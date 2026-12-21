@@ -12,6 +12,7 @@ const runtime = vi.hoisted(() => ({
 }));
 
 vi.mock("../../../runtimeClient", () => ({
+  readModelCatalog: async () => ({models: [], status: "builtin"}),
   bootstrapLocalRuntimeSession: runtime.bootstrap,
   listVisionProviders: runtime.list,
   saveVisionProvider: runtime.save,
@@ -90,11 +91,12 @@ afterEach(() => {
 describe("VisionProviderSettingsPanel", () => {
   it("offers Flash without selecting a new recipient or sending a probe", async () => {
     const mounted = await renderPanel("offline");
-    const [service, model] = mounted.container.querySelectorAll("select");
+    const service = mounted.container.querySelector("select")!;
     await act(async () => {
       service.value = "deepseek-flash-vision";
       service.dispatchEvent(new Event("change", { bubbles: true }));
     });
+    const model = mounted.container.querySelector<HTMLInputElement>('input[list]')!;
     expect(model.value).toBe("deepseek-flash");
     expect(mounted.container.textContent).toContain("自动大纲将暂停");
     expect(mounted.container.textContent).not.toContain("中国区与国际区");
@@ -111,14 +113,14 @@ describe("VisionProviderSettingsPanel", () => {
     expect(mounted.container.textContent).toContain("API Key 不互通");
     expect(mounted.container.textContent).toContain("无用户内容色块图");
     expect(mounted.container.textContent).toContain("真实视频帧仅在后续任务明确授权后上传");
-    expect((mounted.container.querySelector("input") as HTMLInputElement).type).toBe("password");
-    expect((mounted.container.querySelector("input") as HTMLInputElement).disabled).toBe(false);
+    expect((mounted.container.querySelector("input[type=password]") as HTMLInputElement).type).toBe("password");
+    expect((mounted.container.querySelector("input[type=password]") as HTMLInputElement).disabled).toBe(false);
     await act(async () => mounted.root.unmount());
   });
 
   it("allows transient entry offline and preserves it when Runtime becomes online", async () => {
     const mounted = await renderPanel("offline");
-    const input = mounted.container.querySelector("input") as HTMLInputElement;
+    const input = mounted.container.querySelector("input[type=password]") as HTMLInputElement;
     const providerSelect = mounted.container.querySelector("select") as HTMLSelectElement;
     expect(input.disabled).toBe(false);
     expect(providerSelect.disabled).toBe(false);
@@ -132,13 +134,13 @@ describe("VisionProviderSettingsPanel", () => {
       await Promise.resolve();
       await Promise.resolve();
     });
-    expect((mounted.container.querySelector("input") as HTMLInputElement).value).toBe("minimax-transient-key-value-1234567890");
+    expect((mounted.container.querySelector("input[type=password]") as HTMLInputElement).value).toBe("minimax-transient-key-value-1234567890");
     await act(async () => mounted.root.unmount());
   });
 
   it("clears the secret after save and reports typed capability result", async () => {
     const mounted = await renderPanel();
-    const input = mounted.container.querySelector("input") as HTMLInputElement;
+    const input = mounted.container.querySelector("input[type=password]") as HTMLInputElement;
     await act(async () => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
       setter?.call(input, "sk-user-secret-value-1234567890");

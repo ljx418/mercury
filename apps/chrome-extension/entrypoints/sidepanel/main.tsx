@@ -240,8 +240,9 @@ type SessionState = {
   creatingSession: boolean;
   switchingSession: boolean;
 };
-const DEFAULT_DEEPSEEK_MODELS = ["deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner"];
-const DEFAULT_MINIMAX_MODELS = ["MiniMax-M3", "MiniMax-M3.1-Flash-Preview"];
+import { ModelPicker } from "../../src/ModelPicker";
+const DEFAULT_DEEPSEEK_MODELS = ["deepseek-v4-flash"];
+const DEFAULT_MINIMAX_MODELS = ["MiniMax-M3"];
 const LLM_PROVIDER_PRESETS = {
   minimax: { displayName: "MiniMax", baseUrl: "https://api.minimax.io/v1", models: DEFAULT_MINIMAX_MODELS },
   deepseek: { displayName: "DeepSeek", baseUrl: "https://api.deepseek.com", models: DEFAULT_DEEPSEEK_MODELS }
@@ -1842,8 +1843,12 @@ function App() {
     setSettingsMessage("正在保存 Provider...");
     try {
       const preset = LLM_PROVIDER_PRESETS[providerDraft.providerType];
-      const defaultModel = providerDraft.defaultModel.trim() || preset.models[0];
-      const providerModels = Array.from(new Set([defaultModel, ...preset.models]));
+      const defaultModel = providerDraft.defaultModel.trim();
+      if (!/^[A-Za-z0-9][A-Za-z0-9._:@+-]{0,127}$/.test(defaultModel) || defaultModel.includes("..")) {
+        throw new Error("请输入有效的模型 ID。");
+      }
+      const saved = getProviderById(settings, managedProviderId ?? undefined);
+      const providerModels = Array.from(new Set([defaultModel, ...(saved?.models ?? preset.models)]));
       const result = await importProvider({
         providerType: providerDraft.providerType,
         displayName: providerDraft.displayName.trim() || preset.displayName,
@@ -3103,8 +3108,8 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h2>运行诊断</h2>
-                <p className="muted">扩展 UX005C.2 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
-                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005C.2" &&
+                <p className="muted">扩展 UX006.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX006.1" &&
                   <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>
@@ -3279,17 +3284,13 @@ function App() {
                     placeholder="仅保存在本机；保存不会自动切换"
                   />
                 </label>
-                <label>
+                <div>
                   <span>默认模型</span>
-                  <select
-                    value={providerDraft.defaultModel}
-                    onChange={(event) => setProviderDraft((current) => ({ ...current, defaultModel: event.target.value }))}
-                  >
-                    {(providerDraft.providerType ? LLM_PROVIDER_PRESETS[providerDraft.providerType].models : []).map((model) => (
-                      <option value={model} key={model}>{model}</option>
-                    ))}
-                  </select>
-                </label>
+                  <ModelPicker key={providerDraft.providerType + managedProviderId} source={providerDraft.providerType}
+                    credentialId={managedProviderId ?? undefined} disabled={!providerDraft.providerType || settingsStatus === "saving"}
+                    fallback={getProviderById(settings, managedProviderId ?? undefined)?.models ?? []}
+                    value={providerDraft.defaultModel} onChange={defaultModel => setProviderDraft(current => ({...current, defaultModel}))} />
+                </div>
               </div>
               <div className="quick-actions settings-actions">
                 <button className="settings-btn-primary" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveProvider} type="button">

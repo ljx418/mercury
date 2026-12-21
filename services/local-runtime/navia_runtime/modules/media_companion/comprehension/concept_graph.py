@@ -31,6 +31,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from jsonschema import Draft202012Validator
 
 from ..display_representation.identity import derive_uuid
+from ....model_registry import minimax_options
 from ..display_representation.storage import StorageQuotaError
 from ..task_store import MediaTaskStore, MediaTaskStoreError, process_start_token, utc_now
 from .attempt_journal import ProviderAttemptJournal, ProviderAttemptJournalError
@@ -1836,9 +1837,7 @@ class ConceptGraphService:
             request = {
                 "model": str(recipient.get("modelId") or ""),
                 "messages": messages,
-                "thinking": {"type": "disabled"},
-                "temperature": 0.1,
-                "max_completion_tokens": 12000,
+                **minimax_options(str(recipient.get("modelId") or ""), 12000),
                 "stream": False,
             }
             if profile == MINIMAX_GUIDED_PROFILE:

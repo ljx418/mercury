@@ -14,6 +14,7 @@ import {
 
 type Props = { runtimeStatus: RuntimeStatus };
 
+import { ModelPicker } from "../../../ModelPicker";
 const fallbackCatalog: VisionProviderDescriptor[] = [
   {
     id: "minimax-cn-openai-vision",
@@ -192,12 +193,8 @@ export function VisionProviderSettingsPanel({ runtimeStatus }: Props) {
             {settings.catalog.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </label>
-        <label>
-          <span>模型</span>
-          <select value={model} disabled={busy || !descriptor} onChange={(event) => setModel(event.target.value)}>
-            {(descriptor?.models ?? []).map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
-        </label>
+        <ModelPicker key={providerId} source={providerId} value={model} onChange={setModel}
+          disabled={busy || !descriptor} fallback={descriptor?.models ?? []} />
       </div>
 
       {descriptor?.adapterKind === "deepseek_vision_chat" && (

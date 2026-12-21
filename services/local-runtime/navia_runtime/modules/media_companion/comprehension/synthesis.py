@@ -12,6 +12,7 @@ import httpx
 from jsonschema import Draft202012Validator
 
 from ..task_store import MediaTaskStoreError
+from ....model_registry import minimax_options
 from .diagnostics import (
     PROVIDER_TRANSPORT_SCHEMA_VERSION,
     TRANSPORT_ERROR_FAMILIES,
@@ -276,6 +277,7 @@ SYSTEM_PROMPT = """你是 Navia 的视频结构化理解器。你只能使用输
 
 ANSWER_SYSTEM_PROMPT = """你是 Navia 的视频证据问答器。你只能根据输入中的章节索引和派生证据回答。
 先理解问题在完整视频中的位置，再用最少但充分的证据作答。禁止使用外部知识、常识补全或猜测。
+标清作者主张、第三方引用与对材料的归纳；不要把相关性写成因果。
 每个结论必须引用直接支持它的 evidenceId；视觉问题只能引用 OCR 或画面描述证据。
 evidenceId 和 chapterId 只能放在 JSON 的 evidenceIds 字段，禁止写入面向用户的 text。
 输入不足时必须返回 insufficient_evidence，不能把相似但无关的片段拼成答案。
@@ -1218,6 +1220,7 @@ class MiniMaxGroundedSynthesisProvider:
             "candidateContract": self._candidate_contract(evidence=evidence),
             "requirements": [
                 "brief 必须是 20 至 100 个中文或 Unicode 字符的全视频概括，覆盖开头、中段和结尾，禁止复制字幕原句。",
+                "简报优先回答核心问题、结论及适用边界。观点按主张、论据、限制组织，有跨章支持时引用各段直接证据。保留数字的对象、时间、单位和比较基准。区分作者主张和第三方材料；没有明确机制依据，不把共变、先后或个案写成因果。",
                 "claims 必须为 2 至 8 条互不重复的核心表达，每条只引用直接支持它的 evidenceId。",
                 "chapters 必须为 2 至 12 章，按时间严格递增，首章必须引用最早证据，末章必须引用最晚证据。",
                 "章节 evidenceIds 只放本章时间范围内的直接证据，禁止用跨章引用伪造时间覆盖。",
@@ -2337,6 +2340,7 @@ class MiniMaxGroundedSynthesisProvider:
     ) -> dict[str, Any]:
         prompt = {
             "task": "extract_grounded_chapter_candidates",
+            "instruction": "保留问题、主张、支持案例、反例与适用前提；数据保留时间、对象、单位与比较基准。交叉核对画面和转写，标出冲突和不确定性，缺失不补写。",
             "videoTitle": title,
             "chunk": {"index": index + 1, "total": total},
             "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
@@ -2523,9 +2527,7 @@ class MiniMaxGroundedSynthesisProvider:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_bytes.decode("utf-8")},
             ],
-            "thinking": {"type": "disabled"},
-            "temperature": temperature,
-            "max_completion_tokens": 12_000,
+            **minimax_options(self.provider["model"], 12_000, temperature),
             "stream": False,
         }
         started = time.monotonic()

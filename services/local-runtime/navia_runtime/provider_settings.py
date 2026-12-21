@@ -22,10 +22,12 @@ from navia_runtime.modules.media_companion.task_store import process_start_token
 
 DEFAULT_DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEFAULT_DEEPSEEK_MODEL = "deepseek-v4-flash"
-DEFAULT_DEEPSEEK_MODELS = ("deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner")
+from .model_registry import DEEPSEEK_CHAT, MINIMAX_CHAT
+
+DEFAULT_DEEPSEEK_MODELS = DEEPSEEK_CHAT
 DEFAULT_MINIMAX_BASE_URL = "https://api.minimax.io/v1"
 DEFAULT_MINIMAX_MODEL = "MiniMax-M3"
-DEFAULT_MINIMAX_MODELS = ("MiniMax-M3", "MiniMax-M3.1-Flash-Preview")
+DEFAULT_MINIMAX_MODELS = MINIMAX_CHAT
 SUPPORTED_LLM_PROVIDER_TYPES = {"deepseek", "minimax"}
 ALLOWED_CORE_PROVIDERS = {"mock", "llm_direct", "piagent", "custom"}
 V1_10_PIAGENT_DEFAULT_MARKER = "v1_10_piagent_default_applied"

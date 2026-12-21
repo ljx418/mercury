@@ -7,6 +7,7 @@ import {
   type MediaSynthesisStatus
 } from "../../../runtimeClient";
 
+import { deriveKnowledge } from "./videoKnowledge";
 import { compactBrief, highlightBrief } from "./compactBrief";
 import { rationalToSeconds } from "./mediaDisplayTarget";
 import { currentSemanticProjection, manifestMatchesWorkspace } from "./currentSemanticProjection";
@@ -168,6 +169,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     && local.task.sourceIdentity === task.sourceIdentity && local.task.revision === task.revision
     && local.outline.taskId === task.taskId && local.outline.taskRevision === task.revision
     && local.outline.outlineId === task.currentOutlineId ? local : null;
+  const knowledge = useMemo(() => semantic ? deriveKnowledge(semantic) : null, [semantic]);
   const summary = semantic?.outline.summary ?? bound?.outline.summary;
 
   // The semantic brief is shown WHOLE: it is never compacted or clamped.
@@ -305,6 +307,18 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
       <p className="reading-brief-text">{highlightBrief(brief).map((span,i) =>
         span.strong ? <strong key={i}>{span.text}</strong> : span.text)}</p>
     </details>}
+    {knowledge?.arguments.length ? <details className="reading-brief-chapters">
+      <summary>观点与出处 · {knowledge.arguments.length}</summary>
+      {knowledge.arguments.map(a => <article key={a.id}>
+        <p>{a.text}</p>
+        {a.evidenceIds.map(id => {
+          const unit = knowledge.units.find(u => u.evidenceId === id);
+          return unit && <button type="button" key={id} onClick={() => openWorkspacePath(
+            "#/media/tasks/" + encodeURIComponent(task.taskId) + "/evidence/" + encodeURIComponent(id)
+          )}><time>{formatElapsedVideoTime(unit.startMs)}</time>核对证据</button>;
+        })}
+      </article>)}
+    </details> : null}
     {semantic && <details className="reading-brief-chapters">
       <summary>按章节阅读 · {semantic.outline.chapters.length}</summary>
       {semantic.outline.chapters.map(ch => <article key={ch.chapterId}>

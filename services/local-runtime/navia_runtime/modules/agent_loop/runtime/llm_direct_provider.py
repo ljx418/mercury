@@ -97,7 +97,8 @@ class LLMDirectProvider:
 
     def _request_payload(self, input: CoreTurnInput, *, model: str, base_url: str) -> dict[str, object]:
         payload: dict[str, object] = {"model": model, "messages": self._messages(input), "stream": True}
-        if "minimax" in base_url.lower():
+        from ....model_registry import MINIMAX_LEGACY
+        if "minimax" in base_url.lower() and model in MINIMAX_LEGACY:
             payload["thinking"] = {"type": "disabled"}
         return payload
 

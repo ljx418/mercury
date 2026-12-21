@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AutomaticUnderstanding, preference as readingPreference } from "./AutomaticUnderstanding";
 import { BriefHighlights } from "./BriefHighlights";
+import { ArgumentReader } from "./ArgumentReader";
 import { friendlyFailure } from "../MediaCompanionLaunchCard";
 import { ThemeToggle } from "../../../styles/theme";
 import {
@@ -597,6 +598,12 @@ function MediaTaskOverview({ task, comprehension }: { task: MediaOutlineTask; co
     </header>
     {comprehension ? <>
       <BriefHighlights task={task} projection={comprehension} />
+      {comprehension.grounded && <ArgumentReader key={task.taskId + ":" + task.revision + ":" + outline.contentSha256}
+        projection={comprehension} onEvidence={id => {
+          if (!comprehension.evidenceCatalog.some(e => e.taskId === task.taskId && e.evidenceId === id)) return;
+          recordEvidenceReturn(task.taskId, id, "argument");
+          window.location.hash = "#/media/tasks/" + task.taskId + "/evidence/" + encodeURIComponent(id);
+        }} />}
       {limited ? <div className="media-grounded-limited" role="status"><strong>证据覆盖受限</strong><span>当前结果不能代表完整视频理解。</span><small>{comprehension.quality?.failureCodes?.join(" · ")}</small></div> : null}
       <section className="media-overview-structure" aria-labelledby="media-overview-structure-title"><h3 id="media-overview-structure-title">视频结构</h3><ol>{comprehension.outline.chapters.map((chapter) => <li key={chapter.chapterId}><a href={mediaChapterPath(task.taskId, chapter.chapterId)}><time>{formatTime(chapter.startMs)}</time><span><strong>{chapter.title}</strong><small>{chapter.thesis}</small></span></a></li>)}</ol></section>
       <section className="media-overview-evidence" aria-labelledby="media-overview-evidence-title"><h3 id="media-overview-evidence-title">主要表达与关键依据</h3><div>{groundedClaims.length > 0 ? groundedClaims.map((claim) => <article key={claim.claimId}><strong>{claim.text}</strong><p>{claim.regions.map((region) => ({ opening: "开篇", middle: "中段", ending: "结尾" })[region]).join(" · ")}</p><a data-evidence-return-id={claim.evidenceIds[0]} onClick={() => recordEvidenceReturn(task.taskId, claim.evidenceIds[0], claim.claimId)} href={`#/media/tasks/${task.taskId}/evidence/${claim.evidenceIds[0]}`}>查看 {claim.evidenceIds.length} 条直接证据</a></article>) : comprehension.outline.chapters.slice(0, 6).map((chapter) => <article key={chapter.chapterId}><strong>{chapter.title}</strong><p>{chapter.keyPoints.slice(0, 2).join("；")}</p><small>{chapter.evidenceIds.length} 条证据 · {formatTime(chapter.startMs)}–{formatTime(chapter.endMs)}</small></article>)}</div></section>

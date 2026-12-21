@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navia UX006.1 · 模型与论证阅读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#182e31;font:16px/1.75 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:22px}header{border-top:5px solid #006e61;padding:22px 0}h1{font-size:32px;line-height:1.3}h2{border-top:1px solid #b8ceca;padding-top:22px;margin-top:38px}a,b,strong,small{color:#00665b}aside{padding:16px;background:#fff1cf;color:#684309}img{max-width:100%;height:auto;display:block;margin:12px auto}figure{margin:8px 0}figcaption{font-size:14px;text-align:center;color:#47605f}section{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:center}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;background:white}td,th{padding:10px;border-bottom:1px solid #dce7e4;text-align:left;vertical-align:top}th{width:23%}.flow{background:#113f40;color:white;padding:20px;line-height:2.1}.flow div{border-bottom:1px solid #669591;padding:10px}summary{cursor:pointer;color:#00665b}details{margin:14px 0}</style>
+<main><header><small>NAVIA / UX006.1 &nbsp; 2026.12.21 · 本机体验版</small>
+<h1>读懂一条观点，找到它的出处</h1>
+<p>打开已经分析过的视频，展开「观点与出处」。进入详情，在「论证路径」切换章节，核对引用，再去「数据与创作素材」展开选题提纲。</p>
+<aside>这版增加了对已有证据的利用，不代表模型已经变得更准确。没有重新分析两个视频，没有更换生产模型。DeepSeek 官方目录对已保存的凭据返回 401，在线发现未通过；原配置仍在。</aside></header>
+<h2>01　从简报到原始证据</h2>
+<ol><li>在 chrome://extensions 重新加载 Navia，刷新视频页。若尚未安装，仅加载 <code>C:\workSpace\navia\dist\navia-ux005\chrome-mv3</code>。目录名保留以兼容原注册。伴侣健康标识 UX006.1。</li>
+<li>打开已有结果的视频，使用悬浮 N 或工具栏 N。若显示首次启用，选「只读已有结果」，不要重新分析。对照简报、帧位置和引用。点击证据时间进入详情核对，不代表已操控播放器跳转。</li>
+<li>在任务概览切换论点，检查「共同引用」是否帮助找出上下文。点击数据出处，对照字幕和画面。原有引用追问保留，发送问题可能按原规则计费。</li></ol>
+<section><figure><a href="float.png"><img src="float.png" alt="页内浮窗的核心观点与5分30秒画面"></a><figcaption>页内浮窗 · 点击悬浮按钮</figcaption></figure>
+<figure><a href="side.png"><img src="side.png" alt="原生侧栏同一简报"></a><figcaption>Chromium 原生侧栏 · 快捷键打开</figcaption></figure></section>
+<p>隔离 Chromium 使用本地模拟宿主页、真实扩展、已有 Windows 启动器和本机 Runtime。只读恢复 BV1DhmdzLEDf，两入口显示相同简报及 5:30 帧，展开各有 8 条观点。未访问 B 站，未验证用户日常 Chrome 的真实工具栏点击。截图为本次体验候选，最终仅补充目录异常提示。</p>
+<a href="path.png"><img src="path.png" alt="跨章归纳与共同引用"></a>
+<table><tr><th>历史 v7</th><th>原发布结果</th><th>本版可直接核对</th></tr>
+<tr><td>BV1DhmdzLEDf</td><td>47 个证据项；8 章，8 条核心表达。</td><td>章节引用 38 个证据项；3 条观点分别涉及两章。跨章按钮实测切换，提纲 8 项，点击进入证据路由。引用相同材料不等于因果成立。</td></tr>
+<tr><td>BV1na436NENB</td><td>50 个证据项；8 章，8 条核心表达。</td><td>章节引用 45 个证据项，8 章含数据线索，未检出跨章共同引用。下例开篇金额属于视频质疑的传闻，不能作为已经核实的事实引用。</td></tr></table>
+<a href="money.png"><img src="money.png" alt="带有否定语境的数据原句"></a>
+<h2>02　选择模型与费用</h2>
+<p>设置 → 媒体与语音 → 画面理解。输入 MiniMax-M4 可查看支持情况；仅查看和刷新目录不推理。不要为了体验切换当前模型。保存、测试或实际使用须留意原有接收方、授权与费用提示。</p>
+<img src="model.png" alt="M4 目录来源及未验证状态">
+<table><tr><th>MiniMax</th><td><a href="https://platform.minimaxi.com/docs/api-reference/text-openai-api">中国区</a>、<a href="https://platform.minimax.io/docs/api-reference/text-openai-api">国际区</a>兼容目录纳入 M4、M4-Highspeed、M3.1-Flash，保留各自旧型号。文档能力与账号权限分列；新型号不发送旧版强制关闭思考及采样参数。没有确认适用的账号目录接口，不试探地址。JSON Schema 实际支持与账号可见性未验证。<a href="https://platform.minimax.io/docs/guides/pricing-paygo">按量定价</a>与地区套餐有关，未据此估算账单。</td></tr>
+<tr><th>DeepSeek</th><td><a href="https://api-docs.deepseek.com/api/list-models/">GET /models</a>。首次刷新失败；增加分类后复核返回 401，按内置列表恢复。请核对所选聊天凭据是否适用于官方接口。画面适配仍限定原 Flash 协议，不能据聊天列表推断图像能力。</td></tr>
+<tr><th>OpenAI</th><td><a href="https://developers.openai.com/api/reference/resources/models/methods/list">GET /v1/models</a>。本机视觉未配置该账号；仅核对内置目录和协议。允许自定义 ID，列出不等于可用。</td></tr></table>
+<p>Runtime 统一返回目录。仅显式刷新且配置匹配时读取受信任端点，禁重定向。成功后按来源和配置版本保留进程内缓存，24 小时后标旧，30 秒内合并重复成功查询，重启不保留。失败不替换选择。通用聊天可填自定义 ID；涉及不同报文的视觉协议仍需适配。未交付任意六用途独立路由，现有理解与图谱继续按原配置和授权运行。</p>
+<h2>03　统一理解的边界</h2>
+<div class="flow" role="img" aria-label="从原始证据到观点和各视图的只读投影">
+<div>视频身份 + 任务版本 → 转写、OCR、画面描述及截图 → 证据目录</div>
+<div>局部提取 → 全局综合 → 校验并发布语义版本 → 章节、观点、关系及引用</div>
+<div>只读派生 VideoKnowledge → 跨章索引、数据线索、原始证据时间</div>
+<div>浮窗 / 侧栏 · 简报与出处　｜　工作台 · 论证路径、数据及选题提纲</div>
+</div>
+<p>引用绑定任务、版本及大纲，证据单元含类型、时间范围、摘要校验值、缩略图可用性、摘录。跨章观点要求引用全部可解析；邻接关系取已发布字段，不从时间先后推断因果。数据线索保留含单位的句子，不代表已完成实体消歧或财务核实。</p>
+<p>新理解请求强调问题、论据、反例、适用范围及冲突。追问约束区分作者与归纳，不引入外部常识。原始记录和历史结果不重写。旧问答、概念图仍使用原语义投影；此次新增的是可点击的论证关系视图，不是完整的因果图谱。下一步建议先做数据口径、同名实体及因果边证据验证，再决定是否启用六用途独立路由。</p>
+<p>创作：先用章节提纲和出处筛选题材。未来 DSH 仅在显式授权后按来源、版本、观点及证据 ID 只读查询，版本改变拒绝旧引用，草稿单列作者观点、用户改写与模型推断。当前 S1 合成演示不变，未接入私人媒体或自动发布。</p>
+<details><summary>选型与复用依据</summary>
+<p>沿用现有 HTTP 客户端、本地存储及前端索引。<a href="https://github.com/openai/openai-python">OpenAI Python</a>（Apache-2.0）可复用单一协议，<a href="https://github.com/BerriAI/litellm">LiteLLM</a>（核心 MIT，企业部分另计）覆盖更宽但带来额外路由与依赖。已有适配器需保持授权与计数，暂不替换。</p>
+<p><a href="https://github.com/pydantic/pydantic">Pydantic</a> 与 <a href="https://github.com/567-labs/instructor">Instructor</a>（MIT）适合结构校验，后者重试需独立控制。小图用索引即可，<a href="https://github.com/networkx/networkx">NetworkX</a>（BSD-3-Clause）适合后续连通性分析；<a href="https://github.com/kieler/elkjs">ELK.js</a>（EPL-2.0）适合有向布局，但增加前端体积及分发审查成本。<a href="https://github.com/microsoft/graphrag">GraphRAG</a>（MIT）跨视频检索需要额外索引和推理，延期。未新增依赖。未做逐版本包体、维护频率及跨平台实装对比。</p></details>
+<h2>04　验收记录</h2>
+<p>Runtime：视觉设置及模型专项 20 项、理解与追问 8 项。扩展：选择面板 4 项、知识派生 9 项、历史及当前简报 2 项。生产构建、类型检查通过。仅复验受影响项，不累计重复运行。真实双入口与详情见上。</p>
+<p>本次产品模型推理 0 次，新增推理费 0。没有重跑下载、转写、视觉识别、图谱生成或 DSH。开发 Agent 费用未知。原始任务的模型耗时及费用、本轮冷启动性能变化、内容质量提升幅度未知；历史结果只能证明证据组织和读取变化。</p>
+<p>回滚：关闭扩展后保留当前 chrome-mv3，将同级 pre-ux006-backup 恢复为 chrome-mv3，再重新加载。此操作仅回退扩展，不动数据库与凭据。未执行 USER 人工验收。</p></main></html>

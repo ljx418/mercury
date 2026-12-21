@@ -32,8 +32,10 @@ MINIMAX_CN_PROVIDER_ID = "minimax-cn-openai-vision"
 MINIMAX_ADAPTER_KIND = "minimax_chat_completions"
 MINIMAX_API_BASE = "https://api.minimax.io/v1"
 MINIMAX_CN_API_BASE = "https://api.minimaxi.com/v1"
-MINIMAX_MODEL_IDS = ("MiniMax-M3", "MiniMax-M3.1-Flash-Preview")
-MINIMAX_CN_MODEL_IDS = ("MiniMax-M3",)
+from ....model_registry import MINIMAX_CHAT, MINIMAX_MULTIMODAL, minimax_options, valid_model_id
+
+MINIMAX_MODEL_IDS = MINIMAX_CHAT
+MINIMAX_CN_MODEL_IDS = ("MiniMax-M3", *MINIMAX_MULTIMODAL)
 DEEPSEEK_PROVIDER_ID = "deepseek-flash-vision"
 DEEPSEEK_ADAPTER_KIND = "deepseek_vision_chat"
 DEEPSEEK_BASE = "https://api.deepseek.com"
@@ -1110,7 +1112,7 @@ class VisionProviderStore:
 
     @staticmethod
     def _validate_body(provider_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        allowed = {"adapterKind", "name", "baseUrl", "model", "apiKey"}
+        allowed = {"adapterKind", "name", "baseUrl", "model", "apiKey", "customModel"}
         if set(body) - allowed:
             raise VisionProviderError("VISION_PROVIDER_INVALID", "包含不支持的视觉 Provider 字段。")
         if not _PROVIDER_ID.fullmatch(provider_id) or provider_id not in VISION_PROVIDER_CATALOG:
@@ -1118,7 +1120,10 @@ class VisionProviderStore:
         spec = VISION_PROVIDER_CATALOG[provider_id]
         if body.get("adapterKind", spec["adapterKind"]) != spec["adapterKind"]:
             raise VisionProviderError("VISION_PROVIDER_UNSUPPORTED", "视觉 Provider adapter 不受支持。")
-        if body.get("baseUrl", spec["baseUrl"]) != spec["baseUrl"] or body.get("model", spec["defaultModel"]) not in spec["models"]:
+        model = body.get("model", spec["defaultModel"])
+        custom = (body.get("customModel") is True and valid_model_id(model)
+                  and spec["adapterKind"] == OPENAI_ADAPTER_KIND)
+        if body.get("baseUrl", spec["baseUrl"]) != spec["baseUrl"] or (not custom and model not in spec["models"]):
             raise VisionProviderError("VISION_PROVIDER_CONTRACT_MISMATCH", "Provider 地址或模型不符合 V3-3 冻结合同。")
         secret = body.get("apiKey")
         if not isinstance(secret, str) or not 20 <= len(secret.strip()) <= 512:
@@ -1293,7 +1298,9 @@ class _ChatVisionAdapter:
     """Shared chat-completions wire format, with provider-specific options."""
 
     def _options(self, provider: dict[str, Any], limit: int) -> dict[str, Any]:
-        return {"max_completion_tokens": limit}
+        if provider.get("baseUrl") not in (MINIMAX_API_BASE, MINIMAX_CN_API_BASE) or provider.get("model") not in MINIMAX_CHAT:
+            raise VisionProviderError("VISION_PROVIDER_UNSUPPORTED", "MiniMax 画面模型协议尚未适配。")
+        return minimax_options(provider["model"], limit)
 
     def __init__(
         self,
@@ -1328,8 +1335,6 @@ class _ChatVisionAdapter:
                     },
                 ],
             }],
-            "thinking": {"type": "disabled"},
-            "temperature": 0.1,
             **self._options(provider, 300),
             "stream": False,
         }
@@ -1404,8 +1409,6 @@ class _ChatVisionAdapter:
                 {"type": "text", "text": prompt},
                 {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(image).decode("ascii"), "detail": "low"}},
             ]}],
-            "thinking": {"type": "disabled"},
-            "temperature": 0.1,
             **self._options(provider, 500),
             "stream": False,
         }
@@ -1469,7 +1472,8 @@ class DeepSeekFlashVisionAdapter(_ChatVisionAdapter):
         if (provider.get("baseUrl") != DEEPSEEK_BASE or provider.get("model") != DEEPSEEK_MODEL
                 or provider.get("adapterKind") != DEEPSEEK_ADAPTER_KIND):
             raise VisionProviderError("VISION_PROVIDER_UNSUPPORTED", "DeepSeek 画面识别仅支持官方 Flash 接口。")
-        return {"max_tokens": limit, "response_format": {"type": "json_object"}}
+        return {"thinking": {"type": "disabled"}, "temperature": 0.1,
+                "max_tokens": limit, "response_format": {"type": "json_object"}}
 
 
 class VisionProviderAdapterRegistry:

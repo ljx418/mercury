@@ -1079,7 +1079,9 @@ class MediaComprehensionService:
         provider_receipt_extras = {}
         if hasattr(provider, "synthesize_v2"):
             try:
-                candidate, receipt = provider.synthesize_v2(title=title, evidence=outbound, style=style)
+                from ..reading_metrics import span
+                with span(task_id, "structured"):
+                    candidate, receipt = provider.synthesize_v2(title=title, evidence=outbound, style=style)
             except MediaTaskStoreError as error:
                 # The adapter refused. The INTERNAL diagnostic records the
                 # ACTUAL number of outbound Provider HTTP attempts, so the
@@ -1732,9 +1734,11 @@ class MediaComprehensionService:
         if value.get("schemaVersion") != "v3-media-grounded-comprehension/v2.1":
             raise MediaTaskStoreError("V3510B_PROVIDER_RESPONSE_INVALID", "V2.1 writer requires a V2.1 derivative.", status=500)
         binding = value["binding"]
-        self._publish_semantic_generation(
-            binding["taskId"], binding["taskRevision"], binding["evidenceCatalogSha256"], value
-        )
+        from ..reading_metrics import span
+        with span(binding["taskId"], "publish"):
+            self._publish_semantic_generation(
+                binding["taskId"], binding["taskRevision"], binding["evidenceCatalogSha256"], value
+            )
 
     @staticmethod
     def _atomic_save_grounded(path: Path, value: dict[str, Any]) -> None:

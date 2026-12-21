@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import RLock
 from typing import Any
@@ -23,6 +24,8 @@ from .outline import DeterministicExtractiveOutlineGenerator
 from .task_store import MediaTaskStore, MediaTaskStoreError, TERMINAL_STATES
 from .vision import ExtractedFrame, FrameExtractor, LocalOcrAdapter, VisionMediaBinding
 from .vision.provider_settings import VisionProviderAdapterRegistry, VisionProviderStore
+
+from .reading_metrics import span
 
 
 def _sha256_file(path: Path) -> str:
@@ -327,6 +330,7 @@ class MediaProductMaterializer:
         consent_granted = False
         sandbox_created = False
         published = False
+        vision_pool: ThreadPoolExecutor | None = None
         try:
             for expected, next_state in (
                 ("created", "acquiring"),
@@ -380,10 +384,13 @@ class MediaProductMaterializer:
             # Translate once, before catalog construction, never before that
             # input/output and consumed-WAV binding has been established.
             evidence = self._compact_segments(task_id, self._translated_segments(task_id, segments))
-            for global_timestamp_ms in (
+            frame_timestamps = (
                 imported_timestamps if imported is not None
                 else self._distributed_frame_timestamps(duration_ms)
-            ):
+            )
+
+            def _prepare_frame(global_timestamp_ms: int) -> tuple[Any, str, Any]:
+                """The LOCAL half of ONE frame: frame + local OCR, no network."""
                 self._require_active(task_id)
                 if imported is not None:
                     # The frame IS the receipt entry. No ffmpeg, no media
@@ -411,14 +418,38 @@ class MediaProductMaterializer:
                     local_timestamp_ms = min(global_timestamp_ms, binding.declared_duration_ms - 1)
                 self._require_active(task_id)
                 if imported is None:
-                    frame = extractor.extract(frame_binding, local_timestamp_ms)
+                    with span(task_id, "extraction"):
+                        frame = extractor.extract(frame_binding, local_timestamp_ms)
                 frame_evidence_id = "mev_" + hashlib.sha256(
                     f"{task_id}:selected-frame:{global_timestamp_ms}:{frame.artifact.sha256}".encode()
                 ).hexdigest()[:32]
                 self._require_active(task_id)
-                ocr = ocr_adapter.observe(task_id, frame.artifact)
+                with span(task_id, "ocr"):
+                    ocr = ocr_adapter.observe(task_id, frame.artifact)
+                return frame, frame_evidence_id, ocr
+
+            def _dispatch_vision(selected: SelectedVisionFrame) -> Any:
                 self._require_active(task_id)
-                vision = governed.dispatch(SelectedVisionFrame(
+                with span(task_id, "vision"):
+                    return governed.dispatch(selected)
+
+            # The overlap is bounded to what is SAFE: the next frame is prepared
+            # locally while the previous frame's governed dispatch is in flight.
+            # A preparation that would need a NEW acquisition effect (the
+            # per-section download route) is never advanced ahead of the
+            # in-flight dispatch, so no call is added and a cancellation or a
+            # failure still stops before any further effect.
+            def _prefetch_is_local_only() -> bool:
+                return imported is not None or binding is not None
+
+            # ONE worker: at most ONE governed dispatch is ever in flight, and
+            # the dispatch count stays exactly one per selected frame.
+            vision_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="navia-vision")
+            prepared = _prepare_frame(frame_timestamps[0])
+            for index, global_timestamp_ms in enumerate(frame_timestamps):
+                frame, frame_evidence_id, ocr = prepared
+                self._require_active(task_id)
+                pending = vision_pool.submit(_dispatch_vision, SelectedVisionFrame(
                     task_id,
                     frame_evidence_id,
                     frame.artifact,
@@ -426,23 +457,30 @@ class MediaProductMaterializer:
                     frame.width_px,
                     frame.height_px,
                 ))
+                following = frame_timestamps[index + 1] if index + 1 < len(frame_timestamps) else None
+                if following is not None and _prefetch_is_local_only():
+                    prepared = _prepare_frame(following)
+                # STOP ON FAILURE: the pipeline never advances past a failed
+                # dispatch, and the failing dispatch is awaited, never dropped.
+                vision = pending.result()
                 self._require_active(task_id)
-                frame_evidence = self._typed_evidence(
-                    task_id,
-                    "frame",
-                    global_timestamp_ms,
-                    f"选中画面 {frame.width_px}x{frame.height_px}，内容哈希 {frame.artifact.sha256[:16]}",
-                    len(evidence),
-                )
-                frame_evidence["thumbnailRelativeRef"] = self._persist_frame_thumbnail(
-                    task_id, frame_evidence["evidenceId"], frame.artifact
-                )
-                evidence.append(frame_evidence)
-                ocr_text = " ".join(block.text for block in ocr.blocks).strip() or "本地 OCR 未识别到可用文字"
-                evidence.append(self._typed_evidence(task_id, "ocr_block", global_timestamp_ms, ocr_text, len(evidence)))
-                evidence.append(self._typed_evidence(
-                    task_id, "vision_caption", global_timestamp_ms, vision.caption, len(evidence)
-                ))
+                with span(task_id, "evidence"):
+                    frame_evidence = self._typed_evidence(
+                        task_id,
+                        "frame",
+                        global_timestamp_ms,
+                        f"选中画面 {frame.width_px}x{frame.height_px}，内容哈希 {frame.artifact.sha256[:16]}",
+                        len(evidence),
+                    )
+                    frame_evidence["thumbnailRelativeRef"] = self._persist_frame_thumbnail(
+                        task_id, frame_evidence["evidenceId"], frame.artifact
+                    )
+                    evidence.append(frame_evidence)
+                    ocr_text = " ".join(block.text for block in ocr.blocks).strip() or "本地 OCR 未识别到可用文字"
+                    evidence.append(self._typed_evidence(task_id, "ocr_block", global_timestamp_ms, ocr_text, len(evidence)))
+                    evidence.append(self._typed_evidence(
+                        task_id, "vision_caption", global_timestamp_ms, vision.caption, len(evidence)
+                    ))
             self._require_active(task_id)
             receipt = self._visual_sandbox.cleanup(task_id)
             if receipt["residualCount"] != 0:
@@ -456,14 +494,15 @@ class MediaProductMaterializer:
             source_title = projection.get("sourceTitle")
             if not isinstance(source_title, str) or not source_title.strip():
                 source_title = identity.media_id
-            bundle = self._generator.generate(
-                task_id=task_id,
-                source_identity=source_identity,
-                revision=task["revision"] + 1,
-                source_title=source_title.strip()[:240],
-                evidence=evidence,
-                state="ready",
-            )
+            with span(task_id, "outline"):
+                bundle = self._generator.generate(
+                    task_id=task_id,
+                    source_identity=source_identity,
+                    revision=task["revision"] + 1,
+                    source_title=source_title.strip()[:240],
+                    evidence=evidence,
+                    state="ready",
+                )
             self._store.commit_terminal(
                 bundle,
                 expected_revision=task["revision"],
@@ -485,6 +524,10 @@ class MediaProductMaterializer:
             code = str(getattr(error, "code", "VISUAL_EVIDENCE_UNAVAILABLE"))
             raise MediaTaskStoreError(code, "Visual evidence materialization failed.", status=502) from error
         finally:
+            # QUIESCE FIRST: every in-flight governed dispatch is drained
+            # BEFORE the consent is revoked and the sandbox is cleaned up.
+            if vision_pool is not None:
+                vision_pool.shutdown(wait=True)
             if consent_granted:
                 try:
                     self._vision_consent.revoke(task_id)

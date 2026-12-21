@@ -1447,9 +1447,15 @@ export type ReadingPreference = {
   providerConfigSha256: string | null;
 };
 
+export async function queueReading(taskId: string, revision: number, digest: string): Promise<void> {
+  await privilegedMediaJson(`/v1/media/tasks/${encodeURIComponent(taskId)}/comprehension/queue`, "POST",
+    {expectedRevision: revision, providerConfigSha256: digest});
+}
+
 export function runtimeReadingPreference(update?: ReadingPreference) {
   return privilegedMediaJson<{
     preference: ReadingPreference & {configured: boolean};
+    configuration?: "available" | "missing" | "unverified";
     recipient: MediaSynthesisStatus["recipient"];
   }>("/v1/media/automatic-reading", update ? "PATCH" : "GET", update);
 }

@@ -45,9 +45,11 @@ class AutomaticReading:
 
     def __init__(
         self, root: Path, service: MediaComprehensionService, *, extension_origin: str | None = None,
+        on_published=None,
     ) -> None:
         self._root = Path(root)
         self._service = service
+        self._on_published = on_published
         self._origin = verified_extension_origin(extension_origin) or verified_extension_origin(
             os.environ.get(EXTENSION_ORIGIN_ENV)
         )
@@ -195,7 +197,13 @@ class AutomaticReading:
                 self._worker = threading.Thread(
                     target=self._run, name="navia-automatic-reading", daemon=True,
                 )
-                self._worker.start()
+                try:
+                    self._worker.start()
+                except RuntimeError:
+                    self._worker = None
+                    self._queue.pop()
+                    self._pending.discard(key)
+                    return False
             self._condition.notify_all()
         return True
 
@@ -235,6 +243,8 @@ class AutomaticReading:
                 task_id, revision, True, "structured",
                 automatic=True, provider_config_sha256=digest,
             )
+            if self._on_published:
+                self._on_published(task_id, revision)
         except Exception:  # noqa: BLE001 - one attempt, no replay
             return
 

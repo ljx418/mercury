@@ -11,6 +11,40 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 .pair img{height:100%;object-fit:cover;object-position:right}
 @media(max-width:650px){.pair{grid-template-columns:1fr}.pair img{max-width:none}}
 </style>
+<style>
+.lane{display:grid;grid-template-columns:105px 1fr;margin:5px 0;font-size:14px}
+.lane div{position:relative;background:#e2eae7}.lane i{position:absolute;height:100%;box-shadow:inset -1px 0 white}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #c2d9d2;text-align:left;padding:9px 4px}
+.wide img{max-width:none}summary{cursor:pointer;color:#066457}
+</style>
+<small>NAVIA　/　UX005C.1　/　2026-12-21</small>
+<h1>自动理解可选，先确认再付费</h1>
+<p><strong>当前体验版</strong> · 伴侣已重启，Chrome 仍需在 <code>chrome://extensions</code> 点 Navia 重新加载，再关闭旧详情、刷新视频页。沿用 <code>C:\workSpace\navia\dist\navia-ux005\chrome-mv3</code>，无需换 ID。诊断页两端均应显示 UX005C.1，清单版本仍为 0.1.0。旧目录同级 pre-ux005c-backup；回滚时保留当前目录，换回备份并重载。</p>
+<ol><li>从<a href="https://www.bilibili.com/video/BV1DhmdzLEDf/">指定视频</a>点击悬浮 N 或工具栏 N，再点「查看详情」。核对两处结论、5:30 配图及 8 章。</li>
+<li>新配置显示「自动结构化理解 · 待授权」。明确的手动和本地偏好仍保留，无法判断的旧手动值需要一次选择。未验证模型时仍可选自动并进入设置。</li>
+<li>点「启用自动理解」检查接收方，确认才会启用。新分析任务本地证据就绪后由伴侣调度，当前可生成任务也可能收费；已发布的无需再生成。改为每次确认或仅本地可停止后续自动生成。本轮未代为同意。</li></ol>
+<a class="wide" href="c-consent.png"><img alt="详情首次授权，尚未同意" src="c-consent.png"></a>
+<h2>实机回读 · 同一任务 v7</h2>
+<p>旧受管进程早于代码更新，健康检查虽正常，却没有 readingBuild 且自动接口返回 404；旧界面又用缺失的接收方禁用选项。重启加载新源码后，实际会话 GET 200，配置可用，MiniMax-M3；configured=false 表示没有持久选择，不是主动选择每次确认。旧截图出现时的发布时序无法追溯。</p>
+<p>隔离 Chromium 经真实本机伴侣访问两个公开视频主文档，只读已有结果，不播放媒体。左为页内浮窗，右为原生侧栏；已检查首条关闭重开及切换视频。不是用户正在使用的 Windows Chrome 会话。点击图看原尺寸。</p>
+<div class="pair"><figure><a href="c-float.png"><img src="c-float.png" alt="悬浮 N"></a><figcaption>悬浮 N</figcaption></figure><figure><a href="c-side.png"><img src="c-side.png" alt="工具栏 N"></a><figcaption>工具栏 N</figcaption></figure></div>
+<p>简报要点：作者质疑用单个企业替代军工体系的叙事，通过电磁弹射路线与舰机适配讨论体系能力。能交代比较对象及主张；具体技术论据仍需回看片段，未独立验证事实。</p>
+<a class="wide" href="c-detail.png"><img alt="八章详情与重点速览" src="c-detail.png"></a>
+<details><summary>切换到 BV1na436NENB · 网贷与印度市场，18:49 画面</summary><div class="pair"><img src="c-finance.png" alt="浮窗"><img src="c-finance-side.png" alt="侧栏"></div></details>
+<h2>性能证据</h2>
+<table><tr><th>区间</th><th>之前</th><th>本轮</th></tr>
+<tr><td>获取及转写 / 画面与本地大纲 / 综合理解</td><td>第二条历史约 96 / 68 / 36 秒</td><td>未重跑，非单模块计时</td></tr>
+<tr><td>身份 / 查已有结果 / 简报获取</td><td>无同口径数据</td><td>第一条 3 / 21.9 / 33.3 ms；第二条 2.3 / 26.7 / 44.5 ms（浮窗单次记录，非点击到可读）</td></tr>
+<tr><td>合成 8 帧视觉阶段</td><td>9001b3d：3719 ms，探测 8 次</td><td>2000 ms，探测 1 次，25 个证据 ID 顺序一致</td></tr></table>
+<p>同一 480 秒、640×360、1 fps 合成视频，真实 FFmpeg；OCR 和视觉每帧分别模拟 40、210 ms。两版均处理 8 帧。下图为新版实测区间，0 至 2000 ms；不能外推真实提速。</p>
+<div class="lane"><b>抽帧与绑定</b><div><i title="帧 1 · 0 ms 起，持续 187.58 ms" style="left:0%;width:9.379000000000001%;background:#147266"></i><i title="帧 2 · 229.66 ms 起，持续 114.35 ms" style="left:11.483%;width:5.717499999999999%;background:#147266"></i><i title="帧 3 · 440.78 ms 起，持续 126.86 ms" style="left:22.038999999999998%;width:6.343%;background:#147266"></i><i title="帧 4 · 652 ms 起，持续 110.64 ms" style="left:32.6%;width:5.532%;background:#147266"></i><i title="帧 5 · 863.08 ms 起，持续 148.65 ms" style="left:43.154%;width:7.4325%;background:#147266"></i><i title="帧 6 · 1074.19 ms 起，持续 110.41 ms" style="left:53.709500000000006%;width:5.5205%;background:#147266"></i><i title="帧 7 · 1285.34 ms 起，持续 102.63 ms" style="left:64.267%;width:5.1315%;background:#147266"></i><i title="帧 8 · 1496.85 ms 起，持续 121.41 ms" style="left:74.8425%;width:6.0705%;background:#147266"></i></div></div>
+<div class="lane"><b>OCR 模拟</b><div><i title="帧 1 · 187.7 ms 起，持续 41.26 ms" style="left:9.385%;width:2.0629999999999997%;background:#a15a20"></i><i title="帧 2 · 344.12 ms 起，持续 40.11 ms" style="left:17.206%;width:2.0055%;background:#a15a20"></i><i title="帧 3 · 567.75 ms 起，持续 40.08 ms" style="left:28.3875%;width:2.004%;background:#a15a20"></i><i title="帧 4 · 762.76 ms 起，持续 40.11 ms" style="left:38.138%;width:2.0055%;background:#a15a20"></i><i title="帧 5 · 1011.87 ms 起，持续 40.1 ms" style="left:50.5935%;width:2.005%;background:#a15a20"></i><i title="帧 6 · 1184.74 ms 起，持续 40.09 ms" style="left:59.237%;width:2.0045%;background:#a15a20"></i><i title="帧 7 · 1388.08 ms 起，持续 40.29 ms" style="left:69.404%;width:2.0145%;background:#a15a20"></i><i title="帧 8 · 1618.37 ms 起，持续 40.09 ms" style="left:80.9185%;width:2.0045%;background:#a15a20"></i></div></div>
+<div class="lane"><b>视觉模拟</b><div><i title="帧 1 · 229.57 ms 起，持续 210.09 ms" style="left:11.4785%;width:10.5045%;background:#4668a4"></i><i title="帧 2 · 441.14 ms 起，持续 210.17 ms" style="left:22.057%;width:10.5085%;background:#4668a4"></i><i title="帧 3 · 652.27 ms 起，持续 210.13 ms" style="left:32.6135%;width:10.506499999999999%;background:#4668a4"></i><i title="帧 4 · 863.27 ms 起，持续 210.09 ms" style="left:43.1635%;width:10.5045%;background:#4668a4"></i><i title="帧 5 · 1074.55 ms 起，持续 210.09 ms" style="left:53.7275%;width:10.5045%;background:#4668a4"></i><i title="帧 6 · 1285.71 ms 起，持续 210.29 ms" style="left:64.2855%;width:10.5145%;background:#4668a4"></i><i title="帧 7 · 1497.16 ms 起，持续 210.13 ms" style="left:74.858%;width:10.506499999999999%;background:#4668a4"></i><i title="帧 8 · 1708 ms 起，持续 210.1 ms" style="left:85.4%;width:10.504999999999999%;background:#4668a4"></i></div></div>
+<p>上一帧等待视觉结果时，本地准备下一帧。每次仅一个视觉请求在途，分段下载不预取。转写结束时间决定抽帧点，故暂不与音频并跑；分章共享请求账本、回执和预算，未开启多路模型并发。简报复用已发布理解。暂未实施批量解码、模型跨任务常驻。</p>
+<p>新增内存计时按任务保留墙钟和线程 CPU 时间，不等于 GPU 或子进程 CPU。RTX 4090 空闲观察：可用 20317 MiB，利用率 7%；上次转写设备记录 cuda，不能归属指定两条。初始化、VAD、推理、回退、峰值、网络与队列分项耗时未知。未新增真实媒体、图谱、DSH 或付费请求，新增模型费用 0；历史费用未知。</p>
+<h2>验收边界</h2>
+<p>前端 32 项，后端 26 个不同定向用例，类型检查及构建通过。隔离接口验证授权、撤销、现有任务入队及新证据后台调度，使用模拟模型。两条均已发布，未复刻新视频冷启动、真实后台生成及多窗口实时更新，不能判定 120 秒目标或质量提升。下一步需尚未生成的合法样本，或单独批准重新获取材料并确认剩余额度，不清除历史、不重置计数。</p>
+<details><summary>历史版本记录（下方路径、版本与说明仅供回溯）</summary>
 <small>NAVIA　/　UX005B.1　/　2026-12-21</small>
 <h1>视频理解发布后，两个入口读到同一份核心观点</h1>
 <p><a href="#start">升级与首次授权</a> · <a href="#timings">处理与恢复耗时</a> · <a href="#old">历史 UX005-A 与 DSH 记录</a></p>
@@ -61,4 +95,5 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 <p>本轮扩展：高亮与简报 21 项、展示与引用 19 项通过。无头 Chrome 340px 下模拟本地任务与已存画面，测试引用、回答、时间戳、放大及切换。没有留存帧时不重新解码，真实用户视频未测。</p>
 <p>DSH：安装和协议测试、隔离真实 TUI /mcp 检查与当前用户配置投影已核对；个人 TUI 有既有 tool-ralph 警告，Web 原配置档格式异常，未改动。本轮未发起 DSH 或产品模型对话，未测模型主动调用。手动启用的非 DSH 后端不在本次范围。</p>
 <p>分工：MiniMax M4 负责提要、简报组件与协议，首轮由独立 M4 复核；Antigravity 提供窄窗设计建议。Codex 负责侧栏、已生成帧接线、安装、构建和验收。下一轮先根据反馈修正简报密度与证据选择，再评估真实配对。</p>
+</details>
 </html>

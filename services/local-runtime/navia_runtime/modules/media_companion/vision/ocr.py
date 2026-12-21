@@ -157,7 +157,9 @@ class LocalOcrAdapter:
             raise LocalOcrError("OCR_FAILED", "OCR frame is not a valid image.")
 
         if self._engine is None:
-            self._engine = self._create_engine()
+            from ..reading_metrics import span
+            with span(task_id, "ocr_init"):
+                self._engine = self._create_engine()
         try:
             result = self._engine(image)
             blocks = self._normalize_result(result, image.shape[1], image.shape[0])

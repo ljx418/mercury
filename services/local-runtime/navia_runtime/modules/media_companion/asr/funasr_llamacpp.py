@@ -150,7 +150,9 @@ class FunAsrLlamaCppProviderAdapter:
                     "--srt",
                 ),
             )
-            return self._host.run(spec, timeout=remaining, cancel_event=cancel_event)
+            from ..reading_metrics import span
+            with span(audio.task_id, "asr_native_cuda" if use_cuda else "asr_native_cpu"):
+                return self._host.run(spec, timeout=remaining, cancel_event=cancel_event)
 
         try:
             result = run(cuda, timeout)

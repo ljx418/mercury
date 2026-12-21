@@ -722,7 +722,9 @@ function App() {
       const key = "navia.read-only.tab." + tab.id;
       const expected = restore ? (await chrome.storage.session.get(key))[key] : null;
       if (!current() || (restore && !expected)) return;
+      const started = performance.now();
       const source = mediaSourceIdentity(await collectCurrentMediaContext());
+      performance.measure("navia:identity", {start: started});
       if (!current() || (restore && expected !== source)) return;
       const { authority } = await getMediaSourceAuthority(source);
       if (!current()) return;
@@ -734,6 +736,7 @@ function App() {
         return;
       }
       const detail = await getMediaOutlineTask(authority.taskId);
+      performance.measure("navia:read-existing", {start: started});
       if (!current()) return;
       if (detail.taskId !== authority.taskId || detail.sourceIdentity !== source || !detail.projections?.outline) {
         setHistoryNote("结果与当前视频不匹配。");
@@ -2807,6 +2810,21 @@ function App() {
                 }} />
               </div>
             ) : null}
+            {!briefTask && mediaOutlineState === "materializing" &&
+              mediaTaskAuthority.projection?.state === "succeeded" &&
+              mediaTaskAuthority.projection.taskId === activeMediaTaskId &&
+              mediaTaskAuthority.projection.sourceIdentity === mediaAcquisitionSourceIdentity &&
+              mediaTaskAuthority.projection.segments.length > 0 && (
+                <section className="reading-brief" key={activeMediaTaskId}>
+                  <strong role="status">转写已就绪，正在整理图文证据</strong>
+                  <details className="reading-brief-local">
+                    <summary>先读转写 · 尚未生成核心观点</summary>
+                    <div style={{maxHeight: "32vh", overflowY: "auto"}}>
+                      {mediaTaskAuthority.projection.segments.map(s => <p key={s.segmentId}>{s.text}</p>)}
+                    </div>
+                  </details>
+                </section>
+              )}
             {briefTask
               ? <ReadingBrief key={briefKey} task={briefTask}
                   onOpen={() => void chrome.tabs.create({ url: chrome.runtime.getURL(`workspace.html#/media/tasks/${briefTask.taskId}`) })}
@@ -3085,8 +3103,8 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h2>运行诊断</h2>
-                <p className="muted">扩展 UX005B.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
-                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005B.1" &&
+                <p className="muted">扩展 UX005C.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005C.1" &&
                   <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>

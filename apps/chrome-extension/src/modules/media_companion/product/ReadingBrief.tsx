@@ -26,7 +26,7 @@ type FrameState = { identity: string; url: string | null; timestampStartMs: numb
 type SemanticProjection = NonNullable<ReturnType<typeof currentSemanticProjection>>;
 
 /** The read interval while the surface is visible and nothing semantic is published. */
-const PENDING_REFRESH_MS = 5000;
+const PENDING_REFRESH_MS = 2500;
 
 /**
  * The retained frames of ONE semantic projection, in reading order: the
@@ -98,11 +98,12 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     let active = true;
     let serial = 0;
     let timer: number | undefined;
-    let remaining = 60;
+    let remaining = 120;
     const read = async () => {
       const id = ++serial;
       window.clearTimeout(timer);
       try {
+        const started = performance.now();
         const next = await getMediaDisplayWorkspace(task.taskId);
         if (!active || id !== serial) return;
         const fallback = next.semanticState === "legacy_readonly"
@@ -111,6 +112,10 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
         setOffline(false);
         setWorkspace(next);
         setLegacy(fallback);
+        if (typeof performance.measure === "function") {
+          performance.clearMeasures("navia:brief-fetch");
+          performance.measure("navia:brief-fetch", {start: started});
+        }
         if (currentSemanticProjection(next, task) || legacyBrief(fallback, task)) return;
         const state = await getMediaSynthesisStatus(task.taskId, task.revision);
         if (!active || id !== serial) return;

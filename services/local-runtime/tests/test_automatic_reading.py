@@ -232,7 +232,8 @@ def test_no_historical_sweep_of_other_revisions(tmp_path: Path):
     assert reading.busy() is False
 
 
-def test_consent_to_materialization_without_open_detail(tmp_path, monkeypatch):
+@pytest.mark.parametrize("existing", [False, True])
+def test_consent_to_materialization_without_open_detail(tmp_path, monkeypatch, existing):
     from fastapi.testclient import TestClient
     import navia_runtime.app as runtime
 
@@ -249,14 +250,21 @@ def test_consent_to_materialization_without_open_detail(tmp_path, monkeypatch):
     client.headers["Authorization"] = "Bearer " + session.json()["data"]["token"]
     path = "/v1/media/automatic-reading"
     action = f"/v1/media/outline-tasks/{TASK}/materialize"
+    payload = {"automaticRecipient": DIGEST}
+    if existing:
+        action = f"/v1/media/tasks/{TASK}/comprehension/queue"
+        payload = {"expectedRevision": 3, "providerConfigSha256": DIGEST}
+        assert client.post(action, json=payload).status_code == 403
     assert client.get(path).json()["data"]["preference"]["configured"] is False
     assert client.patch(path, json={"mode": "auto", "providerConfigSha256": DIGEST}).status_code == 403
     client.headers["Origin"] = ORIGIN
     assert client.patch(path, json={"mode": "auto", "providerConfigSha256": DIGEST}).status_code == 200
-    assert client.post(action, json={"automaticRecipient": DIGEST}).status_code == 200
+    if existing:
+        assert client.post(action, json={**payload, "providerConfigSha256": OTHER_DIGEST}).status_code == 409
+    assert client.post(action, json=payload).status_code == 200
     settle(reading)
     assert len(service.synthesize_calls) == 1
     assert client.patch(path, json={"mode": "local", "providerConfigSha256": None}).status_code == 200
-    assert client.post(action, json={"automaticRecipient": DIGEST}).status_code == 200
+    assert client.post(action, json=payload).status_code == (409 if existing else 200)
     settle(reading)
     assert len(service.synthesize_calls) == 1

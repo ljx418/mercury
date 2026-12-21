@@ -341,7 +341,7 @@ describe("the chapter display generation", () => {
     return root;
   };
   const requestGeneration = async () => {
-    const opener = host.querySelector("[data-testid='media-quality-control'] button");
+    const opener = host.querySelector("[data-testid='media-quality-control'] > button");
     expect(opener).not.toBeNull();
     await act(async () => { opener!.dispatchEvent(new MouseEvent("click", { bubbles: true })); await flush(); });
     const confirm = [...host.querySelectorAll("button")].find((button) => button.textContent?.includes("允许并生成"));
@@ -530,7 +530,7 @@ describe("the chapter display generation", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     const control = host.querySelector("[data-testid='media-quality-control']");
-    const opener = control?.querySelector("button");
+    const opener = control?.querySelector(":scope > button");
     await act(async () => {
       opener!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -567,7 +567,7 @@ describe("the chapter display generation", () => {
     // The synthesis asks for ONE display generation.
     const control = host.querySelector("[data-testid='media-quality-control']");
     expect(control).toBeTruthy();
-    const opener = control?.querySelector("button");
+    const opener = control?.querySelector(":scope > button");
     expect(opener).toBeTruthy();
     await act(async () => {
       opener!.dispatchEvent(new MouseEvent("click", { bubbles: true }));

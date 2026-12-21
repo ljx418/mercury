@@ -115,6 +115,7 @@ from navia_runtime.modules.media_companion.transcript_projection import MediaTra
 from navia_runtime.modules.media_companion.task_store import MediaTaskStore, MediaTaskStoreError
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
 from navia_runtime.modules.media_companion.comprehension.automatic import AutomaticReading
+from navia_runtime.modules.media_companion.reading_metrics import timings
 from navia_runtime.modules.media_companion.product_services import MediaAskService, MediaExportService
 from navia_runtime.modules.media_companion.media_cache import MediaCacheError, MediaDownloadCache
 from navia_runtime.modules.media_companion.display_representation.contracts import (
@@ -875,7 +876,8 @@ media_comprehension_service = MediaComprehensionService(
     input_authority=media_input_authority,
     storage_accountant=media_display_storage,
 )
-automatic_reading = AutomaticReading(default_db_path().parent / "reading", media_comprehension_service)
+automatic_reading = AutomaticReading(default_db_path().parent / "reading", media_comprehension_service,
+                                     on_published=media_ask_service.invalidate)
 media_display_service = DisplayRepresentationService(
     store=media_outline_task_store,
     accountant=media_display_storage,
@@ -1208,7 +1210,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
-            "readingBuild": "UX005B.1",
+            "readingBuild": "UX005C.1",
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -2185,8 +2187,13 @@ async def reading_preference(request: Request):
             if not isinstance(body, dict) or set(body) != {"mode", "providerConfigSha256"}:
                 raise ValueError()
             await run_in_threadpool(automatic_reading.set, body["mode"], body["providerConfigSha256"])
+        recipient = await run_in_threadpool(media_comprehension_service._synthesis_recipient)
+        configuration = "available"
+        if not recipient:
+            selected = (settings_store.get_settings().get("chatProvider") or {}).get("llmProviderId")
+            configuration = "unverified" if selected or vision_provider_store.selected_provider_id() else "missing"
         return JSONResponse(content=success({"preference": automatic_reading.get(),
-            "recipient": media_comprehension_service._synthesis_recipient()},
+            "recipient": recipient, "configuration": configuration},
             request_id=request.headers.get("x-request-id")), headers={"Cache-Control": "no-store"})
     except (ValueError, OSError):
         return media_outline_error_response(MediaTaskStoreError(
@@ -2211,6 +2218,31 @@ def schedule_reading(task, digest):
         automatic_reading.schedule(task["taskId"], task["revision"], expected_digest=digest)
 
 
+@app.post("/v1/media/tasks/{task_id}/comprehension/queue")
+async def queue_reading(task_id: str, request: Request):
+    """Explicit opt-in on an existing task. The client never owns generation."""
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    body = await request_json_or_empty(request)
+    revision = body.get("expectedRevision")
+    digest = body.get("providerConfigSha256")
+    if (not automatic_reading.extension_origin or request.headers.get("origin") != automatic_reading.extension_origin
+            or set(body) != {"expectedRevision", "providerConfigSha256"} or type(revision) is not int
+            or not isinstance(digest, str) or len(digest) != 64):
+        return media_credential_error_response(MediaCredentialFailure("V3_MEDIA_RUNTIME_ORIGIN_MISMATCH", 403))
+    try:
+        status = await run_in_threadpool(media_comprehension_service.synthesis_status, task_id, revision)
+        if status["state"] == "eligible":
+            accepted = await run_in_threadpool(automatic_reading.schedule, task_id, revision, expected_digest=digest)
+            if not accepted and not automatic_reading.pending(task_id, revision):
+                raise MediaTaskStoreError("V3510B_CONSENT_REQUIRED", "请核对理解授权。", status=409)
+        return JSONResponse(content=success({"queued": automatic_reading.pending(task_id, revision)},
+                            request_id=request.headers.get("x-request-id")), headers={"Cache-Control": "no-store"})
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+
+
 @app.get("/v1/media/tasks/{task_id}/comprehension/synthesis-status")
 def media_synthesis_status(task_id: str, revision: int, request: Request):
     denied = authenticate_media_outline_request(request)
@@ -2220,7 +2252,7 @@ def media_synthesis_status(task_id: str, revision: int, request: Request):
         media_outline_task_store.require_current_authority(task_id)
         status = ({"state": "pending", "recipient": None} if automatic_reading.pending(task_id, revision)
                   else media_comprehension_service.synthesis_status(task_id, revision))
-        return JSONResponse(content=success({"status": status}, request_id=request.headers.get("x-request-id")),
+        return JSONResponse(content=success({"status": status, "timings": timings(task_id)}, request_id=request.headers.get("x-request-id")),
                             headers={"Cache-Control": "no-store"})
     except MediaTaskStoreError as error:
         return media_outline_error_response(error, request)

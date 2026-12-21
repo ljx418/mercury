@@ -663,7 +663,9 @@ class YtDlpMediaDownloader:
                         task_id, identity, Path(raw), str(entry["contentSha256"]),
                         int(entry["byteLength"]), context_access,
                     )
-            audio_pts = self._extract_audio(raw, wav_path, task_id)
+            from ...reading_metrics import span
+            with span(task_id, "audio_extract"):
+                audio_pts = self._extract_audio(raw, wav_path, task_id)
             with wave.open(str(wav_path), "rb") as reader:
                 duration_seconds = reader.getnframes() / reader.getframerate()
             artifact = self._sandbox.publish_private_temp(task_id, "audio", wav_path)
@@ -1952,7 +1954,9 @@ class YtDlpMediaDownloader:
                 producer_trace=producer_trace,
             )
 
-        result = self._media_cache.get_or_create(source_identity, download)
+        from ...reading_metrics import span
+        with span(task_id, "video_cache_or_fetch"):
+            result = self._media_cache.get_or_create(source_identity, download)
         # GC-B6B-SOURCE-READINESS-REPAIR: the ACTUAL creation predicate is
         # recorded HERE, where it is really evaluated.  The pending proof's
         # absence is never one undifferentiated code: the lineage and the

@@ -2490,11 +2490,13 @@ class MiniMaxGroundedSynthesisProvider:
         for attempt in range(3):
             self._guard_request_budget()
             try:
-                return self._complete_once(
-                    user_payload,
-                    system_prompt=system_prompt,
-                    temperature=temperature,
-                )
+                from ..reading_metrics import span
+                with span(None, "global_request" if "chunkCandidates" in user_payload else "synthesis_request"):
+                    return self._complete_once(
+                        user_payload,
+                        system_prompt=system_prompt,
+                        temperature=temperature,
+                    )
             except MediaTaskStoreError as error:
                 last_error = error
                 if error.code not in {"V352_SYNTHESIS_RESPONSE_INVALID", "V352_SYNTHESIS_TIMEOUT"} or attempt == 2:

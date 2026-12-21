@@ -11,8 +11,26 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 .pair img{height:100%;object-fit:cover;object-position:right}
 @media(max-width:650px){.pair{grid-template-columns:1fr}.pair img{max-width:none}}
 </style>
-<small>NAVIA　/　UX005　·　A + S1　/　2026-12-21</small>
-<h1>先看一句简报，再决定要不要细读</h1>
+<small>NAVIA　/　UX005B.1　/　2026-12-21</small>
+<h1>视频理解发布后，两个入口读到同一份核心观点</h1>
+<p><a href="#start">升级与首次授权</a> · <a href="#timings">处理与恢复耗时</a> · <a href="#old">历史 UX005-A 与 DSH 记录</a></p>
+<p>验证对象：<a href="https://www.bilibili.com/video/BV1na436NENB/">BV1na436NENB</a> 第一集，第 7 版。隔离 Chromium 实点网页 N 和工具栏 N，访问公开视频主文档与本机已有结果，未播放视频、未加载第三方资源。以下截图仅保留扩展区域，点击查看原尺寸。</p>
+<blockquote><strong>实际简报</strong>：视频先质疑网传亏损数字，再追溯中资网贷赴印扩张、套贷催收与监管收紧，最终归因于制度不适配及潜在资金出境，但案例与统计多未经独立核验。</blockquote>
+<p>这段简报区分了传闻与作者解释，保留不确定性，优于把开场数字直接当结论。不过对具体监管措施的说明仍偏短。复用原文，不增加调用。按画面文字和描述与观点、章节的重合度排序，本例从 9:24 的商品画面变为 18:49 的《数字借贷指南》，不是逐帧人工审核。</p>
+<section><figure><figcaption>视频页浮窗</figcaption><a href="b-ff.png"><img src="b-ff.png" alt="视频页浮窗"></a></figure><figure><figcaption>原生侧栏</figcaption><a href="b-ss.png"><img src="b-ss.png" alt="原生侧栏"></a></figure><figure><figcaption>画面放大</figcaption><a href="b-zoom.png"><img src="b-zoom.png" alt="画面放大"></a></figure><figure><figcaption>浮窗引用</figcaption><a href="b-fq.png"><img src="b-fq.png" alt="浮窗引用"></a></figure><figure><figcaption>侧栏引用</figcaption><a href="b-sq.png"><img src="b-sq.png" alt="侧栏引用"></a></figure><figure><figcaption>侧栏重开</figcaption><a href="b-sr2.png"><img src="b-sr2.png" alt="侧栏重开"></a></figure></section>
+<p>其他截图：<a href="b-fr.png">浮窗返回</a> · <a href="b-fr2.png">浮窗重开</a> · <a href="b-sr.png">侧栏返回</a> · <a href="b-sd.png">侧栏进入详情</a> · <a href="b-dd.png">浮窗进入详情</a></p>
+<h2>同一任务的结构化大纲</h2><a href="b-outline.png"><img src="b-outline.png" alt="第七版结构化大纲与章节证据"></a>
+<p>原详情能读取历史理解，但聊天只认新版展示绑定。新版遇到 legacy_readonly 才走原有只读理解接口，核对任务、来源、修订、章节、摘要及证据归属，不签发新的展示权限。有效结果优先于本地摘录；广播、可见性、焦点和有限轮询只用于刷新。</p>
+<h2 id="timings">时间和消耗</h2>
+<p>历史时间线（北京时间）：11:26:54 缓存记录至 11:28:30 大纲任务约 96 秒，再至 11:29:38 本地就绪约 68 秒。26 段转写、8 帧、8 组 OCR 和 8 组视觉描述。11:49:30 至 11:50:06 合成和发布约 36 秒。中间约 20 分钟不能算入推理。历史缺少下载、音频、VAD、ASR、解码、OCR、视觉和写盘各自计时，不推算加速比例。</p>
+<p>ASR 最近完成设备 CUDA，无回退原因，状态文件修改时间 11:28:30；不是逐任务 GPU 利用率记录。原有 3 条终态合成发送记录，不等于三笔扣费。历史总价未知；本轮未追加模型请求、图谱或下载。日常目录实测，已运行伴侣下从点击至图片可读：浮窗保留页面再展开约 28 ms，原生侧栏关闭重开约 1.15 s，单次观察，非冷启动。</p>
+<h2 id="start">在 Chrome 体验</h2>
+<ol><li>等当前任务结束，从 Windows 托盘安全退出 Navia。到 <code>chrome://extensions</code> 重新加载 Navia，刷新视频页，点击工具栏 N 唤起伴侣。无需卸载或重新配对。</li>
+<li>唯一推荐目录 <code>C:\workspace\navia\dist\navia-ux005\chrome-mv3</code>；旧扩展已备份至同级 pre-ux005b-backup。诊断页核对扩展和伴侣均显示 UX005B.1。截图来自新版扩展和升级前仍在运行的伴侣，因此详情中有升级提示。</li>
+<li>打开指定视频，两种入口分别核对核心观点、画面、引用追问和详情。没有开启采集时可点“只读已有结果”，只在同一浏览器会话内记住该标签页的只读选择，不授予下载权限。</li>
+<li>在详情检查接收方和费用，选择“启用自动理解”。授权后新任务在本地证据完成时交给伴侣后台处理。旧版仅页面授权可选择“启用后台自动理解”。选择每次确认或仅本地停止后续自动处理。配置变化需重新核对。已有结果无需更新；不要为验证点“更换结果风格”。</li></ol>
+<p>定向：前端自动理解与展示 28 项、后端自动理解 17 项（含隔离接口和模拟模型），项目 typecheck 与构建通过。双入口真实回读、返回、引用和重开已测；未发送追问、未重跑付费理解，未实测新模型发布时跨窗口实时切换或 Windows 用户原配置冷启动。等待时应能查看本地证据，不应把转写显示为最终结论。</p>
+<h2 id="old">历史记录 · UX005-A 与 S1</h2>
 <p><a href="#start">加载本轮构建</a> · 对同一个已有结果的视频，分别点网页 N 和工具栏 N。两端都应在聊天里完成预览与引用，只有查看详情才切换到工作台。</p>
 <h2>浮窗与原生侧栏对照</h2>
 <p>点击图片看全屏原图。隔离 Chromium 实际点击两个入口，下面的对照构建模拟了连接、任务、就绪状态和截图数据；不代表 Windows 实机连接、真实视频取帧或模型回复已通过。</p>
@@ -30,10 +48,7 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 <section><figure><figcaption>01　本地摘要、关键帧与高亮</figcaption><img src="quote.png" alt="引用简报并提问"></figure>
 <figure><figcaption>02　聊天区内原位回答</figcaption><img src="inline-answer.png" alt="示例回答与时间点"></figure>
 <figure><figcaption>03　点击画面，Esc 退出</figcaption><img src="frame.png" alt="画面放大预览"></figure></section>
-<h2 id="start">在 Chrome 体验</h2>
-<p>本轮补丁：先在托盘安全退出空闲伴侣，重新启动使后端生效。两端未理解的视频应显示“转写摘录”和“查看与理解”，上方对照图是上一版文案。优先打开历史任务，检查时间戳和画面。首次在详情中选择“自动结构化理解”，核对模型与费用后确认；之后打开符合条件的新任务才会按偏好生成，不保证打开瞬间完成。已有结果回到聊天后显示“核心观点”。</p>
-<p>本轮新增及相关定向测试：前端 27 项，后端 6 项通过。没有用用户视频重新发起推理。</p>
-<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\reading\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
+<h2>上一版交互检查项</h2>
 <ol><li>优先选已有结果的视频，核对侧栏与浮窗是否只见简报。仅手动展开“任务与设置”查历史和配置。请勿为看样例重新分析视频。</li>
 <li>双击正文、按 Enter 或点“查看详情”，应打开同一任务。点“追问视频”后，输入区显示引用条，提交后答案直接显示在聊天中；点击 × 退出引用模式，恢复普通草稿。真实分析或发送仍受原有权限与费用规则约束。</li>
 <li>切换分集，核对上一集的简报与画面消失。无截图时读文字，不补生成。留意是否遗漏理解结论所需的前提。</li></ol>

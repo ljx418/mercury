@@ -1,4 +1,5 @@
-import type { MediaTranscriptProjection } from "../../../runtimeClient";
+import { useEffect, useState } from "react";
+import { getAsrSettings, type AsrSelection, type MediaTranscriptProjection } from "../../../runtimeClient";
 
 const LABELS: Record<MediaTranscriptProjection["state"], string> = {
   created: "任务已创建",
@@ -15,21 +16,46 @@ const LABELS: Record<MediaTranscriptProjection["state"], string> = {
   cancelled: "任务已取消"
 };
 
+const UNREPORTED = "Runtime 未上报";
+
+function formatMiB(bytes: number | null | undefined): string {
+  return typeof bytes === "number" && Number.isFinite(bytes)
+    ? `${Math.ceil(bytes / 1024 / 1024)} MiB`
+    : UNREPORTED;
+}
+
+/**
+ * 只在本地 ASR 任务进入终态后读取一次 Runtime 的 ASR 设置，用于说明
+ * “上一次已完成的转写”使用的设备与降级情况。它不描述当前任务，也不轮询。
+ */
+function useLastCompletedAsrSelection(enabled: boolean, taskId: string) {
+  const [selection, setSelection] = useState<AsrSelection | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    void getAsrSettings()
+      .then((next) => { if (active) setSelection(next); })
+      .catch(() => { if (active) setSelection(null); });
+    return () => { active = false; };
+  }, [enabled, taskId]);
+  return selection;
+}
+
 export function MediaAcquisitionProgress({ projection }: { projection: MediaTranscriptProjection }) {
   const localAsr = projection.route === "credentialed_media_asr" || projection.route === "trusted_tab_capture_asr";
-  const memoryMiB = projection.resources?.memoryLimitBytes
-    ? Math.ceil(projection.resources.memoryLimitBytes / 1024 / 1024)
-    : 8192;
-  const diskMiB = projection.resources?.temporaryDiskPeakBytes
-    ? Math.ceil(projection.resources.temporaryDiskPeakBytes / 1024 / 1024)
-    : null;
+  const resources = projection.resources ?? null;
+  const cpuCoreLimit = typeof resources?.cpuCoreLimit === "number" ? resources.cpuCoreLimit : null;
+  const memoryLimitBytes = typeof resources?.memoryLimitBytes === "number" ? resources.memoryLimitBytes : null;
+  const temporaryDiskPeakBytes = typeof resources?.temporaryDiskPeakBytes === "number" ? resources.temporaryDiskPeakBytes : null;
+  const gpuUsed = typeof resources?.gpuUsed === "boolean" ? resources.gpuUsed : null;
+  const lastAsr = useLastCompletedAsrSelection(localAsr && projection.terminal, projection.taskId);
   return <div
     className="media-task-progress"
     data-state={projection.state}
-    data-cpu-core-limit={projection.resources?.cpuCoreLimit ?? 8}
-    data-memory-limit-bytes={projection.resources?.memoryLimitBytes ?? 8 * 1024 ** 3}
-    data-temporary-disk-peak-bytes={projection.resources?.temporaryDiskPeakBytes ?? 0}
-    data-gpu-used={projection.resources?.gpuUsed ? "true" : "false"}
+    data-cpu-core-limit={cpuCoreLimit ?? undefined}
+    data-memory-limit-bytes={memoryLimitBytes ?? undefined}
+    data-temporary-disk-peak-bytes={temporaryDiskPeakBytes ?? undefined}
+    data-gpu-used={gpuUsed === null ? undefined : gpuUsed ? "true" : "false"}
   >
     <div className="media-task-progress-heading">
       <strong>{LABELS[projection.state]}</strong>
@@ -39,13 +65,20 @@ export function MediaAcquisitionProgress({ projection }: { projection: MediaTran
     <small>路线：{projection.route} · rev {projection.revision}</small>
     {localAsr ? <div className="media-asr-resource-notice" data-testid="media-asr-resource-notice">
       <strong>本地 SenseVoice 转写</strong>
-      <p>长视频可能需要较长等待并持续使用 CPU；可随时点击“取消并清理”。</p>
+      <p>长视频可能需要较长等待；可随时点击“取消并清理”。以下资源数值仅在 Runtime 上报时显示。</p>
       <dl>
-        <div><dt>CPU 上限</dt><dd>{projection.resources?.cpuCoreLimit ?? 8} 核</dd></div>
-        <div><dt>内存上限</dt><dd>{memoryMiB} MiB</dd></div>
-        <div><dt>临时磁盘峰值</dt><dd>{diskMiB === null ? "按音频长度动态计算" : `${diskMiB} MiB`}</dd></div>
-        <div><dt>GPU</dt><dd>{projection.resources?.gpuUsed ? "使用" : "不使用"}</dd></div>
+        <div><dt>CPU 上限</dt><dd>{cpuCoreLimit === null ? UNREPORTED : `${cpuCoreLimit} 核`}</dd></div>
+        <div><dt>内存上限</dt><dd>{formatMiB(memoryLimitBytes)}</dd></div>
+        <div><dt>临时磁盘峰值</dt><dd>{formatMiB(temporaryDiskPeakBytes)}</dd></div>
+        <div><dt>GPU</dt><dd>{gpuUsed === null ? UNREPORTED : gpuUsed ? "使用" : "不使用"}</dd></div>
       </dl>
+      {lastAsr ? <p data-testid="media-asr-last-completed-device">
+        上一次已完成的转写（非当前任务）· 设备：{lastAsr.lastDevice ?? "未记录"} · 模型：{lastAsr.effectiveModelId ?? "未记录"}
+        {" · "}{lastAsr.fallbackActive || lastAsr.deviceFallbackReason
+          ? `已降级：${lastAsr.deviceFallbackReason ?? lastAsr.fallbackReason ?? "Runtime 未给出原因"}`
+          : "无降级"}
+        {" · "}记录于 {lastAsr.updatedAt}
+      </p> : null}
     </div> : null}
   </div>;
 }

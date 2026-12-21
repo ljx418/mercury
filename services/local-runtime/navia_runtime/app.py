@@ -114,6 +114,7 @@ from navia_runtime.modules.media_companion.acquisition.downloaders import YtDlpM
 from navia_runtime.modules.media_companion.transcript_projection import MediaTranscriptProjectionService
 from navia_runtime.modules.media_companion.task_store import MediaTaskStore, MediaTaskStoreError
 from navia_runtime.modules.media_companion.product_materializer import MediaProductMaterializer
+from navia_runtime.modules.media_companion.comprehension.automatic import AutomaticReading
 from navia_runtime.modules.media_companion.product_services import MediaAskService, MediaExportService
 from navia_runtime.modules.media_companion.media_cache import MediaCacheError, MediaDownloadCache
 from navia_runtime.modules.media_companion.display_representation.contracts import (
@@ -874,6 +875,7 @@ media_comprehension_service = MediaComprehensionService(
     input_authority=media_input_authority,
     storage_accountant=media_display_storage,
 )
+automatic_reading = AutomaticReading(default_db_path().parent / "reading", media_comprehension_service)
 media_display_service = DisplayRepresentationService(
     store=media_outline_task_store,
     accountant=media_display_storage,
@@ -951,6 +953,7 @@ async def origin_allowlist(request: Request, call_next):
     origin = request.headers.get("origin")
     privileged_media_path = (
         request.url.path.startswith("/v1/media/credential-")
+        or request.url.path == "/v1/media/automatic-reading"
         or request.url.path.startswith("/v1/media/capture-grants")
         or request.url.path.startswith("/v1/media/portal-settings")
         or request.url.path.startswith("/v1/media/cache")
@@ -1205,6 +1208,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
+            "readingBuild": "UX005B.1",
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -2165,6 +2169,48 @@ def get_media_workspace_comprehension(task_id: str, request: Request, revision: 
         return media_outline_error_response(error, request)
 
 
+@app.api_route("/v1/media/automatic-reading", methods=["GET", "PATCH"])
+async def reading_preference(request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    origin = request.headers.get("origin")
+    if not automatic_reading.extension_origin or (
+        (request.method != "GET" or origin is not None) and origin != automatic_reading.extension_origin
+    ):
+        return media_credential_error_response(MediaCredentialFailure("V3_MEDIA_RUNTIME_ORIGIN_MISMATCH", 403))
+    try:
+        if request.method == "PATCH":
+            body = await request_json_or_empty(request)
+            if not isinstance(body, dict) or set(body) != {"mode", "providerConfigSha256"}:
+                raise ValueError()
+            await run_in_threadpool(automatic_reading.set, body["mode"], body["providerConfigSha256"])
+        return JSONResponse(content=success({"preference": automatic_reading.get(),
+            "recipient": media_comprehension_service._synthesis_recipient()},
+            request_id=request.headers.get("x-request-id")), headers={"Cache-Control": "no-store"})
+    except (ValueError, OSError):
+        return media_outline_error_response(MediaTaskStoreError(
+            "V3510B_CONSENT_REQUIRED", "无法保存理解偏好，请核对模型后重新确认。", status=409), request)
+
+
+async def materialization_options(request: Request) -> dict:
+    try:
+        body = await request.json() if await request.body() else {}
+        if isinstance(body, dict) and ("automaticRecipient" not in body or (
+            isinstance(body["automaticRecipient"], str) and len(body["automaticRecipient"]) == 64
+            and all(c in "0123456789abcdef" for c in body["automaticRecipient"])
+        )):
+            return body
+    except ValueError:
+        pass
+    raise MediaTaskStoreError("TASK_IDENTITY_MISMATCH", "Invalid materialization options.")
+
+
+def schedule_reading(task, digest):
+    if isinstance(digest, str) and task.get("state") in ("ready", "degraded"):
+        automatic_reading.schedule(task["taskId"], task["revision"], expected_digest=digest)
+
+
 @app.get("/v1/media/tasks/{task_id}/comprehension/synthesis-status")
 def media_synthesis_status(task_id: str, revision: int, request: Request):
     denied = authenticate_media_outline_request(request)
@@ -2172,7 +2218,8 @@ def media_synthesis_status(task_id: str, revision: int, request: Request):
         return denied
     try:
         media_outline_task_store.require_current_authority(task_id)
-        status = media_comprehension_service.synthesis_status(task_id, revision)
+        status = ({"state": "pending", "recipient": None} if automatic_reading.pending(task_id, revision)
+                  else media_comprehension_service.synthesis_status(task_id, revision))
         return JSONResponse(content=success({"status": status}, request_id=request.headers.get("x-request-id")),
                             headers={"Cache-Control": "no-store"})
     except MediaTaskStoreError as error:
@@ -2240,9 +2287,11 @@ async def materialize_media_outline_task(task_id: str, request: Request):
     if denied is not None:
         return denied
     try:
-        if await request.body():
-            raise MediaTaskStoreError("TASK_IDENTITY_MISMATCH", "Materialize does not accept a request body.")
+        body = await materialization_options(request)
+        if set(body) - {"automaticRecipient"}:
+            raise MediaTaskStoreError("TASK_IDENTITY_MISMATCH", "Unexpected materialization options.")
         task = await run_in_threadpool(media_product_materializer.materialize, task_id)
+        schedule_reading(task, body.get("automaticRecipient"))
         response = JSONResponse(content=success({"task": task}, request_id=request.headers.get("x-request-id")))
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -2256,8 +2305,8 @@ async def materialize_visual_media_outline_task(task_id: str, request: Request):
     if denied is not None:
         return denied
     try:
-        body = await request_json_or_empty(request)
-        if set(body) not in (set(), {"credentialLeaseId"}) or (
+        body = await materialization_options(request)
+        if set(body) - {"credentialLeaseId", "automaticRecipient"} or (
             "credentialLeaseId" in body and not isinstance(body.get("credentialLeaseId"), str)
         ):
             raise MediaTaskStoreError("TASK_IDENTITY_MISMATCH", "Persistent settings or a task-bound credential lease is required.")
@@ -2266,6 +2315,7 @@ async def materialize_visual_media_outline_task(task_id: str, request: Request):
             task_id,
             body.get("credentialLeaseId"),
         )
+        schedule_reading(task, body.get("automaticRecipient"))
         response = JSONResponse(content=success({"task": task}, request_id=request.headers.get("x-request-id")))
         response.headers["Cache-Control"] = "no-store"
         return response

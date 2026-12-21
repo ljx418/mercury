@@ -1442,6 +1442,28 @@ export function getMediaSynthesisStatus(taskId: string, revision: number) {
   ).then(value => value.status);
 }
 
+export type ReadingPreference = {
+  mode: "manual" | "local" | "auto";
+  providerConfigSha256: string | null;
+};
+
+export function runtimeReadingPreference(update?: ReadingPreference) {
+  return privilegedMediaJson<{
+    preference: ReadingPreference & {configured: boolean};
+    recipient: MediaSynthesisStatus["recipient"];
+  }>("/v1/media/automatic-reading", update ? "PATCH" : "GET", update);
+}
+
+// Only this browser profile can opt its new tasks into the runtime queue.
+function readingOptions() {
+  try {
+    const digest = localStorage.getItem("navia.structured-reading.v1");
+    if (digest && /^[a-f0-9]{64}$/.test(digest) &&
+        localStorage.getItem("navia.background-reading.v1") === digest) return {automaticRecipient: digest};
+  } catch { /* Restricted storage means no background permission. */ }
+  return undefined;
+}
+
 export function synthesizeMediaWorkspaceComprehension(taskId: string, expectedRevision: number, style: MediaSynthesisStyle, options?: {automaticRecipient: string} | {firstOnly: boolean}) {
   return privilegedMediaJson<{ projection: MediaComprehensionProjection }>(
     `/v1/media/tasks/${encodeURIComponent(taskId)}/comprehension/synthesize`,
@@ -1660,7 +1682,7 @@ export async function downloadMediaDisplayFrame(taskId: string, generationId: st
 export function materializeMediaOutlineTask(taskId: string) {
   return privilegedMediaJson<{ task: MediaOutlineTask }>(
     `/v1/media/outline-tasks/${encodeURIComponent(taskId)}/materialize`,
-    "POST"
+    "POST", readingOptions()
   ).then((value) => value.task);
 }
 
@@ -2005,7 +2027,7 @@ export function materializeVisualMediaOutlineTask(taskId: string, credentialLeas
   return privilegedMediaJson<{ task: MediaOutlineTask }>(
     `/v1/media/outline-tasks/${encodeURIComponent(taskId)}/materialize-visual`,
     "POST",
-    credentialLeaseId ? { credentialLeaseId } : {}
+    { ...readingOptions(), ...(credentialLeaseId ? { credentialLeaseId } : {}) }
   ).then((value) => value.task);
 }
 
@@ -2155,7 +2177,10 @@ type ApiResponse<T> = {
 };
 
 export async function checkRuntimeHealth(): Promise<boolean> {
-  const body = await runtimeJson<{ status: string }>({ path: "/v1/health" });
+  const body = await runtimeJson<{ status: string; readingBuild?: string }>({ path: "/v1/health" });
+  if (body.ok && typeof document !== "undefined") {
+    document.documentElement.dataset.readingBuild = body.data?.readingBuild ?? "旧版";
+  }
   return Boolean(body.ok);
 }
 

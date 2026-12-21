@@ -4,6 +4,30 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MediaOutlineTask, MediaTranscriptProjection } from "../../../runtimeClient";
 import { MediaTranscriptQuickCard, MediaTranscriptViewer } from "../acquisition";
 
+const asrMock = vi.hoisted(() => ({
+  calls: 0,
+  selection: {
+    schemaVersion: "v3-asr-selection/v1" as const,
+    requestedModelId: "sensevoice-small",
+    effectiveModelId: "sensevoice-small",
+    fallbackActive: false,
+    fallbackReason: null,
+    devicePreference: "auto" as const,
+    lastDevice: "cpu" as const,
+    deviceFallbackReason: "CUDA_UNAVAILABLE",
+    updatedAt: "2026-10-07T14:00:00Z"
+  }
+}));
+
+vi.mock("../../../runtimeClient", () => ({
+  getAsrSettings: vi.fn(async () => { asrMock.calls += 1; return asrMock.selection; }),
+  getMediaTranscript: vi.fn(),
+  getMediaTranscriptProjection: vi.fn(),
+  getLatestMediaTranscriptProjection: vi.fn(),
+  cancelMediaTranscriptProjection: vi.fn(),
+  RuntimeRequestError: class RuntimeRequestError extends Error {}
+}));
+
 const projection: MediaTranscriptProjection = {
   schemaVersion: "v3-media-transcript-projection/v1",
   taskId: `media_task_${"a".repeat(32)}`,
@@ -49,6 +73,7 @@ describe("V3 transcript product surfaces", () => {
   let host: HTMLDivElement;
   let root: Root;
   beforeEach(() => {
+    asrMock.calls = 0;
     host = document.createElement("div");
     document.body.append(host);
     root = createRoot(host);
@@ -58,9 +83,9 @@ describe("V3 transcript product surfaces", () => {
     host.remove();
   });
 
-  it("renders one Runtime projection and opens the detailed workspace", () => {
+  it("renders one Runtime projection and opens the detailed workspace", async () => {
     const open = vi.fn();
-    act(() => root.render(<MediaTranscriptQuickCard projection={projection} outlineTask={outlineTask} outlineState="ready" onOpenWorkspace={open} />));
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={projection} outlineTask={outlineTask} outlineState="ready" onOpenWorkspace={open} />); });
     expect(host.textContent).toContain("转写已完成");
     expect(host.textContent).toContain("trusted_tab_capture_asr");
     expect(host.textContent).toContain("真实转写内容");
@@ -70,11 +95,11 @@ describe("V3 transcript product surfaces", () => {
     expect(open).toHaveBeenCalledTimes(1);
   });
 
-  it("only exposes Runtime-authorized cancellation and retry actions", () => {
+  it("only exposes Runtime-authorized cancellation and retry actions", async () => {
     const cancel = vi.fn();
     const retry = vi.fn();
     const cancelled = { ...projection, state: "cancelled" as const, canRetry: true };
-    act(() => root.render(<MediaTranscriptQuickCard projection={cancelled} credentialBinding="pcl_old:pce_old" onOpenWorkspace={vi.fn()} onCancel={cancel} onRetry={retry} />));
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={cancelled} credentialBinding="pcl_old:pce_old" onOpenWorkspace={vi.fn()} onCancel={cancel} onRetry={retry} />); });
     expect(host.querySelector("[data-testid='media-transcript-cancel']")).toBeNull();
     const retryButton = host.querySelector("[data-testid='media-transcript-retry']") as HTMLButtonElement;
     expect(retryButton).not.toBeNull();
@@ -84,7 +109,7 @@ describe("V3 transcript product surfaces", () => {
     expect(retry).toHaveBeenCalledTimes(1);
 
     const acquiring = { ...projection, state: "acquiring" as const, terminal: false, canCancel: true };
-    act(() => root.render(<MediaTranscriptQuickCard projection={acquiring} onOpenWorkspace={vi.fn()} onCancel={cancel} onRetry={retry} />));
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={acquiring} onOpenWorkspace={vi.fn()} onCancel={cancel} onRetry={retry} />); });
     const cancelButton = host.querySelector("[data-testid='media-transcript-cancel']") as HTMLButtonElement;
     expect(cancelButton).not.toBeNull();
     expect(host.querySelector("[data-testid='media-transcript-retry']")).toBeNull();
@@ -99,7 +124,7 @@ describe("V3 transcript product surfaces", () => {
     expect(host.querySelector("video")).toBeNull();
   });
 
-  it("renders a Runtime-authored fault without inventing recovery or success", () => {
+  it("renders a Runtime-authored fault without inventing recovery or success", async () => {
     const failed = {
       ...projection,
       state: "failed" as const,
@@ -109,11 +134,37 @@ describe("V3 transcript product surfaces", () => {
       segments: [],
       canRetry: true
     };
-    act(() => root.render(<MediaTranscriptQuickCard projection={failed} onOpenWorkspace={vi.fn()} onRetry={vi.fn()} />));
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={failed} onOpenWorkspace={vi.fn()} onRetry={vi.fn()} />); });
     expect(host.textContent).toContain("任务失败");
     expect(host.textContent).toContain("V3_ASR_PROCESS_FAILED");
     expect(host.textContent).toContain("credentialed_media_asr");
     expect(host.textContent).not.toContain("转写已完成");
     expect(host.querySelector("[data-testid='media-transcript-retry']")).not.toBeNull();
+  });
+
+  it("does not invent a fixed CPU or memory limit when Runtime reports none", async () => {
+    const withoutResources = { ...projection, resources: null };
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={withoutResources} onOpenWorkspace={vi.fn()} />); });
+    expect(host.querySelector("[data-cpu-core-limit]")).toBeNull();
+    expect(host.querySelector("[data-memory-limit-bytes]")).toBeNull();
+    expect(host.textContent).toContain("Runtime 未上报");
+    expect(host.textContent).not.toContain("8 核");
+    expect(host.textContent).not.toContain("持续使用 CPU");
+  });
+
+  it("reads the last completed SenseVoice device once, only after a local ASR task is terminal", async () => {
+    const active = { ...projection, state: "transcribing" as const, terminal: false };
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={active} onOpenWorkspace={vi.fn()} />); });
+    expect(asrMock.calls).toBe(0);
+    expect(host.querySelector("[data-testid='media-asr-last-completed-device']")).toBeNull();
+
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={projection} onOpenWorkspace={vi.fn()} />); });
+    expect(asrMock.calls).toBe(1);
+    expect(host.textContent).toContain("上一次已完成的转写（非当前任务）");
+    expect(host.textContent).toContain("cpu");
+    expect(host.textContent).toContain("CUDA_UNAVAILABLE");
+
+    await act(async () => { root.render(<MediaTranscriptQuickCard projection={{ ...projection, revision: 8 }} onOpenWorkspace={vi.fn()} />); });
+    expect(asrMock.calls).toBe(1);
   });
 });

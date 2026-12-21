@@ -290,6 +290,19 @@ describe("the chapter display generation", () => {
     expect(host.textContent).not.toContain("原始摘录");
     await act(async () => root.unmount());
   });
+  it("reads a published legacy brief without granting display authority or mixing sources", async () => {
+    const root = createRoot(host);
+    getDisplayWorkspace.mockResolvedValue({...workspace, semanticState:"legacy_readonly", binding:null});
+    getComprehension.mockResolvedValue({...projection, evidenceCatalog:semanticProjection.evidenceCatalog});
+    const actions = {onOpen: vi.fn(), onAsk: vi.fn()};
+    await act(async () => root.render(<ReadingBrief task={task} {...actions}/>));
+    expect(host.textContent).toContain("章节摘要");
+    expect(host.textContent).toContain("核心观点");
+    expect(getDisplayGeneration).not.toHaveBeenCalled();
+    await act(async () => root.render(<ReadingBrief task={{...task, sourceIdentity:"other"}} {...actions}/>));
+    expect(host.textContent).not.toContain("章节摘要");
+    await act(async () => root.unmount());
+  });
   it("reads the latest published brief without generating or showing a mismatched source", async () => {
     const stale = deferred<MediaDisplayWorkspace>();
     getDisplayWorkspace.mockReturnValueOnce(stale.promise);

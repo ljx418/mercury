@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AutomaticUnderstanding } from "./AutomaticUnderstanding";
 
 const api = vi.hoisted(() => ({
+  runtimeReadingPreference: vi.fn(),
   getMediaSynthesisStatus: vi.fn(),
   getMediaWorkspaceComprehension: vi.fn(),
   synthesizeMediaWorkspaceComprehension: vi.fn()
@@ -19,11 +20,13 @@ beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   root = createRoot(el);
   api.getMediaSynthesisStatus.mockResolvedValue({ state: "eligible", recipient });
+  api.runtimeReadingPreference.mockImplementation(async preference => ({preference, recipient}));
   api.synthesizeMediaWorkspaceComprehension.mockResolvedValue({ grounded: true });
 });
 afterEach(() => {
   act(() => root.unmount());
   localStorage.removeItem(key);
+  localStorage.removeItem("navia.background-reading.v1");
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -38,6 +41,8 @@ it("only authorizes the displayed recipient after explicit opt-in", async () => 
   expect(el.textContent).toContain("demo");
   expect(api.synthesizeMediaWorkspaceComprehension).not.toHaveBeenCalled();
   await act(async () => el.querySelector("button")!.click());
+  expect(api.runtimeReadingPreference).toHaveBeenCalledWith({mode:"auto", providerConfigSha256:recipient.providerConfigSha256});
+  expect(localStorage.getItem("navia.background-reading.v1")).toBe(recipient.providerConfigSha256);
   expect(api.synthesizeMediaWorkspaceComprehension).toHaveBeenCalledExactlyOnceWith("task",1,"structured",{automaticRecipient: recipient.providerConfigSha256});
 });
 it("does not charge an already open window after a different window opts in", async () => {

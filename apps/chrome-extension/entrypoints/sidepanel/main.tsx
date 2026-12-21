@@ -702,6 +702,54 @@ function App() {
     }
   }
 
+  const [historyNote, setHistoryNote] = useState("");
+  useEffect(() => {
+    setHistoryNote("");
+    if (!mediaRuntimeConnected || mediaSessionAdapterId !== "bilibili" ||
+        !mediaConsentPolicy || mediaConsentPolicy.status === "granted") return;
+    let active = true;
+    void readPublishedVideo(true, () => active);
+    return () => { active = false; };
+  }, [mediaTabRevision, mediaRuntimeConnected, mediaSessionAdapterId, mediaConsentPolicy?.status]);
+
+  async function readPublishedVideo(restore = false, live = () => true) {
+    const epoch = mediaTabEpochRef.current;
+    const current = () => live() && epoch === mediaTabEpochRef.current;
+    if (!restore) setHistoryNote("正在查找本机结果…");
+    try {
+      const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+      if (!tab?.id || !current()) return;
+      const key = "navia.read-only.tab." + tab.id;
+      const expected = restore ? (await chrome.storage.session.get(key))[key] : null;
+      if (!current() || (restore && !expected)) return;
+      const source = mediaSourceIdentity(await collectCurrentMediaContext());
+      if (!current() || (restore && expected !== source)) return;
+      const { authority } = await getMediaSourceAuthority(source);
+      if (!current()) return;
+      if (!authority || authority.state !== "published" ||
+          authority.adapterId !== BILIBILI_SESSION_POLICY_DEFINITION.adapterId ||
+          authority.consentPolicyId !== BILIBILI_SESSION_POLICY_DEFINITION.policyId ||
+          authority.consentPolicyRevision !== BILIBILI_SESSION_POLICY_DEFINITION.policyRevision) {
+        setHistoryNote("未找到本视频可读取的已发布结果。");
+        return;
+      }
+      const detail = await getMediaOutlineTask(authority.taskId);
+      if (!current()) return;
+      if (detail.taskId !== authority.taskId || detail.sourceIdentity !== source || !detail.projections?.outline) {
+        setHistoryNote("结果与当前视频不匹配。");
+        return;
+      }
+      if (!restore) void chrome.storage.session.set({[key]: source}).catch(() => {});
+      mediaAutoStartSourceRef.current = source;
+      setMediaAcquisitionSourceIdentity(source);
+      setMediaOutlineTask(detail);
+      setMediaOutlineState("ready");
+      setHistoryNote("");
+    } catch {
+      if (!restore && current()) setHistoryNote("无法核对当前视频，请确认页面已加载。");
+    }
+  }
+
   function authorizeMediaSession() {
     if (!mediaSessionAdapterId || mediaSessionBusy) return;
     mediaAutoStartSourceRef.current = null;
@@ -2433,6 +2481,7 @@ function App() {
       await refreshMediaSession(sessionAdapter.definition.adapterId);
     };
     const invalidateMediaTab = () => {
+      setHistoryNote("");
       mediaTabEpochRef.current += 1;
       setMediaResumeChecked(false);
       setMediaAcquisitionSourceIdentity(null);
@@ -2715,12 +2764,16 @@ function App() {
             {compactReady && (
               <button type="button" className="brief-controls" aria-expanded={!folded}
                 onClick={() => setExpandedBrief(folded ? briefKey : null)}>
-                <span>{briefTask?.state === "degraded" ? "部分内容可用" : "视频已就绪"}</span>
+                <span>{briefTask?.state === "degraded" ? "部分内容可用" : "视频证据已就绪"}</span>
                 {folded ? "任务与设置 ▾" : "收起 ▴"}
               </button>
             )}
             {mediaSessionAdapterId ? (
               <div className="media-companion-dock" data-testid="media-companion-dock" hidden={!!folded}>
+                {mediaRuntimeConnected && mediaConsentPolicy?.status !== "granted" && !briefTask && <>
+                  <button type="button" className="ghost-button" onClick={() => void readPublishedVideo()}>只读已有结果</button>
+                  {historyNote && <small role="status">{historyNote}</small>}
+                </>}
                 <MediaCompanionLaunchCard
                   portalLabel={mediaSessionAdapterId === "bilibili" ? "B站" : mediaSessionAdapterId}
                   policy={mediaConsentPolicy}
@@ -3031,8 +3084,10 @@ function App() {
           <section className="view-panel">
             <div className="panel-heading">
               <div>
-                <h2>Debug</h2>
-                <p className="muted">用于查看运行状态、页面提交与消息流。</p>
+                <h2>运行诊断</h2>
+                <p className="muted">扩展 UX005B.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005B.1" &&
+                  <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>
             </div>

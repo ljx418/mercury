@@ -6,15 +6,32 @@ h1,h2{line-height:1.35}h2{margin:32px 0 12px;border-top:1px solid #c2d9d2;paddin
 figure{margin:0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}img{width:100%;display:block}
 code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6fffa;background:#153a37}small{color:#465f58}
 @media(max-width:780px){section{grid-template-columns:1fr}img{max-width:340px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair a{display:block;overflow:hidden;aspect-ratio:0.54;border:1px solid #bdd3cc}
+.pair img{height:100%;object-fit:cover;object-position:right}
+@media(max-width:650px){.pair{grid-template-columns:1fr}.pair img{max-width:none}}
 </style>
 <small>NAVIA　/　UX005　·　A + S1　/　2026-12-21</small>
 <h1>先看一句简报，再决定要不要细读</h1>
+<p><a href="#start">加载本轮构建</a> · 对同一个已有结果的视频，分别点网页 N 和工具栏 N。两端都应在聊天里完成预览与引用，只有查看详情才切换到工作台。</p>
+<h2>浮窗与原生侧栏对照</h2>
+<p>点击图片看全屏原图。隔离 Chromium 实际点击两个入口，下面的对照构建模拟了连接、任务、就绪状态和截图数据；不代表 Windows 实机连接、真实视频取帧或模型回复已通过。</p>
+<div class="pair">
+<figure><figcaption>视频页浮窗 · 就绪</figcaption><a href="float-ready.png"><img src="float-ready.png" alt="float-ready"></a></figure>
+<figure><figcaption>工具栏侧栏 · 就绪</figcaption><a href="side-ready.png"><img src="side-ready.png" alt="side-ready"></a></figure>
+<figure><figcaption>视频页浮窗 · 引用输入</figcaption><a href="float-quote.png"><img src="float-quote.png" alt="float-quote"></a></figure>
+<figure><figcaption>工具栏侧栏 · 引用输入</figcaption><a href="side-quote.png"><img src="side-quote.png" alt="side-quote"></a></figure>
+<figure><figcaption>视频页浮窗 · 画面放大</figcaption><a href="float-frame.png"><img src="float-frame.png" alt="float-frame"></a></figure>
+<figure><figcaption>工具栏侧栏 · 画面放大</figcaption><a href="side-frame.png"><img src="side-frame.png" alt="side-frame"></a></figure>
+</div>
+<p>正式构建在隔离 Linux 桌面验证了两入口打开和伴侣不可用提示。模拟播放器在浮窗开关前后均为 800.8 × 450.4 CSS 像素，位置不变。原生侧栏由浏览器调整网页可用宽度。配置报错时设置区不会自动隐藏。</p>
+<h2>首轮组件记录</h2>
 <p>以下是无头 Chrome 中真实简报组件的截图。任务、时间与画面是合成样例，追问使用真实前端组件和模拟 Runtime 回答，输入容器为隔离测试页。不是 B 站实测或 DSH 对话截图。</p>
 <section><figure><figcaption>01　本地摘要、关键帧与高亮</figcaption><img src="quote.png" alt="引用简报并提问"></figure>
 <figure><figcaption>02　聊天区内原位回答</figcaption><img src="inline-answer.png" alt="示例回答与时间点"></figure>
 <figure><figcaption>03　点击画面，Esc 退出</figcaption><img src="frame.png" alt="画面放大预览"></figure></section>
-<h2>在 Chrome 体验</h2>
-<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\chat-update\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
+<h2 id="start">在 Chrome 体验</h2>
+<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\dual\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
 <ol><li>优先选已有结果的视频，核对侧栏与浮窗是否只见简报。仅手动展开“任务与设置”查历史和配置。请勿为看样例重新分析视频。</li>
 <li>双击正文、按 Enter 或点“查看详情”，应打开同一任务。点“追问视频”后，输入区显示引用条，提交后答案直接显示在聊天中；点击 × 退出引用模式，恢复普通草稿。真实分析或发送仍受原有权限与费用规则约束。</li>
 <li>切换分集，核对上一集的简报与画面消失。无截图时读文字，不补生成。留意是否遗漏理解结论所需的前提。</li></ol>

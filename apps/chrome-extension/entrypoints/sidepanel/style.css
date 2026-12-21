@@ -5438,6 +5438,24 @@ body {
 }
 .brief-controls span { font-weight: 600; }
 
+.chat-stage.brief-ready {
+  gap: 6px;
+  scrollbar-gutter: auto;
+}
+.brief-ready > .messages-frame {
+  flex-basis: auto;
+  min-height: 0;
+}
+.brief-ready > .messages-frame:has(.messages:not(:empty)) {
+  min-height: 120px;
+}
+.main-pane > .composer-stack {
+  flex: none;
+  gap: 6px;
+  max-height: 45%;
+  overflow-y: auto;
+}
+
 .media-companion-dock {
   display: grid;
   gap: 6px;

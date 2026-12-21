@@ -2710,7 +2710,8 @@ function App() {
         ) : null}
 
         {activeView === "chat" ? (
-          <section className="chat-stage" data-testid="chat-scroll-panel" tabIndex={0}>
+          <>
+          <section className={folded ? "chat-stage brief-ready" : "chat-stage"} data-testid="chat-scroll-panel" tabIndex={0}>
             {compactReady && (
               <button type="button" className="brief-controls" aria-expanded={!folded}
                 onClick={() => setExpandedBrief(folded ? briefKey : null)}>
@@ -2923,6 +2924,7 @@ function App() {
               />
             </div>
 
+          </section>
             <div className="composer-stack">
               {videoReply.quote ? <QuotedVideo text={videoReply.quote} onCancel={() => {
                 videoReply.cancel();
@@ -2964,7 +2966,7 @@ function App() {
                 <button data-testid="send-message" disabled={!canSubmitCurrentInput} title="Enter 发送，Shift+Enter 换行" type="submit">发送</button>
               </form>
             </div>
-          </section>
+          </>
         ) : null}
 
         {activeView === "agent" ? (

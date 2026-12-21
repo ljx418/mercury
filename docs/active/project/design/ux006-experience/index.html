@@ -1,13 +1,13 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Navia UX006.1 · 模型与论证阅读</title>
+<title>Navia UX006.2 · 模型与论证阅读</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#182e31;font:16px/1.75 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:22px}header{border-top:5px solid #006e61;padding:22px 0}h1{font-size:32px;line-height:1.3}h2{border-top:1px solid #b8ceca;padding-top:22px;margin-top:38px}a,b,strong,small{color:#00665b}aside{padding:16px;background:#fff1cf;color:#684309}img{max-width:100%;height:auto;display:block;margin:12px auto}figure{margin:8px 0}figcaption{font-size:14px;text-align:center;color:#47605f}section{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:center}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;background:white}td,th{padding:10px;border-bottom:1px solid #dce7e4;text-align:left;vertical-align:top}th{width:23%}.flow{background:#113f40;color:white;padding:20px;line-height:2.1}.flow div{border-bottom:1px solid #669591;padding:10px}summary{cursor:pointer;color:#00665b}details{margin:14px 0}</style>
-<main><header><small>NAVIA / UX006.1 &nbsp; 2026.12.21 · 本机体验版</small>
+<main><header><small>NAVIA / UX006.2 &nbsp; 2026.12.21 · 本机体验版</small>
 <h1>读懂一条观点，找到它的出处</h1>
 <p>打开已经分析过的视频，展开「观点与出处」。进入详情，在「论证路径」切换章节，核对引用，再去「数据与创作素材」展开选题提纲。</p>
 <aside>这版增加了对已有证据的利用，不代表模型已经变得更准确。没有重新分析两个视频，没有更换生产模型。DeepSeek 官方目录对已保存的凭据返回 401，在线发现未通过；原配置仍在。</aside></header>
 <h2>01　从简报到原始证据</h2>
-<ol><li>在 chrome://extensions 重新加载 Navia，刷新视频页。若尚未安装，仅加载 <code>C:\workSpace\navia\dist\navia-ux005\chrome-mv3</code>。目录名保留以兼容原注册。伴侣健康标识 UX006.1。</li>
+<ol><li>在 chrome://extensions 重新加载 Navia，刷新视频页。若尚未安装，仅加载 <code>C:\workSpace\navia\dist\navia-ux005\chrome-mv3</code>。目录名保留以兼容原注册。伴侣健康标识 UX006.2。</li>
 <li>打开已有结果的视频，使用悬浮 N 或工具栏 N。若显示首次启用，选「只读已有结果」，不要重新分析。对照简报、帧位置和引用。点击证据时间进入详情核对，不代表已操控播放器跳转。</li>
 <li>在任务概览切换论点，检查「共同引用」是否帮助找出上下文。点击数据出处，对照字幕和画面。原有引用追问保留，发送问题可能按原规则计费。</li></ol>
 <section><figure><a href="float.png"><img src="float.png" alt="页内浮窗的核心观点与5分30秒画面"></a><figcaption>页内浮窗 · 点击悬浮按钮</figcaption></figure>
@@ -19,8 +19,15 @@
 <tr><td>BV1na436NENB</td><td>50 个证据项；8 章，8 条核心表达。</td><td>章节引用 45 个证据项，8 章含数据线索，未检出跨章共同引用。下例开篇金额属于视频质疑的传闻，不能作为已经核实的事实引用。</td></tr></table>
 <a href="money.png"><img src="money.png" alt="带有否定语境的数据原句"></a>
 <h2>02　选择模型与费用</h2>
-<p>设置 → 媒体与语音 → 画面理解。输入 MiniMax-M4 可查看支持情况；仅查看和刷新目录不推理。不要为了体验切换当前模型。保存、测试或实际使用须留意原有接收方、授权与费用提示。</p>
-<img src="model.png" alt="M4 目录来源及未验证状态">
+<p>设置 → 媒体与语音 → 画面理解。从下拉框选择 MiniMax-M4 可查看支持情况；仅查看和刷新目录不推理。不要为了体验切换当前模型。保存、测试或实际使用须留意原有接收方、授权与费用提示。</p>
+<h3>UX006.2 · 聊天与画面选型修复</h3>
+<p>在「聊天模型」步骤 2 选择已有服务商，再选择模型。可选范围不再仅限导入凭据时保存的旧型号。服务商默认模型仍独立设置，切换 Chat 不重写凭据。切换不会授予结构化视频理解权限。<a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek 官方能力表</a>：deepseek-flash 对应 V4.1 Flash；旧 deepseek-v4-flash 为兼容名。V4 Pro 不支持画面输入。</p>
+<section><figure><img src="MiniMax-M4.png" alt="聊天选择 M4"><figcaption>聊天 · MiniMax</figcaption></figure>
+<figure><img src="deepseek-flash.png" alt="聊天选择 Flash"><figcaption>聊天 · DeepSeek</figcaption></figure></section>
+<section><figure><img src="minimax-cn-openai-vision.png" alt="中国区 M4"><figcaption>画面 · MiniMax 中国区</figcaption></figure>
+<figure><img src="minimax-openai-vision.png" alt="国际区 M4"><figcaption>画面 · MiniMax 国际区</figcaption></figure>
+<figure><img src="deepseek-flash-vision.png" alt="DeepSeek 画面 Flash"><figcaption>画面 · DeepSeek</figcaption></figure></section>
+<p>本次定向验证：17 项后端、4 项面板测试通过。隔离 Chromium 实际操作下拉框，未保存、未调用推理；截图中的已验证状态来自历史配置。上一次 401 来自聊天凭据的目录查询，不是本轮画面测试结果。下方其他验收与回放数据为 UX006.1 记录。</p>
 <table><tr><th>MiniMax</th><td><a href="https://platform.minimaxi.com/docs/api-reference/text-openai-api">中国区</a>、<a href="https://platform.minimax.io/docs/api-reference/text-openai-api">国际区</a>兼容目录纳入 M4、M4-Highspeed、M3.1-Flash，保留各自旧型号。文档能力与账号权限分列；新型号不发送旧版强制关闭思考及采样参数。没有确认适用的账号目录接口，不试探地址。JSON Schema 实际支持与账号可见性未验证。<a href="https://platform.minimax.io/docs/guides/pricing-paygo">按量定价</a>与地区套餐有关，未据此估算账单。</td></tr>
 <tr><th>DeepSeek</th><td><a href="https://api-docs.deepseek.com/api/list-models/">GET /models</a>。首次刷新失败；增加分类后复核返回 401，按内置列表恢复。请核对所选聊天凭据是否适用于官方接口。画面适配仍限定原 Flash 协议，不能据聊天列表推断图像能力。</td></tr>
 <tr><th>OpenAI</th><td><a href="https://developers.openai.com/api/reference/resources/models/methods/list">GET /v1/models</a>。本机视觉未配置该账号；仅核对内置目录和协议。允许自定义 ID，列出不等于可用。</td></tr></table>
@@ -41,4 +48,4 @@
 <h2>04　验收记录</h2>
 <p>Runtime：视觉设置及模型专项 20 项、理解与追问 8 项。扩展：选择面板 4 项、知识派生 9 项、历史及当前简报 2 项。生产构建、类型检查通过。仅复验受影响项，不累计重复运行。真实双入口与详情见上。</p>
 <p>本次产品模型推理 0 次，新增推理费 0。没有重跑下载、转写、视觉识别、图谱生成或 DSH。开发 Agent 费用未知。原始任务的模型耗时及费用、本轮冷启动性能变化、内容质量提升幅度未知；历史结果只能证明证据组织和读取变化。</p>
-<p>回滚：关闭扩展后保留当前 chrome-mv3，将同级 pre-ux006-backup 恢复为 chrome-mv3，再重新加载。此操作仅回退扩展，不动数据库与凭据。未执行 USER 人工验收。</p></main></html>
+<p>回滚：关闭扩展后保留当前 chrome-mv3，将同级 pre-ux0062-backup 恢复为 chrome-mv3，再重新加载。此操作仅回退扩展，不动数据库与凭据。未执行 USER 人工验收。</p></main></html>

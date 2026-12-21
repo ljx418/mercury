@@ -37,6 +37,7 @@ export type ModelPickerProps = {
   fallback: string[];
   source: string;
   credentialId?: string;
+  fixedChoices?: boolean;
 };
 
 const STATUS_TEXT: Record<string, string> = {
@@ -129,6 +130,7 @@ export function ModelPicker(props: ModelPickerProps) {
     error: null,
     loadedAt: null
   });
+  const [manual, setManual] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   // Guards against out-of-order responses: only the newest request may write state.
@@ -209,15 +211,25 @@ export function ModelPicker(props: ModelPickerProps) {
   const statusTone = STATUS_TONE[state.status] ?? "muted";
   const loadedAtText = formatTime(state.loadedAt);
   const busy = disabled || refreshing;
+  const choices = props.fixedChoices ? fallback : [...catalogIds, ...fallbackIds];
+  const chat = source === "deepseek" || source === "minimax";
 
   return (
     <div className="nv-model-picker" role="group" aria-label="模型选择">
       <div className="nv-model-picker__row">
-        <input
+        {props.fixedChoices || (chat && !manual) ? (
+          <select id={inputId} className="nv-model-picker__input" aria-label={chat ? "服务商默认模型" : "画面理解模型"}
+            aria-describedby={statusId} value={value} disabled={disabled}
+            onChange={event => onChange(event.target.value)}>
+            {value && !choices.includes(value) && <option disabled value={value}>{value}</option>}
+            {choices.map(id => <option key={id} value={id}>{id}</option>)}
+          </select>
+        ) : <input
           id={inputId}
           className="nv-model-picker__input"
           type="text"
           list={listId}
+          onFocus={event => event.currentTarget.select()}
           value={value}
           disabled={disabled}
           autoComplete="off"
@@ -226,7 +238,7 @@ export function ModelPicker(props: ModelPickerProps) {
           aria-label="模型 ID"
           aria-describedby={statusId}
           onChange={(event) => onChange(event.target.value)}
-        />
+        />}
         <button
           type="button"
           className="nv-model-picker__refresh"
@@ -241,6 +253,10 @@ export function ModelPicker(props: ModelPickerProps) {
         </button>
       </div>
 
+      {chat && <button type="button" className="nv-model-picker__refresh" disabled={disabled}
+        onClick={() => setManual(current => !current)}>
+        {manual ? "返回模型列表" : "搜索或手动输入"}
+      </button>}
       <datalist id={listId}>
         {catalogIds.map((id) => (
           <option key={"c-" + id} value={id} />

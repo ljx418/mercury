@@ -558,6 +558,7 @@ function App() {
   const isStreamingOrExecuting = streamStatus === "streaming" || chatTurnState === "executing_chat" || chatTurnState === "streaming_response";
   const canStartChatAction = canChat && !isSubmittingChat && !isStreamingOrExecuting;
   const sessionId = sessionState.currentSessionId ?? null;
+  const chatAccount = getProviderById(settings, chatProviderDraft.llmProviderId);
   const restoredOutlineTaskId = mediaOutlineTask?.sourceIdentity === mediaAcquisitionSourceIdentity ? mediaOutlineTask.taskId : null;
   const briefTask = mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
     && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
@@ -3108,8 +3109,8 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h2>运行诊断</h2>
-                <p className="muted">扩展 UX006.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
-                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX006.1" &&
+                <p className="muted">扩展 UX006.2 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX006.2" &&
                   <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>
@@ -3357,12 +3358,13 @@ function App() {
                   </select>
                 </label>
                 <label>
-                  <span>Chat Model</span>
+                  <span>聊天模型</span>
                   <select
+                    disabled={!chatAccount}
                     value={chatProviderDraft.model ?? ""}
                     onChange={(event) => setChatProviderDraft((current) => ({ ...current, model: event.target.value }))}
                   >
-                    {(getProviderById(settings, chatProviderDraft.llmProviderId)?.models ?? DEFAULT_DEEPSEEK_MODELS).map((model) => (
+                    {(chatAccount?.chatModels ?? chatAccount?.models ?? []).map((model) => (
                       <option value={model} key={model}>{model}</option>
                     ))}
                   </select>

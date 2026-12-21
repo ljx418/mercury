@@ -11,7 +11,20 @@ from .model_discovery import normalize_models, valid_model_id
 MINIMAX_MULTIMODAL = ("MiniMax-M4", "MiniMax-M4-Highspeed", "MiniMax-M3.1-Flash")
 MINIMAX_LEGACY = ("MiniMax-M3", "MiniMax-M3.1-Flash-Preview")
 MINIMAX_CHAT = (*MINIMAX_LEGACY, *MINIMAX_MULTIMODAL)
-DEEPSEEK_CHAT = ("deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner", "deepseek-flash")
+DEEPSEEK_CHAT = ("deepseek-flash", "deepseek-v4-pro", "deepseek-v4-flash", "deepseek-chat", "deepseek-reasoner")
+CHAT_CATALOGS = {
+    ("minimax", "https://api.minimaxi.com/v1"): ("MiniMax-M3", *MINIMAX_MULTIMODAL),
+    ("minimax", "https://api.minimax.io/v1"): MINIMAX_CHAT,
+    ("deepseek", "https://api.deepseek.com"): DEEPSEEK_CHAT,
+}
+
+
+def chat_choices(provider):
+    # Saved metadata is also used for credential verification. Never rewrite it.
+    known = CHAT_CATALOGS.get((provider["type"], provider["baseUrl"]), ())
+    return list(dict.fromkeys([*known, *provider["models"]]))
+
+
 # URL comes from the local adapter, never from the catalog or the submitted form.
 DISCOVERY = {"https://api.deepseek.com": "https://api.deepseek.com/models",
              "https://api.openai.com/v1": "https://api.openai.com/v1/models"}
@@ -112,8 +125,8 @@ class ModelRegistry:
                 meta.update(inputModalities=["text", "image"], vision=True)
                 if mid in MINIMAX_MULTIMODAL:
                     meta.update(contextWindow=1_000_000, reasoning=True, streaming=True, toolCalling=True)
-            if base == "https://api.deepseek.com" and mid in ("deepseek-flash", "deepseek-v4-pro"):
-                meta.update(vision=mid == "deepseek-flash", reasoning=True, toolCalling=True)
+            if base == "https://api.deepseek.com" and mid in ("deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro"):
+                meta.update(vision=mid != "deepseek-v4-pro", reasoning=True, toolCalling=True)
             row = normalize_models({"data": [meta]})[0]
             row.update({k: v for k, v in known.get(mid, {}).items() if v is not None})
             if row["inputModalities"]:

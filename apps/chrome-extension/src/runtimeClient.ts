@@ -18,6 +18,7 @@ export type ChatRole = "user" | "assistant" | "system";
 export type ProviderTestStatus = "ok" | "error";
 
 export type LLMProviderConfig = {
+  chatModels?: string[];
   id: string;
   type: string;
   name: string;

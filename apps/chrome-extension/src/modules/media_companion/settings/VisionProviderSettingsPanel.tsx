@@ -194,11 +194,12 @@ export function VisionProviderSettingsPanel({ runtimeStatus }: Props) {
           </select>
         </label>
         <ModelPicker key={providerId} source={providerId} value={model} onChange={setModel}
+          fixedChoices={descriptor?.adapterKind !== "openai_responses"}
           disabled={busy || !descriptor} fallback={descriptor?.models ?? []} />
       </div>
 
       {descriptor?.adapterKind === "deepseek_vision_chat" && (
-        <p role="note">Flash 负责看图。保存时会向 DeepSeek 发送测试图，可能产生费用。若之前用 MiniMax 画面模型生成大纲，切换后需另在聊天设置中选择并验证支持结构化理解的 DeepSeek 模型，否则自动大纲将暂停。</p>
+        <p role="note">deepseek-flash（V4.1 Flash）支持看图，旧版 V4 Flash 已由同一模型承接。V4 Pro 仅支持文本。保存时会向 DeepSeek 发送测试图，可能产生费用。若之前用 MiniMax 画面模型生成大纲，切换后需另在聊天设置中选择并验证支持结构化理解的 DeepSeek 模型，否则自动大纲将暂停。</p>
       )}
       <dl className="vision-provider-summary">
         <div><dt>当前路由</dt><dd>{isSelected ? "已选择" : "未选择"}</dd></div>

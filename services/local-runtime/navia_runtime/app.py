@@ -1210,7 +1210,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
-            "readingBuild": "UX006.1",
+            "readingBuild": "UX006.2",
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -1290,7 +1290,7 @@ def stop_companion(request: Request):
         return companion_error_response(error)
 
 
-from navia_runtime.model_registry import ModelRegistry, MINIMAX_CHAT, DEEPSEEK_CHAT
+from navia_runtime.model_registry import ModelRegistry, CHAT_CATALOGS
 
 model_registry = ModelRegistry()
 
@@ -1306,11 +1306,13 @@ def model_catalog(request: Request, source: str, credentialId: str = ""):
         return JSONResponse(status_code=403, content={"error": "origin_mismatch"})
     try:
         if source in ("minimax", "deepseek"):
-            defaults = MINIMAX_CHAT if source == "minimax" else DEEPSEEK_CHAT
             base = "https://api.minimax.io/v1" if source == "minimax" else "https://api.deepseek.com"
             config = settings_store.get_provider(credentialId, include_secret=False) if credentialId else None
             if config and config["type"] != source:
                 config = None
+            if config and (source, config["baseUrl"]) in CHAT_CATALOGS:
+                base = config["baseUrl"]
+            defaults = CHAT_CATALOGS[source, base]
 
             def credentials():
                 return settings_store.get_provider(credentialId, include_secret=True)

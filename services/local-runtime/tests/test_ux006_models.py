@@ -64,3 +64,39 @@ def test_no_guess_or_unsupported_discovery():
     assert m4["structuredOutput"] is None
     with pytest.raises(ValueError):
         reg.minimax_options("unlisted", 100)
+
+
+@pytest.mark.parametrize("kind,base,old,choices", [
+    ("minimax", "https://api.minimaxi.com/v1", "MiniMax-M3", reg.MINIMAX_MULTIMODAL),
+    ("minimax", "https://api.minimax.io/v1", "MiniMax-M3", reg.MINIMAX_MULTIMODAL),
+    ("deepseek", "https://api.deepseek.com", "deepseek-chat", ["deepseek-flash", "deepseek-v4-pro", "deepseek-v4-flash"]),
+])
+def test_old_account_can_change_chat_only(tmp_path, kind, base, old, choices):
+    from navia_runtime.provider_settings import SettingsStore, ProviderSettingsError
+    from navia_runtime.modules.media_companion.vision.provider_settings import MemorySecretStore
+
+    store = SettingsStore(tmp_path / "test.sqlite", MemorySecretStore())
+    store.import_provider(dict(type=kind, name=kind, baseUrl=base, apiKey="test-secret-only",
+                               defaultModel=old, models=[old]), "a")
+    before = store.get_provider("a", include_secret=False)
+    for model in choices:
+        assert model in store.get_settings()["providers"][0]["chatModels"]
+        store.patch_settings({"chatProvider": {"coreProvider": "llm_direct", "llmProviderId": "a", "model": model}})
+        assert store.get_llm_provider_for_chat("a", model, include_secret=True)["selectedModel"] == model
+    assert store.get_provider("a", include_secret=False) == before
+    with pytest.raises(ProviderSettingsError):
+        store.get_llm_provider_for_chat("a", "foreign", include_secret=False)
+
+
+def test_flash_connection_probe_does_not_grant_strict_access():
+    from navia_runtime.provider_settings import DeepSeekProvider
+
+    def handle(request):
+        assert request.url.path == "/chat/completions"
+        assert json.loads(request.content)["model"] == "deepseek-flash"
+        return httpx.Response(200, json={})
+
+    provider = DeepSeekProvider(dict(type="deepseek", baseUrl="https://api.deepseek.com",
+                                     defaultModel="deepseek-flash", apiKey="test-secret-only"),
+                                lambda: httpx.Client(transport=httpx.MockTransport(handle)))
+    assert "capabilities" not in provider.test()

@@ -22,7 +22,7 @@ from navia_runtime.modules.media_companion.task_store import process_start_token
 
 DEFAULT_DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEFAULT_DEEPSEEK_MODEL = "deepseek-v4-flash"
-from .model_registry import DEEPSEEK_CHAT, MINIMAX_CHAT
+from .model_registry import DEEPSEEK_CHAT, MINIMAX_CHAT, chat_choices
 
 DEFAULT_DEEPSEEK_MODELS = DEEPSEEK_CHAT
 DEFAULT_MINIMAX_BASE_URL = "https://api.minimax.io/v1"
@@ -96,7 +96,7 @@ class DeepSeekProvider:
 
     def test(self) -> dict[str, Any]:
         start = perf_counter()
-        if self.provider.get("type") == "deepseek":
+        if self.provider.get("type") == "deepseek" and self.provider["defaultModel"] == "deepseek-chat":
             return self._test_deepseek_strict_structure(start)
         try:
             with self.client_factory() as client:
@@ -107,7 +107,7 @@ class DeepSeekProvider:
                         "model": self.provider["defaultModel"],
                         "messages": [{"role": "user", "content": "ping"}],
                         "stream": False,
-                        "max_tokens": 1,
+                        ("max_completion_tokens" if self.provider.get("type") == "minimax" else "max_tokens"): 1,
                     },
                 )
                 response.raise_for_status()
@@ -325,7 +325,7 @@ class SettingsStore:
             "profiles": settings.get("profiles"),
             "settingsMigration": settings.get("settingsMigration"),
             "updatedAt": settings["updatedAt"],
-            "providers": providers,
+            "providers": [dict(p, chatModels=chat_choices(p)) for p in providers],
         }
 
     def patch_settings(self, body: dict[str, Any]) -> dict[str, Any]:
@@ -359,7 +359,7 @@ class SettingsStore:
                 provider = self.get_provider(str(llm_provider_id), include_secret=False)
                 if provider is None:
                     raise ProviderSettingsError("Chat LLM provider not found.", code="llm_provider_missing")
-                if not isinstance(model, str) or model not in provider["models"]:
+                if not isinstance(model, str) or model not in chat_choices(provider):
                     raise ProviderSettingsError("Chat model must belong to the selected LLM provider models.", code="llm_model_invalid")
         updated_at = utc_now()
         with self._lock, self._conn:
@@ -421,7 +421,7 @@ class SettingsStore:
         if provider is None:
             raise ProviderSettingsError("LLM Provider 不存在或已被删除。", code="llm_provider_missing")
         selected_model = model or provider.get("defaultModel")
-        if not isinstance(selected_model, str) or selected_model not in provider["models"]:
+        if not isinstance(selected_model, str) or selected_model not in chat_choices(provider):
             raise ProviderSettingsError("当前模型不属于所选 LLM Provider。", code="llm_model_invalid")
         return {**provider, "selectedModel": selected_model}
 

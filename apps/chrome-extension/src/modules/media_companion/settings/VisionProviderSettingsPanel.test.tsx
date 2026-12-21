@@ -96,7 +96,7 @@ describe("VisionProviderSettingsPanel", () => {
       service.value = "deepseek-flash-vision";
       service.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    const model = mounted.container.querySelector<HTMLInputElement>('input[list]')!;
+    const model = mounted.container.querySelector<HTMLSelectElement>('select[aria-label="画面理解模型"]')!;
     expect(model.value).toBe("deepseek-flash");
     expect(mounted.container.textContent).toContain("自动大纲将暂停");
     expect(mounted.container.textContent).not.toContain("中国区与国际区");

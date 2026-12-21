@@ -854,7 +854,10 @@ def current_synthesis_recipient() -> dict[str, Any] | None:
     selected = (settings_store.get_settings().get("chatProvider") or {}).get("llmProviderId")
     llm = settings_store.verified_configuration(selected) if selected else None
     if selected and llm is None:
-        return None
+        # Legacy MiniMax chat is not the synthesis recipient. Only the
+        # independently verified vision configuration can authorize it.
+        if not settings_store.is_legacy_minimax_chat(selected):
+            return None
     vision_id = vision_provider_store.selected_provider_id()
     vision = vision_provider_store.verified_configuration(vision_id) if vision_id else None
     try:

@@ -143,6 +143,43 @@ def test_comprehension_api_requires_companion_session(tmp_path: Path, monkeypatc
     assert response.json()["data"]["projection"]["task"]["taskId"] == TASK
 
 
+@pytest.mark.parametrize("kind,state,verified,allowed", [
+    ("minimax", "legacy", True, True),
+    ("deepseek", "legacy", True, False),
+    ("minimax", "drift", True, False),
+    ("minimax", "legacy", False, False),
+])
+def test_legacy_chat_synthesis_recipient(monkeypatch, kind, state, verified, allowed):
+    import sqlite3
+    from threading import Lock
+    from types import SimpleNamespace
+    import navia_runtime.app as app
+    from navia_runtime.provider_settings import SettingsStore
+
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE llm_providers(id, enabled, type, api_key_ref)")
+    db.execute("INSERT INTO llm_providers VALUES ('chat', 1, ?, ?)",
+               (kind, "llm:chat" if state == "legacy" else "llm:chat:gen:changed"))
+    store = SimpleNamespace(_conn=db, _lock=Lock())
+    vision = dict(id="vision", model="example", adapterKind=app.MINIMAX_ADAPTER_KIND,
+                  baseUrl="https://example.org", testStatus={"status": "ok"})
+    monkeypatch.setattr(app, "settings_store", SimpleNamespace(
+        get_settings=lambda: {"chatProvider": {"llmProviderId": "chat"}},
+        verified_configuration=lambda _: None,
+        is_legacy_minimax_chat=lambda key: SettingsStore.is_legacy_minimax_chat(store, key),
+    ))
+    monkeypatch.setattr(app, "vision_provider_store", SimpleNamespace(
+        selected_provider_id=lambda: "vision",
+        verified_configuration=lambda _: vision if verified else None,
+    ))
+    recipient = app.current_synthesis_recipient()
+    db.close()
+    if allowed:
+        assert recipient["providerId"] == "vision"
+    else:
+        assert recipient is None
+
+
 def test_synthesis_api_requires_session_consent_and_provider(tmp_path: Path, monkeypatch):
     import navia_runtime.app as runtime_app
 

@@ -31,7 +31,9 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 <figure><figcaption>02　聊天区内原位回答</figcaption><img src="inline-answer.png" alt="示例回答与时间点"></figure>
 <figure><figcaption>03　点击画面，Esc 退出</figcaption><img src="frame.png" alt="画面放大预览"></figure></section>
 <h2 id="start">在 Chrome 体验</h2>
-<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\dual\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
+<p>本轮补丁：先在托盘安全退出空闲伴侣，重新启动使后端生效。两端未理解的视频应显示“转写摘录”和“查看与理解”，上方对照图是上一版文案。优先打开历史任务，检查时间戳和画面。首次在详情中选择“自动结构化理解”，核对模型与费用后确认；之后打开符合条件的新任务才会按偏好生成，不保证打开瞬间完成。已有结果回到聊天后显示“核心观点”。</p>
+<p>本轮新增及相关定向测试：前端 27 项，后端 6 项通过。没有用用户视频重新发起推理。</p>
+<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\reading\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
 <ol><li>优先选已有结果的视频，核对侧栏与浮窗是否只见简报。仅手动展开“任务与设置”查历史和配置。请勿为看样例重新分析视频。</li>
 <li>双击正文、按 Enter 或点“查看详情”，应打开同一任务。点“追问视频”后，输入区显示引用条，提交后答案直接显示在聊天中；点击 × 退出引用模式，恢复普通草稿。真实分析或发送仍受原有权限与费用规则约束。</li>
 <li>切换分集，核对上一集的简报与画面消失。无截图时读文字，不补生成。留意是否遗漏理解结论所需的前提。</li></ol>

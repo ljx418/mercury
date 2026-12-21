@@ -158,6 +158,7 @@ const task: MediaOutlineTask = {
 } as unknown as MediaOutlineTask;
 
 const getDisplayWorkspace = vi.fn(async () => currentWorkspace);
+const thumbnail = vi.fn(async (_task: string, _id: string) => new Blob(["frame"], {type:"image/png"}));
 const getDisplayGeneration = vi.fn(async (_taskId?: string, _generationId?: string) => currentManifest);
 // GC-B6AE-C (F3): the task the shell reads.  The lifecycle test needs the
 // quality control to be rendered, so it publishes a projection.
@@ -228,6 +229,7 @@ vi.mock("../../../runtimeClient", async (importOriginal) => ({
   getMediaWorkspaceComprehension: () => getComprehension(),
   synthesizeMediaWorkspaceComprehension: () => synthesizeComprehension(),
   getMediaDisplayWorkspace: () => getDisplayWorkspace(),
+  downloadMediaEvidenceThumbnail: (task: string, id: string) => thumbnail(task, id),
   getMediaDisplayGeneration: (taskId: string, generationId: string) => getDisplayGeneration(taskId, generationId),
   requestMediaDisplayRepresentation: (_taskId: string, _binding: unknown, _key: string) => requestDisplayRepresentation(),
   getMediaDisplayOperation: (taskId: string, operationId: string) => getDisplayOperation(taskId, operationId),
@@ -269,6 +271,25 @@ describe("the chapter display generation", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     await new Promise((resolve) => setTimeout(resolve, 0));
   };
+  it("shows retained frames before synthesis and refreshes the brief on return", async () => {
+    const local = { ...task, projections: {
+      task, outline: { taskId, taskRevision: 3, outlineId: task.currentOutlineId, summary: "原始摘录", sections: [] },
+      evidenceCatalog: [
+        {taskId: "other", kind: "frame", evidenceId: "foreign", timestampStartMs: 0},
+        {taskId, kind: "frame", evidenceId: "local", timestampStartMs: 30000}
+      ]
+    }} as unknown as MediaOutlineTask;
+    const root = createRoot(host);
+    getDisplayWorkspace.mockResolvedValueOnce({...workspace, semanticProjection: null});
+    await act(async () => root.render(<ReadingBrief task={local} onAsk={vi.fn()} onOpen={vi.fn()} />));
+    expect(host.textContent).toContain("转写摘录");
+    expect(thumbnail.mock.calls).toEqual([[taskId, "local"]]);
+    expect(host.querySelector(".reading-brief-frame img")).toBeTruthy();
+    await act(async () => { window.dispatchEvent(new Event("focus")); await flush(); });
+    expect(host.textContent).toContain("核心观点");
+    expect(host.textContent).not.toContain("原始摘录");
+    await act(async () => root.unmount());
+  });
   it("reads the latest published brief without generating or showing a mismatched source", async () => {
     const stale = deferred<MediaDisplayWorkspace>();
     getDisplayWorkspace.mockReturnValueOnce(stale.promise);

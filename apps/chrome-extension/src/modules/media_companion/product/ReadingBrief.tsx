@@ -57,6 +57,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     void read();
     const refresh = () => { if (document.visibilityState === "visible") void read(); };
     document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
     const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("navia:reading-ready") : null;
     if (channel) channel.onmessage = ({ data }) => {
       if (data === task.taskId) refresh();
@@ -65,6 +66,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
       active = false;
       channel?.close();
       document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
     };
   }, [task.taskId, task.sourceIdentity, task.revision]);
 
@@ -154,7 +156,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
   return <section className="reading-brief" data-testid="reading-brief" aria-label="视频简报">
     <header className="reading-brief-head">
       <h3>视频简报</h3>
-      <span className="reading-brief-source" data-source={semantic ? "semantic" : "local"}>{semantic ? "核心观点" : "本地摘要"}</span>
+      <span className="reading-brief-source" data-source={semantic ? "semantic" : "local"}>{semantic ? "核心观点" : "转写摘录"}</span>
     </header>
     {offline && <small role="status">连接中断，当前为上次读取的内容</small>}
     <div
@@ -191,7 +193,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
       </figcaption>
     </figure> : <small className="brief-no-frame">{visibleFrame ? "暂时无法读取画面" : "此任务未留存视频截图"}</small>}
     <div className="reading-brief-actions">
-      <button type="button" className="reading-brief-open" onClick={() => onOpen()}>查看详情</button>
+      <button type="button" className="reading-brief-open" onClick={() => onOpen()}>{semantic ? "查看详情" : "查看与理解"}</button>
       <button type="button" className="reading-brief-ask" onClick={() => onAsk(brief)}>追问视频</button>
     </div>
     {semantic && <details className="reading-brief-chapters">

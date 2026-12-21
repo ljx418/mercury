@@ -1611,6 +1611,15 @@ class SettingsStore:
             "settingsMigration": settings_migration,
             "updatedAt": updated_at,
         }
+    def is_legacy_minimax_chat(self, provider_id: str) -> bool:
+        """Identify a non-recipient chat row, without resolving any credential."""
+        with self._lock:
+            return self._conn.execute(
+                """SELECT 1 FROM llm_providers WHERE id = ? AND enabled = 1
+                   AND type = 'minimax' AND instr(coalesce(api_key_ref, ''), ':gen:') = 0""",
+                (provider_id,),
+            ).fetchone() is not None
+
     def provider_metadata(self, provider_id: str) -> dict[str, Any] | None:
         """The METADATA ONLY read of ONE LLM provider.
 

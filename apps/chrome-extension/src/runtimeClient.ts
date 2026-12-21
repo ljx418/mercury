@@ -33,7 +33,7 @@ export type LLMProviderConfig = {
 
 export type VisionProviderConfig = {
   id: string;
-  adapterKind: "openai_responses" | "minimax_chat_completions";
+  adapterKind: "openai_responses" | "minimax_chat_completions" | "deepseek_vision_chat";
   name: string;
   baseUrl: string;
   model: string;

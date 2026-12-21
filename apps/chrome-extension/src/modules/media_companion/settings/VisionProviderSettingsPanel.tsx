@@ -32,6 +32,14 @@ const fallbackCatalog: VisionProviderDescriptor[] = [
     defaultModel: "MiniMax-M3"
   },
   {
+    id: "deepseek-flash-vision",
+    adapterKind: "deepseek_vision_chat",
+    name: "DeepSeek Flash",
+    baseUrl: "https://api.deepseek.com",
+    models: ["deepseek-flash"],
+    defaultModel: "deepseek-flash"
+  },
+  {
     id: "openai-responses-vision",
     adapterKind: "openai_responses",
     name: "OpenAI Vision",
@@ -170,7 +178,7 @@ export function VisionProviderSettingsPanel({ runtimeStatus }: Props) {
       <header>
         <div>
           <h3 id="vision-provider-title">画面理解模型</h3>
-          <p>可分别配置 MiniMax 中国区、国际区与 OpenAI。API Key 只保存在操作系统凭据库，不进入扩展或 Navia 数据库。</p>
+          <p>选择读取视频关键帧的服务。各服务的密钥独立保存在操作系统凭据库。</p>
         </div>
         <span className={verified ? "vision-state ready" : "vision-state"}>
           {isSelected && verified ? "当前使用" : verified ? "已验证" : provider?.credentialConfigured ? "已保存" : "未配置"}
@@ -192,6 +200,9 @@ export function VisionProviderSettingsPanel({ runtimeStatus }: Props) {
         </label>
       </div>
 
+      {descriptor?.adapterKind === "deepseek_vision_chat" && (
+        <p role="note">Flash 负责看图。保存时会向 DeepSeek 发送测试图，可能产生费用。若之前用 MiniMax 画面模型生成大纲，切换后需另在聊天设置中选择并验证支持结构化理解的 DeepSeek 模型，否则自动大纲将暂停。</p>
+      )}
       <dl className="vision-provider-summary">
         <div><dt>当前路由</dt><dd>{isSelected ? "已选择" : "未选择"}</dd></div>
         <div><dt>已配置服务</dt><dd>{settings.providers.length} / {settings.catalog.length}</dd></div>
@@ -213,7 +224,7 @@ export function VisionProviderSettingsPanel({ runtimeStatus }: Props) {
       </label>
 
       <p className="vision-provider-impact">
-        中国区与国际区 API Key 不互通。测试会向所选服务商上传一张 Navia 生成的无用户内容色块图，并产生少量 API 用量。切换服务商会改变费用、延迟及输出质量；真实视频帧仅在后续任务明确授权后上传。
+        {providerId.startsWith("minimax") && "中国区与国际区 API Key 不互通。"}测试会向所选服务商上传一张 Navia 生成的无用户内容色块图，并产生少量 API 用量。切换服务商会改变费用、延迟及输出质量；真实视频帧仅在后续任务明确授权后上传。
       </p>
       <div className="vision-provider-actions">
         <button type="button" disabled={busy || runtimeStatus !== "online" || !descriptor || !model || !apiKey.trim()} onClick={() => void saveAndTest()}>保存、测试并使用</button>

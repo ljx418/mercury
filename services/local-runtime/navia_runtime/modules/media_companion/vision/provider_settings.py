@@ -34,10 +34,22 @@ MINIMAX_API_BASE = "https://api.minimax.io/v1"
 MINIMAX_CN_API_BASE = "https://api.minimaxi.com/v1"
 MINIMAX_MODEL_IDS = ("MiniMax-M3", "MiniMax-M3.1-Flash-Preview")
 MINIMAX_CN_MODEL_IDS = ("MiniMax-M3",)
+DEEPSEEK_PROVIDER_ID = "deepseek-flash-vision"
+DEEPSEEK_ADAPTER_KIND = "deepseek_vision_chat"
+DEEPSEEK_BASE = "https://api.deepseek.com"
+DEEPSEEK_MODEL = "deepseek-flash"
 KEYRING_SERVICE = "navia.vision-provider"
 _PROVIDER_ID = re.compile(r"^[a-z][a-z0-9-]{2,63}$")
 
 VISION_PROVIDER_CATALOG: dict[str, dict[str, Any]] = {
+    DEEPSEEK_PROVIDER_ID: {
+        "id": DEEPSEEK_PROVIDER_ID,
+        "adapterKind": DEEPSEEK_ADAPTER_KIND,
+        "name": "DeepSeek Flash",
+        "baseUrl": DEEPSEEK_BASE,
+        "models": (DEEPSEEK_MODEL,),
+        "defaultModel": DEEPSEEK_MODEL,
+    },
     OPENAI_PROVIDER_ID: {
         "id": OPENAI_PROVIDER_ID,
         "adapterKind": OPENAI_ADAPTER_KIND,
@@ -1277,8 +1289,11 @@ def _parse_probe_observation(raw: str) -> dict[str, Any]:
     return observation
 
 
-class MiniMaxChatVisionAdapter:
-    """Pinned MiniMax OpenAI-compatible multimodal adapter."""
+class _ChatVisionAdapter:
+    """Shared chat-completions wire format, with provider-specific options."""
+
+    def _options(self, provider: dict[str, Any], limit: int) -> dict[str, Any]:
+        return {"max_completion_tokens": limit}
 
     def __init__(
         self,
@@ -1315,7 +1330,7 @@ class MiniMaxChatVisionAdapter:
             }],
             "thinking": {"type": "disabled"},
             "temperature": 0.1,
-            "max_completion_tokens": 300,
+            **self._options(provider, 300),
             "stream": False,
         }
         started = time.monotonic()
@@ -1351,15 +1366,19 @@ class MiniMaxChatVisionAdapter:
                 "total_tokens": raw_usage["total_tokens"],
             }
         except httpx.HTTPStatusError as exc:
+            if provider.get("adapterKind") == DEEPSEEK_ADAPTER_KIND:
+                if exc.response.status_code in (401, 403):
+                    raise VisionProviderError("VISION_CREDENTIAL_INVALID", "请检查 DeepSeek API Key 与模型权限。", 401) from exc
+                raise VisionProviderError("VISION_PROVIDER_TEST_FAILED", "DeepSeek 画面识别测试失败。", 502) from exc
             if exc.response.status_code in (401, 403):
                 raise VisionProviderError(
                     "VISION_CREDENTIAL_REGION_MISMATCH",
                     "MiniMax API Key 与所选区域不匹配或没有模型访问权限，请切换中国区/国际区后重试。",
                     401,
                 ) from exc
-            raise VisionProviderError("VISION_PROVIDER_TEST_FAILED", "MiniMax 视觉 Provider 能力测试失败。", 502) from exc
+            raise VisionProviderError("VISION_PROVIDER_TEST_FAILED", "画面识别能力测试失败。", 502) from exc
         except (httpx.HTTPError, ValueError, json.JSONDecodeError) as exc:
-            raise VisionProviderError("VISION_PROVIDER_TEST_FAILED", "MiniMax 视觉 Provider 能力测试失败。", 502) from exc
+            raise VisionProviderError("VISION_PROVIDER_TEST_FAILED", "画面识别能力测试失败。", 502) from exc
         return {
             "status": "ok",
             "model": result["model"],
@@ -1375,6 +1394,8 @@ class MiniMaxChatVisionAdapter:
     def analyze_frame(self, provider: dict[str, Any], image: bytes) -> dict[str, Any]:
         prompt = (
             "Describe only directly visible people, objects, actions, layout, and on-screen text in this single frame. "
+            "For charts and tables prioritize legible labels, units, dates, comparison groups and values. "
+            "Mark unreadable values as unknown. Do not interpret correlation as causation. Write the caption in Chinese. "
             "Do not infer unstated context. Return exactly one raw JSON object with one key caption, whose value is a concise string no longer than 1000 characters."
         )
         payload = {
@@ -1385,7 +1406,7 @@ class MiniMaxChatVisionAdapter:
             ]}],
             "thinking": {"type": "disabled"},
             "temperature": 0.1,
-            "max_completion_tokens": 500,
+            **self._options(provider, 500),
             "stream": False,
         }
         started = time.monotonic()
@@ -1436,15 +1457,32 @@ class MiniMaxChatVisionAdapter:
         return {"caption": caption, "model": result["model"], "usage": usage, "latencyMs": round((time.monotonic() - started) * 1000)}
 
 
+class MiniMaxChatVisionAdapter(_ChatVisionAdapter):
+    """MiniMax China and international vision endpoints."""
+
+
+class DeepSeekFlashVisionAdapter(_ChatVisionAdapter):
+    def __init__(self, client_factory=None) -> None:
+        super().__init__(client_factory, retry_delays=())
+
+    def _options(self, provider: dict[str, Any], limit: int) -> dict[str, Any]:
+        if (provider.get("baseUrl") != DEEPSEEK_BASE or provider.get("model") != DEEPSEEK_MODEL
+                or provider.get("adapterKind") != DEEPSEEK_ADAPTER_KIND):
+            raise VisionProviderError("VISION_PROVIDER_UNSUPPORTED", "DeepSeek 画面识别仅支持官方 Flash 接口。")
+        return {"max_tokens": limit, "response_format": {"type": "json_object"}}
+
+
 class VisionProviderAdapterRegistry:
     def __init__(
         self,
         openai: OpenAIResponsesVisionAdapter | None = None,
         minimax: MiniMaxChatVisionAdapter | None = None,
+        deepseek: DeepSeekFlashVisionAdapter | None = None,
     ) -> None:
         self._adapters = {
             OPENAI_ADAPTER_KIND: openai or OpenAIResponsesVisionAdapter(),
             MINIMAX_ADAPTER_KIND: minimax or MiniMaxChatVisionAdapter(),
+            DEEPSEEK_ADAPTER_KIND: deepseek or DeepSeekFlashVisionAdapter(),
         }
 
     def test(self, provider: dict[str, Any]) -> dict[str, Any]:

@@ -1210,7 +1210,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
-            "readingBuild": "UX005C.1",
+            "readingBuild": "UX005C.2",
         },
         request_id=request.headers.get("x-request-id"),
     )

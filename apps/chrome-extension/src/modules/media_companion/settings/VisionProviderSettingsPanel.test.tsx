@@ -88,6 +88,21 @@ afterEach(() => {
 });
 
 describe("VisionProviderSettingsPanel", () => {
+  it("offers Flash without selecting a new recipient or sending a probe", async () => {
+    const mounted = await renderPanel("offline");
+    const [service, model] = mounted.container.querySelectorAll("select");
+    await act(async () => {
+      service.value = "deepseek-flash-vision";
+      service.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(model.value).toBe("deepseek-flash");
+    expect(mounted.container.textContent).toContain("自动大纲将暂停");
+    expect(mounted.container.textContent).not.toContain("中国区与国际区");
+    expect(runtime.test).not.toHaveBeenCalled();
+    expect(runtime.select).not.toHaveBeenCalled();
+    await act(async () => mounted.root.unmount());
+  });
+
   it("shows the storage and upload impact before accepting a secret", async () => {
     const mounted = await renderPanel();
     expect(mounted.container.textContent).toContain("操作系统凭据库");

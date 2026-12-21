@@ -3103,8 +3103,8 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h2>运行诊断</h2>
-                <p className="muted">扩展 UX005C.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
-                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005C.1" &&
+                <p className="muted">扩展 UX005C.2 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX005C.2" &&
                   <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>

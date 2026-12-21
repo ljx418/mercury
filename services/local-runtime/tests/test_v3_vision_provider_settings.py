@@ -18,6 +18,9 @@ from navia_runtime.modules.media_companion.vision import (
     WindowsCredentialVaultSecretStore,
 )
 from navia_runtime.modules.media_companion.vision.provider_settings import (
+    DEEPSEEK_PROVIDER_ID,
+    DeepSeekFlashVisionAdapter,
+    VisionProviderAdapterRegistry,
     MINIMAX_ADAPTER_KIND,
     MINIMAX_API_BASE,
     MINIMAX_CN_API_BASE,
@@ -121,7 +124,7 @@ def test_store_supports_isolated_minimax_config_and_verified_selection(tmp_path:
     store = VisionProviderStore(tmp_path / "navia.sqlite3", secrets)
     minimax = store.upsert(MINIMAX_PROVIDER_ID, minimax_provider_body(MINIMAX_MODEL_IDS[1]))
     assert minimax["model"] == MINIMAX_MODEL_IDS[1]
-    assert len(store.catalog()) == 3
+    assert len(store.catalog()) == 4
     with pytest.raises(VisionProviderError, match="先通过"):
         store.select(MINIMAX_PROVIDER_ID)
     store.update_test_status(MINIMAX_PROVIDER_ID, {"status": "ok", "model": MINIMAX_MODEL_IDS[1]})
@@ -230,6 +233,41 @@ def test_neutral_provider_test_returns_typed_public_result() -> None:
     assert result["usage"]["total_tokens"] == 18
     assert result["observation"]["containsText"] is False
     assert SECRET not in json.dumps(result)
+
+
+def test_deepseek_flash_vision_is_pinned_and_single_attempt(tmp_path: Path) -> None:
+    store = VisionProviderStore(tmp_path / "vision.sqlite3", MemorySecretStore())
+    provider = store.upsert(DEEPSEEK_PROVIDER_ID, {"apiKey": SECRET})
+    assert store.selected_provider_id() is None
+    assert provider["model"] == "deepseek-flash"
+    for field in ({"model": "deepseek-v4-pro"}, {"baseUrl": "https://example.org"}):
+        with pytest.raises(VisionProviderError):
+            store.upsert(DEEPSEEK_PROVIDER_ID, {"apiKey": SECRET, **field})
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url == "https://api.deepseek.com/chat/completions"
+        body = json.loads(request.content)
+        assert body["model"] == "deepseek-flash" and "max_completion_tokens" not in body
+        assert body["messages"][0]["content"][1]["image_url"]["url"].startswith("data:image/png;base64,")
+        calls.append(body["max_tokens"])
+        if len(calls) > 2:
+            return httpx.Response(429)
+        content = ({"summary": "test", "dominantColors": ["green"], "containsText": False}
+                   if len(calls) == 1 else {"caption": "测试画面"})
+        return httpx.Response(200, json={
+            "model": body["model"], "choices": [{"message": {"content": json.dumps(content)}}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30},
+        })
+
+    adapter = DeepSeekFlashVisionAdapter(lambda: httpx.Client(transport=httpx.MockTransport(handler)))
+    registry = VisionProviderAdapterRegistry(deepseek=adapter)
+    config = store.get(DEEPSEEK_PROVIDER_ID, include_secret=True)
+    assert registry.test(config)["status"] == "ok"
+    assert registry.analyze_frame(config, b"sample")["caption"] == "测试画面"
+    with pytest.raises(VisionProviderError, match="视觉 Provider 请求失败"):
+        registry.analyze_frame(config, b"sample")
+    assert calls == [300, 500, 500]
 
 
 def test_minimax_neutral_provider_test_uses_official_multimodal_shape() -> None:
@@ -356,6 +394,7 @@ def test_runtime_vision_api_requires_exact_origin_and_companion_session(monkeypa
     assert saved.json()["data"]["provider"]["credentialConfigured"] is True
     listing = client.get("/v1/vision/providers", headers=headers).json()["data"]
     assert {item["id"] for item in listing["catalog"]} == {
+        DEEPSEEK_PROVIDER_ID,
         OPENAI_PROVIDER_ID,
         MINIMAX_PROVIDER_ID,
         MINIMAX_CN_PROVIDER_ID,

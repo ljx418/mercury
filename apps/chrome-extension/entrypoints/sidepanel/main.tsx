@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "../../src/styles/tokens.css";
 import "./style.css";
 import "./mist.css";
+import { QuotedVideo, useVideoReply, VideoTurns } from "../../src/modules/media_companion/product/VideoReply";
 import { ReadingBrief } from "../../src/modules/media_companion/product/ReadingBrief";
 import { ThemeToggle, applyThemeToDocument, readStoredThemePreference } from "../../src/styles/theme";
 
@@ -555,8 +556,16 @@ function App() {
   const canChat = runtimeStatus === "online" && streamStatus !== "streaming";
   const isStreamingOrExecuting = streamStatus === "streaming" || chatTurnState === "executing_chat" || chatTurnState === "streaming_response";
   const canStartChatAction = canChat && !isSubmittingChat && !isStreamingOrExecuting;
-  const canSubmitCurrentInput = canSubmitChatInput({ value: input, canChat, isSubmitting: isSubmittingChat, isStreamingOrExecuting });
   const sessionId = sessionState.currentSessionId ?? null;
+  const restoredOutlineTaskId = mediaOutlineTask?.sourceIdentity === mediaAcquisitionSourceIdentity ? mediaOutlineTask.taskId : null;
+  const briefTask = mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
+    && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
+    && (mediaOutlineTask.state === "ready" || mediaOutlineTask.state === "degraded")
+    ? mediaOutlineTask : null;
+  const briefKey = briefTask && JSON.stringify([briefTask.taskId, briefTask.revision, briefTask.sourceIdentity, briefTask.currentOutlineId]);
+  const videoReply = useVideoReply(briefTask, sessionId);
+  const composerText = videoReply.quote ? videoReply.draft : input;
+  const canSubmitCurrentInput = canSubmitChatInput({ value: composerText, canChat, isSubmitting: isSubmittingChat, isStreamingOrExecuting });
   const currentSession = sessionState.sessions.find((session) => session.id === sessionState.currentSessionId) ?? null;
   const sourceReturnStateRef = useRef<SourceReturnRequestState>(createSourceReturnRequestState());
   // The ACTUAL binding the visible session owns: the session id and the
@@ -1544,6 +1553,7 @@ function App() {
   }
 
   async function startNewSession(): Promise<ChatSession | null> {
+    videoReply.reset();
     if (shouldReuseActiveSessionForNewChat(currentSession, chatView.messages.length, pageSubmitted)) {
       setSessionMenuOpen(false);
       setSessionSwitchError(null);
@@ -1595,6 +1605,7 @@ function App() {
   }
 
   async function clearChatHistory() {
+    videoReply.reset();
     if (clearingSessions || deletingSessionId || sessionState.switchingSession) return;
     setClearingSessions(true);
     setSessionSwitchError(null);
@@ -1911,7 +1922,7 @@ function App() {
   async function submitMessage() {
     if (
       !canSubmitChatInput({
-        value: input,
+        value: composerText,
         canChat,
         isSubmitting: isSubmittingChatRef.current || isSubmittingChat,
         isStreamingOrExecuting
@@ -1922,7 +1933,10 @@ function App() {
     isSubmittingChatRef.current = true;
     setIsSubmittingChat(true);
     try {
-      await sendChat(input);
+      if (videoReply.quote) {
+        followConversationRef.current = true;
+        await videoReply.send();
+      } else await sendChat(input);
     } finally {
       isSubmittingChatRef.current = false;
       setIsSubmittingChat(false);
@@ -2540,7 +2554,7 @@ function App() {
       container.scrollTop = container.scrollHeight;
     });
     return () => cancelAnimationFrame(frame);
-  }, [chatView.messages, chatView.activeStatus]);
+  }, [chatView.messages, chatView.activeStatus, videoReply.turns]);
 
   useEffect(() => {
     const container = messagesRef.current;
@@ -2604,12 +2618,6 @@ function App() {
     void refreshV3KnowledgeItems();
   }, [activeView, runtimeStatus]);
 
-  const restoredOutlineTaskId = mediaOutlineTask?.sourceIdentity === mediaAcquisitionSourceIdentity ? mediaOutlineTask.taskId : null;
-  const briefTask = mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
-    && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
-    && (mediaOutlineTask.state === "ready" || mediaOutlineTask.state === "degraded")
-    ? mediaOutlineTask : null;
-  const briefKey = briefTask && JSON.stringify([briefTask.taskId, briefTask.revision, briefTask.sourceIdentity, briefTask.currentOutlineId]);
   const [expandedBrief, setExpandedBrief] = useState<string | null>(null);
   const mediaActivity = resolveMediaActivity(mediaTaskAuthority.projection, mediaOutlineState, restoredOutlineTaskId, mediaAcquisitionState, mediaAcquisitionFailure);
   const visibleMediaFailure = mediaAcquisitionFailure === "V3_MEDIA_TASK_AWAITING_START" && mediaTaskAuthority.projection?.state !== "created"
@@ -2748,10 +2756,16 @@ function App() {
             {briefTask
               ? <ReadingBrief key={briefKey} task={briefTask}
                   onOpen={() => void chrome.tabs.create({ url: chrome.runtime.getURL(`workspace.html#/media/tasks/${briefTask.taskId}`) })}
-                  onAsk={() => void chrome.tabs.create({ url: chrome.runtime.getURL(`workspace.html#/media/tasks/${briefTask.taskId}/ask`) })}
+                  onAsk={text => {
+                    videoReply.begin(text);
+                    requestAnimationFrame(() => {
+                      textareaRef.current?.focus();
+                      textareaRef.current?.scrollIntoView({block:"nearest"});
+                    });
+                  }}
                 />
               : null}
-            <details className="chat-context-dock" data-testid="chat-context-dock">
+            <details hidden={!!folded} className="chat-context-dock" data-testid="chat-context-dock">
               <summary>
                 <span className={`chat-context-pulse is-${chatActivityTone(runtimeStatus, chatTurnState, mediaActivity)}`} aria-hidden="true" />
                 <span className="chat-context-summary-copy">
@@ -2895,6 +2909,7 @@ function App() {
                     </div>
                   );
                 })}
+                <VideoTurns turns={videoReply.turns} />
                 {chatView.activeStatus ? <InlineStatusRow status={chatView.activeStatus} /> : null}
                 {chatView.deferredNotice ? <DeferredCapabilityNotice notice={chatView.deferredNotice} /> : null}
               </div>
@@ -2909,7 +2924,10 @@ function App() {
             </div>
 
             <div className="composer-stack">
-              <div
+              {videoReply.quote ? <QuotedVideo text={videoReply.quote} onCancel={() => {
+                videoReply.cancel();
+                textareaRef.current?.focus();
+              }} /> : <div
                 className="toolbar panel-strip pill-strip"
                 data-testid="native-action-strip"
                 aria-label="Navia quick actions"
@@ -2918,7 +2936,7 @@ function App() {
                 <button className="primary-quick-action" data-testid="summarize-page" disabled={!canStartChatAction} onClick={() => sendChat("总结当前页面")} type="button">总结当前页</button>
                 <button data-testid="mindmap-page" disabled={!canStartChatAction} onClick={() => sendChat("生成当前页面的思维导图")} type="button">生成导图</button>
                 <button data-testid="explain-selection" disabled={!canStartChatAction} onClick={() => sendChat("解释选中内容")} type="button">解释选区</button>
-              </div>
+              </div>}
 
               <form
                 className="chat-form composer-container"
@@ -2930,16 +2948,17 @@ function App() {
                 <textarea
                   data-testid="chat-input"
                   ref={textareaRef}
-                  value={input}
+                  value={composerText}
                   onChange={(event) => {
-                    setInput(event.target.value);
+                    if (videoReply.quote) videoReply.edit(event.target.value);
+                    else setInput(event.target.value);
                     event.currentTarget.style.height = "auto";
                     event.currentTarget.style.height = `${Math.min(event.currentTarget.scrollHeight, 160)}px`;
                   }}
                   onCompositionStart={() => setIsComposing(true)}
                   onCompositionEnd={() => setIsComposing(false)}
                   onKeyDown={handleInputKeyDown}
-                  placeholder={runtimeStatus === "online" ? "问点什么…" : "请先连接 Runtime。"}
+                  placeholder={runtimeStatus === "online" ? videoReply.quote ? "针对当前视频提问…" : "问点什么…" : "请先连接 Runtime。"}
                   rows={2}
                 />
                 <button data-testid="send-message" disabled={!canSubmitCurrentInput} title="Enter 发送，Shift+Enter 换行" type="submit">发送</button>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { compactBrief } from "./compactBrief";
+import { compactBrief, highlightBrief } from "./compactBrief";
 import demo from "../../../../../../integrations/dsh/demo.json";
 
 describe("compactBrief", () => {
@@ -118,5 +118,90 @@ describe("compactBrief", () => {
       expect(summary.includes(char)).toBe(true);
     }
     expect(brief).not.toContain("\n");
+  });
+});
+
+describe("compactBrief unpunctuated transcript fallback", () => {
+  const transcript = [
+    "本次视频 详细讲解了 浏览器扩展 的性能优化 方法 重点是 减少不必要的重排",
+    "在 30 分钟 的运行过程中 能耗下降 约 15% 同时响应延迟 保持在 250 毫秒 以内",
+    "尚未 出现明显异常 后续仍需 更多样本验证 我们下期再见"
+  ].join(" ");
+
+  it("cuts a space-delimited transcript at a whole phrase without an ellipsis", () => {
+    const brief = compactBrief(transcript);
+
+    expect(brief.length).toBeGreaterThanOrEqual(60);
+    expect(brief.length).toBeLessThanOrEqual(88);
+    expect(brief).not.toContain("…");
+    expect(transcript.startsWith(brief)).toBe(true);
+    expect(transcript.charAt(brief.length)).toBe(" ");
+    expect(brief).not.toMatch(/\d$/);
+  });
+
+  it("never splits a number with its unit or a qualification", () => {
+    const brief = compactBrief(transcript);
+
+    expect(brief).not.toMatch(/\d+\s*$/);
+    expect(brief.endsWith("约")).toBe(false);
+    expect(brief.endsWith("在")).toBe(false);
+  });
+
+  it("keeps a short unpunctuated transcript unchanged", () => {
+    const short = "今天 我们 聊聊 浏览器扩展 的性能优化";
+    expect(compactBrief(short)).toBe(short);
+  });
+});
+
+describe("highlightBrief", () => {
+  it("marks an unpunctuated contrast without inventing missing wording", () => {
+    const raw = "前脚销量上升 后脚口碑反转 品牌如何应对";
+    const spans = highlightBrief(raw);
+    expect(spans.filter(s => s.strong).map(s => s.text)).toEqual(["后脚口碑反转"]);
+    expect(spans.map(s => s.text).join("")).toBe(raw);
+  });
+  it("returns an empty array for an empty string", () => {
+    expect(highlightBrief("")).toEqual([]);
+  });
+
+  it("splits the exact original string into non-overlapping spans", () => {
+    const text = "该方案在 30 分钟内可将能耗降低约 15%，但尚未在量产环境验证。";
+    const spans = highlightBrief(text);
+
+    expect(spans.map((span) => span.text).join("")).toBe(text);
+    for (const span of spans) {
+      expect(span.text.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("emphasizes at most three key spans and never the whole brief", () => {
+    const text =
+      "在 120 分钟的运行过程中，能耗下降约 18%，响应延迟保持在 250 毫秒以内，尚未出现明显异常。";
+    const spans = highlightBrief(text);
+    const strong = spans.filter((span) => span.strong);
+    const plain = spans.filter((span) => !span.strong);
+
+    expect(strong.length).toBeGreaterThanOrEqual(1);
+    expect(strong.length).toBeLessThanOrEqual(3);
+    expect(plain.length).toBeGreaterThanOrEqual(1);
+    expect(strong.map((span) => span.text).join("").length).toBeLessThan(text.length / 2);
+    expect(strong.some((span) => /\d/.test(span.text))).toBe(true);
+  });
+
+  it("keeps a span boundary between two emphasized spans", () => {
+    const text = "方案甲成本约 5000 元，方案乙成本不超过 3000 元。";
+    const spans = highlightBrief(text);
+
+    for (let index = 1; index < spans.length; index += 1) {
+      if (spans[index].strong && spans[index - 1].strong) {
+        throw new Error("adjacent emphasized spans");
+      }
+    }
+    expect(spans.map((span) => span.text).join("")).toBe(text);
+  });
+
+  it("returns one plain span when there is nothing to emphasize", () => {
+    const text = "我们今天聊聊浏览器扩展的性能优化。";
+    expect(highlightBrief(text)).toEqual([{ text, strong: false }]);
   });
 });

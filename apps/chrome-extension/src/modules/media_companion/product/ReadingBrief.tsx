@@ -5,7 +5,7 @@ import {
   getMediaDisplayWorkspace,
   type MediaOutlineTask
 } from "../../../runtimeClient";
-import { compactBrief } from "./compactBrief";
+import { compactBrief, highlightBrief } from "./compactBrief";
 import { rationalToSeconds } from "./mediaDisplayTarget";
 import { currentSemanticProjection, manifestMatchesWorkspace } from "./currentSemanticProjection";
 import { mediaChapterPath } from "./MediaWorkspaceRouter";
@@ -16,12 +16,11 @@ export type ReadingBriefProps = {
   task: MediaOutlineTask;
   /** Opens the full brief surface; wired by the caller. */
   onOpen: () => void;
-  /** Opens the separate ask surface; wired by the caller. */
-  onAsk: () => void;
+  onAsk: (brief: string) => void;
 };
 
 type Frame = { id: string; generation?: string; timestampStartMs: number };
-type FrameState = { identity: string; url: string | null };
+type FrameState = { identity: string; url: string | null; timestampStartMs: number };
 
 function currentFrame(projection: NonNullable<ReturnType<typeof currentSemanticProjection>>): Frame | null {
   const frames = projection.evidenceCatalog.filter(e => e.kind === "frame" && e.thumbnailAvailable
@@ -85,14 +84,23 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     return () => { active = false; };
   }, [workspace, semantic, evidence?.id, task.taskId]);
   const local = task.projections;
-  const summary = semantic?.outline.summary ?? (local?.task.taskId === task.taskId
+  const bound = local?.task.taskId === task.taskId
     && local.task.sourceIdentity === task.sourceIdentity && local.task.revision === task.revision
     && local.outline.taskId === task.taskId && local.outline.taskRevision === task.revision
-    && local.outline.outlineId === task.currentOutlineId ? local.outline.summary : null);
+    && local.outline.outlineId === task.currentOutlineId ? local : null;
+  const summary = semantic?.outline.summary ?? bound?.outline.summary;
 
   const brief = useMemo(() => summary ? compactBrief(summary) || "请打开详情查看完整内容。" : "", [summary]);
-  const frame = evidence ?? (semantic && display?.workspace === workspace ? display.frame : null);
-  const frameIdentity = frame && JSON.stringify([task.taskId, task.revision, task.sourceIdentity, frame.generation, frame.id]);
+  // Local outlines omit thumbnailAvailable. Only try retained artifacts of this exact task.
+  const displayFrame = semantic && display?.workspace === workspace ? display.frame : null;
+  const candidates = (bound?.evidenceCatalog ?? []).filter(item =>
+    item.taskId === task.taskId && item.kind === "frame" && Number.isFinite(item.timestampStartMs));
+  const preferred = new Set(bound?.outline.sections?.[0]?.evidenceIds);
+  candidates.sort((a,b) => Number(preferred.has(b.evidenceId)) - Number(preferred.has(a.evidenceId)));
+  const frames: Frame[] = [evidence, displayFrame, ...candidates.slice(0, 3).map(item =>
+    ({ id: item.evidenceId, timestampStartMs: item.timestampStartMs }))]
+    .filter((f): f is Frame => !!f).filter((f,i,list) => list.findIndex(x => x.id === f.id) === i).slice(0, 3);
+  const frameIdentity = JSON.stringify([task.taskId, task.revision, task.sourceIdentity, task.currentOutlineId, frames]);
   const [frameState, setFrameState] = useState<FrameState | null>(null);
   const [enlarged, setEnlarged] = useState(false);
   const viewerRef = useRef<HTMLDialogElement>(null);
@@ -106,19 +114,24 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     const objectUrls: string[] = [];
     setFrameState(null);
     setEnlarged(false);
-    if (!frame || !frameIdentity) return;
+    if (!frames.length) return;
     void (async () => {
-      try {
-        const blob = frame.generation
-          ? await downloadMediaDisplayFrame(task.taskId, frame.generation, frame.id)
-          : await downloadMediaEvidenceThumbnail(task.taskId, frame.id);
-        if (disposed) return;
-        const url = typeof URL.createObjectURL === "function" ? URL.createObjectURL(blob) : null;
-        if (url) objectUrls.push(url);
-        setFrameState({ identity: frameIdentity, url });
-      } catch {
-        if (!disposed) setFrameState({ identity: frameIdentity, url: null });
+      for (const frame of frames) {
+        try {
+          const blob = frame.generation
+            ? await downloadMediaDisplayFrame(task.taskId, frame.generation, frame.id)
+            : await downloadMediaEvidenceThumbnail(task.taskId, frame.id);
+          if (disposed) return;
+          const url = URL.createObjectURL(blob);
+          objectUrls.push(url);
+          setFrameState({ identity: frameIdentity, url, timestampStartMs: frame.timestampStartMs });
+          return;
+        } catch (error) {
+          if (disposed) return;
+          if (!(error instanceof RuntimeRequestError && error.httpStatus === 404)) break;
+        }
       }
+      setFrameState({ identity: frameIdentity, url: null, timestampStartMs: 0 });
     })();
     return () => {
       disposed = true;
@@ -134,7 +147,7 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
     setEnlarged(false);
     triggerRef.current?.focus({ preventScroll: true });
   };
-  const timestamp = frame && Number.isFinite(frame.timestampStartMs) ? formatElapsedVideoTime(frame.timestampStartMs) : null;
+  const timestamp = visibleFrame?.url ? formatElapsedVideoTime(visibleFrame.timestampStartMs) : null;
 
   if (!summary) return workspace?.binding?.sourceIdentity === task.sourceIdentity &&
     workspace.binding.taskId === task.taskId ? <button type="button" onClick={onOpen}>查看视频详情</button> : null;
@@ -154,9 +167,10 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); }
       }}
     >
-      <p className="reading-brief-text">{brief}</p>
+      <p className="reading-brief-text">{highlightBrief(brief).map((span,i) =>
+        span.strong ? <strong key={i}>{span.text}</strong> : span.text)}</p>
     </div>
-    {frame ? <figure className="reading-brief-frame" data-state={visibleFrame?.url ? "ready" : visibleFrame ? "unavailable" : "loading"}>
+    {frames.length > 0 && (!visibleFrame || visibleFrame.url) ? <figure className="reading-brief-frame" data-state={visibleFrame?.url ? "ready" : "loading"}>
       <button
         type="button"
         ref={triggerRef}
@@ -175,10 +189,10 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
         {timestamp ? <time>{timestamp}</time> : null}
         <span>视频画面</span>
       </figcaption>
-    </figure> : null}
+    </figure> : <small className="brief-no-frame">{visibleFrame ? "暂时无法读取画面" : "此任务未留存视频截图"}</small>}
     <div className="reading-brief-actions">
       <button type="button" className="reading-brief-open" onClick={() => onOpen()}>查看详情</button>
-      <button type="button" className="reading-brief-ask" onClick={() => onAsk()}>追问视频</button>
+      <button type="button" className="reading-brief-ask" onClick={() => onAsk(brief)}>追问视频</button>
     </div>
     {semantic && <details className="reading-brief-chapters">
       <summary>按章节阅读 · {semantic.outline.chapters.length}</summary>

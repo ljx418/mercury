@@ -9,21 +9,22 @@ code,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px;color:#e6f
 </style>
 <small>NAVIA　/　UX005　·　A + S1　/　2026-12-21</small>
 <h1>先看一句简报，再决定要不要细读</h1>
-<p>以下是无头 Chrome 中真实简报组件的截图。任务、时间与画面是合成样例，详情与追问使用回调记录。不是 B 站实测或 DSH 对话截图。</p>
-<section><figure><figcaption>01　就绪时阅读与追问</figcaption><img src="brief.png" alt="短简报与视频画面"></figure>
-<figure><figcaption>02　点击画面，Esc 退出</figcaption><img src="frame.png" alt="画面放大预览"></figure>
-<figure><figcaption>03　切换到无图的本地摘要</figcaption><img src="local.png" alt="深色无图卡片"></figure></section>
+<p>以下是无头 Chrome 中真实简报组件的截图。任务、时间与画面是合成样例，追问使用真实前端组件和模拟 Runtime 回答，输入容器为隔离测试页。不是 B 站实测或 DSH 对话截图。</p>
+<section><figure><figcaption>01　本地摘要、关键帧与高亮</figcaption><img src="quote.png" alt="引用简报并提问"></figure>
+<figure><figcaption>02　聊天区内原位回答</figcaption><img src="inline-answer.png" alt="示例回答与时间点"></figure>
+<figure><figcaption>03　点击画面，Esc 退出</figcaption><img src="frame.png" alt="画面放大预览"></figure></section>
 <h2>在 Chrome 体验</h2>
-<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
+<p>本机新构建位于 <code>C:\workspace\navia\dist\navia-ux005\chat-update\chrome-mv3</code>。旧安装未修改。新旧公钥与权限一致，不建议在同一配置档重复加载。建议在单独测试配置档打开 <code>chrome://extensions</code>，启用开发者模式，选择“加载已解压的扩展程序”，指定上述目录。沿用已配对的本机伴侣。新配置档不继承原配置档的站点登录和扩展设置。</p>
 <ol><li>优先选已有结果的视频，核对侧栏与浮窗是否只见简报。仅手动展开“任务与设置”查历史和配置。请勿为看样例重新分析视频。</li>
-<li>双击正文、按 Enter 或点“查看详情”，应打开同一任务。“追问视频”只进入该任务的问答页，不自动发送。真实分析或发送仍受原有权限与费用规则约束。</li>
+<li>双击正文、按 Enter 或点“查看详情”，应打开同一任务。点“追问视频”后，输入区显示引用条，提交后答案直接显示在聊天中；点击 × 退出引用模式，恢复普通草稿。真实分析或发送仍受原有权限与费用规则约束。</li>
 <li>切换分集，核对上一集的简报与画面消失。无截图时读文字，不补生成。留意是否遗漏理解结论所需的前提。</li></ol>
 <h2>在 DSH 体验</h2>
-<p>当前 WSL 用户已预装。使用单独启动参数，不替换个人配置。以下命令在 WSL 终端执行：</p>
-<pre>dsh dsh-tui --patch "${DSH_HOME:-$HOME/.dsh}/skills/navia-watch/navia.patch.yml"</pre>
+<p>当前 WSL 用户已预装。已追加可撤销的 dsh-tui 注册项。关闭旧会话后开新终端，不需要 --patch。以下命令在 WSL 终端执行：</p>
+<pre>dsh-tui</pre>
+<p>输入 <code>/mcp</code>，应看到下列两个工具。下图是隔离新终端的实际 tmux 屏幕文本，经路径脱敏后在浏览器排版截图，非用户桌面截图。</p><img src="dsh-terminal.png" alt="DSH 的 /mcp 列出两个 Navia 工具">
 <p>可选提问（可能消耗 DSH 额度）：“使用 navia-watch 概括演示视频，并核对 e1 在哪一秒。”应标注模拟，引用 30–42 秒。真实 BVID 不在本次授权和工具能力内。<a href="../../../../../integrations/dsh/README.md">零模型演示、安装与卸载</a></p>
 <h2>验证记录与边界</h2>
-<p>扩展：提要 12 项、媒体展示与路由及问答竞态 36 项通过，分别定向执行。修正了“30分钟”被截为“30分”的问题。类型检查和生产构建成功。构建 14 秒、4.95 MB，有既有大分块提示。340px 下有图卡高 337px，无页面水平溢出。未实测真实站点、原生按钮、整页节省比例或新视频理解质量。</p>
-<p>DSH：10 项协议与临时安装测试通过。已用本机 DSH 文件系统提供器和 MCP 客户端在隔离工具注册表里发现 navia-watch、mcp__navia__video_brief 和 mcp__navia__evidence_lookup。dsh-tui 启动配置合并成功，已有 tool-ralph 警告；web 原配置档不是有效补丁数组，未改动。未启动完整交互会话，不宣称模型路由通过。DSH 与产品模型均调用 0 次。</p>
-<p>分工：MiniMax M4 负责提要、简报组件与协议，独立 M4 复核；Antigravity 提供窄窗设计建议。Codex 负责侧栏、已生成帧接线、安装、构建和验收。下一轮先根据反馈修正简报密度与证据选择，再评估真实配对。</p>
+<p>本轮扩展：高亮与简报 21 项、展示与引用 19 项通过。无头 Chrome 340px 下模拟本地任务与已存画面，测试引用、回答、时间戳、放大及切换。没有留存帧时不重新解码，真实用户视频未测。</p>
+<p>DSH：安装和协议测试、隔离真实 TUI /mcp 检查与当前用户配置投影已核对；个人 TUI 有既有 tool-ralph 警告，Web 原配置档格式异常，未改动。本轮未发起 DSH 或产品模型对话，未测模型主动调用。手动启用的非 DSH 后端不在本次范围。</p>
+<p>分工：MiniMax M4 负责提要、简报组件与协议，首轮由独立 M4 复核；Antigravity 提供窄窗设计建议。Codex 负责侧栏、已生成帧接线、安装、构建和验收。下一轮先根据反馈修正简报密度与证据选择，再评估真实配对。</p>
 </html>

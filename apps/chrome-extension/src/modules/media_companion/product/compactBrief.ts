@@ -211,6 +211,43 @@ function truncateSentence(sentence: string): string {
   return head + ELLIPSIS;
 }
 
+/** The cap of an unpunctuated, space-delimited transcript brief. */
+const TRANSCRIPT_MAX_LENGTH = 88;
+/** The shortest acceptable phrase cut for such a transcript. */
+const TRANSCRIPT_MIN_LENGTH = 60;
+/** Any sentence or clause punctuation; its absence marks a raw transcript. */
+const ANY_PUNCTUATION = /[，。！？；：、,.;:!?…]/;
+
+/**
+ * Cut an unpunctuated, space-delimited transcript at a whole phrase.
+ *
+ * A raw ASR transcript carries no sentence or clause punctuation, so the
+ * ordinary truncation would end mid-word. Here the cut lands on the LAST
+ * space boundary that still fits the cap, never inside a protected span (a
+ * number with its unit or a qualification), and no ellipsis is appended:
+ * the result is a complete phrase sequence, not a broken word.
+ *
+ * @returns The cut paragraph, or null when this path does not apply.
+ */
+function cutTranscriptAtPhrase(sentence: string): string | null {
+  if (ANY_PUNCTUATION.test(sentence)) return null;
+  if (sentence.length <= TRANSCRIPT_MAX_LENGTH) return null;
+  if (!sentence.includes(" ")) return null;
+  const spans = protectedSpans(sentence);
+  let cut = -1;
+  for (let index = 0; index <= TRANSCRIPT_MAX_LENGTH && index < sentence.length; index += 1) {
+    if (sentence.charAt(index) !== " ") continue;
+    const insideProtected = spans.some((span) => span.start < index && index < span.end);
+    if (insideProtected) continue;
+    cut = index;
+  }
+  if (cut < MIN_TRUNCATION_CHARS) return null;
+  const head = sentence.slice(0, cut).trim();
+  if (head.length === 0) return null;
+  if (cut < TRANSCRIPT_MIN_LENGTH && contentLength(head) < MIN_TRUNCATION_CHARS) return null;
+  return head;
+}
+
 /**
  * Build the compact brief of a media summary.
  *
@@ -223,5 +260,96 @@ export function compactBrief(summary: string): string {
   if (normalized.length === 0) return "";
   const sentence = pickFirstMeaningfulSentence(normalized);
   if (sentence.length === 0) return "";
+  const transcript = cutTranscriptAtPhrase(sentence);
+  if (transcript !== null) return transcript.replace(/\s+/g, " ").trim();
   return truncateSentence(sentence).replace(/\s+/g, " ").trim();
+}
+
+/** One span of the brief, either emphasized or plain. */
+export interface BriefHighlightSpan {
+  text: string;
+  strong: boolean;
+}
+
+/** At most this many emphasized spans. */
+const MAX_STRONG_SPANS = 3;
+/** Emphasized text never exceeds this share of the brief. */
+const MAX_STRONG_RATIO = 0.5;
+
+/** A number together with a real unit — the highest-signal emphasis. */
+const METRIC_WITH_UNIT = new RegExp(
+  "\\d+(?:[.,]\\d+)?\\s*(?:%|‰|℃|°|万元|亿元|美元|毫秒|分钟|小时|秒钟|个月|公斤|千克|公里|千米|元|万|亿|秒|天|周|年|月|倍|克|吨|米|帧|页|条|个|位|次|家|度|[A-Za-z]{1,6}(?:/[A-Za-z]{1,6})?)",
+  "g"
+);
+
+/** A contrasting outcome phrase such as 但成本翻倍 / 不过仍需验证. */
+const CONTRAST_PHRASE =
+  /(?:但是|然而|不过|反而|相反|但|却)[^，。！？；：、,.;:!?…\s]{2,12}/g;
+
+/** A quoted topic phrase such as 《量子计算》. */
+const TOPIC_PHRASE = /《[^》]{2,12}》|「[^」]{2,12}」|“[^”]{2,12}”/g;
+
+/** Collect the candidate emphasis spans of one pattern, in text order. */
+function candidateSpans(text: string, pattern: RegExp, priority: number): { start: number; end: number; priority: number }[] {
+  const found: { start: number; end: number; priority: number }[] = [];
+  const regexp = new RegExp(pattern.source, "g");
+  let match = regexp.exec(text);
+  while (match !== null) {
+    if (match[0].length === 0) {
+      regexp.lastIndex += 1;
+    } else if (match[0].trim().length > 0) {
+      found.push({ start: match.index, end: match.index + match[0].length, priority });
+    }
+    match = regexp.exec(text);
+  }
+  return found;
+}
+
+/**
+ * Split a brief into plain and emphasized spans.
+ *
+ * The function is pure and EXTRACTIVE: concatenating the returned spans
+ * reproduces the input string exactly. It emphasizes at most three
+ * non-overlapping, non-adjacent spans — key metrics with their unit first,
+ * then contrasting outcomes and quoted topic phrases — and keeps at least
+ * half of the text plain, so a brief is never entirely bold.
+ *
+ * @param text The brief to split.
+ * @returns The spans in text order; an empty array for an empty input.
+ */
+export function highlightBrief(text: string): BriefHighlightSpan[] {
+  if (text.length === 0) return [];
+  const candidates = [
+    ...candidateSpans(text, METRIC_WITH_UNIT, 0),
+    ...candidateSpans(text, CONTRAST_PHRASE, 1),
+    ...candidateSpans(text, TOPIC_PHRASE, 1),
+    ...candidateSpans(text, /(?:因为|因此|导致|取决于|关键是|前提是|原因是|后脚)[^，。！？；：、,.;:!?…\s]{2,12}/g, 2)
+  ].sort((left, right) => left.priority - right.priority || left.start - right.start);
+
+  const chosen: { start: number; end: number }[] = [];
+  let strongLength = 0;
+  const strongBudget = Math.floor(text.length * MAX_STRONG_RATIO);
+  for (const candidate of candidates) {
+    if (chosen.length >= MAX_STRONG_SPANS) break;
+    const length = candidate.end - candidate.start;
+    if (strongLength + length > strongBudget) continue;
+    const touches = chosen.some(
+      (span) => candidate.start < span.end + 1 && span.start < candidate.end + 1
+    );
+    if (touches) continue;
+    chosen.push({ start: candidate.start, end: candidate.end });
+    strongLength += length;
+  }
+  if (chosen.length === 0) return [{ text, strong: false }];
+
+  chosen.sort((left, right) => left.start - right.start);
+  const spans: BriefHighlightSpan[] = [];
+  let cursor = 0;
+  for (const span of chosen) {
+    if (span.start > cursor) spans.push({ text: text.slice(cursor, span.start), strong: false });
+    spans.push({ text: text.slice(span.start, span.end), strong: true });
+    cursor = span.end;
+  }
+  if (cursor < text.length) spans.push({ text: text.slice(cursor), strong: false });
+  return spans;
 }

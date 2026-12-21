@@ -6,10 +6,13 @@
 
 ```bash
 node install.mjs install
-dsh dsh-tui --patch "${DSH_HOME:-$HOME/.dsh}/skills/navia-watch/navia.patch.yml"
+node install.mjs connect
+dsh-tui
 ```
 
-本机已经预装，直接运行第二行。仅对带参数的新进程附加 MCP 配置，不替换原配置，不接管已开启的会话。Skill 在用户 skills 目录，普通启动也可能看见说明，但不会自动挂载工具。
+本机已预装并关联。请打开新终端，直接运行第三行（或 dst），输入 /mcp，应显示 navia (2 tools): video_brief, evidence_lookup（顺序可能不同）。旧会话不会热加载。默认注册只追加到当前用户 dsh-tui 配置，不要再同时传 --patch。其他后端和 Web 配置不在该范围。
+
+仅撤销默认挂载：在本目录执行 `node install.mjs disconnect`。撤销后可选用单次命令 `dsh dsh-tui --patch "${DSH_HOME:-$HOME/.dsh}/skills/navia-watch/navia.patch.yml"`。若托管段后又新增了用户配置，自动撤销会拒绝而不会删除个人配置。
 
 提问示例：“使用 navia-watch，给我这条模拟视频的一句话简报，再查 e1 并标注时间。”应标明模拟，引用 30–42 秒，不能编造画面。不可用时先查两个工具是否带 mcp__navia__ 前缀，不要重复发送对话。
 

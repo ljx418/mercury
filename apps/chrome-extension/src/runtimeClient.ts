@@ -1474,7 +1474,7 @@ export async function downloadMediaEvidenceThumbnail(taskId: string, evidenceId:
   );
   if (!response.ok) {
     const value = await response.json() as ApiResponse<unknown>;
-    throw new RuntimeRequestError({ kind: "api", message: value.error?.message ?? "代表帧读取失败。", code: value.error?.code });
+    throw new RuntimeRequestError({ kind: "api", message: value.error?.message ?? "代表帧读取失败。", code: value.error?.code, httpStatus: response.status });
   }
   return response.blob();
 }

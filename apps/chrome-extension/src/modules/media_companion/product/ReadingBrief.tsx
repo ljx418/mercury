@@ -313,9 +313,10 @@ export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
         <p>{a.text}</p>
         {a.evidenceIds.map(id => {
           const unit = knowledge.units.find(u => u.evidenceId === id);
+          const hint = knowledge.inquiry.passages.find(p => p.id === id)?.cues[0];
           return unit && <button type="button" key={id} onClick={() => openWorkspacePath(
             "#/media/tasks/" + encodeURIComponent(task.taskId) + "/evidence/" + encodeURIComponent(id)
-          )}><time>{formatElapsedVideoTime(unit.startMs)}</time>核对证据</button>;
+          )}><time>{formatElapsedVideoTime(unit.startMs)}</time>{hint || "核对证据"}</button>;
         })}
       </article>)}
     </details> : null}

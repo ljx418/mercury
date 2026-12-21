@@ -138,6 +138,7 @@ from navia_runtime.modules.media_companion.portal_settings import (
     PreferredCredentialResolver,
 )
 from navia_runtime.modules.media_companion.comprehension import DeepSeekStrictGroundedSynthesisProvider, MediaComprehensionService, MiniMaxGroundedSynthesisProvider
+from navia_runtime.modules.media_companion.comprehension.reading_routes import ReadingRoutes
 from navia_runtime.modules.media_companion.comprehension.service import (
     recipient_config_sha256,
     recipient_origin,
@@ -161,6 +162,7 @@ from navia_runtime.modules.media_companion.vision import (
 from starlette.concurrency import run_in_threadpool
 from navia_runtime.modules.page_reading.runtime import build_high_signal_page_perception
 from navia_runtime.provider_settings import (
+    DEEPSEEK_STRICT_MODELS,
     DeepSeekProvider,
     ProviderMissingError,
     ProviderRegistry,
@@ -733,10 +735,10 @@ def _composed_grounded_provider(
     if selected_llm and selected_llm.get("type") == "deepseek":
         test_status = selected_llm.get("testStatus") or {}
         capabilities = test_status.get("capabilities") or {}
-        if selected_llm.get("defaultModel") != "deepseek-chat":
+        if selected_llm.get("defaultModel") not in DEEPSEEK_STRICT_MODELS or selected_llm.get("baseUrl") != "https://api.deepseek.com":
             raise MediaTaskStoreError(
                 "V352_SYNTHESIS_PROVIDER_UNSUPPORTED",
-                "DeepSeek 结构化视频理解仅支持已验证的 deepseek-chat。",
+                "请选用支持严格结构测试的 DeepSeek 官方模型。",
                 status=409,
             )
         if test_status.get("status") != "ok" or capabilities.get("structuredOutput") != "deepseek_beta_strict_tool_v1":
@@ -770,6 +772,9 @@ def create_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisProvid
     provider never stops working.
     """
 
+    pinned = reading_routes.resolve("synthesis")
+    if pinned is not None:
+        return pinned
     configured_chat = settings_store.get_settings().get("chatProvider") or {}
     selected_llm_id = configured_chat.get("llmProviderId")
     selected_llm = None
@@ -805,6 +810,9 @@ def create_ask_grounded_media_synthesis_provider() -> MiniMaxGroundedSynthesisPr
     generations were introduced.
     """
 
+    pinned = reading_routes.resolve("ask")
+    if pinned is not None:
+        return pinned
     configured_chat = settings_store.get_settings().get("chatProvider") or {}
     selected_llm_id = configured_chat.get("llmProviderId")
     selected_llm = (
@@ -853,6 +861,12 @@ media_input_authority = MediaInputAuthority(
 media_display_storage = DisplayStorageAccountant(default_media_task_root())
 def current_synthesis_recipient() -> dict[str, Any] | None:
     """Preview only verified recipient metadata, never resolve a credential here."""
+    try:
+        pinned = reading_routes.resolve("synthesis", metadata=True)
+    except MediaTaskStoreError:
+        return None
+    if pinned is not None:
+        return pinned
     selected = (settings_store.get_settings().get("chatProvider") or {}).get("llmProviderId")
     llm = settings_store.verified_configuration(selected) if selected else None
     if selected and llm is None:
@@ -878,6 +892,8 @@ media_comprehension_service = MediaComprehensionService(
 )
 automatic_reading = AutomaticReading(default_db_path().parent / "reading", media_comprehension_service,
                                      on_published=media_ask_service.invalidate)
+reading_routes = ReadingRoutes(default_db_path().parent / "reading", automatic_reading.extension_origin,
+                               settings_store, vision_provider_store, _composed_grounded_provider)
 media_display_service = DisplayRepresentationService(
     store=media_outline_task_store,
     accountant=media_display_storage,
@@ -955,7 +971,7 @@ async def origin_allowlist(request: Request, call_next):
     origin = request.headers.get("origin")
     privileged_media_path = (
         request.url.path.startswith("/v1/media/credential-")
-        or request.url.path == "/v1/media/automatic-reading"
+        or request.url.path in ("/v1/media/automatic-reading", "/v1/media/reading-routes")
         or request.url.path.startswith("/v1/media/capture-grants")
         or request.url.path.startswith("/v1/media/portal-settings")
         or request.url.path.startswith("/v1/media/cache")
@@ -1210,7 +1226,7 @@ def health(request: Request):
             "status": "ok",
             "version": __version__,
             "runtime": "local",
-            "readingBuild": "UX006.2",
+            "readingBuild": "UX007.1",
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -2214,6 +2230,34 @@ def get_media_workspace_comprehension(task_id: str, request: Request, revision: 
         return media_outline_error_response(error, request)
 
 
+@app.api_route("/v1/media/reading-routes", methods=["GET", "PATCH"])
+async def reading_route_settings(request: Request):
+    denied = authenticate_media_outline_request(request)
+    if denied is not None:
+        return denied
+    origin = request.headers.get("origin")
+    if not automatic_reading.extension_origin or (
+        (request.method != "GET" or origin is not None) and origin != automatic_reading.extension_origin
+    ):
+        return media_credential_error_response(MediaCredentialFailure("V3_MEDIA_RUNTIME_ORIGIN_MISMATCH", 403))
+    try:
+        if request.method == "PATCH":
+            body = bytearray()
+            async for chunk in request.stream():
+                if len(body) + len(chunk) > 4096:
+                    raise MediaTaskStoreError("INVALID_READING_ROUTE", "模型绑定过大。", status=413)
+                body.extend(chunk)
+            routes = await run_in_threadpool(reading_routes.save, json.loads(body))
+        else:
+            routes = await run_in_threadpool(reading_routes.describe)
+        return JSONResponse(content=success(routes, request_id=request.headers.get("x-request-id")),
+                            headers={"Cache-Control": "no-store"})
+    except MediaTaskStoreError as error:
+        return media_outline_error_response(error, request)
+    except (ValueError, OSError):
+        return media_outline_error_response(MediaTaskStoreError("INVALID_READING_ROUTE", "无法保存模型绑定。", status=400), request)
+
+
 @app.api_route("/v1/media/automatic-reading", methods=["GET", "PATCH"])
 async def reading_preference(request: Request):
     denied = authenticate_media_outline_request(request)
@@ -3206,19 +3250,29 @@ async def import_llm_provider(request: Request):
 
 
 @app.post("/v1/llm/providers/{provider_id}/test")
-def test_llm_provider(provider_id: str, request: Request):
-    provider = settings_store.get_provider(provider_id, include_secret=True)
+def test_llm_provider(provider_id: str, request: Request, strict: bool = False):
+    if strict:
+        denied = authenticate_media_outline_request(request)
+        if denied is not None:
+            return denied
+        if not automatic_reading.extension_origin or request.headers.get("origin") != automatic_reading.extension_origin:
+            return media_credential_error_response(MediaCredentialFailure("V3_MEDIA_RUNTIME_ORIGIN_MISMATCH", 403))
+    provider = settings_store.get_provider(provider_id, include_secret=True, for_test=True)
     if not provider:
         return provider_failure_response(ProviderMissingError(), request)
     try:
-        test_result = DeepSeekProvider(provider, provider_registry.client_factory).test()
-        visible_provider = settings_store.update_test_status(provider_id, test_result)
+        probe = DeepSeekProvider(provider, provider_registry.client_factory)
+        test_result = probe.test(strict=True) if strict else probe.test()
+        visible_provider = settings_store.update_test_status(provider_id, test_result, expected=provider)
         return success({"result": test_result, "provider": visible_provider}, request_id=request.headers.get("x-request-id"))
     except ProviderSettingsError as exc:
         return provider_failure_response(exc, request)
     except RuntimeError as exc:
         error_result = {"status": "error", "message": str(exc), "latencyMs": 0}
-        visible_provider = settings_store.update_test_status(provider_id, error_result)
+        try:
+            visible_provider = settings_store.update_test_status(provider_id, error_result, expected=provider)
+        except ProviderSettingsError as changed:
+            return provider_failure_response(changed, request)
         return success({"result": error_result, "provider": visible_provider}, request_id=request.headers.get("x-request-id"))
 
 

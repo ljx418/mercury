@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
 import { deriveKnowledge } from "./videoKnowledge";
+import { ArgumentTrail } from "./ArgumentTrail";
 import "./ArgumentReader.css";
 
 export type ArgumentReaderProps = {
@@ -93,6 +94,12 @@ export function ArgumentReader({ projection, onEvidence }: ArgumentReaderProps) 
   }
 
   const points = [...new Set(active.points)].filter(point => point.trim() !== active.thesis.trim());
+  const {chapters, questions, places, passages} = knowledge.inquiry;
+  const chapter = chapters.find(c => c.id === active.id)!;
+  const trail = chapter.direct.filter(p=>p.text).map(p => ({
+    ...p, time:formatClock(p.startMs), role:p.cues[0] ?? "其他摘录"
+  }));
+  const objections = passages.filter(p => p.stance === "rebuttal");
   const outgoing = links.filter((link) => link.from === active.id);
   const incoming = links.filter((link) => link.to === active.id);
   const dataClaims = claims.filter((claim) => claim.data.length > 0);
@@ -141,6 +148,9 @@ export function ArgumentReader({ projection, onEvidence }: ArgumentReaderProps) 
               <span className="argument-reader__origin is-model">模型整理</span>
               {active.thesis}
             </p>
+            {chapter.contrast && <p className="argument-reader__note">引用中有否定表述。请区分被引用的说法与作者的判断。</p>}
+            {active.relation === "cause_effect" && <p className="argument-reader__note">章节标为因果主张，不代表已证明因果。请核对机制和适用条件。</p>}
+            {trail.length > 0 && <ArgumentTrail key={active.id} items={trail} onEvidence={onEvidence} />}
             {points.length > 0 && (
               <ul className="argument-reader__points">
                 {points.map((point) => (
@@ -226,7 +236,21 @@ export function ArgumentReader({ projection, onEvidence }: ArgumentReaderProps) 
       ) : (
         <div className="argument-reader__materials">
           <section className="argument-reader__block">
-            <h3>数据表述</h3>
+            <h3>数据与口径</h3>
+            {knowledge.inquiry.comparisons.map(([amount, pair]) => <details key={amount}>
+              <summary>{amount} · 原话对照</summary>
+              <p>数值相同，币种和口径未必相同，请核对否定表述针对的对象。</p>
+              {pair.map((row,i) => <p key={i}>{row.sentence} {evidenceChip(row.id,row.id)}</p>)}
+            </details>)}
+            <details>
+              <summary>核对数值 · 摘录中的时间与比较词</summary>
+              {passages.filter(p=>p.data.length).map(p=><div key={p.id} className="argument-reader__data-group">
+                <strong>{p.cues.join(" · ")}</strong> {evidenceChip(p.id,p.id)}
+                {Array.from(new Set(p.data.map(d=>d.sentence))).map(sentence=><p key={sentence}>
+                  <b>{p.data.filter(d=>d.sentence===sentence).map(d=>[d.period,d.comparison,d.value+d.unit].filter(Boolean).join(" ")).join(" / ")}</b>
+                  <br/>{sentence}</p>)}
+              </div>)}
+            </details>
             {dataClaims.length === 0 ? (
               <p className="argument-reader__empty">已发布理解中没有可引用的数据表述；此处不推断数字。</p>
             ) : (
@@ -252,6 +276,17 @@ export function ArgumentReader({ projection, onEvidence }: ArgumentReaderProps) 
 
           <section className="argument-reader__block">
             <h3>创作素材</h3>
+            {objections.length > 0 && <details><summary>否定与质疑线索 · {objections.length}</summary>
+              {objections.map(p=><p key={p.id}>{p.text} {evidenceChip(p.id,p.id)}</p>)}</details>}
+            {questions.length > 0 && <details><summary>原材料中的问题 · {questions.length}</summary>
+              {questions.map(q=><p key={q.id}>{q.text} {evidenceChip(q.id,q.id)}</p>)}</details>}
+            {places.length > 0 && <details><summary>地名候选 · 按原名区分</summary>
+              {places.map(p=><div key={p.name}><strong>{p.name}</strong>
+                <div className="argument-reader__chips">{p.ids.map(id=>evidenceChip(id,id))}</div></div>)}</details>}
+            <details><summary>案例线索</summary>
+              {passages.filter(p=>p.cues.includes("案例")).map(p=><p key={p.id}>{p.text} {evidenceChip(p.id,p.id)}</p>)}
+              {!passages.some(p=>p.cues.includes("案例")) && <p>摘录中未识别到明确的举例措辞。</p>}
+            </details>
             <details>
               <summary>选题提纲 · 按章节核对</summary>
               <ol>{claims.map(c => <li key={c.id}>
@@ -259,6 +294,7 @@ export function ArgumentReader({ projection, onEvidence }: ArgumentReaderProps) 
                   {formatClock(c.startMs)} · {c.title}
                 </button>
                 <p>{c.thesis}</p>
+                <p className="argument-reader__note">研究建议 · {chapters.find(ch => ch.id === c.id)?.research}</p>
                 <div className="argument-reader__chips">{c.evidenceIds.map(id => evidenceChip(id, id))}</div>
               </li>)}</ol>
             </details>

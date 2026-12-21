@@ -10,6 +10,7 @@
  * the outline do not describe the SAME task revision.
  */
 
+import { evidenceContext } from "./evidenceContext";
 import type { MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
 
 type ProjectionEvidence = MediaComprehensionProjection["evidenceCatalog"][number];
@@ -52,6 +53,9 @@ export type VideoKnowledgeLink = {
 
 export type VideoKnowledge = {
   arguments: { id: string; text: string; evidenceIds: string[]; chapterIds: string[] }[];
+  source: { identity: string; revision: number; outlineId: string };
+  overview: string;
+  inquiry: ReturnType<typeof deriveInquiry>;
   units: VideoKnowledgeUnit[];
   claims: VideoKnowledgeClaim[];
   links: VideoKnowledgeLink[];
@@ -144,7 +148,7 @@ function isGrounded(projection: MediaComprehensionProjection): boolean {
 function isTaskOutlineConsistent(projection: MediaComprehensionProjection): boolean {
   const task = projection.task;
   const outline = projection.outline;
-  if (!task || !outline) return false;
+  if (!task || !outline || !isNonEmptyText(task.sourceIdentity) || !Number.isSafeInteger(task.taskRevision)) return false;
   if (!isNonEmptyText(task.taskId) || !isNonEmptyText(outline.taskId)) return false;
   if (outline.taskId !== task.taskId) return false;
   if (!isFiniteNumber(outline.taskRevision) || outline.taskRevision !== task.taskRevision) return false;
@@ -168,6 +172,64 @@ function toUnit(evidence: ProjectionEvidence): VideoKnowledgeUnit | null {
     thumbnailAvailable: evidence.thumbnailAvailable === true,
     excerpt: typeof evidence.excerpt === "string" ? evidence.excerpt : ""
   };
+}
+
+function classifyExcerpt(unit: VideoKnowledgeUnit) {
+  const text = unit.kind === "frame" ? "" : unit.excerpt;
+  const context = evidenceContext(text);
+  const cues: string[] = [];
+  const stance = {rebuttal:"否定或质疑", attributed:"引述", uncertain:"不确定", question:"设问", neutral:""}[context.stance];
+  if (stance) cues.push(stance);
+  if (/前提|仅当|除非|取决于|仅限|如果|只有|局限|并不意味着/.test(text)) cues.push("条件与限制");
+  if (/例如|比如|举例|以.{1,15}为例|案例/.test(text)) cues.push("案例");
+  if (/相比|相较|不同于|反之|另一方面|对比/.test(text)) cues.push("对照");
+  if (/相关|同步|伴随|同时出现/.test(text)) cues.push("共变线索");
+  if (/导致|造成|之所以|因为|从而/.test(text)) cues.push("因果措辞");
+  if (context.data.length) cues.push("数据");
+  return { ...context, cues, id:unit.evidenceId, text, kind:unit.kind, startMs:unit.startMs };
+}
+
+function deriveInquiry(units: VideoKnowledgeUnit[], claims: VideoKnowledgeClaim[]) {
+  const passages = units.map(classifyExcerpt).sort((a,b) => a.startMs - b.startMs);
+  const byId = new Map(passages.map(p => [p.id,p]));
+  const questions = passages.flatMap(p => {
+    if (p.kind === "vision_caption") return [];
+    const text = p.text.match(/[^。！？?!\n]{4,}[?？]/u)?.[0];
+    return text && text.length <= 120 ? [{text,id:p.id}] : [];
+  });
+  // An objection may be outside the citations selected by the summary. Keep
+  // the distinction between time-local context and direct support.
+  const chapters = claims.map(c => {
+    const direct = c.evidenceIds.flatMap(id => byId.get(id) ?? []);
+    const contrast = direct.some(p => p.stance === "rebuttal");
+    const research = contrast ? "被质疑的说法有一手出处吗？"
+      : c.relation === "cause_effect" ? "材料解释了作用机制，还是只给出了先后顺序？"
+      : direct.some(p => p.data.length) ? "这些数字的时间和统计口径可以直接比较吗？"
+      : "换一个对象或前提，这个结论还成立吗？";
+    return {id:c.id, direct, contrast, research};
+  });
+  const names = new Map<string, string[]>();
+  for (const p of passages) for (const name of p.entities) {
+    const ids = names.get(name) ?? [];
+    ids.push(p.id);
+    names.set(name, ids);
+  }
+  const places = Array.from(names, ([name, ids]) => ({name, ids})).filter(p => p.ids.length > 1
+    || [...names.keys()].some(other => other !== p.name && other.slice(0, -1) === p.name.slice(0,-1)));
+  const prior = new Map<string, {id:string; sentence:string; disputed:boolean}>();
+  const comparisons = new Map<string, {id:string; sentence:string}[]>();
+  for (const p of passages) for (const d of p.data) {
+    if (!/元|币|亿|万|%|％|倍|百分点/.test(d.unit)) continue;
+    // Match numeric mentions for comparison only. Never propagate missing currency.
+    const key = d.value + d.unit.replace(/^([万亿])人民币$/, "$1");
+    const first = prior.get(key);
+    const current = {id:p.id, sentence:d.sentence, disputed:evidenceContext(d.sentence).stance === "rebuttal"};
+    if (!first) prior.set(key, current);
+    else if (first.sentence !== current.sentence && first.disputed !== current.disputed && !comparisons.has(key))
+      comparisons.set(key, [first, current]);
+  }
+  places.sort((a,b) => b.ids.length - a.ids.length);
+  return { passages, questions, chapters, places, comparisons: Array.from(comparisons) };
 }
 
 function toClaim(
@@ -211,7 +273,8 @@ export function deriveKnowledge(projection: MediaComprehensionProjection): Video
   for (const evidence of catalog) {
     if (!evidence || evidence.taskId !== taskId) continue;
     const unit = toUnit(evidence);
-    if (!unit || excerptsById.has(unit.evidenceId)) continue;
+    if (!unit) continue;
+    if (excerptsById.has(unit.evidenceId)) return null;
     excerptsById.set(unit.evidenceId, unit.kind === "frame" ? "" : unit.excerpt);
     units.push(unit);
   }
@@ -273,5 +336,8 @@ export function deriveKnowledge(projection: MediaComprehensionProjection): Video
     const chapterIds = claims.filter(c => c.evidenceIds.some(id => evidenceIds.includes(id))).map(c => c.id);
     return [{id: claimId, text, evidenceIds: distinct(evidenceIds), chapterIds}];
   });
-  return { units, claims, links, arguments: citedArguments };
+  return { units, claims, links, arguments: citedArguments,
+    overview: projection.outline.summary,
+    source: {identity:projection.task.sourceIdentity, revision:projection.task.taskRevision, outlineId:projection.outline.outlineId},
+    inquiry: deriveInquiry(units,claims) };
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navia · UX006.2 + UX007 人工体验</title>
+<style>
+body{margin:auto;padding:24px;max-width:980px;font:16px/1.75 system-ui;color:#183b38;background:#f8fbfa;overflow-wrap:anywhere}h1,h2{line-height:1.35}h2{border-top:1px solid #bad6ce;padding-top:24px;margin-top:38px}a,strong,small{color:#00675b}img{display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d3e4df;border-radius:6px}figure{margin:0}section{display:flex;flex-wrap:wrap;gap:24px}aside{padding:16px;border-left:4px solid #16796e;background:#e7f5ef}li{margin:8px 0}code{white-space:normal}label{display:block;margin:.6em 0}
+</style>
+<small>NAVIA / 2026.12.21 / UX007.1 · 合并人工体验</small>
+<h1>从结论回到作者的原话</h1>
+<aside>状态：本机候选已部署，待人工体验。三条真实历史结果，只读回放。没有调用新模型，不代表新版生成质量已通过。</aside>
+<h2>开始体验</h2>
+<p>在 chrome://extensions 重新加载原 Navia，再刷新已打开的视频页。固定目录 <code>C:\workSpace\navia\dist\navia-ux005\chrome-mv3</code>；原版本保留在同级 pre-ux007-backup。不要同时加载两个副本。Native Host 正常退出旧伴侣后重新启动，健康接口 readingBuild=UX007.1。未替用户重载日常浏览器。</p>
+<p>从既有任务打开详情，先看「论证路径」，再切换「数据与创作素材」。选择只读已有结果；无需点生成、连接测试或发送消息。下图入口来自隔离 Chromium，本地模拟视频页面绑定真实历史任务，非在线 B 站播放。</p>
+<section><figure>视频悬浮 N · 页内浮窗<img src="float.png" alt="浮窗简报及代表帧"></figure><figure>Chrome 原生侧栏 · 快捷键展开<img src="side.png" alt="原生侧栏同版本简报"></figure></section>
+<h2>三条样本：同一份 v7，阅读方式变化</h2>
+<p>以下是历史 MiniMax-M3 结果的展示对照，非 A/B 模型评测。毫秒数为伴侣本地已发布 comprehension 单次 GET 至 JSON 解析完成，不含浏览器渲染；括号为原任务历史请求记账，非本次新增。</p>
+<h3>01　BV1na436NENB · 50 条证据 / 12 ms（3 / 8）</h3>
+<p>开篇摘录只看数字很容易把传闻当事实。现在将提到投入 180 亿、净亏逾 70 亿的说法和同段中对消息来源的质疑并列。质疑报道来源不等于证实相反结论。两句共用一段起点，未伪造逐句时间。</p>
+<img src="contrast.png" alt="同一数值的原话对照"><details><summary>查看否定线索</summary><img src="claim.png" alt="否定段落"></details>
+<h3>02　BV1DhmdzLEDf · 47 条证据 / 15 ms（3 / 8）</h3>
+<p>历史简报比较不同弹射技术路线。此前章节间有共同引用但不易核对语境；现可按角色回读同章材料、切换共同引用的章节、查看原画面。观察到 8 章、8 项选题提纲，实际跳转章节和证据成功。共引不是支持关系，更不能证明技术优劣。</p>
+<a href="path.png"><img src="path.png" alt="论证路径与原始引用筛选"></a>
+<h3>03　BV1eP1kzzEgo · 100 条证据 / 18 ms（4 / 8）</h3>
+<p>早期提取把口语前缀和地名连在一起。现分别汇集洪江区、洪江市、怀化市的引用；42:53 可比对画面文字和画面描述。规则仅提供地名候选，不自动合并别称，也未核实行政沿革。</p>
+<img src="places.png" alt="行政区名称分开阅读">
+<h2>理解与模型路由</h2>
+<aside>转写、OCR、画面描述、截图 → 原证据目录 → 分段提取 + 全局综合回查 → 已发布语义版本 → VideoKnowledge 阅读投影 → 简报 / 论证 / 数据 / 选题</aside>
+<p>Evidence Unit 保留证据 ID、任务、来源类别、时间、摘要指纹和受控摘录。任务来源、版本、大纲和引用一致后派生角色、数据、比较词、时间和地名。出现重复证据 ID 拒绝投影。原文不改写。理解指令增加引述、反驳、条件等关注点；同一次全局请求按前中后位置补入最多六句原文，不单独发请求。追问增加语境提示。旧任务不重新综合。</p>
+<p>局限：摘录可能不完整；原材料设问未必是核心问题。否定、共变、因果措辞均为线索，不能代替作者立场判定、外部核查或完整论证图。未实现跨章指代的可靠消歧、自动冲突裁决或新事件图。现有概念图保留原授权路径，不新增生成。</p>
+<p>设置 → 媒体与语音 → 理解与追问模型。可单独固定结构化理解和视频追问，也可继承原配置。已验证候选实读仅 MiniMax-M3，两项保持继承。凭据变更清除旧验证，严格测试要求明确操作和扩展会话，变更接收方需重新授权。选择器不是账号开通证明。</p>
+<img src="settings.png" alt="窄窗的用途选择">
+<p>沿用 UX006.2 Chat / 画面目录与缓存。对照 <a href="https://platform.minimaxi.com/docs/api-reference/text-openai-api">MiniMax 中国</a>、<a href="https://platform.minimax.io/docs/api-reference/text-openai-api">国际</a> 的 M4、M4-Highspeed、M3.1-Flash，保留 M3；<a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek Flash 和 V4 Pro 能力</a>：Flash 支持图像，Pro 不作为视觉模型。普通连通不授予严格工具能力。未验证新模型真实计费、输出质量或账号全量可见性。深度分析复用综合路由，概念图不可独立改绑。</p>
+<h2>验证、成本与后续</h2>
+<p>定向前端 29 项投影与证据、2 项简报；后端模型及新路由 21 项，自动阅读 18 项，综合与追问 12 项，旧提供方 7 项及修正测试会话后 3 项。按模块计，非全量回归。生产构建约 5.02 MB；项目 typecheck 通过。通用 tsc 未指定项目时 vitest.config.ts 存在配置类型不匹配。独立审查指出凭据更换、旧连接测试兼任严格探测问题，已修复并定向验证。</p>
+<p>产品新增推理 0，新增推理费 0；无下载、Cookie 或 DSH 调用。历史费用、首次处理耗时、新版生成质量提升率未知。已有发布结果可复用，旧路径可能重试，未用剩余额度强行重算。下一步在不可重试、可保留旧版的独立发布路径下比较新旧论证与遗漏；不以命中词数打分。</p>
+<p>复用现有 TS、Python 与证据目录，无新增依赖。<a href="https://github.com/microsoft/Recognizers-Text">Recognizers-Text</a>（MIT）可评估单位规范化，中文口径仍需本地对照；<a href="https://github.com/HKUDS/LightRAG">LightRAG</a>（MIT）适合后续跨片检索，现阶段不引入额外索引、嵌入费用和部署负担。既有图布局与结构校验继续复用，避免更换 SDK 改变请求计数。</p>
+<p>DSH S1 不变。S2 设计：按独立授权、sourceId、revision、语义版本只读查询 video_brief、evidence_lookup、knowledge_query、argument_lookup、creative_materials；返回来源、证据 ID 与时间，不复用浏览器令牌。当前选题为带出处的研究问题，不是可直接发布的文章。</p>
+<h2>合并人工验收 · 不要求额外消费</h2>
+<label><input type="checkbox"> Chat 和画面设置能检索预期型号，不更换原模型；确认 Pro 的视觉限制。</label>
+<label><input type="checkbox"> 理解与追问两项用途清楚，未验证型号不会被自动使用。</label>
+<label><input type="checkbox"> 浮窗和原生侧栏显示同一简报、关键帧和章节，重开仍一致。</label>
+<label><input type="checkbox"> 点击追问出现正确视频引用，取消即可，无需发送。</label>
+<label><input type="checkbox"> 核对 180 亿原话对照，评价是否能区分引述与质疑。</label>
+<label><input type="checkbox"> 跨章查看原始证据与截图，检查是否误把共引当成因果。</label>
+<label><input type="checkbox"> 检查洪江市与洪江区是否分开，选题提纲是否值得继续使用。</label>
+<p>勾选只供本页核对，不上传。反馈请注明视频、时间点、原话和预期解读。</p></html>

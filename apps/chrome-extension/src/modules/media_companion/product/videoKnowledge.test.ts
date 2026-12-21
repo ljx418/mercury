@@ -173,3 +173,9 @@ describe("deriveKnowledge", () => {
     expect(k?.arguments.map(a=>a.chapterIds)).toEqual([["e1","e2"]]);
     expect(k?.links).toEqual([]);
   });
+  it("pairs a quoted figure and denial even inside a single original excerpt", () => {
+    const item = evidence("e1", 0, 200, "据称投资25亿人民币。没有任何媒体报道投资25亿。");
+    const result = deriveKnowledge(projection({ evidenceCatalog:[item] }));
+    expect(result?.inquiry.comparisons[0]?.[0]).toBe("25亿");
+    expect(deriveKnowledge(projection({ evidenceCatalog:[item,item] }))).toBeNull();
+  });

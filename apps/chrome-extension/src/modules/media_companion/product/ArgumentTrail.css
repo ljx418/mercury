@@ -1,0 +1,162 @@
+.argument-trail {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 8px;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.argument-trail *,
+.argument-trail *::before,
+.argument-trail *::after { box-sizing: border-box; }
+
+.argument-trail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.argument-trail__title { margin: 0; font-size: 12px; font-weight: 650; color: inherit; }
+
+.argument-trail__meta,
+.argument-trail__legend,
+.argument-trail__empty {
+  margin: 0;
+  font-size: 11px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+}
+
+.argument-trail__meta { font-variant-numeric: tabular-nums; }
+
+.argument-trail__roles { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+
+.argument-trail__role-btn {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.argument-trail__role-btn:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+.argument-trail__role-btn[aria-pressed="true"] {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-weight: 650;
+}
+
+.argument-trail__role-btn:focus-visible,
+.argument-trail__time:focus-visible,
+.argument-trail__text > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.argument-trail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Flat list: separators only, no connectors that would imply causal edges. */
+.argument-trail__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 4px 2px;
+  border-bottom: 1px dashed color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.argument-trail__item:last-child { border-bottom: 0; }
+
+.argument-trail__time {
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.argument-trail__time:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+.argument-trail__role {
+  font-size: 11px;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.argument-trail__origin {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.argument-trail__origin.is-raw {
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+}
+
+.argument-trail__origin.is-model {
+  border: 1px dashed color-mix(in srgb, currentColor 34%, transparent);
+  background: transparent;
+  color: color-mix(in srgb, currentColor 66%, transparent);
+}
+
+.argument-trail__text {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.argument-trail__text > summary { cursor: pointer; }
+
+.argument-trail__more {
+  margin-left: 6px;
+  font-size: 11px;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.argument-trail__text[open] > summary .argument-trail__more { visibility: hidden; }
+
+.argument-trail__full { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .argument-trail { padding: 6px 8px; }
+  .argument-trail__roles { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .argument-trail__item { padding: 4px 0; }
+  .argument-trail__text { flex-basis: 100%; }
+}

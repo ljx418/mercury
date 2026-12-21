@@ -20,6 +20,7 @@ from navia_runtime.runtime_profile import default_profiles, normalize_profile
 from navia_runtime.modules.media_companion.task_store import process_start_token
 
 
+DEEPSEEK_STRICT_MODELS = {"deepseek-chat", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro"}
 DEFAULT_DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEFAULT_DEEPSEEK_MODEL = "deepseek-v4-flash"
 from .model_registry import DEEPSEEK_CHAT, MINIMAX_CHAT, chat_choices
@@ -94,9 +95,9 @@ class DeepSeekProvider:
     provider: dict[str, Any]
     client_factory: Callable[[], httpx.Client] = lambda: httpx.Client(timeout=30.0)
 
-    def test(self) -> dict[str, Any]:
+    def test(self, *, strict=False) -> dict[str, Any]:
         start = perf_counter()
-        if self.provider.get("type") == "deepseek" and self.provider["defaultModel"] == "deepseek-chat":
+        if strict:
             return self._test_deepseek_strict_structure(start)
         try:
             with self.client_factory() as client:
@@ -120,8 +121,9 @@ class DeepSeekProvider:
         }
 
     def _test_deepseek_strict_structure(self, start: float) -> dict[str, Any]:
-        if self.provider.get("defaultModel") != "deepseek-chat":
-            raise RuntimeError("DeepSeek 结构化视频理解当前仅验证 deepseek-chat，请先手动选择该模型。")
+        if (self.provider.get("type") != "deepseek" or self.provider.get("baseUrl") != DEFAULT_DEEPSEEK_BASE_URL
+                or self.provider.get("defaultModel") not in DEEPSEEK_STRICT_MODELS):
+            raise RuntimeError("当前配置不支持 DeepSeek 严格结构测试。")
         schema = {
             "type": "object",
             "additionalProperties": False,
@@ -137,7 +139,7 @@ class DeepSeekProvider:
                     f"{str(self.provider['baseUrl']).rstrip('/')}/beta/chat/completions",
                     headers=self._headers(),
                     json={
-                        "model": "deepseek-chat",
+                        "model": self.provider["defaultModel"],
                         "messages": [{"role": "user", "content": "Call the required tool with the fixed values."}],
                         "tools": [{"type": "function", "function": {
                             "name": "confirm_navia_structure_capability",
@@ -390,7 +392,7 @@ class SettingsStore:
         settings = self._settings_row()
         return [self._present_provider(row, is_default=row["id"] == settings.get("defaultProviderId")) for row in rows]
 
-    def get_provider(self, provider_id: str, *, include_secret: bool) -> dict[str, Any] | None:
+    def get_provider(self, provider_id: str, *, include_secret: bool, for_test: bool = False) -> dict[str, Any] | None:
         with self._lock:
             row = self._conn.execute("SELECT * FROM llm_providers WHERE id = ? AND enabled = 1", (provider_id,)).fetchone()
         if not row:
@@ -405,6 +407,8 @@ class SettingsStore:
             if not secret:
                 raise ProviderSettingsError("Provider 密钥在系统凭据库中不存在。", code="provider_secret_missing")
             provider["apiKey"] = secret
+            if for_test:
+                provider["_testedGeneration"] = row["api_key_ref"]
         return provider
 
     def get_default_provider(self, *, include_secret: bool) -> dict[str, Any] | None:
@@ -557,7 +561,8 @@ class SettingsStore:
                         UPDATE llm_providers
                         SET type = ?, name = ?, base_url = ?, models_json = ?,
                             default_model = ?, api_key = '', secret_storage = ?,
-                            api_key_ref = ?, api_key_masked = ?, enabled = 1, updated_at = ?
+                            api_key_ref = ?, api_key_masked = ?, enabled = 1, updated_at = ?,
+                            test_status_json = '{"status":"untested"}'
                         WHERE id = ? AND api_key_ref IS ? AND enabled = ?
                         """,
                         (
@@ -692,7 +697,7 @@ class SettingsStore:
             with self._lock, self._conn:
                 updated = self._conn.execute(
                     "UPDATE llm_providers"
-                    " SET name=?, base_url=?, models_json=?, default_model=?, updated_at=?"
+                    " SET name=?, base_url=?, models_json=?, default_model=?, updated_at=?, test_status_json=NULL"
                     " WHERE id=? AND api_key_ref IS ? AND enabled = 1",
                     (name, base_url, _to_json(models), default_model, now,
                      provider_id, previous_reference),
@@ -756,7 +761,8 @@ class SettingsStore:
                     """
                     UPDATE llm_providers
                     SET name = ?, base_url = ?, models_json = ?, default_model = ?, api_key = '',
-                        secret_storage = ?, api_key_ref = ?, api_key_masked = ?, updated_at = ?
+                        secret_storage = ?, api_key_ref = ?, api_key_masked = ?, updated_at = ?,
+                        test_status_json = '{"status":"untested"}'
                     WHERE id = ? AND api_key_ref IS ? AND enabled = 1
                     """,
                     (
@@ -897,12 +903,25 @@ class SettingsStore:
             self.patch_settings(settings_patch)
         return self.get_settings()
 
-    def update_test_status(self, provider_id: str, result: dict[str, Any]) -> dict[str, Any]:
+    def update_test_status(self, provider_id: str, result: dict[str, Any], *, expected=None) -> dict[str, Any]:
         with self._lock, self._conn:
-            self._conn.execute(
-                "UPDATE llm_providers SET test_status_json = ?, updated_at = ? WHERE id = ?",
-                (_to_json(result), utc_now(), provider_id),
-            )
+            if expected is not None:
+                current = self.get_provider(provider_id, include_secret=False)
+                if not current or any(current.get(k) != expected.get(k) for k in
+                                      ("type", "baseUrl", "defaultModel", "updatedAt", "models")):
+                    raise ProviderSettingsError("测试期间模型已变化，请重新核对。", code="provider_changed")
+                updated = self._conn.execute(
+                    "UPDATE llm_providers SET test_status_json = ?, updated_at = ? "
+                    "WHERE id = ? AND enabled = 1 AND api_key_ref = ?",
+                    (_to_json(result), utc_now(), provider_id, expected.get("_testedGeneration")),
+                )
+                if not updated.rowcount:
+                    raise ProviderSettingsError("测试期间凭据已变化，请重新核对。", code="provider_changed")
+            else:
+                self._conn.execute(
+                    "UPDATE llm_providers SET test_status_json = ?, updated_at = ? WHERE id = ?",
+                    (_to_json(result), utc_now(), provider_id),
+                )
         provider = self.get_provider(provider_id, include_secret=False)
         if provider is None:
             raise ProviderMissingError()

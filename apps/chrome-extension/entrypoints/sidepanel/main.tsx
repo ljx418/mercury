@@ -32,6 +32,7 @@ import { MediaSetupGuide } from "../../src/modules/media_companion/settings/Medi
 import { MediaDependencySettingsPanel } from "../../src/modules/media_companion/settings/MediaDependencySettingsPanel";
 import { mediaDependencyTransport } from "../../src/runtimeClient";
 import { AsrModelSettingsPanel } from "../../src/modules/media_companion/settings/AsrModelSettingsPanel";
+import { ReadingRoutes } from "../../src/modules/media_companion/product/ReadingRoutes";
 import { VisionProviderSettingsPanel } from "../../src/modules/media_companion/settings/VisionProviderSettingsPanel";
 import { MediaPortalSettingsPanel } from "../../src/modules/media_companion/settings/MediaPortalSettingsPanel";
 import { LocalMediaImportCard } from "../../src/modules/media_companion/settings/LocalMediaImportCard";
@@ -1870,7 +1871,7 @@ function App() {
     }
   }
 
-  async function runProviderTest() {
+  async function runProviderTest(strict = false) {
     const provider = getProviderById(settings, managedProviderId ?? chatProviderDraft.llmProviderId) ?? getDefaultProvider(settings);
     if (!provider) {
       setSettingsStatus("error");
@@ -1880,7 +1881,7 @@ function App() {
     setSettingsStatus("testing");
     setSettingsMessage("正在测试连接...");
     try {
-      const result = await testProvider(provider.id);
+      const result = await testProvider(provider.id, strict);
       setProviderTestResult(result);
       setSettingsStatus(result.status === "ok" ? "idle" : "error");
       setSettingsMessage(
@@ -3109,8 +3110,8 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h2>运行诊断</h2>
-                <p className="muted">扩展 UX006.2 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
-                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX006.2" &&
+                <p className="muted">扩展 UX007.1 · 伴侣 {runtimeStatus === "online" ? document.documentElement.dataset.readingBuild ?? "未核对" : "未连接"}</p>
+                {runtimeStatus === "online" && document.documentElement.dataset.readingBuild !== "UX007.1" &&
                   <p role="status">版本未对齐，请在任务结束后重启本机伴侣。</p>}
               </div>
               <button id="setup-runtime" className="ghost-button" onClick={checkRuntime} type="button">重连</button>
@@ -3205,6 +3206,7 @@ function App() {
                 setMediaPortalSettings(settings);
               }} /></div>
               <div id="setup-tools" className="settings-step-card"><MediaDependencySettingsPanel runtimeStatus={runtimeStatus === "checking" ? "connecting" : runtimeStatus} transport={mediaDependencyTransport} /></div>
+              {runtimeStatus === "online" && <div className="settings-step-card"><ReadingRoutes /></div>}
               <div id="setup-vision" className="settings-step-card"><VisionProviderSettingsPanel runtimeStatus={runtimeStatus} /></div>
               <div id="setup-asr" className="settings-step-card"><AsrModelSettingsPanel runtimeStatus={runtimeStatus} /></div>
             </> : (
@@ -3297,9 +3299,16 @@ function App() {
                 <button className="settings-btn-primary" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={saveProvider} type="button">
                   保存 Provider
                 </button>
-                <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={runProviderTest} type="button">
+                <button disabled={runtimeStatus !== "online" || settingsStatus === "saving" || settingsStatus === "testing"} onClick={() => void runProviderTest()} type="button">
                   测试连接
                 </button>
+                {providerDraft.providerType === "deepseek" && managedProviderId && (
+                  <button type="button" disabled={runtimeStatus !== "online" || settingsStatus !== "idle"}
+                    onClick={() => {
+                      const saved = getProviderById(settings, managedProviderId);
+                      if (saved && window.confirm(`向 DeepSeek 的 ${saved.defaultModel} 发送一次合成结构测试，可能计费。不发送视频内容。继续？`)) void runProviderTest(true);
+                    }}>验证严格结构（可能计费）</button>
+                )}
                 <button className="settings-btn-danger" disabled={runtimeStatus !== "online" || settingsStatus === "saving" || !getProviderById(settings, managedProviderId ?? chatProviderDraft.llmProviderId)} onClick={removeProvider} type="button">
                   删除 Provider
                 </button>

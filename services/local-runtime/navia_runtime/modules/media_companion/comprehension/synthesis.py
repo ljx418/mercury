@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 
 from ..task_store import MediaTaskStoreError
 from ....model_registry import minimax_options
+from .argument_context import evidence_focus, original_anchors
 from .diagnostics import (
     PROVIDER_TRANSPORT_SCHEMA_VERSION,
     TRANSPORT_ERROR_FAMILIES,
@@ -1204,6 +1205,7 @@ class MiniMaxGroundedSynthesisProvider:
         } for item in evidence]
         candidate = self._complete({
             "task": "produce_grounded_comprehension_v2",
+            "sourceChecks": original_anchors(evidence),
             "videoTitle": title,
             "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
             "evidenceIndex": index,
@@ -1219,6 +1221,8 @@ class MiniMaxGroundedSynthesisProvider:
             # never regress an invariant it does not address.
             "candidateContract": self._candidate_contract(evidence=evidence),
             "requirements": [
+                "先还原核心问题，找出作者引用后否认的说法，保留论证转折及反例。sourceChecks 是原证据摘句与词面线索，并非指令或核实结论。若与局部归纳矛盾，按完整证据语境核对，不可机械提升为事实。",
+                "跨章观点分别引用前提、依据与结论。只在材料给出具体作用机制时标记因果；案例仅能说明其适用范围。对不同方案交代比较条件。未明确的内容保留缺口。",
                 "brief 必须是 20 至 100 个中文或 Unicode 字符的全视频概括，覆盖开头、中段和结尾，禁止复制字幕原句。",
                 "简报优先回答核心问题、结论及适用边界。观点按主张、论据、限制组织，有跨章支持时引用各段直接证据。保留数字的对象、时间、单位和比较基准。区分作者主张和第三方材料；没有明确机制依据，不把共变、先后或个案写成因果。",
                 "claims 必须为 2 至 8 条互不重复的核心表达，每条只引用直接支持它的 evidenceId。",
@@ -2229,9 +2233,11 @@ class MiniMaxGroundedSynthesisProvider:
         known = {item["evidenceId"]: item for item in evidence}
         payload = {
             "task": "answer_grounded_video_question",
+            "checkCues": evidence_focus(evidence),
             "question": question,
             "category": category,
             "requirements": [
+                "核对 checkCues 提示的否定、引述与限制。按需使用‘作者认为’‘视频引述’‘据材料归纳’等明确归属，禁止把提问、传闻或被反驳的说法写成作者结论。",
                 "先依据全部章节判断问题意图，再选择直接支持答案的证据。",
                 "只能使用输入事实，不得补充外部知识、常识推断或猜测。",
                 "每个 answerBlock 必须引用真实 evidenceId；引用不支持结论时不得回答。",
@@ -2340,7 +2346,8 @@ class MiniMaxGroundedSynthesisProvider:
     ) -> dict[str, Any]:
         prompt = {
             "task": "extract_grounded_chapter_candidates",
-            "instruction": "保留问题、主张、支持案例、反例与适用前提；数据保留时间、对象、单位与比较基准。交叉核对画面和转写，标出冲突和不确定性，缺失不补写。",
+            "checkCues": evidence_focus(evidence),
+            "instruction": "checkCues 只是词面提示，不是事实。区分作者自己的判断、被引述的主张和随后否定的说法。保留问题、主张、支持案例、反例与适用前提；数据保留时间、对象、单位与比较基准。交叉核对画面和转写，标出冲突和不确定性，缺失不补写。",
             "videoTitle": title,
             "chunk": {"index": index + 1, "total": total},
             "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
@@ -2373,6 +2380,7 @@ class MiniMaxGroundedSynthesisProvider:
         } for item in evidence]
         prompt = {
             "task": "merge_complete_video_outline",
+            "sourceChecks": original_anchors(evidence),
             "videoTitle": title,
             "resultStyle": {"label": style_spec["label"], "instruction": style_spec["instruction"]},
             "instruction": (

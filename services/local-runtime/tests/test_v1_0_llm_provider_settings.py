@@ -78,6 +78,17 @@ def setup_function() -> None:
     app_module.event_stream.published.clear()
 
 
+def strict_probe(client, provider, monkeypatch):
+    origin = "chrome-extension://" + "a" * 32
+    monkeypatch.setenv("NAVIA_LOCAL_FILES_EXTENSION_ID", "a" * 32)
+    monkeypatch.setenv("NAVIA_LOCAL_FILES_TOKEN", "f" * 64)
+    monkeypatch.setattr(app_module.automatic_reading, "_origin", origin)
+    url = f"/v1/llm/providers/{provider['id']}/test?strict=true"
+    assert client.post(url).status_code in (401, 403)
+    session = client.post("/v1/companion/sessions", headers={"Origin": origin})
+    return client.post(url, headers={"Origin": origin, "Authorization": "Bearer " + session.json()["data"]["token"]})
+
+
 def test_provider_import_get_and_test_do_not_return_api_key(monkeypatch) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
@@ -101,7 +112,7 @@ def test_provider_import_get_and_test_do_not_return_api_key(monkeypatch) -> None
     assert SECRET not in json.dumps(settings)
     assert SECRET not in json.dumps(listed)
 
-    tested = client.post(f"/v1/llm/providers/{provider['id']}/test").json()
+    tested = strict_probe(client, provider, monkeypatch).json()
     assert tested["data"]["result"]["status"] == "ok"
     assert tested["data"]["result"]["capabilities"]["structuredOutput"] == "deepseek_beta_strict_tool_v1"
     assert SECRET not in json.dumps(tested)
@@ -224,7 +235,7 @@ def test_deepseek_strict_provider_requires_explicit_verified_selection(monkeypat
     client = TestClient(app_module.app)
     provider = import_provider(client)
     assert app_module.settings_store.get_settings()["defaultProviderId"] is None
-    tested = client.post(f"/v1/llm/providers/{provider['id']}/test").json()["data"]
+    tested = strict_probe(client, provider, monkeypatch).json()["data"]
     assert tested["result"]["status"] == "ok"
     selected = client.patch("/v1/settings", json={
         "chatProvider": {
@@ -260,7 +271,7 @@ def test_deepseek_test_error_is_wrapped_without_secret(monkeypatch) -> None:
     install_mock_provider(monkeypatch, handler)
     client = TestClient(app_module.app)
     provider = import_provider(client)
-    response = client.post(f"/v1/llm/providers/{provider['id']}/test").json()
+    response = strict_probe(client, provider, monkeypatch).json()
     assert response["data"]["result"]["status"] == "error"
     assert "Provider strict structure test failed" in response["data"]["result"]["message"]
     assert SECRET not in json.dumps(response)

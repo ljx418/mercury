@@ -1453,6 +1453,13 @@ export async function queueReading(taskId: string, revision: number, digest: str
     {expectedRevision: revision, providerConfigSha256: digest});
 }
 
+type ReadingPins = { synthesis: string | null; ask: string | null };
+export function readingRoutes(update?: ReadingPins) {
+  return privilegedMediaJson<ReadingPins & {options: Array<{digest: string; model: string; origin: string}>}>(
+    "/v1/media/reading-routes", update ? "PATCH" : "GET", update
+  );
+}
+
 export function runtimeReadingPreference(update?: ReadingPreference) {
   return privilegedMediaJson<{
     preference: ReadingPreference & {configured: boolean};
@@ -2408,7 +2415,12 @@ export async function deleteProvider(providerId: string): Promise<{ settings: Me
   return { settings: unwrapApiResponse(body) };
 }
 
-export async function testProvider(providerId: string): Promise<ProviderTestResult> {
+export async function testProvider(providerId: string, strict = false): Promise<ProviderTestResult> {
+  if (strict) {
+    const data = await privilegedMediaJson<{result: ProviderTestResult}>(
+      `/v1/llm/providers/${encodeURIComponent(providerId)}/test?strict=true`, "POST");
+    return data.result;
+  }
   const body = await runtimeJson<{ result: ProviderTestResult; provider: LLMProviderConfig }>({
     path: `/v1/llm/providers/${providerId}/test`,
     method: "POST"

@@ -1,0 +1,229 @@
+.reading-brief {
+  --rb-teal: #2fb6a8;
+  --rb-teal-strong: #09695f;
+  --rb-teal-soft: rgba(47, 182, 168, 0.14);
+  --rb-bg: #f6fbfa;
+  --rb-surface: #ffffff;
+  --rb-border: rgba(23, 137, 125, 0.24);
+  --rb-text: #10302d;
+  --rb-muted: #55736f;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rb-border);
+  border-radius: 8px;
+  background: var(--rb-bg);
+  color: var(--rb-text);
+  font-size: 12.5px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reading-brief * { box-sizing: border-box; }
+
+.reading-brief-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reading-brief-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rb-teal-strong);
+}
+
+.reading-brief-source {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--rb-teal-soft);
+  color: var(--rb-teal-strong);
+  font-size: 11px;
+}
+
+.reading-brief-card {
+  cursor: pointer;
+}
+
+.reading-brief-card:focus-visible {
+  outline: 2px solid var(--rb-teal);
+  outline-offset: 1px;
+}
+
+.reading-brief-text {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+
+.reading-brief-frame {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reading-brief-frame-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rb-border);
+  border-radius: 8px;
+  background: var(--rb-teal-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.reading-brief-frame-button:disabled { cursor: default; }
+
+.reading-brief-frame-button:focus-visible {
+  outline: 2px solid var(--rb-teal);
+  outline-offset: 1px;
+}
+
+.reading-brief-frame-button img {
+  display: block;
+  width: 100%;
+  max-height: 132px;
+  object-fit: contain;
+}
+
+.reading-brief-frame-empty {
+  display: block;
+  padding: 14px 8px;
+  color: var(--rb-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.reading-brief-frame figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--rb-muted);
+  font-size: 11px;
+}
+
+.reading-brief-frame figcaption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reading-brief-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.reading-brief-actions button {
+  flex: 1 1 0;
+  padding: 5px 8px;
+  border: 1px solid var(--rb-border);
+  border-radius: 7px;
+  background: var(--rb-surface);
+  color: var(--rb-teal-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.reading-brief-actions .reading-brief-open {
+  border-color: var(--rb-teal);
+  background: #07695e;
+  color: #ffffff;
+}
+
+.reading-brief-actions button:focus-visible {
+  outline: 2px solid var(--rb-teal);
+  outline-offset: 1px;
+}
+
+.reading-brief-chapters summary {
+  cursor: pointer;
+  color: var(--rb-teal-strong);
+  font-size: 12px;
+}
+
+.reading-brief-chapters article {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rb-border);
+}
+
+.reading-brief-chapters article button {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rb-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reading-brief-chapters article time { color: var(--rb-teal-strong); }
+
+.reading-brief-chapters article p {
+  margin: 2px 0 0;
+  color: var(--rb-muted);
+}
+
+.reading-brief-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.reading-brief-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(6, 20, 19, 0.86);
+  color: #e8fbf8;
+}
+
+.reading-brief-viewer img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 8px;
+}
+
+.reading-brief-viewer p { margin: 0; font-size: 12px; }
+
+.reading-brief-viewer button {
+  padding: 5px 14px;
+  border: 1px solid var(--rb-teal);
+  border-radius: 7px;
+  background: #07695e;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .reading-brief {
+    --rb-teal: #3fc9ba;
+    --rb-teal-strong: #7fe3d6;
+    --rb-teal-soft: rgba(63, 201, 186, 0.16);
+    --rb-bg: #0d1f1d;
+    --rb-surface: #122926;
+    --rb-border: rgba(127, 227, 214, 0.24);
+    --rb-text: #e3f6f3;
+    --rb-muted: #9cc0ba;
+}

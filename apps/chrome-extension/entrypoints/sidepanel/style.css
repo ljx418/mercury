@@ -5422,6 +5422,22 @@ body {
   gap: 6px;
 }
 
+.media-companion-dock[hidden] { display: none; }
+.brief-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.brief-controls span { font-weight: 600; }
+
 .media-companion-dock {
   display: grid;
   gap: 6px;

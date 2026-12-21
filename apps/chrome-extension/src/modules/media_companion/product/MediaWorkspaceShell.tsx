@@ -34,7 +34,7 @@ import { MediaJumpbackController, type MediaJumpbackOrigin, type MediaSeekReceip
 import { mediaChapterPath, mediaTaskPath, mediaWorkspaceSelection, selectedMediaWorkspaceMode, type MediaWorkspaceMode, type MediaWorkspaceResolution, type MediaWorkspaceRoute } from "./MediaWorkspaceRouter";
 import { FrameThumbnail, InteractiveMindmapView, InteractiveTimelineView, MediaConceptSurface, SemanticOutlineView, useFencedSeekReceipt, type MediaDisplayChapterBinding, type MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
 import { canonicalJson } from "./mediaDisplayTarget";
-import { currentSemanticProjection } from "./currentSemanticProjection";
+import { currentSemanticProjection, manifestMatchesWorkspace } from "./currentSemanticProjection";
 import { clearEvidenceReturn, readEvidenceReturn, recordEvidenceReturn, type EvidenceReturnBinding } from "./evidenceReturn";
 // The ONE visible elapsed time formatter of the product.  It is imported
 // under the local name of the old helper so that every visible time of the
@@ -119,15 +119,6 @@ function restoreEvidenceFocus(binding: EvidenceReturnBinding): void {
   window.setTimeout(attempt, 100);
 }
 
-
-function manifestMatchesWorkspace(manifest: MediaDisplayManifest, workspace: MediaDisplayWorkspace, projection: MediaComprehensionProjection | null): boolean {
-  return workspace.semanticState === "current" && workspace.display.state === "committed"
-    && Boolean(projection && workspace.display.generationId && workspace.display.manifestSha256)
-    && manifest.schemaVersion === "navia-display-manifest/v1"
-    && canonicalJson(manifest.binding) === canonicalJson(workspace.binding)
-    && canonicalJson(manifest.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })))
-      === canonicalJson(projection!.outline.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })));
-}
 
 export function MediaWorkspaceShell({ resolution }: { resolution: MediaWorkspaceResolution }) {
   const [runtimeConnected, setRuntimeConnected] = useState(false);

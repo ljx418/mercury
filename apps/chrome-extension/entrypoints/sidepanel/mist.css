@@ -42,37 +42,7 @@ html[data-navia-mist] :is(.chat-context-dock, .media-launch-card, .media-setup-g
   background: rgb(var(--mist-card) / .72);
   box-shadow: inset 0 1px rgb(255 255 255 / .16), 0 4px 14px rgb(5 55 49 / .04);
 }
-.reading-brief {
-  --reading-link: #075e54;
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: #f2faf7;
-  color: #163631;
-  font-size: 14px;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-[data-theme="dark"] .reading-brief {
-  --reading-link: #94e3d4;
-  color: #edf6f6;
-  background: #142d32;
-}
-.reading-brief h3 { margin: 0; font-size: 15px; color: var(--reading-link); }
-.reading-brief p { margin: 6px 0 0; }
-.reading-brief summary, .reading-brief button {
-  color: var(--reading-link);
-  cursor: pointer;
-  font-weight: 600;
-}
-.reading-brief summary { margin-top: 10px; font-size: 13px; }
-.reading-brief article { border-top: 1px solid rgb(127 162 155 / .25); margin-top: 10px; padding-top: 10px; }
-.reading-brief button {
-  background: transparent;
-  padding: 0;
-  border: 0;
-  text-align: left;
-  font-size: inherit;
-  line-height: 1.6;
-}
-.reading-brief button:hover { text-decoration: underline; }
+.reading-brief { flex-shrink: 0; overflow-wrap: anywhere; }
+.reading-brief summary { cursor: pointer; }
+.reading-brief article button { background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer; }
 .reading-brief time { font-variant-numeric: tabular-nums; margin-right: 8px; }

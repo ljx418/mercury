@@ -1,4 +1,4 @@
-import type { MediaDisplayWorkspace, MediaOutlineTask } from "../../../runtimeClient";
+import type { MediaDisplayManifest, MediaDisplayWorkspace, MediaOutlineTask } from "../../../runtimeClient";
 import type { MediaComprehensionViewProjection as MediaComprehensionProjection } from "./ComprehensionViews";
 import { canonicalJson } from "./mediaDisplayTarget";
 
@@ -30,4 +30,13 @@ export function currentSemanticProjection(workspace: MediaDisplayWorkspace, task
     || canonicalJson(projection.timeline.chapterIds) !== canonicalJson(chapters.map((chapter) => chapter.chapterId))
     || projection.evidenceCatalog.some((record) => record.taskId !== binding.taskId)) return null;
   return projection;
+}
+
+export function manifestMatchesWorkspace(manifest: MediaDisplayManifest, workspace: MediaDisplayWorkspace, projection: MediaComprehensionProjection | null): boolean {
+  return workspace.semanticState === "current" && workspace.display.state === "committed"
+    && Boolean(projection && workspace.display.generationId && workspace.display.manifestSha256)
+    && manifest.schemaVersion === "navia-display-manifest/v1"
+    && canonicalJson(manifest.binding) === canonicalJson(workspace.binding)
+    && canonicalJson(manifest.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })))
+      === canonicalJson(projection!.outline.chapters.map(({ chapterId, order, startMs, endMs, evidenceIds }) => ({ chapterId, order, startMs, endMs, evidenceIds })));
 }

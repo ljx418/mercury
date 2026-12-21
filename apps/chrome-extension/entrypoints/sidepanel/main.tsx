@@ -2605,10 +2605,22 @@ function App() {
   }, [activeView, runtimeStatus]);
 
   const restoredOutlineTaskId = mediaOutlineTask?.sourceIdentity === mediaAcquisitionSourceIdentity ? mediaOutlineTask.taskId : null;
+  const briefTask = mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
+    && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
+    && (mediaOutlineTask.state === "ready" || mediaOutlineTask.state === "degraded")
+    ? mediaOutlineTask : null;
+  const briefKey = briefTask && JSON.stringify([briefTask.taskId, briefTask.revision, briefTask.sourceIdentity, briefTask.currentOutlineId]);
+  const [expandedBrief, setExpandedBrief] = useState<string | null>(null);
   const mediaActivity = resolveMediaActivity(mediaTaskAuthority.projection, mediaOutlineState, restoredOutlineTaskId, mediaAcquisitionState, mediaAcquisitionFailure);
   const visibleMediaFailure = mediaAcquisitionFailure === "V3_MEDIA_TASK_AWAITING_START" && mediaTaskAuthority.projection?.state !== "created"
     ? null : mediaAcquisitionFailure;
   const mediaWaitClock = useMediaWaitClock(activeMediaTaskId, mediaActivity.running, mediaAcquisitionStartedAt);
+  const compactReady = briefKey && !mediaActivity.running && !mediaSessionBusy
+    && !visibleMediaFailure && !mediaSessionError && !mediaRuntimeError && !mediaCredentialError
+    && !mediaOutlineError && !mediaTaskActionState && !mediaTaskAuthority.error
+    && !mediaTaskAuthority.projection?.canCancel && !mediaTaskAuthority.projection?.canRetry
+    && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.state === "succeeded");
+  const folded = compactReady && expandedBrief !== briefKey;
   const lastProgressSeconds = mediaTaskAuthority.projection?.updatedAt
     ? Math.max(0, Math.floor((mediaWaitClock.nowMs - new Date(mediaTaskAuthority.projection.updatedAt).getTime()) / 1_000))
     : null;
@@ -2691,8 +2703,15 @@ function App() {
 
         {activeView === "chat" ? (
           <section className="chat-stage" data-testid="chat-scroll-panel" tabIndex={0}>
+            {compactReady && (
+              <button type="button" className="brief-controls" aria-expanded={!folded}
+                onClick={() => setExpandedBrief(folded ? briefKey : null)}>
+                <span>{briefTask?.state === "degraded" ? "部分内容可用" : "视频已就绪"}</span>
+                {folded ? "任务与设置 ▾" : "收起 ▴"}
+              </button>
+            )}
             {mediaSessionAdapterId ? (
-              <div className="media-companion-dock" data-testid="media-companion-dock">
+              <div className="media-companion-dock" data-testid="media-companion-dock" hidden={!!folded}>
                 <MediaCompanionLaunchCard
                   portalLabel={mediaSessionAdapterId === "bilibili" ? "B站" : mediaSessionAdapterId}
                   policy={mediaConsentPolicy}
@@ -2726,10 +2745,11 @@ function App() {
                 }} />
               </div>
             ) : null}
-            {mediaSessionAdapterId && restoredOutlineTaskId && mediaOutlineTask
-              && (!mediaTaskAuthority.projection || mediaTaskAuthority.projection.taskId === restoredOutlineTaskId)
-              && (mediaOutlineTask.state === "ready" || mediaOutlineTask.state === "degraded")
-              ? <ReadingBrief key={JSON.stringify([restoredOutlineTaskId, mediaOutlineTask.revision, mediaOutlineTask.sourceIdentity])} task={mediaOutlineTask} />
+            {briefTask
+              ? <ReadingBrief key={briefKey} task={briefTask}
+                  onOpen={() => void chrome.tabs.create({ url: chrome.runtime.getURL(`workspace.html#/media/tasks/${briefTask.taskId}`) })}
+                  onAsk={() => void chrome.tabs.create({ url: chrome.runtime.getURL(`workspace.html#/media/tasks/${briefTask.taskId}/ask`) })}
+                />
               : null}
             <details className="chat-context-dock" data-testid="chat-context-dock">
               <summary>
@@ -2793,7 +2813,7 @@ function App() {
                   retrySignal={mediaRuntimeRetrySignal}
                   onChange={handleMediaRuntimeAccessChange}
                 />
-                {mediaTaskAuthority.projection ? <MediaTranscriptQuickCard
+                {folded ? null : mediaTaskAuthority.projection ? <MediaTranscriptQuickCard
                   projection={mediaTaskAuthority.projection}
                   outlineTask={mediaOutlineTask}
                   outlineState={mediaOutlineState}

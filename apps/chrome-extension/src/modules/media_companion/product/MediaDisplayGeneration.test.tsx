@@ -274,16 +274,25 @@ describe("the chapter display generation", () => {
     getDisplayWorkspace.mockReturnValueOnce(stale.promise);
     const beforeCalls = synthesizeComprehension.mock.calls.length;
     const root = createRoot(host);
-    await act(async () => root.render(<ReadingBrief task={task} />));
+    const actions = { onOpen: vi.fn(), onAsk: vi.fn() };
+    await act(async () => root.render(<ReadingBrief task={task} {...actions} />));
     await act(async () => {
       document.dispatchEvent(new Event("visibilitychange"));
       await flush();
     });
     expect(host.textContent).toContain("核心观点");
     expect(host.querySelectorAll("article")).toHaveLength(2);
+    const card = host.querySelector(".reading-brief-card")!;
+    card.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    card.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    host.querySelector<HTMLButtonElement>(".reading-brief-open")!.click();
+    host.querySelector<HTMLButtonElement>(".reading-brief-ask")!.click();
+    expect(actions.onOpen).toHaveBeenCalledTimes(3);
+    expect(actions.onAsk).toHaveBeenCalledOnce();
+    expect(downloadDisplayFrame).toHaveBeenCalledWith(taskId, generationId, frameId);
     await act(async () => stale.resolve(workspace));
     expect(host.textContent).toContain("核心观点");
-    await act(async () => root.render(<ReadingBrief key="other" task={{ ...task, sourceIdentity: "other" }} />));
+    await act(async () => root.render(<ReadingBrief {...actions} key="other" task={{ ...task, sourceIdentity: "other" }} />));
     expect(host.textContent).toBe("");
     expect(synthesizeComprehension.mock.calls.length).toBe(beforeCalls);
     await act(async () => root.unmount());

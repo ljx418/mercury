@@ -1,12 +1,42 @@
-import { useEffect, useState } from "react";
-import { getMediaDisplayWorkspace, type MediaOutlineTask } from "../../../runtimeClient";
-import { currentSemanticProjection } from "./currentSemanticProjection";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  RuntimeRequestError, downloadMediaDisplayFrame, getMediaDisplayGeneration, type MediaDisplayWorkspace,
+  downloadMediaEvidenceThumbnail,
+  getMediaDisplayWorkspace,
+  type MediaOutlineTask
+} from "../../../runtimeClient";
+import { compactBrief } from "./compactBrief";
+import { rationalToSeconds } from "./mediaDisplayTarget";
+import { currentSemanticProjection, manifestMatchesWorkspace } from "./currentSemanticProjection";
 import { mediaChapterPath } from "./MediaWorkspaceRouter";
 import { formatElapsedVideoTime } from "./mediaTimelineState";
+import "./ReadingBrief.css";
+
+export type ReadingBriefProps = {
+  task: MediaOutlineTask;
+  /** Opens the full brief surface; wired by the caller. */
+  onOpen: () => void;
+  /** Opens the separate ask surface; wired by the caller. */
+  onAsk: () => void;
+};
+
+type Frame = { id: string; generation?: string; timestampStartMs: number };
+type FrameState = { identity: string; url: string | null };
+
+function currentFrame(projection: NonNullable<ReturnType<typeof currentSemanticProjection>>): Frame | null {
+  const frames = projection.evidenceCatalog.filter(e => e.kind === "frame" && e.thumbnailAvailable
+    && Number.isFinite(e.timestampStartMs));
+  const ids = [...projection.outline.chapters.map(c => c.representativeFrameEvidenceId),
+    ...projection.timeline.moments.map(m => m.frameEvidenceId)];
+  const item = ids.map(id => frames.find(e => e.evidenceId === id)).find(Boolean) ?? frames[0];
+  return item ? { id: item.evidenceId, timestampStartMs: item.timestampStartMs } : null;
+}
 
 // A read-only view: opening a panel never schedules synthesis.
-export function ReadingBrief({ task }: { task: MediaOutlineTask }) {
-  const [result, setResult] = useState<ReturnType<typeof currentSemanticProjection>>(null);
+export function ReadingBrief({ task, onOpen, onAsk }: ReadingBriefProps) {
+  const [offline, setOffline] = useState(false);
+  const [workspace, setWorkspace] = useState<MediaDisplayWorkspace | null>(null);
+  const [display, setDisplay] = useState<{ workspace: MediaDisplayWorkspace; frame: Frame } | null>(null);
   useEffect(() => {
     let active = true;
     let serial = 0;
@@ -14,9 +44,15 @@ export function ReadingBrief({ task }: { task: MediaOutlineTask }) {
       const id = ++serial;
       try {
         const workspace = await getMediaDisplayWorkspace(task.taskId);
-        if (active && id === serial) setResult(currentSemanticProjection(workspace, task));
-      } catch {
-        if (active && id === serial) setResult(null);
+        if (active && id === serial) {
+          setOffline(false);
+          setWorkspace(workspace);
+        }
+      } catch (error) {
+        if (!active || id !== serial) return;
+        const unavailable = error instanceof RuntimeRequestError && error.kind === "transport";
+        setOffline(unavailable);
+        if (!unavailable) setWorkspace(null);
       }
     };
     void read();
@@ -32,23 +68,137 @@ export function ReadingBrief({ task }: { task: MediaOutlineTask }) {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [task.taskId, task.sourceIdentity, task.revision]);
+
+  // A projection of another source or revision is never shown.
+  const semantic = useMemo(() => workspace ? currentSemanticProjection(workspace, task) : null, [workspace, task]);
+  const evidence = semantic && currentFrame(semantic);
+  useEffect(() => {
+    const generation = workspace?.display?.generationId;
+    if (!workspace || !semantic || evidence || !generation || workspace.display.state !== "committed") return;
+    let active = true;
+    void getMediaDisplayGeneration(task.taskId, generation).then(manifest => {
+      if (!active || !manifestMatchesWorkspace(manifest, workspace, semantic)) return;
+      const frame = manifest.frames.find(f => f.frameId === manifest.chapters[0]?.frameId);
+      if (frame) setDisplay({ workspace, frame: { id: frame.frameId, generation,
+        timestampStartMs: rationalToSeconds(frame.timelineTime).roundedMs } });
+    }).catch(() => { /* A missing optional frame must not block reading. */ });
+    return () => { active = false; };
+  }, [workspace, semantic, evidence?.id, task.taskId]);
   const local = task.projections;
-  const summary = result?.outline.summary ?? (local?.task.taskId === task.taskId
+  const summary = semantic?.outline.summary ?? (local?.task.taskId === task.taskId
     && local.task.sourceIdentity === task.sourceIdentity && local.task.revision === task.revision
     && local.outline.taskId === task.taskId && local.outline.taskRevision === task.revision
     && local.outline.outlineId === task.currentOutlineId ? local.outline.summary : null);
-  if (!summary) return null;
-  return <section className="reading-brief" aria-label="视频导读">
-    <h3>{result ? "核心观点" : "本地大纲"}</h3>
-    <p>{summary}</p>
-    {result && <details>
-      <summary>按章节阅读 · {result.outline.chapters.length}</summary>
-      {result.outline.chapters.map(ch => <article key={ch.chapterId}>
+
+  const brief = useMemo(() => summary ? compactBrief(summary) || "请打开详情查看完整内容。" : "", [summary]);
+  const frame = evidence ?? (semantic && display?.workspace === workspace ? display.frame : null);
+  const frameIdentity = frame && JSON.stringify([task.taskId, task.revision, task.sourceIdentity, frame.generation, frame.id]);
+  const [frameState, setFrameState] = useState<FrameState | null>(null);
+  const [enlarged, setEnlarged] = useState(false);
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const captionId = useId();
+
+  // The frame blob belongs to ONE identity: a task, source or revision change
+  // releases it and a late answer of another identity is never shown.
+  useEffect(() => {
+    let disposed = false;
+    const objectUrls: string[] = [];
+    setFrameState(null);
+    setEnlarged(false);
+    if (!frame || !frameIdentity) return;
+    void (async () => {
+      try {
+        const blob = frame.generation
+          ? await downloadMediaDisplayFrame(task.taskId, frame.generation, frame.id)
+          : await downloadMediaEvidenceThumbnail(task.taskId, frame.id);
+        if (disposed) return;
+        const url = typeof URL.createObjectURL === "function" ? URL.createObjectURL(blob) : null;
+        if (url) objectUrls.push(url);
+        setFrameState({ identity: frameIdentity, url });
+      } catch {
+        if (!disposed) setFrameState({ identity: frameIdentity, url: null });
+      }
+    })();
+    return () => {
+      disposed = true;
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [task.taskId, frameIdentity]);
+
+  const visibleFrame = frameState?.identity === frameIdentity ? frameState : null;
+  useEffect(() => {
+    if (enlarged) viewerRef.current?.showModal();
+  }, [enlarged]);
+  const closeViewer = () => {
+    setEnlarged(false);
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+  const timestamp = frame && Number.isFinite(frame.timestampStartMs) ? formatElapsedVideoTime(frame.timestampStartMs) : null;
+
+  if (!summary) return workspace?.binding?.sourceIdentity === task.sourceIdentity &&
+    workspace.binding.taskId === task.taskId ? <button type="button" onClick={onOpen}>查看视频详情</button> : null;
+  return <section className="reading-brief" data-testid="reading-brief" aria-label="视频简报">
+    <header className="reading-brief-head">
+      <h3>视频简报</h3>
+      <span className="reading-brief-source" data-source={semantic ? "semantic" : "local"}>{semantic ? "核心观点" : "本地摘要"}</span>
+    </header>
+    {offline && <small role="status">连接中断，当前为上次读取的内容</small>}
+    <div
+      className="reading-brief-card"
+      role="button"
+      tabIndex={0}
+      aria-label="双击或按回车打开完整简报"
+      onDoubleClick={() => onOpen()}
+      onKeyDown={(event: ReactKeyboardEvent<HTMLDivElement>) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); }
+      }}
+    >
+      <p className="reading-brief-text">{brief}</p>
+    </div>
+    {frame ? <figure className="reading-brief-frame" data-state={visibleFrame?.url ? "ready" : visibleFrame ? "unavailable" : "loading"}>
+      <button
+        type="button"
+        ref={triggerRef}
+        className="reading-brief-frame-button"
+        aria-haspopup="dialog"
+        aria-describedby={captionId}
+        aria-label={`放大查看${timestamp ? ` ${timestamp}` : ""} 的画面证据`}
+        disabled={!visibleFrame?.url}
+        onClick={() => setEnlarged(true)}
+      >
+        {visibleFrame?.url
+          ? <img src={visibleFrame.url} alt="" loading="lazy" />
+          : <span className="reading-brief-frame-empty">{visibleFrame ? "画面暂不可用" : "正在读取画面"}</span>}
+      </button>
+      <figcaption id={captionId}>
+        {timestamp ? <time>{timestamp}</time> : null}
+        <span>视频画面</span>
+      </figcaption>
+    </figure> : null}
+    <div className="reading-brief-actions">
+      <button type="button" className="reading-brief-open" onClick={() => onOpen()}>查看详情</button>
+      <button type="button" className="reading-brief-ask" onClick={() => onAsk()}>追问视频</button>
+    </div>
+    {semantic && <details className="reading-brief-chapters">
+      <summary>按章节阅读 · {semantic.outline.chapters.length}</summary>
+      {semantic.outline.chapters.map(ch => <article key={ch.chapterId}>
         <button type="button" onClick={() => void chrome.tabs.create({
           url: chrome.runtime.getURL("workspace.html" + mediaChapterPath(task.taskId, ch.chapterId))
         })}><time>{formatElapsedVideoTime(ch.startMs)}</time>{ch.title}</button>
         <p>{ch.thesis}</p>
       </article>)}
     </details>}
+    {enlarged && visibleFrame?.url ? <dialog
+      className="reading-brief-viewer"
+      onCancel={closeViewer}
+      onClick={event => { if (event.target === event.currentTarget) closeViewer(); }}
+      aria-label="画面预览"
+      ref={viewerRef}
+    >
+      <img src={visibleFrame.url} alt={`${timestamp ?? ""} 画面证据`} />
+      <p>{timestamp ? `${timestamp} · ` : ""}视频画面</p>
+      <button type="button" onClick={closeViewer}>关闭</button>
+    </dialog> : null}
   </section>;
 }

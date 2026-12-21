@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "note": "离线演示数据：无真实视频、无图片、无网络访问、无私有数据。",
+  "source": {
+    "sourceId": "demo:navia:p1",
+    "revision": 1,
+    "title": "Navia 演示片段（离线样例）",
+    "durationSeconds": 42,
+    "language": "zh-CN"
+  },
+  "brief": {
+    "summary": "这是一段 42 秒的离线演示样例：先介绍 Navia 侧栏的打开方式，再演示网页摘要与问答，最后说明如何点击证据回到原文位置。",
+    "keyPoints": [
+      "打开侧栏后可在当前网页直接提问。",
+      "摘要与问答都绑定当前页面来源。",
+      "点击证据条目可以回到原文位置。"
+    ],
+    "segments": [
+      { "startSeconds": 0, "endSeconds": 12, "topic": "打开侧栏" },
+      { "startSeconds": 12, "endSeconds": 30, "topic": "网页摘要与问答" },
+      { "startSeconds": 30, "endSeconds": 42, "topic": "回到原文位置" }
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "e1",
+      "sourceId": "demo:navia:p1",
+      "revision": 1,
+      "quote": "点击证据条目可以回到原文位置。",
+      "segment": { "startSeconds": 30, "endSeconds": 42 }
+    }
+  ]
+}
